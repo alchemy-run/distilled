@@ -31,7 +31,7 @@ const TELEMETRY = {
 
 export type StringList = Array<string>;
 export interface LoginSettings {
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   KeyIds?: StringList | undefined;
   KeepImageLogin?: string | undefined;
 }
@@ -162,6 +162,7 @@ export interface CreateDBCustomNodesRequest {
   DryRun?: boolean | undefined;
   SecurityGroupIds?: StringList | undefined;
   DisasterRecoverGroupIds?: StringList | undefined;
+  UserData?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -216,7 +217,7 @@ export interface DescribeDBCustomClusterKubeconfigRequest {
   region?: string | undefined;
 }
 export interface DescribeDBCustomClusterKubeconfigResponse {
-  Kubeconfig?: string | Redacted.Redacted<string> | undefined;
+  Kubeconfig?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeDBCustomClusterNodeConfigRequest {
@@ -3119,6 +3120,7 @@ function __c45(j: number): any {
           DryRun: S.optional(S.Boolean),
           SecurityGroupIds: S.optional(__S(16, __c1, 0)),
           DisasterRecoverGroupIds: S.optional(__S(16, __c1, 0)),
+          UserData: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dbdc", version: "2020-10-29", action: "CreateDBCustomNodes" }),

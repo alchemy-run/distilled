@@ -31,7 +31,7 @@ const TELEMETRY = {
 
 export type StringList = Array<string>;
 /** Type of the public subnet. */
-export type PublicSubnetType = "TYPE_UNSPECIFIED" | "DEDICATED" | "EPHEMERAL";
+export type PublicSubnetType = "TYPE_UNSPECIFIED" | "DEDICATED" | "EPHEMERAL" | (string & {});
 export interface PublicSubnetAutoAllocation {
   /** Prefix length of the public subnet CIDR block. */
   prefixLength?: string | undefined;
@@ -82,7 +82,7 @@ export interface PublicSubnet {
   /** IDs of the hardware pool that the public subnet belongs to. */
   hardwarePoolIds?: StringList | undefined;
   /** Type of the public subnet (dedicated or ephemeral). Cannot be set on creation. It's DEDICATED by default. EPHEMERAL networks are created only within the server. Only EPHEMERAL -> DEDICATED update is possible. */
-  type?: PublicSubnetType | (string & {}) | undefined;
+  type?: PublicSubnetType | undefined;
   /** Automatic CIDR allocation from the system public prefix pool. */
   autoAllocation?: PublicSubnetAutoAllocation | undefined;
   /** Manual CIDR allocation with explicit CIDR from user's own public prefix pool (BYOIP). */

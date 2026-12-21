@@ -41,7 +41,12 @@ export class BatchPartitionKeyMismatch
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 405, message: { includes: "must have the same partition key" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The partition ID is not one of the event hub's partitions (HTTP 400 `The specified partition is invalid`). */
 export class InvalidPartition
@@ -52,7 +57,12 @@ export class InvalidPartition
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "The specified partition is invalid" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The event exceeds the maximum event size, 1 MB on Standard (HTTP 413). */
 export class MessageTooLarge
@@ -63,7 +73,12 @@ export class MessageTooLarge
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 413 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The event hub does not exist (HTTP 404 `No service is hosted at the specified address`, or 410). */
 export class MessagingEntityNotFound
@@ -77,7 +92,12 @@ export class MessagingEntityNotFound
       { status: 404, message: { includes: "No service is hosted at the specified address" } },
       { status: 410 },
     ],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The token is missing, expired, for another audience, or the principal lacks the Send data role (HTTP 401). */
 export class MessagingUnauthorized
@@ -88,7 +108,12 @@ export class MessagingUnauthorized
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 401 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The namespace is on the Basic tier, which has no publisher endpoints; use Standard or higher (HTTP 400 `is not allowed because the namespace is of Basic tier`). */
 export class PublisherRequiresStandardTier
@@ -105,7 +130,13 @@ export class PublisherRequiresStandardTier
         message: { includes: "is not allowed because the namespace is of Basic tier" },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A namespace quota (throughput units, publisher or entity limits) is exceeded (HTTP 403). */
 export class QuotaExceeded
@@ -116,7 +147,12 @@ export class QuotaExceeded
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The event payload: text is sent as UTF-8, bytes as they are. */
 export type EventBody = string | Uint8Array;

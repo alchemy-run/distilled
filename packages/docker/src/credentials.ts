@@ -8,6 +8,9 @@
  * remotes. Registry auth is a per-call `X-Registry-Auth` header, not a
  * credential here.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -42,12 +45,13 @@ export const fromApiKey = (config: {
  * Reads DOCKER_API_KEY (optional) and DOCKER_API_BASE_URL (optional).
  * Defaults to {@link DEFAULT_API_BASE_URL} with no Authorization header.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials> = /*@__PURE__*/ Layer.succeed(
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
-  /*@__PURE__*/ Effect.succeed({
-    apiKey: process.env.DOCKER_API_KEY
-      ? /*@__PURE__*/ Redacted.make(process.env.DOCKER_API_KEY)
-      : undefined,
-    apiBaseUrl: process.env.DOCKER_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+  /*@__PURE__*/ Effect.gen(function* () {
+    const apiKey = yield* EffectConfig.get("DOCKER_API_KEY");
+    return Effect.succeed({
+      apiKey: apiKey ? Redacted.make(apiKey) : undefined,
+      apiBaseUrl: (yield* EffectConfig.get("DOCKER_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+    });
   }),
 );

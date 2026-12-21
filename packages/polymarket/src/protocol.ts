@@ -1,6 +1,3 @@
-import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
 /**
  * Polymarket protocols -- the shared bearer-REST protocol, once per API.
  *
@@ -8,7 +5,8 @@ import { SdkError } from "@distilled.cloud/core/sdk-error";
  * host, so each generated module calls its own protocol: `GammaProtocol`,
  * `ClobProtocol`, `DataProtocol`, `RelayerProtocol`, `BridgeProtocol`,
  * `CombosRfqProtocol`, `PerpsProtocol`. All of them read the one
- * `Credentials` service.
+ * `Credentials` service. The operations the spec marks public use the
+ * matching `*PublicProtocol`, which sends no credentials.
  *
  * Auth, when the credentials carry it:
  *
@@ -18,12 +16,17 @@ import { SdkError } from "@distilled.cloud/core/sdk-error";
  * - Relayer: `RELAYER_API_KEY` + `RELAYER_API_KEY_ADDRESS`.
  * - Perps: `POLYMARKET-PROXY` + `POLYMARKET-SECRET`.
  */
+
+import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as Redacted from "effect/Redacted";
 import {
+  ApiBaseUrls,
   Credentials,
   type BaseUrls,
   type CheckedClobCredentials,
@@ -47,10 +50,13 @@ import { signL2WithKey } from "./signing.ts";
 export type PolymarketOpError =
   | PolymarketServiceError
   // A plain protocol and an L2-signed one: the others are built the same two ways.
-  | ErrorOf<typeof GammaProtocol | typeof ClobProtocol>;
+  | ErrorOf<typeof GammaProtocol | typeof ClobProtocol | typeof GammaPublicProtocol>;
 
-/** Context (requirements) shared by every generated Polymarket operation. */
+/** Context (requirements) of every Polymarket operation that sends credentials. */
 export type PolymarketOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type PolymarketPublicOpContext = HttpClient.HttpClient;
 
 // A failed status becomes the class the service declares for it
 // (`PolymarketServiceErrors`: core's status classes, and `PayloadTooLarge`
@@ -66,6 +72,15 @@ const rest = (
     headers,
     // Failure bodies are `{ error, code? }`, which the default envelope
     // reader already handles (`error` as the message).
+    unknownError: (info) => new UnknownPolymarketError(unknownErrorProps(info)),
+    parseError: ({ body, cause }) => new PolymarketParseError({ body, cause }),
+  });
+
+const publicRest = (api: keyof BaseUrls) =>
+  restProtocol({
+    credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrls),
+    baseUrl: (baseUrls) => baseUrls[api],
+    headers: () => ({}),
     unknownError: (info) => new UnknownPolymarketError(unknownErrorProps(info)),
     parseError: ({ body, cause }) => new PolymarketParseError({ body, cause }),
   });
@@ -179,3 +194,11 @@ export const PerpsProtocol = /*@__PURE__*/ rest("perps", (creds): Record<string,
         "POLYMARKET-SECRET": Redacted.value(creds.perps.secret),
       },
 );
+
+export const GammaPublicProtocol = /*@__PURE__*/ publicRest("gamma");
+export const DataPublicProtocol = /*@__PURE__*/ publicRest("data");
+export const BridgePublicProtocol = /*@__PURE__*/ publicRest("bridge");
+export const ClobPublicProtocol = /*@__PURE__*/ publicRest("clob");
+export const CombosRfqPublicProtocol = /*@__PURE__*/ publicRest("combosRfq");
+export const RelayerPublicProtocol = /*@__PURE__*/ publicRest("relayer");
+export const PerpsPublicProtocol = /*@__PURE__*/ publicRest("perps");

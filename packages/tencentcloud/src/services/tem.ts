@@ -146,7 +146,7 @@ export interface Pair {
   Value: string;
   Type?: string | undefined;
   Config?: string | undefined;
-  Secret?: string | Redacted.Redacted<string> | undefined;
+  Secret?: Redacted.Redacted<string> | undefined;
 }
 export type PairList = Array<Pair>;
 export interface CreateConfigDataRequest {
@@ -175,8 +175,8 @@ export interface CosToken {
   Bucket?: string | undefined;
   Region?: string | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   StartTime?: string | undefined;
   ExpiredTime?: string | undefined;
   FullPath?: string | undefined;

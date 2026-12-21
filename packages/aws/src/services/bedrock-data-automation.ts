@@ -172,9 +172,9 @@ export interface CopyBlueprintStageRequest {
   clientToken?: string | undefined;
 }
 export interface CopyBlueprintStageResponse {}
-export type BlueprintName = string | redacted.Redacted<string>;
+export type BlueprintName = redacted.Redacted<string>;
 export type Type = "DOCUMENT" | "IMAGE" | "AUDIO" | "VIDEO" | (string & {});
-export type BlueprintSchema = string | redacted.Redacted<string>;
+export type BlueprintSchema = redacted.Redacted<string>;
 export type KmsKeyId = string;
 export type EncryptionContextKey = string;
 export type EncryptionContextValue = string;
@@ -191,10 +191,10 @@ export interface Tag {
 }
 export type TagList = Tag[];
 export interface CreateBlueprintRequest {
-  blueprintName: string | redacted.Redacted<string>;
+  blueprintName: redacted.Redacted<string>;
   type: Type;
   blueprintStage?: BlueprintStage | undefined;
-  schema: string | redacted.Redacted<string>;
+  schema: redacted.Redacted<string>;
   clientToken?: string | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
   tags?: Tag[] | undefined;
@@ -213,11 +213,11 @@ export interface BlueprintOptimizationSample {
 export type BlueprintOptimizationSamples = BlueprintOptimizationSample[];
 export interface Blueprint {
   blueprintArn: string;
-  schema: string | redacted.Redacted<string>;
+  schema: redacted.Redacted<string>;
   type: Type;
   creationTime: Date;
   lastModifiedTime: Date;
-  blueprintName: string | redacted.Redacted<string>;
+  blueprintName: redacted.Redacted<string>;
   blueprintVersion?: string | undefined;
   blueprintStage?: BlueprintStage | undefined;
   kmsKeyId?: string | undefined;
@@ -235,11 +235,11 @@ export interface CreateBlueprintVersionRequest {
 export interface CreateBlueprintVersionResponse {
   blueprint: Blueprint;
 }
-export type DataAutomationLibraryName = string | redacted.Redacted<string>;
-export type DataAutomationLibraryDescription = string | redacted.Redacted<string>;
+export type DataAutomationLibraryName = redacted.Redacted<string>;
+export type DataAutomationLibraryDescription = redacted.Redacted<string>;
 export interface CreateDataAutomationLibraryRequest {
-  libraryName: string | redacted.Redacted<string>;
-  libraryDescription?: string | redacted.Redacted<string> | undefined;
+  libraryName: redacted.Redacted<string>;
+  libraryDescription?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
   tags?: Tag[] | undefined;
@@ -250,8 +250,8 @@ export interface CreateDataAutomationLibraryResponse {
   libraryArn?: string | undefined;
   status?: DataAutomationLibraryStatus | undefined;
 }
-export type DataAutomationProjectName = string | redacted.Redacted<string>;
-export type DataAutomationProjectDescription = string | redacted.Redacted<string>;
+export type DataAutomationProjectName = redacted.Redacted<string>;
+export type DataAutomationProjectDescription = redacted.Redacted<string>;
 export type DataAutomationProjectStage = "DEVELOPMENT" | "LIVE" | (string & {});
 export type DataAutomationProjectType = "ASYNC" | "SYNC" | (string & {});
 export type DocumentExtractionGranularityType =
@@ -532,8 +532,8 @@ export interface DataAutomationLibraryConfiguration {
   libraries?: DataAutomationLibraryItem[] | undefined;
 }
 export interface CreateDataAutomationProjectRequest {
-  projectName: string | redacted.Redacted<string>;
-  projectDescription?: string | redacted.Redacted<string> | undefined;
+  projectName: redacted.Redacted<string>;
+  projectDescription?: redacted.Redacted<string> | undefined;
   projectStage?: DataAutomationProjectStage | undefined;
   projectType?: DataAutomationProjectType | undefined;
   standardOutputConfiguration: StandardOutputConfiguration;
@@ -611,8 +611,8 @@ export type EntityTypeInfoList = EntityTypeInfo[];
 export interface DataAutomationLibrary {
   libraryArn: string;
   creationTime: Date;
-  libraryName: string | redacted.Redacted<string>;
-  libraryDescription?: string | redacted.Redacted<string> | undefined;
+  libraryName: redacted.Redacted<string>;
+  libraryDescription?: redacted.Redacted<string> | undefined;
   status: DataAutomationLibraryStatus;
   entityTypes?: EntityTypeInfo[] | undefined;
   kmsKeyId?: string | undefined;
@@ -627,17 +627,17 @@ export interface GetDataAutomationLibraryEntityRequest {
   entityType: EntityType;
   entityId: string;
 }
-export type EntityDescription = string | redacted.Redacted<string>;
-export type PhraseText = string | redacted.Redacted<string>;
-export type PhraseDisplayAsText = string | redacted.Redacted<string>;
+export type EntityDescription = redacted.Redacted<string>;
+export type PhraseText = redacted.Redacted<string>;
+export type PhraseDisplayAsText = redacted.Redacted<string>;
 export interface Phrase {
-  text: string | redacted.Redacted<string>;
-  displayAsText?: string | redacted.Redacted<string> | undefined;
+  text: redacted.Redacted<string>;
+  displayAsText?: redacted.Redacted<string> | undefined;
 }
 export type PhraseList = Phrase[];
 export interface VocabularyEntity {
   entityId?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   language?: Language | undefined;
   phrases?: Phrase[] | undefined;
   lastModifiedTime?: Date | undefined;
@@ -683,10 +683,10 @@ export interface DataAutomationProject {
   projectArn: string;
   creationTime: Date;
   lastModifiedTime: Date;
-  projectName: string | redacted.Redacted<string>;
+  projectName: redacted.Redacted<string>;
   projectStage?: DataAutomationProjectStage | undefined;
   projectType?: DataAutomationProjectType | undefined;
-  projectDescription?: string | redacted.Redacted<string> | undefined;
+  projectDescription?: redacted.Redacted<string> | undefined;
   standardOutputConfiguration?: StandardOutputConfiguration | undefined;
   customOutputConfiguration?: CustomOutputConfiguration | undefined;
   overrideConfiguration?: OverrideConfiguration | undefined;
@@ -716,7 +716,7 @@ export interface InvokeBlueprintOptimizationAsyncResponse {
 }
 export interface VocabularyEntityInfo {
   entityId?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   language: Language;
   phrases: Phrase[];
 }
@@ -772,7 +772,7 @@ export interface BlueprintSummary {
   blueprintArn: string;
   blueprintVersion?: string | undefined;
   blueprintStage?: BlueprintStage | undefined;
-  blueprintName?: string | redacted.Redacted<string> | undefined;
+  blueprintName?: redacted.Redacted<string> | undefined;
   creationTime: Date;
   lastModifiedTime?: Date | undefined;
 }
@@ -788,7 +788,7 @@ export interface ListDataAutomationLibrariesRequest {
 }
 export interface DataAutomationLibrarySummary {
   libraryArn: string;
-  libraryName?: string | redacted.Redacted<string> | undefined;
+  libraryName?: redacted.Redacted<string> | undefined;
   creationTime: Date;
 }
 export type DataAutomationLibrarySummaries = DataAutomationLibrarySummary[];
@@ -804,7 +804,7 @@ export interface ListDataAutomationLibraryEntitiesRequest {
 }
 export interface VocabularyEntitySummary {
   entityId?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   language?: Language | undefined;
   numOfPhrases?: number | undefined;
   lastModifiedTime?: Date | undefined;
@@ -854,7 +854,7 @@ export interface DataAutomationProjectSummary {
   projectArn: string;
   projectStage?: DataAutomationProjectStage | undefined;
   projectType?: DataAutomationProjectType | undefined;
-  projectName?: string | redacted.Redacted<string> | undefined;
+  projectName?: redacted.Redacted<string> | undefined;
   creationTime: Date;
 }
 export type DataAutomationProjectSummaries = DataAutomationProjectSummary[];
@@ -882,7 +882,7 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateBlueprintRequest {
   blueprintArn: string;
-  schema: string | redacted.Redacted<string>;
+  schema: redacted.Redacted<string>;
   blueprintStage?: BlueprintStage | undefined;
   encryptionConfiguration?: EncryptionConfiguration | undefined;
 }
@@ -891,7 +891,7 @@ export interface UpdateBlueprintResponse {
 }
 export interface UpdateDataAutomationLibraryRequest {
   libraryArn: string;
-  libraryDescription?: string | redacted.Redacted<string> | undefined;
+  libraryDescription?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface UpdateDataAutomationLibraryResponse {
@@ -901,7 +901,7 @@ export interface UpdateDataAutomationLibraryResponse {
 export interface UpdateDataAutomationProjectRequest {
   projectArn: string;
   projectStage?: DataAutomationProjectStage | undefined;
-  projectDescription?: string | redacted.Redacted<string> | undefined;
+  projectDescription?: redacted.Redacted<string> | undefined;
   standardOutputConfiguration: StandardOutputConfiguration;
   customOutputConfiguration?: CustomOutputConfiguration | undefined;
   overrideConfiguration?: OverrideConfiguration | undefined;

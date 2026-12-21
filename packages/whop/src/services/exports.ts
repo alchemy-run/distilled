@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -54,7 +57,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -70,7 +76,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -86,12 +95,17 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Column keys to include. Empty means all columns for the resource. */
 export type CreateExportRequestColumnsList = Array<string>;
-/** The resource to export, e.g. `payouts`, `receipts`, or `members`. */
+/** Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`. */
+export type CreateExportRequestFiltersMap = { [key: string]: unknown | undefined };
+/** The resource to export, such as `payouts`, `receipts`, or `members`. */
 export type CreateExportRequestResource =
   | "ad_campaigns"
   | "ad_groups"
@@ -120,6 +134,7 @@ export type CreateExportRequestResource =
   | "webhooks"
   | "members"
   | "receipts"
+  | "tax_reports"
   | "unclaimed_memberships"
   | "memberships"
   | "tracking_links"
@@ -134,16 +149,18 @@ export interface CreateExportRequest {
   account_id?: string | undefined;
   /** Column keys to include. Empty means all columns for the resource. */
   columns?: CreateExportRequestColumnsList | undefined;
-  /** Resource-specific filters. For a native REST resource, such as `payouts`, `transfers` or `products`, these are the query params of its list endpoint. For a dashboard table, they are the table's filters. */
-  filters?: unknown | undefined;
-  /** The resource to export, e.g. `payouts`, `receipts`, or `members`. */
+  /** Resource-specific filters. For a native REST resource, such as `payouts`, `transfers`, or `products`, these are the query parameters of its list endpoint. For a dashboard table, they are the table's filters. For `tax_reports`, pass `document_type`, `from`, and `to`. Pass no other filters. `document_type` is `jurisdiction_report`, `transaction_report`, or `remittance_letter`. `jurisdiction_report` is a CSV of sales and tax totals for each tax jurisdiction. `transaction_report` is a CSV with one row for each sale, refund, or lost dispute and tax jurisdiction. `remittance_letter` is a PDF of the tax Whop collected and remits for the account. `from` and `to` are ISO 8601 timestamps or dates that cover at most 366 days. A date starts at midnight in `timezone`. A period with nothing to report completes with `download_url` set to `null`. */
+  filters?: CreateExportRequestFiltersMap | undefined;
+  /** The resource to export, such as `payouts`, `receipts`, or `members`. */
   resource: CreateExportRequestResource | (string & {});
-  /** IANA timezone for date columns, e.g. `America/New_York`. Defaults to `UTC`. */
+  /** Whether to send an email when the export is ready. Defaults to `true`. */
+  send_email?: boolean | undefined;
+  /** IANA timezone for date columns, such as `America/New_York`. Defaults to `UTC`. */
   timezone?: string | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
-/** The resource that was exported, e.g. `receipts`, `members`, or `payouts`. */
+/** The resource that was exported, such as `receipts`, `members`, or `payouts`. */
 export type ExportResource =
   | "ad_campaigns"
   | "ad_groups"
@@ -172,6 +189,7 @@ export type ExportResource =
   | "webhooks"
   | "members"
   | "receipts"
+  | "tax_reports"
   | "unclaimed_memberships"
   | "memberships"
   | "tracking_links"
@@ -182,13 +200,14 @@ export type ExportResource =
   | "cancelation_reasons"
   | "child_companies"
   | "ledger_lines"
-  | "withdrawal_lines";
-/** `pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted. */
+  | "withdrawal_lines"
+  | "wrapped";
+/** `pending` or `processing` while generating, `completed` when finished, `failed` on error, or `expired` after Whop deletes the file. */
 export type ExportStatus = "pending" | "processing" | "completed" | "failed" | "expired";
 export interface Export {
   /** When the export was requested, as an ISO 8601 timestamp. */
   created_at: string;
-  /** A short-lived link to download the finished file. `null` until `status` is `completed`, and again once the export has expired. */
+  /** A short-lived link to download the finished file. `null` until `status` is `completed`, when a completed export has no records, or after it expires. */
   download_url: string | null;
   /** When the file is deleted and the export moves to `expired`, as an ISO 8601 timestamp. Exports are retained for 30 days. */
   expires_at: string;
@@ -196,9 +215,9 @@ export interface Export {
   id: string;
   /** Estimated completion percentage from 0 to 100. */
   progress_percent: number | null;
-  /** The resource that was exported, e.g. `receipts`, `members`, or `payouts`. */
+  /** The resource that was exported, such as `receipts`, `members`, or `payouts`. */
   resource: ExportResource;
-  /** `pending` or `processing` while the file is generated, `completed` when the download is ready, `failed` if it errored, `expired` once the file has been deleted. */
+  /** `pending` or `processing` while generating, `completed` when finished, `failed` on error, or `expired` after Whop deletes the file. */
   status: ExportStatus;
   /** When the export last changed, as an ISO 8601 timestamp. */
   updated_at: string;
@@ -235,6 +254,7 @@ export type ListExportsRequestResource =
   | "webhooks"
   | "members"
   | "receipts"
+  | "tax_reports"
   | "unclaimed_memberships"
   | "memberships"
   | "tracking_links"
@@ -245,7 +265,8 @@ export type ListExportsRequestResource =
   | "cancelation_reasons"
   | "child_companies"
   | "ledger_lines"
-  | "withdrawal_lines";
+  | "withdrawal_lines"
+  | "wrapped";
 export type ListExportsRequestStatus =
   | "pending"
   | "processing"
@@ -293,14 +314,14 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CreateExportError = BadRequest | Forbidden | Conflict | WhopOpError;
-/** Create Export Starts an asynchronous export of a resource for an account. Returns the export in `pending`; poll `GET /exports/:id` until `download_url` is set. */
+/** Create Export Starts an asynchronous export of a resource for an account. Returns the export in `pending`. Poll `GET /exports/:id` until `status` is `completed` or `failed`, then check `download_url`. */
 export const createExport: API.OperationMethod<
   CreateExportRequest,
   Export,
   CreateExportError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5, __c1, 1) as any as S.Schema<CreateExportRequest>,
+  input: __S(6, __c1, 2) as any as S.Schema<CreateExportRequest>,
   output: __S(8, __c2, 0) as any as S.Schema<Export>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
@@ -311,7 +332,7 @@ export const createExport: API.OperationMethod<
 }));
 
 export type GetExportError = Forbidden | NotFound | WhopOpError;
-/** Retrieve Export Fetches an export's status and, once complete, its download link. */
+/** Retrieve Export Fetches an export's status and download link. `download_url` is `null` if a completed export has no records. */
 export const getExport: API.OperationMethod<
   GetExportRequest,
   Export,
@@ -370,12 +391,15 @@ function __c1(j: number): any {
     case 0:
       return S.Array(S.String);
     case 1:
+      return S.Record(S.String, S.Unknown);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String),
           columns: S.optional(__S(4, __c1, 0)),
-          filters: S.optional(S.Unknown),
+          filters: S.optional(__S(5, __c1, 1)),
           resource: S.String,
+          send_email: S.optional(S.Boolean),
           timezone: S.optional(S.String),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),

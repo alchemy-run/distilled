@@ -7,6 +7,7 @@
  * (`Authorization: Bearer <apiToken>`) against `https://api.prisma.io`,
  * or none when the `HttpClient` authenticates requests itself.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -27,18 +28,27 @@ export class Credentials
     "PrismaCredentials",
   ) {}
 
+/** Base URL of the operations that send no credentials; `fromApiToken` sets it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "PrismaApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const layerOf = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+  );
+
 /** Layer from a redacted token + optional base URL. */
 export const fromApiToken = (config: {
   readonly apiToken: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiToken: config.apiToken,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
-  );
+  layerOf({
+    apiToken: config.apiToken,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  });
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiToken: /*@__PURE__*/ EffectConfig.Redacted("PRISMA_API_TOKEN").pipe(

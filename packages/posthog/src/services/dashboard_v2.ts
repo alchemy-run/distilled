@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +51,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +68,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -67,16 +85,28 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-/** The board document, at most 1000000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Tiles are not checked, so a broken tile shows as an error tile, and unknown fields are kept. */
+/** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
 export type CreateDashboardV2BoardRequestSpecMap = { [key: string]: unknown | undefined };
 export interface CreateDashboardV2BoardRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** The board document, at most 1000000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Tiles are not checked, so a broken tile shows as an error tile, and unknown fields are kept. */
+  /** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
   spec: CreateDashboardV2BoardRequestSpecMap;
+  /** The id of a classic dashboard whose access rules the new board gets, written as rules on the board. You must be able to manage access to that dashboard. The board is created only if every rule is copied. */
+  copy_access_from_dashboard?: number | undefined;
+  /** The `uid` of a board whose own access rules the new board gets, as when duplicating it, so a copy is never more open than its source. You must be able to view that board. */
+  copy_access_from_board?: string | undefined;
 }
+/** * `dashboard` - Dashboard * `chart` - Chart */
+export type BoardKindEnum = "dashboard" | "chart";
 /** The document's `tags` when it was last saved. */
 export type BoardDetailTagsList = Array<string>;
 /** * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
@@ -84,7 +114,11 @@ export type BoardManagedByEnum = "native" | "builtin" | "iac";
 /** The whole board document, upgraded to the current schema version. */
 export type BoardDetailSpecMap = { [key: string]: unknown | undefined };
 export interface BoardDetail {
-  /** The board's row id. Object access rules on the `dashboard` resource use it. */
+  /** The kind of document stored on this board. * `dashboard` - Dashboard * `chart` - Chart */
+  kind: BoardKindEnum;
+  /** How the board was created. Empty for older boards. */
+  created_via: string;
+  /** The board's row id. Object access rules on the `board` resource use it. */
   id: string;
   /** Identifier of the board in URLs. Unique among the project's live boards. */
   uid: string;
@@ -92,8 +126,6 @@ export interface BoardDetail {
   title: string;
   /** The document's `tags` when it was last saved. */
   tags: BoardDetailTagsList;
-  /** The document's `folder`: folder titles separated by `/`. Empty for the top level. */
-  folder: string;
   /** Counts saves: starts at 1, and each save adds 1. Send it as `base_version` to refuse a save over a newer one. Not the document's schema version, which is `spec.version`. */
   version: number;
   /** `native` boards are saved through this API. Other boards are read-only here. * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
@@ -110,8 +142,38 @@ export interface BoardDetail {
   last_modified_at: string;
   /** ID of the user who last saved the board. */
   last_modified_by_id: number | null;
+  /** The effective access level the user has for this object */
+  user_access_level: string | null;
   /** The whole board document, upgraded to the current schema version. */
   spec: BoardDetailSpecMap;
+}
+export interface CreateDashboardV2BoardsDiscardSessionRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+  /** The board's `version` as you last saw it. When it has moved on, the response is a 409. */
+  base_version: number;
+}
+/** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
+export type CreateDashboardV2ChartRequestSpecMap = { [key: string]: unknown | undefined };
+export interface CreateDashboardV2ChartRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
+  spec: CreateDashboardV2ChartRequestSpecMap;
+  /** The id of a classic dashboard whose access rules the new board gets, written as rules on the board. You must be able to manage access to that dashboard. The board is created only if every rule is copied. */
+  copy_access_from_dashboard?: number | undefined;
+  /** The `uid` of a board whose own access rules the new board gets, as when duplicating it, so a copy is never more open than its source. You must be able to view that board. */
+  copy_access_from_board?: string | undefined;
+}
+export interface CreateDashboardV2ChartsDiscardSessionRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+  /** The board's `version` as you last saw it. When it has moved on, the response is a 409. */
+  base_version: number;
 }
 /** * `query` - Query * `insight` - Insight * `hogql` - HogQL * `promql` - PromQL * `logql` - LogQL */
 export type QueryBatchLanguageEnum = "query" | "insight" | "hogql" | "promql" | "logql";
@@ -130,7 +192,7 @@ export interface QueryBatchTarget {
   legend?: string | undefined;
   /** How the panel draws the result. Returned unchanged on the target's line. * `time_series` - Time series * `table` - Table */
   format?: QueryBatchTargetFormatEnum | (string & {}) | undefined;
-  /** For query and hogql targets: 'new' runs on the new events schema and materialized views. 'classic', the default, runs as `/query` does. * `classic` - Classic * `new` - New */
+  /** For query and hogql targets: 'new' also reads materialized views where they exist. 'classic', the default, runs as `/query` does. * `classic` - Classic * `new` - New */
   engine?: QueryBatchEngineEnum | (string & {}) | undefined;
 }
 export interface QueryBatchTime {
@@ -139,7 +201,7 @@ export interface QueryBatchTime {
   /** Start of the range: `now-7d`, `now-30m`, or ISO 8601. */
   from: string;
 }
-/** Dashboard variables by name, as `{name: {values: [...], all?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value, and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
+/** Dashboard variables by name, as `{name: {values: [...], all?: true, isNull?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value (`isNull` binds NULL), and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
 export type QueryBatchQueryVariablesMap = { [key: string]: unknown | undefined };
 /** * `event` - Event * `person` - Person * `cohort` - Cohort */
 export type QueryBatchPropertyTypeEnum = "event" | "person" | "cohort";
@@ -162,7 +224,7 @@ export interface QueryBatchQuery {
   target: QueryBatchTarget;
   /** The panel's time range. Relative expressions keep the cache key the same across reloads. Left out, a query node runs over its own saved range, SQL has no date filter, and PromQL or LogQL covers the last hour. */
   time?: QueryBatchTime | null | undefined;
-  /** Dashboard variables by name, as `{name: {values: [...], all?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value, and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
+  /** Dashboard variables by name, as `{name: {values: [...], all?: true, isNull?: true}}`. PromQL fills in `$name`, SQL reads `{variables.name}` as a value (`isNull` binds NULL), and a query node sets each SQL variable it declares with that `code_name`. Entries keyed by SQL variable ID, as `/query` takes in `variables_override`, pass through as they are. */
   variables?: QueryBatchQueryVariablesMap | null | undefined;
   /** For insight targets that have an interval: minute, hour, day, week, month, quarter or year. For promql and logql targets, the smallest step, as a duration such as 1m or 5m. */
   interval?: string | undefined;
@@ -204,10 +266,54 @@ export interface DashboardV2BoardsRestoreCreateRequest {
   project_id: string;
   /** The `uid` of the board. */
   uid: string;
-  /** The saved version whose document to restore. */
-  version: number;
+  /** The `id` of the history entry whose document to restore. */
+  version_id: string;
+  /** The entry's `version` when you read it. An open entry takes in later saves, so when it has moved on, nothing is restored and the response is a 409. Leave it out to restore the entry as it is now. */
+  version?: number | undefined;
   /** The `version` this restore is based on. A board at another version answers 409. */
   base_version?: number | undefined;
+}
+/** The document's `tags` when it was last saved. */
+export type BoardRestoreResponseTagsList = Array<string>;
+/** The whole board document, upgraded to the current schema version. */
+export type BoardRestoreResponseSpecMap = { [key: string]: unknown | undefined };
+/** Titles of tiles left out because they show a product you can't access or are over today's size limit for one tile. Everything else was restored. */
+export type BoardRestoreResponseSkippedTilesList = Array<string>;
+export interface BoardRestoreResponse {
+  /** The kind of document stored on this board. * `dashboard` - Dashboard * `chart` - Chart */
+  kind: BoardKindEnum;
+  /** How the board was created. Empty for older boards. */
+  created_via: string;
+  /** The board's row id. Object access rules on the `board` resource use it. */
+  id: string;
+  /** Identifier of the board in URLs. Unique among the project's live boards. */
+  uid: string;
+  /** The document's `title` when it was last saved. */
+  title: string;
+  /** The document's `tags` when it was last saved. */
+  tags: BoardRestoreResponseTagsList;
+  /** Counts saves: starts at 1, and each save adds 1. Send it as `base_version` to refuse a save over a newer one. Not the document's schema version, which is `spec.version`. */
+  version: number;
+  /** `native` boards are saved through this API. Other boards are read-only here. * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
+  managed_by: BoardManagedByEnum;
+  /** The template the board was made from, or null. */
+  template_id: string | null;
+  /** The version of `template_id` the board was made from, or null. */
+  template_version: number | null;
+  /** When the board was first saved. */
+  created_at: string;
+  /** ID of the user who created the board. */
+  created_by_id: number | null;
+  /** When the board was last saved. */
+  last_modified_at: string;
+  /** ID of the user who last saved the board. */
+  last_modified_by_id: number | null;
+  /** The effective access level the user has for this object */
+  user_access_level: string | null;
+  /** The whole board document, upgraded to the current schema version. */
+  spec: BoardRestoreResponseSpecMap;
+  /** Titles of tiles left out because they show a product you can't access or are over today's size limit for one tile. Everything else was restored. */
+  skipped_tiles: BoardRestoreResponseSkippedTilesList;
 }
 export interface DashboardV2BoardsUndeleteCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -215,19 +321,103 @@ export interface DashboardV2BoardsUndeleteCreateRequest {
   /** The `uid` of the board. */
   uid: string;
 }
+export interface DashboardV2BoardsVersionsDestroyRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+  version_id: string;
+}
+export interface DashboardV2BoardsVersionsDestroyResponse {}
+export interface DashboardV2ChartsDestroyRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+}
+export interface DashboardV2ChartsDestroyResponse {}
+export interface DashboardV2ChartsRestoreCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+  /** The `id` of the history entry whose document to restore. */
+  version_id: string;
+  /** The entry's `version` when you read it. An open entry takes in later saves, so when it has moved on, nothing is restored and the response is a 409. Leave it out to restore the entry as it is now. */
+  version?: number | undefined;
+  /** The `version` this restore is based on. A board at another version answers 409. */
+  base_version?: number | undefined;
+}
+export interface DashboardV2ChartsUndeleteCreateRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+}
+export interface DashboardV2ChartsVersionsDestroyRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+  version_id: string;
+}
+export interface DashboardV2ChartsVersionsDestroyResponse {}
 export interface GetDashboardV2BoardRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** The `uid` of the board. */
   uid: string;
 }
+export interface GetDashboardV2BoardsVersionRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+  version_id: string;
+}
+export interface BoardVersionDetail {
+  /** The history entry's id, as listed in the history. */
+  id: string;
+  /** The entry's `version` as of this document. Send it to `restore`. */
+  version: number;
+  /** The board's document at this version, upgraded to the current schema. */
+  spec: unknown;
+}
+export interface GetDashboardV2ChartRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+}
+export interface GetDashboardV2ChartsVersionRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+  version_id: string;
+}
+export type ListDashboardV2BoardsRequestOrder =
+  | "-last_modified_at"
+  | "last_modified_at"
+  | "-last_viewed_at"
+  | "last_viewed_at"
+  | "title"
+  | "-title";
 export interface ListDashboardV2BoardsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** Only boards created by these users: comma-separated user UUIDs. */
+  created_by?: string | undefined;
   /** Number of results to return per page. */
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
+  /** How to order the boards. A leading `-` puts the latest first. * `-last_modified_at` - Last saved, newest first * `last_modified_at` - Last saved, oldest first * `-last_viewed_at` - Last viewed by me, newest first * `last_viewed_at` - Last viewed by me, oldest first * `title` - Name, A to Z * `-title` - Name, Z to A */
+  order?: ListDashboardV2BoardsRequestOrder | (string & {}) | undefined;
+  /** Only boards whose title contains this text. */
+  search?: string | undefined;
+  /** Only boards with at least one of these tags: comma-separated tag names. */
+  tags?: string | undefined;
 }
 /** The document's `tags` when it was last saved. */
 export type BoardListItemTagsList = Array<string>;
@@ -261,7 +451,11 @@ export interface UserBasic {
   role_at_organization?: UserBasicRoleAtOrganization | null | undefined;
 }
 export interface BoardListItem {
-  /** The board's row id. Object access rules on the `dashboard` resource use it. */
+  /** The kind of document stored on this board. * `dashboard` - Dashboard * `chart` - Chart */
+  kind: BoardKindEnum;
+  /** How the board was created. Empty for older boards. */
+  created_via: string;
+  /** The board's row id. Object access rules on the `board` resource use it. */
   id: string;
   /** Identifier of the board in URLs. Unique among the project's live boards. */
   uid: string;
@@ -269,8 +463,6 @@ export interface BoardListItem {
   title: string;
   /** The document's `tags` when it was last saved. */
   tags: BoardListItemTagsList;
-  /** The document's `folder`: folder titles separated by `/`. Empty for the top level. */
-  folder: string;
   /** Counts saves: starts at 1, and each save adds 1. Send it as `base_version` to refuse a save over a newer one. Not the document's schema version, which is `spec.version`. */
   version: number;
   /** `native` boards are saved through this API. Other boards are read-only here. * `native` - Native * `builtin` - Built-in * `iac` - Infrastructure as code */
@@ -287,6 +479,8 @@ export interface BoardListItem {
   last_modified_at: string;
   /** ID of the user who last saved the board. */
   last_modified_by_id: number | null;
+  /** The effective access level the user has for this object */
+  user_access_level: string | null;
   /** The user who created the board, or null. */
   created_by: UserBasic | null;
   /** When the requesting user last opened the board, or null if never. */
@@ -304,20 +498,44 @@ export interface ListDashboardV2BoardsVersionsRequest {
   project_id: string;
   /** The `uid` of the board. */
   uid: string;
+  /** List entries older than this `version`, for the next page. Overrides `offset`. */
+  before_version?: number | undefined;
   /** Number of results to return per page. */
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
 }
+/** * `added` - Added * `removed` - Removed * `moved` - Moved * `changed` - Changed */
+export type BoardVersionChangeKindEnum = "added" | "removed" | "moved" | "changed";
+export interface BoardVersionChange {
+  /** What kind of change this is, or null when it is none of these. * `added` - Added * `removed` - Removed * `moved` - Moved * `changed` - Changed */
+  kind: BoardVersionChangeKindEnum | null;
+  /** The change as a sentence. */
+  text: string;
+}
+/** What the session changed, one sentence per change, oldest first. */
+export type BoardVersionChangesList = Array<BoardVersionChange>;
 export interface BoardVersion {
-  /** The board's `version` after this save. */
+  /** Identifies this entry for previews and restores. Unlike `version`, it never changes. */
+  id: string;
+  /** The board's `version` after this entry's last save. */
   version: number;
-  /** A note on what the save changed. Often empty. */
-  message: string;
-  /** When this version was saved. */
+  /** What the session changed, one sentence per change, oldest first. */
+  changes: BoardVersionChangesList;
+  /** When the session's first save happened. */
   created_at: string;
+  /** When the session's last save happened. */
+  saved_at: string;
+  /** For a restore, when the version it brought back was saved. Null otherwise. */
+  restored_from: string | null;
   /** ID of the user who saved this version. */
   created_by_id: number | null;
+  /** Where the saves came from: `app` for the PostHog app, a client such as `mcp` or an OAuth app's name, or `api` when the client is unknown. */
+  client: string;
+  /** The user who saved this version, or null. */
+  created_by: UserBasic | null;
+  /** Seconds until this entry stops taking in its author's next saves, by the server's clock. Null once it has, or for a restore. */
+  session_seconds_left: number | null;
 }
 export type PaginatedBoardVersionListResultsList = Array<BoardVersion>;
 export interface PaginatedBoardVersionList {
@@ -326,21 +544,66 @@ export interface PaginatedBoardVersionList {
   previous?: string | null | undefined;
   results: PaginatedBoardVersionListResultsList;
 }
-/** The board document, at most 1000000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Tiles are not checked, so a broken tile shows as an error tile, and unknown fields are kept. */
+export type ListDashboardV2ChartsRequestOrder =
+  | "-last_modified_at"
+  | "last_modified_at"
+  | "-last_viewed_at"
+  | "last_viewed_at"
+  | "title"
+  | "-title";
+export interface ListDashboardV2ChartsRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Only boards created by these users: comma-separated user UUIDs. */
+  created_by?: string | undefined;
+  /** Number of results to return per page. */
+  limit?: number | undefined;
+  /** The initial index from which to return the results. */
+  offset?: number | undefined;
+  /** How to order the boards. A leading `-` puts the latest first. * `-last_modified_at` - Last saved, newest first * `last_modified_at` - Last saved, oldest first * `-last_viewed_at` - Last viewed by me, newest first * `last_viewed_at` - Last viewed by me, oldest first * `title` - Name, A to Z * `-title` - Name, Z to A */
+  order?: ListDashboardV2ChartsRequestOrder | (string & {}) | undefined;
+  /** Only boards whose title contains this text. */
+  search?: string | undefined;
+  /** Only boards with at least one of these tags: comma-separated tag names. */
+  tags?: string | undefined;
+}
+export interface ListDashboardV2ChartsVersionsRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+  /** List entries older than this `version`, for the next page. Overrides `offset`. */
+  before_version?: number | undefined;
+  /** Number of results to return per page. */
+  limit?: number | undefined;
+  /** The initial index from which to return the results. */
+  offset?: number | undefined;
+}
+/** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
 export type UpdateDashboardV2BoardRequestSpecMap = { [key: string]: unknown | undefined };
 export interface UpdateDashboardV2BoardRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   /** The `uid` of the board. */
   uid: string;
-  /** The board document, at most 1000000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Tiles are not checked, so a broken tile shows as an error tile, and unknown fields are kept. */
+  /** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
   spec: UpdateDashboardV2BoardRequestSpecMap;
-  /** A note on what changed, kept in the history. */
-  message?: string | undefined;
   /** The `version` this save is based on. When the board is at another version, nothing is saved and the response is a 409. Leave it out to save over any version. */
   base_version?: number | undefined;
 }
-export type CreateDashboardV2BoardError = BadRequest | NotFound | PosthogOpError;
+/** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
+export type UpdateDashboardV2ChartRequestSpecMap = { [key: string]: unknown | undefined };
+export interface UpdateDashboardV2ChartRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** The `uid` of the board. */
+  uid: string;
+  /** The board document, at most 512000 bytes. `version` is its schema version, currently 2. It is upgraded to the current schema version before it is saved. Use boards for dashboards (kind optional) and charts for standalone charts (kind `chart`, a stable `id` and one inline `panel`). */
+  spec: UpdateDashboardV2ChartRequestSpecMap;
+  /** The `version` this save is based on. When the board is at another version, nothing is saved and the response is a 409. Leave it out to save over any version. */
+  base_version?: number | undefined;
+}
+export type CreateDashboardV2BoardError = BadRequest | Forbidden | NotFound | PosthogOpError;
 /** Save a document as a new board at version 1. */
 export const createDashboardV2Board: API.OperationMethod<
   CreateDashboardV2BoardRequest,
@@ -348,14 +611,78 @@ export const createDashboardV2Board: API.OperationMethod<
   CreateDashboardV2BoardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<CreateDashboardV2BoardRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
-  errors: [BadRequest, NotFound],
+  input: __S(176, __c22, 0) as any as S.Schema<CreateDashboardV2BoardRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDashboardV2Board",
+}));
+
+export type CreateDashboardV2BoardsDiscardSessionError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | PosthogOpError;
+/** Undo your open editing session: put the board back as it was before it, and remove its history entry. */
+export const createDashboardV2BoardsDiscardSession: API.OperationMethod<
+  CreateDashboardV2BoardsDiscardSessionRequest,
+  BoardDetail,
+  CreateDashboardV2BoardsDiscardSessionError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c26, 0) as any as S.Schema<CreateDashboardV2BoardsDiscardSessionRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDashboardV2BoardsDiscardSession",
+}));
+
+export type CreateDashboardV2ChartError = BadRequest | Forbidden | NotFound | PosthogOpError;
+/** Save a standalone chart. Set `spec.kind` to `chart` and supply a unique `spec.id` and one inline `spec.panel`. */
+export const createDashboardV2Chart: API.OperationMethod<
+  CreateDashboardV2ChartRequest,
+  BoardDetail,
+  CreateDashboardV2ChartError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(216, __c27, 0) as any as S.Schema<CreateDashboardV2ChartRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDashboardV2Chart",
+}));
+
+export type CreateDashboardV2ChartsDiscardSessionError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | PosthogOpError;
+/** Undo your open editing session: put the board back as it was before it, and remove its history entry. */
+export const createDashboardV2ChartsDiscardSession: API.OperationMethod<
+  CreateDashboardV2ChartsDiscardSessionRequest,
+  BoardDetail,
+  CreateDashboardV2ChartsDiscardSessionError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c28, 0) as any as S.Schema<CreateDashboardV2ChartsDiscardSessionRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateDashboardV2ChartsDiscardSession",
 }));
 
 export type CreateDashboardV2QueryBatchError = PosthogOpError;
@@ -366,8 +693,8 @@ export const createDashboardV2QueryBatch: API.OperationMethod<
   CreateDashboardV2QueryBatchError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(54, __c6, 6) as any as S.Schema<CreateDashboardV2QueryBatchRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<CreateDashboardV2QueryBatchResponse>,
+  input: __S(238, __c29, 6) as any as S.Schema<CreateDashboardV2QueryBatchRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<CreateDashboardV2QueryBatchResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -384,8 +711,8 @@ export const dashboardV2BoardsDestroy: API.OperationMethod<
   DashboardV2BoardsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<DashboardV2BoardsDestroyRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<DashboardV2BoardsDestroyResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DashboardV2BoardsDestroyRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DashboardV2BoardsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -394,17 +721,22 @@ export const dashboardV2BoardsDestroy: API.OperationMethod<
   span: "DashboardV2BoardsDestroy",
 }));
 
-export type DashboardV2BoardsRestoreCreateError = Forbidden | NotFound | Conflict | PosthogOpError;
-/** Save an earlier version's document as the board's next version. History is never rewritten. */
+export type DashboardV2BoardsRestoreCreateError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | PosthogOpError;
+/** Save an earlier version's document as the board's next version. The entries saved since stay in the history. Tiles showing a product you can't access, or over today's size limit for one tile, are left out, and `skipped_tiles` names them. */
 export const dashboardV2BoardsRestoreCreate: API.OperationMethod<
   DashboardV2BoardsRestoreCreateRequest,
-  BoardDetail,
+  BoardRestoreResponse,
   DashboardV2BoardsRestoreCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<DashboardV2BoardsRestoreCreateRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
-  errors: [Forbidden, NotFound, Conflict],
+  input: __S(0, __c0, 0) as any as S.Schema<DashboardV2BoardsRestoreCreateRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<BoardRestoreResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
@@ -420,14 +752,117 @@ export const dashboardV2BoardsUndeleteCreate: API.OperationMethod<
   DashboardV2BoardsUndeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c10, 0) as any as S.Schema<DashboardV2BoardsUndeleteCreateRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
+  input: __S(16, __c2, 0) as any as S.Schema<DashboardV2BoardsUndeleteCreateRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
   errors: [NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DashboardV2BoardsUndeleteCreate",
+}));
+
+export type DashboardV2BoardsVersionsDestroyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | PosthogOpError;
+/** Permanently delete one entry from the board's history. Only the board's creator can, and never the newest entry. */
+export const dashboardV2BoardsVersionsDestroy: API.OperationMethod<
+  DashboardV2BoardsVersionsDestroyRequest,
+  DashboardV2BoardsVersionsDestroyResponse,
+  DashboardV2BoardsVersionsDestroyError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<DashboardV2BoardsVersionsDestroyRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DashboardV2BoardsVersionsDestroyResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DashboardV2BoardsVersionsDestroy",
+}));
+
+export type DashboardV2ChartsDestroyError = Forbidden | NotFound | PosthogOpError;
+/** Delete a standalone chart. Use `undelete` to bring it back. */
+export const dashboardV2ChartsDestroy: API.OperationMethod<
+  DashboardV2ChartsDestroyRequest,
+  DashboardV2ChartsDestroyResponse,
+  DashboardV2ChartsDestroyError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<DashboardV2ChartsDestroyRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DashboardV2ChartsDestroyResponse>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DashboardV2ChartsDestroy",
+}));
+
+export type DashboardV2ChartsRestoreCreateError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | PosthogOpError;
+/** Save an earlier chart document as the next version. */
+export const dashboardV2ChartsRestoreCreate: API.OperationMethod<
+  DashboardV2ChartsRestoreCreateRequest,
+  BoardRestoreResponse,
+  DashboardV2ChartsRestoreCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<DashboardV2ChartsRestoreCreateRequest>,
+  output: __S(8, __c1, 0) as any as S.Schema<BoardRestoreResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DashboardV2ChartsRestoreCreate",
+}));
+
+export type DashboardV2ChartsUndeleteCreateError = NotFound | Conflict | PosthogOpError;
+/** Bring back a deleted chart with its history. */
+export const dashboardV2ChartsUndeleteCreate: API.OperationMethod<
+  DashboardV2ChartsUndeleteCreateRequest,
+  BoardDetail,
+  DashboardV2ChartsUndeleteCreateError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c6, 0) as any as S.Schema<DashboardV2ChartsUndeleteCreateRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  errors: [NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DashboardV2ChartsUndeleteCreate",
+}));
+
+export type DashboardV2ChartsVersionsDestroyError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | PosthogOpError;
+/** Permanently delete one entry from the board's history. Only the board's creator can, and never the newest entry. */
+export const dashboardV2ChartsVersionsDestroy: API.OperationMethod<
+  DashboardV2ChartsVersionsDestroyRequest,
+  DashboardV2ChartsVersionsDestroyResponse,
+  DashboardV2ChartsVersionsDestroyError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<DashboardV2ChartsVersionsDestroyRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DashboardV2ChartsVersionsDestroyResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DashboardV2ChartsVersionsDestroy",
 }));
 
 export type GetDashboardV2BoardError = NotFound | PosthogOpError;
@@ -438,8 +873,8 @@ export const getDashboardV2Board: API.OperationMethod<
   GetDashboardV2BoardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<GetDashboardV2BoardRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
+  input: __S(64, __c8, 0) as any as S.Schema<GetDashboardV2BoardRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -448,16 +883,70 @@ export const getDashboardV2Board: API.OperationMethod<
   span: "GetDashboardV2Board",
 }));
 
+export type GetDashboardV2BoardsVersionError = Forbidden | NotFound | PosthogOpError;
+/** Get the board's document at one entry in its history, to preview it before a restore. */
+export const getDashboardV2BoardsVersion: API.OperationMethod<
+  GetDashboardV2BoardsVersionRequest,
+  BoardVersionDetail,
+  GetDashboardV2BoardsVersionError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<GetDashboardV2BoardsVersionRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<BoardVersionDetail>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDashboardV2BoardsVersion",
+}));
+
+export type GetDashboardV2ChartError = NotFound | PosthogOpError;
+/** Get a standalone chart with its document. */
+export const getDashboardV2Chart: API.OperationMethod<
+  GetDashboardV2ChartRequest,
+  BoardDetail,
+  GetDashboardV2ChartError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c11, 0) as any as S.Schema<GetDashboardV2ChartRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDashboardV2Chart",
+}));
+
+export type GetDashboardV2ChartsVersionError = Forbidden | NotFound | PosthogOpError;
+/** Get the board's document at one entry in its history, to preview it before a restore. */
+export const getDashboardV2ChartsVersion: API.OperationMethod<
+  GetDashboardV2ChartsVersionRequest,
+  BoardVersionDetail,
+  GetDashboardV2ChartsVersionError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c12, 0) as any as S.Schema<GetDashboardV2ChartsVersionRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<BoardVersionDetail>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDashboardV2ChartsVersion",
+}));
+
 export type ListDashboardV2BoardsError = NotFound | PosthogOpError;
-/** List the project's boards, the most recently saved first. Rows leave out the document. */
+/** List the project's boards, filtered and ordered as asked, the ones you viewed most recently first by default. Rows leave out the document. */
 export const listDashboardV2Boards: API.OperationMethod<
   ListDashboardV2BoardsRequest,
   PaginatedBoardListItemList,
   ListDashboardV2BoardsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListDashboardV2BoardsRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<PaginatedBoardListItemList>,
+  input: __S(104, __c13, 0) as any as S.Schema<ListDashboardV2BoardsRequest>,
+  output: __S(122, __c15, 2) as any as S.Schema<PaginatedBoardListItemList>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -466,22 +955,58 @@ export const listDashboardV2Boards: API.OperationMethod<
   span: "ListDashboardV2Boards",
 }));
 
-export type ListDashboardV2BoardsVersionsError = NotFound | PosthogOpError;
-/** List a board's saved versions, newest first. Every save adds one, and the 50 newest are kept. */
+export type ListDashboardV2BoardsVersionsError = Forbidden | NotFound | PosthogOpError;
+/** List a board's history, newest first. Saves by one person and client a few minutes apart share an entry. The newest 100 entries are kept, and of older ones the last of each day for 90 days. */
 export const listDashboardV2BoardsVersions: API.OperationMethod<
   ListDashboardV2BoardsVersionsRequest,
   PaginatedBoardVersionList,
   ListDashboardV2BoardsVersionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<ListDashboardV2BoardsVersionsRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<PaginatedBoardVersionList>,
-  errors: [NotFound],
+  input: __S(128, __c16, 0) as any as S.Schema<ListDashboardV2BoardsVersionsRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<PaginatedBoardVersionList>,
+  errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListDashboardV2BoardsVersions",
+}));
+
+export type ListDashboardV2ChartsError = NotFound | PosthogOpError;
+/** List standalone charts without their documents. Dashboard tiles are excluded. */
+export const listDashboardV2Charts: API.OperationMethod<
+  ListDashboardV2ChartsRequest,
+  PaginatedBoardListItemList,
+  ListDashboardV2ChartsError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c18, 0) as any as S.Schema<ListDashboardV2ChartsRequest>,
+  output: __S(122, __c15, 2) as any as S.Schema<PaginatedBoardListItemList>,
+  errors: [NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDashboardV2Charts",
+}));
+
+export type ListDashboardV2ChartsVersionsError = Forbidden | NotFound | PosthogOpError;
+/** List the chart's saved versions, newest first. */
+export const listDashboardV2ChartsVersions: API.OperationMethod<
+  ListDashboardV2ChartsVersionsRequest,
+  PaginatedBoardVersionList,
+  ListDashboardV2ChartsVersionsError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(152, __c19, 0) as any as S.Schema<ListDashboardV2ChartsVersionsRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<PaginatedBoardVersionList>,
+  errors: [Forbidden, NotFound],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDashboardV2ChartsVersions",
 }));
 
 export type UpdateDashboardV2BoardError =
@@ -497,14 +1022,37 @@ export const updateDashboardV2Board: API.OperationMethod<
   UpdateDashboardV2BoardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<UpdateDashboardV2BoardRequest>,
-  output: __S(40, __c5, 0) as any as S.Schema<BoardDetail>,
+  input: __S(160, __c20, 0) as any as S.Schema<UpdateDashboardV2BoardRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateDashboardV2Board",
+}));
+
+export type UpdateDashboardV2ChartError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | PosthogOpError;
+/** Replace the chart document, keeping its `kind` and `id`. */
+export const updateDashboardV2Chart: API.OperationMethod<
+  UpdateDashboardV2ChartRequest,
+  BoardDetail,
+  UpdateDashboardV2ChartError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(168, __c21, 0) as any as S.Schema<UpdateDashboardV2ChartRequest>,
+  output: __S(184, __c23, 0) as any as S.Schema<BoardDetail>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdateDashboardV2Chart",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -514,8 +1062,247 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          version_id: S.String,
+          version: S.optional(S.Number),
+          base_version: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/restore/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DashboardV2BoardsRestoreCreateRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          created_via: S.String,
+          id: S.String,
+          uid: S.String,
+          title: S.String,
+          tags: __S(200, __c25, 0),
+          version: S.Number,
+          managed_by: S.String,
+          template_id: S.NullOr(S.String),
+          template_version: S.NullOr(S.Number),
+          created_at: S.String,
+          created_by_id: S.NullOr(S.Number),
+          last_modified_at: S.String,
+          last_modified_by_id: S.NullOr(S.Number),
+          user_access_level: S.NullOr(S.String),
+          spec: __S(192, __c24, 0),
+          skipped_tiles: __S(200, __c25, 0),
+        }),
+      ).annotate({ identifier: "BoardRestoreResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/undelete/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DashboardV2BoardsUndeleteCreateRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          version_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/versions/{version_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DashboardV2BoardsVersionsDestroyRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/{uid}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DashboardV2ChartsDestroyRequest" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          version_id: S.String,
+          version: S.optional(S.Number),
+          base_version: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/{uid}/restore/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DashboardV2ChartsRestoreCreateRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/{uid}/undelete/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DashboardV2ChartsUndeleteCreateRequest" });
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          version_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/{uid}/versions/{version_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DashboardV2ChartsVersionsDestroyRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDashboardV2BoardRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          version_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/versions/{version_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDashboardV2BoardsVersionRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          version: S.Number,
+          spec: S.Unknown,
+        }),
+      ).annotate({ identifier: "BoardVersionDetail" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/{uid}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDashboardV2ChartRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          version_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/{uid}/versions/{version_id}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetDashboardV2ChartsVersionRequest" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          created_by: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          tags: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -524,7 +1311,11 @@ function __c0(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListDashboardV2BoardsRequest" });
-    case 1:
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
@@ -535,18 +1326,23 @@ function __c0(j: number): any {
           last_name: S.optional(S.String),
           email: S.String,
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.NullOr(__S(32, __c4, 0)),
+          hedgehog_config: S.NullOr(__S(192, __c24, 0)),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
-    case 2:
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.String,
+          created_via: S.String,
           id: S.String,
           uid: S.String,
           title: S.String,
-          tags: __S(33, __c4, 1),
-          folder: S.String,
+          tags: __S(200, __c25, 0),
           version: S.Number,
           managed_by: S.String,
           template_id: S.NullOr(S.String),
@@ -555,30 +1351,32 @@ function __c0(j: number): any {
           created_by_id: S.NullOr(S.Number),
           last_modified_at: S.String,
           last_modified_by_id: S.NullOr(S.Number),
-          created_by: S.NullOr(__S(1, __c0, 1)),
+          user_access_level: S.NullOr(S.String),
+          created_by: S.NullOr(__S(112, __c14, 0)),
           last_viewed_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BoardListItem" });
-    case 3:
-      return S.Array(__S(2, __c0, 2));
-    case 4:
+    case 1:
+      return S.Array(__S(120, __c15, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(3, __c0, 3),
+          results: __S(121, __c15, 1),
         }),
       ).annotate({ identifier: "PaginatedBoardListItemList" });
   }
 }
-function __c1(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           uid: S.String.pipe(T.Label()),
+          before_version: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -589,37 +1387,97 @@ function __c1(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListDashboardV2BoardsVersionsRequest" });
-    case 1:
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.NullOr(S.String),
+          text: S.String,
+        }),
+      ).annotate({ identifier: "BoardVersionChange" });
+    case 1:
+      return S.Array(__S(136, __c17, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
           version: S.Number,
-          message: S.String,
+          changes: __S(137, __c17, 1),
           created_at: S.String,
+          saved_at: S.String,
+          restored_from: S.NullOr(S.String),
           created_by_id: S.NullOr(S.Number),
+          client: S.String,
+          created_by: S.NullOr(__S(112, __c14, 0)),
+          session_seconds_left: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "BoardVersion" });
-    case 2:
-      return S.Array(__S(9, __c1, 1));
     case 3:
+      return S.Array(__S(138, __c17, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(10, __c1, 2),
+          results: __S(139, __c17, 3),
         }),
       ).annotate({ identifier: "PaginatedBoardVersionList" });
   }
 }
-function __c2(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          created_by: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          order: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          tags: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDashboardV2ChartsRequest" });
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           uid: S.String.pipe(T.Label()),
-          spec: __S(32, __c4, 0),
-          message: S.optional(S.String),
+          before_version: S.optional(S.Number.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/{uid}/versions/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListDashboardV2ChartsVersionsRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          spec: __S(192, __c24, 0),
           base_version: S.optional(S.Number),
         }).pipe(
           T.Http({
@@ -631,13 +1489,34 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateDashboardV2BoardRequest" });
   }
 }
-function __c3(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          spec: __S(32, __c4, 0),
+          uid: S.String.pipe(T.Label()),
+          spec: __S(192, __c24, 0),
+          base_version: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/{uid}/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDashboardV2ChartRequest" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          spec: __S(192, __c24, 0),
+          copy_access_from_dashboard: S.optional(S.Number),
+          copy_access_from_board: S.optional(S.String),
         }).pipe(
           T.Http({
             method: "POST",
@@ -648,24 +1527,17 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CreateDashboardV2BoardRequest" });
   }
 }
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.Unknown);
-    case 1:
-      return S.Array(S.String);
-  }
-}
-function __c5(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          kind: S.String,
+          created_via: S.String,
           id: S.String,
           uid: S.String,
           title: S.String,
-          tags: __S(33, __c4, 1),
-          folder: S.String,
+          tags: __S(200, __c25, 0),
           version: S.Number,
           managed_by: S.String,
           template_id: S.NullOr(S.String),
@@ -674,12 +1546,80 @@ function __c5(j: number): any {
           created_by_id: S.NullOr(S.Number),
           last_modified_at: S.String,
           last_modified_by_id: S.NullOr(S.Number),
-          spec: __S(32, __c4, 0),
+          user_access_level: S.NullOr(S.String),
+          spec: __S(192, __c24, 0),
         }),
       ).annotate({ identifier: "BoardDetail" });
   }
 }
-function __c6(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          base_version: S.Number,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/discard_session/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDashboardV2BoardsDiscardSessionRequest" });
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          spec: __S(192, __c24, 0),
+          copy_access_from_dashboard: S.optional(S.Number),
+          copy_access_from_board: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDashboardV2ChartRequest" });
+  }
+}
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          uid: S.String.pipe(T.Label()),
+          base_version: S.Number,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/dashboard_v2/charts/{uid}/discard_session/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateDashboardV2ChartsDiscardSessionRequest" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -705,32 +1645,32 @@ function __c6(j: number): any {
           key: S.String,
           type: S.String,
           operator: S.String,
-          value: S.optional(__S(33, __c4, 1)),
+          value: S.optional(__S(200, __c25, 0)),
         }),
       ).annotate({ identifier: "QueryBatchProperty" });
     case 3:
-      return S.Array(__S(50, __c6, 2));
+      return S.Array(__S(234, __c29, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          target: __S(48, __c6, 0),
-          time: S.optional(S.NullOr(__S(49, __c6, 1))),
-          variables: S.optional(S.NullOr(__S(32, __c4, 0))),
+          target: __S(232, __c29, 0),
+          time: S.optional(S.NullOr(__S(233, __c29, 1))),
+          variables: S.optional(S.NullOr(__S(192, __c24, 0))),
           interval: S.optional(S.String),
           maxDataPoints: S.optional(S.Number),
           swr: S.optional(S.Boolean),
           cacheOnly: S.optional(S.Boolean),
           tile: S.optional(S.String),
-          properties: S.optional(__S(51, __c6, 3)),
+          properties: S.optional(__S(235, __c29, 3)),
         }),
       ).annotate({ identifier: "QueryBatchQuery" });
     case 5:
-      return S.Array(__S(52, __c6, 4));
+      return S.Array(__S(236, __c29, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          queries: __S(53, __c6, 5),
+          queries: __S(237, __c29, 5),
           format: S.optional(S.String),
           dashboard: S.optional(S.NullOr(S.Number)),
         }).pipe(
@@ -743,7 +1683,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateDashboardV2QueryBatchRequest" });
   }
 }
-function __c7(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -751,7 +1691,7 @@ function __c7(j: number): any {
       });
   }
 }
-function __c8(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -766,59 +1706,6 @@ function __c8(j: number): any {
           }),
         ),
       ).annotate({ identifier: "DashboardV2BoardsDestroyRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          uid: S.String.pipe(T.Label()),
-          version: S.Number,
-          base_version: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/restore/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DashboardV2BoardsRestoreCreateRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          uid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/undelete/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "DashboardV2BoardsUndeleteCreateRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          uid: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/dashboard_v2/boards/{uid}/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetDashboardV2BoardRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

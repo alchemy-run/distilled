@@ -1,3 +1,36 @@
+/**
+ * Generic REST protocol factory for simple bearer/header-auth JSON APIs
+ * (Neon, Fly.io, PlanetScale, Supabase, Turso, ...).
+ *
+ * `restProtocol(options)` builds a core protocol (core/protocol):
+ *
+ *   request:  credentials resolved from the CALLING fiber's context on every
+ *             request, auth headers + base URL from the provider's
+ *             options, request built by `buildRequest` from
+ *             `core/protocol-http` (deep-unwrapping any `Redacted` input
+ *             values first)
+ *
+ *   response: 2xx JSON -> optional `transformResponse` -> recursive wire->TS
+ *             key mapping (`mapKeys`) -> in strict mode, a schema check
+ *             failing with the provider's `parseError` (see
+ *             `core/response-validation`) -> `Redacted` wrapping of members
+ *             marked with {@link SensitiveValue}; non-2xx -> typed error:
+ *             the provider's `classifyError`, then a class the operation
+ *             or its service declares (by its matchers, `matchTypedError`,
+ *             or by status for one of core's status classes), then an
+ *             `InternalServerError` for any other 5xx, then the provider's
+ *             `unknownError` fallback
+ *             -- with `retryAfter` durations stamped from the standard hint
+ *             headers on retryable statuses.
+ *
+ *   stream:   an `API.makeStreaming` operation with a `framing` config
+ *             ({@link StreamFraming}) emits each frame of the body as it
+ *             arrives, decoded as one element of the output's `items`.
+ *
+ * Anything provider-specific (envelope quirks, bespoke error codes) belongs
+ * in the provider package -- via these options or a hand-written protocol.
+ */
+
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
@@ -35,45 +68,13 @@ import type {
   DeclaredErrorClass,
   Protocol,
 } from "./protocol.ts";
+import { withResponseStatus } from "./response-status.ts";
 import { checkResponse, withholdActual } from "./response-validation.ts";
 import { parseRetryAfterForStatus } from "./retry-after.ts";
 import * as Lite from "./schema-lite-impl.ts";
 import { SdkError } from "./sdk-error.ts";
 import * as Send from "./send.ts";
 import { holdsSensitive, sensitiveValueSymbol, wrapSensitive } from "./sensitive.ts";
-/**
- * Generic REST protocol factory for simple bearer/header-auth JSON APIs
- * (Neon, Fly.io, PlanetScale, Supabase, Turso, ...).
- *
- * `restProtocol(options)` builds a core protocol (core/protocol):
- *
- *   request:  credentials resolved from the CALLING fiber's context on every
- *             request, auth headers + base URL from the provider's
- *             options, request built by `buildRequest` from
- *             `core/protocol-http` (deep-unwrapping any `Redacted` input
- *             values first)
- *
- *   response: 2xx JSON -> optional `transformResponse` -> recursive wire->TS
- *             key mapping (`mapKeys`) -> in strict mode, a schema check
- *             failing with the provider's `parseError` (see
- *             `core/response-validation`) -> `Redacted` wrapping of members
- *             marked with {@link SensitiveValue}; non-2xx -> typed error:
- *             the provider's `classifyError`, then a class the operation
- *             or its service declares (by its matchers, `matchTypedError`,
- *             or by status for one of core's status classes), then an
- *             `InternalServerError` for any other 5xx, then the provider's
- *             `unknownError` fallback
- *             -- with `retryAfter` durations stamped from the standard hint
- *             headers on retryable statuses.
- *
- *   stream:   an `API.makeStreaming` operation with a `framing` config
- *             ({@link StreamFraming}) emits each frame of the body as it
- *             arrives, decoded as one element of the output's `items`; a
- *             plain call collects them.
- *
- * Anything provider-specific (envelope quirks, bespoke error codes) belongs
- * in the provider package -- via these options or a hand-written protocol.
- */
 import { httpSymbol, makeAnnotation, type HttpTrait } from "./trait.ts";
 import type { UnknownErrorProps } from "./unknown-error.ts";
 
@@ -86,8 +87,7 @@ export { sensitiveValueSymbol };
  * Marks a string member, map value or list element as sensitive (mirrors
  * `smithy.api#sensitive`). The REST protocol wraps decoded values in
  * `Redacted` on the way out (an untyped `S.Unknown` value whole) and
- * accepts `string | Redacted<string>` on the way in (unwrapped before
- * serialization). Takes an ignored argument so generators can inline the
+ * unwraps the `Redacted` values a caller sends (before serialization). Takes an ignored argument so generators can inline the
  * smithy trait value (`T.SensitiveValue({})`).
  */
 export const SensitiveValue = (_value?: unknown) => makeAnnotation(sensitiveValueSymbol, true);
@@ -343,6 +343,13 @@ export interface FramedBody<Failure> {
   readonly item: (json: unknown, text: string) => Effect.Effect<unknown, Failure>;
   /** The SDK's parse error for a frame that is not JSON. */
   readonly invalid: (text: string) => Failure;
+  /**
+   * The SDK's unknown error for a frame that reports a failure mid-stream
+   * (an SSE error event): `json` is its parsed body, `undefined` when it is
+   * not JSON. It carries the response's status and the body's code and
+   * message.
+   */
+  readonly error: (json: unknown, text: string) => Failure;
 }
 
 /** A plain call's framed body, read whole: the output JSON, or not JSON. */
@@ -358,6 +365,8 @@ export interface CollectedBody {
  * with `SdkError`, see `API.cannotStream`).
  */
 export interface StreamFraming {
+  /** The framed body's media type, sent as `Accept` (`text/event-stream`). */
+  readonly mediaType?: string;
   /**
    * A plain call's whole body as `{ items }`, or `undefined` when the
    * response's `Content-Type` is not this framing (decoded as usual).
@@ -491,6 +500,19 @@ const decodePlanFor = (outputAst: AST.AST): DecodePlan => {
   return plan;
 };
 
+const acceptFor = (
+  outputAst: AST.AST,
+  framing: StreamFraming | undefined,
+  stream: boolean,
+): string => {
+  if (framing !== undefined) {
+    if (framing.mediaType === undefined) return "*/*";
+    return stream ? framing.mediaType : `application/json, ${framing.mediaType}`;
+  }
+  const plan = decodePlanFor(outputAst);
+  return plan.binary || plan.binaryMember !== undefined || plan.text ? "*/*" : "application/json";
+};
+
 /**
  * Read a 2xx response of a binary output ({@link BinaryResponse}) as a
  * {@link BinaryStream}: the stream itself for a binary whole output, or the
@@ -542,7 +564,9 @@ export const declaredStatusClass = (
 
 /**
  * The methods of {@link restProtocol}, for either form of `credentials`.
- * For the protocols core builds on them (core/protocol-grpc).
+ * For the protocols core builds on them (core/protocol-grpc). With
+ * `defaultAccept: false`, a request carries only the `Accept` that the
+ * operation or `headers` set (gRPC frames are not JSON).
  */
 export const restProtocolMethods = <
   Credentials,
@@ -562,6 +586,7 @@ export const restProtocolMethods = <
     UnknownError,
     ParseError
   >,
+  { defaultAccept = true }: { readonly defaultAccept?: boolean } = {},
 ): Protocol<
   CredentialsError | RouteError | ClassifiedError | UnknownError | ParseError | RestProtocolError,
   CredentialsRequirements
@@ -600,6 +625,7 @@ export const restProtocolMethods = <
     creds: Credentials,
     input: unknown,
     inputAst: AST.AST,
+    accept: string,
   ): Effect.Effect<HttpClientRequest.HttpClientRequest, RequestError> => {
     const http = getAnn(inputAst, httpSymbol) as HttpTrait | undefined;
     const baseUrl = options.baseUrl(creds, {
@@ -620,6 +646,7 @@ export const restProtocolMethods = <
       mapMemberHeader: options.mapMemberHeader,
       unknownKeyToWire: options.unknownKeyToWire,
       emptyJsonBody: options.emptyJsonBody,
+      accept: defaultAccept ? accept : undefined,
     });
   };
 
@@ -719,8 +746,9 @@ export const restProtocolMethods = <
       };
     }
 
-    // A framed (streamed) body that a plain call collects: its frames are
-    // the output's `items`.
+    // A framed (streamed) body that a plain call collects (an operation
+    // that streams when its input asks, called with that input): its
+    // frames are the output's `items`.
     const collected = framing?.collect(text, headers["content-type"]);
     return collected === undefined
       ? decodeSuccess(context, headers, text, json, nonJson, outputAst)
@@ -785,7 +813,9 @@ export const restProtocolMethods = <
         errorClasses,
         framing,
       );
-      return decoded.ok ? Effect.succeed(decoded.value) : Effect.fail(decoded.error);
+      return decoded.ok
+        ? Effect.succeed(decoded.value)
+        : Effect.fail(withResponseStatus(decoded.error, response.status));
     });
 
   /**
@@ -796,6 +826,7 @@ export const restProtocolMethods = <
   const send = <A>(
     op: Operation,
     input: unknown,
+    accept: string,
     receive: (
       context: Context.Context<any>,
       response: HttpClientResponse.HttpClientResponse,
@@ -805,7 +836,7 @@ export const restProtocolMethods = <
       const context = fiber.context as Context.Context<any>;
       return withCredentials(context, (creds) => {
         const client = Context.get(context, HttpClient.HttpClient);
-        return Effect.flatMap(requestFor(creds, input, op.inputAst), (request) =>
+        return Effect.flatMap(requestFor(creds, input, op.inputAst, accept), (request) =>
           Effect.flatMap(Send.send(context, client, request), (response) =>
             receive(context, response),
           ),
@@ -874,15 +905,32 @@ export const restProtocolMethods = <
                 body: hasSensitiveMember(op.outputAst) ? "[REDACTED]" : text,
                 cause: "Invalid JSON frame",
               }),
+            error: (json, text) => {
+              const env = (json === undefined ? undefined : errorEnvelope(json)) ?? {};
+              return options.unknownError({
+                status: response.status,
+                code: env.code,
+                message: env.message ?? `the stream failed: ${text}`,
+                body: json === undefined ? text : json,
+                headers: response.headers as Record<string, string | undefined>,
+              });
+            },
           });
 
   return {
     // The credentials are resolved on the calling fiber (see
     // RestProtocolOptions.credentials).
-    encode: ({ input, inputAst }: EncodeArgs) =>
+    encode: ({ input, inputAst, config }: EncodeArgs) =>
       Effect.withFiber((fiber) =>
         withCredentials(fiber.context as Context.Context<any>, (creds) =>
-          requestFor(creds, input, inputAst),
+          requestFor(
+            creds,
+            input,
+            inputAst,
+            config.output === undefined
+              ? "application/json"
+              : acceptFor(config.output.ast, config.framing as StreamFraming | undefined, false),
+          ),
         ),
       ),
     decode: ({ response, outputAst, errors, config }: DecodeArgs) =>
@@ -895,12 +943,18 @@ export const restProtocolMethods = <
           config.framing as StreamFraming | undefined,
         ),
       ),
-    call: (op, input) => send(op, input, decodeCall(op)),
+    call: (op, input) =>
+      send(
+        op,
+        input,
+        acceptFor(op.outputAst, op.config.framing as StreamFraming | undefined, false),
+        decodeCall(op),
+      ),
     stream: (op, input) => {
       const framing = op.config.framing as StreamFraming | undefined;
       return framing === undefined
         ? API.cannotStream(op)
-        : framing.stream(send(op, input, openFramed(op)));
+        : framing.stream(send(op, input, acceptFor(op.outputAst, framing, true), openFramed(op)));
     },
   };
 };

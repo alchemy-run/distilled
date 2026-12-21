@@ -41,16 +41,16 @@ export interface CreateOauthAccessTokenRequest {
   /** Your Threads app ID displayed in **App Dashboard** > **App settings** > **Basic** > **Threads App ID**. **Example:** `990602627938098` */
   client_id: string;
   /** Your Threads app secret displayed in **App Dashboard** > **App settings** > **Basic** > **Threads App secret**. **Example:** `a1b2C3D4` */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The authorization code that Threads passed in the `code` parameter when redirecting the user to your `redirect_uri`. **Example:** `AQBx-hBsH3...` */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** Set this value to `authorization_code`. */
   grant_type: string;
   /** The `redirect_uri` value you used in the Authorization Window request. It must match exactly, or the request is rejected. **Example:** https://socialsizzle.herokuapp.com/auth/ */
   redirect_uri: string;
 }
 export interface CreateOauthAccessTokenResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
 }
 export interface CreateReplyManagePendingReplyRequest {
@@ -161,12 +161,12 @@ export interface DeleteMediaResponse {
 }
 export interface GetAccessTokenRequest {
   /** Your Threads app's secret, displayed in the **App Dashboard** > **App settings** > **Basic** > **Threads App secret** field. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Set this to `th_exchange_token`. */
   grant_type: string;
 }
 export interface GetAccessTokenResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
   expires_in?: number | undefined;
 }
@@ -185,7 +185,7 @@ export interface GetContainerResponse {
 }
 export interface GetDebugTokenRequest {
   /** The access token to inspect. */
-  input_token: string | Redacted.Redacted<string>;
+  input_token: Redacted.Redacted<string>;
 }
 /** List of permissions that the user has granted for the app in this access token. */
 export type GetDebugTokenResponseDataScopesList = Array<string>;
@@ -481,7 +481,7 @@ export interface GetRefreshAccessTokenRequest {
   grant_type: string;
 }
 export interface GetRefreshAccessTokenResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   token_type?: string | undefined;
   expires_in?: number | undefined;
 }
@@ -2883,13 +2883,13 @@ function __c30(j: number): any {
           alt_text: S.optional(S.String.pipe(T.Query())),
           link_attachment: S.optional(S.String.pipe(T.Query())),
           quote_post_id: S.optional(S.String.pipe(T.Query())),
-          poll_attachment: S.optional(__S(240, __c30, 0).pipe(T.Query())),
+          poll_attachment: S.optional(__S(240, __c30, 0).pipe(T.Query(), T.QueryParams())),
           auto_publish_text: S.optional(S.Boolean.pipe(T.Query())),
           topic_tag: S.optional(S.String.pipe(T.Query())),
           is_spoiler_media: S.optional(S.Boolean.pipe(T.Query())),
-          text_entities: S.optional(__S(240, __c30, 0).pipe(T.Query())),
-          text_attachment: S.optional(__S(240, __c30, 0).pipe(T.Query())),
-          gif_attachment: S.optional(__S(240, __c30, 0).pipe(T.Query())),
+          text_entities: S.optional(__S(240, __c30, 0).pipe(T.Query(), T.QueryParams())),
+          text_attachment: S.optional(__S(240, __c30, 0).pipe(T.Query(), T.QueryParams())),
+          gif_attachment: S.optional(__S(240, __c30, 0).pipe(T.Query(), T.QueryParams())),
           is_ghost_post: S.optional(S.Boolean.pipe(T.Query())),
           enable_reply_approvals: S.optional(S.Boolean.pipe(T.Query())),
           crossreshare_to_ig: S.optional(S.Boolean.pipe(T.Query())),

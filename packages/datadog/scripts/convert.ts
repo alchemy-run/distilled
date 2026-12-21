@@ -20,6 +20,7 @@
  * (`@distilled.cloud/datadog/unstable/v2`). A note that says the operation is
  * deprecated, or planned for deprecation, is not a preview: it stays stable.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 

@@ -129,6 +129,8 @@ export interface EvaluationSuggestionsAcceptCreateRequest {
   project_id: string;
   /** A UUID string identifying this eval suggestion. */
   id: string;
+  /** For an LLM judge, the judge_key_id from accept_estimate, so accept pins the key the person confirmed. */
+  provider_key_id?: string | null | undefined;
 }
 export interface EvalSuggestionAccept {
   /** The accepted suggestion. */
@@ -157,8 +159,12 @@ export interface EvalSuggestionEstimate {
   window_start: string | null;
   /** End of the recent window accept covers. */
   window_end: string | null;
-  /** Model a judge runs on: the default for the project's active key. Null for Hog checks. */
+  /** Model a judge runs on: the default model of judge_key_name. Null for Hog checks, and when no OpenAI, Anthropic or Gemini key works. */
   judge_model: string | null;
+  /** Id of judge_key_name. Pass it to accept so the judge runs on this key. */
+  judge_key_id: string | null;
+  /** Provider key accept pins: a working key for the provider the judge was drafted on, else the one most of the project's judges use. Null for Hog checks, and when no key works. */
+  judge_key_name: string | null;
   /** units x input tokens one judge run reads x the input price of the model accept uses, in USD. 0 for Hog checks, null when the price or token count is unknown. */
   estimated_cost_usd: number | null;
 }
@@ -179,7 +185,7 @@ export interface GetEvaluationSuggestionsSettingsRequest {
   project_id: string;
 }
 export interface EvalSuggestionSettings {
-  /** Whether the project gets suggestions. While false, the list returns none and the weekly run skips the project. */
+  /** Whether the project gets suggestions. While false, the list returns none and the scheduled run skips the project. */
   enabled: boolean;
 }
 export interface ListEvaluationSuggestionsRequest {
@@ -211,7 +217,7 @@ export interface EvalSuggestionList {
 export interface UpdateEvaluationSuggestionsSettingsPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Whether the project gets suggestions. While false, the list returns none and the weekly run skips the project. */
+  /** Whether the project gets suggestions. While false, the list returns none and the scheduled run skips the project. */
   enabled?: boolean | undefined;
 }
 export type CreateEvaluationSuggestionsDismissError = PosthogOpError;
@@ -444,6 +450,7 @@ function __c2(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          provider_key_id: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -486,6 +493,8 @@ function __c3(j: number): any {
           window_start: S.NullOr(S.String),
           window_end: S.NullOr(S.String),
           judge_model: S.NullOr(S.String),
+          judge_key_id: S.NullOr(S.String),
+          judge_key_name: S.NullOr(S.String),
           estimated_cost_usd: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "EvalSuggestionEstimate" });

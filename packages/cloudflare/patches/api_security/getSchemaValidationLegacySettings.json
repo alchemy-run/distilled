@@ -1,0 +1,14 @@
+{
+  "description": "Align api_gateway#SettingsSchemaValidationGet with distilled cloudflare/api-gateway getSettingSchemaValidation",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#GetSchemaValidationLegacySettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#InvalidObjectIdentifier"
+        }
+      ]
+    }
+  ]
+}

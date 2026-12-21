@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * ForgejoProtocol -- the shared bearer-REST protocol instantiated for Forgejo.
  *
@@ -22,6 +16,13 @@ import {
  * trait is stamped on list operations -- callers advance `page` until an
  * empty page comes back. See `scripts/generate.ts`.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
@@ -60,7 +61,6 @@ export const ForgejoProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `token ${Redacted.value(creds.token)}`,
-    Accept: "application/json",
   }),
   errorEnvelope,
   unknownError: (info) => new UnknownForgejoError(unknownErrorProps(info)),

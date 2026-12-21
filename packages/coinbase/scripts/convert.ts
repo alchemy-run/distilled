@@ -14,14 +14,14 @@
  *  - `statusToErrorClass: {}` reproduces v0's `includeOperationErrors: false`
  *    — Coinbase CDP errors are dispatched globally by errorType / HTTP
  *    status in src/protocol.ts, so no per-op error classes are generated
- *  - no patches yet: finalizeConvert applies Smithy patches from
- *    `patches/` once that directory exists
+ *  - finalizeConvert applies the Smithy patches in `patches/`
  *
  * Coinbase gives each top-level tag an SLO tier (`x-slo-tier: { tier: beta }`
  * or `ga`). An operation whose tag is `beta` is marked `smithy.api#unstable`,
  * so generate writes it to `unstable/cdp` and the rest to the stable `cdp`
  * module.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 import { parse as parseYaml } from "yaml";

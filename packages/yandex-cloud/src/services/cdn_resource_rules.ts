@@ -109,7 +109,13 @@ export interface ResourceOptionsStringsMapOption {
   value?: StringMap | undefined;
 }
 /** RewriteFlag defines flag for the Rewrite option. */
-export type RewriteFlag = "REWRITE_FLAG_UNSPECIFIED" | "LAST" | "BREAK" | "REDIRECT" | "PERMANENT";
+export type RewriteFlag =
+  | "REWRITE_FLAG_UNSPECIFIED"
+  | "LAST"
+  | "BREAK"
+  | "REDIRECT"
+  | "PERMANENT"
+  | (string & {});
 /** An option for changing or redirecting query paths. */
 export interface ResourceOptionsRewriteOption {
   /** True - the option is enabled and its [flag] is applied to the resource. False - the option is disabled and its default value of the [flag] is used for the resource. */
@@ -117,28 +123,33 @@ export interface ResourceOptionsRewriteOption {
   /** Pattern for rewrite. The value must have the following format: `<source path> <destination path>`, where both paths are regular expressions which use at least one group. E.g., `/foo/(.*) /bar/$1`. */
   body?: string | undefined;
   /** Break flag is applied to the option by default. It is not shown in the field. */
-  flag?: RewriteFlag | (string & {}) | undefined;
+  flag?: RewriteFlag | undefined;
 }
 /** SecureKeyURLType defines type of the URL signing. */
 export type SecureKeyURLType =
   | "SECURE_KEY_URL_TYPE_UNSPECIFIED"
   | "ENABLE_IP_SIGNING"
-  | "DISABLE_IP_SIGNING";
+  | "DISABLE_IP_SIGNING"
+  | (string & {});
 export interface ResourceOptionsSecureKeyOption {
   /** True - the option is enabled and its [flag] is applied to the resource. False - the option is disabled and its default value of the [flag] is used for the resource. */
   enabled?: boolean | undefined;
   /** The key for the URL signing. */
   key?: string | undefined;
   /** The type of the URL signing. The URL could be available for all IP addresses or for the only one IP. */
-  type?: SecureKeyURLType | (string & {}) | undefined;
+  type?: SecureKeyURLType | undefined;
 }
 /** PolicyType defines type of the policy in IP address acl rules. */
-export type PolicyType = "POLICY_TYPE_UNSPECIFIED" | "POLICY_TYPE_ALLOW" | "POLICY_TYPE_DENY";
+export type PolicyType =
+  | "POLICY_TYPE_UNSPECIFIED"
+  | "POLICY_TYPE_ALLOW"
+  | "POLICY_TYPE_DENY"
+  | (string & {});
 export interface ResourceOptionsIPAddressACLOption {
   /** True - the option is enabled and its [flag] is applied to the resource. False - the option is disabled and its default value of the [flag] is used for the resource. */
   enabled?: boolean | undefined;
   /** The policy type. One of allow or deny value. */
-  policyType?: PolicyType | (string & {}) | undefined;
+  policyType?: PolicyType | undefined;
   /** The list of IP addresses to be allowed or denied. */
   exceptedValues?: StringList | undefined;
 }
@@ -160,21 +171,29 @@ export interface ResourceOptionsHeaderFilterOption {
   /** Whitelist of headers. */
   headers?: StringList | undefined;
 }
-export type ResourceOptionsGeoACLOptionMode = "MODE_UNSPECIFIED" | "MODE_ALLOW" | "MODE_DENY";
+export type ResourceOptionsGeoACLOptionMode =
+  | "MODE_UNSPECIFIED"
+  | "MODE_ALLOW"
+  | "MODE_DENY"
+  | (string & {});
 export interface ResourceOptionsGeoACLOption {
   /** Enables or disables the Geo ACL option. */
   enabled?: boolean | undefined;
   /** Mode of the Geo ACL. */
-  mode?: ResourceOptionsGeoACLOptionMode | (string & {}) | undefined;
+  mode?: ResourceOptionsGeoACLOptionMode | undefined;
   /** List of country codes (ISO 3166, uppercase). */
   countries?: StringList | undefined;
 }
-export type ResourceOptionsReferrerACLOptionMode = "MODE_UNSPECIFIED" | "MODE_ALLOW" | "MODE_DENY";
+export type ResourceOptionsReferrerACLOptionMode =
+  | "MODE_UNSPECIFIED"
+  | "MODE_ALLOW"
+  | "MODE_DENY"
+  | (string & {});
 export interface ResourceOptionsReferrerACLOption {
   /** Enables or disables feature. */
   enabled?: boolean | undefined;
   /** Access mode for the referrer list. */
-  mode?: ResourceOptionsReferrerACLOptionMode | (string & {}) | undefined;
+  mode?: ResourceOptionsReferrerACLOptionMode | undefined;
   /** List of referer patterns. Supports three types of values: 1. Domain without scheme with or without query, e.g. "google.com", "ya.ru/abc" 2. Wildcard pattern with dot separator, e.g. "*.hello.com", "staging.*" Note: dot must be present before or after `*` (so "*abc.com" is NOT valid) 3. Regular expression starting with `~`, e.g. "~^prod\..*\.company.org/abc" */
   referrers?: StringList | undefined;
 }
@@ -244,7 +263,12 @@ export interface ResourceOptions {
   staticResponse?: ResourceOptionsStaticResponseOption | undefined;
 }
 /** This option defines the protocol that will be used by CDN servers to request content from an origin source. If not specified, we will use HTTP to connect to an origin server. */
-export type OriginProtocol = "ORIGIN_PROTOCOL_UNSPECIFIED" | "HTTP" | "HTTPS" | "MATCH";
+export type OriginProtocol =
+  | "ORIGIN_PROTOCOL_UNSPECIFIED"
+  | "HTTP"
+  | "HTTPS"
+  | "MATCH"
+  | (string & {});
 export interface CreateResourceRuleRequest {
   /** ID of resource. */
   resourceId?: string | undefined;
@@ -259,7 +283,7 @@ export interface CreateResourceRuleRequest {
   /** ID of origins group. Specify non zero value to override parent origin group. */
   originsGroupId?: string | undefined;
   /** Protocol used for communication with origin. Required if origins_group_id is specified. */
-  originProtocol?: OriginProtocol | (string & {}) | undefined;
+  originProtocol?: OriginProtocol | undefined;
 }
 export type DocumentList = Array<unknown>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). The error model is designed to be: - Simple to use and understand for most users - Flexible enough to meet unexpected needs # Overview The `Status` message contains three pieces of data: error code, error message, and error details. The error code should be an enum value of [google.rpc.Code][google.rpc.Code], but it may accept additional error codes if needed. The error message should be a developer-facing English message that helps developers *understand* and *resolve* the error. If a localized user-facing error message is needed, put the localized message in the error details or localize it in the client. The optional error details may contain arbitrary information about the error. There is a predefined set of error detail types in the package `google.rpc` that can be used for common error conditions. # Language mapping The `Status` message is the logical representation of the error model, but it is not necessarily the actual wire format. When the `Status` message is exposed in different client libraries and different wire protocols, it can be mapped differently. For example, it will likely be mapped to some exceptions in Java, but more likely mapped to some error codes in C. # Other uses The error model and the `Status` message can be used in a variety of environments, either with or without APIs, to provide a consistent developer experience across different environments. Example uses of this error model include: - Partial errors. If a service needs to return partial errors to the client, it may embed the `Status` in the normal response to indicate the partial errors. - Workflow errors. A typical workflow has multiple steps. Each step may have a `Status` message for error reporting. - Batch operations. If a client uses batch request and batch response, the `Status` message should be used directly inside batch response, one for each error sub-response. - Asynchronous operations. If an API call embeds asynchronous operation results in its response, the status of those operations should be represented directly using the `Status` message. - Logging. If some API errors are stored in logs, the message `Status` could be used directly after any stripping needed for security/privacy reasons. */
@@ -381,7 +405,7 @@ export interface UpdateResourceRuleRequest {
   /** ID of origins group. Set non zero value to override parent origin group, `0` to use parent origin group and `null` to make no changes. */
   originsGroupId?: string | undefined;
   /** Protocol used for communication with origin. Required if enabling origins_group_id. */
-  originProtocol?: OriginProtocol | (string & {}) | undefined;
+  originProtocol?: OriginProtocol | undefined;
   /** Field mask for update resource rule. Works only for `options` field. Purpose is to allow partial updates of the resource options and setting them to null for inheritance. If field mask is not specified, all non-null options will be updated. If field mask is specified, only the fields in the mask will be updated (including null values). Allowed field names: `options.edge_cache_settings`, `options.browser_cache_settings`, ... Invalid fields will be ignored: `name`, `weight`, `options.edge_cache_settings.enabled`, `options.edge_cache_settings.default_value`, ... */
   updateMask?: string | undefined;
 }

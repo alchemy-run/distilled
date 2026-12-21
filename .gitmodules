@@ -28,8 +28,8 @@
 	url = https://github.com/distilled-mirror/spec-mirror-discord.git
 	shallow = true
 	ignore = dirty
-[submodule "packages/expo-eas/specs/spec-mirror-expo-eas"]
-	path = packages/expo-eas/specs/spec-mirror-expo-eas
+[submodule "packages/expo/specs/spec-mirror-expo-eas"]
+	path = packages/expo/specs/spec-mirror-expo-eas
 	url = https://github.com/distilled-mirror/spec-mirror-expo-eas.git
 	shallow = true
 	ignore = dirty
@@ -38,8 +38,8 @@
 	url = https://github.com/distilled-mirror/spec-mirror-fly-io.git
 	shallow = true
 	ignore = dirty
-[submodule "packages/gcp/specs/spec-mirror-gcp"]
-	path = packages/gcp/specs/spec-mirror-gcp
+[submodule "packages/google/specs/spec-mirror-gcp"]
+	path = packages/google/specs/spec-mirror-gcp
 	url = https://github.com/distilled-mirror/spec-mirror-gcp.git
 	shallow = true
 	ignore = dirty
@@ -761,5 +761,90 @@ shallow = true
 [submodule "packages/grafana-cloud/specs/spec-mirror-grafana-cloud"]
 	path = packages/grafana-cloud/specs/spec-mirror-grafana-cloud
 	url = https://github.com/distilled-mirror/spec-mirror-grafana-cloud.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/attio/specs/spec-mirror-attio"]
+	path = packages/attio/specs/spec-mirror-attio
+	url = https://github.com/distilled-mirror/spec-mirror-attio.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/braintrust/specs/spec-mirror-braintrust"]
+	path = packages/braintrust/specs/spec-mirror-braintrust
+	url = https://github.com/distilled-mirror/spec-mirror-braintrust.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/circleci/specs/spec-mirror-circleci"]
+	path = packages/circleci/specs/spec-mirror-circleci
+	url = https://github.com/distilled-mirror/spec-mirror-circleci.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/clowder/specs/spec-mirror-clowder"]
+	path = packages/clowder/specs/spec-mirror-clowder
+	url = https://github.com/distilled-mirror/spec-mirror-clowder.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/agent37/specs/spec-mirror-agent37"]
+	path = packages/agent37/specs/spec-mirror-agent37
+	url = https://github.com/distilled-mirror/spec-mirror-agent37.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/motherduck/specs/spec-mirror-motherduck"]
+	path = packages/motherduck/specs/spec-mirror-motherduck
+	url = https://github.com/distilled-mirror/spec-mirror-motherduck.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/kalshi/specs/spec-mirror-kalshi"]
+	path = packages/kalshi/specs/spec-mirror-kalshi
+	url = https://github.com/distilled-mirror/spec-mirror-kalshi.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/radar/specs/spec-mirror-radar"]
+	path = packages/radar/specs/spec-mirror-radar
+	url = https://github.com/distilled-mirror/spec-mirror-radar.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/gitlab/specs/spec-mirror-gitlab"]
+	path = packages/gitlab/specs/spec-mirror-gitlab
+	url = https://github.com/distilled-mirror/spec-mirror-gitlab.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/confluence/specs/spec-mirror-confluence"]
+	path = packages/confluence/specs/spec-mirror-confluence
+	url = https://github.com/distilled-mirror/spec-mirror-confluence.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/runreveal/specs/spec-mirror-runreveal"]
+	path = packages/runreveal/specs/spec-mirror-runreveal
+	url = https://github.com/distilled-mirror/spec-mirror-runreveal.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/ticketco/specs/spec-mirror-ticketco"]
+	path = packages/ticketco/specs/spec-mirror-ticketco
+	url = https://github.com/distilled-mirror/spec-mirror-ticketco.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/verified-inc/specs/spec-mirror-verified-inc"]
+	path = packages/verified-inc/specs/spec-mirror-verified-inc
+	url = https://github.com/distilled-mirror/spec-mirror-verified-inc.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/bunny/specs/spec-mirror-bunny"]
+	path = packages/bunny/specs/spec-mirror-bunny
+	url = https://github.com/distilled-mirror/spec-mirror-bunny.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/dropbox/specs/spec-mirror-dropbox"]
+	path = packages/dropbox/specs/spec-mirror-dropbox
+	url = https://github.com/distilled-mirror/spec-mirror-dropbox.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/tiktok/specs/spec-mirror-tiktok"]
+	path = packages/tiktok/specs/spec-mirror-tiktok
+	url = https://github.com/distilled-mirror/spec-mirror-tiktok.git
+	ignore = dirty
+	shallow = true
+[submodule "packages/x-ads/specs/spec-mirror-x-ads"]
+	path = packages/x-ads/specs/spec-mirror-x-ads
+	url = https://github.com/distilled-mirror/spec-mirror-x-ads.git
 	ignore = dirty
 	shallow = true

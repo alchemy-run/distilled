@@ -57,7 +57,8 @@ export type ExecutionStatus =
   | "PAUSED"
   | "STOPPED"
   | "FAILED"
-  | "FINISHED";
+  | "FINISHED"
+  | (string & {});
 export interface Execution {
   /** ID of the Workflow execution. Generated at creation time. */
   id: string;
@@ -117,7 +118,8 @@ export type HistoryEntryStatus =
   | "COMPLETED"
   | "FAILED"
   | "CANCEL_REQUESTED"
-  | "CANCELLED";
+  | "CANCELLED"
+  | (string & {});
 export interface HistoryEntry {
   /** ID of the Workflow step. */
   id: string;

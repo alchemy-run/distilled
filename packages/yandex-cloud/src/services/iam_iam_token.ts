@@ -6,6 +6,8 @@ import type * as Redacted from "effect/Redacted";
 import { YandexCloudServiceErrors } from "../errors.ts";
 import {
   YandexCloudProtocol,
+  YandexCloudPublicProtocol,
+  type YandexCloudPublicOpContext,
   type YandexCloudOpError,
   type YandexCloudOpContext,
 } from "../protocol.ts";
@@ -33,24 +35,24 @@ export interface CreateForServiceAccountRequest {
 }
 export interface CreateForServiceAccountResponse {
   /** IAM token for the specified identity. You should pass the token in the `Authorization` header for any further API requests. For example, `Authorization: Bearer [iam_token]`. */
-  iamToken: string | Redacted.Redacted<string>;
+  iamToken: Redacted.Redacted<string>;
   /** IAM token expiration time. */
   expiresAt?: string | undefined;
 }
 export interface CreateIamTokenRequest {
   /** OAuth token for a Yandex account. For more information, see [OAuth token](/docs/iam/concepts/authorization/oauth-token). */
-  yandexPassportOauthToken?: string | Redacted.Redacted<string> | undefined;
+  yandexPassportOauthToken?: Redacted.Redacted<string> | undefined;
   /** JSON Web Token (JWT) for a service account. For more information, see [Get IAM token for a service account](/docs/iam/operations/iam-token/create-for-sa). */
   jwt?: string | undefined;
 }
 export interface CreateIamTokenResponse {
   /** IAM token for the specified identity. You should pass the token in the `Authorization` header for any further API requests. For example, `Authorization: Bearer [iam_token]`. */
-  iamToken: string | Redacted.Redacted<string>;
+  iamToken: Redacted.Redacted<string>;
   /** IAM token expiration time. */
   expiresAt?: string | undefined;
 }
 export interface RevokeIamTokenRequest {
-  iamToken?: string | Redacted.Redacted<string> | undefined;
+  iamToken?: Redacted.Redacted<string> | undefined;
 }
 export interface RevokeIamTokenResponse {
   subjectId: string;
@@ -79,13 +81,13 @@ export const createIamToken: API.OperationMethod<
   CreateIamTokenRequest,
   CreateIamTokenResponse,
   CreateIamTokenError,
-  YandexCloudOpContext
+  YandexCloudPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4, __c2, 0) as any as S.Schema<CreateIamTokenRequest>,
   output: __S(2, __c1, 0) as any as S.Schema<CreateIamTokenResponse>,
   errors: [],
   serviceErrors: YandexCloudServiceErrors,
-  protocol: YandexCloudProtocol,
+  protocol: YandexCloudPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateIamToken",

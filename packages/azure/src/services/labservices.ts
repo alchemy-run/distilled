@@ -295,7 +295,7 @@ export interface Credentials {
   /** The username to use when signing in to lab VMs. */
   username: string;
   /** The password for the user. This is required for the TemplateVM createOption. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The base virtual machine configuration for a lab. */
 export interface VirtualMachineProfile {
@@ -1845,7 +1845,7 @@ export interface ResetVirtualMachinePasswordRequest {
   /** The user whose password is being reset */
   username: string;
   /** The password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface ResetVirtualMachinePasswordResponse {}
 export interface SchedulesCreateOrUpdateRequest {

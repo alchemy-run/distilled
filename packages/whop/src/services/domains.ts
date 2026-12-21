@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,12 +58,17 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CheckDomainRequest {
   /** Domain ID, prefixed `dom_`. */
   id: string;
+  /** Whether to also start a new pixel audit of a site Whop has audited before. A site is audited at most once an hour, as `pixel.audit.next_check_at` shows. With `domain:read` but not `domain:manage`, the check only starts the audit. */
+  pixel_audit?: boolean | undefined;
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
@@ -187,11 +195,65 @@ export interface DomainOwner {
   /** Account display name. */
   title: string;
 }
-/** `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one; its issue says what to do. */
+export type DomainPixelAuditFixCampaignIdsList = Array<string>;
+export interface DomainPixelAuditFix {
+  campaign_ids: DomainPixelAuditFixCampaignIdsList;
+  /** The last day those campaigns spent, as an ISO 8601 date. `null` when they spent nothing in the last 30 days. */
+  last_spend_date: string | null;
+  /** The recording that shows the problem, from `recordings`. `null` when no recording shows it. */
+  recording_id: string | null;
+  /** How many seconds into that recording the problem shows. */
+  recording_seconds: number | null;
+  /** A CSS selector for the element at fault on the recorded page, when there is one. */
+  selector: string | null;
+  /** What goes wrong and how big it is, in one plain sentence with the account's own numbers. */
+  sentence: string;
+  /** What the campaigns this problem costs spent in the last 30 days. `null` when it costs no campaign. */
+  spend: Money | null;
+  /** The problem in a few plain words. */
+  title: string;
+}
+export type DomainPixelAuditFixesList = Array<DomainPixelAuditFix>;
+export type DomainPixelAuditPagesCheckedList = Array<string>;
+export interface DomainPixelAuditRecording {
+  /** How long the recording runs, in seconds. */
+  duration_seconds: number;
+  /** The ID fixes use to point at this recording. */
+  id: string;
+  /** A link to the recording's browser events as JSON, valid for an hour. */
+  url: string;
+}
+export type DomainPixelAuditRecordingsList = Array<DomainPixelAuditRecording>;
+/** Whether an audit is running now. `running`: a new audit is checking the site, and its result replaces this one when it finishes. `idle`: no audit is running. */
+export type DomainPixelAuditStatus = "running" | "idle";
+/** The result of the latest audit. `healthy`: tracking works on the pages checked. `issues_found`: the audit proved problems the account has to fix. `needs_review`: the audit found likely problems it could not prove. */
+export type DomainPixelAuditVerdict = "healthy" | "issues_found" | "needs_review";
+export interface DomainPixelAudit {
+  /** When the latest audit finished, as an ISO 8601 timestamp. */
+  checked_at: string;
+  /** Step-by-step instructions for the AI assistant or developer that edits the site, with the code to add. `null` when there is nothing to fix. */
+  fix_prompt: string | null;
+  fixes: DomainPixelAuditFixesList;
+  /** What the latest audit found, in one plain sentence for the account's owner, with the account's own numbers. */
+  headline: string | null;
+  /** When checking the domain with `pixel_audit` can start a new audit, as an ISO 8601 timestamp. A site is audited at most once an hour. `null` when the next check can start one now. */
+  next_check_at: string | null;
+  pages_checked: DomainPixelAuditPagesCheckedList;
+  recordings: DomainPixelAuditRecordingsList;
+  /** Whether an audit is running now. `running`: a new audit is checking the site, and its result replaces this one when it finishes. `idle`: no audit is running. */
+  status: DomainPixelAuditStatus;
+  /** The result of the latest audit. `healthy`: tracking works on the pages checked. `issues_found`: the audit proved problems the account has to fix. `needs_review`: the audit found likely problems it could not prove. */
+  verdict: DomainPixelAuditVerdict;
+  /** The ID of the account's Whop website, prefixed `app_`, when the audit checked a page it serves. `null` when the checked pages are hosted elsewhere. */
+  whop_website_id: string | null;
+}
+/** `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one. Its issue says what to do. `null` when the domain keeps an audit but isn't tracked with the pixel. */
 export type DomainPixelState = "pending" | "ready" | "action_required";
 export interface DomainPixel {
-  /** `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one; its issue says what to do. */
-  state: DomainPixelState;
+  /** The latest audit of what the domain's site reports to the Whop pixel about visits and sales, with what to fix. Checking the domain with `pixel_audit` starts a new one. `null` when the site has no audit, or in a list of domains. */
+  audit: DomainPixelAudit | null;
+  /** `ready` while the Whop pixel recorded a page view on the domain in the last 7 days. `pending` until a pixel you asked for records its first one, and `action_required` once it goes 7 days without one. Its issue says what to do. `null` when the domain keeps an audit but isn't tracked with the pixel. */
+  state: DomainPixelState | null;
 }
 /** Whether Whop holds this address for the account. A platform address is ready as soon as its route is claimed. */
 export type DomainPlatformState = "pending" | "ready" | "action_required" | "releasing";
@@ -341,7 +403,7 @@ export interface Domain {
   metadata: DomainMetadataMap;
   /** The account that has proven it owns this hostname on Whop, which can be your own. `null` when no account has. */
   owned_by: DomainOwner | null;
-  /** Tracking page views on the domain with the Whop pixel. `null` when not tracked or not visible to you. */
+  /** Tracking page views on the domain with the Whop pixel, and its latest audit. `null` when neither is on the domain or not visible to you. */
   pixel: DomainPixel | null;
   /** An address on a zone Whop runs, such as example.whop.site, that follows its app's route. `null` for other domains or when not visible to you. */
   platform: DomainPlatform | null;
@@ -478,6 +540,7 @@ export type ListDomainsRequestTransfer =
   | "action_required"
   | "releasing"
   | "any";
+export type ListDomainsRequestAuditType = "pixel";
 export interface ListDomainsRequest {
   /** Only domains belonging to this account, prefixed biz_. */
   account_id?: string | undefined;
@@ -521,6 +584,8 @@ export interface ListDomainsRequest {
   email?: ListDomainsRequestEmail | (string & {}) | undefined;
   /** Only domains with transfer in this state, such as `ready`, or `any` for every domain that has transfer. */
   transfer?: ListDomainsRequestTransfer | (string & {}) | undefined;
+  /** Only domains with a finished audit of this kind, such as `pixel`. */
+  audit_type?: ListDomainsRequestAuditType | (string & {}) | undefined;
 }
 export type DomainListItemIssuesList = Array<DomainIssue>;
 /** The most pressing state of the domain's capabilities: `releasing`, then `action_required`, then `pending`, then `ready`. `idle` when it wants nothing. */
@@ -545,7 +610,7 @@ export interface DomainListItem {
   metadata: unknown;
   /** The account that has proven it owns this hostname on Whop, which can be your own. `null` when no account has. */
   owned_by: DomainOwner | null;
-  /** Tracking page views on the domain with the Whop pixel. `null` when not tracked or not visible to you. */
+  /** Tracking page views on the domain with the Whop pixel, and its latest audit. `null` when neither is on the domain or not visible to you. */
   pixel: DomainPixel | null;
   /** An address on a zone Whop runs, such as example.whop.site, that follows its app's route. `null` for other domains or when not visible to you. */
   platform: DomainPlatform | null;
@@ -624,15 +689,15 @@ export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
 export type CheckDomainError = Conflict | WhopOpError;
-/** Check Domain Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. Returns the domain as saved; retrieve it again to see the result. */
+/** Check Domain Checks the domain's DNS, payment, and provider state again now instead of at its next scheduled check. With `pixel_audit`, it also starts a new audit of the site's pixel. Returns the domain as saved. Retrieve it again to see the result. */
 export const checkDomain: API.OperationMethod<
   CheckDomainRequest,
   Domain,
   CheckDomainError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<CheckDomainRequest>,
-  output: __S(52, __c3, 4) as any as S.Schema<Domain>,
+  input: __S(32, __c1, 0) as any as S.Schema<CheckDomainRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<Domain>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -649,8 +714,8 @@ export const createDomain: API.OperationMethod<
   CreateDomainError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<CreateDomainRequest>,
-  output: __S(52, __c3, 4) as any as S.Schema<Domain>,
+  input: __S(128, __c4, 0) as any as S.Schema<CreateDomainRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<Domain>,
   errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -667,8 +732,8 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DeleteDomainRequest>,
-  output: __S(52, __c3, 4) as any as S.Schema<Domain>,
+  input: __S(192, __c6, 0) as any as S.Schema<DeleteDomainRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<Domain>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -685,8 +750,8 @@ export const getDomain: API.OperationMethod<
   GetDomainError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<GetDomainRequest>,
-  output: __S(52, __c3, 4) as any as S.Schema<Domain>,
+  input: __S(224, __c7, 0) as any as S.Schema<GetDomainRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<Domain>,
   errors: [BadRequest],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -705,8 +770,8 @@ export const listDomains: API.PaginatedOperationMethod<
   DomainListItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(128, __c8, 0) as any as S.Schema<ListDomainsRequest>,
-    output: __S(132, __c8, 4) as any as S.Schema<ListDomainsResponse>,
+    input: __S(256, __c8, 0) as any as S.Schema<ListDomainsRequest>,
+    output: __S(260, __c8, 4) as any as S.Schema<ListDomainsResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -733,8 +798,8 @@ export const updateDomain: API.OperationMethod<
   UpdateDomainError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<UpdateDomainRequest>,
-  output: __S(52, __c3, 4) as any as S.Schema<Domain>,
+  input: __S(288, __c9, 0) as any as S.Schema<UpdateDomainRequest>,
+  output: __S(100, __c3, 4) as any as S.Schema<Domain>,
   errors: [BadRequest],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -768,6 +833,7 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          pixel_audit: S.optional(S.Boolean),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -797,10 +863,10 @@ function __c2(j: number): any {
         S.Struct({
           available: S.Boolean,
           premium: S.Boolean,
-          price: S.NullOr(__S(33, __c2, 1)),
-          renewal_price: S.NullOr(__S(33, __c2, 1)),
+          price: S.NullOr(__S(65, __c2, 1)),
+          renewal_price: S.NullOr(__S(65, __c2, 1)),
           score: S.Number,
-          transfer_price: S.NullOr(__S(33, __c2, 1)),
+          transfer_price: S.NullOr(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "DomainAvailability" });
     case 3:
@@ -812,19 +878,19 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "DomainDnsRecord" });
     case 4:
-      return S.Array(__S(35, __c2, 3));
+      return S.Array(__S(67, __c2, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           capability: S.String,
           code: S.String,
           code_block: S.NullOr(S.String),
-          dns_records: __S(36, __c2, 4),
+          dns_records: __S(68, __c2, 4),
           message: S.String,
         }),
       ).annotate({ identifier: "DomainIssue" });
     case 6:
-      return S.Array(__S(37, __c2, 5));
+      return S.Array(__S(69, __c2, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -839,24 +905,71 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          amount_due: S.NullOr(__S(33, __c2, 1)),
+          campaign_ids: __S(72, __c2, 8),
+          last_spend_date: S.NullOr(S.String),
+          recording_id: S.NullOr(S.String),
+          recording_seconds: S.NullOr(S.Number),
+          selector: S.NullOr(S.String),
+          sentence: S.String,
+          spend: S.NullOr(__S(65, __c2, 1)),
+          title: S.String,
+        }),
+      ).annotate({ identifier: "DomainPixelAuditFix" });
+    case 10:
+      return S.Array(__S(73, __c2, 9));
+    case 11:
+      return S.suspend(() =>
+        S.Struct({
+          duration_seconds: S.Number,
+          id: S.String,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "DomainPixelAuditRecording" });
+    case 12:
+      return S.Array(__S(75, __c2, 11));
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          checked_at: S.String,
+          fix_prompt: S.NullOr(S.String),
+          fixes: __S(74, __c2, 10),
+          headline: S.NullOr(S.String),
+          next_check_at: S.NullOr(S.String),
+          pages_checked: __S(72, __c2, 8),
+          recordings: __S(76, __c2, 12),
+          status: S.String,
+          verdict: S.String,
+          whop_website_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "DomainPixelAudit" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          audit: S.NullOr(__S(77, __c2, 13)),
+          state: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "DomainPixel" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          amount_due: S.NullOr(__S(65, __c2, 1)),
           auto_renew: S.Boolean,
           expires_at: S.NullOr(S.String),
           method: S.String,
           payment_method_id: S.NullOr(S.String),
           phase: S.String,
           purchase_url: S.NullOr(S.String),
-          renewal_price: S.NullOr(__S(33, __c2, 1)),
+          renewal_price: S.NullOr(__S(65, __c2, 1)),
           state: S.String,
         }),
       ).annotate({ identifier: "DomainRegistration" });
-    case 10:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           unique_visitors_last_7_days: S.Number,
         }),
       ).annotate({ identifier: "DomainStats" });
-    case 11:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           code: S.NullOr(S.String),
@@ -864,24 +977,24 @@ function __c2(j: number): any {
           state: S.String,
         }),
       ).annotate({ identifier: "DomainTransfer" });
-    case 12:
+    case 18:
       return S.suspend(() =>
         S.Struct({
           state: S.String,
           verification_expires_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DomainVerification" });
-    case 13:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           base_url: S.NullOr(S.String),
           id: S.String,
         }),
       ).annotate({ identifier: "DomainWebsiteApp" });
-    case 14:
+    case 20:
       return S.suspend(() =>
         S.Struct({
-          app: S.NullOr(__S(45, __c2, 13)),
+          app: S.NullOr(__S(83, __c2, 19)),
           state: S.String,
         }),
       ).annotate({ identifier: "DomainWebsite" });
@@ -916,11 +1029,11 @@ function __c3(j: number): any {
         S.Struct({
           dnssec: S.NullOr(S.Boolean),
           expires_at: S.NullOr(S.String),
-          name_servers: __S(40, __c2, 8),
+          name_servers: __S(72, __c2, 8),
           registered_at: S.NullOr(S.String),
-          registrant: S.NullOr(__S(49, __c3, 1)),
-          registrar: S.NullOr(__S(50, __c3, 2)),
-          statuses: __S(40, __c2, 8),
+          registrant: S.NullOr(__S(97, __c3, 1)),
+          registrar: S.NullOr(__S(98, __c3, 2)),
+          statuses: __S(72, __c2, 8),
           updated_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "DomainPublicRecord" });
@@ -928,26 +1041,26 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account_id: S.NullOr(S.String),
-          apple_pay: S.NullOr(__S(32, __c2, 0)),
-          availability: S.NullOr(__S(34, __c2, 2)),
+          apple_pay: S.NullOr(__S(64, __c2, 0)),
+          availability: S.NullOr(__S(66, __c2, 2)),
           created_at: S.NullOr(S.String),
           domain: S.String,
-          email: S.NullOr(__S(32, __c2, 0)),
+          email: S.NullOr(__S(64, __c2, 0)),
           id: S.NullOr(S.String),
-          issues: __S(38, __c2, 6),
-          metadata: __S(48, __c3, 0),
-          owned_by: S.NullOr(__S(39, __c2, 7)),
-          pixel: S.NullOr(__S(32, __c2, 0)),
-          platform: S.NullOr(__S(32, __c2, 0)),
-          public_record: S.NullOr(__S(51, __c3, 3)),
-          registration: S.NullOr(__S(41, __c2, 9)),
-          stats: S.NullOr(__S(42, __c2, 10)),
+          issues: __S(70, __c2, 6),
+          metadata: __S(96, __c3, 0),
+          owned_by: S.NullOr(__S(71, __c2, 7)),
+          pixel: S.NullOr(__S(78, __c2, 14)),
+          platform: S.NullOr(__S(64, __c2, 0)),
+          public_record: S.NullOr(__S(99, __c3, 3)),
+          registration: S.NullOr(__S(79, __c2, 15)),
+          stats: S.NullOr(__S(80, __c2, 16)),
           status: S.NullOr(S.String),
-          subdomain: S.NullOr(__S(32, __c2, 0)),
-          transfer: S.NullOr(__S(43, __c2, 11)),
+          subdomain: S.NullOr(__S(64, __c2, 0)),
+          transfer: S.NullOr(__S(81, __c2, 17)),
           updated_at: S.NullOr(S.String),
-          verification: S.NullOr(__S(44, __c2, 12)),
-          website: S.NullOr(__S(46, __c2, 14)),
+          verification: S.NullOr(__S(82, __c2, 18)),
+          website: S.NullOr(__S(84, __c2, 20)),
         }),
       ).annotate({ identifier: "Domain" });
   }
@@ -961,13 +1074,13 @@ function __c4(j: number): any {
           apple_pay: S.optional(S.NullOr(S.Unknown)),
           domain: S.String,
           email: S.optional(S.NullOr(S.Unknown)),
-          metadata: S.optional(__S(48, __c3, 0)),
+          metadata: S.optional(__S(96, __c3, 0)),
           pixel: S.optional(S.NullOr(S.Unknown)),
-          registration: S.optional(S.NullOr(__S(80, __c5, 0))),
+          registration: S.optional(S.NullOr(__S(160, __c5, 0))),
           subdomain: S.optional(S.NullOr(S.Unknown)),
-          transfer: S.optional(S.NullOr(__S(81, __c5, 1))),
+          transfer: S.optional(S.NullOr(__S(161, __c5, 1))),
           verification: S.optional(S.NullOr(S.Unknown)),
-          website: S.optional(S.NullOr(__S(82, __c5, 2))),
+          website: S.optional(S.NullOr(__S(162, __c5, 2))),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -1034,7 +1147,7 @@ function __c8(j: number): any {
           last: S.optional(S.Number.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
           search: S.optional(S.String.pipe(T.Query())),
-          tlds: S.optional(__S(40, __c2, 8).pipe(T.Query())),
+          tlds: S.optional(__S(72, __c2, 8).pipe(T.Query())),
           domain: S.optional(S.String.pipe(T.Query())),
           verification: S.optional(S.String.pipe(T.Query())),
           registration: S.optional(S.String.pipe(T.Query())),
@@ -1045,35 +1158,36 @@ function __c8(j: number): any {
           pixel: S.optional(S.String.pipe(T.Query())),
           email: S.optional(S.String.pipe(T.Query())),
           transfer: S.optional(S.String.pipe(T.Query())),
+          audit_type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/domains", code: 200 })),
       ).annotate({ identifier: "ListDomainsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           account_id: S.NullOr(S.String),
-          apple_pay: S.NullOr(__S(32, __c2, 0)),
-          availability: S.NullOr(__S(34, __c2, 2)),
+          apple_pay: S.NullOr(__S(64, __c2, 0)),
+          availability: S.NullOr(__S(66, __c2, 2)),
           created_at: S.NullOr(S.String),
           domain: S.String,
-          email: S.NullOr(__S(32, __c2, 0)),
+          email: S.NullOr(__S(64, __c2, 0)),
           id: S.NullOr(S.String),
-          issues: __S(38, __c2, 6),
+          issues: __S(70, __c2, 6),
           metadata: S.Unknown,
-          owned_by: S.NullOr(__S(39, __c2, 7)),
-          pixel: S.NullOr(__S(32, __c2, 0)),
-          platform: S.NullOr(__S(32, __c2, 0)),
-          registration: S.NullOr(__S(41, __c2, 9)),
-          stats: S.NullOr(__S(42, __c2, 10)),
+          owned_by: S.NullOr(__S(71, __c2, 7)),
+          pixel: S.NullOr(__S(78, __c2, 14)),
+          platform: S.NullOr(__S(64, __c2, 0)),
+          registration: S.NullOr(__S(79, __c2, 15)),
+          stats: S.NullOr(__S(80, __c2, 16)),
           status: S.NullOr(S.String),
-          subdomain: S.NullOr(__S(32, __c2, 0)),
-          transfer: S.NullOr(__S(43, __c2, 11)),
+          subdomain: S.NullOr(__S(64, __c2, 0)),
+          transfer: S.NullOr(__S(81, __c2, 17)),
           updated_at: S.NullOr(S.String),
-          verification: S.NullOr(__S(44, __c2, 12)),
-          website: S.NullOr(__S(46, __c2, 14)),
+          verification: S.NullOr(__S(82, __c2, 18)),
+          website: S.NullOr(__S(84, __c2, 20)),
         }),
       ).annotate({ identifier: "DomainListItem" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(257, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1086,8 +1200,8 @@ function __c8(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(130, __c8, 2),
-          page_info: __S(131, __c8, 3),
+          data: __S(258, __c8, 2),
+          page_info: __S(259, __c8, 3),
         }),
       ).annotate({ identifier: "ListDomainsResponse" });
   }
@@ -1100,13 +1214,13 @@ function __c9(j: number): any {
           id: S.String.pipe(T.Label()),
           apple_pay: S.optional(S.NullOr(S.Unknown)),
           email: S.optional(S.NullOr(S.Unknown)),
-          metadata: S.optional(__S(48, __c3, 0)),
+          metadata: S.optional(__S(96, __c3, 0)),
           pixel: S.optional(S.NullOr(S.Unknown)),
-          registration: S.optional(S.NullOr(__S(80, __c5, 0))),
+          registration: S.optional(S.NullOr(__S(160, __c5, 0))),
           subdomain: S.optional(S.NullOr(S.Unknown)),
-          transfer: S.optional(S.NullOr(__S(81, __c5, 1))),
+          transfer: S.optional(S.NullOr(__S(161, __c5, 1))),
           verification: S.optional(S.NullOr(S.Unknown)),
-          website: S.optional(S.NullOr(__S(82, __c5, 2))),
+          website: S.optional(S.NullOr(__S(162, __c5, 2))),
         }).pipe(T.Http({ method: "PATCH", uri: "/domains/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateDomainRequest" });
   }

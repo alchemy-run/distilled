@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-import { readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
 /**
  * Prepend release notes for a tag to CHANGELOG.md. Idempotent: if the tag
  * already appears as a heading in CHANGELOG.md, does nothing.
@@ -9,6 +7,9 @@ import { join } from "node:path";
  *
  * Reads ALCHEMY_REPO for the GitHub repo to query commits/authors from.
  */
+
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { generate } from "./changelog.ts";
 import { repo } from "./config.ts";
 import { exec } from "./exec.ts";

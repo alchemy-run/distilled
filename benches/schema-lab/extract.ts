@@ -4,6 +4,7 @@
  *
  *   node --conditions=bun extract.ts
  */
+
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { extract, type Corpus, type Node, type Ref } from "./src/ir.ts";

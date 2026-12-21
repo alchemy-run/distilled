@@ -1,0 +1,115 @@
+{
+  "description": "The spec writes every enum value in camelCase, and some responses carry PascalCase (live, api.bunny.net/mc, 2026-12-18/19); a caller comparing with the declared value never matches. Seen: `POST /registries` 201 and `PUT /registries/<id>` 200 `\"status\":\"Saved\"`; `DELETE /registries/<id>` 200 `\"status\":\"Removed\"`, and `\"status\":\"NotFound\"` for an id that does not exist; `GET /apps/<id>/summary` `\"status\":\"Inactive\"`; `PATCH /apps/<id>` `\"status\":\"Progressing\",\"runtimeType\":\"Shared\",\"provisioningType\":\"Static\",\"imagePullPolicy\":\"IfNotPresent\",\"rollingUpdateFailurePolicy\":\"Rollback\"` (the same application reads `\"inactive\"`, `\"shared\"`, `\"static\"`, `\"ifNotPresent\"`, `\"rollback\"` from `GET /apps/<id>`); `POST /registries/image-config` and `/registries/config-suggestions` `\"protocols\":[\"Tcp\"]` and `\"source\":\"Documentation\"`. Only the values seen are added, beside the spec's; the other members of these enums presumably arrive in PascalCase from the same endpoints too, and were not observed.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#SavedContainerRegistryStatus/members/Saved",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Saved"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#RemoveContainerRegistryResponseStatus/members/Removed",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Removed"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#RemoveContainerRegistryResponseStatus/members/NotFound",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "NotFound"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ApplicationStatus/members/Inactive",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Inactive"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ApplicationStatus/members/Progressing",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Progressing"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ApplicationRuntimeType/members/Shared",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Shared"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#RegionProvisioningType/members/Static",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Static"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#ImagePullPolicy/members/IfNotPresent",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "IfNotPresent"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#RollingUpdateFailurePolicy/members/Rollback",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Rollback"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#Protocol/members/Tcp",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Tcp"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.containers#EnvironmentVariableSuggestionSource/members/Documentation",
+      "value": {
+        "target": "smithy.api#Unit",
+        "traits": {
+          "smithy.api#enumValue": "Documentation"
+        }
+      }
+    }
+  ]
+}

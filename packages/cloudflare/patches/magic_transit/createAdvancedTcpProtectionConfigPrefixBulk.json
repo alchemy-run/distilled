@@ -1,0 +1,13 @@
+{
+  "description": "Align ddos_protection#AdvancedTcpProtectionPrefixesBulkCreate with distilled cloudflare/ddos-protection bulkCreateAdvancedTcpProtectionPrefixes",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.magic_transit#CreateAdvancedTcpProtectionConfigPrefixBulk/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

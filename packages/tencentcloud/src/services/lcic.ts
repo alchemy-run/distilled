@@ -182,7 +182,7 @@ export interface BatchGetPlaybackTokenRequest {
 }
 export interface TokenResult {
   RoomId?: number | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
 }
 export type TokenResultList = Array<TokenResult>;
 export interface BatchGetPlaybackTokenResponse {
@@ -1010,7 +1010,7 @@ export interface GetEditVersionTokenRequest {
   region?: string | undefined;
 }
 export interface GetEditVersionTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RoomId?: number | undefined;
   UserId?: string | undefined;
   VersionNo?: number | undefined;
@@ -1025,7 +1025,7 @@ export interface GetPlaybackTokenRequest {
   region?: string | undefined;
 }
 export interface GetPlaybackTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RoomId?: number | undefined;
   UserId?: string | undefined;
   RequestId?: string | undefined;
@@ -1182,7 +1182,7 @@ export interface LoginOriginIdRequest {
 }
 export interface LoginOriginIdResponse {
   UserId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface LoginOriginIdWithRoomRequest {
@@ -1194,7 +1194,7 @@ export interface LoginOriginIdWithRoomRequest {
 }
 export interface LoginOriginIdWithRoomResponse {
   UserId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface LoginUserRequest {
@@ -1204,7 +1204,7 @@ export interface LoginUserRequest {
 }
 export interface LoginUserResponse {
   UserId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface LoginUserWithRoomRequest {
@@ -1215,7 +1215,7 @@ export interface LoginUserWithRoomRequest {
 }
 export interface LoginUserWithRoomResponse {
   UserId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface ModifyAppRequest {
@@ -1310,7 +1310,7 @@ export interface RegisterUserRequest {
 }
 export interface RegisterUserResponse {
   UserId?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface TextMsgContent {

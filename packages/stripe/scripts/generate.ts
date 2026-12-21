@@ -1,6 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import * as fs from "node:fs";
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Stripe
  * Effect SDK.
@@ -25,6 +23,9 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  *     Stripe's regular starting_after/ending_before list endpoints are
  *     deliberately NOT wrapped — mirroring v0.
  */
+
+import * as fs from "node:fs";
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   CORE_STRATEGY_FIELDS,
@@ -57,15 +58,11 @@ const stripeSpec: SdkSpec = {
   ],
 
   // Sensitive strings (client secrets, keys): the schema member carries
-  // T.SensitiveValue; the protocol delivers Redacted values and accepts
-  // string | Redacted on input.
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions (Stripe's pervasive `string | ExpandedObject` anyOfs) surface as
   // TS type unions over an opaque schema — the protocol passes union content

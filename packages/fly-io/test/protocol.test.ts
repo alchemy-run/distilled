@@ -177,3 +177,120 @@ describe("Sprites success decoding", () => {
     expect(result).toBeNull();
   });
 });
+
+describe("Sprites error decoding", () => {
+  const failWith = (status: number, body: string, contentType: string) =>
+    Effect.runPromise(
+      getSprite({ name: "decoder-test" }).pipe(
+        Retry.none,
+        Effect.provide(
+          Layer.mergeAll(
+            Layer.succeed(
+              HttpClient.HttpClient,
+              HttpClient.make((request) =>
+                Effect.sync(() =>
+                  HttpClientResponse.fromWeb(
+                    request,
+                    new Response(body, {
+                      status,
+                      headers: { "content-type": contentType, "x-request-id": "req-1" },
+                    }),
+                  ),
+                ),
+              ),
+            ),
+            spritesCredentials({ token: Redacted.make("decoder-test") }),
+          ),
+        ),
+        Effect.flip,
+      ),
+    ) as Promise<{
+      _tag: string;
+      message?: string;
+      code?: string;
+      body?: unknown;
+      headers?: Record<string, string>;
+    }>;
+
+  const json = "application/json";
+  const cases = [
+    {
+      status: 400,
+      body: { errors: ["invalid sprite name format"] },
+      tag: "BadRequest",
+      message: "invalid sprite name format",
+    },
+    {
+      status: 422,
+      body: { errors: { name: ["is too long", "is invalid"] } },
+      tag: "UnprocessableEntity",
+      message: "name: is too long, is invalid",
+    },
+    {
+      status: 400,
+      body: { error: { code: "not_provider_sprite", message: "not a provider sprite" } },
+      tag: "BadRequest",
+      message: "not a provider sprite",
+    },
+    {
+      status: 404,
+      body: { error: "sprite not found", code: "not_found" },
+      tag: "NotFound",
+      message: "sprite not found",
+    },
+    {
+      status: 409,
+      body: { error: "conflict_code", message: "sprite is busy" },
+      tag: "Conflict",
+      message: "sprite is busy",
+    },
+    {
+      status: 401,
+      body: { error: "Sprites not enabled for this org" },
+      tag: "SpritesNotEnabled",
+      message: "Sprites not enabled for this org",
+    },
+  ];
+
+  for (const c of cases) {
+    test(`${c.status} ${JSON.stringify(c.body)} → ${c.tag} "${c.message}"`, async () => {
+      const error = await failWith(c.status, JSON.stringify(c.body), json);
+      expect(error._tag).toBe(c.tag);
+      expect(error.message).toBe(c.message);
+      expect(error.body).toEqual(c.body);
+      expect(error.headers?.["x-request-id"]).toBe("req-1");
+    });
+  }
+
+  test("a Problem body uses its detail", async () => {
+    const body = { title: "Payment Required", detail: "Add a card to continue" };
+    const error = await failWith(402, JSON.stringify(body), json);
+    expect(error._tag).toBe("UnknownFlyIoError");
+    expect(error.message).toBe("Add a card to continue");
+    expect(error.body).toEqual(body);
+  });
+
+  test("an unknown error keeps the body's string code", async () => {
+    const error = await failWith(
+      418,
+      JSON.stringify({ error: "slow down", code: "rate_limited" }),
+      json,
+    );
+    expect(error._tag).toBe("UnknownFlyIoError");
+    expect(error.message).toBe("slow down");
+    expect(error.code).toBe("rate_limited");
+  });
+
+  test("an HTML error page is the body, not the message", async () => {
+    const page = "<html><body>Bad gateway</body></html>";
+    const error = await failWith(502, page, "text/html");
+    expect(error._tag).toBe("BadGateway");
+    expect(error.message).toBe("HTTP 502");
+    expect(error.body).toBe(page);
+  });
+
+  test("a plain-text error body is the message", async () => {
+    const error = await failWith(418, "plain text reason", "text/plain");
+    expect(error.message).toBe("plain text reason");
+  });
+});

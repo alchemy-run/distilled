@@ -3,6 +3,7 @@
  * shared config / credentials files, `credential_process`, web identity
  * token file, then the container or instance metadata endpoints.
  */
+
 import * as Effect from "effect/Effect";
 import { createLazyProvider } from "../credentials-service.ts";
 import { chain, type CredentialSource, CredentialSourceError, env } from "./credential-source.ts";
@@ -22,10 +23,14 @@ let multipleCredentialSourceWarningEmitted = false;
 
 /** The environment, unless `AWS_PROFILE` says to go to the profile first. */
 const envUnlessProfile = (profile?: string): CredentialSource =>
-  Effect.suspend(() => {
-    const profileName = profile ?? env(ENV_PROFILE);
+  Effect.gen(function* () {
+    const profileName = profile ?? (yield* env(ENV_PROFILE));
     if (profileName) {
-      if (env(ENV_KEY) && env(ENV_SECRET) && !multipleCredentialSourceWarningEmitted) {
+      if (
+        (yield* env(ENV_KEY)) &&
+        (yield* env(ENV_SECRET)) &&
+        !multipleCredentialSourceWarningEmitted
+      ) {
         multipleCredentialSourceWarningEmitted = true;
         console.warn(`WARNING:
     Multiple credential sources detected:
@@ -37,30 +42,26 @@ const envUnlessProfile = (profile?: string): CredentialSource =>
     AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY pair.
 `);
       }
-      return Effect.fail(
-        new CredentialSourceError({
-          message: "AWS_PROFILE is set, skipping fromEnv provider.",
-        }),
-      );
+      return yield* new CredentialSourceError({
+        message: "AWS_PROFILE is set, skipping fromEnv provider.",
+      });
     }
-    return envSource;
+    return yield* envSource;
   });
 
 /** The container endpoint if configured, else IMDS unless disabled. */
 const remoteProvider = (profile?: string): CredentialSource =>
-  Effect.suspend(() => {
-    if (env(ENV_CMDS_RELATIVE_URI) || env(ENV_CMDS_FULL_URI)) {
-      return chain([httpSource(), containerMetadataSource()]);
+  Effect.gen(function* () {
+    if ((yield* env(ENV_CMDS_RELATIVE_URI)) || (yield* env(ENV_CMDS_FULL_URI))) {
+      return yield* chain([httpSource(), containerMetadataSource()]);
     }
-    const disabled = env(ENV_IMDS_DISABLED);
+    const disabled = yield* env(ENV_IMDS_DISABLED);
     if (disabled && disabled !== "false") {
-      return Effect.fail(
-        new CredentialSourceError({
-          message: "EC2 Instance Metadata Service access disabled",
-        }),
-      );
+      return yield* new CredentialSourceError({
+        message: "EC2 Instance Metadata Service access disabled",
+      });
     }
-    return instanceMetadataSource({ profile });
+    return yield* instanceMetadataSource({ profile });
   });
 
 export const nodeProviderChainSource = (options: FromIniOptions = {}): CredentialSource =>

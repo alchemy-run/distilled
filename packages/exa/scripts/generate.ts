@@ -14,6 +14,7 @@
  * RFC-6902 patches in patches/<module>/*.json apply to the Smithy models via
  * finalizeConvert in scripts/convert.ts — never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -64,15 +65,11 @@ const specFor = (model: any): SdkSpec => {
       },
     ],
 
-    // Sensitive strings (API key secrets, webhook secrets): Redacted on the
-    // way out, `string | Redacted` accepted on the way in.
+    // Sensitive strings (API key secrets, webhook secrets): Redacted both ways:
+    // decoded values arrive Redacted, and a caller sends Redacted.
     memberTraitPipes: {
       [SENSITIVE_TRAIT]: "T.SensitiveValue",
     },
-    memberTsType: (m) =>
-      SENSITIVE_TRAIT in m.traits
-        ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-        : undefined,
 
     // The spec's `oneOf`s are plain value alternatives — the TS type is the
     // case union, the schema stays opaque.

@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the Notion
  * Effect SDK.
@@ -20,6 +19,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * (`data_sources.ts`) while the barrel exports them camelCased
  * (`dataSources.queryDataSource`).
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
   ERROR_MATCHERS_TRAIT,
@@ -53,15 +54,11 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings: Redacted on the way out, `string | Redacted`
-  // accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings: Redacted both ways: decoded values arrive Redacted, and
+  // a caller sends Redacted (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Notion's `oneOf` unions (block types, property values, parents) are
   // decoded passthrough: the TS type is the case union, the schema stays

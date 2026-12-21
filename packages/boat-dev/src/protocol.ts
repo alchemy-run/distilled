@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * BoatProtocol -- hand-written.
  *
@@ -18,10 +16,18 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             error classes by status, then the shared HTTP-status
  *             classes, then {@link UnknownBoatError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { UnknownBoatError, BoatParseError, type BoatServiceError } from "./errors.ts";
 
 /**
@@ -31,10 +37,20 @@ import { UnknownBoatError, BoatParseError, type BoatServiceError } from "./error
  * `API.OperationMethod<I, O, BoatOpError, BoatOpContext>` explicitly so the
  * compiler never infers these back out of the schema generics.
  */
-export type BoatOpError = BoatServiceError | ErrorOf<typeof BoatProtocol>;
+export type BoatOpError =
+  | BoatServiceError
+  | ErrorOf<typeof BoatProtocol | typeof BoatPublicProtocol>;
 
-/** Context (requirements) shared by every generated Boat operation. */
+/** Context (requirements) of every Boat operation that sends credentials. */
 export type BoatOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type BoatPublicOpContext = HttpClient.HttpClient;
+
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownBoatError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new BoatParseError({ body, cause }),
+};
 
 export const BoatProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
@@ -45,6 +61,12 @@ export const BoatProtocol = /*@__PURE__*/ restProtocol({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
     ...(creds.org ? { "X-Boat-Org": creds.org } : {}),
   }),
-  unknownError: (info) => new UnknownBoatError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new BoatParseError({ body, cause }),
+  ...failures,
+});
+
+export const BoatPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

@@ -12,6 +12,7 @@
  * documentation lists which it accepts and the scopes it needs. Getting and
  * refreshing a token is up to the caller.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

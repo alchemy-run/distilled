@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Grafana credentials -- hand-written.
  *
@@ -10,10 +9,13 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * (`Authorization: Bearer <token>`). The optional `X-Grafana-Org-Id` header
  * selects the organization the action applies to.
  *
- * The published OpenAPI document's server URL is `/api` and every path is
- * relative to that prefix, so the protocol appends `/api` to the instance
- * origin (`apiBaseUrl`).
+ * `apiBaseUrl` is the instance origin. The legacy OpenAPI document's server
+ * URL is `/api` and its paths are relative to that prefix, so the protocol
+ * appends `/api` for those; the `/apis` routes start at the origin.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -59,7 +61,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const token = process.env.GRAFANA_TOKEN;
+      const token = yield* EffectConfig.get("GRAFANA_TOKEN");
 
       if (!token) {
         return yield* new ConfigError({
@@ -69,8 +71,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         token: Redacted.make(token),
-        apiBaseUrl: process.env.GRAFANA_URL ?? DEFAULT_API_BASE_URL,
-        orgId: process.env.GRAFANA_ORG_ID,
+        apiBaseUrl: (yield* EffectConfig.get("GRAFANA_URL")) ?? DEFAULT_API_BASE_URL,
+        orgId: yield* EffectConfig.get("GRAFANA_ORG_ID"),
       };
     }),
     (config) => Effect.succeed(config),

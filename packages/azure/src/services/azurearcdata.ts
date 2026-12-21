@@ -317,7 +317,7 @@ export interface ActiveDirectoryConnectorPropertiesInputDomainServiceAccountLogi
   /** Login username. */
   username?: string | undefined;
   /** Login password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The service account provisioning mode for this Active Directory connector. */
 export type ActiveDirectoryConnectorDomainDetailsServiceAccountProvisioning =
@@ -663,7 +663,7 @@ export interface K8sActiveDirectory {
   /** Account name for AAD */
   accountName?: string | undefined;
   /** Keytab secret used to authenticate with Active Directory. */
-  keytabSecret?: string | Redacted.Redacted<string> | undefined;
+  keytabSecret?: Redacted.Redacted<string> | undefined;
   /** An array of encryption types */
   encryptionTypes?: K8sActiveDirectoryEncryptionTypesList | undefined;
 }
@@ -672,14 +672,14 @@ export interface K8stransparentDataEncryption {
   /** Transparent data encryption mode. Can be Service Managed, Customer managed or disabled */
   mode?: string | undefined;
   /** Protector secret for customer managed Transparent data encryption mode */
-  protectorSecret?: string | Redacted.Redacted<string> | undefined;
+  protectorSecret?: Redacted.Redacted<string> | undefined;
 }
 /** The kubernetes security information. */
 export interface K8sSecurity {
   /** Admin login secret key */
-  adminLoginSecret?: string | Redacted.Redacted<string> | undefined;
+  adminLoginSecret?: Redacted.Redacted<string> | undefined;
   /** Service certificate secret used */
-  serviceCertificateSecret?: string | Redacted.Redacted<string> | undefined;
+  serviceCertificateSecret?: Redacted.Redacted<string> | undefined;
   activeDirectory?: K8sActiveDirectory | undefined;
   transparentDataEncryption?: K8stransparentDataEncryption | undefined;
   [key: string]: unknown;
@@ -718,7 +718,7 @@ export type SqlManagedInstancePropertiesInputBasicLoginInformation =
 /** Keytab used for authenticate with Active Directory. */
 export interface KeytabInformation {
   /** A base64-encoded keytab. */
-  keytab?: string | Redacted.Redacted<string> | undefined;
+  keytab?: Redacted.Redacted<string> | undefined;
 }
 /** Active Directory information that related to the resource. */
 export interface ActiveDirectoryInformation {
@@ -2756,7 +2756,7 @@ export interface LogAnalyticsWorkspaceConfig {
   /** Azure Log Analytics workspace ID */
   workspaceId?: string | undefined;
   /** Primary key of the workspace */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
 }
 /** Service principal for uploading billing, metrics and logs. */
 export interface UploadServicePrincipal {
@@ -2767,7 +2767,7 @@ export interface UploadServicePrincipal {
   /** Authority for the service principal. Example: https://login.microsoftonline.com/ */
   authority?: string | undefined;
   /** Secret of the service principal */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** The data controller properties. */
 export interface DataControllerProperties {

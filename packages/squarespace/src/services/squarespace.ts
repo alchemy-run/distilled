@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: StandardErrorPayload | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -60,7 +63,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: StandardErrorPayload | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -76,7 +82,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: StandardErrorPayload | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -92,7 +101,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: StandardErrorPayload | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Optional; array of objects. Sets the exact stock quantity for InventoryItems. */
@@ -1291,7 +1303,7 @@ export interface ExternalCreateWebhookSubscriptionResponse {
   /** Unique Webhook Subscription id. */
   id: string;
   /** Hexadecimal value used to generate a signature for a webhook notification; field is only returned when creating a new subscription or rotating a secret. Store the secret in a safe location to verify notifications from Squarespace. See the 'Verifying notifications' guide under Webhooks for details. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** List of event topics that trigger a webhook notification. */
   topics?: ExternalCreateWebhookSubscriptionResponseTopicsList | undefined;
   /** ISO 8601 UTC date and time string; represents when the webhook subscription was last modified. */
@@ -2107,7 +2119,7 @@ export interface RotateSubscriptionSecretRequest {
 }
 export interface ExternalRotateSecretResponse {
   /** Hexadecimal value used to generate a signature for a webhook notification; field is only returned when creating a new subscription or rotating a secret. Store the secret in a safe location to verify notifications from Squarespace. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface SendTestNotificationForWebhookSubscriptionRequest {
   /** Specifies the Webhook Subscription to send a notification to. */

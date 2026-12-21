@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,49 +87,14 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
-
-/** The delivery log format */
-export type CreateConfigurableLogDrainRequestDeliveryFormat = "json" | "ndjson";
-/** Headers to be sent together with the request */
-export type CreateConfigurableLogDrainRequestHeadersMap = { [key: string]: string | undefined };
-export type CreateConfigurableLogDrainRequestProjectIdsList = Array<string>;
-export type CreateConfigurableLogDrainRequestSourcesItem =
-  | "static"
-  | "lambda"
-  | "build"
-  | "edge"
-  | "external"
-  | "firewall";
-export type CreateConfigurableLogDrainRequestSourcesList = Array<
-  CreateConfigurableLogDrainRequestSourcesItem | (string & {})
->;
-export type CreateConfigurableLogDrainRequestEnvironmentsItem = "preview" | "production";
-export type CreateConfigurableLogDrainRequestEnvironmentsList = Array<
-  CreateConfigurableLogDrainRequestEnvironmentsItem | (string & {})
->;
-export interface CreateConfigurableLogDrainRequest {
-  /** The Team identifier to perform the request on behalf of. */
-  teamId?: string | undefined;
-  /** The Team slug to perform the request on behalf of. */
-  slug?: string | undefined;
-  /** The delivery log format */
-  deliveryFormat: CreateConfigurableLogDrainRequestDeliveryFormat | (string & {});
-  /** The log drain url */
-  url: string;
-  /** Headers to be sent together with the request */
-  headers?: CreateConfigurableLogDrainRequestHeadersMap | undefined;
-  projectIds?: CreateConfigurableLogDrainRequestProjectIdsList | undefined;
-  sources: CreateConfigurableLogDrainRequestSourcesList;
-  environments?: CreateConfigurableLogDrainRequestEnvironmentsList | undefined;
-  /** Custom secret of log drain */
-  secret?: string | Redacted.Redacted<string> | undefined;
-  /** The sampling rate for this log drain. It should be a percentage rate between 0 and 100. With max 2 decimal points */
-  samplingRate?: number | undefined;
-  /** The custom name of this log drain. */
-  name?: string | undefined;
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
 }
-export type CreateConfigurableLogDrainResponse = unknown;
+
 export type CreateLogDrainRequestProjectIdsList = Array<string>;
 /** The delivery log format */
 export type CreateLogDrainRequestDeliveryFormat = "json" | "ndjson";
@@ -140,7 +123,7 @@ export interface CreateLogDrainRequest {
   name: string;
   projectIds?: CreateLogDrainRequestProjectIdsList | undefined;
   /** A secret to sign log drain notification headers so a consumer can verify their authenticity */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** The delivery log format */
   deliveryFormat?: CreateLogDrainRequestDeliveryFormat | (string & {}) | undefined;
   /** The url where you will receive logs. The protocol must be `https://` or `http://` when type is `json` and `ndjson`. */
@@ -246,15 +229,14 @@ export interface DeleteIntegrationLogDrainResponse {}
 export interface GetAllLogDrainsRequest {
   projectId?: string | undefined;
   projectIdOrName?: string | undefined;
-  includeMetadata?: boolean | undefined;
-  /** Include `deliveryStats` with the delivery health of each drain over the last 24 hours. Ignored for teams without drain delivery metrics. */
-  includeDeliveryStats?: boolean | undefined;
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
-export type GetAllLogDrainsResponseBodyCase0ItemProjectsMetadataItemFramework =
+export type GetAllLogDrainsResponseBodyItemProjectsMetadataItemFramework =
   | "actix-web"
   | "angular"
   | "ash"
@@ -329,567 +311,29 @@ export type GetAllLogDrainsResponseBodyCase0ItemProjectsMetadataItemFramework =
   | "vuepress"
   | "xmcp"
   | "zola";
-export interface GetAllLogDrainsResponseBodyCase0ItemProjectsMetadataItem {
-  framework?: GetAllLogDrainsResponseBodyCase0ItemProjectsMetadataItemFramework | null | undefined;
+export interface GetAllLogDrainsResponseBodyItemProjectsMetadataItem {
+  framework?: GetAllLogDrainsResponseBodyItemProjectsMetadataItemFramework | null | undefined;
   id: string;
   latestDeployment?: string | undefined;
   name: string;
 }
-export type GetAllLogDrainsResponseBodyCase0ItemProjectsMetadataList =
-  Array<GetAllLogDrainsResponseBodyCase0ItemProjectsMetadataItem>;
-export interface GetAllLogDrainsResponseBodyCase0Item {
+export type GetAllLogDrainsResponseBodyItemProjectsMetadataList =
+  Array<GetAllLogDrainsResponseBodyItemProjectsMetadataItem>;
+export interface GetAllLogDrainsResponseBodyItem {
   clientId?: string | undefined;
   configurationId?: string | undefined;
-  createdFrom: string;
+  createdFrom?: string | undefined;
   integrationConfigurationUri?: string | undefined;
   integrationIcon?: string | undefined;
   integrationWebsite?: string | undefined;
-  projectsMetadata?: GetAllLogDrainsResponseBodyCase0ItemProjectsMetadataList | null | undefined;
+  projectsMetadata?: GetAllLogDrainsResponseBodyItemProjectsMetadataList | null | undefined;
 }
-export type GetAllLogDrainsResponseBodyCase0List = Array<GetAllLogDrainsResponseBodyCase0Item>;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Compression =
-  | "gzip"
-  | "none";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Encoding =
-  | "json"
-  | "ndjson";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0HeadersMap = {
-  [key: string]: string | undefined;
-};
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0SecretCase1Kind =
-  "INTEGRATION_SECRET";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0SecretCase1 {
-  kind: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0SecretCase1Kind;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Secret =
-  | string
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0SecretCase1;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Type = "http";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0 {
-  compression?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Compression | undefined;
-  encoding: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Encoding;
-  endpoint: string;
-  headers: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0HeadersMap;
-  secret?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Secret | undefined;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Encoding = "json" | "proto";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Endpoint {
-  traces: string;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1HeadersMap = {
-  [key: string]: string | undefined;
-};
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1SecretCase1Kind =
-  "INTEGRATION_SECRET";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1SecretCase1 {
-  kind: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1SecretCase1Kind;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Secret =
-  | string
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1SecretCase1;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Type = "otlphttp";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1 {
-  encoding: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Encoding;
-  endpoint: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Endpoint;
-  headers: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1HeadersMap;
-  secret?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Secret | undefined;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase2Type = "clickhouse";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase2 {
-  endpoint: string;
-  table: string;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase2Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3Compression =
-  | "gzip"
-  | "none";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3Encoding =
-  | "json"
-  | "ndjson";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3FileStructure = "hive";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3ObjectAcl =
-  | "authenticated-read"
-  | "aws-exec-read"
-  | "bucket-owner-full-control"
-  | "bucket-owner-read"
-  | "private"
-  | "public-read"
-  | "public-read-write";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3ServerSideEncryption =
-  | "AES256"
-  | "aws:kms"
-  | "aws:kms:dsse";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3Type = "s3";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3 {
-  compression: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3Compression;
-  encoding: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3Encoding;
-  endpoint: string;
-  fileStructure: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3FileStructure;
-  kmsKeyId?: string | undefined;
-  objectAcl?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3ObjectAcl | undefined;
-  region: string;
-  roleArn: string;
-  serverSideEncryption?:
-    | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3ServerSideEncryption
-    | undefined;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase4Target =
-  "vercel-otel-traces-db";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase4Type = "internal";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase4 {
-  target: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase4Target;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase4Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDelivery =
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase0
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase2
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase3
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase4;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDisabledReason =
-  | "account-plan-downgrade"
-  | "auto-paused-delivery-errors"
-  | "disabled-by-admin"
-  | "disabled-by-owner"
-  | "feature-not-available"
-  | "limits-exceeded";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemProjectIdsList = Array<string>;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSamplingItemEnv =
-  | "preview"
-  | "production";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSamplingItemType = "head_sampling";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSamplingItem {
-  env?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSamplingItemEnv | undefined;
-  rate: number;
-  requestPath?: string | undefined;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSamplingItemType;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSamplingList =
-  Array<GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSamplingItem>;
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSchemas {
-  ai_gateway?: unknown | undefined;
-  analytics?: unknown | undefined;
-  audit_log?: unknown | undefined;
-  cdn_request?: unknown | undefined;
-  connect?: unknown | undefined;
-  log?: unknown | undefined;
-  speed_insights?: unknown | undefined;
-  trace?: unknown | undefined;
-}
-/** Informational marker for a system-owned default drain. */
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSourceCase0DefaultFor =
-  | "eve-tracing"
-  | "nextjs-tracing";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSourceCase0Kind = "self-served";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSourceCase0 {
-  /** Informational marker for a system-owned default drain. */
-  defaultFor?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSourceCase0DefaultFor | undefined;
-  kind: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSourceCase0Kind;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSourceCase1Kind = "integration";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSourceCase1 {
-  externalResourceId?: string | undefined;
-  integrationConfigurationId: string;
-  integrationId: string;
-  kind: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSourceCase1Kind;
-  resourceId?: string | undefined;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSource =
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSourceCase0
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSourceCase1;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemStatus =
-  | "disabled"
-  | "enabled"
-  | "errored";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStatsState =
-  | "failing"
-  | "healthy"
-  | "unknown";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStats {
-  /** Finished deliveries in the window: delivered plus finally failed. */
-  attempts: number;
-  /** Deliveries that finally failed in the window. */
-  failures: number;
-  state: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStatsState;
-  /** Deliveries that finally failed in the window, after any automatic retries. */
-  totalFailedDeliveries: number;
-  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
-  totalRetriedDeliveries: number;
-  /** Deliveries delivered in the window, on the first try or after automatic retries. */
-  totalSuccessfulDeliveries: number;
-  window: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStatsWindow;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0DeploymentEnvironmentsItem =
-  | "preview"
-  | "production";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0DeploymentEnvironmentsList =
-  Array<GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0DeploymentEnvironmentsItem>;
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0Deployment {
-  environments?:
-    | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0DeploymentEnvironmentsList
-    | undefined;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0LogSourcesItem =
-  | "build"
-  | "edge"
-  | "external"
-  | "firewall"
-  | "lambda"
-  | "redirect"
-  | "static";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0LogSourcesList =
-  Array<GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0LogSourcesItem>;
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0Log {
-  legacy_excludeCachedStaticAssetLogs?: boolean | undefined;
-  sources?:
-    | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0LogSourcesList
-    | undefined;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0ProjectIdsList =
-  Array<string>;
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0Project {
-  ids?:
-    | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0ProjectIdsList
-    | undefined;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0Type = "basic";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0 {
-  deployment?:
-    | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0Deployment
-    | undefined;
-  log?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0Log | undefined;
-  project?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0Project | undefined;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase1Type = "odata";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase1 {
-  text: string;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase1Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2Filter =
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase0
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2FilterCase1;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2Version = "v2";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2 {
-  filter: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2Filter;
-  version: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2Version;
-}
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase0Item {
-  createdAt: number;
-  delivery: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDelivery;
-  disabledAt?: number | undefined;
-  disabledBy?: string | undefined;
-  disabledReason?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDisabledReason | undefined;
-  firstErrorTimestamp?: number | undefined;
-  id: string;
-  name: string;
-  ownerId: string;
-  projectIds?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemProjectIdsList | undefined;
-  sampling?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSamplingList | undefined;
-  schemas: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSchemas;
-  source: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSource;
-  status?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemStatus | undefined;
-  teamId?: string | null | undefined;
-  updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
-  deliveryStats?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryStats | undefined;
-  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
-  enableAutoPause?: boolean | undefined;
-  filterV2?: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemFilterV2 | undefined;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase0List =
-  Array<GetAllLogDrainsResponseBodyCase1DrainsCase0Item>;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Compression =
-  | "gzip"
-  | "none";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Encoding =
-  | "json"
-  | "ndjson";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0HeadersMap = {
-  [key: string]: string | undefined;
-};
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0SecretCase1Kind =
-  "INTEGRATION_SECRET";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0SecretCase1 {
-  kind: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0SecretCase1Kind;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Secret =
-  | string
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0SecretCase1;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Type = "http";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0 {
-  compression?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Compression | undefined;
-  encoding: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Encoding;
-  endpoint: string;
-  headers: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0HeadersMap;
-  secret?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Secret | undefined;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Encoding = "json" | "proto";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Endpoint =
-  GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Endpoint;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1HeadersMap = {
-  [key: string]: string | undefined;
-};
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1SecretCase1Kind =
-  "INTEGRATION_SECRET";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1SecretCase1 {
-  kind: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1SecretCase1Kind;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Secret =
-  | string
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1SecretCase1;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Type = "otlphttp";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1 {
-  encoding: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Encoding;
-  endpoint: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemDeliveryCase1Endpoint;
-  headers: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1HeadersMap;
-  secret?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Secret | undefined;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase2Type = "clickhouse";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase2 {
-  endpoint: string;
-  table: string;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase2Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3Compression =
-  | "gzip"
-  | "none";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3Encoding =
-  | "json"
-  | "ndjson";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3FileStructure = "hive";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3ObjectAcl =
-  | "authenticated-read"
-  | "aws-exec-read"
-  | "bucket-owner-full-control"
-  | "bucket-owner-read"
-  | "private"
-  | "public-read"
-  | "public-read-write";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3ServerSideEncryption =
-  | "AES256"
-  | "aws:kms"
-  | "aws:kms:dsse";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3Type = "s3";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3 {
-  compression: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3Compression;
-  encoding: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3Encoding;
-  endpoint: string;
-  fileStructure: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3FileStructure;
-  kmsKeyId?: string | undefined;
-  objectAcl?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3ObjectAcl | undefined;
-  region: string;
-  roleArn: string;
-  serverSideEncryption?:
-    | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3ServerSideEncryption
-    | undefined;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase4Target =
-  "vercel-otel-traces-db";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase4Type = "internal";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase4 {
-  target: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase4Target;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase4Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDelivery =
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase0
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase1
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase2
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase3
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryCase4;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDisabledReason =
-  | "account-plan-downgrade"
-  | "auto-paused-delivery-errors"
-  | "disabled-by-admin"
-  | "disabled-by-owner"
-  | "feature-not-available"
-  | "limits-exceeded";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectIdsList = Array<string>;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSamplingItemEnv =
-  | "preview"
-  | "production";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSamplingItemType = "head_sampling";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSamplingItem {
-  env?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSamplingItemEnv | undefined;
-  rate: number;
-  requestPath?: string | undefined;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSamplingItemType;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSamplingList =
-  Array<GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSamplingItem>;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSchemas =
-  GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSchemas;
-/** Informational marker for a system-owned default drain. */
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSourceCase0DefaultFor =
-  | "eve-tracing"
-  | "nextjs-tracing";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSourceCase0Kind = "self-served";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSourceCase0 {
-  /** Informational marker for a system-owned default drain. */
-  defaultFor?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSourceCase0DefaultFor | undefined;
-  kind: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSourceCase0Kind;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSourceCase1Kind = "integration";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSourceCase1 {
-  externalResourceId?: string | undefined;
-  integrationConfigurationId: string;
-  integrationId: string;
-  kind: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSourceCase1Kind;
-  resourceId?: string | undefined;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSource =
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSourceCase0
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSourceCase1;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemStatus =
-  | "disabled"
-  | "enabled"
-  | "errored";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStatsState =
-  | "failing"
-  | "healthy"
-  | "unknown";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStatsWindow = "24h";
-/** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStats {
-  /** Finished deliveries in the window: delivered plus finally failed. */
-  attempts: number;
-  /** Deliveries that finally failed in the window. */
-  failures: number;
-  state: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStatsState;
-  /** Deliveries that finally failed in the window, after any automatic retries. */
-  totalFailedDeliveries: number;
-  /** Deliveries whose first try failed and were scheduled for an automatic retry in the window, whatever their final outcome. */
-  totalRetriedDeliveries: number;
-  /** Deliveries delivered in the window, on the first try or after automatic retries. */
-  totalSuccessfulDeliveries: number;
-  window: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStatsWindow;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0DeploymentEnvironmentsItem =
-  | "preview"
-  | "production";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0DeploymentEnvironmentsList =
-  Array<GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0DeploymentEnvironmentsItem>;
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0Deployment {
-  environments?:
-    | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0DeploymentEnvironmentsList
-    | undefined;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0LogSourcesItem =
-  | "build"
-  | "edge"
-  | "external"
-  | "firewall"
-  | "lambda"
-  | "redirect"
-  | "static";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0LogSourcesList =
-  Array<GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0LogSourcesItem>;
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0Log {
-  legacy_excludeCachedStaticAssetLogs?: boolean | undefined;
-  sources?:
-    | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0LogSourcesList
-    | undefined;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0ProjectIdsList =
-  Array<string>;
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0Project {
-  ids?:
-    | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0ProjectIdsList
-    | undefined;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0Type = "basic";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0 {
-  deployment?:
-    | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0Deployment
-    | undefined;
-  log?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0Log | undefined;
-  project?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0Project | undefined;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase1Type = "odata";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase1 {
-  text: string;
-  type: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase1Type;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2Filter =
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase0
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2FilterCase1;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2Version = "v2";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2 {
-  filter: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2Filter;
-  version: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2Version;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase0Access = "all";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase0ManagedBy =
-  | "drain"
-  | "integration";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase0 {
-  access: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase0Access;
-  managedBy: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase0ManagedBy;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase1Access = "some";
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase1ProjectIdsList =
-  Array<string>;
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase1ManagedBy =
-  | "drain"
-  | "integration";
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase1 {
-  access: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase1Access;
-  projectIds: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase1ProjectIdsList;
-  managedBy: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase1ManagedBy;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccess =
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase0
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccessCase1;
-export interface GetAllLogDrainsResponseBodyCase1DrainsCase1Item {
-  createdAt: number;
-  delivery: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDelivery;
-  disabledAt?: number | undefined;
-  disabledBy?: string | undefined;
-  disabledReason?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDisabledReason | undefined;
-  firstErrorTimestamp?: number | undefined;
-  id: string;
-  name: string;
-  ownerId: string;
-  projectIds?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectIdsList | undefined;
-  sampling?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSamplingList | undefined;
-  schemas: GetAllLogDrainsResponseBodyCase1DrainsCase0ItemSchemas;
-  source: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemSource;
-  status?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemStatus | undefined;
-  teamId?: string | null | undefined;
-  updatedAt: number;
-  /** Delivery health of a drain over the last 24 hours, counted on finished deliveries (a delivery saved by an automatic retry counts once, as delivered): `failing` when more than 5 deliveries failed and they are at least 1% of all finished deliveries, `healthy` otherwise, and `unknown` when no delivery finished in the window. */
-  deliveryStats?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemDeliveryStats | undefined;
-  /** Whether Vercel may pause the drain when most of its deliveries keep failing for 3 days. Owners get failure emails either way. */
-  enableAutoPause?: boolean | undefined;
-  filterV2?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemFilterV2 | undefined;
-  integrationConfigurationUri?: string | undefined;
-  integrationIcon?: string | undefined;
-  integrationWebsite?: string | undefined;
-  projectAccess?: GetAllLogDrainsResponseBodyCase1DrainsCase1ItemProjectAccess | undefined;
-}
-export type GetAllLogDrainsResponseBodyCase1DrainsCase1List =
-  Array<GetAllLogDrainsResponseBodyCase1DrainsCase1Item>;
-export type GetAllLogDrainsResponseBodyCase1Drains =
-  | GetAllLogDrainsResponseBodyCase1DrainsCase0List
-  | GetAllLogDrainsResponseBodyCase1DrainsCase1List;
-export interface GetAllLogDrainsResponseBodyCase1 {
-  drains: GetAllLogDrainsResponseBodyCase1Drains;
-}
-export type GetAllLogDrainsResponseBody =
-  | GetAllLogDrainsResponseBodyCase0List
-  | GetAllLogDrainsResponseBodyCase1;
-export type GetAllLogDrainsResponse = GetAllLogDrainsResponseBody;
+export type GetAllLogDrainsResponseBodyList = Array<GetAllLogDrainsResponseBodyItem>;
+export type GetAllLogDrainsResponse = GetAllLogDrainsResponseBodyList;
 export interface GetConfigurableLogDrainRequest {
   id: string;
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -988,6 +432,8 @@ export interface GetConfigurableLogDrainResponse {
   projectsMetadata?: GetConfigurableLogDrainResponseProjectsMetadataList | null | undefined;
 }
 export interface GetIntegrationLogDrainsRequest {
+  /** Return the endpoint, header values and signing secret of the drain in clear. Needs permission to update drains, and never applies to the values of a drain connected to a Marketplace store. */
+  includeSecrets?: boolean | undefined;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
@@ -1078,24 +524,6 @@ export interface GetIntegrationLogDrainsResponseBodyItem {
 export type GetIntegrationLogDrainsResponseBodyList =
   Array<GetIntegrationLogDrainsResponseBodyItem>;
 export type GetIntegrationLogDrainsResponse = GetIntegrationLogDrainsResponseBodyList;
-export type CreateConfigurableLogDrainError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Creates a Configurable Log Drain (deprecated) Creates a configurable log drain. This endpoint must be called with a team AccessToken (integration OAuth2 clients are not allowed) */
-export const createConfigurableLogDrain: API.OperationMethod<
-  CreateConfigurableLogDrainRequest,
-  CreateConfigurableLogDrainResponse,
-  CreateConfigurableLogDrainError,
-  VercelOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<CreateConfigurableLogDrainRequest>,
-  output: __S(5, __c1, 1) as any as S.Schema<CreateConfigurableLogDrainResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
-  serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "CreateConfigurableLogDrain",
-}));
-
 export type CreateLogDrainError = BadRequest | Forbidden | NotFound | VercelOpError;
 /** Creates a new Integration Log Drain (deprecated) Creates an Integration log drain. This endpoint must be called with an OAuth2 client (integration), since log drains are tied to integrations. If it is called with a different token type it will produce a 400 error. */
 export const createLogDrain: API.OperationMethod<
@@ -1104,8 +532,8 @@ export const createLogDrain: API.OperationMethod<
   CreateLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<CreateLogDrainRequest>,
-  output: __S(13, __c3, 1) as any as S.Schema<CreateLogDrainResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<CreateLogDrainRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<CreateLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1127,8 +555,8 @@ export const deleteConfigurableLogDrain: API.OperationMethod<
   DeleteConfigurableLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteConfigurableLogDrainRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<DeleteConfigurableLogDrainResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<DeleteConfigurableLogDrainRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<DeleteConfigurableLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1145,8 +573,8 @@ export const deleteIntegrationLogDrain: API.OperationMethod<
   DeleteIntegrationLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<DeleteIntegrationLogDrainRequest>,
-  output: __S(20, __c5, 0) as any as S.Schema<DeleteIntegrationLogDrainResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteIntegrationLogDrainRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<DeleteIntegrationLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1163,8 +591,8 @@ export const getAllLogDrains: API.OperationMethod<
   GetAllLogDrainsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetAllLogDrainsRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<GetAllLogDrainsResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<GetAllLogDrainsRequest>,
+  output: __S(23, __c5, 3) as any as S.Schema<GetAllLogDrainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1181,8 +609,8 @@ export const getConfigurableLogDrain: API.OperationMethod<
   GetConfigurableLogDrainError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(35, __c8, 3) as any as S.Schema<GetConfigurableLogDrainRequest>,
-  output: __S(34, __c8, 2) as any as S.Schema<GetConfigurableLogDrainResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetConfigurableLogDrainRequest>,
+  output: __S(29, __c7, 1) as any as S.Schema<GetConfigurableLogDrainResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1199,8 +627,8 @@ export const getIntegrationLogDrains: API.OperationMethod<
   GetIntegrationLogDrainsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetIntegrationLogDrainsRequest>,
-  output: __S(3, __c0, 3) as any as S.Schema<GetIntegrationLogDrainsResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetIntegrationLogDrainsRequest>,
+  output: __S(35, __c8, 3) as any as S.Schema<GetIntegrationLogDrainsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -1217,87 +645,14 @@ function __c0(j: number): any {
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v2/integrations/log-drains", code: 200 })),
-      ).annotate({ identifier: "GetIntegrationLogDrainsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          branch: S.optional(S.String),
-          clientId: S.optional(S.String),
-          configurationId: S.optional(S.String),
-          createdAt: S.Number,
-          createdFrom: S.optional(S.String),
-          deliveryFormat: S.optional(S.String),
-          environments: S.optional(__S(10, __c2, 2)),
-          headers: S.optional(__S(8, __c2, 0)),
-          id: S.String,
           name: S.String,
-          ownerId: S.String,
-          projectId: S.optional(S.NullOr(S.String)),
-          projectIds: S.optional(__S(9, __c2, 1)),
-          samplingRate: S.optional(S.Number),
-          source: S.Unknown,
-          sources: S.optional(__S(10, __c2, 2)),
-          url: S.String,
-        }),
-      ).annotate({ identifier: "GetIntegrationLogDrainsResponseBodyItem" });
-    case 2:
-      return S.Array(__S(1, __c0, 1));
-    case 3:
-      return S.suspend(() => __S(2, __c0, 2).pipe(T.RawResponseRoot())).annotate({
-        identifier: "GetIntegrationLogDrainsResponse",
-      });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          deliveryFormat: S.String,
-          url: S.String,
-          headers: S.optional(__S(8, __c2, 0)),
-          projectIds: S.optional(__S(9, __c2, 1)),
-          sources: __S(10, __c2, 2),
-          environments: S.optional(__S(10, __c2, 2)),
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          samplingRate: S.optional(S.Number),
-          name: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/log-drains", code: 200 })),
-      ).annotate({ identifier: "CreateConfigurableLogDrainRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateConfigurableLogDrainResponse",
-      });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, S.String);
-    case 1:
-      return S.Array(S.String);
-    case 2:
-      return S.Array(S.String);
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-          name: S.String,
-          projectIds: S.optional(__S(9, __c2, 1)),
+          projectIds: S.optional(__S(4, __c1, 0)),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           deliveryFormat: S.optional(S.String),
           url: S.String,
-          sources: S.optional(__S(10, __c2, 2)),
-          headers: S.optional(__S(8, __c2, 0)),
-          environments: S.optional(__S(10, __c2, 2)),
+          sources: S.optional(__S(5, __c1, 1)),
+          headers: S.optional(__S(6, __c1, 2)),
+          environments: S.optional(__S(5, __c1, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v2/integrations/log-drains", code: 200 })),
       ).annotate({ identifier: "CreateLogDrainRequest" });
     case 1:
@@ -1309,22 +664,32 @@ function __c3(j: number): any {
           createdAt: S.Number,
           createdFrom: S.optional(S.String),
           deliveryFormat: S.optional(S.String),
-          environments: S.optional(__S(10, __c2, 2)),
-          headers: S.optional(__S(8, __c2, 0)),
+          environments: S.optional(__S(5, __c1, 1)),
+          headers: S.optional(__S(6, __c1, 2)),
           id: S.String,
           name: S.String,
           ownerId: S.String,
           projectId: S.optional(S.NullOr(S.String)),
-          projectIds: S.optional(__S(9, __c2, 1)),
+          projectIds: S.optional(__S(4, __c1, 0)),
           samplingRate: S.optional(S.Number),
           source: S.Unknown,
-          sources: S.optional(__S(10, __c2, 2)),
+          sources: S.optional(__S(5, __c1, 1)),
           url: S.String,
         }),
       ).annotate({ identifier: "CreateLogDrainResponse" });
   }
 }
-function __c4(j: number): any {
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1336,7 +701,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteConfigurableLogDrainRequest" });
   }
 }
-function __c5(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1344,7 +709,7 @@ function __c5(j: number): any {
       });
   }
 }
-function __c6(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1356,26 +721,39 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteIntegrationLogDrainRequest" });
   }
 }
-function __c7(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectId: S.optional(S.String.pipe(T.Query())),
           projectIdOrName: S.optional(S.String.pipe(T.Query())),
-          includeMetadata: S.optional(S.Boolean.pipe(T.Query())),
-          includeDeliveryStats: S.optional(S.Boolean.pipe(T.Query())),
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/log-drains", code: 200 })),
       ).annotate({ identifier: "GetAllLogDrainsRequest" });
     case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() =>
+        S.Struct({
+          clientId: S.optional(S.String),
+          configurationId: S.optional(S.String),
+          createdFrom: S.optional(S.String),
+          integrationConfigurationUri: S.optional(S.String),
+          integrationIcon: S.optional(S.String),
+          integrationWebsite: S.optional(S.String),
+          projectsMetadata: S.optional(S.NullOr(__S(25, __c6, 1))),
+        }),
+      ).annotate({ identifier: "GetAllLogDrainsResponseBodyItem" });
+    case 2:
+      return S.Array(__S(21, __c5, 1));
+    case 3:
+      return S.suspend(() => __S(22, __c5, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetAllLogDrainsResponse",
       });
   }
 }
-function __c8(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1385,10 +763,23 @@ function __c8(j: number): any {
           latestDeployment: S.optional(S.String),
           name: S.String,
         }),
-      ).annotate({ identifier: "GetAllLogDrainsResponseBodyCase0ItemProjectsMetadataItem" });
+      ).annotate({ identifier: "GetAllLogDrainsResponseBodyItemProjectsMetadataItem" });
     case 1:
-      return S.Array(__S(32, __c8, 0));
-    case 2:
+      return S.Array(__S(24, __c6, 0));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/log-drains/{id}", code: 200 })),
+      ).annotate({ identifier: "GetConfigurableLogDrainRequest" });
+    case 1:
       return S.suspend(() =>
         S.Struct({
           clientId: S.optional(S.String),
@@ -1397,17 +788,49 @@ function __c8(j: number): any {
           integrationConfigurationUri: S.optional(S.String),
           integrationIcon: S.optional(S.String),
           integrationWebsite: S.optional(S.String),
-          projectsMetadata: S.optional(S.NullOr(__S(33, __c8, 1))),
+          projectsMetadata: S.optional(S.NullOr(__S(25, __c6, 1))),
         }),
-      ).annotate({ identifier: "GetAllLogDrainsResponseBodyCase0Item" });
-    case 3:
+      ).annotate({ identifier: "GetConfigurableLogDrainResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
+          includeSecrets: S.optional(S.Boolean.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/log-drains/{id}", code: 200 })),
-      ).annotate({ identifier: "GetConfigurableLogDrainRequest" });
+        }).pipe(T.Http({ method: "GET", uri: "/v2/integrations/log-drains", code: 200 })),
+      ).annotate({ identifier: "GetIntegrationLogDrainsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          branch: S.optional(S.String),
+          clientId: S.optional(S.String),
+          configurationId: S.optional(S.String),
+          createdAt: S.Number,
+          createdFrom: S.optional(S.String),
+          deliveryFormat: S.optional(S.String),
+          environments: S.optional(__S(5, __c1, 1)),
+          headers: S.optional(__S(6, __c1, 2)),
+          id: S.String,
+          name: S.String,
+          ownerId: S.String,
+          projectId: S.optional(S.NullOr(S.String)),
+          projectIds: S.optional(__S(4, __c1, 0)),
+          samplingRate: S.optional(S.Number),
+          source: S.Unknown,
+          sources: S.optional(__S(5, __c1, 1)),
+          url: S.String,
+        }),
+      ).annotate({ identifier: "GetIntegrationLogDrainsResponseBodyItem" });
+    case 2:
+      return S.Array(__S(33, __c8, 1));
+    case 3:
+      return S.suspend(() => __S(34, __c8, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetIntegrationLogDrainsResponse",
+      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -131,7 +131,7 @@ export interface CancelVersionDestructionResponse {
 }
 export interface PasswordPayloadSpecification {
   /** key of the entry to store generated password value */
-  passwordKey?: string | Redacted.Redacted<string> | undefined;
+  passwordKey?: Redacted.Redacted<string> | undefined;
   /** password length; by default, a reasonable length will be decided */
   length?: string | undefined;
   /** whether at least one A..Z character is included in the password, true by default */
@@ -149,7 +149,7 @@ export interface PasswordPayloadSpecification {
 }
 export type StringMap = { [key: string]: string | undefined };
 export interface CreateSecretRequest {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: PasswordPayloadSpecification | undefined;
   /** ID of the folder to create a secret in. */
   folderId?: string | undefined;
   /** Name of the secret. */
@@ -241,15 +241,21 @@ export interface GetSecretRequest {
   /** ID of the secret to return. To get a secret ID make a [List] request. */
   secretId: string;
 }
-export type SecretStatus = "STATUS_UNSPECIFIED" | "CREATING" | "ACTIVE" | "INACTIVE";
+export type SecretStatus =
+  | "STATUS_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "INACTIVE"
+  | (string & {});
 export type VersionStatus =
   | "STATUS_UNSPECIFIED"
   | "ACTIVE"
   | "SCHEDULED_FOR_DESTRUCTION"
-  | "DESTROYED";
+  | "DESTROYED"
+  | (string & {});
 export type StringList = Array<string>;
 export interface Version {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: PasswordPayloadSpecification | undefined;
   /** ID of the version. */
   id: string;
   /** ID of the secret that the version belongs to. */
@@ -266,7 +272,7 @@ export interface Version {
   payloadEntryKeys: StringList;
 }
 export interface GetSecretResponse {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: PasswordPayloadSpecification | undefined;
   /** ID of the secret. */
   id: string;
   /** ID of the folder that the secret belongs to. */
@@ -364,7 +370,7 @@ export interface ListSecretsRequest {
 }
 /** A secret that may contain several versions of the payload. */
 export interface Secret {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: PasswordPayloadSpecification | undefined;
   /** ID of the secret. */
   id: string;
   /** ID of the folder that the secret belongs to. */
@@ -488,10 +494,14 @@ export interface SetCurrentVersionResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }
@@ -523,7 +533,7 @@ export interface UpdateAccessBindingsResponse {
   response?: unknown | undefined;
 }
 export interface UpdateSecretRequest {
-  passwordPayloadSpecification?: string | Redacted.Redacted<string> | undefined;
+  passwordPayloadSpecification?: PasswordPayloadSpecification | undefined;
   /** ID of the secret to update. */
   secretId: string;
   /** Field mask that specifies which attributes of the secret are going to be updated. */

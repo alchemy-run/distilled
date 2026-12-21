@@ -250,7 +250,7 @@ export interface BlobStorageClassTypeProperties {
   /** Azure Storage Account Name */
   azureStorageAccountName: string;
   /** Azure Storage Account Key */
-  azureStorageAccountKey: string | Redacted.Redacted<string>;
+  azureStorageAccountKey: Redacted.Redacted<string>;
 }
 /** Type of the storage class. */
 export type NativeStorageClassTypePropertiesType = "Native";
@@ -300,7 +300,7 @@ export interface SmbStorageClassTypeProperties {
   /** Server username */
   username?: string | undefined;
   /** Server password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Server domain */
   domain?: string | undefined;
 }
@@ -629,7 +629,7 @@ export interface StorageClassTypePropertiesUpdate {
   /** Azure Storage Account Name */
   azureStorageAccountName?: string | undefined;
   /** Azure Storage Account Key */
-  azureStorageAccountKey?: string | Redacted.Redacted<string> | undefined;
+  azureStorageAccountKey?: Redacted.Redacted<string> | undefined;
   /** NFS Server */
   server?: string | undefined;
   /** NFS share */
@@ -645,7 +645,7 @@ export interface StorageClassTypePropertiesUpdate {
   /** Server username */
   username?: string | undefined;
   /** Server password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Server domain */
   domain?: string | undefined;
 }

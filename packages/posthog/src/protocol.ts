@@ -1,10 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
-import * as Effect from "effect/Effect";
 /**
  * PosthogProtocol -- hand-written.
  *
@@ -25,9 +18,19 @@ import * as Effect from "effect/Effect";
  *             HTTP-status classes (with retryAfter on retryable statuses),
  *             falling back to `UnknownPosthogError`.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
+import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { UnknownPosthogError, PosthogParseError, type PosthogServiceError } from "./errors.ts";
 
 /**
@@ -37,10 +40,15 @@ import { UnknownPosthogError, PosthogParseError, type PosthogServiceError } from
  * `API.OperationMethod<I, O, PosthogOpError, PosthogOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
-export type PosthogOpError = PosthogServiceError | ErrorOf<typeof PosthogProtocol>;
+export type PosthogOpError =
+  | PosthogServiceError
+  | ErrorOf<typeof PosthogProtocol | typeof PosthogPublicProtocol>;
 
 /** Context (requirements) shared by every generated PostHog operation. */
 export type PosthogOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type PosthogPublicOpContext = HttpClient.HttpClient;
 
 /**
  * PostHog returns Django REST Framework style errors:
@@ -69,6 +77,12 @@ const drfErrorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
+const failures = {
+  errorEnvelope: drfErrorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownPosthogError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new PosthogParseError({ body, cause }),
+};
+
 export const PosthogProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request) picks up rotations. Its ConfigError channel is erased at the
@@ -78,7 +92,12 @@ export const PosthogProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  errorEnvelope: drfErrorEnvelope,
-  unknownError: (info) => new UnknownPosthogError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new PosthogParseError({ body, cause }),
+  ...failures,
+});
+
+export const PosthogPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

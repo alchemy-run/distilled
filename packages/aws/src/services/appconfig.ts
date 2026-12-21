@@ -175,10 +175,10 @@ export type LongName = string;
 export type Uri = string;
 export type RoleArn = string;
 export type ValidatorType = "JSON_SCHEMA" | "LAMBDA" | (string & {});
-export type StringWithLengthBetween0And32768 = string | redacted.Redacted<string>;
+export type StringWithLengthBetween0And32768 = redacted.Redacted<string>;
 export interface Validator {
   Type: ValidatorType;
-  Content: string | redacted.Redacted<string>;
+  Content: redacted.Redacted<string>;
 }
 export type ValidatorList = Validator[];
 export type ConfigurationProfileType = string;

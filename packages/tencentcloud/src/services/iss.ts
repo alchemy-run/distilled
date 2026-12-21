@@ -182,10 +182,10 @@ export interface AddRecordTemplateResponse {
 export interface AddStreamAuthRequest {
   Id: string;
   PullState: number;
-  PullSecret: string | Redacted.Redacted<string>;
+  PullSecret: Redacted.Redacted<string>;
   PullExpired: number;
   PushState: number;
-  PushSecret: string | Redacted.Redacted<string>;
+  PushSecret: Redacted.Redacted<string>;
   PushExpired: number;
   ExcludePushDomainIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -194,10 +194,10 @@ export interface AddStreamAuthRequest {
 export interface AddStreamAuthData {
   Id?: string | undefined;
   PullState?: number | undefined;
-  PullSecret?: string | Redacted.Redacted<string> | undefined;
+  PullSecret?: Redacted.Redacted<string> | undefined;
   PullExpired?: number | undefined;
   PushState?: number | undefined;
-  PushSecret?: string | Redacted.Redacted<string> | undefined;
+  PushSecret?: Redacted.Redacted<string> | undefined;
   PushExpired?: number | undefined;
   AppId?: number | undefined;
   ExcludePushDomainIds?: StringList | undefined;
@@ -213,7 +213,7 @@ export interface AddUserDeviceRequest {
   OrganizationId: string;
   ClusterId: string;
   TransportProtocol?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   GatewayId?: string | undefined;
   ProtocolType?: number | undefined;
@@ -235,7 +235,7 @@ export interface AddDeviceData {
   ClusterId?: string | undefined;
   ClusterName?: string | undefined;
   TransportProtocol?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   Status?: number | undefined;
   OrganizationId?: number | undefined;
@@ -452,7 +452,7 @@ export interface CreateVideoDownloadTaskResponse {
 }
 export interface CallbackURL {
   Url?: string | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   Enable?: boolean | undefined;
 }
 export interface CreateVideoSnapshotConfigRequest {
@@ -869,6 +869,7 @@ export interface DescribeRecordPlaybackUrlRequest {
   EndTime: number;
   IsInternal?: boolean | undefined;
   CorrectTimestamp?: boolean | undefined;
+  Scale?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -996,7 +997,7 @@ export interface DescribeDeviceData {
   ClusterId?: string | undefined;
   ClusterName?: string | undefined;
   TransportProtocol?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   SipId?: string | undefined;
   SipDomain?: string | undefined;
@@ -1168,7 +1169,7 @@ export interface ListDeviceInfo {
   TransportProtocol?: number | undefined;
   Name?: string | undefined;
   Type?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   ClusterId?: string | undefined;
   ClusterName?: string | undefined;
@@ -1771,7 +1772,7 @@ export interface UpdateUserDeviceRequest {
   DeviceId: string;
   Name?: string | undefined;
   TransportProtocol?: number | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Description?: string | undefined;
   Ip?: string | undefined;
   Port?: number | undefined;
@@ -4865,6 +4866,7 @@ function __c74(j: number): any {
           EndTime: S.Number,
           IsInternal: S.optional(S.Boolean),
           CorrectTimestamp: S.optional(S.Boolean),
+          Scale: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "iss", version: "2023-05-17", action: "DescribeRecordPlaybackUrl" }),

@@ -1,8 +1,3 @@
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { relative } from "node:path";
-import * as Bedrock from "@distilled.cloud/aws/bedrock-runtime";
 /**
  * Telemetry lab (brainstorm). Runs a few real distilled operations against a
  * mocked HttpClient under each telemetry level and records, per scenario:
@@ -13,6 +8,12 @@ import * as Bedrock from "@distilled.cloud/aws/bedrock-runtime";
  *
  *   node --experimental-transform-types --conditions=bun lab.ts
  */
+
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { relative } from "node:path";
+import * as Bedrock from "@distilled.cloud/aws/bedrock-runtime";
 import * as AwsCredentials from "@distilled.cloud/aws/Credentials";
 import * as DynamoDB from "@distilled.cloud/aws/dynamodb";
 import * as AwsEndpoint from "@distilled.cloud/aws/Endpoint";
@@ -32,11 +33,11 @@ import * as Telemetry from "@distilled.cloud/core/telemetry";
 import { TelemetryDebug } from "@distilled.cloud/core/telemetry-debug";
 import * as FlyCredentials from "@distilled.cloud/fly-io/Credentials";
 import * as FlyMachines from "@distilled.cloud/fly-io/machines";
-import * as Compute from "@distilled.cloud/gcp/compute_v1";
-import * as GcpCredentials from "@distilled.cloud/gcp/Credentials";
-import * as Storage from "@distilled.cloud/gcp/storage_v1";
 import * as GitHubCredentials from "@distilled.cloud/github/Credentials";
 import * as GitHubRepos from "@distilled.cloud/github/repos";
+import * as Compute from "@distilled.cloud/google/compute_v1";
+import * as GcpCredentials from "@distilled.cloud/google/Credentials";
+import * as Storage from "@distilled.cloud/google/storage_v1";
 import * as NeonCredentials from "@distilled.cloud/neon/Credentials";
 import * as Neon from "@distilled.cloud/neon/neon";
 import { CredentialsFromToken, GraphQLLive, Railway } from "@distilled.cloud/railway";

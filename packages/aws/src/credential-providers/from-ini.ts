@@ -1,15 +1,16 @@
-import * as Effect from "effect/Effect";
-import * as FileSystem from "effect/FileSystem";
-import type * as HttpClient from "effect/http/HttpClient";
-import * as Path from "effect/Path";
-import * as Redacted from "effect/Redacted";
-import * as Auth from "../auth.ts";
 /**
  * Credentials from the shared config and credentials files: static keys,
  * `role_arn` + `source_profile` / `credential_source` (assumed through
  * STS), `web_identity_token_file`, `credential_process`, `aws login`
  * console sessions (`login_session`), and SSO profiles.
  */
+
+import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
+import type * as HttpClient from "effect/http/HttpClient";
+import * as Path from "effect/Path";
+import * as Redacted from "effect/Redacted";
+import * as Auth from "../auth.ts";
 import type { AwsCredentialIdentity } from "../credentials-service.ts";
 import { createLazyProvider } from "../credentials-service.ts";
 import { chain, type CredentialSource, CredentialSourceError } from "./credential-source.ts";
@@ -77,8 +78,8 @@ const isCredentialSourceWithoutRoleArn = (profile: Profile) =>
 
 const staticCredentials = (profile: Profile): AwsCredentialIdentity => ({
   accessKeyId: profile.aws_access_key_id!,
-  secretAccessKey: profile.aws_secret_access_key!,
-  sessionToken: profile.aws_session_token,
+  secretAccessKey: Redacted.make(profile.aws_secret_access_key!),
+  ...(profile.aws_session_token && { sessionToken: Redacted.make(profile.aws_session_token) }),
   ...(profile.aws_credential_scope && {
     credentialScope: profile.aws_credential_scope,
   }),
@@ -122,8 +123,8 @@ const ssoCredentials = (profileName: string): CredentialSource =>
   Auth.loadProfileCredentials(profileName).pipe(
     Effect.map((resolved): AwsCredentialIdentity => ({
       accessKeyId: Redacted.value(resolved.accessKeyId),
-      secretAccessKey: Redacted.value(resolved.secretAccessKey),
-      sessionToken: resolved.sessionToken ? Redacted.value(resolved.sessionToken) : undefined,
+      secretAccessKey: resolved.secretAccessKey,
+      sessionToken: resolved.sessionToken,
       expiration: resolved.expiration === undefined ? undefined : new Date(resolved.expiration),
     })),
     Effect.mapError(
@@ -199,7 +200,7 @@ const resolveAssumeRoleCredentials = (
       return yield* new CredentialSourceError({
         message:
           `Detected a cycle attempting to resolve credentials for profile` +
-          ` ${getProfileName(options.profile)}. Profiles visited: ` +
+          ` ${yield* getProfileName(options.profile)}. Profiles visited: ` +
           [...visited].join(", "),
       });
     }
@@ -244,7 +245,9 @@ const resolveAssumeRoleCredentials = (
  */
 export const iniSource = (options: FromIniOptions = {}): CredentialSource =>
   Effect.flatMap(loadProfiles(), (profiles) =>
-    resolveProfileData(getProfileName(options.profile), profiles, options, new Set()),
+    Effect.flatMap(getProfileName(options.profile), (profileName) =>
+      resolveProfileData(profileName, profiles, options, new Set()),
+    ),
   );
 
 const hints = ["Check ~/.aws/credentials and ~/.aws/config for the profile."];

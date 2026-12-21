@@ -228,14 +228,14 @@ export class UnprocessableEntityException
     /*@__PURE__*/ T.HttpError(422),
   ).pipe(C.withBadRequestError) {}
 export type VoiceConnectorId = string;
-export type E164PhoneNumber = string | redacted.Redacted<string>;
-export type E164PhoneNumberList = (string | redacted.Redacted<string>)[];
+export type E164PhoneNumber = redacted.Redacted<string>;
+export type E164PhoneNumberList = redacted.Redacted<string>[];
 export interface AssociatePhoneNumbersWithVoiceConnectorRequest {
   VoiceConnectorId: string;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
+  E164PhoneNumbers: redacted.Redacted<string>[];
   ForceAssociate?: boolean | undefined;
 }
-export type SensitiveNonEmptyString = string | redacted.Redacted<string>;
+export type SensitiveNonEmptyString = redacted.Redacted<string>;
 export type ErrorCode =
   | "BadRequest"
   | "Conflict"
@@ -256,7 +256,7 @@ export type ErrorCode =
   | "Validation"
   | (string & {});
 export interface PhoneNumberError {
-  PhoneNumberId?: string | redacted.Redacted<string> | undefined;
+  PhoneNumberId?: redacted.Redacted<string> | undefined;
   ErrorCode?: ErrorCode | undefined;
   ErrorMessage?: string | undefined;
 }
@@ -267,7 +267,7 @@ export interface AssociatePhoneNumbersWithVoiceConnectorResponse {
 export type NonEmptyString = string;
 export interface AssociatePhoneNumbersWithVoiceConnectorGroupRequest {
   VoiceConnectorGroupId: string;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
+  E164PhoneNumbers: redacted.Redacted<string>[];
   ForceAssociate?: boolean | undefined;
 }
 export interface AssociatePhoneNumbersWithVoiceConnectorGroupResponse {
@@ -281,13 +281,13 @@ export interface BatchDeletePhoneNumberResponse {
   PhoneNumberErrors?: PhoneNumberError[] | undefined;
 }
 export type PhoneNumberProductType = "VoiceConnector" | "SipMediaApplicationDialIn" | (string & {});
-export type CallingName = string | redacted.Redacted<string>;
-export type PhoneNumberName = string | redacted.Redacted<string>;
+export type CallingName = redacted.Redacted<string>;
+export type PhoneNumberName = redacted.Redacted<string>;
 export interface UpdatePhoneNumberRequestItem {
-  PhoneNumberId: string | redacted.Redacted<string>;
+  PhoneNumberId: redacted.Redacted<string>;
   ProductType?: PhoneNumberProductType | undefined;
-  CallingName?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export type UpdatePhoneNumberRequestItemList = UpdatePhoneNumberRequestItem[];
 export interface BatchUpdatePhoneNumberRequest {
@@ -298,8 +298,8 @@ export interface BatchUpdatePhoneNumberResponse {
 }
 export interface CreatePhoneNumberOrderRequest {
   ProductType: PhoneNumberProductType;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
-  Name?: string | redacted.Redacted<string> | undefined;
+  E164PhoneNumbers: redacted.Redacted<string>[];
+  Name?: redacted.Redacted<string> | undefined;
 }
 export type GuidString = string;
 export type PhoneNumberOrderStatus =
@@ -318,7 +318,7 @@ export type PhoneNumberOrderStatus =
 export type PhoneNumberOrderType = "New" | "Porting" | (string & {});
 export type OrderedPhoneNumberStatus = "Processing" | "Acquired" | "Failed" | (string & {});
 export interface OrderedPhoneNumber {
-  E164PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  E164PhoneNumber?: redacted.Redacted<string> | undefined;
   Status?: OrderedPhoneNumberStatus | undefined;
 }
 export type OrderedPhoneNumberList = OrderedPhoneNumber[];
@@ -336,8 +336,8 @@ export interface PhoneNumberOrder {
 export interface CreatePhoneNumberOrderResponse {
   PhoneNumberOrder?: PhoneNumberOrder | undefined;
 }
-export type ParticipantPhoneNumberList = (string | redacted.Redacted<string>)[];
-export type ProxySessionNameString = string | redacted.Redacted<string>;
+export type ParticipantPhoneNumberList = redacted.Redacted<string>[];
+export type ProxySessionNameString = redacted.Redacted<string>;
 export type PositiveInteger = number;
 export type Capability = "Voice" | "SMS" | (string & {});
 export type CapabilityList = Capability[];
@@ -351,8 +351,8 @@ export interface GeoMatchParams {
 }
 export interface CreateProxySessionRequest {
   VoiceConnectorId: string;
-  ParticipantPhoneNumbers: (string | redacted.Redacted<string>)[];
-  Name?: string | redacted.Redacted<string> | undefined;
+  ParticipantPhoneNumbers: redacted.Redacted<string>[];
+  Name?: redacted.Redacted<string> | undefined;
   ExpiryMinutes?: number | undefined;
   Capabilities: Capability[];
   NumberSelectionBehavior?: NumberSelectionBehavior | undefined;
@@ -363,8 +363,8 @@ export type NonEmptyString128 = string;
 export type String128 = string;
 export type ProxySessionStatus = "Open" | "InProgress" | "Closed" | (string & {});
 export interface Participant {
-  PhoneNumber?: string | redacted.Redacted<string> | undefined;
-  ProxyPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  PhoneNumber?: redacted.Redacted<string> | undefined;
+  ProxyPhoneNumber?: redacted.Redacted<string> | undefined;
 }
 export type Participants = Participant[];
 export interface ProxySession {
@@ -386,16 +386,16 @@ export interface CreateProxySessionResponse {
   ProxySession?: ProxySession | undefined;
 }
 export type SipMediaApplicationName = string;
-export type FunctionArn = string | redacted.Redacted<string>;
+export type FunctionArn = redacted.Redacted<string>;
 export interface SipMediaApplicationEndpoint {
-  LambdaArn?: string | redacted.Redacted<string> | undefined;
+  LambdaArn?: redacted.Redacted<string> | undefined;
 }
 export type SipMediaApplicationEndpointList = SipMediaApplicationEndpoint[];
-export type TagKey = string | redacted.Redacted<string>;
-export type TagValue = string | redacted.Redacted<string>;
+export type TagKey = redacted.Redacted<string>;
+export type TagValue = redacted.Redacted<string>;
 export interface Tag {
-  Key: string | redacted.Redacted<string>;
-  Value: string | redacted.Redacted<string>;
+  Key: redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type TagList = Tag[];
 export interface CreateSipMediaApplicationRequest {
@@ -416,17 +416,15 @@ export interface SipMediaApplication {
 export interface CreateSipMediaApplicationResponse {
   SipMediaApplication?: SipMediaApplication | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
-export type SipHeadersMap = { [key: string]: string | redacted.Redacted<string> | undefined };
-export type SMACreateCallArgumentsMap = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type SensitiveString = redacted.Redacted<string>;
+export type SipHeadersMap = { [key: string]: redacted.Redacted<string> | undefined };
+export type SMACreateCallArgumentsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface CreateSipMediaApplicationCallRequest {
-  FromPhoneNumber: string | redacted.Redacted<string>;
-  ToPhoneNumber: string | redacted.Redacted<string>;
+  FromPhoneNumber: redacted.Redacted<string>;
+  ToPhoneNumber: redacted.Redacted<string>;
   SipMediaApplicationId: string;
-  SipHeaders?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  ArgumentsMap?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  SipHeaders?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  ArgumentsMap?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface SipMediaApplicationCall {
   TransactionId?: string | undefined;
@@ -536,10 +534,10 @@ export type NonEmptyString256 = string;
 export interface CreateVoiceProfileRequest {
   SpeakerSearchTaskId: string;
 }
-export type Arn = string | redacted.Redacted<string>;
+export type Arn = redacted.Redacted<string>;
 export interface VoiceProfile {
   VoiceProfileId?: string | undefined;
-  VoiceProfileArn?: string | redacted.Redacted<string> | undefined;
+  VoiceProfileArn?: redacted.Redacted<string> | undefined;
   VoiceProfileDomainId?: string | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
@@ -551,7 +549,7 @@ export interface CreateVoiceProfileResponse {
 export type VoiceProfileDomainName = string;
 export type VoiceProfileDomainDescription = string;
 export interface ServerSideEncryptionConfiguration {
-  KmsKeyArn: string | redacted.Redacted<string>;
+  KmsKeyArn: redacted.Redacted<string>;
 }
 export type ClientRequestId = string;
 export interface CreateVoiceProfileDomainRequest {
@@ -563,7 +561,7 @@ export interface CreateVoiceProfileDomainRequest {
 }
 export interface VoiceProfileDomain {
   VoiceProfileDomainId?: string | undefined;
-  VoiceProfileDomainArn?: string | redacted.Redacted<string> | undefined;
+  VoiceProfileDomainArn?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   Description?: string | undefined;
   ServerSideEncryptionConfiguration?: ServerSideEncryptionConfiguration | undefined;
@@ -574,7 +572,7 @@ export interface CreateVoiceProfileDomainResponse {
   VoiceProfileDomain?: VoiceProfileDomain | undefined;
 }
 export interface DeletePhoneNumberRequest {
-  PhoneNumberId: string | redacted.Redacted<string>;
+  PhoneNumberId: redacted.Redacted<string>;
 }
 export interface DeletePhoneNumberResponse {}
 export interface DeleteProxySessionRequest {
@@ -622,10 +620,10 @@ export interface DeleteVoiceConnectorTerminationRequest {
   VoiceConnectorId: string;
 }
 export interface DeleteVoiceConnectorTerminationResponse {}
-export type SensitiveStringList = (string | redacted.Redacted<string>)[];
+export type SensitiveStringList = redacted.Redacted<string>[];
 export interface DeleteVoiceConnectorTerminationCredentialsRequest {
   VoiceConnectorId: string;
-  Usernames: (string | redacted.Redacted<string>)[];
+  Usernames: redacted.Redacted<string>[];
 }
 export interface DeleteVoiceConnectorTerminationCredentialsResponse {}
 export interface DeleteVoiceProfileRequest {
@@ -638,14 +636,14 @@ export interface DeleteVoiceProfileDomainRequest {
 export interface DeleteVoiceProfileDomainResponse {}
 export interface DisassociatePhoneNumbersFromVoiceConnectorRequest {
   VoiceConnectorId: string;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
+  E164PhoneNumbers: redacted.Redacted<string>[];
 }
 export interface DisassociatePhoneNumbersFromVoiceConnectorResponse {
   PhoneNumberErrors?: PhoneNumberError[] | undefined;
 }
 export interface DisassociatePhoneNumbersFromVoiceConnectorGroupRequest {
   VoiceConnectorGroupId: string;
-  E164PhoneNumbers: (string | redacted.Redacted<string>)[];
+  E164PhoneNumbers: redacted.Redacted<string>[];
 }
 export interface DisassociatePhoneNumbersFromVoiceConnectorGroupResponse {
   PhoneNumberErrors?: PhoneNumberError[] | undefined;
@@ -659,7 +657,7 @@ export interface GetGlobalSettingsResponse {
   VoiceConnector?: VoiceConnectorSettings | undefined;
 }
 export interface GetPhoneNumberRequest {
-  PhoneNumberId: string | redacted.Redacted<string>;
+  PhoneNumberId: redacted.Redacted<string>;
 }
 export type Alpha2CountryCode = string;
 export type PhoneNumberType = "Local" | "TollFree" | (string & {});
@@ -702,8 +700,8 @@ export type CallingNameStatus =
   | "UpdateFailed"
   | (string & {});
 export interface PhoneNumber {
-  PhoneNumberId?: string | redacted.Redacted<string> | undefined;
-  E164PhoneNumber?: string | redacted.Redacted<string> | undefined;
+  PhoneNumberId?: redacted.Redacted<string> | undefined;
+  E164PhoneNumber?: redacted.Redacted<string> | undefined;
   PhoneNumberArn?: string | undefined;
   Country?: string | undefined;
   Type?: PhoneNumberType | undefined;
@@ -711,13 +709,13 @@ export interface PhoneNumber {
   Status?: PhoneNumberStatus | undefined;
   Capabilities?: PhoneNumberCapabilities | undefined;
   Associations?: PhoneNumberAssociation[] | undefined;
-  CallingName?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
   CallingNameStatus?: CallingNameStatus | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
   DeletionTimestamp?: Date | undefined;
   OrderId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export interface GetPhoneNumberResponse {
   PhoneNumber?: PhoneNumber | undefined;
@@ -730,7 +728,7 @@ export interface GetPhoneNumberOrderResponse {
 }
 export interface GetPhoneNumberSettingsRequest {}
 export interface GetPhoneNumberSettingsResponse {
-  CallingName?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
   CallingNameUpdatedTimestamp?: Date | undefined;
 }
 export interface GetProxySessionRequest {
@@ -750,11 +748,11 @@ export interface GetSipMediaApplicationAlexaSkillConfigurationRequest {
   SipMediaApplicationId: string;
 }
 export type AlexaSkillStatus = "ACTIVE" | "INACTIVE" | (string & {});
-export type AlexaSkillId = string | redacted.Redacted<string>;
-export type AlexaSkillIdList = (string | redacted.Redacted<string>)[];
+export type AlexaSkillId = redacted.Redacted<string>;
+export type AlexaSkillIdList = redacted.Redacted<string>[];
 export interface SipMediaApplicationAlexaSkillConfiguration {
   AlexaSkillStatus: AlexaSkillStatus;
-  AlexaSkillIds: (string | redacted.Redacted<string>)[];
+  AlexaSkillIds: redacted.Redacted<string>[];
 }
 export interface GetSipMediaApplicationAlexaSkillConfigurationResponse {
   SipMediaApplicationAlexaSkillConfiguration?:
@@ -818,8 +816,8 @@ export interface GetVoiceConnectorEmergencyCallingConfigurationRequest {
   VoiceConnectorId: string;
 }
 export interface DNISEmergencyCallingConfiguration {
-  EmergencyPhoneNumber: string | redacted.Redacted<string>;
-  TestPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  EmergencyPhoneNumber: redacted.Redacted<string>;
+  TestPhoneNumber?: redacted.Redacted<string> | undefined;
   CallingCountry: string;
 }
 export type DNISEmergencyCallingConfigurationList = DNISEmergencyCallingConfiguration[];
@@ -899,7 +897,7 @@ export type StringList = string[];
 export interface Proxy {
   DefaultSessionExpiryMinutes?: number | undefined;
   Disabled?: boolean | undefined;
-  FallBackPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  FallBackPhoneNumber?: redacted.Redacted<string> | undefined;
   PhoneNumberCountries?: string[] | undefined;
 }
 export interface GetVoiceConnectorProxyResponse {
@@ -916,7 +914,7 @@ export interface StreamingNotificationTarget {
 export type StreamingNotificationTargetList = StreamingNotificationTarget[];
 export interface MediaInsightsConfiguration {
   Disabled?: boolean | undefined;
-  ConfigurationArn?: string | redacted.Redacted<string> | undefined;
+  ConfigurationArn?: redacted.Redacted<string> | undefined;
 }
 export interface StreamingConfiguration {
   DataRetentionInHours: number;
@@ -935,7 +933,7 @@ export type CallingRegion = string;
 export type CallingRegionList = string[];
 export interface Termination {
   CpsLimit?: number | undefined;
-  DefaultPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  DefaultPhoneNumber?: redacted.Redacted<string> | undefined;
   CallingRegions?: string[] | undefined;
   CidrAllowedList?: string[] | undefined;
   Disabled?: boolean | undefined;
@@ -1054,7 +1052,7 @@ export interface ListSupportedPhoneNumberCountriesResponse {
   PhoneNumberCountries?: PhoneNumberCountry[] | undefined;
 }
 export interface ListTagsForResourceRequest {
-  ResourceARN: string | redacted.Redacted<string>;
+  ResourceARN: redacted.Redacted<string>;
 }
 export interface ListTagsForResourceResponse {
   Tags?: Tag[] | undefined;
@@ -1081,7 +1079,7 @@ export interface ListVoiceConnectorTerminationCredentialsRequest {
   VoiceConnectorId: string;
 }
 export interface ListVoiceConnectorTerminationCredentialsResponse {
-  Usernames?: (string | redacted.Redacted<string>)[] | undefined;
+  Usernames?: redacted.Redacted<string>[] | undefined;
 }
 export interface ListVoiceProfileDomainsRequest {
   NextToken?: string | undefined;
@@ -1089,7 +1087,7 @@ export interface ListVoiceProfileDomainsRequest {
 }
 export interface VoiceProfileDomainSummary {
   VoiceProfileDomainId?: string | undefined;
-  VoiceProfileDomainArn?: string | redacted.Redacted<string> | undefined;
+  VoiceProfileDomainArn?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   Description?: string | undefined;
   CreatedTimestamp?: Date | undefined;
@@ -1107,7 +1105,7 @@ export interface ListVoiceProfilesRequest {
 }
 export interface VoiceProfileSummary {
   VoiceProfileId?: string | undefined;
-  VoiceProfileArn?: string | redacted.Redacted<string> | undefined;
+  VoiceProfileArn?: redacted.Redacted<string> | undefined;
   VoiceProfileDomainId?: string | undefined;
   CreatedTimestamp?: Date | undefined;
   UpdatedTimestamp?: Date | undefined;
@@ -1170,7 +1168,7 @@ export interface PutVoiceConnectorProxyRequest {
   VoiceConnectorId: string;
   DefaultSessionExpiryMinutes: number;
   PhoneNumberPoolCountries: string[];
-  FallBackPhoneNumber?: string | redacted.Redacted<string> | undefined;
+  FallBackPhoneNumber?: redacted.Redacted<string> | undefined;
   Disabled?: boolean | undefined;
 }
 export interface PutVoiceConnectorProxyResponse {
@@ -1191,8 +1189,8 @@ export interface PutVoiceConnectorTerminationResponse {
   Termination?: Termination | undefined;
 }
 export interface Credential {
-  Username?: string | redacted.Redacted<string> | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
 }
 export type CredentialList = Credential[];
 export interface PutVoiceConnectorTerminationCredentialsRequest {
@@ -1201,7 +1199,7 @@ export interface PutVoiceConnectorTerminationCredentialsRequest {
 }
 export interface PutVoiceConnectorTerminationCredentialsResponse {}
 export interface RestorePhoneNumberRequest {
-  PhoneNumberId: string | redacted.Redacted<string>;
+  PhoneNumberId: redacted.Redacted<string>;
 }
 export interface RestorePhoneNumberResponse {
   PhoneNumber?: PhoneNumber | undefined;
@@ -1219,7 +1217,7 @@ export interface SearchAvailablePhoneNumbersRequest {
   NextToken?: string | undefined;
 }
 export interface SearchAvailablePhoneNumbersResponse {
-  E164PhoneNumbers?: (string | redacted.Redacted<string>)[] | undefined;
+  E164PhoneNumbers?: redacted.Redacted<string>[] | undefined;
   NextToken?: string | undefined;
 }
 export type CallLegType = "Caller" | "Callee" | (string & {});
@@ -1254,14 +1252,14 @@ export interface StopVoiceToneAnalysisTaskRequest {
 }
 export interface StopVoiceToneAnalysisTaskResponse {}
 export interface TagResourceRequest {
-  ResourceARN: string | redacted.Redacted<string>;
+  ResourceARN: redacted.Redacted<string>;
   Tags: Tag[];
 }
 export interface TagResourceResponse {}
-export type TagKeyList = (string | redacted.Redacted<string>)[];
+export type TagKeyList = redacted.Redacted<string>[];
 export interface UntagResourceRequest {
-  ResourceARN: string | redacted.Redacted<string>;
-  TagKeys: (string | redacted.Redacted<string>)[];
+  ResourceARN: redacted.Redacted<string>;
+  TagKeys: redacted.Redacted<string>[];
 }
 export interface UntagResourceResponse {}
 export interface UpdateGlobalSettingsRequest {
@@ -1269,16 +1267,16 @@ export interface UpdateGlobalSettingsRequest {
 }
 export interface UpdateGlobalSettingsResponse {}
 export interface UpdatePhoneNumberRequest {
-  PhoneNumberId: string | redacted.Redacted<string>;
+  PhoneNumberId: redacted.Redacted<string>;
   ProductType?: PhoneNumberProductType | undefined;
-  CallingName?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  CallingName?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export interface UpdatePhoneNumberResponse {
   PhoneNumber?: PhoneNumber | undefined;
 }
 export interface UpdatePhoneNumberSettingsRequest {
-  CallingName: string | redacted.Redacted<string>;
+  CallingName: redacted.Redacted<string>;
 }
 export interface UpdatePhoneNumberSettingsResponse {}
 export interface UpdateProxySessionRequest {
@@ -1298,13 +1296,11 @@ export interface UpdateSipMediaApplicationRequest {
 export interface UpdateSipMediaApplicationResponse {
   SipMediaApplication?: SipMediaApplication | undefined;
 }
-export type SMAUpdateCallArgumentsMap = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type SMAUpdateCallArgumentsMap = { [key: string]: redacted.Redacted<string> | undefined };
 export interface UpdateSipMediaApplicationCallRequest {
   SipMediaApplicationId: string;
   TransactionId: string;
-  Arguments: { [key: string]: string | redacted.Redacted<string> | undefined };
+  Arguments: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export interface UpdateSipMediaApplicationCallResponse {
   SipMediaApplicationCall?: SipMediaApplicationCall | undefined;
@@ -1352,34 +1348,34 @@ export interface UpdateVoiceProfileDomainResponse {
 }
 export interface ValidateE911AddressRequest {
   AwsAccountId: string;
-  StreetNumber: string | redacted.Redacted<string>;
-  StreetInfo: string | redacted.Redacted<string>;
-  City: string | redacted.Redacted<string>;
-  State: string | redacted.Redacted<string>;
-  Country: string | redacted.Redacted<string>;
-  PostalCode: string | redacted.Redacted<string>;
+  StreetNumber: redacted.Redacted<string>;
+  StreetInfo: redacted.Redacted<string>;
+  City: redacted.Redacted<string>;
+  State: redacted.Redacted<string>;
+  Country: redacted.Redacted<string>;
+  PostalCode: redacted.Redacted<string>;
 }
 export type ValidationResult = number;
 export interface Address {
-  streetName?: string | redacted.Redacted<string> | undefined;
-  streetSuffix?: string | redacted.Redacted<string> | undefined;
-  postDirectional?: string | redacted.Redacted<string> | undefined;
-  preDirectional?: string | redacted.Redacted<string> | undefined;
-  streetNumber?: string | redacted.Redacted<string> | undefined;
-  city?: string | redacted.Redacted<string> | undefined;
-  state?: string | redacted.Redacted<string> | undefined;
-  postalCode?: string | redacted.Redacted<string> | undefined;
-  postalCodePlus4?: string | redacted.Redacted<string> | undefined;
-  country?: string | redacted.Redacted<string> | undefined;
+  streetName?: redacted.Redacted<string> | undefined;
+  streetSuffix?: redacted.Redacted<string> | undefined;
+  postDirectional?: redacted.Redacted<string> | undefined;
+  preDirectional?: redacted.Redacted<string> | undefined;
+  streetNumber?: redacted.Redacted<string> | undefined;
+  city?: redacted.Redacted<string> | undefined;
+  state?: redacted.Redacted<string> | undefined;
+  postalCode?: redacted.Redacted<string> | undefined;
+  postalCodePlus4?: redacted.Redacted<string> | undefined;
+  country?: redacted.Redacted<string> | undefined;
 }
 export interface CandidateAddress {
-  streetInfo?: string | redacted.Redacted<string> | undefined;
-  streetNumber?: string | redacted.Redacted<string> | undefined;
-  city?: string | redacted.Redacted<string> | undefined;
-  state?: string | redacted.Redacted<string> | undefined;
-  postalCode?: string | redacted.Redacted<string> | undefined;
-  postalCodePlus4?: string | redacted.Redacted<string> | undefined;
-  country?: string | redacted.Redacted<string> | undefined;
+  streetInfo?: redacted.Redacted<string> | undefined;
+  streetNumber?: redacted.Redacted<string> | undefined;
+  city?: redacted.Redacted<string> | undefined;
+  state?: redacted.Redacted<string> | undefined;
+  postalCode?: redacted.Redacted<string> | undefined;
+  postalCodePlus4?: redacted.Redacted<string> | undefined;
+  country?: redacted.Redacted<string> | undefined;
 }
 export type CandidateAddressList = CandidateAddress[];
 export interface ValidateE911AddressResponse {
@@ -1391,6 +1387,7 @@ export interface ValidateE911AddressResponse {
 export type AssociatePhoneNumbersWithVoiceConnectorError =
   | AccessDeniedException
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -1412,6 +1409,7 @@ export const associatePhoneNumbersWithVoiceConnector: API.OperationMethod<
   errors: [
     AccessDeniedException,
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2143,6 +2141,7 @@ export const deleteVoiceConnector: API.OperationMethod<
 
 export type DeleteVoiceConnectorEmergencyCallingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2172,6 +2171,7 @@ export const deleteVoiceConnectorEmergencyCallingConfiguration: API.OperationMet
   ) as any as S.Schema<DeleteVoiceConnectorEmergencyCallingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2189,6 +2189,7 @@ export const deleteVoiceConnectorEmergencyCallingConfiguration: API.OperationMet
 
 export type DeleteVoiceConnectorExternalSystemsConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2217,6 +2218,7 @@ export const deleteVoiceConnectorExternalSystemsConfiguration: API.OperationMeth
   ) as any as S.Schema<DeleteVoiceConnectorExternalSystemsConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2275,6 +2277,7 @@ export const deleteVoiceConnectorGroup: API.OperationMethod<
 
 export type DeleteVoiceConnectorOriginationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2298,6 +2301,7 @@ export const deleteVoiceConnectorOrigination: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorOriginationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2354,6 +2358,7 @@ export const deleteVoiceConnectorProxy: API.OperationMethod<
 
 export type DeleteVoiceConnectorStreamingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2374,6 +2379,7 @@ export const deleteVoiceConnectorStreamingConfiguration: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorStreamingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2391,6 +2397,7 @@ export const deleteVoiceConnectorStreamingConfiguration: API.OperationMethod<
 
 export type DeleteVoiceConnectorTerminationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2414,6 +2421,7 @@ export const deleteVoiceConnectorTermination: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorTerminationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2431,6 +2439,7 @@ export const deleteVoiceConnectorTermination: API.OperationMethod<
 
 export type DeleteVoiceConnectorTerminationCredentialsError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2452,6 +2461,7 @@ export const deleteVoiceConnectorTerminationCredentials: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<DeleteVoiceConnectorTerminationCredentialsResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -2551,6 +2561,7 @@ export const deleteVoiceProfileDomain: API.OperationMethod<
 
 export type DisassociatePhoneNumbersFromVoiceConnectorError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -2572,6 +2583,7 @@ export const disassociatePhoneNumbersFromVoiceConnector: API.OperationMethod<
   output: __S(74, __c9, 2) as any as S.Schema<DisassociatePhoneNumbersFromVoiceConnectorResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4160,6 +4172,7 @@ export const putSipMediaApplicationLoggingConfiguration: API.OperationMethod<
 
 export type PutVoiceConnectorEmergencyCallingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4188,6 +4201,7 @@ export const putVoiceConnectorEmergencyCallingConfiguration: API.OperationMethod
   ) as any as S.Schema<PutVoiceConnectorEmergencyCallingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4252,6 +4266,7 @@ export const putVoiceConnectorExternalSystemsConfiguration: API.OperationMethod<
 
 export type PutVoiceConnectorLoggingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4272,6 +4287,7 @@ export const putVoiceConnectorLoggingConfiguration: API.OperationMethod<
   output: __S(673, __c84, 1) as any as S.Schema<PutVoiceConnectorLoggingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4290,6 +4306,7 @@ export const putVoiceConnectorLoggingConfiguration: API.OperationMethod<
 export type PutVoiceConnectorOriginationError =
   | AccessDeniedException
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4311,6 +4328,7 @@ export const putVoiceConnectorOrigination: API.OperationMethod<
   errors: [
     AccessDeniedException,
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4369,6 +4387,7 @@ export const putVoiceConnectorProxy: API.OperationMethod<
 
 export type PutVoiceConnectorStreamingConfigurationError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4389,6 +4408,7 @@ export const putVoiceConnectorStreamingConfiguration: API.OperationMethod<
   output: __S(724, __c90, 4) as any as S.Schema<PutVoiceConnectorStreamingConfigurationResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4407,6 +4427,7 @@ export const putVoiceConnectorStreamingConfiguration: API.OperationMethod<
 export type PutVoiceConnectorTerminationError =
   | AccessDeniedException
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4428,6 +4449,7 @@ export const putVoiceConnectorTermination: API.OperationMethod<
   errors: [
     AccessDeniedException,
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -4445,6 +4467,7 @@ export const putVoiceConnectorTermination: API.OperationMethod<
 
 export type PutVoiceConnectorTerminationCredentialsError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -4465,6 +4488,7 @@ export const putVoiceConnectorTerminationCredentials: API.OperationMethod<
   output: __S(344, __c43, 0) as any as S.Schema<PutVoiceConnectorTerminationCredentialsResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,
@@ -5105,6 +5129,7 @@ export const updateSipRule: API.OperationMethod<
 
 export type UpdateVoiceConnectorError =
   | BadRequestException
+  | ConflictException
   | ForbiddenException
   | NotFoundException
   | ServiceFailureException
@@ -5125,6 +5150,7 @@ export const updateVoiceConnector: API.OperationMethod<
   output: __S(256, __c32, 0) as any as S.Schema<UpdateVoiceConnectorResponse>,
   errors: [
     BadRequestException,
+    ConflictException,
     ForbiddenException,
     NotFoundException,
     ServiceFailureException,

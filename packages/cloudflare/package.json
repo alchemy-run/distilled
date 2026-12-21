@@ -1,6 +1,6 @@
 {
   "name": "@distilled.cloud/cloudflare",
-  "version": "1.0.0-rc.23",
+  "version": "1.0.0-rc.24",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -56,6 +56,13 @@
       "workerd": "./src/retry.ts",
       "default": "./lib/retry.js"
     },
+    "./SipWebhooks": {
+      "types": "./lib/sip-webhooks.d.ts",
+      "bun": "./src/sip-webhooks.ts",
+      "worker": "./src/sip-webhooks.ts",
+      "workerd": "./src/sip-webhooks.ts",
+      "default": "./lib/sip-webhooks.js"
+    },
     "./abuse-reports": {
       "types": "./lib/services/abuse_reports.d.ts",
       "bun": "./src/services/abuse_reports.ts",
@@ -64,6 +71,14 @@
       "distilled-lazy": "./lib/services.lazy/abuse_reports.js",
       "default": "./lib/services/abuse_reports.js"
     },
+    "./ai-audit": {
+      "types": "./lib/services/ai_audit.d.ts",
+      "bun": "./src/services/ai_audit.ts",
+      "worker": "./src/services/ai_audit.ts",
+      "workerd": "./src/services/ai_audit.ts",
+      "distilled-lazy": "./lib/services.lazy/ai_audit.js",
+      "default": "./lib/services/ai_audit.js"
+    },
     "./ai-gateway": {
       "types": "./lib/services/ai_gateway.d.ts",
       "bun": "./src/services/ai_gateway.ts",
@@ -71,6 +86,14 @@
       "workerd": "./src/services/ai_gateway.ts",
       "distilled-lazy": "./lib/services.lazy/ai_gateway.js",
       "default": "./lib/services/ai_gateway.js"
+    },
+    "./ai-search": {
+      "types": "./lib/services/ai_search.d.ts",
+      "bun": "./src/services/ai_search.ts",
+      "worker": "./src/services/ai_search.ts",
+      "workerd": "./src/services/ai_search.ts",
+      "distilled-lazy": "./lib/services.lazy/ai_search.js",
+      "default": "./lib/services/ai_search.js"
     },
     "./ai-security": {
       "types": "./lib/services/ai_security.d.ts",
@@ -88,13 +111,29 @@
       "distilled-lazy": "./lib/services.lazy/ai_search.js",
       "default": "./lib/services/ai_search.js"
     },
-    "./api-gateway": {
-      "types": "./lib/services/api_gateway.d.ts",
-      "bun": "./src/services/api_gateway.ts",
-      "worker": "./src/services/api_gateway.ts",
-      "workerd": "./src/services/api_gateway.ts",
-      "distilled-lazy": "./lib/services.lazy/api_gateway.js",
-      "default": "./lib/services/api_gateway.js"
+    "./analytics-engine": {
+      "types": "./lib/services/analytics_engine.d.ts",
+      "bun": "./src/services/analytics_engine.ts",
+      "worker": "./src/services/analytics_engine.ts",
+      "workerd": "./src/services/analytics_engine.ts",
+      "distilled-lazy": "./lib/services.lazy/analytics_engine.js",
+      "default": "./lib/services/analytics_engine.js"
+    },
+    "./api-security": {
+      "types": "./lib/services/api_security.d.ts",
+      "bun": "./src/services/api_security.ts",
+      "worker": "./src/services/api_security.ts",
+      "workerd": "./src/services/api_security.ts",
+      "distilled-lazy": "./lib/services.lazy/api_security.js",
+      "default": "./lib/services/api_security.js"
+    },
+    "./api-versioning": {
+      "types": "./lib/services/api_versioning.d.ts",
+      "bun": "./src/services/api_versioning.ts",
+      "worker": "./src/services/api_versioning.ts",
+      "workerd": "./src/services/api_versioning.ts",
+      "distilled-lazy": "./lib/services.lazy/api_versioning.js",
+      "default": "./lib/services/api_versioning.js"
     },
     "./audit-logs": {
       "types": "./lib/services/audit_logs.d.ts",
@@ -103,6 +142,14 @@
       "workerd": "./src/services/audit_logs.ts",
       "distilled-lazy": "./lib/services.lazy/audit_logs.js",
       "default": "./lib/services/audit_logs.js"
+    },
+    "./basin-catalog": {
+      "types": "./lib/services/basin_catalog.d.ts",
+      "bun": "./src/services/basin_catalog.ts",
+      "worker": "./src/services/basin_catalog.ts",
+      "workerd": "./src/services/basin_catalog.ts",
+      "distilled-lazy": "./lib/services.lazy/basin_catalog.js",
+      "default": "./lib/services/basin_catalog.js"
     },
     "./bot-management": {
       "types": "./lib/services/bot_management.d.ts",
@@ -128,29 +175,29 @@
       "distilled-lazy": "./lib/services.lazy/brand_protection.js",
       "default": "./lib/services/brand_protection.js"
     },
-    "./browser-rendering": {
-      "types": "./lib/services/browser_rendering.d.ts",
-      "bun": "./src/services/browser_rendering.ts",
-      "worker": "./src/services/browser_rendering.ts",
-      "workerd": "./src/services/browser_rendering.ts",
-      "distilled-lazy": "./lib/services.lazy/browser_rendering.js",
-      "default": "./lib/services/browser_rendering.js"
+    "./browser-extension": {
+      "types": "./lib/services/browser_extension.d.ts",
+      "bun": "./src/services/browser_extension.ts",
+      "worker": "./src/services/browser_extension.ts",
+      "workerd": "./src/services/browser_extension.ts",
+      "distilled-lazy": "./lib/services.lazy/browser_extension.js",
+      "default": "./lib/services/browser_extension.js"
     },
-    "./certificate-authorities": {
-      "types": "./lib/services/certificate_authorities.d.ts",
-      "bun": "./src/services/certificate_authorities.ts",
-      "worker": "./src/services/certificate_authorities.ts",
-      "workerd": "./src/services/certificate_authorities.ts",
-      "distilled-lazy": "./lib/services.lazy/certificate_authorities.js",
-      "default": "./lib/services/certificate_authorities.js"
+    "./browser-run": {
+      "types": "./lib/services/browser_run.d.ts",
+      "bun": "./src/services/browser_run.ts",
+      "worker": "./src/services/browser_run.ts",
+      "workerd": "./src/services/browser_run.ts",
+      "distilled-lazy": "./lib/services.lazy/browser_run.js",
+      "default": "./lib/services/browser_run.js"
     },
-    "./client-certificates": {
-      "types": "./lib/services/client_certificates.d.ts",
-      "bun": "./src/services/client_certificates.ts",
-      "worker": "./src/services/client_certificates.ts",
-      "workerd": "./src/services/client_certificates.ts",
-      "distilled-lazy": "./lib/services.lazy/client_certificates.js",
-      "default": "./lib/services/client_certificates.js"
+    "./client-side-security": {
+      "types": "./lib/services/client_side_security.d.ts",
+      "bun": "./src/services/client_side_security.ts",
+      "worker": "./src/services/client_side_security.ts",
+      "workerd": "./src/services/client_side_security.ts",
+      "distilled-lazy": "./lib/services.lazy/client_side_security.js",
+      "default": "./lib/services/client_side_security.js"
     },
     "./cloud-connector": {
       "types": "./lib/services/cloud_connector.d.ts",
@@ -168,13 +215,53 @@
       "distilled-lazy": "./lib/services.lazy/cloudforce_one.js",
       "default": "./lib/services/cloudforce_one.js"
     },
-    "./content-scanning": {
-      "types": "./lib/services/content_scanning.d.ts",
-      "bun": "./src/services/content_scanning.ts",
-      "worker": "./src/services/content_scanning.ts",
-      "workerd": "./src/services/content_scanning.ts",
-      "distilled-lazy": "./lib/services.lazy/content_scanning.js",
-      "default": "./lib/services/content_scanning.js"
+    "./connector-interrupts": {
+      "types": "./lib/services/connector_interrupts.d.ts",
+      "bun": "./src/services/connector_interrupts.ts",
+      "worker": "./src/services/connector_interrupts.ts",
+      "workerd": "./src/services/connector_interrupts.ts",
+      "distilled-lazy": "./lib/services.lazy/connector_interrupts.js",
+      "default": "./lib/services/connector_interrupts.js"
+    },
+    "./connector-telemetry-events": {
+      "types": "./lib/services/connector_telemetry_events.d.ts",
+      "bun": "./src/services/connector_telemetry_events.ts",
+      "worker": "./src/services/connector_telemetry_events.ts",
+      "workerd": "./src/services/connector_telemetry_events.ts",
+      "distilled-lazy": "./lib/services.lazy/connector_telemetry_events.js",
+      "default": "./lib/services/connector_telemetry_events.js"
+    },
+    "./connector-telemetry-events-latest": {
+      "types": "./lib/services/connector_telemetry_events_latest.d.ts",
+      "bun": "./src/services/connector_telemetry_events_latest.ts",
+      "worker": "./src/services/connector_telemetry_events_latest.ts",
+      "workerd": "./src/services/connector_telemetry_events_latest.ts",
+      "distilled-lazy": "./lib/services.lazy/connector_telemetry_events_latest.js",
+      "default": "./lib/services/connector_telemetry_events_latest.js"
+    },
+    "./connector-telemetry-snapshots": {
+      "types": "./lib/services/connector_telemetry_snapshots.d.ts",
+      "bun": "./src/services/connector_telemetry_snapshots.ts",
+      "worker": "./src/services/connector_telemetry_snapshots.ts",
+      "workerd": "./src/services/connector_telemetry_snapshots.ts",
+      "distilled-lazy": "./lib/services.lazy/connector_telemetry_snapshots.js",
+      "default": "./lib/services/connector_telemetry_snapshots.js"
+    },
+    "./connector-telemetry-snapshots-latest": {
+      "types": "./lib/services/connector_telemetry_snapshots_latest.d.ts",
+      "bun": "./src/services/connector_telemetry_snapshots_latest.ts",
+      "worker": "./src/services/connector_telemetry_snapshots_latest.ts",
+      "workerd": "./src/services/connector_telemetry_snapshots_latest.ts",
+      "distilled-lazy": "./lib/services.lazy/connector_telemetry_snapshots_latest.js",
+      "default": "./lib/services/connector_telemetry_snapshots_latest.js"
+    },
+    "./content-scan": {
+      "types": "./lib/services/content_scan.d.ts",
+      "bun": "./src/services/content_scan.ts",
+      "worker": "./src/services/content_scan.ts",
+      "workerd": "./src/services/content_scan.ts",
+      "distilled-lazy": "./lib/services.lazy/content_scan.js",
+      "default": "./lib/services/content_scan.js"
     },
     "./csam-scanner": {
       "types": "./lib/services/csam_scanner.d.ts",
@@ -183,14 +270,6 @@
       "workerd": "./src/services/csam_scanner.ts",
       "distilled-lazy": "./lib/services.lazy/csam_scanner.js",
       "default": "./lib/services/csam_scanner.js"
-    },
-    "./custom-certificates": {
-      "types": "./lib/services/custom_certificates.d.ts",
-      "bun": "./src/services/custom_certificates.ts",
-      "worker": "./src/services/custom_certificates.ts",
-      "workerd": "./src/services/custom_certificates.ts",
-      "distilled-lazy": "./lib/services.lazy/custom_certificates.js",
-      "default": "./lib/services/custom_certificates.js"
     },
     "./custom-csrs": {
       "types": "./lib/services/custom_csrs.d.ts",
@@ -224,22 +303,6 @@
       "distilled-lazy": "./lib/services.lazy/custom_pages.js",
       "default": "./lib/services/custom_pages.js"
     },
-    "./dcv-delegation": {
-      "types": "./lib/services/dcv_delegation.d.ts",
-      "bun": "./src/services/dcv_delegation.ts",
-      "worker": "./src/services/dcv_delegation.ts",
-      "workerd": "./src/services/dcv_delegation.ts",
-      "distilled-lazy": "./lib/services.lazy/dcv_delegation.js",
-      "default": "./lib/services/dcv_delegation.js"
-    },
-    "./ddos-protection": {
-      "types": "./lib/services/ddos_protection.d.ts",
-      "bun": "./src/services/ddos_protection.ts",
-      "worker": "./src/services/ddos_protection.ts",
-      "workerd": "./src/services/ddos_protection.ts",
-      "distilled-lazy": "./lib/services.lazy/ddos_protection.js",
-      "default": "./lib/services/ddos_protection.js"
-    },
     "./dns-firewall": {
       "types": "./lib/services/dns_firewall.d.ts",
       "bun": "./src/services/dns_firewall.ts",
@@ -272,14 +335,6 @@
       "distilled-lazy": "./lib/services.lazy/email_routing.js",
       "default": "./lib/services/email_routing.js"
     },
-    "./email-security": {
-      "types": "./lib/services/email_security.d.ts",
-      "bun": "./src/services/email_security.ts",
-      "worker": "./src/services/email_security.ts",
-      "workerd": "./src/services/email_security.ts",
-      "distilled-lazy": "./lib/services.lazy/email_security.js",
-      "default": "./lib/services/email_security.js"
-    },
     "./email-sending": {
       "types": "./lib/services/email_sending.d.ts",
       "bun": "./src/services/email_sending.ts",
@@ -295,14 +350,6 @@
       "workerd": "./src/services/google_tag_gateway.ts",
       "distilled-lazy": "./lib/services.lazy/google_tag_gateway.js",
       "default": "./lib/services/google_tag_gateway.js"
-    },
-    "./keyless-certificates": {
-      "types": "./lib/services/keyless_certificates.d.ts",
-      "bun": "./src/services/keyless_certificates.ts",
-      "worker": "./src/services/keyless_certificates.ts",
-      "workerd": "./src/services/keyless_certificates.ts",
-      "distilled-lazy": "./lib/services.lazy/keyless_certificates.js",
-      "default": "./lib/services/keyless_certificates.js"
     },
     "./leaked-credential-checks": {
       "types": "./lib/services/leaked_credential_checks.d.ts",
@@ -320,14 +367,6 @@
       "distilled-lazy": "./lib/services.lazy/load_balancers.js",
       "default": "./lib/services/load_balancers.js"
     },
-    "./magic-cloud-networking": {
-      "types": "./lib/services/magic_cloud_networking.d.ts",
-      "bun": "./src/services/magic_cloud_networking.ts",
-      "worker": "./src/services/magic_cloud_networking.ts",
-      "workerd": "./src/services/magic_cloud_networking.ts",
-      "distilled-lazy": "./lib/services.lazy/magic_cloud_networking.js",
-      "default": "./lib/services/magic_cloud_networking.js"
-    },
     "./magic-network-monitoring": {
       "types": "./lib/services/magic_network_monitoring.d.ts",
       "bun": "./src/services/magic_network_monitoring.ts",
@@ -344,6 +383,14 @@
       "distilled-lazy": "./lib/services.lazy/magic_transit.js",
       "default": "./lib/services/magic_transit.js"
     },
+    "./managed-defense": {
+      "types": "./lib/services/managed_defense.d.ts",
+      "bun": "./src/services/managed_defense.ts",
+      "worker": "./src/services/managed_defense.ts",
+      "workerd": "./src/services/managed_defense.ts",
+      "distilled-lazy": "./lib/services.lazy/managed_defense.js",
+      "default": "./lib/services/managed_defense.js"
+    },
     "./managed-transforms": {
       "types": "./lib/services/managed_transforms.d.ts",
       "bun": "./src/services/managed_transforms.ts",
@@ -351,14 +398,6 @@
       "workerd": "./src/services/managed_transforms.ts",
       "distilled-lazy": "./lib/services.lazy/managed_transforms.js",
       "default": "./lib/services/managed_transforms.js"
-    },
-    "./mtls-certificates": {
-      "types": "./lib/services/mtls_certificates.d.ts",
-      "bun": "./src/services/mtls_certificates.ts",
-      "worker": "./src/services/mtls_certificates.ts",
-      "workerd": "./src/services/mtls_certificates.ts",
-      "distilled-lazy": "./lib/services.lazy/mtls_certificates.js",
-      "default": "./lib/services/mtls_certificates.js"
     },
     "./network-interconnects": {
       "types": "./lib/services/network_interconnects.d.ts",
@@ -368,14 +407,6 @@
       "distilled-lazy": "./lib/services.lazy/network_interconnects.js",
       "default": "./lib/services/network_interconnects.js"
     },
-    "./origin-ca-certificates": {
-      "types": "./lib/services/origin_ca_certificates.d.ts",
-      "bun": "./src/services/origin_ca_certificates.ts",
-      "worker": "./src/services/origin_ca_certificates.ts",
-      "workerd": "./src/services/origin_ca_certificates.ts",
-      "distilled-lazy": "./lib/services.lazy/origin_ca_certificates.js",
-      "default": "./lib/services/origin_ca_certificates.js"
-    },
     "./origin-post-quantum-encryption": {
       "types": "./lib/services/origin_post_quantum_encryption.d.ts",
       "bun": "./src/services/origin_post_quantum_encryption.ts",
@@ -383,22 +414,6 @@
       "workerd": "./src/services/origin_post_quantum_encryption.ts",
       "distilled-lazy": "./lib/services.lazy/origin_post_quantum_encryption.js",
       "default": "./lib/services/origin_post_quantum_encryption.js"
-    },
-    "./origin-tls-client-auth": {
-      "types": "./lib/services/origin_tls_client_auth.d.ts",
-      "bun": "./src/services/origin_tls_client_auth.ts",
-      "worker": "./src/services/origin_tls_client_auth.ts",
-      "workerd": "./src/services/origin_tls_client_auth.ts",
-      "distilled-lazy": "./lib/services.lazy/origin_tls_client_auth.js",
-      "default": "./lib/services/origin_tls_client_auth.js"
-    },
-    "./origin-tls-compliance-modes": {
-      "types": "./lib/services/origin_tls_compliance_modes.d.ts",
-      "bun": "./src/services/origin_tls_compliance_modes.ts",
-      "worker": "./src/services/origin_tls_compliance_modes.ts",
-      "workerd": "./src/services/origin_tls_compliance_modes.ts",
-      "distilled-lazy": "./lib/services.lazy/origin_tls_compliance_modes.js",
-      "default": "./lib/services/origin_tls_compliance_modes.js"
     },
     "./page-rules": {
       "types": "./lib/services/page_rules.d.ts",
@@ -408,13 +423,13 @@
       "distilled-lazy": "./lib/services.lazy/page_rules.js",
       "default": "./lib/services/page_rules.js"
     },
-    "./page-shield": {
-      "types": "./lib/services/page_shield.d.ts",
-      "bun": "./src/services/page_shield.ts",
-      "worker": "./src/services/page_shield.ts",
-      "workerd": "./src/services/page_shield.ts",
-      "distilled-lazy": "./lib/services.lazy/page_shield.js",
-      "default": "./lib/services/page_shield.js"
+    "./pay-per-crawl": {
+      "types": "./lib/services/pay_per_crawl.d.ts",
+      "bun": "./src/services/pay_per_crawl.ts",
+      "worker": "./src/services/pay_per_crawl.ts",
+      "workerd": "./src/services/pay_per_crawl.ts",
+      "distilled-lazy": "./lib/services.lazy/pay_per_crawl.js",
+      "default": "./lib/services/pay_per_crawl.js"
     },
     "./r2-data-catalog": {
       "types": "./lib/services/r2_data_catalog.d.ts",
@@ -424,6 +439,14 @@
       "distilled-lazy": "./lib/services.lazy/r2_data_catalog.js",
       "default": "./lib/services/r2_data_catalog.js"
     },
+    "./rate-limit-analytics": {
+      "types": "./lib/services/rate_limit_analytics.d.ts",
+      "bun": "./src/services/rate_limit_analytics.ts",
+      "worker": "./src/services/rate_limit_analytics.ts",
+      "workerd": "./src/services/rate_limit_analytics.ts",
+      "distilled-lazy": "./lib/services.lazy/rate_limit_analytics.js",
+      "default": "./lib/services/rate_limit_analytics.js"
+    },
     "./rate-limits": {
       "types": "./lib/services/rate_limits.d.ts",
       "bun": "./src/services/rate_limits.ts",
@@ -432,13 +455,13 @@
       "distilled-lazy": "./lib/services.lazy/rate_limits.js",
       "default": "./lib/services/rate_limits.js"
     },
-    "./realtime-kit": {
-      "types": "./lib/services/realtime_kit.d.ts",
-      "bun": "./src/services/realtime_kit.ts",
-      "worker": "./src/services/realtime_kit.ts",
-      "workerd": "./src/services/realtime_kit.ts",
-      "distilled-lazy": "./lib/services.lazy/realtime_kit.js",
-      "default": "./lib/services/realtime_kit.js"
+    "./registrar-sandbox": {
+      "types": "./lib/services/registrar_sandbox.d.ts",
+      "bun": "./src/services/registrar_sandbox.ts",
+      "worker": "./src/services/registrar_sandbox.ts",
+      "workerd": "./src/services/registrar_sandbox.ts",
+      "distilled-lazy": "./lib/services.lazy/registrar_sandbox.js",
+      "default": "./lib/services/registrar_sandbox.js"
     },
     "./request-tracers": {
       "types": "./lib/services/request_tracers.d.ts",
@@ -456,37 +479,13 @@
       "distilled-lazy": "./lib/services.lazy/resource_sharing.js",
       "default": "./lib/services/resource_sharing.js"
     },
-    "./resource-tagging": {
-      "types": "./lib/services/resource_tagging.d.ts",
-      "bun": "./src/services/resource_tagging.ts",
-      "worker": "./src/services/resource_tagging.ts",
-      "workerd": "./src/services/resource_tagging.ts",
-      "distilled-lazy": "./lib/services.lazy/resource_tagging.js",
-      "default": "./lib/services/resource_tagging.js"
-    },
-    "./schema-validation": {
-      "types": "./lib/services/schema_validation.d.ts",
-      "bun": "./src/services/schema_validation.ts",
-      "worker": "./src/services/schema_validation.ts",
-      "workerd": "./src/services/schema_validation.ts",
-      "distilled-lazy": "./lib/services.lazy/schema_validation.js",
-      "default": "./lib/services/schema_validation.js"
-    },
-    "./secrets-store": {
-      "types": "./lib/services/secrets_store.d.ts",
-      "bun": "./src/services/secrets_store.ts",
-      "worker": "./src/services/secrets_store.ts",
-      "workerd": "./src/services/secrets_store.ts",
-      "distilled-lazy": "./lib/services.lazy/secrets_store.js",
-      "default": "./lib/services/secrets_store.js"
-    },
-    "./security-center": {
-      "types": "./lib/services/security_center.d.ts",
-      "bun": "./src/services/security_center.ts",
-      "worker": "./src/services/security_center.ts",
-      "workerd": "./src/services/security_center.ts",
-      "distilled-lazy": "./lib/services.lazy/security_center.js",
-      "default": "./lib/services/security_center.js"
+    "./security-insights": {
+      "types": "./lib/services/security_insights.d.ts",
+      "bun": "./src/services/security_insights.ts",
+      "worker": "./src/services/security_insights.ts",
+      "workerd": "./src/services/security_insights.ts",
+      "distilled-lazy": "./lib/services.lazy/security_insights.js",
+      "default": "./lib/services/security_insights.js"
     },
     "./security-txt": {
       "types": "./lib/services/security_txt.d.ts",
@@ -496,6 +495,22 @@
       "distilled-lazy": "./lib/services.lazy/security_txt.js",
       "default": "./lib/services/security_txt.js"
     },
+    "./signed-url": {
+      "types": "./lib/services/signed_url.d.ts",
+      "bun": "./src/services/signed_url.ts",
+      "worker": "./src/services/signed_url.ts",
+      "workerd": "./src/services/signed_url.ts",
+      "distilled-lazy": "./lib/services.lazy/signed_url.js",
+      "default": "./lib/services/signed_url.js"
+    },
+    "./smart-shield": {
+      "types": "./lib/services/smart_shield.d.ts",
+      "bun": "./src/services/smart_shield.ts",
+      "worker": "./src/services/smart_shield.ts",
+      "workerd": "./src/services/smart_shield.ts",
+      "distilled-lazy": "./lib/services.lazy/smart_shield.js",
+      "default": "./lib/services/smart_shield.js"
+    },
     "./tenant-custom-nameservers": {
       "types": "./lib/services/tenant_custom_nameservers.d.ts",
       "bun": "./src/services/tenant_custom_nameservers.ts",
@@ -503,14 +518,6 @@
       "workerd": "./src/services/tenant_custom_nameservers.ts",
       "distilled-lazy": "./lib/services.lazy/tenant_custom_nameservers.js",
       "default": "./lib/services/tenant_custom_nameservers.js"
-    },
-    "./token-validation": {
-      "types": "./lib/services/token_validation.d.ts",
-      "bun": "./src/services/token_validation.ts",
-      "worker": "./src/services/token_validation.ts",
-      "workerd": "./src/services/token_validation.ts",
-      "distilled-lazy": "./lib/services.lazy/token_validation.js",
-      "default": "./lib/services/token_validation.js"
     },
     "./url-normalization": {
       "types": "./lib/services/url_normalization.d.ts",
@@ -528,14 +535,6 @@
       "distilled-lazy": "./lib/services.lazy/url_scanner.js",
       "default": "./lib/services/url_scanner.js"
     },
-    "./vulnerability-scanner": {
-      "types": "./lib/services/vulnerability_scanner.d.ts",
-      "bun": "./src/services/vulnerability_scanner.ts",
-      "worker": "./src/services/vulnerability_scanner.ts",
-      "workerd": "./src/services/vulnerability_scanner.ts",
-      "distilled-lazy": "./lib/services.lazy/vulnerability_scanner.js",
-      "default": "./lib/services/vulnerability_scanner.js"
-    },
     "./waiting-rooms": {
       "types": "./lib/services/waiting_rooms.d.ts",
       "bun": "./src/services/waiting_rooms.ts",
@@ -543,6 +542,14 @@
       "workerd": "./src/services/waiting_rooms.ts",
       "distilled-lazy": "./lib/services.lazy/waiting_rooms.js",
       "default": "./lib/services/waiting_rooms.js"
+    },
+    "./web-assets": {
+      "types": "./lib/services/web_assets.d.ts",
+      "bun": "./src/services/web_assets.ts",
+      "worker": "./src/services/web_assets.ts",
+      "workerd": "./src/services/web_assets.ts",
+      "distilled-lazy": "./lib/services.lazy/web_assets.js",
+      "default": "./lib/services/web_assets.js"
     },
     "./workers-for-platforms": {
       "types": "./lib/services/workers_for_platforms.d.ts",
@@ -593,8 +600,7 @@
   },
   "scripts": {
     "build": "tsrs -b",
-    "convert": "node --conditions=bun scripts/spec-to-smithy.ts",
-    "spec-to-smithy": "node --conditions=bun scripts/spec-to-smithy.ts",
+    "convert": "node --conditions=bun scripts/convert.ts",
     "generate": "node --conditions=bun scripts/generate.ts",
     "typecheck": "tsrs -p tsconfig.json",
     "typecheck:strict": "tsrs -p tsconfig.strict.json",
@@ -614,7 +620,7 @@
     "effect": "catalog:"
   },
   "distilled": {
-    "generatedAt": "2026-12-09",
-    "specUpdatedAt": "2026-12-05"
+    "generatedAt": "2026-12-20",
+    "specUpdatedAt": "2026-12-13"
   }
 }

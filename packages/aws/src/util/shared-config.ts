@@ -7,8 +7,10 @@
  * A file that exists but cannot be read or parsed fails with
  * `SharedConfigError`.
  */
+
 import { homedir } from "node:os";
 import { join, sep } from "node:path";
+import * as EffectConfig from "@distilled.cloud/core/config";
 import * as Effect from "effect/Effect";
 import { readFileString } from "../credential-providers/node-file-system.ts";
 import { SharedConfigError } from "../credentials-service.ts";
@@ -22,26 +24,44 @@ import {
 const separator = ".";
 const homePrefix = "~/";
 
+export const readEnv = (name: string): Effect.Effect<string | undefined, SharedConfigError> =>
+  Effect.mapError(
+    EffectConfig.get(name),
+    (cause) => new SharedConfigError({ message: cause.message, path: name, cause }),
+  );
+
 /** The home directory: the environment first, then the OS. */
-export const getHomeDir = (): string => {
-  const { HOME, USERPROFILE, HOMEPATH, HOMEDRIVE = `C:${sep}` } = process.env;
-  if (HOME) return HOME;
-  if (USERPROFILE) return USERPROFILE;
-  if (HOMEPATH) return `${HOMEDRIVE}${HOMEPATH}`;
-  return homedir();
-};
+export const getHomeDir = (): Effect.Effect<string, SharedConfigError> =>
+  Effect.gen(function* () {
+    const HOME = yield* readEnv("HOME");
+    const USERPROFILE = yield* readEnv("USERPROFILE");
+    const HOMEPATH = yield* readEnv("HOMEPATH");
+    const HOMEDRIVE = (yield* readEnv("HOMEDRIVE")) ?? `C:${sep}`;
+    if (HOME) return HOME;
+    if (USERPROFILE) return USERPROFILE;
+    if (HOMEPATH) return `${HOMEDRIVE}${HOMEPATH}`;
+    return homedir();
+  });
 
-export const getConfigFilepath = (): string =>
-  process.env.AWS_CONFIG_FILE || join(getHomeDir(), ".aws", "config");
+export const getConfigFilepath = (): Effect.Effect<string, SharedConfigError> =>
+  Effect.gen(function* () {
+    return (yield* readEnv("AWS_CONFIG_FILE")) || join(yield* getHomeDir(), ".aws", "config");
+  });
 
-export const getCredentialsFilepath = (): string =>
-  process.env.AWS_SHARED_CREDENTIALS_FILE || join(getHomeDir(), ".aws", "credentials");
+export const getCredentialsFilepath = (): Effect.Effect<string, SharedConfigError> =>
+  Effect.gen(function* () {
+    return (
+      (yield* readEnv("AWS_SHARED_CREDENTIALS_FILE")) ||
+      join(yield* getHomeDir(), ".aws", "credentials")
+    );
+  });
 
-const resolveHome = (path: string): string =>
-  path.startsWith(homePrefix) ? join(getHomeDir(), path.slice(2)) : path;
+const resolveHome = (path: string): Effect.Effect<string, SharedConfigError> =>
+  path.startsWith(homePrefix)
+    ? Effect.map(getHomeDir(), (home) => join(home, path.slice(2)))
+    : Effect.succeed(path);
 
-const readIni = (path: string): Effect.Effect<ParsedIniData, SharedConfigError> => {
-  const resolved = resolveHome(path);
+const readIni = (resolved: string): Effect.Effect<ParsedIniData, SharedConfigError> => {
   return readFileString(resolved).pipe(
     Effect.catchReason("PlatformError", "NotFound", () => Effect.succeed("")),
     Effect.mapError(
@@ -77,15 +97,17 @@ const configSections = (data: ParsedIniData): ParsedIniData => {
 
 /** Both files, read on every run so an edited file is picked up. */
 export const loadSharedConfigFiles: Effect.Effect<SharedConfigFiles, SharedConfigError> =
-  /*@__PURE__*/ Effect.suspend(() =>
-    Effect.all(
+  /*@__PURE__*/ Effect.gen(function* () {
+    const configPath = yield* Effect.flatMap(getConfigFilepath(), resolveHome);
+    const credentialsPath = yield* Effect.flatMap(getCredentialsFilepath(), resolveHome);
+    return yield* Effect.all(
       {
-        configFile: Effect.map(readIni(getConfigFilepath()), configSections),
-        credentialsFile: readIni(getCredentialsFilepath()),
+        configFile: Effect.map(readIni(configPath), configSections),
+        credentialsFile: readIni(credentialsPath),
       },
       { concurrency: 2 },
-    ),
-  );
+    );
+  });
 
 /** Both files as one profile map, with the credentials file winning. */
 export const mergeKnownFiles = ({

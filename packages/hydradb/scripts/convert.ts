@@ -23,6 +23,7 @@
  * their own classes; error codes a caller acts on are patches in
  * `patches/`.
  */
+
 import * as path from "node:path";
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 
@@ -136,6 +137,9 @@ const OPERATION_NAMES: Record<string, string> = {
   "DELETE /databases": "deleteDatabase",
   "GET /databases": "listDatabases",
   "POST /databases": "createDatabase",
+  "GET /databases/claimable": "getClaimableDatabase",
+  "POST /databases/claimable": "createClaimableDatabase",
+  "POST /databases/claimable/link": "createClaimLink",
   "DELETE /databases/collections": "deleteCollection",
   "GET /databases/collections": "listCollections",
   "GET /databases/stats": "getDatabaseStats",

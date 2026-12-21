@@ -164,7 +164,7 @@ export interface DescribeApplicationsRequest {
 export interface GitInfo {
   GitHttpPath: string;
   GitUserName?: string | undefined;
-  GitTokenOrPassword?: string | Redacted.Redacted<string> | undefined;
+  GitTokenOrPassword?: Redacted.Redacted<string> | undefined;
   Branch?: string | undefined;
   Tag?: string | undefined;
 }
@@ -308,6 +308,7 @@ export interface HPCCluster {
   StatusReason?: string | undefined;
   IsolateTime?: string | undefined;
   Message?: string | undefined;
+  DeleteProtected?: boolean | undefined;
 }
 export type HPCClusterList = Array<HPCCluster>;
 export interface DescribeHPCClustersResponse {
@@ -2728,6 +2729,7 @@ function __c43(j: number): any {
           StatusReason: S.optional(S.String),
           IsolateTime: S.optional(S.String),
           Message: S.optional(S.String),
+          DeleteProtected: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "HPCCluster" });
     case 2:

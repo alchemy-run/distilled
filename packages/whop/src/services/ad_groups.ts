@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** IDs of saved audiences to exclude from delivery, prefixed `adaud_`. */
@@ -87,9 +96,10 @@ export interface AdGroupAudiencesBody {
 }
 /** How delivery bids are set in the ad auction. Target-based strategies use `desired_cost_per_result`. */
 export type CreateAdGroupRequestBidType = "minimum_cost" | "average_target" | "maximum_target";
-/** Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget. */
+/** Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`. */
 export type CreateAdGroupRequestBudgetType = "daily" | "lifetime";
-export type ConversionEventCase0 =
+/** The pixel event optimized for. A standard event, or any custom pixel event name. */
+export type ConversionEvent =
   | "purchase"
   | "add_to_cart"
   | "initiated_checkout"
@@ -105,9 +115,8 @@ export type ConversionEventCase0 =
   | "schedule"
   | "start_trial"
   | "submit_application"
-  | "subscribe";
-/** The pixel event optimized for. A standard event, or any custom pixel event name. */
-export type ConversionEvent = ConversionEventCase0 | string;
+  | "subscribe"
+  | (string & {});
 export interface CreateAdGroupRequestDeliveryScheduleFridayItem {
   /** When delivery stops, as a 24-hour `HH:00` time up to `24:00` for midnight. Later than `start`. */
   end: string;
@@ -292,7 +301,7 @@ export interface CreateAdGroupRequest {
   budget_amount?: number | undefined;
   /** This ad group's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; on an update, an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both. */
   budget_amount_local?: number | undefined;
-  /** Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget. */
+  /** Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`. */
   budget_type?: CreateAdGroupRequestBudgetType | (string & {}) | undefined;
   conversion_event?: ConversionEvent | null | undefined;
   /** Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule. */
@@ -732,6 +741,8 @@ export interface ListAdGroupsRequest {
   last?: number | undefined;
   /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
   before?: string | undefined;
+  /** Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results. */
+  include_total_count?: boolean | undefined;
 }
 export type ListAdGroupsResponseDataList = Array<AdGroup>;
 export interface ListAdGroupsResponsePageInfo {
@@ -739,6 +750,10 @@ export interface ListAdGroupsResponsePageInfo {
   has_next_page: boolean;
   has_previous_page: boolean;
   start_cursor: string | null;
+  /** Number of results matching the filters, across every page. Counting stops at 10,000. `null` when `include_total_count` isn't `true`, or when the count ran out of time. */
+  total_count: number | null;
+  /** Whether counting stopped at the limit. `true` means `total_count` is 10,000 or more. */
+  total_count_capped: boolean;
 }
 export interface ListAdGroupsResponse {
   data: ListAdGroupsResponseDataList;
@@ -758,7 +773,7 @@ export interface UnpauseAdGroupRequest {
 }
 /** How delivery bids are set in the ad auction. Target-based strategies use `desired_cost_per_result`. */
 export type UpdateAdGroupRequestBidType = "minimum_cost" | "average_target" | "maximum_target";
-/** Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget. */
+/** Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`. */
 export type UpdateAdGroupRequestBudgetType = "daily" | "lifetime";
 export type UpdateAdGroupRequestDeliveryScheduleFridayItem =
   CreateAdGroupRequestDeliveryScheduleFridayItem;
@@ -841,7 +856,7 @@ export interface UpdateAdGroupRequest {
   budget_amount?: number | undefined;
   /** This ad group's budget stated in the account's ads reporting currency (`budget_currency` on the response) instead of USD. Converted to USD at the current exchange rate and stored as budget_amount; on an update, an amount equal to the current budget_amount_local keeps the stored USD budget as is. Provide this or budget_amount, not both. */
   budget_amount_local?: number | undefined;
-  /** Deprecated: lifetime budgets have ended. Leave this out, or send `daily`. `lifetime` returns a `400` unless the ad group already has a lifetime budget. */
+  /** Whether `budget_amount` is spent per day (`daily`) or over the ad group's full run (`lifetime`). Defaults to `daily`. A lifetime budget needs an `ends_at` before the ad group runs. After launch, an ad group with a daily budget can't switch to `lifetime`. */
   budget_type?: UpdateAdGroupRequestBudgetType | (string & {}) | undefined;
   conversion_event?: ConversionEvent | null | undefined;
   /** Hours the ad group runs in each week, keyed by day, in the account's scheduling time zone. Each window runs from `start` to `end` on the hour, with `24:00` for midnight. A day's windows can't overlap or touch. A day that's empty or left out doesn't run. The schedule is replaced as a whole. `null` runs at every hour. Can't be set while the ad group's campaign runs on its own schedule. */
@@ -917,7 +932,7 @@ export const deleteAdGroup: API.OperationMethod<
 }));
 
 export type DuplicateAdGroupError = BadRequest | NotFound | Conflict | WhopOpError;
-/** Duplicate an Ad Group Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404. An ad group with a lifetime budget can't be duplicated. */
+/** Duplicate an Ad Group Starts copying an ad group and returns the copies in `duplicating` status. Poll each returned ad group until it leaves `duplicating`. A copy then takes the source's `active` or `paused` status. A copy that could not be completed is deleted and returns 404. */
 export const duplicateAdGroup: API.OperationMethod<
   DuplicateAdGroupRequest,
   DuplicateAdGroupResponse,
@@ -1066,7 +1081,7 @@ function __c1(j: number): any {
           budget_amount: S.optional(S.Number),
           budget_amount_local: S.optional(S.Number),
           budget_type: S.optional(S.String),
-          conversion_event: S.optional(S.NullOr(S.Unknown)),
+          conversion_event: S.optional(S.NullOr(S.String)),
           delivery_schedule: S.optional(S.NullOr(__S(131, __c4, 3))),
           demographics: S.optional(__S(97, __c3, 1)),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
@@ -1094,7 +1109,7 @@ function __c2(j: number): any {
           budget_amount: S.optional(S.Number),
           budget_amount_local: S.optional(S.Number),
           budget_type: S.optional(S.String),
-          conversion_event: S.optional(S.NullOr(S.Unknown)),
+          conversion_event: S.optional(S.NullOr(S.String)),
           delivery_schedule: S.optional(S.NullOr(__S(131, __c4, 3))),
           demographics: S.optional(__S(97, __c3, 1)),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
@@ -1338,7 +1353,7 @@ function __c4(j: number): any {
           completed_registrations: S.Number,
           contact_value: S.Number,
           contacts: S.Number,
-          conversion_event: S.NullOr(S.Unknown),
+          conversion_event: S.NullOr(S.String),
           cost_per_added_to_cart: S.NullOr(S.Number),
           cost_per_click: S.Number,
           cost_per_completed_registration: S.NullOr(S.Number),
@@ -1479,6 +1494,7 @@ function __c9(j: number): any {
           after: S.optional(S.String.pipe(T.Query())),
           last: S.optional(S.Number.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
+          include_total_count: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/ad_groups", code: 200 })),
       ).annotate({ identifier: "ListAdGroupsRequest" });
     case 1:
@@ -1488,6 +1504,8 @@ function __c9(j: number): any {
           has_next_page: S.Boolean,
           has_previous_page: S.Boolean,
           start_cursor: S.NullOr(S.String),
+          total_count: S.NullOr(S.Number),
+          total_count_capped: S.Boolean,
         }),
       ).annotate({ identifier: "ListAdGroupsResponsePageInfo" });
     case 2:

@@ -30,7 +30,7 @@ const TELEMETRY = {
 
 export type StringMap = { [key: string]: string | undefined };
 /** Match list type. */
-export type MatchListListType = "LIST_TYPE_UNSPECIFIED" | "MANAGED" | "CUSTOM";
+export type MatchListListType = "LIST_TYPE_UNSPECIFIED" | "MANAGED" | "CUSTOM" | (string & {});
 /** Match list item type */
 export type MatchListItemType =
   | "ITEM_TYPE_UNSPECIFIED"
@@ -39,7 +39,8 @@ export type MatchListItemType =
   | "BOT_CATEGORY"
   | "ASN"
   | "STR"
-  | "REG_EXP";
+  | "REG_EXP"
+  | (string & {});
 /** Item */
 export interface MatchListItem {
   /** Value of the item. */
@@ -58,9 +59,9 @@ export interface CreateMatchListRequest {
   /** Description of the match list. */
   description?: string | undefined;
   /** Match list type. */
-  listType?: MatchListListType | (string & {}) | undefined;
+  listType?: MatchListListType | undefined;
   /** Match list item type. */
-  itemType?: MatchListItemType | (string & {}) | undefined;
+  itemType?: MatchListItemType | undefined;
   /** Match list items. */
   items?: MatchListItemList | undefined;
 }

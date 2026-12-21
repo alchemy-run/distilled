@@ -34,7 +34,13 @@ export class SandboxNotRunning
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 502 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface ProcessSelector {
   pid?: number | undefined;
@@ -71,10 +77,10 @@ export interface SendInputRequest {
   input?: ProcessInput | undefined;
 }
 export interface SendInputResponse {}
-export type Signal = "SIGNAL_UNSPECIFIED" | "SIGNAL_SIGTERM" | "SIGNAL_SIGKILL";
+export type Signal = "SIGNAL_UNSPECIFIED" | "SIGNAL_SIGTERM" | "SIGNAL_SIGKILL" | (string & {});
 export interface SendSignalRequest {
   process?: ProcessSelector | undefined;
-  signal?: Signal | (string & {}) | undefined;
+  signal?: Signal | undefined;
 }
 export interface SendSignalResponse {}
 export interface PTYSize {

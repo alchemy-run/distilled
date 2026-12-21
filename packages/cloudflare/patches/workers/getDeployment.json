@@ -1,0 +1,17 @@
+{
+  "description": "Align workers#ScriptsDeploymentsGet with distilled cloudflare/workers getScriptDeployment",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#GetDeployment/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        },
+        {
+          "target": "com.cloudflare.workers#DeploymentNotFound"
+        }
+      ]
+    }
+  ]
+}

@@ -51,7 +51,13 @@ export class InvalidExpirationTtl
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10034 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidObjectIdentifier
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -62,7 +68,13 @@ export class InvalidObjectIdentifier
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidRequestBody
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -73,7 +85,13 @@ export class InvalidRequestBody
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10012 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class KeyNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -84,7 +102,13 @@ export class KeyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10009 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MethodNotAllowed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -98,7 +122,13 @@ export class MethodNotAllowed
       { code: 10405, message: { includes: "not allowed" } },
       { code: 10000, message: { includes: "not allowed" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MinimumKeysRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -109,7 +139,13 @@ export class MinimumKeysRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10029 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NamespaceNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -120,7 +156,13 @@ export class NamespaceNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10013 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NamespaceTitleAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -131,7 +173,13 @@ export class NamespaceTitleAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10014 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TitleRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -142,7 +190,13 @@ export class TitleRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10019 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class TitleTooLong
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -153,126 +207,158 @@ export class TitleTooLong
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 10010, message: { includes: "title is too long" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-export type NamespacesBulkDeleteRequestBodyList = Array<string>;
-export interface BulkDeleteNamespacesRequest {
+export type BulkDelete = Array<string>;
+export interface BulkDeleteKeysRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
   accountId: string;
   /** ID of the Workers KV namespace. */
   namespaceId: string;
-  body: NamespacesBulkDeleteRequestBodyList;
+  body: BulkDelete;
 }
-export type NamespacesBulkDeleteResponseUnsuccessfulKeysList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface BulkDeleteNamespacesResponse {
+/** Names of keys that failed to be written or deleted. Retry the operation for these keys. */
+export type BulkDeleteKeysResponseUnsuccessfulKeys = Array<string>;
+export interface BulkDeleteKeysResponse {
   /** Number of keys successfully written or deleted by the bulk operation. */
   successfulKeyCount?: number | null | undefined;
   /** Names of keys that failed to be written or deleted. Retry the operation for these keys. */
-  unsuccessfulKeys?: NamespacesBulkDeleteResponseUnsuccessfulKeysList | null | undefined;
+  unsuccessfulKeys?: BulkDeleteKeysResponseUnsuccessfulKeys | null | undefined;
 }
-export type NamespacesBulkGetRequestKeysList = Array<string>;
-export type NamespacesBulkGetRequestType = "text" | "json";
-export interface BulkGetNamespacesRequest {
+/** Array of keys to retrieve (maximum of 100). */
+export type BulkGetKeysRequestKeys = Array<string>;
+/** Return values as strings with `text`, or parse stored JSON values with `json`. */
+export type BulkGetKeysRequestType = "text" | "json";
+export interface BulkGetKeysRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
   accountId: string;
   /** ID of the Workers KV namespace. */
   namespaceId: string;
   /** Array of keys to retrieve (maximum of 100). */
-  keys: NamespacesBulkGetRequestKeysList;
+  keys: BulkGetKeysRequestKeys;
   /** Return values as strings with `text`, or parse stored JSON values with `json`. */
-  type?: NamespacesBulkGetRequestType | (string & {}) | undefined;
+  type?: BulkGetKeysRequestType | (string & {}) | undefined;
   /** Whether to include metadata in the response. */
   withMetadata?: boolean | undefined;
 }
-export type NamespacesBulkGetResultWorkersKVBulkGetResultValuesCase3Map = {
-  [key: string]: unknown | undefined;
-};
-export type NamespacesBulkGetResultWorkersKVBulkGetResultValues =
-  | string
-  | number
-  | boolean
-  | NamespacesBulkGetResultWorkersKVBulkGetResultValuesCase3Map;
-export interface NamespacesBulkGetResultWorkersKVBulkGetResult {
+export type BulkGetResultValueMap = { [key: string]: unknown | undefined };
+/** The value associated with the key. */
+export type BulkGetResultValue = string | number | boolean | BulkGetResultValueMap;
+/** Requested keys are paired with their values in an object. */
+export type BulkGetResultValues = { [key: string]: BulkGetResultValue | undefined };
+export interface BulkGetResult {
   /** Requested keys are paired with their values in an object. */
-  values?: NamespacesBulkGetResultWorkersKVBulkGetResultValues | null | undefined;
+  values?: BulkGetResultValues | null | undefined;
 }
-export interface NamespacesBulkGetResultWorkersKVBulkGetResultWithMetadataValuesValue {
-  /** The metadata associated with the key. */
-  metadata: unknown;
-  /** The value associated with the key. */
-  value: unknown;
+export type WorkersKvAnyMap = { [key: string]: unknown | undefined };
+export type WorkersKvAnyList = Array<WorkersKvAny>;
+export type WorkersKvAny = string | number | number | boolean | WorkersKvAnyMap | WorkersKvAnyList;
+export interface BulkGetResultWithMetadataValue {
   /** Expires the key at a certain time, measured in number of seconds since the UNIX epoch. */
   expiration?: number | null | undefined;
+  /** The metadata associated with the key. */
+  metadata: WorkersKvAny;
+  /** The value associated with the key. */
+  value: WorkersKvAny;
 }
-export type NamespacesBulkGetResultWorkersKVBulkGetResultWithMetadataValuesMap = {
-  [key: string]: NamespacesBulkGetResultWorkersKVBulkGetResultWithMetadataValuesValue | undefined;
+/** Requested keys are paired with their values and metadata in an object. */
+export type BulkGetResultWithMetadataValues = {
+  [key: string]: BulkGetResultWithMetadataValue | null | undefined;
 };
-export interface NamespacesBulkGetResultWorkersKVBulkGetResultWithMetadata {
+export interface BulkGetResultWithMetadata {
   /** Requested keys are paired with their values and metadata in an object. */
-  values?: NamespacesBulkGetResultWorkersKVBulkGetResultWithMetadataValuesMap | null | undefined;
+  values?: BulkGetResultWithMetadataValues | null | undefined;
 }
-export type NamespacesBulkGetResult =
-  | NamespacesBulkGetResultWorkersKVBulkGetResult
-  | NamespacesBulkGetResultWorkersKVBulkGetResultWithMetadata;
-export type BulkGetNamespacesResponse = NamespacesBulkGetResult;
-export interface NamespacesBulkUpdateRequestBodyItem {
-  /** A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. */
-  key: string;
-  /** A UTF-8 encoded string to be stored, up to 25 MiB in length. */
-  value: string;
+export type BulkGetKeysResponseResult = BulkGetResult | BulkGetResultWithMetadata;
+export type BulkGetKeysResponse = BulkGetKeysResponseResult;
+export interface BulkWriteItem {
   /** Indicates whether or not the server should base64 decode the value before storing it. Useful for writing values that wouldn't otherwise be valid JSON strings, such as images. */
   base64?: boolean | undefined;
   /** Expires the key at a certain time, measured in number of seconds since the UNIX epoch. */
   expiration?: number | undefined;
   /** Number of seconds until the key expires. Must be at least 60. Takes precedence over `expiration` when both are specified. */
   expirationTtl?: number | undefined;
+  /** A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. */
+  key: string;
   /** Arbitrary JSON that is associated with a key. */
-  metadata?: unknown | undefined;
+  metadata?: WorkersKvAny | undefined;
+  /** A UTF-8 encoded string to be stored, up to 25 MiB in length. */
+  value: string;
 }
-export type NamespacesBulkUpdateRequestBodyList = Array<NamespacesBulkUpdateRequestBodyItem>;
-export interface BulkPutNamespacesRequest {
+export type BulkWrite = Array<BulkWriteItem>;
+export interface BulkPutKeysRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
   accountId: string;
   /** ID of the Workers KV namespace. */
   namespaceId: string;
-  body: NamespacesBulkUpdateRequestBodyList;
+  body: BulkWrite;
 }
-export type NamespacesBulkUpdateResponseUnsuccessfulKeysList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface BulkPutNamespacesResponse {
+/** Names of keys that failed to be written or deleted. Retry the operation for these keys. */
+export type BulkPutKeysResponseUnsuccessfulKeys = Array<string>;
+export interface BulkPutKeysResponse {
   /** Number of keys successfully written or deleted by the bulk operation. */
   successfulKeyCount?: number | null | undefined;
   /** Names of keys that failed to be written or deleted. Retry the operation for these keys. */
-  unsuccessfulKeys?: NamespacesBulkUpdateResponseUnsuccessfulKeysList | null | undefined;
+  unsuccessfulKeys?: BulkPutKeysResponseUnsuccessfulKeys | null | undefined;
 }
-export type NamespacesCreateRequestJurisdiction = "eu" | "fedramp" | "us";
-export type NamespacesCreateRequestMode = "instant";
+/** Specify the jurisdiction to restrict the KV namespace to durably store data within. Can only be set at namespace creation time. */
+export type WorkersKvJurisdiction = "eu" | "fedramp" | "us";
+/** The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value. */
+export type CreateNamespaceRequestMode = "instant";
 export interface CreateNamespaceRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
   accountId: string;
+  /** Specify the jurisdiction to restrict the KV namespace to durably store data within. Can only be set at namespace creation time. */
+  jurisdiction?: WorkersKvJurisdiction | (string & {}) | undefined;
+  /** The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value. */
+  mode?: CreateNamespaceRequestMode | (string & {}) | undefined;
   /** Human-readable string name for a Workers KV namespace. */
   title: string;
-  /** Specify the jurisdiction to restrict the KV namespace to durably store data within. Can only be set at namespace creation time. */
-  jurisdiction?: NamespacesCreateRequestJurisdiction | (string & {}) | undefined;
-  /** The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value. */
-  mode?: NamespacesCreateRequestMode | (string & {}) | undefined;
 }
-export type NamespacesCreateResponseJurisdiction = "eu" | "fedramp" | "us";
-export type NamespacesCreateResponseMode = "instant";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value. */
+export type NamespaceMode = "instant";
 export interface CreateNamespaceResponse {
   /** ID of the Workers KV namespace. */
   id: string;
-  /** Human-readable string name for a Workers KV namespace. */
-  title: string;
   /** Specify the jurisdiction to restrict the KV namespace to durably store data within. Can only be set at namespace creation time. */
-  jurisdiction?: NamespacesCreateResponseJurisdiction | null | undefined;
+  jurisdiction?: WorkersKvJurisdiction | null | undefined;
   /** The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value. */
-  mode?: NamespacesCreateResponseMode | null | undefined;
+  mode?: NamespaceMode | null | undefined;
   /** True if keys written on the URL will be URL-decoded before storing. For example, if set to "true", a key written on the URL as "%3F" will be stored as "?". */
   supportsUrlEncoding?: boolean | null | undefined;
+  /** Human-readable string name for a Workers KV namespace. */
+  title: string;
 }
+export interface DeleteBulkDeprecatedRequest {
+  /** ID of the Cloudflare account that owns the Workers KV namespaces. */
+  accountId: string;
+  /** ID of the Workers KV namespace. */
+  namespaceId: string;
+  body: BulkDelete;
+}
+/** Names of keys that failed to be written or deleted. Retry the operation for these keys. */
+export type DeleteBulkDeprecatedResponseUnsuccessfulKeys = Array<string>;
+export interface DeleteBulkDeprecatedResponse {
+  /** Number of keys successfully written or deleted by the bulk operation. */
+  successfulKeyCount?: number | null | undefined;
+  /** Names of keys that failed to be written or deleted. Retry the operation for these keys. */
+  unsuccessfulKeys?: DeleteBulkDeprecatedResponseUnsuccessfulKeys | null | undefined;
+}
+export interface DeleteKeyRequest {
+  /** ID of the Cloudflare account that owns the Workers KV namespaces. */
+  accountId: string;
+  /** ID of the Workers KV namespace. */
+  namespaceId: string;
+  /** A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL. */
+  keyName: string;
+}
+export interface DeleteKeyResponse {}
 export interface DeleteNamespaceRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
   accountId: string;
@@ -280,46 +366,7 @@ export interface DeleteNamespaceRequest {
   namespaceId: string;
 }
 export interface DeleteNamespaceResponse {}
-export interface DeleteNamespaceValueRequest {
-  /** ID of the Cloudflare account that owns the Workers KV namespaces. */
-  accountId: string;
-  /** ID of the Workers KV namespace. */
-  namespaceId: string;
-  /** A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL. */
-  keyName: string;
-}
-export interface DeleteNamespaceValueResponse {}
-export interface GetNamespaceRequest {
-  /** ID of the Cloudflare account that owns the Workers KV namespaces. */
-  accountId: string;
-  /** ID of the Workers KV namespace. */
-  namespaceId: string;
-}
-export type NamespacesGetResponseJurisdiction = "eu" | "fedramp" | "us";
-export type NamespacesGetResponseMode = "instant";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface GetNamespaceResponse {
-  /** ID of the Workers KV namespace. */
-  id: string;
-  /** Human-readable string name for a Workers KV namespace. */
-  title: string;
-  /** Specify the jurisdiction to restrict the KV namespace to durably store data within. Can only be set at namespace creation time. */
-  jurisdiction?: NamespacesGetResponseJurisdiction | null | undefined;
-  /** The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value. */
-  mode?: NamespacesGetResponseMode | null | undefined;
-  /** True if keys written on the URL will be URL-decoded before storing. For example, if set to "true", a key written on the URL as "%3F" will be stored as "?". */
-  supportsUrlEncoding?: boolean | null | undefined;
-}
-export interface GetNamespaceMetadataRequest {
-  /** ID of the Cloudflare account that owns the Workers KV namespaces. */
-  accountId: string;
-  /** ID of the Workers KV namespace. */
-  namespaceId: string;
-  /** A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL. */
-  keyName: string;
-}
-export type GetNamespaceMetadataResponse = unknown;
-export interface GetNamespaceValueRequest {
+export interface GetKeyRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
   accountId: string;
   /** ID of the Workers KV namespace. */
@@ -335,144 +382,95 @@ export interface GetNamespaceValueResponse {
   /** MIME type the value was stored with. */
   contentType?: string | undefined;
 }
-export interface ListNamespaceKeysRequest {
+export interface GetMetadataRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
   accountId: string;
   /** ID of the Workers KV namespace. */
   namespaceId: string;
-  /** Opaque pagination token from `result_info.cursor` in the previous response. Pass it unchanged to request the next page of keys. */
-  cursor?: string | undefined;
+  /** A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL. */
+  keyName: string;
+}
+export type GetMetadataResponse = WorkersKvAny;
+export interface GetNamespaceRequest {
+  /** ID of the Cloudflare account that owns the Workers KV namespaces. */
+  accountId: string;
+  /** ID of the Workers KV namespace. */
+  namespaceId: string;
+}
+export interface GetNamespaceResponse {
+  /** ID of the Workers KV namespace. */
+  id: string;
+  /** Specify the jurisdiction to restrict the KV namespace to durably store data within. Can only be set at namespace creation time. */
+  jurisdiction?: WorkersKvJurisdiction | null | undefined;
+  /** The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value. */
+  mode?: NamespaceMode | null | undefined;
+  /** True if keys written on the URL will be URL-decoded before storing. For example, if set to "true", a key written on the URL as "%3F" will be stored as "?". */
+  supportsUrlEncoding?: boolean | null | undefined;
+  /** Human-readable string name for a Workers KV namespace. */
+  title: string;
+}
+export interface ListKeysRequest {
+  /** ID of the Cloudflare account that owns the Workers KV namespaces. */
+  accountId: string;
+  /** ID of the Workers KV namespace. */
+  namespaceId: string;
   /** Maximum number of keys to return in one response. Pass `result_info.cursor` from the response as `cursor` to request the next page. */
   limit?: number | undefined;
   /** Filters returned keys by a name prefix. Exact matches and any key names that begin with the prefix will be returned. */
   prefix?: string | undefined;
+  /** Opaque pagination token from `result_info.cursor` in the previous response. Pass it unchanged to request the next page of keys. */
+  cursor?: string | undefined;
 }
-export interface NamespacesKeysListResultItem {
-  /** A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL. */
-  name: string;
+/** A name for a value. A value stored under a given key may be retrieved via the same key. */
+export interface WorkersKvKey {
   /** The time, measured in number of seconds since the UNIX epoch, at which the key will expire. This property is omitted for keys that will not expire. */
   expiration?: number | null | undefined;
   /** Arbitrary JSON that is associated with a key. */
-  metadata?: unknown | null | undefined;
+  metadata?: WorkersKvAny | null | undefined;
+  /** A key's name. The name may be at most 512 bytes. All printable, non-whitespace characters are valid. Use percent-encoding to define key names as part of a URL. */
+  name: string;
 }
-export type NamespacesKeysListResultList = Array<NamespacesKeysListResultItem>;
-export interface ListNamespaceKeysResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: NamespacesKeysListResultList;
+export type ListKeysResponseResult = Array<WorkersKvKey>;
+export interface ListKeysResponse {
+  result: ListKeysResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type NamespacesListRequestDirection = "asc" | "desc";
-export type NamespacesListRequestOrder = "id" | "title";
+/** Namespace field to sort by (`id` or `title`). */
+export type ListNamespacesRequestOrder = "id" | "title";
+/** Sort namespaces in ascending (`asc`) or descending (`desc`) order. */
+export type ListNamespacesRequestDirection = "asc" | "desc";
 export interface ListNamespacesRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
   accountId: string;
-  /** Sort namespaces in ascending (`asc`) or descending (`desc`) order. */
-  direction?: NamespacesListRequestDirection | (string & {}) | undefined;
-  /** Namespace field to sort by (`id` or `title`). */
-  order?: NamespacesListRequestOrder | (string & {}) | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
   /** Maximum number of results per page. */
   perPage?: number | undefined;
+  /** Namespace field to sort by (`id` or `title`). */
+  order?: ListNamespacesRequestOrder | (string & {}) | undefined;
+  /** Sort namespaces in ascending (`asc`) or descending (`desc`) order. */
+  direction?: ListNamespacesRequestDirection | (string & {}) | undefined;
 }
-export type NamespacesListResultItemJurisdiction = "eu" | "fedramp" | "us";
-export type NamespacesListResultItemMode = "instant";
-export interface NamespacesListResultItem {
+export interface WorkersKvNamespace {
   /** ID of the Workers KV namespace. */
   id: string;
-  /** Human-readable string name for a Workers KV namespace. */
-  title: string;
   /** Specify the jurisdiction to restrict the KV namespace to durably store data within. Can only be set at namespace creation time. */
-  jurisdiction?: NamespacesListResultItemJurisdiction | null | undefined;
+  jurisdiction?: WorkersKvJurisdiction | null | undefined;
   /** The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value. */
-  mode?: NamespacesListResultItemMode | null | undefined;
+  mode?: NamespaceMode | null | undefined;
   /** True if keys written on the URL will be URL-decoded before storing. For example, if set to "true", a key written on the URL as "%3F" will be stored as "?". */
   supportsUrlEncoding?: boolean | null | undefined;
+  /** Human-readable string name for a Workers KV namespace. */
+  title: string;
 }
-export type NamespacesListResultList = Array<NamespacesListResultItem>;
+export type ListNamespacesResponseResult = Array<WorkersKvNamespace>;
 export interface ListNamespacesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: NamespacesListResultList;
+  result: ListNamespacesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export type NamespacesKeysBulkDeleteRequestBodyList = Array<string>;
-export interface NamespacesKeysBulkDeleteRequest {
-  /** ID of the Cloudflare account that owns the Workers KV namespaces. */
-  accountId: string;
-  /** ID of the Workers KV namespace. */
-  namespaceId: string;
-  body: NamespacesKeysBulkDeleteRequestBodyList;
-}
-export type NamespacesKeysBulkDeleteResponseUnsuccessfulKeysList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface NamespacesKeysBulkDeleteResponse {
-  /** Number of keys successfully written or deleted by the bulk operation. */
-  successfulKeyCount?: number | null | undefined;
-  /** Names of keys that failed to be written or deleted. Retry the operation for these keys. */
-  unsuccessfulKeys?: NamespacesKeysBulkDeleteResponseUnsuccessfulKeysList | null | undefined;
-}
-export type NamespacesKeysBulkGetRequestKeysList = Array<string>;
-export type NamespacesKeysBulkGetRequestType = "text" | "json";
-export interface NamespacesKeysBulkGetRequest {
-  /** ID of the Cloudflare account that owns the Workers KV namespaces. */
-  accountId: string;
-  /** ID of the Workers KV namespace. */
-  namespaceId: string;
-  /** Array of keys to retrieve (maximum of 100). */
-  keys: NamespacesKeysBulkGetRequestKeysList;
-  /** Return values as strings with `text`, or parse stored JSON values with `json`. */
-  type?: NamespacesKeysBulkGetRequestType | (string & {}) | undefined;
-  /** Whether to include metadata in the response. */
-  withMetadata?: boolean | undefined;
-}
-export type NamespacesKeysBulkGetResultWorkersKVBulkGetResultValuesCase3Map = {
-  [key: string]: unknown | undefined;
-};
-export type NamespacesKeysBulkGetResultWorkersKVBulkGetResultValues =
-  | string
-  | number
-  | boolean
-  | NamespacesKeysBulkGetResultWorkersKVBulkGetResultValuesCase3Map;
-export interface NamespacesKeysBulkGetResultWorkersKVBulkGetResult {
-  /** Requested keys are paired with their values in an object. */
-  values?: NamespacesKeysBulkGetResultWorkersKVBulkGetResultValues | null | undefined;
-}
-export type NamespacesKeysBulkGetResultWorkersKVBulkGetResultWithMetadataValuesValue =
-  NamespacesBulkGetResultWorkersKVBulkGetResultWithMetadataValuesValue;
-export type NamespacesKeysBulkGetResultWorkersKVBulkGetResultWithMetadataValuesMap = {
-  [key: string]: NamespacesBulkGetResultWorkersKVBulkGetResultWithMetadataValuesValue | undefined;
-};
-export interface NamespacesKeysBulkGetResultWorkersKVBulkGetResultWithMetadata {
-  /** Requested keys are paired with their values and metadata in an object. */
-  values?:
-    | NamespacesKeysBulkGetResultWorkersKVBulkGetResultWithMetadataValuesMap
-    | null
-    | undefined;
-}
-export type NamespacesKeysBulkGetResult =
-  | NamespacesKeysBulkGetResultWorkersKVBulkGetResult
-  | NamespacesKeysBulkGetResultWorkersKVBulkGetResultWithMetadata;
-export type NamespacesKeysBulkGetResponse = NamespacesKeysBulkGetResult;
-export type NamespacesKeysBulkUpdateRequestBodyItem = NamespacesBulkUpdateRequestBodyItem;
-export type NamespacesKeysBulkUpdateRequestBodyList = Array<NamespacesBulkUpdateRequestBodyItem>;
-export interface NamespacesKeysBulkUpdateRequest {
-  /** ID of the Cloudflare account that owns the Workers KV namespaces. */
-  accountId: string;
-  /** ID of the Workers KV namespace. */
-  namespaceId: string;
-  body: NamespacesKeysBulkUpdateRequestBodyList;
-}
-export type NamespacesKeysBulkUpdateResponseUnsuccessfulKeysList = Array<string>;
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface NamespacesKeysBulkUpdateResponse {
-  /** Number of keys successfully written or deleted by the bulk operation. */
-  successfulKeyCount?: number | null | undefined;
-  /** Names of keys that failed to be written or deleted. Retry the operation for these keys. */
-  unsuccessfulKeys?: NamespacesKeysBulkUpdateResponseUnsuccessfulKeysList | null | undefined;
-}
-export interface PutNamespaceValueRequest {
+export interface PutKeyRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
   accountId: string;
   /** ID of the Workers KV namespace. */
@@ -483,12 +481,12 @@ export interface PutNamespaceValueRequest {
   expiration?: number | undefined;
   /** Number of seconds until the key expires. Must be at least 60. Takes precedence over `expiration` when both are specified. */
   expirationTtl?: number | undefined;
-  /** A byte sequence to be stored, up to 25 MiB in length. */
-  value: string | File | Blob;
   /** Associates arbitrary JSON data with a key/value pair. */
   metadata?: unknown | undefined;
+  /** A byte sequence to be stored, up to 25 MiB in length. */
+  value: string | File | Blob;
 }
-export interface PutNamespaceValueResponse {}
+export interface PutKeyResponse {}
 export interface UpdateNamespaceRequest {
   /** ID of the Cloudflare account that owns the Workers KV namespaces. */
   accountId: string;
@@ -497,86 +495,83 @@ export interface UpdateNamespaceRequest {
   /** Human-readable string name for a Workers KV namespace. */
   title: string;
 }
-export type NamespacesUpdateResponseJurisdiction = "eu" | "fedramp" | "us";
-export type NamespacesUpdateResponseMode = "instant";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateNamespaceResponse {
   /** ID of the Workers KV namespace. */
   id: string;
-  /** Human-readable string name for a Workers KV namespace. */
-  title: string;
   /** Specify the jurisdiction to restrict the KV namespace to durably store data within. Can only be set at namespace creation time. */
-  jurisdiction?: NamespacesUpdateResponseJurisdiction | null | undefined;
+  jurisdiction?: WorkersKvJurisdiction | null | undefined;
   /** The mode of the Workers KV namespace. Specify `instant` when creating a namespace to create a KV Instant namespace. Omit this field when creating a namespace to create a classic namespace. Currently, `instant` is the only supported explicit value. */
-  mode?: NamespacesUpdateResponseMode | null | undefined;
+  mode?: NamespaceMode | null | undefined;
   /** True if keys written on the URL will be URL-decoded before storing. For example, if set to "true", a key written on the URL as "%3F" will be stored as "?". */
   supportsUrlEncoding?: boolean | null | undefined;
+  /** Human-readable string name for a Workers KV namespace. */
+  title: string;
 }
-export type BulkDeleteNamespacesError =
+export type BulkDeleteKeysError =
   | NamespaceNotFound
   | InvalidRequestBody
   | InvalidObjectIdentifier
   | CloudflareOpError;
-/** Deletes up to 10,000 key-value pairs from the specified Workers KV namespace. Send a JSON array of the key names to delete. The result reports the number of successful deletions and any keys that failed and should be retried. */
-export const bulkDeleteNamespaces: API.OperationMethod<
-  BulkDeleteNamespacesRequest,
-  BulkDeleteNamespacesResponse,
-  BulkDeleteNamespacesError,
+/** Delete multiple key-value pairs Deletes up to 10,000 key-value pairs from the specified Workers KV namespace. Send a JSON array of the key names to delete. The result reports the number of successful deletions and any keys that failed and should be retried. */
+export const bulkDeleteKeys: API.OperationMethod<
+  BulkDeleteKeysRequest,
+  BulkDeleteKeysResponse,
+  BulkDeleteKeysError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<BulkDeleteNamespacesRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<BulkDeleteNamespacesResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<BulkDeleteKeysRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<BulkDeleteKeysResponse>,
   errors: [NamespaceNotFound, InvalidRequestBody, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "BulkDeleteNamespaces",
+  span: "BulkDeleteKeys",
 }));
 
-export type BulkGetNamespacesError =
+export type BulkGetKeysError =
   | InvalidRequestBody
   | MinimumKeysRequired
   | NamespaceNotFound
   | InvalidObjectIdentifier
   | CloudflareOpError;
-/** Retrieves the text-based values of up to 100 keys from the specified Workers KV namespace. The result maps each requested key to its value. Set `type` to `json` to parse JSON values instead of returning strings, and set `withMetadata` to `true` to include metadata with each value. Binary values are not supported by this operation. */
-export const bulkGetNamespaces: API.OperationMethod<
-  BulkGetNamespacesRequest,
-  BulkGetNamespacesResponse,
-  BulkGetNamespacesError,
+/** Get multiple key-value pairs Retrieves the text-based values of up to 100 keys from the specified Workers KV namespace. The result maps each requested key to its value. Set `type` to `json` to parse JSON values instead of returning strings, and set `withMetadata` to `true` to include metadata with each value. Binary values are not supported by this operation. */
+export const bulkGetKeys: API.OperationMethod<
+  BulkGetKeysRequest,
+  BulkGetKeysResponse,
+  BulkGetKeysError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<BulkGetNamespacesRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<BulkGetNamespacesResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<BulkGetKeysRequest>,
+  output: __S(56, __c3, 8) as any as S.Schema<BulkGetKeysResponse>,
   errors: [InvalidRequestBody, MinimumKeysRequired, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "BulkGetNamespaces",
+  span: "BulkGetKeys",
 }));
 
-export type BulkPutNamespacesError =
+export type BulkPutKeysError =
   | InvalidRequestBody
   | NamespaceNotFound
   | InvalidObjectIdentifier
   | CloudflareOpError;
-/** Writes up to 10,000 key-value pairs to the specified Workers KV namespace from a JSON array, with optional metadata and expiration settings for each pair. Existing values and expirations are overwritten. If neither `expiration` nor `expiration_ttl` is specified, the key-value pair will not expire. If both are set, `expiration_ttl` takes precedence. The entire request must be 100 megabytes or less. The result reports the number of successful writes and any keys that failed and should be retried. */
-export const bulkPutNamespaces: API.OperationMethod<
-  BulkPutNamespacesRequest,
-  BulkPutNamespacesResponse,
-  BulkPutNamespacesError,
+/** Write multiple key-value pairs Writes up to 10,000 key-value pairs to the specified Workers KV namespace from a JSON array, with optional metadata and expiration settings for each pair. Existing values and expirations are overwritten. If neither `expiration` nor `expiration_ttl` is specified, the key-value pair will not expire. If both are set, `expiration_ttl` takes precedence. The entire request must be 100 megabytes or less. The result reports the number of successful writes and any keys that failed and should be retried. */
+export const bulkPutKeys: API.OperationMethod<
+  BulkPutKeysRequest,
+  BulkPutKeysResponse,
+  BulkPutKeysError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<BulkPutNamespacesRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<BulkPutNamespacesResponse>,
+  input: __S(82, __c5, 2) as any as S.Schema<BulkPutKeysRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<BulkPutKeysResponse>,
   errors: [InvalidRequestBody, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "BulkPutNamespaces",
+  span: "BulkPutKeys",
 }));
 
 export type CreateNamespaceError =
@@ -585,15 +580,15 @@ export type CreateNamespaceError =
   | InvalidObjectIdentifier
   | NamespaceTitleAlreadyExists
   | CloudflareOpError;
-/** Creates a Workers KV namespace in the specified account with the given title. Returns `400` if the account already owns a namespace with that title; an existing namespace must be explicitly deleted before it can be replaced. An optional jurisdiction restricts where data is durably stored and can only be set at creation time. */
+/** Create a namespace Creates a Workers KV namespace in the specified account with the given title. Returns `400` if the account already owns a namespace with that title; an existing namespace must be explicitly deleted before it can be replaced. An optional jurisdiction restricts where data is durably stored and can only be set at creation time. */
 export const createNamespace: API.OperationMethod<
   CreateNamespaceRequest,
   CreateNamespaceResponse,
   CreateNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<CreateNamespaceRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<CreateNamespaceResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<CreateNamespaceRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<CreateNamespaceResponse>,
   errors: [TitleRequired, TitleTooLong, InvalidObjectIdentifier, NamespaceTitleAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -602,20 +597,56 @@ export const createNamespace: API.OperationMethod<
   span: "CreateNamespace",
 }));
 
+export type DeleteBulkDeprecatedError = CloudflareOpError;
+/** Delete multiple key-value pairs Remove multiple KV pairs from the namespace. Body should be an array of up to 10,000 keys to be removed. */
+export const deleteBulkDeprecated: API.OperationMethod<
+  DeleteBulkDeprecatedRequest,
+  DeleteBulkDeprecatedResponse,
+  DeleteBulkDeprecatedError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c8, 0) as any as S.Schema<DeleteBulkDeprecatedRequest>,
+  output: __S(32, __c2, 0) as any as S.Schema<DeleteBulkDeprecatedResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteBulkDeprecated",
+}));
+
+export type DeleteKeyError = NamespaceNotFound | InvalidObjectIdentifier | CloudflareOpError;
+/** Delete a key-value pair Deletes the specified key and its value from the Workers KV namespace. Use URL-encoding for special characters (for example, `:`, `!`, `%`) in the key name when constructing the request URL. */
+export const deleteKey: API.OperationMethod<
+  DeleteKeyRequest,
+  DeleteKeyResponse,
+  DeleteKeyError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(144, __c9, 0) as any as S.Schema<DeleteKeyRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<DeleteKeyResponse>,
+  errors: [NamespaceNotFound, InvalidObjectIdentifier],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteKey",
+}));
+
 export type DeleteNamespaceError =
   | MethodNotAllowed
   | NamespaceNotFound
   | InvalidObjectIdentifier
   | CloudflareOpError;
-/** Deletes the specified Workers KV namespace and its stored key-value pairs from the account. */
+/** Delete a namespace Deletes the specified Workers KV namespace and its stored key-value pairs from the account. */
 export const deleteNamespace: API.OperationMethod<
   DeleteNamespaceRequest,
   DeleteNamespaceResponse,
   DeleteNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<DeleteNamespaceRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<DeleteNamespaceResponse>,
+  input: __S(176, __c11, 0) as any as S.Schema<DeleteNamespaceRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<DeleteNamespaceResponse>,
   errors: [MethodNotAllowed, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -624,37 +655,60 @@ export const deleteNamespace: API.OperationMethod<
   span: "DeleteNamespace",
 }));
 
-export type DeleteNamespaceValueError =
+export type GetKeyError =
+  | KeyNotFound
   | NamespaceNotFound
   | InvalidObjectIdentifier
   | CloudflareOpError;
-/** Deletes the specified key and its value from the Workers KV namespace. Use URL-encoding for special characters (for example, `:`, `!`, `%`) in the key name when constructing the request URL. */
-export const deleteNamespaceValue: API.OperationMethod<
-  DeleteNamespaceValueRequest,
-  DeleteNamespaceValueResponse,
-  DeleteNamespaceValueError,
+/** Get a key's value Returns the value stored under the specified key in the Workers KV namespace as raw bytes. Use URL-encoding for special characters (for example, `:`, `!`, `%`) in the key name when constructing the request URL. If the key-value pair expires, the `expiration` response header contains its expiration time in seconds since the UNIX epoch. */
+export const getKey: API.OperationMethod<
+  GetKeyRequest,
+  GetNamespaceValueResponse,
+  GetKeyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<DeleteNamespaceValueRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<DeleteNamespaceValueResponse>,
-  errors: [NamespaceNotFound, InvalidObjectIdentifier],
+  input: __S(192, __c12, 0) as any as S.Schema<GetKeyRequest>,
+  output: __S(193, __c12, 1) as any as S.Schema<GetNamespaceValueResponse>,
+  errors: [KeyNotFound, NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "DeleteNamespaceValue",
+  span: "GetKey",
+}));
+
+export type GetMetadataError =
+  | KeyNotFound
+  | NamespaceNotFound
+  | InvalidObjectIdentifier
+  | CloudflareOpError;
+/** Get a key's metadata Returns the JSON metadata associated with the specified key in the Workers KV namespace, without retrieving its value. Use URL-encoding for special characters (for example, `:`, `!`, `%`) in the key name when constructing the request URL. */
+export const getMetadata: API.OperationMethod<
+  GetMetadataRequest,
+  GetMetadataResponse,
+  GetMetadataError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(208, __c13, 0) as any as S.Schema<GetMetadataRequest>,
+  output: __S(209, __c13, 1) as any as S.Schema<GetMetadataResponse>,
+  errors: [KeyNotFound, NamespaceNotFound, InvalidObjectIdentifier],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetMetadata",
 }));
 
 export type GetNamespaceError = NamespaceNotFound | InvalidObjectIdentifier | CloudflareOpError;
-/** Returns the Workers KV namespace for the specified account and namespace ID. */
+/** Get a namespace Returns the Workers KV namespace for the specified account and namespace ID. */
 export const getNamespace: API.OperationMethod<
   GetNamespaceRequest,
   GetNamespaceResponse,
   GetNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetNamespaceRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetNamespaceResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<GetNamespaceRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<GetNamespaceResponse>,
   errors: [NamespaceNotFound, InvalidObjectIdentifier],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -663,68 +717,24 @@ export const getNamespace: API.OperationMethod<
   span: "GetNamespace",
 }));
 
-export type GetNamespaceMetadataError =
-  | KeyNotFound
-  | NamespaceNotFound
-  | InvalidObjectIdentifier
-  | CloudflareOpError;
-/** Returns the JSON metadata associated with the specified key in the Workers KV namespace, without retrieving its value. Use URL-encoding for special characters (for example, `:`, `!`, `%`) in the key name when constructing the request URL. */
-export const getNamespaceMetadata: API.OperationMethod<
-  GetNamespaceMetadataRequest,
-  GetNamespaceMetadataResponse,
-  GetNamespaceMetadataError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<GetNamespaceMetadataRequest>,
-  output: __S(49, __c12, 1) as any as S.Schema<GetNamespaceMetadataResponse>,
-  errors: [KeyNotFound, NamespaceNotFound, InvalidObjectIdentifier],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetNamespaceMetadata",
-}));
-
-export type GetNamespaceValueError =
-  | KeyNotFound
-  | NamespaceNotFound
-  | InvalidObjectIdentifier
-  | CloudflareOpError;
-/** Returns the value stored under the specified key in the Workers KV namespace as raw bytes. Use URL-encoding for special characters (for example, `:`, `!`, `%`) in the key name when constructing the request URL. If the key-value pair expires, the `expiration` response header contains its expiration time in seconds since the UNIX epoch. */
-export const getNamespaceValue: API.OperationMethod<
-  GetNamespaceValueRequest,
-  GetNamespaceValueResponse,
-  GetNamespaceValueError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<GetNamespaceValueRequest>,
-  output: __S(53, __c13, 1) as any as S.Schema<GetNamespaceValueResponse>,
-  errors: [KeyNotFound, NamespaceNotFound, InvalidObjectIdentifier],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "GetNamespaceValue",
-}));
-
-export type ListNamespaceKeysError = CloudflareOpError;
-/** Lists key names in the specified Workers KV namespace, with expiration times and metadata when present. Use `prefix` to filter names and `cursor` to request the next page. Values are not included. */
-export const listNamespaceKeys: API.PaginatedOperationMethod<
-  ListNamespaceKeysRequest,
-  ListNamespaceKeysResponse,
-  ListNamespaceKeysError,
+export type ListKeysError = CloudflareOpError;
+/** List keys in a namespace Lists key names in the specified Workers KV namespace, with expiration times and metadata when present. Use `prefix` to filter names and `cursor` to request the next page. Values are not included. */
+export const listKeys: API.PaginatedOperationMethod<
+  ListKeysRequest,
+  ListKeysResponse,
+  ListKeysError,
   CloudflareOpContext,
-  NamespacesKeysListResultItem
+  WorkersKvKey
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(56, __c14, 0) as any as S.Schema<ListNamespaceKeysRequest>,
-    output: __S(59, __c14, 3) as any as S.Schema<ListNamespaceKeysResponse>,
+    input: __S(240, __c15, 0) as any as S.Schema<ListKeysRequest>,
+    output: __S(243, __c15, 3) as any as S.Schema<ListKeysResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListNamespaceKeys",
+    span: "ListKeys",
     pagination: {
       mode: "cursor",
       inputToken: "cursor",
@@ -737,17 +747,17 @@ export const listNamespaceKeys: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListNamespacesError = CloudflareOpError;
-/** Lists Workers KV namespaces owned by the specified account. Use `page` and `per_page` to select a page of results, and `order` and `direction` to control sorting. */
+/** List namespaces Lists Workers KV namespaces owned by the specified account. Use `page` and `per_page` to select a page of results, and `order` and `direction` to control sorting. */
 export const listNamespaces: API.PaginatedOperationMethod<
   ListNamespacesRequest,
   ListNamespacesResponse,
   ListNamespacesError,
   CloudflareOpContext,
-  NamespacesListResultItem
+  WorkersKvNamespace
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(60, __c15, 0) as any as S.Schema<ListNamespacesRequest>,
-    output: __S(63, __c15, 3) as any as S.Schema<ListNamespacesResponse>,
+    input: __S(256, __c16, 0) as any as S.Schema<ListNamespacesRequest>,
+    output: __S(259, __c16, 3) as any as S.Schema<ListNamespacesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -765,93 +775,26 @@ export const listNamespaces: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type NamespacesKeysBulkDeleteError =
-  | NamespaceNotFound
-  | InvalidRequestBody
-  | InvalidObjectIdentifier
-  | CloudflareOpError;
-/** Deletes up to 10,000 key-value pairs from the specified Workers KV namespace. Send a JSON array of the key names to delete. The result reports the number of successful deletions and any keys that failed and should be retried. */
-export const namespacesKeysBulkDelete: API.OperationMethod<
-  NamespacesKeysBulkDeleteRequest,
-  NamespacesKeysBulkDeleteResponse,
-  NamespacesKeysBulkDeleteError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<NamespacesKeysBulkDeleteRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<NamespacesKeysBulkDeleteResponse>,
-  errors: [NamespaceNotFound, InvalidRequestBody, InvalidObjectIdentifier],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "NamespacesKeysBulkDelete",
-}));
-
-export type NamespacesKeysBulkGetError =
-  | InvalidRequestBody
-  | MinimumKeysRequired
-  | NamespaceNotFound
-  | InvalidObjectIdentifier
-  | CloudflareOpError;
-/** Retrieves the text-based values of up to 100 keys from the specified Workers KV namespace. The result maps each requested key to its value. Set `type` to `json` to parse JSON values instead of returning strings, and set `withMetadata` to `true` to include metadata with each value. Binary values are not supported by this operation. */
-export const namespacesKeysBulkGet: API.OperationMethod<
-  NamespacesKeysBulkGetRequest,
-  NamespacesKeysBulkGetResponse,
-  NamespacesKeysBulkGetError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<NamespacesKeysBulkGetRequest>,
-  output: __S(70, __c17, 2) as any as S.Schema<NamespacesKeysBulkGetResponse>,
-  errors: [InvalidRequestBody, MinimumKeysRequired, NamespaceNotFound, InvalidObjectIdentifier],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "NamespacesKeysBulkGet",
-}));
-
-export type NamespacesKeysBulkUpdateError =
-  | InvalidRequestBody
-  | NamespaceNotFound
-  | InvalidObjectIdentifier
-  | CloudflareOpError;
-/** Writes up to 10,000 key-value pairs to the specified Workers KV namespace from a JSON array, with optional metadata and expiration settings for each pair. Existing values and expirations are overwritten. If neither `expiration` nor `expiration_ttl` is specified, the key-value pair will not expire. If both are set, `expiration_ttl` takes precedence. The entire request must be 100 megabytes or less. The result reports the number of successful writes and any keys that failed and should be retried. */
-export const namespacesKeysBulkUpdate: API.OperationMethod<
-  NamespacesKeysBulkUpdateRequest,
-  NamespacesKeysBulkUpdateResponse,
-  NamespacesKeysBulkUpdateError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<NamespacesKeysBulkUpdateRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<NamespacesKeysBulkUpdateResponse>,
-  errors: [InvalidRequestBody, NamespaceNotFound, InvalidObjectIdentifier],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "NamespacesKeysBulkUpdate",
-}));
-
-export type PutNamespaceValueError =
+export type PutKeyError =
   | NamespaceNotFound
   | InvalidObjectIdentifier
   | InvalidExpirationTtl
   | CloudflareOpError;
-/** Writes a value under the specified key in the Workers KV namespace, creating the key-value pair or replacing its existing value, expiration, and metadata. Send the value as an `application/octet-stream` request body, or use `multipart/form-data` with a `value` part and an optional JSON `metadata` part. Use URL-encoding for special characters (for example, `:`, `!`, `%`) in the key name when constructing the request URL. If neither `expiration` nor `expiration_ttl` is specified, the key-value pair will not expire. If both are set, `expiration_ttl` takes precedence. */
-export const putNamespaceValue: API.OperationMethod<
-  PutNamespaceValueRequest,
-  PutNamespaceValueResponse,
-  PutNamespaceValueError,
+/** Write a key-value pair with optional metadata Writes a value under the specified key in the Workers KV namespace, creating the key-value pair or replacing its existing value, expiration, and metadata. Send the value as an `application/octet-stream` request body, or use `multipart/form-data` with a `value` part and an optional JSON `metadata` part. Use URL-encoding for special characters (for example, `:`, `!`, `%`) in the key name when constructing the request URL. If neither `expiration` nor `expiration_ttl` is specified, the key-value pair will not expire. If both are set, `expiration_ttl` takes precedence. */
+export const putKey: API.OperationMethod<
+  PutKeyRequest,
+  PutKeyResponse,
+  PutKeyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<PutNamespaceValueRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<PutNamespaceValueResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<PutKeyRequest>,
+  output: __S(160, __c10, 0) as any as S.Schema<PutKeyResponse>,
   errors: [NamespaceNotFound, InvalidObjectIdentifier, InvalidExpirationTtl],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "PutNamespaceValue",
+  span: "PutKey",
 }));
 
 export type UpdateNamespaceError =
@@ -860,15 +803,15 @@ export type UpdateNamespaceError =
   | InvalidObjectIdentifier
   | NamespaceTitleAlreadyExists
   | CloudflareOpError;
-/** Changes the title of the specified Workers KV namespace and returns the updated namespace. The namespace ID and stored key-value pairs are unchanged. */
+/** Rename a namespace Changes the title of the specified Workers KV namespace and returns the updated namespace. The namespace ID and stored key-value pairs are unchanged. */
 export const updateNamespace: API.OperationMethod<
   UpdateNamespaceRequest,
   UpdateNamespaceResponse,
   UpdateNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<UpdateNamespaceRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<UpdateNamespaceResponse>,
+  input: __S(288, __c18, 0) as any as S.Schema<UpdateNamespaceRequest>,
+  output: __S(112, __c7, 0) as any as S.Schema<UpdateNamespaceResponse>,
   errors: [NamespaceNotFound, TitleRequired, InvalidObjectIdentifier, NamespaceTitleAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -876,24 +819,6 @@ export const updateNamespace: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "UpdateNamespace",
 }));
-
-// Alias of bulkDeleteNamespaces (same route, alternate export name upstream).
-export const bulkDeleteNamespaceKeys = bulkDeleteNamespaces;
-export type BulkDeleteNamespaceKeysRequest = BulkDeleteNamespacesRequest;
-export type BulkDeleteNamespaceKeysResponse = BulkDeleteNamespacesResponse;
-export type BulkDeleteNamespaceKeysError = BulkDeleteNamespacesError;
-
-// Alias of bulkGetNamespaces (same route, alternate export name upstream).
-export const bulkGetNamespaceKeys = bulkGetNamespaces;
-export type BulkGetNamespaceKeysRequest = BulkGetNamespacesRequest;
-export type BulkGetNamespaceKeysResponse = BulkGetNamespacesResponse;
-export type BulkGetNamespaceKeysError = BulkGetNamespacesError;
-
-// Alias of bulkPutNamespaces (same route, alternate export name upstream).
-export const bulkPutNamespaceKeys = bulkPutNamespaces;
-export type BulkPutNamespaceKeysRequest = BulkPutNamespacesRequest;
-export type BulkPutNamespaceKeysResponse = BulkPutNamespacesResponse;
-export type BulkPutNamespaceKeysError = BulkPutNamespacesError;
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -903,7 +828,7 @@ function __c0(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceId: S.String.pipe(T.Label("namespace_id")),
-          body: __S(4, __c1, 0).pipe(T.HttpBody()),
+          body: __S(16, __c1, 0).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -913,7 +838,7 @@ function __c0(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkDeleteNamespacesRequest" });
+      ).annotate({ identifier: "BulkDeleteKeysRequest" });
   }
 }
 function __c1(j: number): any {
@@ -928,9 +853,11 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           successfulKeyCount: S.optional(S.NullOr(S.Number).pipe(T.Body("successful_key_count"))),
-          unsuccessfulKeys: S.optional(S.NullOr(__S(4, __c1, 0)).pipe(T.Body("unsuccessful_keys"))),
+          unsuccessfulKeys: S.optional(
+            S.NullOr(__S(16, __c1, 0)).pipe(T.Body("unsuccessful_keys")),
+          ),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkDeleteNamespacesResponse" });
+      ).annotate({ identifier: "BulkDeleteKeysResponse" });
   }
 }
 function __c3(j: number): any {
@@ -940,7 +867,7 @@ function __c3(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceId: S.String.pipe(T.Label("namespace_id")),
-          keys: __S(4, __c1, 0),
+          keys: __S(16, __c1, 0),
           type: S.optional(S.String),
           withMetadata: S.optional(S.Boolean),
         })
@@ -952,23 +879,72 @@ function __c3(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkGetNamespacesRequest" });
+      ).annotate({ identifier: "BulkGetKeysRequest" });
     case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([["values"], ["values"]]));
+      return S.Union([S.String, S.Number, S.Boolean, __S(64, __c4, 0)]);
     case 2:
+      return S.Record(S.String, __S(49, __c3, 1));
+    case 3:
       return S.suspend(() =>
-        __S(13, __c3, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkGetNamespacesResponse" });
+        S.Struct({
+          values: S.optional(S.NullOr(__S(50, __c3, 2))),
+        }),
+      ).annotate({ identifier: "BulkGetResult" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          expiration: S.optional(S.NullOr(S.Number)),
+          metadata: __S(66, __c4, 2),
+          value: __S(66, __c4, 2),
+        }),
+      ).annotate({ identifier: "BulkGetResultWithMetadataValue" });
+    case 5:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(52, __c3, 4)));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          values: S.optional(S.NullOr(__S(53, __c3, 5))),
+        }),
+      ).annotate({ identifier: "BulkGetResultWithMetadata" });
+    case 7:
+      return S.Union([__S(51, __c3, 3), __S(54, __c3, 6)]);
+    case 8:
+      return S.suspend(() =>
+        __S(55, __c3, 7).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "BulkGetKeysResponse" });
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, S.Unknown);
+    case 1:
+      return S.Array(/*@__PURE__*/ S.suspend(() => __S(66, __c4, 2)));
+    case 2:
+      return S.Union([S.String, S.Number, S.Number, S.Boolean, __S(64, __c4, 0), __S(65, __c4, 1)]);
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          base64: S.optional(S.Boolean),
+          expiration: S.optional(S.Number),
+          expirationTtl: S.optional(S.Number.pipe(T.Body("expiration_ttl"))),
+          key: S.String,
+          metadata: S.optional(__S(66, __c4, 2)),
+          value: S.String,
+        }),
+      ).annotate({ identifier: "BulkWriteItem" });
+    case 1:
+      return S.Array(__S(80, __c5, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceId: S.String.pipe(T.Label("namespace_id")),
-          body: __S(21, __c5, 1).pipe(T.HttpBody()),
+          body: __S(81, __c5, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({
@@ -978,24 +954,7 @@ function __c4(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "BulkPutNamespacesRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          key: S.String,
-          value: S.String,
-          base64: S.optional(S.Boolean),
-          expiration: S.optional(S.Number),
-          expirationTtl: S.optional(S.Number.pipe(T.Body("expiration_ttl"))),
-          metadata: S.optional(S.Unknown),
-        }),
-      ).annotate({ identifier: "NamespacesBulkUpdateRequestBodyItem" });
-    case 1:
-      return S.Array(__S(20, __c5, 0));
+      ).annotate({ identifier: "BulkPutKeysRequest" });
   }
 }
 function __c6(j: number): any {
@@ -1004,9 +963,9 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          title: S.String,
           jurisdiction: S.optional(S.String),
           mode: S.optional(S.String),
+          title: S.String,
         })
           .pipe(
             T.Http({
@@ -1025,17 +984,65 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          title: S.String,
           jurisdiction: S.optional(S.NullOr(S.String)),
           mode: S.optional(S.NullOr(S.String)),
           supportsUrlEncoding: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("supports_url_encoding")),
           ),
+          title: S.String,
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateNamespaceResponse" });
   }
 }
 function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespaceId: S.String.pipe(T.Label("namespace_id")),
+          body: __S(16, __c1, 0).pipe(T.HttpBody()),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteBulkDeprecatedRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespaceId: S.String.pipe(T.Label("namespace_id")),
+          keyName: S.String.pipe(T.Label("key_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteKeyRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
+        identifier: "DeleteKeyResponse",
+      });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1054,15 +1061,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceRequest" });
   }
 }
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "DeleteNamespaceResponse",
-      });
-  }
-}
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1073,16 +1072,48 @@ function __c10(j: number): any {
         })
           .pipe(
             T.Http({
-              method: "DELETE",
+              method: "GET",
               uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}",
               code: 200,
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteNamespaceValueRequest" });
+      ).annotate({ identifier: "GetKeyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.Unknown.pipe(T.BinaryResponseBody()),
+          expiration: S.optional(S.Number.pipe(T.Header())),
+          contentType: S.optional(S.String.pipe(T.Header("content-type"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetNamespaceValueResponse" });
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespaceId: S.String.pipe(T.Label("namespace_id")),
+          keyName: S.String.pipe(T.Label("key_name")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/metadata/{key_name}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetMetadataRequest" });
+    case 1:
+      return S.suspend(() =>
+        __S(66, __c4, 2).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetMetadataResponse" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1101,68 +1132,16 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetNamespaceRequest" });
   }
 }
-function __c12(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceId: S.String.pipe(T.Label("namespace_id")),
-          keyName: S.String.pipe(T.Label("key_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/metadata/{key_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetNamespaceMetadataRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Unknown.pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetNamespaceMetadataResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespaceId: S.String.pipe(T.Label("namespace_id")),
-          keyName: S.String.pipe(T.Label("key_name")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/values/{key_name}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetNamespaceValueRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.Unknown.pipe(T.BinaryResponseBody()),
-          expiration: S.optional(S.Number.pipe(T.Header())),
-          contentType: S.optional(S.String.pipe(T.Header("content-type"))),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetNamespaceValueResponse" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespaceId: S.String.pipe(T.Label("namespace_id")),
-          cursor: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           prefix: S.optional(S.String.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -1172,36 +1151,36 @@ function __c14(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListNamespaceKeysRequest" });
+      ).annotate({ identifier: "ListKeysRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
           expiration: S.optional(S.NullOr(S.Number)),
-          metadata: S.optional(S.NullOr(S.Unknown)),
+          metadata: S.optional(S.NullOr(__S(66, __c4, 2))),
+          name: S.String,
         }),
-      ).annotate({ identifier: "NamespacesKeysListResultItem" });
+      ).annotate({ identifier: "WorkersKvKey" });
     case 2:
-      return S.Array(__S(57, __c14, 1));
+      return S.Array(__S(241, __c15, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(58, __c14, 2).pipe(T.EnvelopePayload()),
+          result: __S(242, __c15, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListNamespaceKeysResponse" });
+      ).annotate({ identifier: "ListKeysResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          direction: S.optional(S.String.pipe(T.Query())),
-          order: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+          order: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({
@@ -1216,43 +1195,23 @@ function __c15(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          title: S.String,
           jurisdiction: S.optional(S.NullOr(S.String)),
           mode: S.optional(S.NullOr(S.String)),
           supportsUrlEncoding: S.optional(
             S.NullOr(S.Boolean).pipe(T.Body("supports_url_encoding")),
           ),
+          title: S.String,
         }),
-      ).annotate({ identifier: "NamespacesListResultItem" });
+      ).annotate({ identifier: "WorkersKvNamespace" });
     case 2:
-      return S.Array(__S(61, __c15, 1));
+      return S.Array(__S(257, __c16, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(62, __c15, 2).pipe(T.EnvelopePayload()),
+          result: __S(258, __c16, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "ListNamespacesResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespaceId: S.String.pipe(T.Label("namespace_id")),
-          body: __S(4, __c1, 0).pipe(T.HttpBody()),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk/delete",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NamespacesKeysBulkDeleteRequest" });
   }
 }
 function __c17(j: number): any {
@@ -1262,59 +1221,11 @@ function __c17(j: number): any {
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           namespaceId: S.String.pipe(T.Label("namespace_id")),
-          keys: __S(4, __c1, 0),
-          type: S.optional(S.String),
-          withMetadata: S.optional(S.Boolean),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk/get",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NamespacesKeysBulkGetRequest" });
-    case 1:
-      return S.Unknown.pipe(/*@__PURE__*/ T.UnionCases([["values"], ["values"]]));
-    case 2:
-      return S.suspend(() =>
-        __S(69, __c17, 1).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NamespacesKeysBulkGetResponse" });
-  }
-}
-function __c18(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespaceId: S.String.pipe(T.Label("namespace_id")),
-          body: __S(21, __c5, 1).pipe(T.HttpBody()),
-        })
-          .pipe(
-            T.Http({
-              method: "PUT",
-              uri: "/accounts/{account_id}/storage/kv/namespaces/{namespace_id}/bulk",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "NamespacesKeysBulkUpdateRequest" });
-  }
-}
-function __c19(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespaceId: S.String.pipe(T.Label("namespace_id")),
           keyName: S.String.pipe(T.Label("key_name")),
           expiration: S.optional(S.Number.pipe(T.Query())),
           expirationTtl: S.optional(S.Number.pipe(T.Query("expiration_ttl"))),
-          value: S.String,
           metadata: S.optional(S.Unknown),
+          value: S.String,
         })
           .pipe(
             T.Http({
@@ -1325,10 +1236,10 @@ function __c19(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PutNamespaceValueRequest" });
+      ).annotate({ identifier: "PutKeyRequest" });
   }
 }
-function __c20(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -13,6 +13,7 @@
  * AWS's convert), after patches: a value a patch already set is kept, so a
  * patch overrides any default field by field.
  */
+
 import { readFileSync } from "node:fs";
 import * as path from "node:path";
 
@@ -258,7 +259,7 @@ const PROVIDERS: Readonly<
   customerio: { prefix: "CustomerIo" },
   digitalocean: { prefix: "DigitalOcean" },
   "fly-io": { prefix: "Fly", headers: ["fly-request-id"] },
-  gcp: {
+  google: {
     prefix: "service",
     headers: ["x-goog-request-id"],
     // `gcp.client.service`: the service domain's first label

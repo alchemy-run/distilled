@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,13 +76,16 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateSecurityRequest {
   applicationId: string;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateSecurityResponse = unknown;
 export interface DeleteSecurityRequest {
@@ -90,7 +99,7 @@ export type GetSecurityResponse = unknown;
 export interface UpdateSecurityRequest {
   securityId: string;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type UpdateSecurityResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {

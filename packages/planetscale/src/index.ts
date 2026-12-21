@@ -18,8 +18,10 @@ export * as Category from "./category.ts";
 export * as T from "./traits.ts";
 export {
   PlanetScaleProtocol,
+  PlanetScalePublicProtocol,
   type PlanetScaleOpError,
   type PlanetScaleOpContext,
+  type PlanetScalePublicOpContext,
 } from "./protocol.ts";
 export { paginatePageNumber } from "./pagination.ts";
 export * as Retry from "./retry.ts";

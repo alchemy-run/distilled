@@ -215,7 +215,7 @@ export interface CreateDataSourceResponse {
 export interface ImageSecret {
   KeyId?: string | null | undefined;
   Username?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   SecretId?: string | null | undefined;
 }
 export interface ImageInfo {
@@ -297,7 +297,7 @@ export interface ModelServiceAPIInfo {
   ServiceVersion?: string | undefined;
   URLPrefix?: string | undefined;
   PathSuffix?: string | undefined;
-  AuthToken?: string | Redacted.Redacted<string> | undefined;
+  AuthToken?: Redacted.Redacted<string> | undefined;
 }
 export interface AuthorizationHTTPHeader {
   Key?: string | undefined;
@@ -1012,6 +1012,7 @@ export interface SSHConfig {
   LoginCommand?: string | null | undefined;
   IsAddressChanged?: boolean | null | undefined;
   PodSSHInfo?: PodSSHInfo | null | undefined;
+  DisableSharedPublicAccess?: boolean | undefined;
 }
 export interface CreateNotebookRequest {
   Name: string;
@@ -1364,9 +1365,17 @@ export interface StartCmdInfo {
   PsStartCmd?: string | undefined;
   WorkerStartCmd?: string | undefined;
 }
+export interface ResourceReservationConfig {
+  Enable: boolean;
+  ReserveDurationInHours?: number | undefined;
+}
 export interface SchedulePolicy {
   PriorityClass?: string | null | undefined;
   BackOffLimit?: number | null | undefined;
+  CrossResourceGroupScheduling?: boolean | undefined;
+  DisableTaskFailureAsRestartTrigger?: boolean | undefined;
+  CheckNodeFailureAsRestartTrigger?: boolean | undefined;
+  ResourceReservationConfig?: ResourceReservationConfig | undefined;
 }
 export interface EncodedStartCmdInfo {
   StartCmdInfo?: string | undefined;
@@ -1534,7 +1543,7 @@ export interface DeleteModelServiceResponse {
 export interface DeleteModelServiceAuthTokenRequest {
   ServiceGroupId: string;
   TiProjectId?: string | undefined;
-  AuthTokenValue?: string | Redacted.Redacted<string> | undefined;
+  AuthTokenValue?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1702,8 +1711,8 @@ export interface DescribeAggregatedMetricsFilesCredentialRequest {
 }
 export interface EvaluationCOSCredential {
   TempSecretId?: string | undefined;
-  TempSecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  TempSecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
   StartTime?: number | undefined;
   Expiration?: string | undefined;
@@ -3316,7 +3325,7 @@ export interface ServiceCallInfo {
   OuterHttpAddr?: string | null | undefined;
   OuterHttpsAddr?: string | null | undefined;
   AppKey?: string | null | undefined;
-  AppSecret?: string | Redacted.Redacted<string> | null | undefined;
+  AppSecret?: Redacted.Redacted<string> | null | undefined;
   AuthorizationEnable?: boolean | null | undefined;
 }
 export interface InferGatewayCallInfo {
@@ -3331,7 +3340,7 @@ export interface DefaultNginxGatewayCallInfo {
 }
 export interface TJCallInfo {
   HttpAddr?: string | null | undefined;
-  Token?: string | Redacted.Redacted<string> | null | undefined;
+  Token?: Redacted.Redacted<string> | null | undefined;
   CallExample?: string | null | undefined;
 }
 export interface IngressPrivateLinkInfo {
@@ -3393,7 +3402,7 @@ export interface ServiceCallInfoV2 {
   ServiceGroupId?: string | null | undefined;
   InternetEndpoint?: string | null | undefined;
   AuthorizationEnable?: boolean | null | undefined;
-  AuthToken?: string | Redacted.Redacted<string> | null | undefined;
+  AuthToken?: Redacted.Redacted<string> | null | undefined;
   AuthTokens?: AuthTokenList | undefined;
   EnableLimit?: boolean | undefined;
   GrpcHost?: string | undefined;
@@ -11978,6 +11987,7 @@ function __c93(j: number): any {
           LoginCommand: S.optional(S.NullOr(S.String)),
           IsAddressChanged: S.optional(S.NullOr(S.Boolean)),
           PodSSHInfo: S.optional(S.NullOr(__S(2976, __c93, 0))),
+          DisableSharedPublicAccess: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SSHConfig" });
   }
@@ -12791,7 +12801,7 @@ function __c130(j: number): any {
           TrainingTaskId: S.String,
           TiProjectId: S.optional(S.String),
           CrossResourceGroupScheduling: S.optional(S.Boolean),
-          SchedulePolicy: S.optional(__S(5312, __c166, 0)),
+          SchedulePolicy: S.optional(__S(5313, __c166, 1)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -13452,7 +13462,7 @@ function __c161(j: number): any {
           Remark: S.optional(S.String),
           DataSource: S.optional(S.String),
           CallbackUrl: S.optional(S.String),
-          SchedulePolicy: S.optional(__S(5312, __c166, 0)),
+          SchedulePolicy: S.optional(__S(5313, __c166, 1)),
           EncodedStartCmdInfo: S.optional(__S(5152, __c161, 0)),
           CodeRepos: S.optional(__S(5218, __c163, 2)),
           ExposeNetworkConfig: S.optional(__S(5219, __c163, 3)),
@@ -13543,8 +13553,19 @@ function __c166(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Enable: S.Boolean,
+          ReserveDurationInHours: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ResourceReservationConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           PriorityClass: S.optional(S.NullOr(S.String)),
           BackOffLimit: S.optional(S.NullOr(S.Number)),
+          CrossResourceGroupScheduling: S.optional(S.Boolean),
+          DisableTaskFailureAsRestartTrigger: S.optional(S.Boolean),
+          CheckNodeFailureAsRestartTrigger: S.optional(S.Boolean),
+          ResourceReservationConfig: S.optional(__S(5312, __c166, 0)),
         }),
       ).annotate({ identifier: "SchedulePolicy" });
   }

@@ -42,7 +42,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: FeatureFlagActionBadRequest | ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -62,7 +65,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: FeatureFlagActionConflict | FlagApprovalConflict | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -74,7 +80,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -89,7 +101,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -101,10 +116,16 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-/** * `cohort` - cohort * `person` - person * `group` - group */
-export type PropertyGroupTypeEnum = "cohort" | "person" | "group";
+/** * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
+export type PropertyGroupTypeEnum = "cohort" | "person" | "group" | "account_custom_property";
 /** * `exact` - exact * `is_not` - is_not * `icontains` - icontains * `not_icontains` - not_icontains * `starts_with` - starts_with * `not_starts_with` - not_starts_with * `ends_with` - ends_with * `not_ends_with` - not_ends_with * `regex` - regex * `not_regex` - not_regex * `gt` - gt * `gte` - gte * `lt` - lt * `lte` - lte */
 export type FeatureFlagFilterPropertyGenericSchemaOperatorEnum =
   | "exact"
@@ -124,7 +145,7 @@ export type FeatureFlagFilterPropertyGenericSchemaOperatorEnum =
 export interface FeatureFlagFilterPropertyGenericSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -140,7 +161,7 @@ export type ExistenceOperatorEnum = "is_set" | "is_not_set";
 export interface FeatureFlagFilterPropertyExistsSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -156,7 +177,7 @@ export type DateOperatorEnum = "is_date_exact" | "is_date_before" | "is_date_aft
 export interface FeatureFlagFilterPropertyDateSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -181,7 +202,7 @@ export type SemverOperatorEnum =
 export interface FeatureFlagFilterPropertySemverSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -201,7 +222,7 @@ export type FeatureFlagFilterPropertyMultiContainsSchemaValueList = Array<string
 export interface FeatureFlagFilterPropertyMultiContainsSchema {
   /** Property key used in this feature flag condition. */
   key?: string | undefined;
-  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. * `cohort` - cohort * `person` - person * `group` - group */
+  /** Property filter type. Set it on every property. Use `group` with `group_type_index` to filter on a group's properties. An `account_custom_property` filter's key is the id of a customer analytics account custom property, and it is only valid in a condition aggregated by the team's account group type. * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
   type?: PropertyGroupTypeEnum | (string & {}) | undefined;
   /** Resolved cohort name for cohort-type filters. */
   cohort_name?: string | null | undefined;
@@ -593,14 +614,14 @@ export interface FeatureFlagConditionPropertyAnalysis {
   key: string;
   /** Comparison operator */
   operator: string;
-  /** Expected property value */
+  /** Expected property value. Null for operators that take no value, such as `is_set` and `is_not_set`. */
   value: unknown;
   /** Property type (person, group, etc.) */
   type: string;
   /** Actual property value from user. Null when the property is not set, or when property access control hides it from the requesting user. */
   actual_value: unknown;
-  /** Whether this property condition matched */
-  matched: boolean;
+  /** Whether this property condition matched. Null for an account property when the requesting user doesn't have view access to every account. */
+  matched: boolean | null;
   /** Human-readable explanation of the match result */
   explanation: string;
 }
@@ -612,14 +633,14 @@ export interface FeatureFlagConditionAnalysis {
   index: number;
   /** True when this condition was the one that determined the flag's outcome. Use this to find the winning condition -- at most one condition per flag is True. */
   matched: boolean;
-  /** True when every property in this condition evaluated to true, regardless of whether this condition was the eventual winner. */
+  /** True when every property in this condition evaluated to true, regardless of whether this condition was the eventual winner. Absent for a condition with an account property when the requesting user doesn't have view access to every account. */
   properties_matched?: boolean | undefined;
   /** Human-readable explanation of why this condition matched/didn't match */
   explanation: string;
   /** Rollout percentage for this condition (0.0-100.0) */
   rollout_percentage: number;
-  /** Whether this condition matched properties but was excluded due to rollout */
-  rollout_excluded: boolean;
+  /** Whether this condition matched properties but was excluded due to rollout. Null for a condition with an account property when the requesting user doesn't have view access to every account. */
+  rollout_excluded: boolean | null;
   /** Variant associated with this condition. Empty or null when the condition has no variant override. */
   variant: string | null;
   /** Analysis of each property in this condition */
@@ -752,6 +773,8 @@ export interface FeatureFlagsBulkKeysRetrieveRequest {
   project_id: string;
   /** Feature flag IDs to look up keys for. Strings of digits are also accepted; any other value is reported in the response `warning` field and otherwise ignored. */
   ids?: FeatureFlagsBulkKeysRetrieveRequestIdsList | undefined;
+  /** Also return soft-deleted flags, each with the key it had before it was deleted. */
+  include_deleted?: boolean | undefined;
 }
 /** Mapping of feature flag ID (as a string) to flag key, for IDs that exist in this project. */
 export type BulkKeysResponseKeysMap = { [key: string]: string | undefined };
@@ -956,6 +979,7 @@ export interface CohortOutput {
   id: number;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -1049,7 +1073,7 @@ export interface GetFeatureFlagsActivityRequest {
   project_id: string;
   /** A unique integer value identifying this feature flag. */
   id: number;
-  /** Number of items per page */
+  /** Number of items per page, at most 1000 */
   limit?: number | undefined;
   /** Page number */
   page?: number | undefined;
@@ -1080,6 +1104,8 @@ export interface Detail {
   name?: string | undefined;
   short_id?: string | undefined;
   type?: string | undefined;
+  /** Scope-specific facts about the change, such as the summary of a feature flag configuration change. Absent when the change has none. */
+  context?: unknown | undefined;
 }
 export interface ActivityLogEntry {
   id?: string | undefined;
@@ -1107,7 +1133,7 @@ export interface ActivityLogPaginatedResponse {
 export interface GetFeatureFlagsAllActivityRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  /** Number of items per page */
+  /** Number of items per page, at most 1000 */
   limit?: number | undefined;
   /** Page number */
   page?: number | undefined;
@@ -1637,7 +1663,7 @@ export const featureFlagsArchiveCreate: API.OperationMethod<
 }));
 
 export type FeatureFlagsBulkDeleteCreateError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Bulk delete feature flags by filter criteria or explicit IDs. Accepts either: - {"filters": {...}} - Same filter params as list endpoint (search, active, type, etc.) - {"ids": [...]} - Explicit list of flag IDs (no limit) Returns same format as bulk_delete for UI compatibility. Config version 1 flags are deleted with batched updates, and cache invalidation runs once at the end. Config version 2 flags are deleted one at a time through ``update_flag``. Each one bumps its ``version`` and commits on its own. */
+/** Bulk delete feature flags by filter criteria or explicit IDs. Accepts either: - {"filters": {...}} - Same filter params as list endpoint (search, active, type, etc.) - {"ids": [...]} - Explicit list of flag IDs (no limit) Returns same format as bulk_delete for UI compatibility. Config version 1 flags are deleted with batched updates, and cache invalidation runs once at the end. Config version 2 flags are deleted one at a time through ``update_flag``. Each one bumps its ``version`` and commits on its own. When a disable approval policy is enabled, an enabled config version 1 flag is refused, because deleting it turns it off. Delete it on its own to request approval. */
 export const featureFlagsBulkDeleteCreate: API.OperationMethod<
   FeatureFlagsBulkDeleteCreateRequest,
   BulkDeleteResponse,
@@ -2146,7 +2172,7 @@ function __c2(j: number): any {
           value: S.Unknown,
           type: S.String,
           actual_value: S.Unknown,
-          matched: S.Boolean,
+          matched: S.NullOr(S.Boolean),
           explanation: S.String,
         }),
       ).annotate({ identifier: "FeatureFlagConditionPropertyAnalysis" });
@@ -2160,7 +2186,7 @@ function __c2(j: number): any {
           properties_matched: S.optional(S.Boolean),
           explanation: S.String,
           rollout_percentage: S.Number,
-          rollout_excluded: S.Boolean,
+          rollout_excluded: S.NullOr(S.Boolean),
           variant: S.NullOr(S.String),
           properties: __S(34, __c2, 2),
         }),
@@ -2294,6 +2320,7 @@ function __c6(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           ids: S.optional(__S(592, __c37, 0)),
+          include_deleted: S.optional(S.Boolean),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2626,6 +2653,7 @@ function __c17(j: number): any {
           name: S.optional(S.String),
           short_id: S.optional(S.String),
           type: S.optional(S.String),
+          context: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Detail" });
     case 5:

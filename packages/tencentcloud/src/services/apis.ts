@@ -42,8 +42,8 @@ export interface CreateAgentAppRequest {
 }
 export interface CreateAgentAppResp {
   ID?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
   SecretID?: string | undefined;
 }
 export interface CreateAgentAppResponse {
@@ -72,6 +72,8 @@ export interface CreateAgentAppMcpServersResponse {
 }
 export interface AgentAppModelServiceDTO {
   ID?: string | undefined;
+  AllowedModels?: StringList | undefined;
+  AgentCredentialID?: string | undefined;
 }
 export type AgentAppModelServiceDTOList = Array<AgentAppModelServiceDTO>;
 export interface CreateAgentAppModelServicesRequest {
@@ -85,8 +87,10 @@ export interface CreateAgentAppModelServicesResponse {
   Data?: ResultIDVO | undefined;
   RequestId?: string | undefined;
 }
-export type AgentAppServiceDTO = AgentAppModelServiceDTO;
-export type AgentAppServiceDTOList = Array<AgentAppModelServiceDTO>;
+export interface AgentAppServiceDTO {
+  ID?: string | undefined;
+}
+export type AgentAppServiceDTOList = Array<AgentAppServiceDTO>;
 export interface CreateAgentAppServicesRequest {
   InstanceID: string;
   ID: string;
@@ -104,7 +108,7 @@ export interface AgentCredentialContentHeaderDTO {
 }
 export type AgentCredentialContentHeaderDTOList = Array<AgentCredentialContentHeaderDTO>;
 export interface AgentCredentialApiKeyDTO {
-  Value?: string | Redacted.Redacted<string> | undefined;
+  Value?: Redacted.Redacted<string> | undefined;
 }
 export type AgentCredentialApiKeyDTOList = Array<AgentCredentialApiKeyDTO>;
 export interface FaultToleranceDTO {
@@ -420,7 +424,7 @@ export interface DescribeAgentAppRequest {
 }
 export interface AgentAppSecretKeyVO {
   SecretID?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
 }
 export type AgentAppSecretKeyVOList = Array<AgentAppSecretKeyVO>;
 export interface DescribeAgentAppResp {
@@ -1272,7 +1276,7 @@ export const createAgentAppServices: API.OperationMethod<
   CreateAgentAppServicesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1056, __c33, 0) as any as S.Schema<CreateAgentAppServicesRequest>,
+  input: __S(1058, __c33, 2) as any as S.Schema<CreateAgentAppServicesRequest>,
   output: __S(97, __c3, 1) as any as S.Schema<CreateAgentAppServicesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -2420,6 +2424,8 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ID: S.optional(S.String),
+          AllowedModels: S.optional(__S(32, __c1, 0)),
+          AgentCredentialID: S.optional(S.String),
         }),
       ).annotate({ identifier: "AgentAppModelServiceDTO" });
     case 1:
@@ -3017,9 +3023,17 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          ID: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentAppServiceDTO" });
+    case 1:
+      return S.Array(__S(1056, __c33, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           InstanceID: S.String,
           ID: S.String,
-          Services: __S(609, __c19, 1),
+          Services: __S(1057, __c33, 1),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "apis", version: "2024-08-01", action: "CreateAgentAppServices" }),

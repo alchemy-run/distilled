@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AcceptPartnerReferralRequestRequest {
@@ -226,6 +238,10 @@ export interface PartnerReferralRequest {
   max_redemptions: number | null;
   /** The partner's member record this referral was created for, prefixed `mber_`, when their role on that business is held on their member record. `null` otherwise. */
   member_id: string | null;
+  /** Message from the partner to the business owner, sent with an attribution request. `null` when the partner sent no message. */
+  message: string | null;
+  /** Name of the referral link, up to 255 characters. `null` when the link has no name or the request is not a link. */
+  name: string | null;
   /** Public profile of the partner associated with this referral request. */
   partner: UserSummary;
   /** The partner's team account that this referral counts toward. `null` for a personal referral. A lead offer counts toward the partner-mode team where the partner earned the most in the last 30 days, or the newest on a tie. It is set when the offer is made. */
@@ -255,6 +271,8 @@ export interface CreatePartnerReferralRequestRequestBodyCase0 {
   authorized_user_id?: string | undefined;
   /** Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both. */
   member_id?: string | undefined;
+  /** Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`. */
+  message?: string | undefined;
 }
 export interface CreatePartnerReferralRequestRequestBodyCase1 {
   /** HTTP or HTTPS Whop business or product link. */
@@ -263,6 +281,8 @@ export interface CreatePartnerReferralRequestRequestBodyCase1 {
   authorized_user_id?: string | undefined;
   /** Your member record on the business this referral is made for, prefixed `mber_`, when your role there is held on your member record. Send this or `authorized_user_id`, not both. */
   member_id?: string | undefined;
+  /** Message to the business owner, up to 500 characters. The API removes surrounding spaces and saves a blank message as `null`. */
+  message?: string | undefined;
 }
 export interface CreatePartnerReferralRequestRequestBodyCase2 {
   /** Your team membership on the business this referral is made for, prefixed `ausr_`. Omit for a personal referral. */
@@ -290,7 +310,7 @@ export interface CreatePartnerReferralRequestRequestBodyCase4 {
 }
 /** Create or retrieve a reusable referral link without requesting attribution for an existing business. */
 export type CreatePartnerReferralRequestRequestBodyCase5RequestType = "link";
-/** Create your own referral link with an optional custom code and redemption limit. Without configuration, returns your oldest saved link for the selected team membership, or your personal context when `authorized_user_id` is omitted, creating a random code when none exists. */
+/** Create your own referral link with an optional name, custom code and redemption limit. Send none of them to get your oldest saved link instead. That is the link for the selected team membership, or your personal link when `authorized_user_id` is omitted. When no saved link exists, a link with a random code is created. */
 export interface CreatePartnerReferralRequestRequestBodyCase5 {
   /** The partner's team membership on the business this link is made for, prefixed `ausr_`. Omit for a personal link. */
   authorized_user_id?: string | undefined;
@@ -300,7 +320,9 @@ export interface CreatePartnerReferralRequestRequestBodyCase5 {
   max_redemptions?: number | null | undefined;
   /** The partner's member record on the business this link is made for, prefixed `mber_`, when their role there is held on their member record. Send this or `authorized_user_id`, not both. */
   member_id?: string | undefined;
-  /** Optional. Your own partner ID, prefixed `user_`; you cannot create a link for another partner. */
+  /** Name of the referral link, up to 255 characters. Spaces at the start and end are removed. A name creates a new link instead of returning a saved one. */
+  name?: string | null | undefined;
+  /** Optional. Your own partner ID, prefixed `user_`. You cannot create a link for another partner. */
   partner_id?: string | undefined;
   /** Create or retrieve a reusable referral link without requesting attribution for an existing business. */
   request_type: CreatePartnerReferralRequestRequestBodyCase5RequestType;
@@ -382,6 +404,12 @@ export interface ListPartnerReferralRequestsResponse {
   data: ListPartnerReferralRequestsResponseDataList;
   page_info: ListPartnerReferralRequestsResponsePageInfo;
 }
+export interface UpdatePartnerReferralRequestRequest {
+  /** Partner referral request ID, prefixed `prfr_`. */
+  id: string;
+  /** Name of the referral link, up to 255 characters. Spaces at the start and end are removed. Send `null` to remove the name. An empty string does the same. */
+  name?: string | null | undefined;
+}
 export interface V1ErrorResponseError {
   /** Machine-readable reason for this specific refusal, such as `bank_warning_not_acknowledged`. Only present when the error carries one. */
   code?: string | undefined;
@@ -401,8 +429,8 @@ export const acceptPartnerReferralRequest: API.OperationMethod<
   AcceptPartnerReferralRequestError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<AcceptPartnerReferralRequestRequest>,
-  output: __S(44, __c2, 12) as any as S.Schema<PartnerReferralRequest>,
+  input: __S(32, __c2, 0) as any as S.Schema<AcceptPartnerReferralRequestRequest>,
+  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -419,8 +447,8 @@ export const cancelPartnerReferralRequest: API.OperationMethod<
   CancelPartnerReferralRequestError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<CancelPartnerReferralRequestRequest>,
-  output: __S(44, __c2, 12) as any as S.Schema<PartnerReferralRequest>,
+  input: __S(64, __c4, 0) as any as S.Schema<CancelPartnerReferralRequestRequest>,
+  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -435,15 +463,15 @@ export type CreatePartnerReferralRequestError =
   | NotFound
   | Conflict
   | WhopOpError;
-/** Create a partner referral request Creates a referral link, or sends an attribution request to an existing business for approval. Links require an enrolled partner who is not suspended. Attribution requests require an enrolled, verified partner. Recipients do not need to join the partner program. */
+/** Create a partner referral request Creates a referral link, or sends an attribution request to an existing business for approval. Both require an enrolled partner who is not suspended. Recipients do not need to join the partner program. */
 export const createPartnerReferralRequest: API.OperationMethod<
   CreatePartnerReferralRequestRequest,
   PartnerReferralRequest,
   CreatePartnerReferralRequestError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<CreatePartnerReferralRequestRequest>,
-  output: __S(44, __c2, 12) as any as S.Schema<PartnerReferralRequest>,
+  input: __S(80, __c5, 0) as any as S.Schema<CreatePartnerReferralRequestRequest>,
+  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -460,8 +488,8 @@ export const declinePartnerReferralRequest: API.OperationMethod<
   DeclinePartnerReferralRequestError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<DeclinePartnerReferralRequestRequest>,
-  output: __S(44, __c2, 12) as any as S.Schema<PartnerReferralRequest>,
+  input: __S(96, __c6, 0) as any as S.Schema<DeclinePartnerReferralRequestRequest>,
+  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -478,8 +506,8 @@ export const getPartnerReferralRequest: API.OperationMethod<
   GetPartnerReferralRequestError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<GetPartnerReferralRequestRequest>,
-  output: __S(44, __c2, 12) as any as S.Schema<PartnerReferralRequest>,
+  input: __S(112, __c7, 0) as any as S.Schema<GetPartnerReferralRequestRequest>,
+  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
   errors: [Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -498,8 +526,8 @@ export const listPartnerReferralRequests: API.PaginatedOperationMethod<
   PartnerReferralRequest
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(112, __c7, 0) as any as S.Schema<ListPartnerReferralRequestsRequest>,
-    output: __S(115, __c7, 3) as any as S.Schema<ListPartnerReferralRequestsResponse>,
+    input: __S(128, __c8, 0) as any as S.Schema<ListPartnerReferralRequestsRequest>,
+    output: __S(131, __c8, 3) as any as S.Schema<ListPartnerReferralRequestsResponse>,
     errors: [BadRequest, Forbidden],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -517,6 +545,24 @@ export const listPartnerReferralRequests: API.PaginatedOperationMethod<
   }),
   paginateRelay,
 ) as any;
+
+export type UpdatePartnerReferralRequestError = BadRequest | Forbidden | NotFound | WhopOpError;
+/** Update a partner referral request Updates the name of one of your referral links. Only the partner who owns the link can update it. The partner must be enrolled and not suspended. Other request types return a `400`. */
+export const updatePartnerReferralRequest: API.OperationMethod<
+  UpdatePartnerReferralRequestRequest,
+  PartnerReferralRequest,
+  UpdatePartnerReferralRequestError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c1, 0) as any as S.Schema<UpdatePartnerReferralRequestRequest>,
+  output: __S(60, __c3, 12) as any as S.Schema<PartnerReferralRequest>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "UpdatePartnerReferralRequest",
+}));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
@@ -543,6 +589,17 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          name: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/partner_referral_requests/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdatePartnerReferralRequestRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -552,7 +609,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "AcceptPartnerReferralRequestRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -574,7 +631,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          business_type: __S(33, __c2, 1),
+          business_type: __S(49, __c3, 1),
           id: S.String,
           name: S.String,
         }),
@@ -586,7 +643,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "UserBadge" });
     case 4:
-      return S.Array(__S(35, __c2, 3));
+      return S.Array(__S(51, __c3, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -596,10 +653,10 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(36, __c2, 4),
+          badges: __S(52, __c3, 4),
           id: S.String,
           name: S.NullOr(S.String),
-          profile_picture: __S(37, __c2, 5),
+          profile_picture: __S(53, __c3, 5),
           username: S.String,
         }),
       ).annotate({ identifier: "UserSummary" });
@@ -608,9 +665,9 @@ function __c2(j: number): any {
         S.Struct({
           business_type: S.NullOr(S.String),
           country: S.NullOr(S.String),
-          industry_type: S.NullOr(__S(34, __c2, 2)),
+          industry_type: S.NullOr(__S(50, __c3, 2)),
           migrating_from: S.NullOr(S.String),
-          owner: __S(38, __c2, 6),
+          owner: __S(54, __c3, 6),
           owner_email: S.NullOr(S.String),
           owner_phone: S.NullOr(S.String),
           revenue_band: S.NullOr(S.String),
@@ -639,39 +696,41 @@ function __c2(j: number): any {
         S.Struct({
           bot_qualification_type: S.NullOr(S.String),
           id: S.String,
-          qualification_amount: __S(41, __c2, 9),
+          qualification_amount: __S(57, __c3, 9),
           recipient: S.NullOr(S.String),
           recipient_id: S.NullOr(S.String),
-          reward_amount: __S(41, __c2, 9),
+          reward_amount: __S(57, __c3, 9),
         }),
       ).annotate({ identifier: "PartnerReferralReward" });
     case 11:
-      return S.Array(__S(42, __c2, 10));
+      return S.Array(__S(58, __c3, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          account: S.NullOr(__S(32, __c2, 0)),
+          account: S.NullOr(__S(48, __c3, 0)),
           authorized_user_id: S.NullOr(S.String),
           code: S.NullOr(S.String),
           created_at: S.String,
           expires_at: S.NullOr(S.String),
           id: S.String,
-          lead: S.NullOr(__S(39, __c2, 7)),
+          lead: S.NullOr(__S(55, __c3, 7)),
           max_redemptions: S.NullOr(S.Number),
           member_id: S.NullOr(S.String),
-          partner: __S(38, __c2, 6),
-          referring_account: S.NullOr(__S(40, __c2, 8)),
+          message: S.NullOr(S.String),
+          name: S.NullOr(S.String),
+          partner: __S(54, __c3, 6),
+          referring_account: S.NullOr(__S(56, __c3, 8)),
           request_type: S.String,
-          rewards: __S(43, __c2, 11),
+          rewards: __S(59, __c3, 11),
           status: S.NullOr(S.String),
           status_reason: S.NullOr(S.String),
           updated_at: S.String,
-          user: S.NullOr(__S(38, __c2, 6)),
+          user: S.NullOr(__S(54, __c3, 6)),
         }),
       ).annotate({ identifier: "PartnerReferralRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -686,7 +745,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CancelPartnerReferralRequestRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -699,7 +758,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CreatePartnerReferralRequestRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -714,7 +773,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeclinePartnerReferralRequestRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -724,7 +783,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetPartnerReferralRequestRequest" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -747,7 +806,7 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/partner_referral_requests", code: 200 })),
       ).annotate({ identifier: "ListPartnerReferralRequestsRequest" });
     case 1:
-      return S.Array(__S(44, __c2, 12));
+      return S.Array(__S(60, __c3, 12));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -760,8 +819,8 @@ function __c7(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(113, __c7, 1),
-          page_info: __S(114, __c7, 2),
+          data: __S(129, __c8, 1),
+          page_info: __S(130, __c8, 2),
         }),
       ).annotate({ identifier: "ListPartnerReferralRequestsResponse" });
   }

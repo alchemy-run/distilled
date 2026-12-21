@@ -30,7 +30,11 @@ const TELEMETRY = {
 
 export type StringMap = { [key: string]: string | undefined };
 /** Type of action to perform if this rule matched. */
-export type AdvancedRateLimiterRuleAction = "ACTION_UNSPECIFIED" | "DENY" | "CAPTCHA";
+export type AdvancedRateLimiterRuleAction =
+  | "ACTION_UNSPECIFIED"
+  | "DENY"
+  | "CAPTCHA"
+  | (string & {});
 export type StringList = Array<string>;
 /** ListsMatcher object. */
 export interface ConditionListsMatcher {
@@ -258,7 +262,7 @@ export interface Condition {
 /** StaticQuota object. */
 export interface AdvancedRateLimiterRuleStaticQuota {
   /** Action in case of exceeding this quota. */
-  action?: AdvancedRateLimiterRuleAction | (string & {}) | undefined;
+  action?: AdvancedRateLimiterRuleAction | undefined;
   /** The condition for matching the quota. */
   condition?: Condition | undefined;
   /** Desired maximum number of requests per period. Enter an integer within the range of 1 and 9999999999999. */
@@ -273,26 +277,22 @@ export type AdvancedRateLimiterRuleDynamicQuotaCharacteristicSimpleCharacteristi
   | "HTTP_METHOD"
   | "IP"
   | "GEO"
-  | "HOST";
+  | "HOST"
+  | (string & {});
 export interface AdvancedRateLimiterRuleDynamicQuotaCharacteristicSimpleCharacteristic {
   /** Type of simple characteristic. */
-  type?:
-    | AdvancedRateLimiterRuleDynamicQuotaCharacteristicSimpleCharacteristicType
-    | (string & {})
-    | undefined;
+  type?: AdvancedRateLimiterRuleDynamicQuotaCharacteristicSimpleCharacteristicType | undefined;
 }
 /** Type of key characteristic. */
 export type AdvancedRateLimiterRuleDynamicQuotaCharacteristicKeyCharacteristicType =
   | "TYPE_UNSPECIFIED"
   | "COOKIE_KEY"
   | "HEADER_KEY"
-  | "QUERY_KEY";
+  | "QUERY_KEY"
+  | (string & {});
 export interface AdvancedRateLimiterRuleDynamicQuotaCharacteristicKeyCharacteristic {
   /** Type of key characteristic. */
-  type?:
-    | AdvancedRateLimiterRuleDynamicQuotaCharacteristicKeyCharacteristicType
-    | (string & {})
-    | undefined;
+  type?: AdvancedRateLimiterRuleDynamicQuotaCharacteristicKeyCharacteristicType | undefined;
   /** String value of the key. */
   value?: string | undefined;
 }
@@ -313,7 +313,7 @@ export type AdvancedRateLimiterRuleDynamicQuotaCharacteristicList =
 /** DynamicQuota object. */
 export interface AdvancedRateLimiterRuleDynamicQuota {
   /** Action in case of exceeding this quota. */
-  action?: AdvancedRateLimiterRuleAction | (string & {}) | undefined;
+  action?: AdvancedRateLimiterRuleAction | undefined;
   /** The condition for matching the quota. */
   condition?: Condition | undefined;
   /** Desired maximum number of requests per period. Enter an integer within the range of 1 and 9999999999999. */

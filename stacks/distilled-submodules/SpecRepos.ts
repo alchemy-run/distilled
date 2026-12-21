@@ -44,10 +44,14 @@ export const repositoryName = (specRepo: SpecRepo) => `spec-mirror-${mirrorId(sp
 export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "acme" },
   { package: "adyen" },
+  // Agent37 publishes no machine-readable description; the mirror saves the
+  // Markdown twins of the agent37.com/docs/agents-api pages.
+  { package: "agent37" },
   { package: "anthropic" },
   { package: "apache-superset" },
   { package: "archil" },
   { package: "argocd" },
+  { package: "attio" },
   { package: "auth0" },
   { package: "aws" },
   { package: "axiom" },
@@ -57,17 +61,22 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "bluesky" },
   { package: "boat-dev" },
   { package: "boxd" },
+  { package: "braintrust" },
   { package: "browserbase" },
+  { package: "bunny" },
   // celld publishes no API description: its models are hand-written in
   // spec-repos/celld/models/ and shipped by the mirror.
   { package: "celld" },
   { package: "chronosphere" },
+  { package: "circleci" },
   { package: "clawhub" },
   { package: "clerk" },
   { package: "clickhouse-cloud" },
   { package: "cloudflare" },
+  { package: "clowder" },
   { package: "coinbase" },
   { package: "coinflow" },
+  { package: "confluence" },
   { package: "convex" },
   { package: "coolify" },
   { package: "customerio" },
@@ -79,16 +88,19 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "docker" },
   { package: "dokploy" },
   { package: "doppler" },
+  { package: "dropbox" },
   { package: "e2b" },
   { package: "elasticsearch" },
   { package: "entire" },
   { package: "exa" },
   { package: "executor" },
-  { package: "expo-eas" },
+  { package: "expo", mirror: "expo-eas" },
   { package: "fly-io" },
   { package: "forgejo" },
-  { package: "gcp" },
   { package: "github" },
+  // GitLab's OpenAPI 3 description, from the gitlab-org/gitlab repository.
+  { package: "gitlab" },
+  { package: "google", mirror: "gcp" },
   { package: "grafana" },
   { package: "grafana-cloud" },
   { package: "growthbook" },
@@ -103,6 +115,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "inngest" },
   { package: "intercom" },
   { package: "jira" },
+  { package: "kalshi" },
   { package: "kubernetes" },
   { package: "launchdarkly" },
   { package: "limrun" },
@@ -129,6 +142,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Multica publishes an OpenAPI document only for its Plugin API; the
   // mirror saves the official TypeScript client of its main REST API.
   { package: "multica" },
+  { package: "motherduck" },
   { package: "mux" },
   { package: "n8n" },
   { package: "namespacelabs" },
@@ -155,6 +169,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Questrade publishes no API description: the mirror transcribes its
   // documentation pages.
   { package: "questrade" },
+  // Markdown twins of the docs.radar.com/api reference pages.
+  { package: "radar" },
   { package: "railway" },
   { package: "reddit", mirror: "reddit-ads" },
   { package: "redis-cloud" },
@@ -163,6 +179,9 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "resend" },
   { package: "revenuecat" },
   { package: "rivet" },
+  // RunReveal serves its OpenAPI document only to signed-in callers; the
+  // mirror saves what its official CLI's `runreveal openapi` writes.
+  { package: "runreveal" },
   { package: "s2" },
   { package: "scaleway" },
   { package: "sentry" },
@@ -189,6 +208,11 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "telegram" },
   { package: "temporal" },
   { package: "tencentcloud" },
+  // One OpenAPI document per component, listed by the Swagger UI page
+  // ticketco.events/docs/api/index.html.
+  { package: "ticketco" },
+  // Structured HTML pages from developers.tiktok.com for TikTok Open API v2.
+  { package: "tiktok" },
   { package: "tiktok-business" },
   { package: "tinybird" },
   { package: "trigger-dev" },
@@ -201,6 +225,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "vanta" },
   { package: "vercel" },
   { package: "verified" },
+  // Markdown twins of the docs.verified.inc/reference/api pages (Verified Inc).
+  { package: "verified-inc" },
   // Viber publishes no API description: the mirror transcribes the REST Bot
   // API and Channels Post API reference pages.
   { package: "viber" },
@@ -212,6 +238,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "whop" },
   { package: "workos" },
   { package: "x" },
+  // Markdown twins of the docs.x.com/x-ads-api pages.
+  { package: "x-ads" },
   { package: "xata" },
   { package: "yandex-cloud" },
   { package: "zendesk" },

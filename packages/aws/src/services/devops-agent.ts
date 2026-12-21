@@ -188,12 +188,12 @@ export type OrgSourceAccountReasonCode =
   | "deploymentFailed"
   | "secondaryAccountLimitExceeded"
   | (string & {});
-export type OrgSourceIssueMessage = string | redacted.Redacted<string>;
+export type OrgSourceIssueMessage = redacted.Redacted<string>;
 export interface OrgSourceIssue {
   reasonCode: OrgSourceAccountReasonCode;
   accountCount: number;
   accountIds: string[];
-  message?: string | redacted.Redacted<string> | undefined;
+  message?: redacted.Redacted<string> | undefined;
 }
 export type OrgSourceIssueList = OrgSourceIssue[];
 export interface OrgSourceDeploymentState {
@@ -296,10 +296,10 @@ export interface MCPServerGrafanaConfiguration {
   enabledElevatedTools?: MCPToolDetail[] | undefined;
 }
 export type PagerDutyServicesList = string[];
-export type EmailAddress = string | redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
 export interface PagerDutyConfiguration {
   services: string[];
-  customerEmail: string | redacted.Redacted<string>;
+  customerEmail: redacted.Redacted<string>;
 }
 export interface MCPServerSigV4Configuration {
   tools: string[];
@@ -335,12 +335,12 @@ export type AgentSpaceRelationshipType =
   | "consumer"
   | (string & {});
 export type AgentSpaceName = string;
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export interface AgentSpaceConfiguration {
   targetAgentSpaceArn: string;
   relationshipType: AgentSpaceRelationshipType;
   targetAgentSpaceName?: string | undefined;
-  targetAgentSpaceDescription?: string | redacted.Redacted<string> | undefined;
+  targetAgentSpaceDescription?: redacted.Redacted<string> | undefined;
 }
 export type DisplayName = string;
 export type PrivateConnectionName = string;
@@ -954,11 +954,33 @@ export interface CapabilityConfiguration {
 export type AssociationCapabilities = {
   [key in CapabilityType]?: CapabilityConfiguration | undefined;
 };
+export type NotificationDeliveryStatus = "ENABLED" | "DISABLED" | (string & {});
+export type NotificationFilterPriority =
+  | "CRITICAL"
+  | "HIGH"
+  | "MEDIUM"
+  | "LOW"
+  | "MINIMAL"
+  | (string & {});
+export type NotificationFilterPriorityList = NotificationFilterPriority[];
+export type NotificationFilterAssociationIdList = string[];
+export type NotificationFilterTriageOutcome = "LINKED" | "SKIPPED" | (string & {});
+export type NotificationFilterTriageOutcomeList = NotificationFilterTriageOutcome[];
+export interface NotificationFilter {
+  priorities?: NotificationFilterPriority[] | undefined;
+  sourceAssociationIds?: string[] | undefined;
+  excludedTriageOutcomes?: NotificationFilterTriageOutcome[] | undefined;
+}
+export interface NotificationPolicy {
+  delivery?: NotificationDeliveryStatus | undefined;
+  filter?: NotificationFilter | undefined;
+}
 export interface AssociateServiceInput {
   agentSpaceId: string;
   serviceId: string;
   configuration: ServiceConfiguration;
   capabilities?: { [key: string]: CapabilityConfiguration | undefined } | undefined;
+  notificationPolicy?: NotificationPolicy | undefined;
 }
 export interface Association {
   agentSpaceId: string;
@@ -969,16 +991,17 @@ export interface Association {
   serviceId: string;
   configuration: ServiceConfiguration;
   capabilities?: { [key: string]: CapabilityConfiguration | undefined } | undefined;
+  notificationPolicy?: NotificationPolicy | undefined;
 }
 export type WebhookType = "hmac" | "apikey" | "gitlab" | "pagerduty" | (string & {});
-export type WebhookSecret = string | redacted.Redacted<string>;
-export type ApiKeyValue = string | redacted.Redacted<string>;
+export type WebhookSecret = redacted.Redacted<string>;
+export type ApiKeyValue = redacted.Redacted<string>;
 export interface GenericWebhook {
   webhookUrl?: string | undefined;
   webhookId?: string | undefined;
   webhookType?: WebhookType | undefined;
-  webhookSecret?: string | redacted.Redacted<string> | undefined;
-  apiKey?: string | redacted.Redacted<string> | undefined;
+  webhookSecret?: redacted.Redacted<string> | undefined;
+  apiKey?: redacted.Redacted<string> | undefined;
 }
 export interface AssociateServiceOutput {
   association: Association;
@@ -994,7 +1017,7 @@ export type AgentSpacePreferences = { [key in AgentSpacePreferenceKey]?: boolean
 export type AwsSourceMode = "standalone" | "organization" | (string & {});
 export interface CreateAgentSpaceInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   locale?: string | undefined;
   kmsKeyArn?: string | undefined;
   clientToken?: string | undefined;
@@ -1004,7 +1027,7 @@ export interface CreateAgentSpaceInput {
 }
 export interface AgentSpace {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   locale?: string | undefined;
   createdAt: Date;
   updatedAt: Date;
@@ -1339,7 +1362,7 @@ export interface DisassociateServiceInput {
 }
 export interface DisassociateServiceOutput {}
 export type IdpClientId = string;
-export type IdpClientSecret = string | redacted.Redacted<string>;
+export type IdpClientSecret = redacted.Redacted<string>;
 export interface EnableOperatorAppInput {
   agentSpaceId: string;
   authFlow: AuthFlow;
@@ -1347,7 +1370,7 @@ export interface EnableOperatorAppInput {
   idcInstanceArn?: string | undefined;
   issuerUrl?: string | undefined;
   idpClientId?: string | undefined;
-  idpClientSecret?: string | redacted.Redacted<string> | undefined;
+  idpClientSecret?: redacted.Redacted<string> | undefined;
   provider?: string | undefined;
 }
 export type OperatorAppUrl = string;
@@ -1549,7 +1572,7 @@ export interface RegisteredMCPServerDetails {
   name: string;
   endpoint: string;
   authorizationMethod: MCPServerAuthorizationMethod;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   apiKeyHeader?: string | undefined;
   customHeaderNames?: string[] | undefined;
 }
@@ -1567,7 +1590,7 @@ export type NewRelicRegion = "US" | "EU" | "JP" | (string & {});
 export interface RegisteredNewRelicDetails {
   accountId: string;
   region: NewRelicRegion;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export interface RegisteredAzureDevOpsServiceDetails {
   organizationName: string;
@@ -1590,17 +1613,17 @@ export interface RegisteredPagerDutyDetails {
 }
 export type MCPServerName = string;
 export type SigV4Region = string;
-export type CustomHeaderValue = string | redacted.Redacted<string>;
-export type CustomHeaders = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type CustomHeaderValue = redacted.Redacted<string>;
+export type CustomHeaders = { [key: string]: redacted.Redacted<string> | undefined };
 export interface RegisteredMCPServerSigV4Details {
   name: string;
   endpoint: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   region: string;
   service: string;
   roleArn: string;
   mcpRoleArn?: string | undefined;
-  customHeaders?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  customHeaders?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type RemoteAgentName = string;
 export type RemoteAgentEndpoint = string;
@@ -1612,14 +1635,14 @@ export type RemoteAgentAuthorizationMethod =
 export interface RegisteredRemoteAgentDetails {
   name: string;
   endpoint: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   authorizationMethod: RemoteAgentAuthorizationMethod;
   apiKeyHeader?: string | undefined;
 }
 export interface RegisteredRemoteAgentSigV4Details {
   name: string;
   endpoint: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   region: string;
   service: string;
   roleArn?: string | undefined;
@@ -2276,17 +2299,15 @@ export type PostRegisterServiceSupportedService =
   | "remoteagentsigv4"
   | "agentspace"
   | (string & {});
-export type ClientId = string | redacted.Redacted<string>;
-export type ExchangeParameterValue = string | redacted.Redacted<string>;
-export type ExchangeParameters = { [key: string]: string | redacted.Redacted<string> | undefined };
-export type ClientSecret = string | redacted.Redacted<string>;
+export type ClientId = redacted.Redacted<string>;
+export type ExchangeParameterValue = redacted.Redacted<string>;
+export type ExchangeParameters = { [key: string]: redacted.Redacted<string> | undefined };
+export type ClientSecret = redacted.Redacted<string>;
 export interface DynatraceOAuthClientCredentialsConfig {
   clientName?: string | undefined;
-  clientId: string | redacted.Redacted<string>;
-  exchangeParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
-  clientSecret: string | redacted.Redacted<string>;
+  clientId: redacted.Redacted<string>;
+  exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  clientSecret: redacted.Redacted<string>;
 }
 export type DynatraceServiceAuthorizationConfig = {
   oAuthClientCredentials: DynatraceOAuthClientCredentialsConfig;
@@ -2297,11 +2318,9 @@ export interface DynatraceServiceDetails {
 }
 export interface ServiceNowOAuthClientCredentialsConfig {
   clientName?: string | undefined;
-  clientId: string | redacted.Redacted<string>;
-  exchangeParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
-  clientSecret: string | redacted.Redacted<string>;
+  clientId: redacted.Redacted<string>;
+  exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  clientSecret: redacted.Redacted<string>;
 }
 export type ServiceNowServiceAuthorizationConfig = {
   oAuthClientCredentials: ServiceNowOAuthClientCredentialsConfig;
@@ -2319,47 +2338,43 @@ export type DatadogAuthorizationConfig = {
 export interface DatadogServiceDetails {
   name: string;
   endpoint: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   authorizationConfig: DatadogAuthorizationConfig;
 }
 export type OAuthScope = string;
 export type Scopes = string[];
 export interface MCPServerOAuthClientCredentialsConfig {
   clientName?: string | undefined;
-  clientId: string | redacted.Redacted<string>;
-  exchangeParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
-  clientSecret: string | redacted.Redacted<string>;
+  clientId: redacted.Redacted<string>;
+  exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  clientSecret: redacted.Redacted<string>;
   exchangeUrl: string;
   scopes?: string[] | undefined;
 }
 export interface MCPServerOAuth3LOConfig {
   clientName?: string | undefined;
-  clientId: string | redacted.Redacted<string>;
-  exchangeParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  clientId: redacted.Redacted<string>;
+  exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   returnToEndpoint: string;
   authorizationUrl: string;
   exchangeUrl: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   supportCodeChallenge?: boolean | undefined;
   scopes?: string[] | undefined;
 }
 export interface MCPServerAPIKeyConfig {
   apiKeyName: string;
-  apiKeyValue: string | redacted.Redacted<string>;
+  apiKeyValue: redacted.Redacted<string>;
   apiKeyHeader: string;
 }
-export type TokenValue = string | redacted.Redacted<string>;
+export type TokenValue = redacted.Redacted<string>;
 export interface MCPServerBearerTokenConfig {
   tokenName: string;
-  tokenValue: string | redacted.Redacted<string>;
+  tokenValue: redacted.Redacted<string>;
   authorizationHeader?: string | undefined;
 }
 export interface MCPServerCustomHeadersConfig {
-  headers: { [key: string]: string | redacted.Redacted<string> | undefined };
+  headers: { [key: string]: redacted.Redacted<string> | undefined };
 }
 export type MCPServerAuthorizationConfig =
   | {
@@ -2413,22 +2428,22 @@ export type MCPServerAuthorizationConfig =
 export interface MCPServerDetails {
   name: string;
   endpoint: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   authorizationConfig: MCPServerAuthorizationConfig;
 }
-export type GitLabTokenValue = string | redacted.Redacted<string>;
+export type GitLabTokenValue = redacted.Redacted<string>;
 export interface GitLabDetails {
   targetUrl: string;
   tokenType: GitLabTokenType;
-  tokenValue: string | redacted.Redacted<string>;
+  tokenValue: redacted.Redacted<string>;
   groupId?: string | undefined;
 }
-export type NewRelicApiKey = string | redacted.Redacted<string>;
+export type NewRelicApiKey = redacted.Redacted<string>;
 export type NewRelicApplicationIds = string[];
 export type NewRelicEntityGuids = string[];
 export type NewRelicAlertPolicyIds = string[];
 export interface NewRelicApiKeyConfig {
-  apiKey: string | redacted.Redacted<string>;
+  apiKey: redacted.Redacted<string>;
   accountId: string;
   region: NewRelicRegion;
   applicationIds?: string[] | undefined;
@@ -2446,17 +2461,15 @@ export interface EventChannelDetails {
 export interface GrafanaServiceDetails {
   name: string;
   endpoint: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   authorizationConfig: MCPServerAuthorizationConfig;
 }
 export type PagerDutyScopes = string[];
 export interface PagerDutyOAuthClientCredentialsConfig {
   clientName?: string | undefined;
-  clientId: string | redacted.Redacted<string>;
-  exchangeParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
-  clientSecret: string | redacted.Redacted<string>;
+  clientId: redacted.Redacted<string>;
+  exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  clientSecret: redacted.Redacted<string>;
 }
 export type PagerDutyAuthorizationConfig = {
   oAuthClientCredentials: PagerDutyOAuthClientCredentialsConfig;
@@ -2470,32 +2483,30 @@ export interface MCPServerSigV4AuthorizationConfig {
   service: string;
   roleArn?: string | undefined;
   mcpRoleArn?: string | undefined;
-  customHeaders?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  customHeaders?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface MCPServerSigV4ServiceDetails {
   name: string;
   endpoint: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   authorizationConfig: MCPServerSigV4AuthorizationConfig;
 }
 export interface RemoteAgentAPIKeyConfig {
   apiKeyName: string;
-  apiKeyValue: string | redacted.Redacted<string>;
+  apiKeyValue: redacted.Redacted<string>;
   apiKeyHeader: string;
 }
 export interface RemoteAgentOAuthClientCredentialsConfig {
   clientName?: string | undefined;
-  clientId: string | redacted.Redacted<string>;
-  exchangeParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
-  clientSecret: string | redacted.Redacted<string>;
+  clientId: redacted.Redacted<string>;
+  exchangeParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  clientSecret: redacted.Redacted<string>;
   exchangeUrl: string;
   scopes?: string[] | undefined;
 }
 export interface RemoteAgentBearerTokenConfig {
   tokenName: string;
-  tokenValue: string | redacted.Redacted<string>;
+  tokenValue: redacted.Redacted<string>;
   authorizationHeader?: string | undefined;
 }
 export type RemoteAgentAuthorizationConfig =
@@ -2513,7 +2524,7 @@ export type RemoteAgentAuthorizationConfig =
 export interface RemoteAgentServiceDetails {
   name: string;
   endpoint: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   authorizationConfig: RemoteAgentAuthorizationConfig;
 }
 export interface RemoteAgentSigV4AuthorizationConfig {
@@ -2524,7 +2535,7 @@ export interface RemoteAgentSigV4AuthorizationConfig {
 export interface RemoteAgentSigV4ServiceDetails {
   name: string;
   endpoint: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   authorizationConfig: RemoteAgentSigV4AuthorizationConfig;
 }
 export interface AgentSpaceServiceDetails {
@@ -3011,7 +3022,7 @@ export interface UntagResourceResponse {}
 export interface UpdateAgentSpaceInput {
   agentSpaceId: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   locale?: string | undefined;
   preferences?: { [key: string]: boolean | undefined } | undefined;
   awsSourceMode?: AwsSourceMode | undefined;
@@ -3075,6 +3086,7 @@ export interface UpdateAssociationInput {
   associationId: string;
   configuration: ServiceConfiguration;
   capabilities?: { [key: string]: CapabilityConfiguration | undefined } | undefined;
+  notificationPolicy?: NotificationPolicy | undefined;
 }
 export interface UpdateAssociationOutput {
   association: Association;
@@ -3116,7 +3128,7 @@ export interface UpdateGoalResponse {
 }
 export interface UpdateOperatorAppIdpConfigInput {
   agentSpaceId: string;
-  idpClientSecret?: string | redacted.Redacted<string> | undefined;
+  idpClientSecret?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateOperatorAppIdpConfigOutput {
   agentSpaceId: string;
@@ -5103,7 +5115,7 @@ export type ListTagsForResourceError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Lists tags for the specified AWS DevOps Agent resource.
+ * Lists tags for the specified AWS Ops Agent resource.
  */
 export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceRequest & RegionInput,
@@ -5315,7 +5327,7 @@ export type TagResourceError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Adds or overwrites tags for the specified AWS DevOps Agent resource.
+ * Adds or overwrites tags for the specified AWS Ops Agent resource.
  */
 export const tagResource: API.OperationMethod<
   TagResourceRequest & RegionInput,
@@ -5356,7 +5368,7 @@ export type UntagResourceError =
   | ThrottlingException
   | CommonErrors;
 /**
- * Removes tags from the specified AWS DevOps Agent resource.
+ * Removes tags from the specified AWS Ops Agent resource.
  */
 export const untagResource: API.OperationMethod<
   UntagResourceRequest & RegionInput,
@@ -5930,6 +5942,7 @@ function __c0(j: number): any {
           serviceId: S.String,
           configuration: __S(159, __c4, 31),
           capabilities: S.optional(__S(164, __c5, 4)),
+          notificationPolicy: S.optional(__S(166, __c5, 6)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/agentspaces/{agentSpaceId}/associations" }),
@@ -6203,6 +6216,18 @@ function __c5(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
+          priorities: S.optional(__S(96, __c3, 0)),
+          sourceAssociationIds: S.optional(__S(32, __c1, 0)),
+          excludedTriageOutcomes: S.optional(__S(96, __c3, 0)),
+        }),
+      ).annotate({ identifier: "NotificationFilter" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({ delivery: S.optional(S.String), filter: S.optional(__S(165, __c5, 5)) }),
+      ).annotate({ identifier: "NotificationPolicy" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
           agentSpaceId: S.String,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -6211,6 +6236,7 @@ function __c5(j: number): any {
           serviceId: S.String,
           configuration: __S(159, __c4, 31),
           capabilities: S.optional(__S(164, __c5, 4)),
+          notificationPolicy: S.optional(__S(166, __c5, 6)),
         }),
       ).annotate({ identifier: "Association" });
   }
@@ -6229,7 +6255,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GenericWebhook" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ association: __S(165, __c5, 5), webhook: S.optional(__S(192, __c6, 0)) }),
+        S.Struct({ association: __S(167, __c5, 7), webhook: S.optional(__S(192, __c6, 0)) }),
       ).annotate({ identifier: "AssociateServiceOutput" });
   }
 }
@@ -7053,7 +7079,7 @@ function __c45(j: number): any {
         ),
       ).annotate({ identifier: "GetAssociationInput" });
     case 1:
-      return S.suspend(() => S.Struct({ association: __S(165, __c5, 5) })).annotate({
+      return S.suspend(() => S.Struct({ association: __S(167, __c5, 7) })).annotate({
         identifier: "GetAssociationOutput",
       });
   }
@@ -7566,7 +7592,7 @@ function __c61(j: number): any {
         ),
       ).annotate({ identifier: "ListAssociationsInput" });
     case 1:
-      return S.Array(__S(165, __c5, 5));
+      return S.Array(__S(167, __c5, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({ nextToken: S.optional(S.String), associations: __S(1953, __c61, 1) }),
@@ -8568,6 +8594,7 @@ function __c84(j: number): any {
           associationId: S.String.pipe(T.HttpLabel("associationId")),
           configuration: __S(159, __c4, 31),
           capabilities: S.optional(__S(164, __c5, 4)),
+          notificationPolicy: S.optional(__S(166, __c5, 6)),
         }).pipe(
           T.all(
             T.Http({

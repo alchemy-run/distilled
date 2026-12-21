@@ -321,7 +321,7 @@ export interface DatasourceConnectionLocation {
 export interface MysqlInfo {
   JdbcUrl: string;
   User: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Location: DatasourceConnectionLocation;
   DbName?: string | undefined;
   InstanceId?: string | null | undefined;
@@ -359,7 +359,7 @@ export interface DataSourceInfo {
   InstanceName?: string | null | undefined;
   JdbcUrl?: string | null | undefined;
   User?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   Location?: DatasourceConnectionLocation | null | undefined;
   DbName?: string | null | undefined;
 }
@@ -372,7 +372,7 @@ export interface ElasticsearchInfo {
   InstanceId?: string | null | undefined;
   InstanceName?: string | null | undefined;
   User?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   Location?: DatasourceConnectionLocation | null | undefined;
   DbName?: string | null | undefined;
   ServiceInfo?: IpPortPairList | null | undefined;
@@ -382,7 +382,7 @@ export interface TCHouseD {
   InstanceName?: string | undefined;
   JdbcUrl?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   Location?: DatasourceConnectionLocation | null | undefined;
   DbName?: string | undefined;
   AccessInfo?: string | undefined;
@@ -409,7 +409,7 @@ export interface TCHousePInfo {
   InstanceName?: string | null | undefined;
   JdbcUrl?: string | null | undefined;
   User?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   Location?: DatasourceConnectionLocation | null | undefined;
   DbName?: string | null | undefined;
   AccessInfo?: string | null | undefined;
@@ -510,7 +510,7 @@ export interface BindApiKeyRequest {
 export interface ApiKeyResponseInfo {
   ApiKeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ServiceId?: string | undefined;
   ServiceName?: string | undefined;
   Status?: string | undefined;
@@ -915,7 +915,7 @@ export interface CreateApiKeyRequest {
 export interface CreateApiKeyResponse {
   ApiKeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ServiceId?: string | undefined;
   ServiceName?: string | undefined;
   Status?: string | undefined;
@@ -1315,6 +1315,7 @@ export interface CreateInferenceServiceRequest {
   RuntimeEnv?: string | undefined;
   NetworkConfig?: string | undefined;
   LoraBindings?: LoraAdapterBindingList | undefined;
+  AutoCreateApiKey?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1592,7 +1593,7 @@ export interface CreateLabResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AutoscalerOptions?: string | undefined;
   LabImagePullType?: string | undefined;
   SubAccountName?: string | undefined;
@@ -2786,7 +2787,7 @@ export interface MysqlConnection {
   InstanceName?: string | undefined;
   JDBCUrl?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   NetWork?: NetWork | undefined;
 }
 export interface HiveConnection {
@@ -2804,7 +2805,7 @@ export interface RangerConnection {
   ServiceName?: string | undefined;
   ServiceUrl?: string | undefined;
   UserName?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
 }
 export interface LakeHouseConnection {
   MetastoreEndpointServiceId?: string | undefined;
@@ -2819,7 +2820,7 @@ export interface PostgreSQLConnection {
   Ip?: string | undefined;
   Port?: string | undefined;
   User?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   InstanceId?: string | undefined;
   InstanceName?: string | undefined;
   NetWork?: NetWork | undefined;
@@ -3264,6 +3265,8 @@ export interface DataEngineInfo {
   NodeNum?: number | undefined;
   SizeWithElastic?: number | undefined;
   MaxElasticSize?: number | undefined;
+  EngineTenantType?: number | undefined;
+  SupportTccMultiTenant?: boolean | undefined;
 }
 export interface DescribeDataEngineResponse {
   DataEngine?: DataEngineInfo | undefined;
@@ -3478,6 +3481,8 @@ export interface DatasourceConnectionInfo {
   ConnectivityTips?: string | undefined;
   CustomConfig?: CustomConfigList | undefined;
   AllowRollback?: boolean | undefined;
+  CatalogTenantType?: number | undefined;
+  SupportTccMultiTenant?: boolean | undefined;
 }
 export type DatasourceConnectionInfoList = Array<DatasourceConnectionInfo>;
 export interface DescribeDatasourceConnectionResponse {
@@ -3980,8 +3985,8 @@ export interface DescribeLakeFsTaskResultRequest {
 }
 export interface LakeFileSystemToken {
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   ExpiredTime?: number | undefined;
   IssueTime?: number | undefined;
 }
@@ -4595,8 +4600,8 @@ export interface DescribeResultDownloadResponse {
   Status?: string | undefined;
   Reason?: string | undefined;
   SecretId?: string | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  SecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeSaleRegionsRequest {
@@ -5733,6 +5738,8 @@ export interface UserInfo {
   UserType?: string | undefined;
   UserAlias?: string | undefined;
   AccountType?: string | undefined;
+  PolicySetLength?: number | undefined;
+  WorkGroupSetLength?: number | undefined;
 }
 export type UserInfoList = Array<UserInfo>;
 export interface DescribeUsersResponse {
@@ -6191,7 +6198,7 @@ export interface GetLabDetailResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AutoscalerOptions?: string | undefined;
   LabImagePullType?: string | undefined;
   SubAccountName?: string | undefined;
@@ -6713,13 +6720,14 @@ export interface ListApiKeysRequest {
   EndTime?: number | undefined;
   Filters?: FilterList | undefined;
   SortFields?: SortFieldList | undefined;
+  ServiceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface ApiKeyInfo {
   ApiKeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ServiceId?: string | undefined;
   ServiceName?: string | undefined;
   Status?: string | undefined;
@@ -7372,7 +7380,7 @@ export interface LabResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   NetworkConfig?: string | undefined;
 }
 export type LabResponseList = Array<LabResponse>;
@@ -8397,7 +8405,7 @@ export interface StartLabResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AutoscalerOptions?: string | undefined;
   LabImagePullType?: string | undefined;
   SubAccountName?: string | undefined;
@@ -8590,7 +8598,7 @@ export interface StopLabResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AutoscalerOptions?: string | undefined;
   LabImagePullType?: string | undefined;
   SubAccountName?: string | undefined;
@@ -8796,7 +8804,7 @@ export interface UpdateApiKeyStatusRequest {
 export interface UpdateApiKeyStatusResponse {
   ApiKeyId?: string | undefined;
   Name?: string | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | undefined;
+  ApiKey?: Redacted.Redacted<string> | undefined;
   ServiceId?: string | undefined;
   ServiceName?: string | undefined;
   Status?: string | undefined;
@@ -9139,7 +9147,7 @@ export interface UpdateLabResponse {
   Tags?: TagList | undefined;
   PersistentWorkDir?: PersistentWorkDir | undefined;
   EnableToken?: boolean | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   AutoscalerOptions?: string | undefined;
   LabImagePullType?: string | undefined;
   SubAccountName?: string | undefined;
@@ -17174,6 +17182,8 @@ function __c47(j: number): any {
           NodeNum: S.optional(S.Number),
           SizeWithElastic: S.optional(S.Number),
           MaxElasticSize: S.optional(S.Number),
+          EngineTenantType: S.optional(S.Number),
+          SupportTccMultiTenant: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DataEngineInfo" });
   }
@@ -17639,6 +17649,8 @@ function __c61(j: number): any {
           ConnectivityTips: S.optional(S.String),
           CustomConfig: S.optional(__S(12545, __c392, 1)),
           AllowRollback: S.optional(S.Boolean),
+          CatalogTenantType: S.optional(S.Number),
+          SupportTccMultiTenant: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DatasourceConnectionInfo" });
     case 2:
@@ -21603,6 +21615,8 @@ function __c185(j: number): any {
           UserType: S.optional(S.String),
           UserAlias: S.optional(S.String),
           AccountType: S.optional(S.String),
+          PolicySetLength: S.optional(S.Number),
+          WorkGroupSetLength: S.optional(S.Number),
         }),
       ).annotate({ identifier: "UserInfo" });
     case 2:
@@ -23105,6 +23119,7 @@ function __c248(j: number): any {
           EndTime: S.optional(S.Number),
           Filters: S.optional(__S(1792, __c56, 0)),
           SortFields: S.optional(__S(2529, __c79, 1)),
+          ServiceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "dlc", version: "2021-01-25", action: "ListApiKeys" })),
       ).annotate({ identifier: "ListApiKeysRequest" });
@@ -27391,6 +27406,7 @@ function __c401(j: number): any {
           RuntimeEnv: S.optional(S.String),
           NetworkConfig: S.optional(S.String),
           LoraBindings: S.optional(__S(65, __c2, 1)),
+          AutoCreateApiKey: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "dlc", version: "2021-01-25", action: "CreateInferenceService" }),

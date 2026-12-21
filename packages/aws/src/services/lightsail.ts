@@ -505,8 +505,8 @@ export interface CreateBucketResult {
 export interface CreateBucketAccessKeyRequest {
   bucketName: string;
 }
-export type IAMAccessKeyId = string | redacted.Redacted<string>;
-export type SensitiveNonEmptyString = string | redacted.Redacted<string>;
+export type IAMAccessKeyId = redacted.Redacted<string>;
+export type SensitiveNonEmptyString = redacted.Redacted<string>;
 export type StatusType = "Active" | "Inactive" | (string & {});
 export interface AccessKeyLastUsed {
   lastUsedDate?: Date | undefined;
@@ -514,8 +514,8 @@ export interface AccessKeyLastUsed {
   serviceName?: string | undefined;
 }
 export interface AccessKey {
-  accessKeyId?: string | redacted.Redacted<string> | undefined;
-  secretAccessKey?: string | redacted.Redacted<string> | undefined;
+  accessKeyId?: redacted.Redacted<string> | undefined;
+  secretAccessKey?: redacted.Redacted<string> | undefined;
   status?: StatusType | undefined;
   createdAt?: Date | undefined;
   lastUsed?: AccessKeyLastUsed | undefined;
@@ -780,10 +780,10 @@ export interface CreateContainerServiceDeploymentResult {
   containerService?: ContainerService | undefined;
 }
 export interface CreateContainerServiceRegistryLoginRequest {}
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface ContainerServiceRegistryLogin {
   username?: string | undefined;
-  password?: string | redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
   expiresAt?: Date | undefined;
   registry?: string | undefined;
 }
@@ -1057,7 +1057,7 @@ export type Status =
   | (string & {});
 export interface Session {
   name?: string | undefined;
-  url?: string | redacted.Redacted<string> | undefined;
+  url?: redacted.Redacted<string> | undefined;
   isPrimary?: boolean | undefined;
 }
 export type Sessions = Session[];
@@ -1130,11 +1130,11 @@ export interface KeyPair {
   tags?: Tag[] | undefined;
   fingerprint?: string | undefined;
 }
-export type SensitiveBase64 = string | redacted.Redacted<string>;
+export type SensitiveBase64 = redacted.Redacted<string>;
 export interface CreateKeyPairResult {
   keyPair?: KeyPair | undefined;
   publicKeyBase64?: string | undefined;
-  privateKeyBase64?: string | redacted.Redacted<string> | undefined;
+  privateKeyBase64?: redacted.Redacted<string> | undefined;
   operation?: Operation | undefined;
 }
 export type DomainNameList = string[];
@@ -1169,7 +1169,7 @@ export interface CreateRelationalDatabaseRequest {
   relationalDatabaseBundleId: string;
   masterDatabaseName: string;
   masterUsername: string;
-  masterUserPassword?: string | redacted.Redacted<string> | undefined;
+  masterUserPassword?: redacted.Redacted<string> | undefined;
   preferredBackupWindow?: string | undefined;
   preferredMaintenanceWindow?: string | undefined;
   publiclyAccessible?: boolean | undefined;
@@ -1415,7 +1415,7 @@ export interface DisableAddOnResult {
 export interface DownloadDefaultKeyPairRequest {}
 export interface DownloadDefaultKeyPairResult {
   publicKeyBase64?: string | undefined;
-  privateKeyBase64?: string | redacted.Redacted<string> | undefined;
+  privateKeyBase64?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
 }
 export interface EnableAddOnRequest {
@@ -2216,7 +2216,7 @@ export interface GetInstanceAccessDetailsRequest {
   protocol?: InstanceAccessProtocol | undefined;
 }
 export interface PasswordData {
-  ciphertext?: string | redacted.Redacted<string> | undefined;
+  ciphertext?: redacted.Redacted<string> | undefined;
   keyPairName?: string | undefined;
 }
 export interface HostKeyAttributes {
@@ -2234,9 +2234,9 @@ export interface InstanceAccessDetails {
   expiresAt?: Date | undefined;
   ipAddress?: string | undefined;
   ipv6Addresses?: string[] | undefined;
-  password?: string | redacted.Redacted<string> | undefined;
+  password?: redacted.Redacted<string> | undefined;
   passwordData?: PasswordData | undefined;
-  privateKey?: string | redacted.Redacted<string> | undefined;
+  privateKey?: redacted.Redacted<string> | undefined;
   protocol?: InstanceAccessProtocol | undefined;
   instanceName?: string | undefined;
   username?: string | undefined;
@@ -2653,7 +2653,7 @@ export interface RelationalDatabaseHardware {
   ramSizeInGb?: number | undefined;
 }
 export interface PendingModifiedRelationalDatabaseValues {
-  masterUserPassword?: string | redacted.Redacted<string> | undefined;
+  masterUserPassword?: redacted.Redacted<string> | undefined;
   engineVersion?: string | undefined;
   backupRetentionEnabled?: boolean | undefined;
 }
@@ -2781,7 +2781,7 @@ export interface GetRelationalDatabaseMasterUserPasswordRequest {
   passwordVersion?: RelationalDatabasePasswordVersion | undefined;
 }
 export interface GetRelationalDatabaseMasterUserPasswordResult {
-  masterUserPassword?: string | redacted.Redacted<string> | undefined;
+  masterUserPassword?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
 }
 export type RelationalDatabaseMetricName =
@@ -3048,10 +3048,10 @@ export interface SetResourceAccessForBucketRequest {
 export interface SetResourceAccessForBucketResult {
   operations?: Operation[] | undefined;
 }
-export type EmailAddress = string | redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
 export interface SetupInstanceHttpsRequest {
   instanceName: string;
-  emailAddress: string | redacted.Redacted<string>;
+  emailAddress: redacted.Redacted<string>;
   domainNames: string[];
   certificateProvider: CertificateProvider;
 }
@@ -3211,7 +3211,7 @@ export interface UpdateLoadBalancerAttributeResult {
 }
 export interface UpdateRelationalDatabaseRequest {
   relationalDatabaseName: string;
-  masterUserPassword?: string | redacted.Redacted<string> | undefined;
+  masterUserPassword?: redacted.Redacted<string> | undefined;
   rotateMasterUserPassword?: boolean | undefined;
   preferredBackupWindow?: string | undefined;
   preferredMaintenanceWindow?: string | undefined;

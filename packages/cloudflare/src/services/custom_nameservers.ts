@@ -23,6 +23,50 @@ const KEY_DICTIONARY: Record<string, string | ReadonlyArray<string>> = {
   nsName: "ns_name",
   nsSet: "ns_set",
   zoneTag: "zone_tag",
+  activatedOn: "activated_on",
+  cacheByDeviceType: "cache_by_device_type",
+  canSubscribe: "can_subscribe",
+  cdnOnly: "cdn_only",
+  cnameSuffix: "cname_suffix",
+  createdOn: "created_on",
+  currentPeriodEnd: "current_period_end",
+  currentPeriodStart: "current_period_start",
+  customCertificateQuota: "custom_certificate_quota",
+  developmentMode: "development_mode",
+  dnsOnly: "dns_only",
+  documentationUrl: "documentation_url",
+  externallyManaged: "externally_managed",
+  foundationDns: "foundation_dns",
+  holdAfter: "hold_after",
+  httpApplicationId: "http_application_id",
+  includeSubdomains: "include_subdomains",
+  isContract: "is_contract",
+  isSubscribed: "is_subscribed",
+  legacyDiscount: "legacy_discount",
+  legacyId: "legacy_id",
+  lockedOnDeployment: "locked_on_deployment",
+  maxAge: "max_age",
+  modifiedOn: "modified_on",
+  nameServers: "name_servers",
+  originalDnshost: "original_dnshost",
+  originalNameServers: "original_name_servers",
+  originalRegistrar: "original_registrar",
+  pageRuleQuota: "page_rule_quota",
+  perPage: "per_page",
+  phishingDetected: "phishing_detected",
+  poolId: "pool_id",
+  publicName: "public_name",
+  ratePlan: "rate_plan",
+  resultInfo: "result_info",
+  strictTransportSecurity: "strict_transport_security",
+  tenantUnit: "tenant_unit",
+  timeRemaining: "time_remaining",
+  totalCount: "total_count",
+  totalPages: "total_pages",
+  unitPrice: "unit_price",
+  vanityNameServers: "vanity_name_servers",
+  verificationKey: "verification_key",
+  wpPlugin: "wp_plugin",
 };
 
 /** Span facts shared by every operation (com.distilled.telemetry#service). */
@@ -48,7 +92,13 @@ export class CustomNameserverAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ message: { includes: "already exist" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CustomNameserverNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -59,7 +109,13 @@ export class CustomNameserverNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class CustomNameserversNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -70,7 +126,13 @@ export class CustomNameserversNotEnabled
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 1002, message: { includes: "not enabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -81,7 +143,30 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class InvalidZoneIdentifier
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidZoneIdentifier>()("InvalidZoneIdentifier", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 9109, message: { includes: "Invalid zone identifier" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateCustomNameserverRequest {
   /** Account identifier tag. */
@@ -91,27 +176,30 @@ export interface CreateCustomNameserverRequest {
   /** The number of the set that this name server belongs to. */
   nsSet?: number | undefined;
 }
-export type CreateResponseDnsRecordsItemType = "A" | "AAAA";
-export interface CreateResponseDnsRecordsItem {
+/** DNS record type. */
+export type CreateCustomNameserverResponseDnsRecordType = "A" | "AAAA";
+export interface CreateCustomNameserverResponseDnsRecord {
   /** DNS record type. */
-  type?: CreateResponseDnsRecordsItemType | null | undefined;
+  type?: CreateCustomNameserverResponseDnsRecordType | null | undefined;
   /** DNS record contents (an IPv4 or IPv6 address). */
   value?: string | null | undefined;
 }
-export type CreateResponseDnsRecordsList = Array<CreateResponseDnsRecordsItem>;
-export type CreateResponseStatus = "moved" | "pending" | "verified";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
+/** A and AAAA records associated with the nameserver. */
+export type CreateCustomNameserverResponseDnsRecords =
+  Array<CreateCustomNameserverResponseDnsRecord>;
+/** Verification status of the nameserver. */
+export type CreateCustomNameserverResponseStatus = "moved" | "pending" | "verified";
 export interface CreateCustomNameserverResponse {
   /** A and AAAA records associated with the nameserver. */
-  dnsRecords: CreateResponseDnsRecordsList;
+  dnsRecords: CreateCustomNameserverResponseDnsRecords;
   /** The FQDN of the name server. */
   nsName: string;
-  /** Verification status of the nameserver. */
-  status: CreateResponseStatus;
-  /** Identifier. */
-  zoneTag: string;
   /** The number of the set that this name server belongs to. */
   nsSet?: number | null | undefined;
+  /** Verification status of the nameserver. */
+  status: CreateCustomNameserverResponseStatus;
+  /** Identifier. */
+  zoneTag: string;
 }
 export interface DeleteCustomNameserverRequest {
   /** Account identifier tag. */
@@ -119,42 +207,81 @@ export interface DeleteCustomNameserverRequest {
   /** The FQDN of the name server. */
   customNsId: string;
 }
-export type DeleteResultList = Array<string>;
+export type DeleteCustomNameserverResponseResult = Array<string>;
 export interface DeleteCustomNameserverResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: DeleteResultList;
+  result: DeleteCustomNameserverResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface GetCustomNameserverRequest {
+export interface GetZoneCustomNameserverMetadataRequest {
+  /** Identifier. */
+  zoneId: string;
+}
+export interface DnsCustomNameserversMessageSource {
+  pointer?: string | null | undefined;
+}
+export interface DnsCustomNameserversMessage {
+  code: number;
+  documentationUrl?: string | null | undefined;
+  message: string;
+  source?: DnsCustomNameserversMessageSource | null | undefined;
+}
+export type DnsCustomNameserversMessages = Array<DnsCustomNameserversMessage>;
+export interface GetZoneCustomNameserverMetadataResponseResultInfo {
+  /** Total number of results for the requested service. */
+  count?: number | null | undefined;
+  /** Current page within paginated list of results. */
+  page?: number | null | undefined;
+  /** Number of results per page of results. */
+  perPage?: number | null | undefined;
+  /** Total results available without any search parameters. */
+  totalCount?: number | null | undefined;
+  /** The number of total pages in the entire result set. */
+  totalPages?: number | null | undefined;
+}
+export interface GetZoneCustomNameserverMetadataResponse {
+  errors: DnsCustomNameserversMessages;
+  messages: DnsCustomNameserversMessages;
+  /** Whether the API call was successful. */
+  success: boolean;
+  resultInfo?: GetZoneCustomNameserverMetadataResponseResultInfo | null | undefined;
+  /** Whether zone uses account-level custom nameservers. */
+  enabled?: boolean | null | undefined;
+  /** The number of the name server set to assign to the zone. */
+  nsSet?: number | null | undefined;
+}
+export interface ListCustomNameserversRequest {
   /** Account identifier tag. */
   accountId: string;
 }
-export type GetResultItemDnsRecordsItemType = "A" | "AAAA";
-export interface GetResultItemDnsRecordsItem {
+/** DNS record type. */
+export type CustomNSDnsRecordType = "A" | "AAAA";
+export interface CustomNSDnsRecord {
   /** DNS record type. */
-  type?: GetResultItemDnsRecordsItemType | null | undefined;
+  type?: CustomNSDnsRecordType | null | undefined;
   /** DNS record contents (an IPv4 or IPv6 address). */
   value?: string | null | undefined;
 }
-export type GetResultItemDnsRecordsList = Array<GetResultItemDnsRecordsItem>;
-export type GetResultItemStatus = "moved" | "pending" | "verified";
-export interface GetResultItem {
+/** A and AAAA records associated with the nameserver. */
+export type CustomNSDnsRecords = Array<CustomNSDnsRecord>;
+/** Verification status of the nameserver. */
+export type CustomNSStatus = "moved" | "pending" | "verified";
+/** A single account custom nameserver. */
+export interface CustomNS {
   /** A and AAAA records associated with the nameserver. */
-  dnsRecords: GetResultItemDnsRecordsList;
+  dnsRecords: CustomNSDnsRecords;
   /** The FQDN of the name server. */
   nsName: string;
-  /** Verification status of the nameserver. */
-  status: GetResultItemStatus;
-  /** Identifier. */
-  zoneTag: string;
   /** The number of the set that this name server belongs to. */
   nsSet?: number | null | undefined;
+  /** Verification status of the nameserver. */
+  status: CustomNSStatus;
+  /** Identifier. */
+  zoneTag: string;
 }
-export type GetResultList = Array<GetResultItem>;
-export interface GetCustomNameserverResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: GetResultList;
+export type ListCustomNameserversResponseResult = Array<CustomNS>;
+export interface ListCustomNameserversResponse {
+  result: ListCustomNameserversResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -163,7 +290,7 @@ export type CreateCustomNameserverError =
   | CustomNameserverAlreadyExists
   | Forbidden
   | CloudflareOpError;
-/** Adds a custom nameserver to the account for use as a vanity nameserver on zones. */
+/** Add Account Custom Nameserver Adds a custom nameserver to the account for use as a vanity nameserver on zones. */
 export const createCustomNameserver: API.OperationMethod<
   CreateCustomNameserverRequest,
   CreateCustomNameserverResponse,
@@ -185,7 +312,7 @@ export type DeleteCustomNameserverError =
   | CustomNameserverNotFound
   | Forbidden
   | CloudflareOpError;
-/** Removes a custom nameserver from the account. */
+/** Delete Account Custom Nameserver Removes a custom nameserver from the account. */
 export const deleteCustomNameserver: API.PaginatedOperationMethod<
   DeleteCustomNameserverRequest,
   DeleteCustomNameserverResponse,
@@ -194,8 +321,8 @@ export const deleteCustomNameserver: API.PaginatedOperationMethod<
   string
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(8, __c2, 0) as any as S.Schema<DeleteCustomNameserverRequest>,
-    output: __S(10, __c2, 2) as any as S.Schema<DeleteCustomNameserverResponse>,
+    input: __S(16, __c2, 0) as any as S.Schema<DeleteCustomNameserverRequest>,
+    output: __S(18, __c2, 2) as any as S.Schema<DeleteCustomNameserverResponse>,
     errors: [CustomNameserversNotEnabled, CustomNameserverNotFound, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -207,24 +334,48 @@ export const deleteCustomNameserver: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type GetCustomNameserverError = CustomNameserversNotEnabled | Forbidden | CloudflareOpError;
-/** List an account's custom nameservers. */
-export const getCustomNameserver: API.PaginatedOperationMethod<
-  GetCustomNameserverRequest,
-  GetCustomNameserverResponse,
-  GetCustomNameserverError,
+export type GetZoneCustomNameserverMetadataError =
+  | InvalidZoneIdentifier
+  | Forbidden
+  | CloudflareOpError;
+/** Get Account Custom Nameserver Related Zone Metadata Get metadata for account-level custom nameservers on a zone. Deprecated in favor of [Show DNS Settings](https://developers.cloudflare.com/api/operations/dns-settings-for-a-zone-list-dns-settings). */
+export const getZoneCustomNameserverMetadata: API.OperationMethod<
+  GetZoneCustomNameserverMetadataRequest,
+  GetZoneCustomNameserverMetadataResponse,
+  GetZoneCustomNameserverMetadataError,
+  CloudflareOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(24, __c3, 0) as any as S.Schema<GetZoneCustomNameserverMetadataRequest>,
+  output: __S(29, __c3, 5) as any as S.Schema<GetZoneCustomNameserverMetadataResponse>,
+  errors: [InvalidZoneIdentifier, Forbidden],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflareProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetZoneCustomNameserverMetadata",
+}));
+
+export type ListCustomNameserversError =
+  | CustomNameserversNotEnabled
+  | Forbidden
+  | CloudflareOpError;
+/** List Account Custom Nameservers List an account's custom nameservers. */
+export const listCustomNameservers: API.PaginatedOperationMethod<
+  ListCustomNameserversRequest,
+  ListCustomNameserversResponse,
+  ListCustomNameserversError,
   CloudflareOpContext,
-  GetResultItem
+  CustomNS
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(12, __c3, 0) as any as S.Schema<GetCustomNameserverRequest>,
-    output: __S(15, __c3, 3) as any as S.Schema<GetCustomNameserverResponse>,
+    input: __S(32, __c4, 0) as any as S.Schema<ListCustomNameserversRequest>,
+    output: __S(35, __c4, 3) as any as S.Schema<ListCustomNameserversResponse>,
     errors: [CustomNameserversNotEnabled, Forbidden],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "GetCustomNameserver",
+    span: "ListCustomNameservers",
     pagination: { mode: "single", items: "result" } as const,
   }),
   cloudflarePaginate,
@@ -246,11 +397,11 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dnsRecords: __S(5, __c1, 1).pipe(T.Body("dns_records")),
+          dnsRecords: __S(9, __c1, 1).pipe(T.Body("dns_records")),
           nsName: S.String.pipe(T.Body("ns_name")),
+          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
           status: S.String,
           zoneTag: S.String.pipe(T.Body("zone_tag")),
-          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateCustomNameserverResponse" });
   }
@@ -263,9 +414,9 @@ function __c1(j: number): any {
           type: S.optional(S.NullOr(S.String)),
           value: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "CreateResponseDnsRecordsItem" });
+      ).annotate({ identifier: "CreateCustomNameserverResponseDnsRecord" });
     case 1:
-      return S.Array(__S(4, __c1, 0));
+      return S.Array(__S(8, __c1, 0));
   }
 }
 function __c2(j: number): any {
@@ -290,7 +441,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          result: __S(9, __c2, 1).pipe(T.EnvelopePayload()),
+          result: __S(17, __c2, 1).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "DeleteCustomNameserverResponse" });
@@ -301,30 +452,80 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          zoneId: S.String.pipe(T.Label("zone_id")),
+        })
+          .pipe(T.Http({ method: "GET", uri: "/zones/{zone_id}/custom_ns", code: 200 }))
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetZoneCustomNameserverMetadataRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          pointer: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "DnsCustomNameserversMessageSource" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.NullOr(S.String).pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(S.NullOr(__S(25, __c3, 1))),
+        }),
+      ).annotate({ identifier: "DnsCustomNameserversMessage" });
+    case 3:
+      return S.Array(__S(26, __c3, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.NullOr(S.Number)),
+          page: S.optional(S.NullOr(S.Number)),
+          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
+          totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
+          totalPages: S.optional(S.NullOr(S.Number).pipe(T.Body("total_pages"))),
+        }),
+      ).annotate({ identifier: "GetZoneCustomNameserverMetadataResponseResultInfo" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(27, __c3, 3),
+          messages: __S(27, __c3, 3),
+          success: S.Boolean,
+          resultInfo: S.optional(S.NullOr(__S(28, __c3, 4)).pipe(T.Body("result_info"))),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetZoneCustomNameserverMetadataResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
         })
           .pipe(T.Http({ method: "GET", uri: "/accounts/{account_id}/custom_ns", code: 200 }))
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCustomNameserverRequest" });
+      ).annotate({ identifier: "ListCustomNameserversRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dnsRecords: __S(5, __c1, 1).pipe(T.Body("dns_records")),
+          dnsRecords: __S(9, __c1, 1).pipe(T.Body("dns_records")),
           nsName: S.String.pipe(T.Body("ns_name")),
+          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
           status: S.String,
           zoneTag: S.String.pipe(T.Body("zone_tag")),
-          nsSet: S.optional(S.NullOr(S.Number).pipe(T.Body("ns_set"))),
         }),
-      ).annotate({ identifier: "GetResultItem" });
+      ).annotate({ identifier: "CustomNS" });
     case 2:
-      return S.Array(__S(13, __c3, 1));
+      return S.Array(__S(33, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          result: __S(14, __c3, 2).pipe(T.EnvelopePayload()),
+          result: __S(34, __c4, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetCustomNameserverResponse" });
+      ).annotate({ identifier: "ListCustomNameserversResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

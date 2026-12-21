@@ -1,0 +1,20 @@
+{
+  "description": "The spec types the envelope `result` of DELETE /accounts/{account_id}/k2/streams/{stream_id} and POST /subscriptions/{subscription_id}/batches/{batch_id}/ack and …/nack as `{ type: object }` with no properties, so the output would be `unknown`; the SDK before the OpenAPI move typed these outputs as empty objects. The operations return void.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.k2#DeleteStream/output/target",
+      "value": "smithy.api#Unit"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.k2#AckDataConsumeBatch/output/target",
+      "value": "smithy.api#Unit"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.k2#NackDataConsumeBatch/output/target",
+      "value": "smithy.api#Unit"
+    }
+  ]
+}

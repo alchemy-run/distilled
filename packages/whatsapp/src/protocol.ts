@@ -1,6 +1,3 @@
-import type { Checked } from "@distilled.cloud/core/config";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * WhatsAppProtocol -- hand-written.
  *
@@ -15,6 +12,10 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * mapped by status; `code` becomes the error's `code` and `message` its
  * `message`.
  */
+
+import type { Checked } from "@distilled.cloud/core/config";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
@@ -63,7 +64,6 @@ export const WhatsAppProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: baseUrlFor,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.accessToken)}`,
-    Accept: "application/json",
   }),
   errorEnvelope: graphError,
   // A typed error's declared fields are read inside `error` first.

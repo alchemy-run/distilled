@@ -63,7 +63,7 @@ export interface BoundLicensesResponse {
 }
 export interface SecretInfo {
   SecretId: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
 }
 export interface BatchS3SourceInfo {
   Bucket: string;
@@ -82,6 +82,7 @@ export interface AnnotationContext {
 export interface ProcessParams {
   Mode?: string | undefined;
   Edition?: string | undefined;
+  OutputList?: StringList | undefined;
   ExtraParams?: string | undefined;
 }
 export interface OutputStorage {
@@ -94,7 +95,7 @@ export interface OutputStorage {
 }
 export interface CallbackInfo {
   Url: string;
-  Secret: string | Redacted.Redacted<string>;
+  Secret: Redacted.Redacted<string>;
 }
 export interface ExtraSourceInfo {
   Name: string;
@@ -121,7 +122,7 @@ export interface CloudStorage {
   Region: string;
   Bucket: string;
   AccessKey: string;
-  SecretKey: string | Redacted.Redacted<string>;
+  SecretKey: Redacted.Redacted<string>;
   FileNamePrefix?: StringList | undefined;
 }
 export interface CreateCloudRecordingRequest {
@@ -144,7 +145,7 @@ export interface CreateDeviceRequest {
   DeviceId: string;
   DeviceName: string;
   DeviceType: string;
-  DeviceToken: string | Redacted.Redacted<string>;
+  DeviceToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -231,6 +232,7 @@ export interface DescribeAnnotationJobsRequest {
   Limit?: number | undefined;
   Status?: number | undefined;
   InputPath?: string | undefined;
+  JobIds?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -689,7 +691,7 @@ export interface ModifyDeviceRequest {
   ProjectId: string;
   DeviceId: string;
   DeviceName?: string | undefined;
-  DeviceToken?: string | Redacted.Redacted<string> | undefined;
+  DeviceToken?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1524,6 +1526,7 @@ function __c5(j: number): any {
           Limit: S.optional(S.Number),
           Status: S.optional(S.Number),
           InputPath: S.optional(S.String),
+          JobIds: S.optional(__S(8, __c1, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "trro", version: "2022-03-25", action: "DescribeAnnotationJobs" }),
@@ -2270,6 +2273,7 @@ function __c26(j: number): any {
         S.Struct({
           Mode: S.optional(S.String),
           Edition: S.optional(S.String),
+          OutputList: S.optional(__S(8, __c1, 0)),
           ExtraParams: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProcessParams" });

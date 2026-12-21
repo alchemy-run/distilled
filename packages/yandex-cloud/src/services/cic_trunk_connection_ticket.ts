@@ -48,7 +48,8 @@ export type TrunkConnectionCapacity =
   | "CAPACITY_40_GBPS"
   | "CAPACITY_50_GBPS"
   | "CAPACITY_100_GBPS"
-  | "CAPACITY_200_GBPS";
+  | "CAPACITY_200_GBPS"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export interface TrunkConnectionTicketSpec {
   /** Name of the future TrunkConnection. Must be unique within the folder. */
@@ -56,7 +57,7 @@ export interface TrunkConnectionTicketSpec {
   /** Description of the future TrunkConnection. */
   description?: string | undefined;
   /** Desired capacity of the TrunkConnection. */
-  capacity?: TrunkConnectionCapacity | (string & {}) | undefined;
+  capacity?: TrunkConnectionCapacity | undefined;
   /** ID of the desired PointOfPresence. */
   pointOfPresenceId?: string | undefined;
   /** Free-form message from the client to the support team. */
@@ -112,7 +113,8 @@ export type TrunkConnectionTicketStatus =
   | "STATUS_APPROVED"
   | "STATUS_REJECTED"
   | "STATUS_REVOKED"
-  | "STATUS_EXPIRED";
+  | "STATUS_EXPIRED"
+  | (string & {});
 export interface GetTrunkConnectionTicketResponse {
   /** ID of the ticket. */
   id: string;

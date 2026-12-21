@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * PrismaProtocol -- hand-written.
  *
@@ -23,10 +17,19 @@ import {
  *             {@link UnknownPrismaError} carrying code/message/hint/
  *             body as the fallback.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { UnknownPrismaError, PrismaParseError, type PrismaServiceError } from "./errors.ts";
 
 /**
@@ -36,10 +39,15 @@ import { UnknownPrismaError, PrismaParseError, type PrismaServiceError } from ".
  * `API.OperationMethod<I, O, PrismaOpError, PrismaOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
-export type PrismaOpError = PrismaServiceError | ErrorOf<typeof PrismaProtocol>;
+export type PrismaOpError =
+  | PrismaServiceError
+  | ErrorOf<typeof PrismaProtocol | typeof PrismaPublicProtocol>;
 
 /** Context (requirements) shared by every generated Prisma operation. */
 export type PrismaOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the GitHub Actions and Sandbox token exchanges, which send no credentials. */
+export type PrismaPublicOpContext = HttpClient.HttpClient;
 
 /** The `{ error: { code, message, hint? } }` envelope, read leniently. */
 const envelopeOf = (
@@ -61,6 +69,20 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return env && { code: env.code, message: env.message };
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => {
+    const env = envelopeOf(info.body);
+    return new UnknownPrismaError({
+      ...unknownErrorProps(info),
+      code: env?.code,
+      message: env?.message ?? info.message,
+      hint: env?.hint,
+    });
+  },
+  parseError: ({ body, cause }: RestParseErrorInfo) => new PrismaParseError({ body, cause }),
+};
+
 export const PrismaProtocol = /*@__PURE__*/ restProtocol({
   // Resolved per request on the calling fiber -- the Credentials service
   // holds an effect, so rotated tokens are picked up. Its ConfigError
@@ -75,15 +97,12 @@ export const PrismaProtocol = /*@__PURE__*/ restProtocol({
     }
     return headers;
   },
-  errorEnvelope,
-  unknownError: (info) => {
-    const env = envelopeOf(info.body);
-    return new UnknownPrismaError({
-      ...unknownErrorProps(info),
-      code: env?.code,
-      message: env?.message ?? info.message,
-      hint: env?.hint,
-    });
-  },
-  parseError: ({ body, cause }) => new PrismaParseError({ body, cause }),
+  ...failures,
+});
+
+export const PrismaPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

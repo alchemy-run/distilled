@@ -118,7 +118,7 @@ export type RegistryArn = string;
 export type RegistryRecordArn = string;
 export type RegistryRecordId = string;
 export type RegistryRecordName = string;
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type RegistryRecordDisplayName = string;
 export type RecordType =
   | "MCP"
@@ -128,10 +128,10 @@ export type RecordType =
   | "GATEWAY"
   | "WEB_BOT"
   | (string & {});
-export type DescriptorData = string | redacted.Redacted<string>;
+export type DescriptorData = redacted.Redacted<string>;
 export type DataSchemaVersion = string;
 export interface McpToolsDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
 }
 export interface McpServerAdditionalData {
@@ -145,18 +145,18 @@ export interface DescriptorSource {
   fromUrl?: DescriptorSourceFromUrl | undefined;
 }
 export interface McpServerDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
   additionalData?: McpServerAdditionalData | undefined;
   source?: DescriptorSource | undefined;
 }
 export interface A2aAgentCardDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
   source?: DescriptorSource | undefined;
 }
 export interface AgentSkillsMdDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
   source?: DescriptorSource | undefined;
 }
@@ -164,12 +164,12 @@ export interface AgentSkillsAdditionalData {
   skillMd?: AgentSkillsMdDescriptor | undefined;
 }
 export interface AgentSkillsDefinitionDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
   additionalData?: AgentSkillsAdditionalData | undefined;
 }
 export interface CustomDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
 }
 export interface HttpDescriptor {
   source?: DescriptorSource | undefined;
@@ -201,7 +201,7 @@ export interface SignatureAgentCardAdditionalData {
   category?: BotCategory | undefined;
 }
 export interface SignatureAgentCardDescriptor {
-  data?: string | redacted.Redacted<string> | undefined;
+  data?: redacted.Redacted<string> | undefined;
   dataSchemaVersion?: string | undefined;
   source?: DescriptorSource | undefined;
   additionalData?: SignatureAgentCardAdditionalData | undefined;
@@ -231,17 +231,17 @@ export type RegistryRecordStatus =
   | (string & {});
 export type CustomMetadataDocument = unknown;
 export type Sha256Hash = string;
-export type PresignedDownloadUrl = string | redacted.Redacted<string>;
+export type PresignedDownloadUrl = redacted.Redacted<string>;
 export interface RegistryRecordArtifactDownload {
   sha256?: string | undefined;
-  downloadUrl?: string | redacted.Redacted<string> | undefined;
+  downloadUrl?: redacted.Redacted<string> | undefined;
 }
 export interface RegistryRecordSummary {
   registryArn: string;
   recordArn: string;
   recordId: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   displayName?: string | undefined;
   recordType: RecordType;
   descriptors: Descriptors;
@@ -290,7 +290,7 @@ export interface DiscoverableRegistryRecordSummary {
   recordArn: string;
   recordId: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   displayName?: string | undefined;
   recordType: RecordType;
   recordVersion: string;
@@ -304,12 +304,12 @@ export interface ListDiscoverableRegistryRecordsResponse {
   registryRecords: DiscoverableRegistryRecordSummary[];
   nextToken?: string | undefined;
 }
-export type SearchQuery = string | redacted.Redacted<string>;
+export type SearchQuery = redacted.Redacted<string>;
 export type RegistryIdList = string[];
 export type MetadataFilterExpression = unknown;
 export type SearchType = "HYBRID" | "SEMANTIC" | "KEYWORD" | (string & {});
 export interface SearchDiscoverableRegistryRecordsRequest {
-  searchQuery: string | redacted.Redacted<string>;
+  searchQuery: redacted.Redacted<string>;
   registryIds: string[];
   maxResults?: number | undefined;
   filters?: any | undefined;

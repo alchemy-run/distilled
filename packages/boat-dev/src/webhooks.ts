@@ -1,5 +1,3 @@
-import { Crypto, hex, timingSafeEqual } from "@distilled.cloud/core/crypto";
-import { reveal } from "@distilled.cloud/core/redacted";
 /**
  * Boat webhook verification -- hand-written.
  *
@@ -25,6 +23,9 @@ import { reveal } from "@distilled.cloud/core/redacted";
  * });
  * ```
  */
+
+import { Crypto, hex } from "@distilled.cloud/core/crypto";
+import { TimingSafeEqual } from "@distilled.cloud/core/timing-safe-equal";
 import {
   payloadBytes,
   type WebhookPayload,
@@ -32,6 +33,7 @@ import {
 } from "@distilled.cloud/core/webhooks";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
+import * as Redacted from "effect/Redacted";
 import { BoatWebhookSignatureError } from "./errors.ts";
 
 /** How far from the clock a delivery's timestamp may be, in seconds. */
@@ -72,7 +74,7 @@ const fail = (message: string, cause?: unknown) =>
 export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySignature")(function* (
   options: VerifySignatureOptions,
 ) {
-  const secret = reveal(options.secret);
+  const secret = Redacted.value(options.secret);
   if (secret === "") return yield* fail("The webhook secret is empty");
   const { delivery, timestamp } = options.headers;
   const signature = (options.headers.signature ?? "").replace(/^v1=/, "").toLowerCase();
@@ -85,6 +87,9 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySign
     return yield* fail("The x-ascii-timestamp header is not a number of seconds");
   }
   const tolerance = options.toleranceSeconds ?? DEFAULT_WEBHOOK_TOLERANCE_SECONDS;
+  if (!Number.isFinite(tolerance) || tolerance < 0) {
+    return yield* fail("The tolerance must be a non-negative number of seconds");
+  }
   if (tolerance > 0) {
     const now = (yield* Clock.currentTimeMillis) / 1000;
     if (Math.abs(now - Number(timestamp)) > tolerance) {
@@ -104,7 +109,9 @@ export const verifySignature = /*@__PURE__*/ Effect.fn("Boat.Webhooks.verifySign
         new BoatWebhookSignatureError({ message: "Unable to compute the signature", cause }),
     ),
   );
-  if (!timingSafeEqual(encoder.encode(hex(digest)), encoder.encode(signature))) {
+  const timingSafeEqual = yield* TimingSafeEqual;
+  const same = yield* timingSafeEqual(encoder.encode(hex(digest)), encoder.encode(signature));
+  if (!same) {
     return yield* fail("The signature doesn't match the webhook secret");
   }
 });

@@ -216,13 +216,13 @@ export interface RedisCommonPropertiesRedisConfigurationInput {
   /** Specifies the maximum number of snapshots for rdb backup */
   rdb_backup_max_snapshot_count?: string | undefined;
   /** The storage account connection string for storing rdb file */
-  rdb_storage_connection_string?: string | Redacted.Redacted<string> | undefined;
+  rdb_storage_connection_string?: Redacted.Redacted<string> | undefined;
   /** Specifies whether the aof backup is enabled */
   aof_backup_enabled?: string | undefined;
   /** First storage account connection string */
-  aof_storage_connection_string_0?: string | undefined;
+  aof_storage_connection_string_0?: Redacted.Redacted<string> | undefined;
   /** Second storage account connection string */
-  aof_storage_connection_string_1?: string | undefined;
+  aof_storage_connection_string_1?: Redacted.Redacted<string> | undefined;
   /** Value in megabytes reserved for fragmentation per shard */
   maxfragmentationmemory_reserved?: string | undefined;
   /** The eviction strategy used when your data won't fit within its memory limit. */
@@ -347,13 +347,13 @@ export interface RedisCommonPropertiesRedisConfiguration {
   /** Specifies the maximum number of snapshots for rdb backup */
   rdb_backup_max_snapshot_count?: string | undefined;
   /** The storage account connection string for storing rdb file */
-  rdb_storage_connection_string?: string | Redacted.Redacted<string> | undefined;
+  rdb_storage_connection_string?: Redacted.Redacted<string> | undefined;
   /** Specifies whether the aof backup is enabled */
   aof_backup_enabled?: string | undefined;
   /** First storage account connection string */
-  aof_storage_connection_string_0?: string | undefined;
+  aof_storage_connection_string_0?: Redacted.Redacted<string> | undefined;
   /** Second storage account connection string */
-  aof_storage_connection_string_1?: string | undefined;
+  aof_storage_connection_string_1?: Redacted.Redacted<string> | undefined;
   /** Value in megabytes reserved for fragmentation per shard */
   maxfragmentationmemory_reserved?: string | undefined;
   /** The eviction strategy used when your data won't fit within its memory limit. */
@@ -3682,10 +3682,10 @@ function __c54(j: number): any {
             ),
             aof_backup_enabled: S.optional(S.String.pipe(T.Body("aof-backup-enabled"))),
             aof_storage_connection_string_0: S.optional(
-              S.String.pipe(T.Body("aof-storage-connection-string-0")),
+              S.String.pipe(T.Body("aof-storage-connection-string-0"), T.SensitiveValue({})),
             ),
             aof_storage_connection_string_1: S.optional(
-              S.String.pipe(T.Body("aof-storage-connection-string-1")),
+              S.String.pipe(T.Body("aof-storage-connection-string-1"), T.SensitiveValue({})),
             ),
             maxfragmentationmemory_reserved: S.optional(
               S.String.pipe(T.Body("maxfragmentationmemory-reserved")),
@@ -3788,10 +3788,10 @@ function __c55(j: number): any {
             ),
             aof_backup_enabled: S.optional(S.String.pipe(T.Body("aof-backup-enabled"))),
             aof_storage_connection_string_0: S.optional(
-              S.String.pipe(T.Body("aof-storage-connection-string-0")),
+              S.String.pipe(T.Body("aof-storage-connection-string-0"), T.SensitiveValue({})),
             ),
             aof_storage_connection_string_1: S.optional(
-              S.String.pipe(T.Body("aof-storage-connection-string-1")),
+              S.String.pipe(T.Body("aof-storage-connection-string-1"), T.SensitiveValue({})),
             ),
             maxfragmentationmemory_reserved: S.optional(
               S.String.pipe(T.Body("maxfragmentationmemory-reserved")),

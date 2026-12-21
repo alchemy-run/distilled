@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Neon credentials -- hand-written.
  *
@@ -11,6 +10,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * missing `NEON_API_KEY` is a `ConfigError` at setup, and no call fails for
  * it (`AGENTS.md` rule 18).
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -46,7 +48,7 @@ export const fromApiKey = (config: {
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
   Credentials,
   /*@__PURE__*/ Effect.gen(function* () {
-    const apiKey = process.env.NEON_API_KEY;
+    const apiKey = yield* EffectConfig.get("NEON_API_KEY");
 
     if (!apiKey) {
       return yield* new ConfigError({
@@ -57,7 +59,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
     // The service holds an effect; this one can no longer fail.
     return Effect.succeed({
       apiKey: Redacted.make(apiKey),
-      apiBaseUrl: process.env.NEON_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+      apiBaseUrl: (yield* EffectConfig.get("NEON_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
     });
   }),
 );

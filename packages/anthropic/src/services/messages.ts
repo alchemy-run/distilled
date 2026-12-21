@@ -328,11 +328,15 @@ export type RequestToolResultBlockContentCase1Item =
   | RequestBrowserStateBlock;
 export type RequestToolResultBlockContentCase1List = Array<RequestToolResultBlockContentCase1Item>;
 export type RequestToolResultBlockContent = string | RequestToolResultBlockContentCase1List;
+/** The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise. */
+export type RequestToolResultBlockStatus = "running" | "completed" | "failed";
 export interface RequestToolResultBlock {
   /** Create a cache control breakpoint at this content block. */
   cache_control?: CacheControlEphemeral | null | undefined;
   content?: RequestToolResultBlockContent | undefined;
   is_error?: boolean | undefined;
+  /** The state of the tool call after this result. `running` keeps the call open, so that later `user` messages can send more results for it. `running` works only for a call to a custom tool that the request defines, and only when the model made that call directly, not from code execution. The request must then declare the `wait_20261101` tool. `completed` and `failed` end the call, and `failed` means the same as `is_error: true`. `status` and `is_error` cannot be sent together. Without `status`, the call ends as `failed` if `is_error` is true, and as `completed` otherwise. */
+  status?: RequestToolResultBlockStatus | (string & {}) | undefined;
   tool_use_id: string;
   /** For a toolset member tool_result, the toolset family of the paired tool_use. */
   toolset_name?: string | null | undefined;
@@ -608,7 +612,27 @@ export type InputMessageUnion = UserInputMessage | UserInputMessage | SystemInpu
 /** Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns. When creating a new `Message`, you specify the prior conversational turns with the `messages` parameter, and the model then generates the next `Message` in the conversation. Consecutive `user` or `assistant` turns in your request will be combined into a single turn. Each input message must be an object with a `role` and `content`. You can specify a single `user`-role message, or you can include multiple `user` and `assistant` messages. If the final message uses the `assistant` role, the response content will continue immediately from the content in that message. This can be used to constrain part of the model's response. This is called prefill. On models that don't support prefill, creating a message that ends with a partial `assistant` response returns a 400 error. See [Prefill not supported](https://platform.claude.com/docs/en/api/errors#prefill-not-supported). Example with a single `user` message: ```json [{"role": "user", "content": "Hello, Claude"}] ``` Example with multiple conversational turns: ```json [ {"role": "user", "content": "Hello there."}, {"role": "assistant", "content": "Hi, I'm Claude. How can I help you?"}, {"role": "user", "content": "Can you explain LLMs in plain English?"}, ] ``` Example with a partially-filled response from Claude, for models that support prefill: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("}, ] ``` Each input message `content` may be either a single `string` or an array of content blocks, where each block has a specific `type`. Using a `string` for `content` is shorthand for an array of one content block of type `"text"`. The following input messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello, Claude"}]} ``` See [input examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages). Note that if you want to include a [system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role), you can use the top-level `system` parameter. There is a limit of 100,000 messages in a single request. */
 export type CountMessageTokensRequestMessagesList = Array<InputMessageUnion>;
 /** The model that will complete your prompt. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
-export type Model = unknown | string;
+export type Model =
+  | "claude-fable-5-2"
+  | "claude-mythos-5-2"
+  | "claude-haiku-5-5"
+  | "claude-sonnet-5-5"
+  | "claude-fable-5-1"
+  | "claude-opus-5-5"
+  | "claude-mythos-5-1"
+  | "claude-sonnet-5"
+  | "claude-fable-5"
+  | "claude-mythos-5"
+  | "claude-opus-5"
+  | "claude-opus-4-8"
+  | "claude-opus-4-7"
+  | "claude-opus-4-6"
+  | "claude-sonnet-4-6"
+  | "claude-haiku-4-5"
+  | "claude-haiku-4-5-20251001"
+  | "claude-opus-4-5"
+  | "claude-opus-4-5-20251101"
+  | (string & {});
 /** All possible effort levels. */
 export type EffortLevel = "low" | "medium" | "high" | "xhigh" | "max";
 /** The JSON schema of the format */
@@ -1293,6 +1317,16 @@ export interface ToolSearchToolRegex20251119 {
   strict?: boolean | undefined;
   type: ToolSearchToolRegex20251119Type | (string & {});
 }
+/** The tool that the model calls when it has nothing to do until a running tool call has a result. Declare it from the first request of a conversation, so that `tools` does not change midway. A request must declare it once `messages` holds a `tool_result` whose `status` is `running`, or a later result for the same call. The API does not wait. After a `wait` call, send your next request when a result is ready, or when any `timeout_seconds` in the `wait` call's input or your `max_wait_seconds` has passed. In that request, answer the `wait` call with a `tool_result` of its own, and send each ready result as a `tool_result` with the `tool_use_id` of the call that it belongs to. */
+export interface WaitTool20261101 {
+  /** Create a cache control breakpoint at this content block. */
+  cache_control?: CacheControlEphemeral | null | undefined;
+  /** The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait. */
+  max_wait_seconds?: number | undefined;
+  /** Name of the tool. This is how the tool will be called by the model and in `tool_use` blocks. */
+  name: string;
+  type: string;
+}
 export type CountMessageTokensRequestToolsItem =
   | Tool
   | BashTool20250124
@@ -1314,7 +1348,8 @@ export type CountMessageTokensRequestToolsItem =
   | WebSearchTool20260318
   | WebFetchTool20260318
   | ToolSearchToolBM2520251119
-  | ToolSearchToolRegex20251119;
+  | ToolSearchToolRegex20251119
+  | WaitTool20261101;
 /** Definitions of tools that the model may use. If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the tool input generated by the model and then optionally return results back to the model using `tool_result` content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below applies to client tools. For [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), see their individual documentation as each has its own behavior (e.g., the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)). Each tool definition includes: * `name`: Name of the tool. * `description`: Optional, but strongly-recommended description of the tool. * `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input` shape that the model will produce in `tool_use` output content blocks. For example, if you defined `tools` as: ```json [ { "name": "get_stock_price", "description": "Get the current stock price for a given ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker": { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P 500 at today?", the model might produce `tool_use` content blocks in the response like this: ```json [ { "type": "tool_use", "id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": { "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool with `{"ticker": "^GSPC"}` as an input, and return the following back to the model in a subsequent `user` message: ```json [ { "type": "tool_result", "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ] ``` Tools can be used for workflows that include running client-side tools and functions, or more generally whenever you want the model to produce a particular JSON structure of output. See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details. */
 export type CountMessageTokensRequestToolsList = Array<CountMessageTokensRequestToolsItem>;
 export interface CountMessageTokensRequest {
@@ -1404,7 +1439,8 @@ export type CreateMessageRequestToolsItem =
   | WebSearchTool20260318
   | WebFetchTool20260318
   | ToolSearchToolBM2520251119
-  | ToolSearchToolRegex20251119;
+  | ToolSearchToolRegex20251119
+  | WaitTool20261101;
 /** Definitions of tools that the model may use. If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the tool input generated by the model and then optionally return results back to the model using `tool_result` content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below applies to client tools. For [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), see their individual documentation as each has its own behavior (e.g., the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)). Each tool definition includes: * `name`: Name of the tool. * `description`: Optional, but strongly-recommended description of the tool. * `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input` shape that the model will produce in `tool_use` output content blocks. For example, if you defined `tools` as: ```json [ { "name": "get_stock_price", "description": "Get the current stock price for a given ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker": { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P 500 at today?", the model might produce `tool_use` content blocks in the response like this: ```json [ { "type": "tool_use", "id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": { "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool with `{"ticker": "^GSPC"}` as an input, and return the following back to the model in a subsequent `user` message: ```json [ { "type": "tool_result", "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ] ``` Tools can be used for workflows that include running client-side tools and functions, or more generally whenever you want the model to produce a particular JSON structure of output. See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details. */
 export type CreateMessageRequestToolsList = Array<CreateMessageRequestToolsItem>;
 export interface CreateMessageRequest {
@@ -1425,7 +1461,7 @@ export interface CreateMessageRequest {
   diagnostics?: DiagnosticsParam | null | undefined;
   /** Specifies the geographic region for inference processing. If not specified, the workspace's `default_inference_geo` is used. */
   inference_geo?: string | null | undefined;
-  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
+  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
   max_tokens: number;
   /** An object describing metadata about the request. */
   metadata?: Metadata | undefined;
@@ -1879,7 +1915,8 @@ export type CreateMessageParamsToolsItem =
   | WebSearchTool20260318
   | WebFetchTool20260318
   | ToolSearchToolBM2520251119
-  | ToolSearchToolRegex20251119;
+  | ToolSearchToolRegex20251119
+  | WaitTool20261101;
 /** Definitions of tools that the model may use. If you include `tools` in your API request, the model may return `tool_use` content blocks that represent the model's use of those tools. You can then run those tools using the tool input generated by the model and then optionally return results back to the model using `tool_result` content blocks. There are two types of tools: **client tools** and **server tools**. The behavior described below applies to client tools. For [server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), see their individual documentation as each has its own behavior (e.g., the [web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)). Each tool definition includes: * `name`: Name of the tool. * `description`: Optional, but strongly-recommended description of the tool. * `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input` shape that the model will produce in `tool_use` output content blocks. For example, if you defined `tools` as: ```json [ { "name": "get_stock_price", "description": "Get the current stock price for a given ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker": { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P 500 at today?", the model might produce `tool_use` content blocks in the response like this: ```json [ { "type": "tool_use", "id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": { "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool with `{"ticker": "^GSPC"}` as an input, and return the following back to the model in a subsequent `user` message: ```json [ { "type": "tool_result", "tool_use_id": "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "content": "259.75 USD" } ] ``` Tools can be used for workflows that include running client-side tools and functions, or more generally whenever you want the model to produce a particular JSON structure of output. See our [guide](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) for more details. */
 export type CreateMessageParamsToolsList = Array<CreateMessageParamsToolsItem>;
 /** The parameters of a request for the next message in a conversation. See the [Messages API guide](https://platform.claude.com/docs/en/build-with-claude/working-with-messages#basic-request-and-response) to learn more about requests and responses. */
@@ -1895,7 +1932,7 @@ export interface CreateMessageParams {
   diagnostics?: DiagnosticsParam | null | undefined;
   /** Specifies the geographic region for inference processing. If not specified, the workspace's `default_inference_geo` is used. */
   inference_geo?: string | null | undefined;
-  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
+  /** The maximum number of tokens to generate before stopping. Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`. Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache) without generating a response. Different models have different maximum values for this parameter. See [models](https://platform.claude.com/docs/en/about-claude/models/overview) for details. */
   max_tokens: number;
   /** An object describing metadata about the request. */
   metadata?: Metadata | undefined;
@@ -1945,6 +1982,8 @@ export interface DeleteMessageBatchRequest {
 export interface DeleteMessageBatchResponse {
   /** ID of the Message Batch. */
   id: string;
+  /** ID of the Message Batch. */
+  message_batch_id: string;
   /** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
   type: string;
 }
@@ -2207,7 +2246,7 @@ function __c2(j: number): any {
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
           cache_control: S.optional(S.NullOr(__S(48, __c3, 0))),
           messages: __S(50, __c3, 2),
-          model: S.Unknown,
+          model: S.String,
           output_config: S.optional(__S(52, __c3, 4)),
           speed: S.optional(S.NullOr(S.String)),
           system: S.optional(S.Unknown),
@@ -2263,7 +2302,7 @@ function __c4(j: number): any {
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicUserProfileId: S.optional(S.String.pipe(T.Header("anthropic-user-profile-id"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
-          model: S.Unknown,
+          model: S.String,
           messages: __S(50, __c3, 2),
           cache_control: S.optional(S.NullOr(__S(48, __c3, 0))),
           container: S.optional(S.NullOr(S.Unknown)),
@@ -2358,7 +2397,7 @@ function __c4(j: number): any {
           type: S.String,
           role: S.String,
           content: __S(66, __c4, 2),
-          model: S.Unknown,
+          model: S.String,
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
           stop_details: S.NullOr(__S(67, __c4, 3)),
@@ -2394,7 +2433,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          model: S.Unknown,
+          model: S.String,
           messages: __S(50, __c3, 2),
           cache_control: S.optional(S.NullOr(__S(48, __c3, 0))),
           container: S.optional(S.NullOr(S.Unknown)),
@@ -2449,6 +2488,7 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          message_batch_id: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "DeleteMessageBatchResponse" });

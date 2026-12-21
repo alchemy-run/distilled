@@ -8,6 +8,8 @@ import { cloudflarePaginate, ResultInfo } from "../pagination.ts";
 import {
   CloudflareProtocol,
   CloudflarePaginatedProtocol,
+  CloudflarePublicProtocol,
+  type CloudflarePublicOpContext,
   type CloudflareOpError,
   type CloudflareOpContext,
 } from "../protocol.ts";
@@ -93,7 +95,13 @@ export class FiltersRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 17103 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The SQL API rejected a `custom_analytics` alert query. */
 export class InvalidAlertQuery
@@ -105,7 +113,13 @@ export class InvalidAlertQuery
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 17203 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidAlertType
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -116,7 +130,13 @@ export class InvalidAlertType
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 17004 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** A filter key is invalid, missing or out of range for the alert type (e.g. a `custom_analytics` threshold without `alert_trigger_preferences_short_window`, or a window under 1m, which Cloudflare reports without a code). */
 export class InvalidPolicyFilters
@@ -134,7 +154,13 @@ export class InvalidPolicyFilters
         message: { includes: "unable to parse conditions: alert_trigger_preferences" },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidRoute
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -145,7 +171,13 @@ export class InvalidRoute
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 7003 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidSilence
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -156,7 +188,13 @@ export class InvalidSilence
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0, message: { includes: "invalid silence" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class InvalidWebhookId
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -167,7 +205,13 @@ export class InvalidWebhookId
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0, message: { includes: "invalid Webhook ID" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class MechanismRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -178,7 +222,13 @@ export class MechanismRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 17102 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PolicyNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -189,7 +239,13 @@ export class PolicyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0, message: { includes: "Policy not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SilenceAlreadyExists
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -200,7 +256,13 @@ export class SilenceAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 15000 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class SilenceNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -211,7 +273,13 @@ export class SilenceNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0, message: { includes: "silence not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class WebhookNotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -222,7 +290,13 @@ export class WebhookNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 0, message: { includes: "Webhook not found" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class WebhookTestFailed
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -236,33 +310,38 @@ export class WebhookTestFailed
       { code: 0, message: { includes: "Webhook test failed" } },
       { status: 422, message: { includes: "Webhook test request failed" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateDestinationPagerdutyRequest {
   /** The account id */
   accountId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateDestinationPagerdutyResponse {
   /** token in form of UUID */
-  id?: string | null | undefined;
+  id?: Redacted.Redacted<string> | null | undefined;
 }
 export interface CreateDestinationWebhookRequest {
   /** The account id */
   accountId: string;
   /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name: string;
+  /** Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body. */
+  secret?: Redacted.Redacted<string> | undefined;
   /** The POST endpoint to call when dispatching a notification. */
   url: string;
-  /** Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body. */
-  secret?: string | Redacted.Redacted<string> | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreateDestinationWebhookResponse {
   /** UUID */
   id?: string | null | undefined;
 }
-export type PoliciesCreateRequestAlertType =
+/** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
+export type AlertType =
   | "abuse_report_alert"
   | "access_custom_certificate_expiration_type"
   | "advanced_ddos_attack_l4_alert"
@@ -354,221 +433,269 @@ export type PoliciesCreateRequestAlertType =
   | "workers_observability_alert"
   | "workers_observability_real_time_issue"
   | "zone_aop_custom_certificate_expiration_type";
-export interface PoliciesCreateRequestMechanismsEmailItem {
-  /** The email address */
-  id?: string | undefined;
-}
-export type PoliciesCreateRequestMechanismsEmailList =
-  Array<PoliciesCreateRequestMechanismsEmailItem>;
-export interface PoliciesCreateRequestMechanismsPagerdutyItem {
-  /** UUID */
-  id?: string | undefined;
-}
-export type PoliciesCreateRequestMechanismsPagerdutyList =
-  Array<PoliciesCreateRequestMechanismsPagerdutyItem>;
-export type PoliciesCreateRequestMechanismsWebhooksItem =
-  PoliciesCreateRequestMechanismsPagerdutyItem;
-export type PoliciesCreateRequestMechanismsWebhooksList =
-  Array<PoliciesCreateRequestMechanismsPagerdutyItem>;
-export interface PoliciesCreateRequestMechanisms {
-  email?: PoliciesCreateRequestMechanismsEmailList | undefined;
-  pagerduty?: PoliciesCreateRequestMechanismsPagerdutyList | undefined;
-  webhooks?: PoliciesCreateRequestMechanismsWebhooksList | undefined;
-}
-export type PoliciesCreateRequestFiltersActionsList = Array<string>;
-export type PoliciesCreateRequestFiltersAffectedAsnsList = Array<string>;
-export type PoliciesCreateRequestFiltersAffectedComponentsList = Array<string>;
-export type PoliciesCreateRequestFiltersAffectedLocationsList = Array<string>;
-export type PoliciesCreateRequestFiltersAirportCodeList = Array<string>;
-export type PoliciesCreateRequestFiltersAlertTriggerPreferencesList = Array<string>;
-export type PoliciesCreateRequestFiltersCustomAnalyticsList = Array<string>;
-export type PoliciesCreateRequestFiltersAlertTriggerPreferencesValueList = Array<string>;
-export type PoliciesCreateRequestFiltersCheckIdList = Array<string>;
-export type PoliciesCreateRequestFiltersEnabledList = Array<string>;
-export type PoliciesCreateRequestFiltersEnvironmentList = Array<string>;
-export type PoliciesCreateRequestFiltersEventList = Array<string>;
-export type PoliciesCreateRequestFiltersEventSourceList = Array<string>;
-export type PoliciesCreateRequestFiltersEventTypeList = Array<string>;
-export type PoliciesCreateRequestFiltersGroupByList = Array<string>;
-export type PoliciesCreateRequestFiltersHealthCheckIdList = Array<string>;
-export type PoliciesCreateRequestFiltersIncidentImpactItem =
+/** Usage depends on specific alert type */
+export type AaaFiltersActions = Array<string>;
+/** Used for configuring radar_notification */
+export type AaaFiltersAffectedAsns = Array<string>;
+/** Used for configuring incident_alert */
+export type AaaFiltersAffectedComponents = Array<string>;
+/** Used for configuring radar_notification */
+export type AaaFiltersAffectedLocations = Array<string>;
+/** Used for configuring maintenance_event_notification */
+export type AaaFiltersAirportCode = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersAlertTriggerPreferences = Array<string>;
+export type PoliciesListResultItemFiltersCustomAnalyticsList = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersAlertTriggerPreferencesValue = Array<string>;
+/** Used for configuring magic_endpoint_healthcheck_alert. Takes one or more health check IDs, each a UUID. That alert type requires check_id together with alert_trigger_preferences set to slo, a numeric alert_trigger_preferences_value, and selectors set to failures. */
+export type AaaFiltersCheckId = Array<string>;
+/** Used for configuring load_balancing_pool_enablement_alert */
+export type AaaFiltersEnabled = Array<string>;
+/** Used for configuring pages_event_alert */
+export type AaaFiltersEnvironment = Array<string>;
+/** Used for configuring pages_event_alert */
+export type AaaFiltersEvent = Array<string>;
+/** Used for configuring load_balancing_health_alert */
+export type AaaFiltersEventSource = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersEventType = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersGroupBy = Array<string>;
+/** Used for configuring health_check_status_notification */
+export type AaaFiltersHealthCheckId = Array<string>;
+export type AaaFiltersIncidentImpactItem =
   | "INCIDENT_IMPACT_NONE"
   | "INCIDENT_IMPACT_MINOR"
   | "INCIDENT_IMPACT_MAJOR"
   | "INCIDENT_IMPACT_CRITICAL";
-export type PoliciesCreateRequestFiltersIncidentImpactList = Array<
-  PoliciesCreateRequestFiltersIncidentImpactItem | (string & {})
->;
-export type PoliciesCreateRequestFiltersInputIdList = Array<string>;
-export type PoliciesCreateRequestFiltersInsightClassList = Array<string>;
-export type PoliciesCreateRequestFiltersLimitList = Array<string>;
-export type PoliciesCreateRequestFiltersLogoTagList = Array<string>;
-export type PoliciesCreateRequestFiltersMegabitsPerSecondList = Array<string>;
-export type PoliciesCreateRequestFiltersNewHealthList = Array<string>;
-export type PoliciesCreateRequestFiltersNewStatusList = Array<string>;
-export type PoliciesCreateRequestFiltersPacketsPerSecondList = Array<string>;
-export type PoliciesCreateRequestFiltersPoolIdList = Array<string>;
-export type PoliciesCreateRequestFiltersPopNamesList = Array<string>;
-export type PoliciesCreateRequestFiltersProductList = Array<string>;
-export type PoliciesCreateRequestFiltersProjectIdList = Array<string>;
-export type PoliciesCreateRequestFiltersProtocolList = Array<string>;
-export type PoliciesCreateRequestFiltersQueryIdList = Array<string>;
-export type PoliciesCreateRequestFiltersQueryTagList = Array<string>;
-export type PoliciesCreateRequestFiltersRequestsPerSecondList = Array<string>;
-export type PoliciesCreateRequestFiltersSelectorsList = Array<string>;
-export type PoliciesCreateRequestFiltersServicesList = Array<string>;
-export type PoliciesCreateRequestFiltersSloList = Array<string>;
-export type PoliciesCreateRequestFiltersStatusList = Array<string>;
-export type PoliciesCreateRequestFiltersTargetHostnameList = Array<string>;
-export type PoliciesCreateRequestFiltersTargetIpList = Array<string>;
-export type PoliciesCreateRequestFiltersTargetZoneNameList = Array<string>;
-export type PoliciesCreateRequestFiltersTokenIdList = Array<string>;
-export type PoliciesCreateRequestFiltersTotalSpendDollarsList = Array<string>;
-export type PoliciesCreateRequestFiltersTrafficExclusionsItem = "security_events";
-export type PoliciesCreateRequestFiltersTrafficExclusionsList = Array<
-  PoliciesCreateRequestFiltersTrafficExclusionsItem | (string & {})
->;
-export type PoliciesCreateRequestFiltersTunnelIdList = Array<string>;
-export type PoliciesCreateRequestFiltersTunnelNameList = Array<string>;
-export type PoliciesCreateRequestFiltersTypeList = Array<string>;
-export type PoliciesCreateRequestFiltersWhereList = Array<string>;
-export type PoliciesCreateRequestFiltersZonesList = Array<string>;
-export interface PoliciesCreateRequestFilters {
+/** Used for configuring incident_alert */
+export type AaaFiltersIncidentImpact = Array<AaaFiltersIncidentImpactItem | (string & {})>;
+/** Used for configuring stream_live_notifications */
+export type AaaFiltersInputId = Array<string>;
+/** Used for configuring security_insights_alert */
+export type AaaFiltersInsightClass = Array<string>;
+/** Used for configuring billing_usage_alert */
+export type AaaFiltersLimit = Array<string>;
+/** Used for configuring logo_match_alert */
+export type AaaFiltersLogoTag = Array<string>;
+/** Used for configuring advanced_ddos_attack_l4_alert */
+export type AaaFiltersMegabitsPerSecond = Array<string>;
+/** Used for configuring load_balancing_health_alert */
+export type AaaFiltersNewHealth = Array<string>;
+/** Used for configuring tunnel_health_event */
+export type AaaFiltersNewStatus = Array<string>;
+/** Used for configuring advanced_ddos_attack_l4_alert */
+export type AaaFiltersPacketsPerSecond = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersPoolId = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersPopNames = Array<string>;
+/** Used for configuring billing_usage_alert */
+export type AaaFiltersProduct = Array<string>;
+/** Used for configuring pages_event_alert */
+export type AaaFiltersProjectId = Array<string>;
+/** Used for configuring advanced_ddos_attack_l4_alert */
+export type AaaFiltersProtocol = Array<string>;
+/** Used for configuring stakeout_saved_query_daily_digest_alert and stakeout_saved_query_immediate_alert, which require it. Takes exactly one value, the saved query ID. */
+export type AaaFiltersQueryId = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersQueryTag = Array<string>;
+/** Used for configuring advanced_ddos_attack_l7_alert */
+export type AaaFiltersRequestsPerSecond = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersSelectors = Array<string>;
+/** Used for configuring clickhouse_alert_fw_ent_anomaly */
+export type AaaFiltersServices = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersSlo = Array<string>;
+/** Used for configuring health_check_status_notification */
+export type AaaFiltersStatus = Array<string>;
+/** Used for configuring advanced_ddos_attack_l7_alert */
+export type AaaFiltersTargetHostname = Array<string>;
+/** Used for configuring advanced_ddos_attack_l4_alert */
+export type AaaFiltersTargetIp = Array<string>;
+/** Used for configuring advanced_ddos_attack_l7_alert */
+export type AaaFiltersTargetZoneName = Array<string>;
+/** Access service token IDs to include for expiring_service_token_alert. Omit this property to include all current and future service tokens. */
+export type AaaFiltersTokenId = Array<string>;
+/** Used for configuring billing_budget_alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero. */
+export type AaaFiltersTotalSpendDollars = Array<string>;
+export type AaaFiltersTrafficExclusion = "security_events";
+/** Used for configuring traffic_anomalies_alert */
+export type AaaFiltersTrafficExclusions = Array<AaaFiltersTrafficExclusion | (string & {})>;
+/** Used for configuring tunnel_health_event */
+export type AaaFiltersTunnelId = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersTunnelName = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersType = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersWhere = Array<string>;
+/** Usage depends on specific alert type */
+export type AaaFiltersZones = Array<string>;
+/** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. */
+export interface AaaFilters {
   /** Usage depends on specific alert type */
-  actions?: PoliciesCreateRequestFiltersActionsList | undefined;
+  actions?: AaaFiltersActions | null | undefined;
   /** Used for configuring radar_notification */
-  affectedAsns?: PoliciesCreateRequestFiltersAffectedAsnsList | undefined;
+  affectedAsns?: AaaFiltersAffectedAsns | null | undefined;
   /** Used for configuring incident_alert */
-  affectedComponents?: PoliciesCreateRequestFiltersAffectedComponentsList | undefined;
+  affectedComponents?: AaaFiltersAffectedComponents | null | undefined;
   /** Used for configuring radar_notification */
-  affectedLocations?: PoliciesCreateRequestFiltersAffectedLocationsList | undefined;
+  affectedLocations?: AaaFiltersAffectedLocations | null | undefined;
   /** Used for configuring maintenance_event_notification */
-  airportCode?: PoliciesCreateRequestFiltersAirportCodeList | undefined;
+  airportCode?: AaaFiltersAirportCode | null | undefined;
   /** Usage depends on specific alert type */
-  alertTriggerPreferences?: PoliciesCreateRequestFiltersAlertTriggerPreferencesList | undefined;
+  alertTriggerPreferences?: AaaFiltersAlertTriggerPreferences | null | undefined;
   /** Long evaluation window for a `custom_analytics` alert (e.g. `1h`). */
-  alertTriggerPreferencesLongWindow?: PoliciesCreateRequestFiltersCustomAnalyticsList | undefined;
+  alertTriggerPreferencesLongWindow?:
+    | PoliciesListResultItemFiltersCustomAnalyticsList
+    | null
+    | undefined;
   /** Minimum value below which a `custom_analytics` anomaly or SLO trigger does not fire. */
   alertTriggerPreferencesMinimumThreshold?:
-    | PoliciesCreateRequestFiltersCustomAnalyticsList
+    | PoliciesListResultItemFiltersCustomAnalyticsList
+    | null
     | undefined;
   /** Comparison operator for a `threshold` trigger on a `custom_analytics` alert: one of `<`, `>`, `<=`, `>=`, `==`, `!=`. */
-  alertTriggerPreferencesOperator?: PoliciesCreateRequestFiltersCustomAnalyticsList | undefined;
-  /** Short evaluation window for a `custom_analytics` alert (e.g. `5m`). */
-  alertTriggerPreferencesShortWindow?: PoliciesCreateRequestFiltersCustomAnalyticsList | undefined;
-  /** Usage depends on specific alert type */
-  alertTriggerPreferencesValue?:
-    | PoliciesCreateRequestFiltersAlertTriggerPreferencesValueList
+  alertTriggerPreferencesOperator?:
+    | PoliciesListResultItemFiltersCustomAnalyticsList
+    | null
     | undefined;
+  /** Short evaluation window for a `custom_analytics` alert (e.g. `5m`). */
+  alertTriggerPreferencesShortWindow?:
+    | PoliciesListResultItemFiltersCustomAnalyticsList
+    | null
+    | undefined;
+  /** Usage depends on specific alert type */
+  alertTriggerPreferencesValue?: AaaFiltersAlertTriggerPreferencesValue | null | undefined;
   /** Used for configuring magic_endpoint_healthcheck_alert. Takes one or more health check IDs, each a UUID. That alert type requires check_id together with alert_trigger_preferences set to slo, a numeric alert_trigger_preferences_value, and selectors set to failures. */
-  checkId?: PoliciesCreateRequestFiltersCheckIdList | undefined;
+  checkId?: AaaFiltersCheckId | null | undefined;
   /** Used for configuring load_balancing_pool_enablement_alert */
-  enabled?: PoliciesCreateRequestFiltersEnabledList | undefined;
+  enabled?: AaaFiltersEnabled | null | undefined;
   /** Used for configuring pages_event_alert */
-  environment?: PoliciesCreateRequestFiltersEnvironmentList | undefined;
+  environment?: AaaFiltersEnvironment | null | undefined;
   /** Used for configuring pages_event_alert */
-  event?: PoliciesCreateRequestFiltersEventList | undefined;
+  event?: AaaFiltersEvent | null | undefined;
   /** Used for configuring load_balancing_health_alert */
-  eventSource?: PoliciesCreateRequestFiltersEventSourceList | undefined;
+  eventSource?: AaaFiltersEventSource | null | undefined;
   /** Usage depends on specific alert type */
-  eventType?: PoliciesCreateRequestFiltersEventTypeList | undefined;
+  eventType?: AaaFiltersEventType | null | undefined;
   /** How often a `custom_analytics` alert evaluates its query (e.g. `5m`). */
-  executionInterval?: PoliciesCreateRequestFiltersCustomAnalyticsList | undefined;
+  executionInterval?: PoliciesListResultItemFiltersCustomAnalyticsList | null | undefined;
   /** Usage depends on specific alert type */
-  groupBy?: PoliciesCreateRequestFiltersGroupByList | undefined;
+  groupBy?: AaaFiltersGroupBy | null | undefined;
   /** Used for configuring health_check_status_notification */
-  healthCheckId?: PoliciesCreateRequestFiltersHealthCheckIdList | undefined;
+  healthCheckId?: AaaFiltersHealthCheckId | null | undefined;
   /** Used for configuring incident_alert */
-  incidentImpact?: PoliciesCreateRequestFiltersIncidentImpactList | undefined;
+  incidentImpact?: AaaFiltersIncidentImpact | null | undefined;
   /** Used for configuring stream_live_notifications */
-  inputId?: PoliciesCreateRequestFiltersInputIdList | undefined;
+  inputId?: AaaFiltersInputId | null | undefined;
   /** Used for configuring security_insights_alert */
-  insightClass?: PoliciesCreateRequestFiltersInsightClassList | undefined;
+  insightClass?: AaaFiltersInsightClass | null | undefined;
   /** Used for configuring billing_usage_alert */
-  limit?: PoliciesCreateRequestFiltersLimitList | undefined;
+  limit?: AaaFiltersLimit | null | undefined;
   /** Used for configuring logo_match_alert */
-  logoTag?: PoliciesCreateRequestFiltersLogoTagList | undefined;
+  logoTag?: AaaFiltersLogoTag | null | undefined;
   /** Used for configuring advanced_ddos_attack_l4_alert */
-  megabitsPerSecond?: PoliciesCreateRequestFiltersMegabitsPerSecondList | undefined;
+  megabitsPerSecond?: AaaFiltersMegabitsPerSecond | null | undefined;
   /** Used for configuring load_balancing_health_alert */
-  newHealth?: PoliciesCreateRequestFiltersNewHealthList | undefined;
+  newHealth?: AaaFiltersNewHealth | null | undefined;
   /** Used for configuring tunnel_health_event */
-  newStatus?: PoliciesCreateRequestFiltersNewStatusList | undefined;
+  newStatus?: AaaFiltersNewStatus | null | undefined;
   /** Used for configuring advanced_ddos_attack_l4_alert */
-  packetsPerSecond?: PoliciesCreateRequestFiltersPacketsPerSecondList | undefined;
+  packetsPerSecond?: AaaFiltersPacketsPerSecond | null | undefined;
   /** Usage depends on specific alert type */
-  poolId?: PoliciesCreateRequestFiltersPoolIdList | undefined;
+  poolId?: AaaFiltersPoolId | null | undefined;
   /** Usage depends on specific alert type */
-  popNames?: PoliciesCreateRequestFiltersPopNamesList | undefined;
+  popNames?: AaaFiltersPopNames | null | undefined;
   /** Used for configuring billing_usage_alert */
-  product?: PoliciesCreateRequestFiltersProductList | undefined;
+  product?: AaaFiltersProduct | null | undefined;
   /** Used for configuring pages_event_alert */
-  projectId?: PoliciesCreateRequestFiltersProjectIdList | undefined;
+  projectId?: AaaFiltersProjectId | null | undefined;
   /** Used for configuring advanced_ddos_attack_l4_alert */
-  protocol?: PoliciesCreateRequestFiltersProtocolList | undefined;
+  protocol?: AaaFiltersProtocol | null | undefined;
   /** Used for configuring stakeout_saved_query_daily_digest_alert and stakeout_saved_query_immediate_alert, which require it. Takes exactly one value, the saved query ID. */
-  queryId?: PoliciesCreateRequestFiltersQueryIdList | undefined;
+  queryId?: AaaFiltersQueryId | null | undefined;
   /** Usage depends on specific alert type */
-  queryTag?: PoliciesCreateRequestFiltersQueryTagList | undefined;
+  queryTag?: AaaFiltersQueryTag | null | undefined;
   /** Used for configuring advanced_ddos_attack_l7_alert */
-  requestsPerSecond?: PoliciesCreateRequestFiltersRequestsPerSecondList | undefined;
+  requestsPerSecond?: AaaFiltersRequestsPerSecond | null | undefined;
   /** Usage depends on specific alert type */
-  selectors?: PoliciesCreateRequestFiltersSelectorsList | undefined;
+  selectors?: AaaFiltersSelectors | null | undefined;
   /** Used for configuring clickhouse_alert_fw_ent_anomaly */
-  services?: PoliciesCreateRequestFiltersServicesList | undefined;
+  services?: AaaFiltersServices | null | undefined;
   /** Usage depends on specific alert type */
-  slo?: PoliciesCreateRequestFiltersSloList | undefined;
+  slo?: AaaFiltersSlo | null | undefined;
   /** Data source of a `custom_analytics` alert: `sql_api` (the condition in `selectors` is a SQL API query) or `workers_analytics_engine`. */
-  source?: PoliciesCreateRequestFiltersCustomAnalyticsList | undefined;
+  source?: PoliciesListResultItemFiltersCustomAnalyticsList | null | undefined;
   /** Used for configuring health_check_status_notification */
-  status?: PoliciesCreateRequestFiltersStatusList | undefined;
+  status?: AaaFiltersStatus | null | undefined;
   /** Used for configuring advanced_ddos_attack_l7_alert */
-  targetHostname?: PoliciesCreateRequestFiltersTargetHostnameList | undefined;
+  targetHostname?: AaaFiltersTargetHostname | null | undefined;
   /** Used for configuring advanced_ddos_attack_l4_alert */
-  targetIp?: PoliciesCreateRequestFiltersTargetIpList | undefined;
+  targetIp?: AaaFiltersTargetIp | null | undefined;
   /** Used for configuring advanced_ddos_attack_l7_alert */
-  targetZoneName?: PoliciesCreateRequestFiltersTargetZoneNameList | undefined;
+  targetZoneName?: AaaFiltersTargetZoneName | null | undefined;
   /** Access service token IDs to include for expiring_service_token_alert. Omit this property to include all current and future service tokens. */
-  tokenId?: PoliciesCreateRequestFiltersTokenIdList | undefined;
+  tokenId?: AaaFiltersTokenId | null | undefined;
   /** Used for configuring billing_budget_alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero. */
-  totalSpendDollars?: PoliciesCreateRequestFiltersTotalSpendDollarsList | undefined;
+  totalSpendDollars?: AaaFiltersTotalSpendDollars | null | undefined;
   /** Used for configuring traffic_anomalies_alert */
-  trafficExclusions?: PoliciesCreateRequestFiltersTrafficExclusionsList | undefined;
+  trafficExclusions?: AaaFiltersTrafficExclusions | null | undefined;
   /** Used for configuring tunnel_health_event */
-  tunnelId?: PoliciesCreateRequestFiltersTunnelIdList | undefined;
+  tunnelId?: AaaFiltersTunnelId | null | undefined;
   /** Usage depends on specific alert type */
-  tunnelName?: PoliciesCreateRequestFiltersTunnelNameList | undefined;
+  tunnelName?: AaaFiltersTunnelName | null | undefined;
   /** Usage depends on specific alert type */
-  type?: PoliciesCreateRequestFiltersTypeList | undefined;
+  type?: AaaFiltersType | null | undefined;
   /** Usage depends on specific alert type */
-  where?: PoliciesCreateRequestFiltersWhereList | undefined;
+  where?: AaaFiltersWhere | null | undefined;
   /** Usage depends on specific alert type */
-  zones?: PoliciesCreateRequestFiltersZonesList | undefined;
+  zones?: AaaFiltersZones | null | undefined;
+}
+export interface AaaMechanismsEmailItem {
+  /** The email address */
+  id?: string | null | undefined;
+}
+export type AaaMechanismsEmail = Array<AaaMechanismsEmailItem>;
+export interface AaaMechanismsPagerdutyItem {
+  /** UUID */
+  id?: string | null | undefined;
+}
+export type AaaMechanismsPagerduty = Array<AaaMechanismsPagerdutyItem>;
+export type AaaMechanismsWebhook = AaaMechanismsPagerdutyItem;
+export type AaaMechanismsWebhooks = Array<AaaMechanismsPagerdutyItem>;
+/** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
+export interface AaaMechanisms {
+  email?: AaaMechanismsEmail | null | undefined;
+  pagerduty?: AaaMechanismsPagerduty | null | undefined;
+  webhooks?: AaaMechanismsWebhooks | null | undefined;
 }
 export interface CreatePolicyRequest {
   /** The account id */
   accountId: string;
-  /** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
-  alertType: PoliciesCreateRequestAlertType | (string & {});
-  /** Whether or not the Notification policy is enabled. */
-  enabled: boolean;
-  /** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
-  mechanisms: PoliciesCreateRequestMechanisms;
-  /** Name of the policy. */
-  name: string;
   /** Optional specification of how often to re-alert from the same incident, not support on all alert types. */
   alertInterval?: string | undefined;
+  /** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
+  alertType: AlertType | (string & {});
   /** Optional description for the Notification policy. */
   description?: string | undefined;
+  /** Whether or not the Notification policy is enabled. */
+  enabled: boolean;
   /** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. */
-  filters?: PoliciesCreateRequestFilters | undefined;
+  filters?: AaaFilters | undefined;
+  /** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
+  mechanisms: AaaMechanisms;
+  /** Name of the policy. */
+  name: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface CreatePolicyResponse {
   /** UUID */
   id?: string | null | undefined;
 }
-export interface SilencesCreateRequestBodyItem {
+export interface SilenceCreateRequest {
   /** When the silence ends. */
   endTime?: string | undefined;
   /** The unique identifier of a notification policy */
@@ -576,71 +703,94 @@ export interface SilencesCreateRequestBodyItem {
   /** When the silence starts. */
   startTime?: string | undefined;
 }
-export type SilencesCreateRequestBodyList = Array<SilencesCreateRequestBodyItem>;
+export type CreateSilenceRequestBody = Array<SilenceCreateRequest>;
 export interface CreateSilenceRequest {
   /** The account id */
   accountId: string;
-  body: SilencesCreateRequestBodyList;
+  body: CreateSilenceRequestBody;
 }
-export interface CreateSilenceResponse {}
+export interface AaaMessage {
+  code?: number | null | undefined;
+  message: string;
+}
+export type AaaMessages = Array<AaaMessage>;
+export interface DeleteDestinationPagerdutyResponse {
+  errors: AaaMessages;
+  messages: AaaMessages;
+  /** Whether the API call was successful */
+  success: boolean;
+}
 export interface DeleteDestinationPagerdutyRequest {
   /** The account id */
   accountId: string;
 }
-export interface DeleteDestinationPagerdutyResponse {}
 export interface DeleteDestinationWebhookRequest {
   /** The account id */
   accountId: string;
   /** The unique identifier of a webhook */
   webhookId: string;
 }
-export interface DeleteDestinationWebhookResponse {}
 export interface DeletePolicyRequest {
   /** The account id */
   accountId: string;
   /** The unique identifier of a notification policy */
   policyId: string;
 }
-export interface DeletePolicyResponse {}
+export interface AaaResultInfo {
+  /** Total number of results for the requested service */
+  count?: number | null | undefined;
+  /** Current page within paginated list of results */
+  page?: number | null | undefined;
+  /** Number of results per page of results */
+  perPage?: number | null | undefined;
+  /** Total results available without any search parameters */
+  totalCount?: number | null | undefined;
+}
+export interface DeletePolicyResponse {
+  errors: AaaMessages;
+  messages: AaaMessages;
+  /** Whether the API call was successful */
+  success: boolean;
+  resultInfo?: AaaResultInfo | null | undefined;
+}
 export interface DeleteSilenceRequest {
   /** The account id */
   accountId: string;
   /** Silence ID */
   silenceId: string;
 }
-export interface DeleteSilenceResponse {}
 export interface GetDestinationEligibleRequest {
   /** The account id */
   accountId: string;
 }
-export type DestinationsEligibleGetResultValueItemType = "email" | "pagerduty" | "webhook";
-export interface DestinationsEligibleGetResultValueItem {
+/** Determines type of delivery mechanism. */
+export type SchemasType = "email" | "pagerduty" | "webhook";
+export interface AaaEligibility {
   /** Determines whether or not the account is eligible for the delivery mechanism. */
   eligible?: boolean | null | undefined;
   /** Beta flag. Users can create a policy with a mechanism that is not ready, but we cannot guarantee successful delivery of notifications. */
   ready?: boolean | null | undefined;
   /** Determines type of delivery mechanism. */
-  type?: DestinationsEligibleGetResultValueItemType | null | undefined;
+  type?: SchemasType | null | undefined;
 }
-export type DestinationsEligibleGetResultValueList = Array<DestinationsEligibleGetResultValueItem>;
-export type DestinationsEligibleGetResultMap = {
-  [key: string]: DestinationsEligibleGetResultValueList | undefined;
+export type GetDestinationEligibleResponseResultValue = Array<AaaEligibility>;
+export type GetDestinationEligibleResponseResult = {
+  [key: string]: GetDestinationEligibleResponseResultValue | undefined;
 };
-export type GetDestinationEligibleResponse = DestinationsEligibleGetResultMap;
+export type GetDestinationEligibleResponse = GetDestinationEligibleResponseResult;
 export interface GetDestinationPagerdutyRequest {
   /** The account id */
   accountId: string;
 }
-export interface DestinationsPagerdutyGetResultItem {
+export interface AaaPagerduty {
   /** UUID */
   id?: string | null | undefined;
   /** The name of the pagerduty service. */
   name?: string | null | undefined;
 }
-export type DestinationsPagerdutyGetResultList = Array<DestinationsPagerdutyGetResultItem>;
+export type GetDestinationPagerdutyResponseResult = Array<AaaPagerduty>;
 export interface GetDestinationPagerdutyResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: DestinationsPagerdutyGetResultList;
+  result: GetDestinationPagerdutyResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -650,7 +800,8 @@ export interface GetDestinationWebhookRequest {
   /** The unique identifier of a webhook */
   webhookId: string;
 }
-export type DestinationsWebhooksGetResponseType =
+/** Type of webhook endpoint. */
+export type ComponentsSchemasType =
   | "datadog"
   | "discord"
   | "feishu"
@@ -659,22 +810,19 @@ export type DestinationsWebhooksGetResponseType =
   | "opsgenie"
   | "slack"
   | "splunk";
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetDestinationWebhookResponse {
-  /** The unique identifier of a webhook */
-  id?: string | null | undefined;
   /** Timestamp of when the webhook destination was created. */
   createdAt?: string | null | undefined;
+  /** The unique identifier of a webhook */
+  id?: string | null | undefined;
   /** Timestamp of the last time an attempt to dispatch a notification to this webhook failed. */
   lastFailure?: string | null | undefined;
   /** Timestamp of the last time Cloudflare was able to successfully dispatch a notification using this webhook. */
   lastSuccess?: string | null | undefined;
   /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name?: string | null | undefined;
-  /** Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
   /** Type of webhook endpoint. */
-  type?: DestinationsWebhooksGetResponseType | null | undefined;
+  type?: ComponentsSchemasType | null | undefined;
   /** The POST endpoint to call when dispatching a notification. */
   url?: string | null | undefined;
 }
@@ -684,319 +832,43 @@ export interface GetPolicyRequest {
   /** The unique identifier of a notification policy */
   policyId: string;
 }
-export type PoliciesGetResponseAlertType =
-  | "abuse_report_alert"
-  | "access_custom_certificate_expiration_type"
-  | "advanced_ddos_attack_l4_alert"
-  | "advanced_ddos_attack_l7_alert"
-  | "advanced_http_alert_error"
-  | "attack_lifecycle"
-  | "bgp_advertisement_change"
-  | "bgp_hijack_notification"
-  | "billing_budget_alert"
-  | "billing_usage_alert"
-  | "block_notification_block_removed"
-  | "block_notification_new_block"
-  | "block_notification_review_rejected"
-  | "bot_traffic_basic_alert"
-  | "brand_protection_alert"
-  | "brand_protection_digest"
-  | "casb_weekly_digest"
-  | "clickhouse_alert_fw_anomaly"
-  | "clickhouse_alert_fw_ent_anomaly"
-  | "closed_port_scan_alert"
-  | "cloudforce_one_request_notification"
-  | "cmd_managed_defense_notification"
-  | "cni_maintenance_notification"
-  | "containers_security_alert"
-  | "custom_analytics"
-  | "custom_bot_detection_alert"
-  | "custom_ssl_certificate_event_type"
-  | "dedicated_ssl_certificate_event_type"
-  | "device_connectivity_anomaly_alert"
-  | "dex_device_connectivity_alert"
-  | "dex_synthetic_test_availability_alert"
-  | "dex_synthetic_test_latency_alert"
-  | "dos_attack_l4"
-  | "dos_attack_l7"
-  | "executive_communications"
-  | "expiring_service_token_alert"
-  | "failing_logpush_job_disabled_alert"
-  | "fbm_auto_advertisement"
-  | "fbm_dosd_attack"
-  | "fbm_volumetric_attack"
-  | "health_check_status_notification"
-  | "hostname_aop_custom_certificate_expiration_type"
-  | "http_alert_edge_error"
-  | "http_alert_origin_error"
-  | "image_notification"
-  | "image_resizing_notification"
-  | "incident_alert"
-  | "leaked_service_token_alert"
-  | "load_balancing_health_alert"
-  | "load_balancing_pool_enablement_alert"
-  | "log_explorer_ingest_rate_limit"
-  | "log_explorer_scheduled_query_results_alert"
-  | "logo_match_alert"
-  | "magic_endpoint_healthcheck_alert"
-  | "magic_tunnel_health_check_event"
-  | "magic_wan_tunnel_health"
-  | "maintenance_event_notification"
-  | "mtls_certificate_store_certificate_expiration_type"
-  | "open_port_scan_alert"
-  | "pages_event_alert"
-  | "radar_notification"
-  | "real_origin_monitoring"
-  | "scriptmonitor_alert_new_code_change_detections"
-  | "scriptmonitor_alert_new_hosts"
-  | "scriptmonitor_alert_new_malicious_hosts"
-  | "scriptmonitor_alert_new_malicious_scripts"
-  | "scriptmonitor_alert_new_malicious_url"
-  | "scriptmonitor_alert_new_max_length_resource_url"
-  | "scriptmonitor_alert_new_resources"
-  | "secondary_dns_all_primaries_failing"
-  | "secondary_dns_primaries_failing"
-  | "secondary_dns_warning"
-  | "secondary_dns_zone_successfully_updated"
-  | "secondary_dns_zone_validation_warning"
-  | "security_insights_alert"
-  | "sentinel_alert"
-  | "stakeout_credential_leak_alert"
-  | "stakeout_saved_query_daily_digest_alert"
-  | "stakeout_saved_query_immediate_alert"
-  | "stream_live_notifications"
-  | "synthetic_test_latency_alert"
-  | "synthetic_test_low_availability_alert"
-  | "traffic_anomalies_alert"
-  | "tunnel_health_event"
-  | "tunnel_update_event"
-  | "universal_ssl_event_type"
-  | "web_analytics_metrics_update"
-  | "workers_for_platforms_security_alert"
-  | "workers_observability_alert"
-  | "workers_observability_real_time_issue"
-  | "zone_aop_custom_certificate_expiration_type";
-export type PoliciesGetResponseFiltersActionsList = Array<string>;
-export type PoliciesGetResponseFiltersAffectedAsnsList = Array<string>;
-export type PoliciesGetResponseFiltersAffectedComponentsList = Array<string>;
-export type PoliciesGetResponseFiltersAffectedLocationsList = Array<string>;
-export type PoliciesGetResponseFiltersAirportCodeList = Array<string>;
-export type PoliciesGetResponseFiltersAlertTriggerPreferencesList = Array<string>;
-export type PoliciesGetResponseFiltersCustomAnalyticsList = Array<string>;
-export type PoliciesGetResponseFiltersAlertTriggerPreferencesValueList = Array<string>;
-export type PoliciesGetResponseFiltersCheckIdList = Array<string>;
-export type PoliciesGetResponseFiltersEnabledList = Array<string>;
-export type PoliciesGetResponseFiltersEnvironmentList = Array<string>;
-export type PoliciesGetResponseFiltersEventList = Array<string>;
-export type PoliciesGetResponseFiltersEventSourceList = Array<string>;
-export type PoliciesGetResponseFiltersEventTypeList = Array<string>;
-export type PoliciesGetResponseFiltersGroupByList = Array<string>;
-export type PoliciesGetResponseFiltersHealthCheckIdList = Array<string>;
-export type PoliciesGetResponseFiltersIncidentImpactItem =
-  | "INCIDENT_IMPACT_NONE"
-  | "INCIDENT_IMPACT_MINOR"
-  | "INCIDENT_IMPACT_MAJOR"
-  | "INCIDENT_IMPACT_CRITICAL";
-export type PoliciesGetResponseFiltersIncidentImpactList =
-  Array<PoliciesGetResponseFiltersIncidentImpactItem>;
-export type PoliciesGetResponseFiltersInputIdList = Array<string>;
-export type PoliciesGetResponseFiltersInsightClassList = Array<string>;
-export type PoliciesGetResponseFiltersLimitList = Array<string>;
-export type PoliciesGetResponseFiltersLogoTagList = Array<string>;
-export type PoliciesGetResponseFiltersMegabitsPerSecondList = Array<string>;
-export type PoliciesGetResponseFiltersNewHealthList = Array<string>;
-export type PoliciesGetResponseFiltersNewStatusList = Array<string>;
-export type PoliciesGetResponseFiltersPacketsPerSecondList = Array<string>;
-export type PoliciesGetResponseFiltersPoolIdList = Array<string>;
-export type PoliciesGetResponseFiltersPopNamesList = Array<string>;
-export type PoliciesGetResponseFiltersProductList = Array<string>;
-export type PoliciesGetResponseFiltersProjectIdList = Array<string>;
-export type PoliciesGetResponseFiltersProtocolList = Array<string>;
-export type PoliciesGetResponseFiltersQueryIdList = Array<string>;
-export type PoliciesGetResponseFiltersQueryTagList = Array<string>;
-export type PoliciesGetResponseFiltersRequestsPerSecondList = Array<string>;
-export type PoliciesGetResponseFiltersSelectorsList = Array<string>;
-export type PoliciesGetResponseFiltersServicesList = Array<string>;
-export type PoliciesGetResponseFiltersSloList = Array<string>;
-export type PoliciesGetResponseFiltersStatusList = Array<string>;
-export type PoliciesGetResponseFiltersTargetHostnameList = Array<string>;
-export type PoliciesGetResponseFiltersTargetIpList = Array<string>;
-export type PoliciesGetResponseFiltersTargetZoneNameList = Array<string>;
-export type PoliciesGetResponseFiltersTokenIdList = Array<string>;
-export type PoliciesGetResponseFiltersTotalSpendDollarsList = Array<string>;
-export type PoliciesGetResponseFiltersTrafficExclusionsItem = "security_events";
-export type PoliciesGetResponseFiltersTrafficExclusionsList =
-  Array<PoliciesGetResponseFiltersTrafficExclusionsItem>;
-export type PoliciesGetResponseFiltersTunnelIdList = Array<string>;
-export type PoliciesGetResponseFiltersTunnelNameList = Array<string>;
-export type PoliciesGetResponseFiltersTypeList = Array<string>;
-export type PoliciesGetResponseFiltersWhereList = Array<string>;
-export type PoliciesGetResponseFiltersZonesList = Array<string>;
-export interface PoliciesGetResponseFilters {
-  /** Usage depends on specific alert type */
-  actions?: PoliciesGetResponseFiltersActionsList | null | undefined;
-  /** Used for configuring radar_notification */
-  affectedAsns?: PoliciesGetResponseFiltersAffectedAsnsList | null | undefined;
-  /** Used for configuring incident_alert */
-  affectedComponents?: PoliciesGetResponseFiltersAffectedComponentsList | null | undefined;
-  /** Used for configuring radar_notification */
-  affectedLocations?: PoliciesGetResponseFiltersAffectedLocationsList | null | undefined;
-  /** Used for configuring maintenance_event_notification */
-  airportCode?: PoliciesGetResponseFiltersAirportCodeList | null | undefined;
-  /** Usage depends on specific alert type */
-  alertTriggerPreferences?:
-    | PoliciesGetResponseFiltersAlertTriggerPreferencesList
-    | null
-    | undefined;
-  /** Long evaluation window for a `custom_analytics` alert (e.g. `1h`). */
-  alertTriggerPreferencesLongWindow?:
-    | PoliciesGetResponseFiltersCustomAnalyticsList
-    | null
-    | undefined;
-  /** Minimum value below which a `custom_analytics` anomaly or SLO trigger does not fire. */
-  alertTriggerPreferencesMinimumThreshold?:
-    | PoliciesGetResponseFiltersCustomAnalyticsList
-    | null
-    | undefined;
-  /** Comparison operator for a `threshold` trigger on a `custom_analytics` alert: one of `<`, `>`, `<=`, `>=`, `==`, `!=`. */
-  alertTriggerPreferencesOperator?:
-    | PoliciesGetResponseFiltersCustomAnalyticsList
-    | null
-    | undefined;
-  /** Short evaluation window for a `custom_analytics` alert (e.g. `5m`). */
-  alertTriggerPreferencesShortWindow?:
-    | PoliciesGetResponseFiltersCustomAnalyticsList
-    | null
-    | undefined;
-  /** Usage depends on specific alert type */
-  alertTriggerPreferencesValue?:
-    | PoliciesGetResponseFiltersAlertTriggerPreferencesValueList
-    | null
-    | undefined;
-  /** Used for configuring magic_endpoint_healthcheck_alert. Takes one or more health check IDs, each a UUID. That alert type requires check_id together with alert_trigger_preferences set to slo, a numeric alert_trigger_preferences_value, and selectors set to failures. */
-  checkId?: PoliciesGetResponseFiltersCheckIdList | null | undefined;
-  /** Used for configuring load_balancing_pool_enablement_alert */
-  enabled?: PoliciesGetResponseFiltersEnabledList | null | undefined;
-  /** Used for configuring pages_event_alert */
-  environment?: PoliciesGetResponseFiltersEnvironmentList | null | undefined;
-  /** Used for configuring pages_event_alert */
-  event?: PoliciesGetResponseFiltersEventList | null | undefined;
-  /** Used for configuring load_balancing_health_alert */
-  eventSource?: PoliciesGetResponseFiltersEventSourceList | null | undefined;
-  /** Usage depends on specific alert type */
-  eventType?: PoliciesGetResponseFiltersEventTypeList | null | undefined;
-  /** How often a `custom_analytics` alert evaluates its query (e.g. `5m`). */
-  executionInterval?: PoliciesGetResponseFiltersCustomAnalyticsList | null | undefined;
-  /** Usage depends on specific alert type */
-  groupBy?: PoliciesGetResponseFiltersGroupByList | null | undefined;
-  /** Used for configuring health_check_status_notification */
-  healthCheckId?: PoliciesGetResponseFiltersHealthCheckIdList | null | undefined;
-  /** Used for configuring incident_alert */
-  incidentImpact?: PoliciesGetResponseFiltersIncidentImpactList | null | undefined;
-  /** Used for configuring stream_live_notifications */
-  inputId?: PoliciesGetResponseFiltersInputIdList | null | undefined;
-  /** Used for configuring security_insights_alert */
-  insightClass?: PoliciesGetResponseFiltersInsightClassList | null | undefined;
-  /** Used for configuring billing_usage_alert */
-  limit?: PoliciesGetResponseFiltersLimitList | null | undefined;
-  /** Used for configuring logo_match_alert */
-  logoTag?: PoliciesGetResponseFiltersLogoTagList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  megabitsPerSecond?: PoliciesGetResponseFiltersMegabitsPerSecondList | null | undefined;
-  /** Used for configuring load_balancing_health_alert */
-  newHealth?: PoliciesGetResponseFiltersNewHealthList | null | undefined;
-  /** Used for configuring tunnel_health_event */
-  newStatus?: PoliciesGetResponseFiltersNewStatusList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  packetsPerSecond?: PoliciesGetResponseFiltersPacketsPerSecondList | null | undefined;
-  /** Usage depends on specific alert type */
-  poolId?: PoliciesGetResponseFiltersPoolIdList | null | undefined;
-  /** Usage depends on specific alert type */
-  popNames?: PoliciesGetResponseFiltersPopNamesList | null | undefined;
-  /** Used for configuring billing_usage_alert */
-  product?: PoliciesGetResponseFiltersProductList | null | undefined;
-  /** Used for configuring pages_event_alert */
-  projectId?: PoliciesGetResponseFiltersProjectIdList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  protocol?: PoliciesGetResponseFiltersProtocolList | null | undefined;
-  /** Used for configuring stakeout_saved_query_daily_digest_alert and stakeout_saved_query_immediate_alert, which require it. Takes exactly one value, the saved query ID. */
-  queryId?: PoliciesGetResponseFiltersQueryIdList | null | undefined;
-  /** Usage depends on specific alert type */
-  queryTag?: PoliciesGetResponseFiltersQueryTagList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l7_alert */
-  requestsPerSecond?: PoliciesGetResponseFiltersRequestsPerSecondList | null | undefined;
-  /** Usage depends on specific alert type */
-  selectors?: PoliciesGetResponseFiltersSelectorsList | null | undefined;
-  /** Used for configuring clickhouse_alert_fw_ent_anomaly */
-  services?: PoliciesGetResponseFiltersServicesList | null | undefined;
-  /** Usage depends on specific alert type */
-  slo?: PoliciesGetResponseFiltersSloList | null | undefined;
-  /** Data source of a `custom_analytics` alert: `sql_api` (the condition in `selectors` is a SQL API query) or `workers_analytics_engine`. */
-  source?: PoliciesGetResponseFiltersCustomAnalyticsList | null | undefined;
-  /** Used for configuring health_check_status_notification */
-  status?: PoliciesGetResponseFiltersStatusList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l7_alert */
-  targetHostname?: PoliciesGetResponseFiltersTargetHostnameList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  targetIp?: PoliciesGetResponseFiltersTargetIpList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l7_alert */
-  targetZoneName?: PoliciesGetResponseFiltersTargetZoneNameList | null | undefined;
-  /** Access service token IDs to include for expiring_service_token_alert. Omit this property to include all current and future service tokens. */
-  tokenId?: PoliciesGetResponseFiltersTokenIdList | null | undefined;
-  /** Used for configuring billing_budget_alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero. */
-  totalSpendDollars?: PoliciesGetResponseFiltersTotalSpendDollarsList | null | undefined;
-  /** Used for configuring traffic_anomalies_alert */
-  trafficExclusions?: PoliciesGetResponseFiltersTrafficExclusionsList | null | undefined;
-  /** Used for configuring tunnel_health_event */
-  tunnelId?: PoliciesGetResponseFiltersTunnelIdList | null | undefined;
-  /** Usage depends on specific alert type */
-  tunnelName?: PoliciesGetResponseFiltersTunnelNameList | null | undefined;
-  /** Usage depends on specific alert type */
-  type?: PoliciesGetResponseFiltersTypeList | null | undefined;
-  /** Usage depends on specific alert type */
-  where?: PoliciesGetResponseFiltersWhereList | null | undefined;
-  /** Usage depends on specific alert type */
-  zones?: PoliciesGetResponseFiltersZonesList | null | undefined;
-}
-export interface PoliciesGetResponseMechanismsEmailItem {
-  /** The email address */
-  id?: string | null | undefined;
-}
-export type PoliciesGetResponseMechanismsEmailList = Array<PoliciesGetResponseMechanismsEmailItem>;
-export interface PoliciesGetResponseMechanismsPagerdutyItem {
-  /** UUID */
-  id?: string | null | undefined;
-}
-export type PoliciesGetResponseMechanismsPagerdutyList =
-  Array<PoliciesGetResponseMechanismsPagerdutyItem>;
-export type PoliciesGetResponseMechanismsWebhooksItem = PoliciesGetResponseMechanismsPagerdutyItem;
-export type PoliciesGetResponseMechanismsWebhooksList =
-  Array<PoliciesGetResponseMechanismsPagerdutyItem>;
-export interface PoliciesGetResponseMechanisms {
-  email?: PoliciesGetResponseMechanismsEmailList | null | undefined;
-  pagerduty?: PoliciesGetResponseMechanismsPagerdutyList | null | undefined;
-  webhooks?: PoliciesGetResponseMechanismsWebhooksList | null | undefined;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetPolicyResponse {
-  /** The unique identifier of a notification policy */
-  id?: string | null | undefined;
   /** Optional specification of how often to re-alert from the same incident, not support on all alert types. */
   alertInterval?: string | null | undefined;
   /** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
-  alertType?: PoliciesGetResponseAlertType | null | undefined;
+  alertType?: AlertType | null | undefined;
   created?: string | null | undefined;
   /** Optional description for the Notification policy. */
   description?: string | null | undefined;
   /** Whether or not the Notification policy is enabled. */
   enabled?: boolean | null | undefined;
   /** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. */
-  filters?: PoliciesGetResponseFilters | null | undefined;
+  filters?: AaaFilters | null | undefined;
+  /** The unique identifier of a notification policy */
+  id?: string | null | undefined;
   /** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
-  mechanisms?: PoliciesGetResponseMechanisms | null | undefined;
+  mechanisms?: AaaMechanisms | null | undefined;
   modified?: string | null | undefined;
   /** Name of the policy. */
   name?: string | null | undefined;
+}
+export interface GetPolicyEmailDetailsRequest {
+  /** The account id */
+  accountId: string;
+  /** The unique identifier of a notification policy */
+  policyId: string;
+  email: string;
+  token: Redacted.Redacted<string>;
+}
+export interface GetPolicyEmailDetailsResponse {
+  /** The account id */
+  accountId?: string | null | undefined;
+  email?: string | null | undefined;
+  /** The unique identifier of a notification policy */
+  id?: string | null | undefined;
+  /** Name of the policy. */
+  name?: string | null | undefined;
+  token?: Redacted.Redacted<string> | null | undefined;
 }
 export interface GetSilenceRequest {
   /** The account id */
@@ -1004,14 +876,13 @@ export interface GetSilenceRequest {
   /** Silence ID */
   silenceId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface GetSilenceResponse {
-  /** Silence ID */
-  id?: string | null | undefined;
   /** When the silence was created. */
   createdAt?: string | null | undefined;
   /** When the silence ends. */
   endTime?: string | null | undefined;
+  /** Silence ID */
+  id?: string | null | undefined;
   /** The unique identifier of a notification policy */
   policyId?: string | null | undefined;
   /** When the silence starts. */
@@ -1025,7 +896,6 @@ export interface LinkDestinationPagerdutyRequest {
   /** The token integration key */
   tokenId: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface LinkDestinationPagerdutyResponse {
   /** UUID */
   id?: string | null | undefined;
@@ -1034,86 +904,76 @@ export interface ListAvailableAlertsRequest {
   /** The account id */
   accountId: string;
 }
-export type AvailableAlertsListResultValueItemFilterOptionsList = Array<unknown>;
-export interface AvailableAlertsListResultValueItem {
+/** Format of additional configuration options (filters) for the alert type. Data type of filters during policy creation: Array of strings. */
+export type FilterOptions = Array<unknown>;
+export interface AlertTypes {
   /** Describes the alert type. */
   description?: string | null | undefined;
   /** Alert type name. */
   displayName?: string | null | undefined;
   /** Format of additional configuration options (filters) for the alert type. Data type of filters during policy creation: Array of strings. */
-  filterOptions?: AvailableAlertsListResultValueItemFilterOptionsList | null | undefined;
+  filterOptions?: FilterOptions | null | undefined;
   /** Use this value when creating and updating a notification policy. */
   type?: string | null | undefined;
 }
-export type AvailableAlertsListResultValueList = Array<AvailableAlertsListResultValueItem>;
-export type AvailableAlertsListResultMap = {
-  [key: string]: AvailableAlertsListResultValueList | undefined;
+export type ListAvailableAlertsResponseResultValue = Array<AlertTypes>;
+export type ListAvailableAlertsResponseResult = {
+  [key: string]: ListAvailableAlertsResponseResultValue | undefined;
 };
-export type ListAvailableAlertsResponse = AvailableAlertsListResultMap;
+export type ListAvailableAlertsResponse = ListAvailableAlertsResponseResult;
 export interface ListDestinationWebhooksRequest {
   /** The account id */
   accountId: string;
 }
-export type DestinationsWebhooksListResultItemType =
-  | "datadog"
-  | "discord"
-  | "feishu"
-  | "gchat"
-  | "generic"
-  | "opsgenie"
-  | "slack"
-  | "splunk";
-export interface DestinationsWebhooksListResultItem {
-  /** The unique identifier of a webhook */
-  id?: string | null | undefined;
+export interface AaaWebhooksOutput {
   /** Timestamp of when the webhook destination was created. */
   createdAt?: string | null | undefined;
+  /** The unique identifier of a webhook */
+  id?: string | null | undefined;
   /** Timestamp of the last time an attempt to dispatch a notification to this webhook failed. */
   lastFailure?: string | null | undefined;
   /** Timestamp of the last time Cloudflare was able to successfully dispatch a notification using this webhook. */
   lastSuccess?: string | null | undefined;
   /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name?: string | null | undefined;
-  /** Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body. */
-  secret?: string | Redacted.Redacted<string> | null | undefined;
   /** Type of webhook endpoint. */
-  type?: DestinationsWebhooksListResultItemType | null | undefined;
+  type?: ComponentsSchemasType | null | undefined;
   /** The POST endpoint to call when dispatching a notification. */
   url?: string | null | undefined;
 }
-export type DestinationsWebhooksListResultList = Array<DestinationsWebhooksListResultItem>;
+export type ListDestinationWebhooksResponseResult = Array<AaaWebhooksOutput>;
 export interface ListDestinationWebhooksResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: DestinationsWebhooksListResultList;
+  result: ListDestinationWebhooksResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface ListHistoriesRequest {
+export interface ListHistoryRequest {
   /** The account id */
   accountId: string;
+  /** Number of items per page. */
+  perPage?: number | undefined;
   /** Limit the returned results to history records older than the specified date. This must be a timestamp that conforms to RFC3339. */
   before?: string | undefined;
   /** Page number of paginated results. */
   page?: number | undefined;
-  /** Number of items per page. */
-  perPage?: number | undefined;
   /** Limit the returned results to history records newer than the specified date. This must be a timestamp that conforms to RFC3339. */
   since?: string | undefined;
 }
-export type HistoryListResultItemMechanismType = "email" | "pagerduty" | "webhook";
-export interface HistoryListResultItem {
-  /** UUID */
-  id?: string | null | undefined;
+/** The type of mechanism to which the notification has been dispatched. This can be email/pagerduty/webhook based on the mechanism configured. */
+export type MechanismType = "email" | "pagerduty" | "webhook";
+export interface AaaHistory {
   /** Message body included in the notification sent. */
   alertBody?: string | null | undefined;
   /** Type of notification that has been dispatched. */
   alertType?: string | null | undefined;
   /** Description of the notification policy (if present). */
   description?: string | null | undefined;
+  /** UUID */
+  id?: string | null | undefined;
   /** The mechanism to which the notification has been dispatched. */
   mechanism?: string | null | undefined;
   /** The type of mechanism to which the notification has been dispatched. This can be email/pagerduty/webhook based on the mechanism configured. */
-  mechanismType?: HistoryListResultItemMechanismType | null | undefined;
+  mechanismType?: MechanismType | null | undefined;
   /** Name of the policy. */
   name?: string | null | undefined;
   /** The unique identifier of a notification policy */
@@ -1121,10 +981,9 @@ export interface HistoryListResultItem {
   /** Timestamp of when the notification was dispatched in ISO 8601 format. */
   sent?: string | null | undefined;
 }
-export type HistoryListResultList = Array<HistoryListResultItem>;
-export interface ListHistoriesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: HistoryListResultList;
+export type ListHistoryResponseResult = Array<AaaHistory>;
+export interface ListHistoryResponse {
+  result: ListHistoryResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1132,320 +991,29 @@ export interface ListPoliciesRequest {
   /** The account id */
   accountId: string;
 }
-export type PoliciesListResultItemAlertType =
-  | "abuse_report_alert"
-  | "access_custom_certificate_expiration_type"
-  | "advanced_ddos_attack_l4_alert"
-  | "advanced_ddos_attack_l7_alert"
-  | "advanced_http_alert_error"
-  | "attack_lifecycle"
-  | "bgp_advertisement_change"
-  | "bgp_hijack_notification"
-  | "billing_budget_alert"
-  | "billing_usage_alert"
-  | "block_notification_block_removed"
-  | "block_notification_new_block"
-  | "block_notification_review_rejected"
-  | "bot_traffic_basic_alert"
-  | "brand_protection_alert"
-  | "brand_protection_digest"
-  | "casb_weekly_digest"
-  | "clickhouse_alert_fw_anomaly"
-  | "clickhouse_alert_fw_ent_anomaly"
-  | "closed_port_scan_alert"
-  | "cloudforce_one_request_notification"
-  | "cmd_managed_defense_notification"
-  | "cni_maintenance_notification"
-  | "containers_security_alert"
-  | "custom_analytics"
-  | "custom_bot_detection_alert"
-  | "custom_ssl_certificate_event_type"
-  | "dedicated_ssl_certificate_event_type"
-  | "device_connectivity_anomaly_alert"
-  | "dex_device_connectivity_alert"
-  | "dex_synthetic_test_availability_alert"
-  | "dex_synthetic_test_latency_alert"
-  | "dos_attack_l4"
-  | "dos_attack_l7"
-  | "executive_communications"
-  | "expiring_service_token_alert"
-  | "failing_logpush_job_disabled_alert"
-  | "fbm_auto_advertisement"
-  | "fbm_dosd_attack"
-  | "fbm_volumetric_attack"
-  | "health_check_status_notification"
-  | "hostname_aop_custom_certificate_expiration_type"
-  | "http_alert_edge_error"
-  | "http_alert_origin_error"
-  | "image_notification"
-  | "image_resizing_notification"
-  | "incident_alert"
-  | "leaked_service_token_alert"
-  | "load_balancing_health_alert"
-  | "load_balancing_pool_enablement_alert"
-  | "log_explorer_ingest_rate_limit"
-  | "log_explorer_scheduled_query_results_alert"
-  | "logo_match_alert"
-  | "magic_endpoint_healthcheck_alert"
-  | "magic_tunnel_health_check_event"
-  | "magic_wan_tunnel_health"
-  | "maintenance_event_notification"
-  | "mtls_certificate_store_certificate_expiration_type"
-  | "open_port_scan_alert"
-  | "pages_event_alert"
-  | "radar_notification"
-  | "real_origin_monitoring"
-  | "scriptmonitor_alert_new_code_change_detections"
-  | "scriptmonitor_alert_new_hosts"
-  | "scriptmonitor_alert_new_malicious_hosts"
-  | "scriptmonitor_alert_new_malicious_scripts"
-  | "scriptmonitor_alert_new_malicious_url"
-  | "scriptmonitor_alert_new_max_length_resource_url"
-  | "scriptmonitor_alert_new_resources"
-  | "secondary_dns_all_primaries_failing"
-  | "secondary_dns_primaries_failing"
-  | "secondary_dns_warning"
-  | "secondary_dns_zone_successfully_updated"
-  | "secondary_dns_zone_validation_warning"
-  | "security_insights_alert"
-  | "sentinel_alert"
-  | "stakeout_credential_leak_alert"
-  | "stakeout_saved_query_daily_digest_alert"
-  | "stakeout_saved_query_immediate_alert"
-  | "stream_live_notifications"
-  | "synthetic_test_latency_alert"
-  | "synthetic_test_low_availability_alert"
-  | "traffic_anomalies_alert"
-  | "tunnel_health_event"
-  | "tunnel_update_event"
-  | "universal_ssl_event_type"
-  | "web_analytics_metrics_update"
-  | "workers_for_platforms_security_alert"
-  | "workers_observability_alert"
-  | "workers_observability_real_time_issue"
-  | "zone_aop_custom_certificate_expiration_type";
-export type PoliciesListResultItemFiltersActionsList = Array<string>;
-export type PoliciesListResultItemFiltersAffectedAsnsList = Array<string>;
-export type PoliciesListResultItemFiltersAffectedComponentsList = Array<string>;
-export type PoliciesListResultItemFiltersAffectedLocationsList = Array<string>;
-export type PoliciesListResultItemFiltersAirportCodeList = Array<string>;
-export type PoliciesListResultItemFiltersAlertTriggerPreferencesList = Array<string>;
-export type PoliciesListResultItemFiltersCustomAnalyticsList = Array<string>;
-export type PoliciesListResultItemFiltersAlertTriggerPreferencesValueList = Array<string>;
-export type PoliciesListResultItemFiltersCheckIdList = Array<string>;
-export type PoliciesListResultItemFiltersEnabledList = Array<string>;
-export type PoliciesListResultItemFiltersEnvironmentList = Array<string>;
-export type PoliciesListResultItemFiltersEventList = Array<string>;
-export type PoliciesListResultItemFiltersEventSourceList = Array<string>;
-export type PoliciesListResultItemFiltersEventTypeList = Array<string>;
-export type PoliciesListResultItemFiltersGroupByList = Array<string>;
-export type PoliciesListResultItemFiltersHealthCheckIdList = Array<string>;
-export type PoliciesListResultItemFiltersIncidentImpactItem =
-  | "INCIDENT_IMPACT_NONE"
-  | "INCIDENT_IMPACT_MINOR"
-  | "INCIDENT_IMPACT_MAJOR"
-  | "INCIDENT_IMPACT_CRITICAL";
-export type PoliciesListResultItemFiltersIncidentImpactList =
-  Array<PoliciesListResultItemFiltersIncidentImpactItem>;
-export type PoliciesListResultItemFiltersInputIdList = Array<string>;
-export type PoliciesListResultItemFiltersInsightClassList = Array<string>;
-export type PoliciesListResultItemFiltersLimitList = Array<string>;
-export type PoliciesListResultItemFiltersLogoTagList = Array<string>;
-export type PoliciesListResultItemFiltersMegabitsPerSecondList = Array<string>;
-export type PoliciesListResultItemFiltersNewHealthList = Array<string>;
-export type PoliciesListResultItemFiltersNewStatusList = Array<string>;
-export type PoliciesListResultItemFiltersPacketsPerSecondList = Array<string>;
-export type PoliciesListResultItemFiltersPoolIdList = Array<string>;
-export type PoliciesListResultItemFiltersPopNamesList = Array<string>;
-export type PoliciesListResultItemFiltersProductList = Array<string>;
-export type PoliciesListResultItemFiltersProjectIdList = Array<string>;
-export type PoliciesListResultItemFiltersProtocolList = Array<string>;
-export type PoliciesListResultItemFiltersQueryIdList = Array<string>;
-export type PoliciesListResultItemFiltersQueryTagList = Array<string>;
-export type PoliciesListResultItemFiltersRequestsPerSecondList = Array<string>;
-export type PoliciesListResultItemFiltersSelectorsList = Array<string>;
-export type PoliciesListResultItemFiltersServicesList = Array<string>;
-export type PoliciesListResultItemFiltersSloList = Array<string>;
-export type PoliciesListResultItemFiltersStatusList = Array<string>;
-export type PoliciesListResultItemFiltersTargetHostnameList = Array<string>;
-export type PoliciesListResultItemFiltersTargetIpList = Array<string>;
-export type PoliciesListResultItemFiltersTargetZoneNameList = Array<string>;
-export type PoliciesListResultItemFiltersTokenIdList = Array<string>;
-export type PoliciesListResultItemFiltersTotalSpendDollarsList = Array<string>;
-export type PoliciesListResultItemFiltersTrafficExclusionsItem = "security_events";
-export type PoliciesListResultItemFiltersTrafficExclusionsList =
-  Array<PoliciesListResultItemFiltersTrafficExclusionsItem>;
-export type PoliciesListResultItemFiltersTunnelIdList = Array<string>;
-export type PoliciesListResultItemFiltersTunnelNameList = Array<string>;
-export type PoliciesListResultItemFiltersTypeList = Array<string>;
-export type PoliciesListResultItemFiltersWhereList = Array<string>;
-export type PoliciesListResultItemFiltersZonesList = Array<string>;
-export interface PoliciesListResultItemFilters {
-  /** Usage depends on specific alert type */
-  actions?: PoliciesListResultItemFiltersActionsList | null | undefined;
-  /** Used for configuring radar_notification */
-  affectedAsns?: PoliciesListResultItemFiltersAffectedAsnsList | null | undefined;
-  /** Used for configuring incident_alert */
-  affectedComponents?: PoliciesListResultItemFiltersAffectedComponentsList | null | undefined;
-  /** Used for configuring radar_notification */
-  affectedLocations?: PoliciesListResultItemFiltersAffectedLocationsList | null | undefined;
-  /** Used for configuring maintenance_event_notification */
-  airportCode?: PoliciesListResultItemFiltersAirportCodeList | null | undefined;
-  /** Usage depends on specific alert type */
-  alertTriggerPreferences?:
-    | PoliciesListResultItemFiltersAlertTriggerPreferencesList
-    | null
-    | undefined;
-  /** Long evaluation window for a `custom_analytics` alert (e.g. `1h`). */
-  alertTriggerPreferencesLongWindow?:
-    | PoliciesListResultItemFiltersCustomAnalyticsList
-    | null
-    | undefined;
-  /** Minimum value below which a `custom_analytics` anomaly or SLO trigger does not fire. */
-  alertTriggerPreferencesMinimumThreshold?:
-    | PoliciesListResultItemFiltersCustomAnalyticsList
-    | null
-    | undefined;
-  /** Comparison operator for a `threshold` trigger on a `custom_analytics` alert: one of `<`, `>`, `<=`, `>=`, `==`, `!=`. */
-  alertTriggerPreferencesOperator?:
-    | PoliciesListResultItemFiltersCustomAnalyticsList
-    | null
-    | undefined;
-  /** Short evaluation window for a `custom_analytics` alert (e.g. `5m`). */
-  alertTriggerPreferencesShortWindow?:
-    | PoliciesListResultItemFiltersCustomAnalyticsList
-    | null
-    | undefined;
-  /** Usage depends on specific alert type */
-  alertTriggerPreferencesValue?:
-    | PoliciesListResultItemFiltersAlertTriggerPreferencesValueList
-    | null
-    | undefined;
-  /** Used for configuring magic_endpoint_healthcheck_alert. Takes one or more health check IDs, each a UUID. That alert type requires check_id together with alert_trigger_preferences set to slo, a numeric alert_trigger_preferences_value, and selectors set to failures. */
-  checkId?: PoliciesListResultItemFiltersCheckIdList | null | undefined;
-  /** Used for configuring load_balancing_pool_enablement_alert */
-  enabled?: PoliciesListResultItemFiltersEnabledList | null | undefined;
-  /** Used for configuring pages_event_alert */
-  environment?: PoliciesListResultItemFiltersEnvironmentList | null | undefined;
-  /** Used for configuring pages_event_alert */
-  event?: PoliciesListResultItemFiltersEventList | null | undefined;
-  /** Used for configuring load_balancing_health_alert */
-  eventSource?: PoliciesListResultItemFiltersEventSourceList | null | undefined;
-  /** Usage depends on specific alert type */
-  eventType?: PoliciesListResultItemFiltersEventTypeList | null | undefined;
-  /** How often a `custom_analytics` alert evaluates its query (e.g. `5m`). */
-  executionInterval?: PoliciesListResultItemFiltersCustomAnalyticsList | null | undefined;
-  /** Usage depends on specific alert type */
-  groupBy?: PoliciesListResultItemFiltersGroupByList | null | undefined;
-  /** Used for configuring health_check_status_notification */
-  healthCheckId?: PoliciesListResultItemFiltersHealthCheckIdList | null | undefined;
-  /** Used for configuring incident_alert */
-  incidentImpact?: PoliciesListResultItemFiltersIncidentImpactList | null | undefined;
-  /** Used for configuring stream_live_notifications */
-  inputId?: PoliciesListResultItemFiltersInputIdList | null | undefined;
-  /** Used for configuring security_insights_alert */
-  insightClass?: PoliciesListResultItemFiltersInsightClassList | null | undefined;
-  /** Used for configuring billing_usage_alert */
-  limit?: PoliciesListResultItemFiltersLimitList | null | undefined;
-  /** Used for configuring logo_match_alert */
-  logoTag?: PoliciesListResultItemFiltersLogoTagList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  megabitsPerSecond?: PoliciesListResultItemFiltersMegabitsPerSecondList | null | undefined;
-  /** Used for configuring load_balancing_health_alert */
-  newHealth?: PoliciesListResultItemFiltersNewHealthList | null | undefined;
-  /** Used for configuring tunnel_health_event */
-  newStatus?: PoliciesListResultItemFiltersNewStatusList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  packetsPerSecond?: PoliciesListResultItemFiltersPacketsPerSecondList | null | undefined;
-  /** Usage depends on specific alert type */
-  poolId?: PoliciesListResultItemFiltersPoolIdList | null | undefined;
-  /** Usage depends on specific alert type */
-  popNames?: PoliciesListResultItemFiltersPopNamesList | null | undefined;
-  /** Used for configuring billing_usage_alert */
-  product?: PoliciesListResultItemFiltersProductList | null | undefined;
-  /** Used for configuring pages_event_alert */
-  projectId?: PoliciesListResultItemFiltersProjectIdList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  protocol?: PoliciesListResultItemFiltersProtocolList | null | undefined;
-  /** Used for configuring stakeout_saved_query_daily_digest_alert and stakeout_saved_query_immediate_alert, which require it. Takes exactly one value, the saved query ID. */
-  queryId?: PoliciesListResultItemFiltersQueryIdList | null | undefined;
-  /** Usage depends on specific alert type */
-  queryTag?: PoliciesListResultItemFiltersQueryTagList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l7_alert */
-  requestsPerSecond?: PoliciesListResultItemFiltersRequestsPerSecondList | null | undefined;
-  /** Usage depends on specific alert type */
-  selectors?: PoliciesListResultItemFiltersSelectorsList | null | undefined;
-  /** Used for configuring clickhouse_alert_fw_ent_anomaly */
-  services?: PoliciesListResultItemFiltersServicesList | null | undefined;
-  /** Usage depends on specific alert type */
-  slo?: PoliciesListResultItemFiltersSloList | null | undefined;
-  /** Data source of a `custom_analytics` alert: `sql_api` (the condition in `selectors` is a SQL API query) or `workers_analytics_engine`. */
-  source?: PoliciesListResultItemFiltersCustomAnalyticsList | null | undefined;
-  /** Used for configuring health_check_status_notification */
-  status?: PoliciesListResultItemFiltersStatusList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l7_alert */
-  targetHostname?: PoliciesListResultItemFiltersTargetHostnameList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  targetIp?: PoliciesListResultItemFiltersTargetIpList | null | undefined;
-  /** Used for configuring advanced_ddos_attack_l7_alert */
-  targetZoneName?: PoliciesListResultItemFiltersTargetZoneNameList | null | undefined;
-  /** Access service token IDs to include for expiring_service_token_alert. Omit this property to include all current and future service tokens. */
-  tokenId?: PoliciesListResultItemFiltersTokenIdList | null | undefined;
-  /** Used for configuring billing_budget_alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero. */
-  totalSpendDollars?: PoliciesListResultItemFiltersTotalSpendDollarsList | null | undefined;
-  /** Used for configuring traffic_anomalies_alert */
-  trafficExclusions?: PoliciesListResultItemFiltersTrafficExclusionsList | null | undefined;
-  /** Used for configuring tunnel_health_event */
-  tunnelId?: PoliciesListResultItemFiltersTunnelIdList | null | undefined;
-  /** Usage depends on specific alert type */
-  tunnelName?: PoliciesListResultItemFiltersTunnelNameList | null | undefined;
-  /** Usage depends on specific alert type */
-  type?: PoliciesListResultItemFiltersTypeList | null | undefined;
-  /** Usage depends on specific alert type */
-  where?: PoliciesListResultItemFiltersWhereList | null | undefined;
-  /** Usage depends on specific alert type */
-  zones?: PoliciesListResultItemFiltersZonesList | null | undefined;
-}
-export type PoliciesListResultItemMechanismsEmailItem = PoliciesGetResponseMechanismsEmailItem;
-export type PoliciesListResultItemMechanismsEmailList =
-  Array<PoliciesGetResponseMechanismsEmailItem>;
-export type PoliciesListResultItemMechanismsPagerdutyItem =
-  PoliciesGetResponseMechanismsPagerdutyItem;
-export type PoliciesListResultItemMechanismsPagerdutyList =
-  Array<PoliciesGetResponseMechanismsPagerdutyItem>;
-export type PoliciesListResultItemMechanismsWebhooksItem =
-  PoliciesGetResponseMechanismsPagerdutyItem;
-export type PoliciesListResultItemMechanismsWebhooksList =
-  Array<PoliciesGetResponseMechanismsPagerdutyItem>;
-export interface PoliciesListResultItemMechanisms {
-  email?: PoliciesListResultItemMechanismsEmailList | null | undefined;
-  pagerduty?: PoliciesListResultItemMechanismsPagerdutyList | null | undefined;
-  webhooks?: PoliciesListResultItemMechanismsWebhooksList | null | undefined;
-}
-export interface PoliciesListResultItem {
-  /** The unique identifier of a notification policy */
-  id?: string | null | undefined;
+export interface AaaPolicies {
   /** Optional specification of how often to re-alert from the same incident, not support on all alert types. */
   alertInterval?: string | null | undefined;
   /** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
-  alertType?: PoliciesListResultItemAlertType | null | undefined;
+  alertType?: AlertType | null | undefined;
   created?: string | null | undefined;
   /** Optional description for the Notification policy. */
   description?: string | null | undefined;
   /** Whether or not the Notification policy is enabled. */
   enabled?: boolean | null | undefined;
   /** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. */
-  filters?: PoliciesListResultItemFilters | null | undefined;
+  filters?: AaaFilters | null | undefined;
+  /** The unique identifier of a notification policy */
+  id?: string | null | undefined;
   /** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
-  mechanisms?: PoliciesListResultItemMechanisms | null | undefined;
+  mechanisms?: AaaMechanisms | null | undefined;
   modified?: string | null | undefined;
   /** Name of the policy. */
   name?: string | null | undefined;
 }
-export type PoliciesListResultList = Array<PoliciesListResultItem>;
+export type ListPoliciesResponseResult = Array<AaaPolicies>;
 export interface ListPoliciesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: PoliciesListResultList;
+  result: ListPoliciesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
@@ -1453,13 +1021,13 @@ export interface ListSilencesRequest {
   /** The account id */
   accountId: string;
 }
-export interface SilencesListResultItem {
-  /** Silence ID */
-  id?: string | null | undefined;
+export interface AaaSilence {
   /** When the silence was created. */
   createdAt?: string | null | undefined;
   /** When the silence ends. */
   endTime?: string | null | undefined;
+  /** Silence ID */
+  id?: string | null | undefined;
   /** The unique identifier of a notification policy */
   policyId?: string | null | undefined;
   /** When the silence starts. */
@@ -1467,33 +1035,15 @@ export interface SilencesListResultItem {
   /** When the silence was modified. */
   updatedAt?: string | null | undefined;
 }
-export type SilencesListResultList = Array<SilencesListResultItem>;
+export type ListSilencesResponseResult = Array<AaaSilence>;
 export interface ListSilencesResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SilencesListResultList;
+  result: ListSilencesResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
-export interface PoliciesEmailDetailsRequest {
-  /** The account id */
-  accountId: string;
-  /** The unique identifier of a notification policy */
-  policyId: string;
-  token: string | Redacted.Redacted<string>;
-  email: string;
-}
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface PoliciesEmailDetailsResponse {
-  /** The unique identifier of a notification policy */
-  id?: string | null | undefined;
-  token?: string | Redacted.Redacted<string> | null | undefined;
-  /** The account id */
-  accountId?: string | null | undefined;
-  email?: string | null | undefined;
-  /** Name of the policy. */
-  name?: string | null | undefined;
-}
+/** Severity level for the test alert. Defaults to INFO (1) if omitted. */
 export type TestPolicyRequestSeverity = 0 | 1 | 2 | 3 | 4;
+/** State event type for stateful test alerts. Use with state_correlation_id. */
 export type TestPolicyRequestStateEvent = 0 | 1 | 2;
 export interface TestPolicyRequest {
   /** The account id */
@@ -1509,22 +1059,20 @@ export interface TestPolicyRequest {
   /** State event type for stateful test alerts. Use with state_correlation_id. */
   stateEvent?: TestPolicyRequestStateEvent | (number & {}) | undefined;
 }
-export interface TestPolicyResponse {}
-export interface UnsubscribePoliciesEmailRequest {
+export interface UnsubscribePolicyEmailRequest {
   /** The account id */
   accountId: string;
   /** The unique identifier of a notification policy */
   policyId: string;
-  token: string | Redacted.Redacted<string>;
   email: string;
+  token: Redacted.Redacted<string>;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
-export interface UnsubscribePoliciesEmailResponse {
-  /** The unique identifier of a notification policy */
-  id?: string | null | undefined;
+export interface UnsubscribePolicyEmailResponse {
   /** The account id */
   accountId?: string | null | undefined;
   email?: string | null | undefined;
+  /** The unique identifier of a notification policy */
+  id?: string | null | undefined;
 }
 export interface UpdateDestinationWebhookRequest {
   /** The account id */
@@ -1534,288 +1082,9 @@ export interface UpdateDestinationWebhookRequest {
   /** The name of the webhook destination. This will be included in the request body when you receive a webhook notification. */
   name: string;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdateDestinationWebhookResponse {
   /** UUID */
   id?: string | null | undefined;
-}
-export type PoliciesUpdateRequestAlertType =
-  | "abuse_report_alert"
-  | "access_custom_certificate_expiration_type"
-  | "advanced_ddos_attack_l4_alert"
-  | "advanced_ddos_attack_l7_alert"
-  | "advanced_http_alert_error"
-  | "attack_lifecycle"
-  | "bgp_advertisement_change"
-  | "bgp_hijack_notification"
-  | "billing_budget_alert"
-  | "billing_usage_alert"
-  | "block_notification_block_removed"
-  | "block_notification_new_block"
-  | "block_notification_review_rejected"
-  | "bot_traffic_basic_alert"
-  | "brand_protection_alert"
-  | "brand_protection_digest"
-  | "casb_weekly_digest"
-  | "clickhouse_alert_fw_anomaly"
-  | "clickhouse_alert_fw_ent_anomaly"
-  | "closed_port_scan_alert"
-  | "cloudforce_one_request_notification"
-  | "cmd_managed_defense_notification"
-  | "cni_maintenance_notification"
-  | "containers_security_alert"
-  | "custom_analytics"
-  | "custom_bot_detection_alert"
-  | "custom_ssl_certificate_event_type"
-  | "dedicated_ssl_certificate_event_type"
-  | "device_connectivity_anomaly_alert"
-  | "dex_device_connectivity_alert"
-  | "dex_synthetic_test_availability_alert"
-  | "dex_synthetic_test_latency_alert"
-  | "dos_attack_l4"
-  | "dos_attack_l7"
-  | "executive_communications"
-  | "expiring_service_token_alert"
-  | "failing_logpush_job_disabled_alert"
-  | "fbm_auto_advertisement"
-  | "fbm_dosd_attack"
-  | "fbm_volumetric_attack"
-  | "health_check_status_notification"
-  | "hostname_aop_custom_certificate_expiration_type"
-  | "http_alert_edge_error"
-  | "http_alert_origin_error"
-  | "image_notification"
-  | "image_resizing_notification"
-  | "incident_alert"
-  | "leaked_service_token_alert"
-  | "load_balancing_health_alert"
-  | "load_balancing_pool_enablement_alert"
-  | "log_explorer_ingest_rate_limit"
-  | "log_explorer_scheduled_query_results_alert"
-  | "logo_match_alert"
-  | "magic_endpoint_healthcheck_alert"
-  | "magic_tunnel_health_check_event"
-  | "magic_wan_tunnel_health"
-  | "maintenance_event_notification"
-  | "mtls_certificate_store_certificate_expiration_type"
-  | "open_port_scan_alert"
-  | "pages_event_alert"
-  | "radar_notification"
-  | "real_origin_monitoring"
-  | "scriptmonitor_alert_new_code_change_detections"
-  | "scriptmonitor_alert_new_hosts"
-  | "scriptmonitor_alert_new_malicious_hosts"
-  | "scriptmonitor_alert_new_malicious_scripts"
-  | "scriptmonitor_alert_new_malicious_url"
-  | "scriptmonitor_alert_new_max_length_resource_url"
-  | "scriptmonitor_alert_new_resources"
-  | "secondary_dns_all_primaries_failing"
-  | "secondary_dns_primaries_failing"
-  | "secondary_dns_warning"
-  | "secondary_dns_zone_successfully_updated"
-  | "secondary_dns_zone_validation_warning"
-  | "security_insights_alert"
-  | "sentinel_alert"
-  | "stakeout_credential_leak_alert"
-  | "stakeout_saved_query_daily_digest_alert"
-  | "stakeout_saved_query_immediate_alert"
-  | "stream_live_notifications"
-  | "synthetic_test_latency_alert"
-  | "synthetic_test_low_availability_alert"
-  | "traffic_anomalies_alert"
-  | "tunnel_health_event"
-  | "tunnel_update_event"
-  | "universal_ssl_event_type"
-  | "web_analytics_metrics_update"
-  | "workers_for_platforms_security_alert"
-  | "workers_observability_alert"
-  | "workers_observability_real_time_issue"
-  | "zone_aop_custom_certificate_expiration_type";
-export type PoliciesUpdateRequestFiltersActionsList = Array<string>;
-export type PoliciesUpdateRequestFiltersAffectedAsnsList = Array<string>;
-export type PoliciesUpdateRequestFiltersAffectedComponentsList = Array<string>;
-export type PoliciesUpdateRequestFiltersAffectedLocationsList = Array<string>;
-export type PoliciesUpdateRequestFiltersAirportCodeList = Array<string>;
-export type PoliciesUpdateRequestFiltersAlertTriggerPreferencesList = Array<string>;
-export type PoliciesUpdateRequestFiltersCustomAnalyticsList = Array<string>;
-export type PoliciesUpdateRequestFiltersAlertTriggerPreferencesValueList = Array<string>;
-export type PoliciesUpdateRequestFiltersCheckIdList = Array<string>;
-export type PoliciesUpdateRequestFiltersEnabledList = Array<string>;
-export type PoliciesUpdateRequestFiltersEnvironmentList = Array<string>;
-export type PoliciesUpdateRequestFiltersEventList = Array<string>;
-export type PoliciesUpdateRequestFiltersEventSourceList = Array<string>;
-export type PoliciesUpdateRequestFiltersEventTypeList = Array<string>;
-export type PoliciesUpdateRequestFiltersGroupByList = Array<string>;
-export type PoliciesUpdateRequestFiltersHealthCheckIdList = Array<string>;
-export type PoliciesUpdateRequestFiltersIncidentImpactItem =
-  | "INCIDENT_IMPACT_NONE"
-  | "INCIDENT_IMPACT_MINOR"
-  | "INCIDENT_IMPACT_MAJOR"
-  | "INCIDENT_IMPACT_CRITICAL";
-export type PoliciesUpdateRequestFiltersIncidentImpactList = Array<
-  PoliciesUpdateRequestFiltersIncidentImpactItem | (string & {})
->;
-export type PoliciesUpdateRequestFiltersInputIdList = Array<string>;
-export type PoliciesUpdateRequestFiltersInsightClassList = Array<string>;
-export type PoliciesUpdateRequestFiltersLimitList = Array<string>;
-export type PoliciesUpdateRequestFiltersLogoTagList = Array<string>;
-export type PoliciesUpdateRequestFiltersMegabitsPerSecondList = Array<string>;
-export type PoliciesUpdateRequestFiltersNewHealthList = Array<string>;
-export type PoliciesUpdateRequestFiltersNewStatusList = Array<string>;
-export type PoliciesUpdateRequestFiltersPacketsPerSecondList = Array<string>;
-export type PoliciesUpdateRequestFiltersPoolIdList = Array<string>;
-export type PoliciesUpdateRequestFiltersPopNamesList = Array<string>;
-export type PoliciesUpdateRequestFiltersProductList = Array<string>;
-export type PoliciesUpdateRequestFiltersProjectIdList = Array<string>;
-export type PoliciesUpdateRequestFiltersProtocolList = Array<string>;
-export type PoliciesUpdateRequestFiltersQueryIdList = Array<string>;
-export type PoliciesUpdateRequestFiltersQueryTagList = Array<string>;
-export type PoliciesUpdateRequestFiltersRequestsPerSecondList = Array<string>;
-export type PoliciesUpdateRequestFiltersSelectorsList = Array<string>;
-export type PoliciesUpdateRequestFiltersServicesList = Array<string>;
-export type PoliciesUpdateRequestFiltersSloList = Array<string>;
-export type PoliciesUpdateRequestFiltersStatusList = Array<string>;
-export type PoliciesUpdateRequestFiltersTargetHostnameList = Array<string>;
-export type PoliciesUpdateRequestFiltersTargetIpList = Array<string>;
-export type PoliciesUpdateRequestFiltersTargetZoneNameList = Array<string>;
-export type PoliciesUpdateRequestFiltersTokenIdList = Array<string>;
-export type PoliciesUpdateRequestFiltersTotalSpendDollarsList = Array<string>;
-export type PoliciesUpdateRequestFiltersTrafficExclusionsItem = "security_events";
-export type PoliciesUpdateRequestFiltersTrafficExclusionsList = Array<
-  PoliciesUpdateRequestFiltersTrafficExclusionsItem | (string & {})
->;
-export type PoliciesUpdateRequestFiltersTunnelIdList = Array<string>;
-export type PoliciesUpdateRequestFiltersTunnelNameList = Array<string>;
-export type PoliciesUpdateRequestFiltersTypeList = Array<string>;
-export type PoliciesUpdateRequestFiltersWhereList = Array<string>;
-export type PoliciesUpdateRequestFiltersZonesList = Array<string>;
-export interface PoliciesUpdateRequestFilters {
-  /** Usage depends on specific alert type */
-  actions?: PoliciesUpdateRequestFiltersActionsList | undefined;
-  /** Used for configuring radar_notification */
-  affectedAsns?: PoliciesUpdateRequestFiltersAffectedAsnsList | undefined;
-  /** Used for configuring incident_alert */
-  affectedComponents?: PoliciesUpdateRequestFiltersAffectedComponentsList | undefined;
-  /** Used for configuring radar_notification */
-  affectedLocations?: PoliciesUpdateRequestFiltersAffectedLocationsList | undefined;
-  /** Used for configuring maintenance_event_notification */
-  airportCode?: PoliciesUpdateRequestFiltersAirportCodeList | undefined;
-  /** Usage depends on specific alert type */
-  alertTriggerPreferences?: PoliciesUpdateRequestFiltersAlertTriggerPreferencesList | undefined;
-  /** Long evaluation window for a `custom_analytics` alert (e.g. `1h`). */
-  alertTriggerPreferencesLongWindow?: PoliciesUpdateRequestFiltersCustomAnalyticsList | undefined;
-  /** Minimum value below which a `custom_analytics` anomaly or SLO trigger does not fire. */
-  alertTriggerPreferencesMinimumThreshold?:
-    | PoliciesUpdateRequestFiltersCustomAnalyticsList
-    | undefined;
-  /** Comparison operator for a `threshold` trigger on a `custom_analytics` alert: one of `<`, `>`, `<=`, `>=`, `==`, `!=`. */
-  alertTriggerPreferencesOperator?: PoliciesUpdateRequestFiltersCustomAnalyticsList | undefined;
-  /** Short evaluation window for a `custom_analytics` alert (e.g. `5m`). */
-  alertTriggerPreferencesShortWindow?: PoliciesUpdateRequestFiltersCustomAnalyticsList | undefined;
-  /** Usage depends on specific alert type */
-  alertTriggerPreferencesValue?:
-    | PoliciesUpdateRequestFiltersAlertTriggerPreferencesValueList
-    | undefined;
-  /** Used for configuring magic_endpoint_healthcheck_alert. Takes one or more health check IDs, each a UUID. That alert type requires check_id together with alert_trigger_preferences set to slo, a numeric alert_trigger_preferences_value, and selectors set to failures. */
-  checkId?: PoliciesUpdateRequestFiltersCheckIdList | undefined;
-  /** Used for configuring load_balancing_pool_enablement_alert */
-  enabled?: PoliciesUpdateRequestFiltersEnabledList | undefined;
-  /** Used for configuring pages_event_alert */
-  environment?: PoliciesUpdateRequestFiltersEnvironmentList | undefined;
-  /** Used for configuring pages_event_alert */
-  event?: PoliciesUpdateRequestFiltersEventList | undefined;
-  /** Used for configuring load_balancing_health_alert */
-  eventSource?: PoliciesUpdateRequestFiltersEventSourceList | undefined;
-  /** Usage depends on specific alert type */
-  eventType?: PoliciesUpdateRequestFiltersEventTypeList | undefined;
-  /** How often a `custom_analytics` alert evaluates its query (e.g. `5m`). */
-  executionInterval?: PoliciesUpdateRequestFiltersCustomAnalyticsList | undefined;
-  /** Usage depends on specific alert type */
-  groupBy?: PoliciesUpdateRequestFiltersGroupByList | undefined;
-  /** Used for configuring health_check_status_notification */
-  healthCheckId?: PoliciesUpdateRequestFiltersHealthCheckIdList | undefined;
-  /** Used for configuring incident_alert */
-  incidentImpact?: PoliciesUpdateRequestFiltersIncidentImpactList | undefined;
-  /** Used for configuring stream_live_notifications */
-  inputId?: PoliciesUpdateRequestFiltersInputIdList | undefined;
-  /** Used for configuring security_insights_alert */
-  insightClass?: PoliciesUpdateRequestFiltersInsightClassList | undefined;
-  /** Used for configuring billing_usage_alert */
-  limit?: PoliciesUpdateRequestFiltersLimitList | undefined;
-  /** Used for configuring logo_match_alert */
-  logoTag?: PoliciesUpdateRequestFiltersLogoTagList | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  megabitsPerSecond?: PoliciesUpdateRequestFiltersMegabitsPerSecondList | undefined;
-  /** Used for configuring load_balancing_health_alert */
-  newHealth?: PoliciesUpdateRequestFiltersNewHealthList | undefined;
-  /** Used for configuring tunnel_health_event */
-  newStatus?: PoliciesUpdateRequestFiltersNewStatusList | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  packetsPerSecond?: PoliciesUpdateRequestFiltersPacketsPerSecondList | undefined;
-  /** Usage depends on specific alert type */
-  poolId?: PoliciesUpdateRequestFiltersPoolIdList | undefined;
-  /** Usage depends on specific alert type */
-  popNames?: PoliciesUpdateRequestFiltersPopNamesList | undefined;
-  /** Used for configuring billing_usage_alert */
-  product?: PoliciesUpdateRequestFiltersProductList | undefined;
-  /** Used for configuring pages_event_alert */
-  projectId?: PoliciesUpdateRequestFiltersProjectIdList | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  protocol?: PoliciesUpdateRequestFiltersProtocolList | undefined;
-  /** Used for configuring stakeout_saved_query_daily_digest_alert and stakeout_saved_query_immediate_alert, which require it. Takes exactly one value, the saved query ID. */
-  queryId?: PoliciesUpdateRequestFiltersQueryIdList | undefined;
-  /** Usage depends on specific alert type */
-  queryTag?: PoliciesUpdateRequestFiltersQueryTagList | undefined;
-  /** Used for configuring advanced_ddos_attack_l7_alert */
-  requestsPerSecond?: PoliciesUpdateRequestFiltersRequestsPerSecondList | undefined;
-  /** Usage depends on specific alert type */
-  selectors?: PoliciesUpdateRequestFiltersSelectorsList | undefined;
-  /** Used for configuring clickhouse_alert_fw_ent_anomaly */
-  services?: PoliciesUpdateRequestFiltersServicesList | undefined;
-  /** Usage depends on specific alert type */
-  slo?: PoliciesUpdateRequestFiltersSloList | undefined;
-  /** Data source of a `custom_analytics` alert: `sql_api` (the condition in `selectors` is a SQL API query) or `workers_analytics_engine`. */
-  source?: PoliciesUpdateRequestFiltersCustomAnalyticsList | undefined;
-  /** Used for configuring health_check_status_notification */
-  status?: PoliciesUpdateRequestFiltersStatusList | undefined;
-  /** Used for configuring advanced_ddos_attack_l7_alert */
-  targetHostname?: PoliciesUpdateRequestFiltersTargetHostnameList | undefined;
-  /** Used for configuring advanced_ddos_attack_l4_alert */
-  targetIp?: PoliciesUpdateRequestFiltersTargetIpList | undefined;
-  /** Used for configuring advanced_ddos_attack_l7_alert */
-  targetZoneName?: PoliciesUpdateRequestFiltersTargetZoneNameList | undefined;
-  /** Access service token IDs to include for expiring_service_token_alert. Omit this property to include all current and future service tokens. */
-  tokenId?: PoliciesUpdateRequestFiltersTokenIdList | undefined;
-  /** Used for configuring billing_budget_alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero. */
-  totalSpendDollars?: PoliciesUpdateRequestFiltersTotalSpendDollarsList | undefined;
-  /** Used for configuring traffic_anomalies_alert */
-  trafficExclusions?: PoliciesUpdateRequestFiltersTrafficExclusionsList | undefined;
-  /** Used for configuring tunnel_health_event */
-  tunnelId?: PoliciesUpdateRequestFiltersTunnelIdList | undefined;
-  /** Usage depends on specific alert type */
-  tunnelName?: PoliciesUpdateRequestFiltersTunnelNameList | undefined;
-  /** Usage depends on specific alert type */
-  type?: PoliciesUpdateRequestFiltersTypeList | undefined;
-  /** Usage depends on specific alert type */
-  where?: PoliciesUpdateRequestFiltersWhereList | undefined;
-  /** Usage depends on specific alert type */
-  zones?: PoliciesUpdateRequestFiltersZonesList | undefined;
-}
-export type PoliciesUpdateRequestMechanismsEmailItem = PoliciesCreateRequestMechanismsEmailItem;
-export type PoliciesUpdateRequestMechanismsEmailList =
-  Array<PoliciesCreateRequestMechanismsEmailItem>;
-export type PoliciesUpdateRequestMechanismsPagerdutyItem =
-  PoliciesCreateRequestMechanismsPagerdutyItem;
-export type PoliciesUpdateRequestMechanismsPagerdutyList =
-  Array<PoliciesCreateRequestMechanismsPagerdutyItem>;
-export type PoliciesUpdateRequestMechanismsWebhooksItem =
-  PoliciesCreateRequestMechanismsPagerdutyItem;
-export type PoliciesUpdateRequestMechanismsWebhooksList =
-  Array<PoliciesCreateRequestMechanismsPagerdutyItem>;
-export interface PoliciesUpdateRequestMechanisms {
-  email?: PoliciesUpdateRequestMechanismsEmailList | undefined;
-  pagerduty?: PoliciesUpdateRequestMechanismsPagerdutyList | undefined;
-  webhooks?: PoliciesUpdateRequestMechanismsWebhooksList | undefined;
 }
 export interface UpdatePolicyRequest {
   /** The account id */
@@ -1825,47 +1094,44 @@ export interface UpdatePolicyRequest {
   /** Optional specification of how often to re-alert from the same incident, not support on all alert types. */
   alertInterval?: string | undefined;
   /** Refers to which event will trigger a Notification dispatch. You can use the endpoint to get available alert types which then will give you a list of possible values. This enum lists every alert type, not the ones a given account can create, since some types depend on entitlements or account type. To get the alert types an account can create, call `GET /accounts/{account_id}/alerting/v3/available_alerts`. */
-  alertType?: PoliciesUpdateRequestAlertType | (string & {}) | undefined;
+  alertType?: AlertType | (string & {}) | undefined;
   /** Optional description for the Notification policy. */
   description?: string | undefined;
   /** Whether or not the Notification policy is enabled. */
   enabled?: boolean | undefined;
   /** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details. */
-  filters?: PoliciesUpdateRequestFilters | undefined;
+  filters?: AaaFilters | undefined;
   /** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. */
-  mechanisms?: PoliciesUpdateRequestMechanisms | undefined;
+  mechanisms?: AaaMechanisms | undefined;
   /** Name of the policy. */
   name?: string | undefined;
 }
-/** Unwrapped `result` payload of the Cloudflare v4 response envelope. */
 export interface UpdatePolicyResponse {
   /** UUID */
   id?: string | null | undefined;
 }
-export interface SilencesUpdateRequestBodyItem {
-  /** Silence ID */
-  id?: string | undefined;
+export interface SilenceUpdateRequest {
   /** When the silence ends. */
   endTime?: string | undefined;
+  /** Silence ID */
+  id?: string | undefined;
   /** When the silence starts. */
   startTime?: string | undefined;
 }
-export type SilencesUpdateRequestBodyList = Array<SilencesUpdateRequestBodyItem>;
+export type UpdateSilenceRequestBody = Array<SilenceUpdateRequest>;
 export interface UpdateSilenceRequest {
   /** The account id */
   accountId: string;
-  body: SilencesUpdateRequestBodyList;
+  body: UpdateSilenceRequestBody;
 }
-export type SilencesUpdateResultItem = SilencesListResultItem;
-export type SilencesUpdateResultList = Array<SilencesListResultItem>;
+export type UpdateSilenceResponseResult = Array<AaaSilence>;
 export interface UpdateSilenceResponse {
-  /** The unwrapped `result` payload of the v4 response envelope. */
-  result: SilencesUpdateResultList;
+  result: UpdateSilenceResponseResult;
   /** Pagination info from the envelope's `result_info`. */
   resultInfo?: ResultInfo | null | undefined;
 }
 export type CreateDestinationPagerdutyError = InvalidRoute | CloudflareOpError;
-/** Creates a new token for integrating with PagerDuty. */
+/** Create PagerDuty integration token Creates a new token for integrating with PagerDuty. */
 export const createDestinationPagerduty: API.OperationMethod<
   CreateDestinationPagerdutyRequest,
   CreateDestinationPagerdutyResponse,
@@ -1873,7 +1139,7 @@ export const createDestinationPagerduty: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateDestinationPagerdutyRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CreateDestinationPagerdutyResponse>,
+  output: __S(1, __c0, 1) as any as S.Schema<CreateDestinationPagerdutyResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1883,15 +1149,15 @@ export const createDestinationPagerduty: API.OperationMethod<
 }));
 
 export type CreateDestinationWebhookError = InvalidRoute | WebhookTestFailed | CloudflareOpError;
-/** Creates a new webhook destination. */
+/** Create a webhook Creates a new webhook destination. */
 export const createDestinationWebhook: API.OperationMethod<
   CreateDestinationWebhookRequest,
   CreateDestinationWebhookResponse,
   CreateDestinationWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CreateDestinationWebhookRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CreateDestinationWebhookResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<CreateDestinationWebhookRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<CreateDestinationWebhookResponse>,
   errors: [InvalidRoute, WebhookTestFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1907,7 +1173,7 @@ export type CreatePolicyError =
   | InvalidPolicyFilters
   | InvalidAlertQuery
   | CloudflareOpError;
-/** Creates a new Notification policy. */
+/** Create a Notification policy Creates a new Notification policy. */
 export const createPolicy: API.OperationMethod<
   CreatePolicyRequest,
   CreatePolicyResponse,
@@ -1915,7 +1181,7 @@ export const createPolicy: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c3, 0) as any as S.Schema<CreatePolicyRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<CreatePolicyResponse>,
+  output: __S(16, __c2, 0) as any as S.Schema<CreatePolicyResponse>,
   errors: [
     InvalidRoute,
     FiltersRequired,
@@ -1935,15 +1201,15 @@ export type CreateSilenceError =
   | InvalidSilence
   | SilenceAlreadyExists
   | CloudflareOpError;
-/** Creates a new silence for an account. */
+/** Create Silences Creates a new silence for an account. */
 export const createSilence: API.OperationMethod<
   CreateSilenceRequest,
-  CreateSilenceResponse,
+  DeleteDestinationPagerdutyResponse,
   CreateSilenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(50, __c6, 2) as any as S.Schema<CreateSilenceRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<CreateSilenceResponse>,
+  input: __S(42, __c5, 2) as any as S.Schema<CreateSilenceRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationPagerdutyResponse>,
   errors: [InvalidRoute, InvalidSilence, SilenceAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1953,7 +1219,7 @@ export const createSilence: API.OperationMethod<
 }));
 
 export type DeleteDestinationPagerdutyError = InvalidRoute | CloudflareOpError;
-/** Deletes all the PagerDuty Services connected to the account. */
+/** Delete PagerDuty Services Deletes all the PagerDuty Services connected to the account. */
 export const deleteDestinationPagerduty: API.OperationMethod<
   DeleteDestinationPagerdutyRequest,
   DeleteDestinationPagerdutyResponse,
@@ -1971,15 +1237,15 @@ export const deleteDestinationPagerduty: API.OperationMethod<
 }));
 
 export type DeleteDestinationWebhookError = InvalidRoute | CloudflareOpError;
-/** Delete a configured webhook destination. */
+/** Delete a webhook Delete a configured webhook destination. */
 export const deleteDestinationWebhook: API.OperationMethod<
   DeleteDestinationWebhookRequest,
-  DeleteDestinationWebhookResponse,
+  DeleteDestinationPagerdutyResponse,
   DeleteDestinationWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<DeleteDestinationWebhookRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationWebhookResponse>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationPagerdutyResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -1989,7 +1255,7 @@ export const deleteDestinationWebhook: API.OperationMethod<
 }));
 
 export type DeletePolicyError = InvalidRoute | PolicyNotFound | CloudflareOpError;
-/** Delete a Notification policy. */
+/** Delete a Notification policy Delete a Notification policy. */
 export const deletePolicy: API.OperationMethod<
   DeletePolicyRequest,
   DeletePolicyResponse,
@@ -1997,7 +1263,7 @@ export const deletePolicy: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c10, 0) as any as S.Schema<DeletePolicyRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<DeletePolicyResponse>,
+  output: __S(82, __c10, 2) as any as S.Schema<DeletePolicyResponse>,
   errors: [InvalidRoute, PolicyNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2007,15 +1273,15 @@ export const deletePolicy: API.OperationMethod<
 }));
 
 export type DeleteSilenceError = InvalidRoute | SilenceNotFound | CloudflareOpError;
-/** Deletes an existing silence for an account. */
+/** Delete Silence Deletes an existing silence for an account. */
 export const deleteSilence: API.OperationMethod<
   DeleteSilenceRequest,
-  DeleteSilenceResponse,
+  DeleteDestinationPagerdutyResponse,
   DeleteSilenceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(88, __c11, 0) as any as S.Schema<DeleteSilenceRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<DeleteSilenceResponse>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationPagerdutyResponse>,
   errors: [InvalidRoute, SilenceNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2025,7 +1291,7 @@ export const deleteSilence: API.OperationMethod<
 }));
 
 export type GetDestinationEligibleError = InvalidRoute | CloudflareOpError;
-/** Get a list of all delivery mechanism types for which an account is eligible. */
+/** Get delivery mechanism eligibility Get a list of all delivery mechanism types for which an account is eligible. */
 export const getDestinationEligible: API.OperationMethod<
   GetDestinationEligibleRequest,
   GetDestinationEligibleResponse,
@@ -2043,13 +1309,13 @@ export const getDestinationEligible: API.OperationMethod<
 }));
 
 export type GetDestinationPagerdutyError = CloudflareOpError;
-/** Get a list of all configured PagerDuty services. */
+/** List PagerDuty services Get a list of all configured PagerDuty services. */
 export const getDestinationPagerduty: API.PaginatedOperationMethod<
   GetDestinationPagerdutyRequest,
   GetDestinationPagerdutyResponse,
   GetDestinationPagerdutyError,
   CloudflareOpContext,
-  DestinationsPagerdutyGetResultItem
+  AaaPagerduty
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(104, __c13, 0) as any as S.Schema<GetDestinationPagerdutyRequest>,
@@ -2066,7 +1332,7 @@ export const getDestinationPagerduty: API.PaginatedOperationMethod<
 ) as any;
 
 export type GetDestinationWebhookError = InvalidRoute | WebhookNotFound | CloudflareOpError;
-/** Get details for a single webhooks destination. */
+/** Get a webhook Get details for a single webhooks destination. */
 export const getDestinationWebhook: API.OperationMethod<
   GetDestinationWebhookRequest,
   GetDestinationWebhookResponse,
@@ -2084,7 +1350,7 @@ export const getDestinationWebhook: API.OperationMethod<
 }));
 
 export type GetPolicyError = InvalidRoute | PolicyNotFound | CloudflareOpError;
-/** Get details for a single policy. */
+/** Get a Notification policy Get details for a single policy. */
 export const getPolicy: API.OperationMethod<
   GetPolicyRequest,
   GetPolicyResponse,
@@ -2101,8 +1367,26 @@ export const getPolicy: API.OperationMethod<
   span: "GetPolicy",
 }));
 
+export type GetPolicyEmailDetailsError = CloudflareOpError;
+/** Show email unsubscribe details Shows details for unsubscribing an email address from a notification policy. */
+export const getPolicyEmailDetails: API.OperationMethod<
+  GetPolicyEmailDetailsRequest,
+  GetPolicyEmailDetailsResponse,
+  GetPolicyEmailDetailsError,
+  CloudflarePublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(128, __c16, 0) as any as S.Schema<GetPolicyEmailDetailsRequest>,
+  output: __S(129, __c16, 1) as any as S.Schema<GetPolicyEmailDetailsResponse>,
+  errors: [],
+  serviceErrors: CloudflareServiceErrors,
+  protocol: CloudflarePublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetPolicyEmailDetails",
+}));
+
 export type GetSilenceError = InvalidRoute | SilenceNotFound | CloudflareOpError;
-/** Gets a specific silence for an account. */
+/** Get Silence Gets a specific silence for an account. */
 export const getSilence: API.OperationMethod<
   GetSilenceRequest,
   GetSilenceResponse,
@@ -2120,7 +1404,7 @@ export const getSilence: API.OperationMethod<
 }));
 
 export type LinkDestinationPagerdutyError = InvalidRoute | CloudflareOpError;
-/** Links PagerDuty with the account using the integration token. */
+/** Connect PagerDuty Links PagerDuty with the account using the integration token. */
 export const linkDestinationPagerduty: API.OperationMethod<
   LinkDestinationPagerdutyRequest,
   LinkDestinationPagerdutyResponse,
@@ -2128,7 +1412,7 @@ export const linkDestinationPagerduty: API.OperationMethod<
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c18, 0) as any as S.Schema<LinkDestinationPagerdutyRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<LinkDestinationPagerdutyResponse>,
+  output: __S(16, __c2, 0) as any as S.Schema<LinkDestinationPagerdutyResponse>,
   errors: [InvalidRoute],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2138,7 +1422,7 @@ export const linkDestinationPagerduty: API.OperationMethod<
 }));
 
 export type ListAvailableAlertsError = InvalidRoute | CloudflareOpError;
-/** Gets a list of all alert types for which an account is eligible. */
+/** Get Alert Types Gets a list of all alert types for which an account is eligible. */
 export const listAvailableAlerts: API.OperationMethod<
   ListAvailableAlertsRequest,
   ListAvailableAlertsResponse,
@@ -2156,13 +1440,13 @@ export const listAvailableAlerts: API.OperationMethod<
 }));
 
 export type ListDestinationWebhooksError = CloudflareOpError;
-/** Gets a list of all configured webhook destinations. */
+/** List webhooks Gets a list of all configured webhook destinations. */
 export const listDestinationWebhooks: API.PaginatedOperationMethod<
   ListDestinationWebhooksRequest,
   ListDestinationWebhooksResponse,
   ListDestinationWebhooksError,
   CloudflareOpContext,
-  DestinationsWebhooksListResultItem
+  AaaWebhooksOutput
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(160, __c20, 0) as any as S.Schema<ListDestinationWebhooksRequest>,
@@ -2178,24 +1462,24 @@ export const listDestinationWebhooks: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type ListHistoriesError = CloudflareOpError;
-/** Gets a list of history records for notifications sent to an account. The records are displayed for last `x` number of days based on the zone plan (free = 30, pro = 30, biz = 30, ent = 90). */
-export const listHistories: API.PaginatedOperationMethod<
-  ListHistoriesRequest,
-  ListHistoriesResponse,
-  ListHistoriesError,
+export type ListHistoryError = CloudflareOpError;
+/** List History Gets a list of history records for notifications sent to an account. The records are displayed for last `x` number of days based on the zone plan (free = 30, pro = 30, biz = 30, ent = 90). */
+export const listHistory: API.PaginatedOperationMethod<
+  ListHistoryRequest,
+  ListHistoryResponse,
+  ListHistoryError,
   CloudflareOpContext,
-  HistoryListResultItem
+  AaaHistory
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(168, __c21, 0) as any as S.Schema<ListHistoriesRequest>,
-    output: __S(171, __c21, 3) as any as S.Schema<ListHistoriesResponse>,
+    input: __S(168, __c21, 0) as any as S.Schema<ListHistoryRequest>,
+    output: __S(171, __c21, 3) as any as S.Schema<ListHistoryResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
-    span: "ListHistories",
+    span: "ListHistory",
     pagination: {
       mode: "page",
       inputToken: "page",
@@ -2208,13 +1492,13 @@ export const listHistories: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListPoliciesError = CloudflareOpError;
-/** Get a list of all Notification policies. */
+/** List Notification policies Get a list of all Notification policies. */
 export const listPolicies: API.PaginatedOperationMethod<
   ListPoliciesRequest,
   ListPoliciesResponse,
   ListPoliciesError,
   CloudflareOpContext,
-  PoliciesListResultItem
+  AaaPolicies
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(176, __c22, 0) as any as S.Schema<ListPoliciesRequest>,
@@ -2231,13 +1515,13 @@ export const listPolicies: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListSilencesError = CloudflareOpError;
-/** Gets a list of silences for an account. */
+/** List Silences Gets a list of silences for an account. */
 export const listSilences: API.PaginatedOperationMethod<
   ListSilencesRequest,
   ListSilencesResponse,
   ListSilencesError,
   CloudflareOpContext,
-  SilencesListResultItem
+  AaaSilence
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(184, __c23, 0) as any as S.Schema<ListSilencesRequest>,
@@ -2253,34 +1537,16 @@ export const listSilences: API.PaginatedOperationMethod<
   cloudflarePaginate,
 ) as any;
 
-export type PoliciesEmailDetailsError = CloudflareOpError;
-/** Shows details for unsubscribing an email address from a notification policy. */
-export const policiesEmailDetails: API.OperationMethod<
-  PoliciesEmailDetailsRequest,
-  PoliciesEmailDetailsResponse,
-  PoliciesEmailDetailsError,
-  CloudflareOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<PoliciesEmailDetailsRequest>,
-  output: __S(201, __c25, 1) as any as S.Schema<PoliciesEmailDetailsResponse>,
-  errors: [],
-  serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "PoliciesEmailDetails",
-}));
-
 export type TestPolicyError = CloudflareOpError;
-/** Send a test notification for a policy to verify delivery mechanisms are working as expected. */
+/** Test a Notification policy Send a test notification for a policy to verify delivery mechanisms are working as expected. */
 export const testPolicy: API.OperationMethod<
   TestPolicyRequest,
-  TestPolicyResponse,
+  DeleteDestinationPagerdutyResponse,
   TestPolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<TestPolicyRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<TestPolicyResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<TestPolicyRequest>,
+  output: __S(56, __c7, 0) as any as S.Schema<DeleteDestinationPagerdutyResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2289,22 +1555,22 @@ export const testPolicy: API.OperationMethod<
   span: "TestPolicy",
 }));
 
-export type UnsubscribePoliciesEmailError = CloudflareOpError;
-/** Unsubscribes an email address from a notification policy. */
-export const unsubscribePoliciesEmail: API.OperationMethod<
-  UnsubscribePoliciesEmailRequest,
-  UnsubscribePoliciesEmailResponse,
-  UnsubscribePoliciesEmailError,
-  CloudflareOpContext
+export type UnsubscribePolicyEmailError = CloudflareOpError;
+/** Unsubscribe email from a Notification policy Unsubscribes an email address from a notification policy. */
+export const unsubscribePolicyEmail: API.OperationMethod<
+  UnsubscribePolicyEmailRequest,
+  UnsubscribePolicyEmailResponse,
+  UnsubscribePolicyEmailError,
+  CloudflarePublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<UnsubscribePoliciesEmailRequest>,
-  output: __S(217, __c27, 1) as any as S.Schema<UnsubscribePoliciesEmailResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<UnsubscribePolicyEmailRequest>,
+  output: __S(209, __c26, 1) as any as S.Schema<UnsubscribePolicyEmailResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
-  protocol: CloudflareProtocol,
+  protocol: CloudflarePublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UnsubscribePoliciesEmail",
+  span: "UnsubscribePolicyEmail",
 }));
 
 export type UpdateDestinationWebhookError =
@@ -2312,15 +1578,15 @@ export type UpdateDestinationWebhookError =
   | InvalidWebhookId
   | WebhookTestFailed
   | CloudflareOpError;
-/** Update a webhook destination. Only `name` can be updated. `url` and `secret` are immutable; to change them, delete the webhook and create a new one. */
+/** Update a webhook Update a webhook destination. Only `name` can be updated. `url` and `secret` are immutable; to change them, delete the webhook and create a new one. */
 export const updateDestinationWebhook: API.OperationMethod<
   UpdateDestinationWebhookRequest,
   UpdateDestinationWebhookResponse,
   UpdateDestinationWebhookError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<UpdateDestinationWebhookRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<UpdateDestinationWebhookResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<UpdateDestinationWebhookRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<UpdateDestinationWebhookResponse>,
   errors: [InvalidRoute, InvalidWebhookId, WebhookTestFailed],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -2337,15 +1603,15 @@ export type UpdatePolicyError =
   | InvalidPolicyFilters
   | InvalidAlertQuery
   | CloudflareOpError;
-/** Update a Notification policy. */
+/** Update a Notification policy Update a Notification policy. */
 export const updatePolicy: API.OperationMethod<
   UpdatePolicyRequest,
   UpdatePolicyResponse,
   UpdatePolicyError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<UpdatePolicyRequest>,
-  output: __S(8, __c1, 0) as any as S.Schema<UpdatePolicyResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<UpdatePolicyRequest>,
+  output: __S(16, __c2, 0) as any as S.Schema<UpdatePolicyResponse>,
   errors: [
     InvalidRoute,
     PolicyNotFound,
@@ -2362,16 +1628,16 @@ export const updatePolicy: API.OperationMethod<
 }));
 
 export type UpdateSilenceError = SilenceNotFound | InvalidSilence | CloudflareOpError;
-/** Updates existing silences for an account. */
+/** Update Silences Updates existing silences for an account. */
 export const updateSilence: API.PaginatedOperationMethod<
   UpdateSilenceRequest,
   UpdateSilenceResponse,
   UpdateSilenceError,
   CloudflareOpContext,
-  SilencesListResultItem
+  AaaSilence
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(242, __c30, 2) as any as S.Schema<UpdateSilenceRequest>,
+    input: __S(234, __c29, 2) as any as S.Schema<UpdateSilenceRequest>,
     output: __S(194, __c24, 2) as any as S.Schema<UpdateSilenceResponse>,
     errors: [SilenceNotFound, InvalidSilence],
     serviceErrors: CloudflareServiceErrors,
@@ -2401,6 +1667,12 @@ function __c0(j: number): any {
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
       ).annotate({ identifier: "CreateDestinationPagerdutyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDestinationPagerdutyResponse" });
   }
 }
 function __c1(j: number): any {
@@ -2408,20 +1680,10 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateDestinationPagerdutyResponse" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           name: S.String,
-          url: S.String,
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          url: S.String,
         })
           .pipe(
             T.Http({
@@ -2434,19 +1696,29 @@ function __c2(j: number): any {
       ).annotate({ identifier: "CreateDestinationWebhookRequest" });
   }
 }
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateDestinationWebhookResponse" });
+  }
+}
 function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          alertType: S.String.pipe(T.Body("alert_type")),
-          enabled: S.Boolean,
-          mechanisms: __S(42, __c5, 2),
-          name: S.String,
           alertInterval: S.optional(S.String.pipe(T.Body("alert_interval"))),
+          alertType: S.String.pipe(T.Body("alert_type")),
           description: S.optional(S.String),
-          filters: S.optional(__S(43, __c5, 3)),
+          enabled: S.Boolean,
+          filters: S.optional(__S(34, __c4, 2)),
+          mechanisms: __S(37, __c4, 5),
+          name: S.String,
         })
           .pipe(
             T.Http({
@@ -2465,347 +1737,7 @@ function __c4(j: number): any {
       return S.Array(S.String);
     case 1:
       return S.Array(S.String);
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PoliciesCreateRequestMechanismsEmailItem" });
-    case 1:
-      return S.Array(__S(40, __c5, 0));
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          email: S.optional(__S(41, __c5, 1)),
-          pagerduty: S.optional(__S(41, __c5, 1)),
-          webhooks: S.optional(__S(41, __c5, 1)),
-        }),
-      ).annotate({ identifier: "PoliciesCreateRequestMechanisms" });
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          actions: S.optional(__S(32, __c4, 0)),
-          affectedAsns: S.optional(__S(32, __c4, 0).pipe(T.Body("affected_asns"))),
-          affectedComponents: S.optional(__S(32, __c4, 0).pipe(T.Body("affected_components"))),
-          affectedLocations: S.optional(__S(32, __c4, 0).pipe(T.Body("affected_locations"))),
-          airportCode: S.optional(__S(32, __c4, 0).pipe(T.Body("airport_code"))),
-          alertTriggerPreferences: S.optional(
-            __S(32, __c4, 0).pipe(T.Body("alert_trigger_preferences")),
-          ),
-          alertTriggerPreferencesLongWindow: S.optional(
-            __S(32, __c4, 0).pipe(T.Body("alert_trigger_preferences_long_window")),
-          ),
-          alertTriggerPreferencesMinimumThreshold: S.optional(
-            __S(32, __c4, 0).pipe(T.Body("alert_trigger_preferences_minimum_threshold")),
-          ),
-          alertTriggerPreferencesOperator: S.optional(
-            __S(32, __c4, 0).pipe(T.Body("alert_trigger_preferences_operator")),
-          ),
-          alertTriggerPreferencesShortWindow: S.optional(
-            __S(32, __c4, 0).pipe(T.Body("alert_trigger_preferences_short_window")),
-          ),
-          alertTriggerPreferencesValue: S.optional(
-            __S(32, __c4, 0).pipe(T.Body("alert_trigger_preferences_value")),
-          ),
-          checkId: S.optional(__S(32, __c4, 0).pipe(T.Body("check_id"))),
-          enabled: S.optional(__S(32, __c4, 0)),
-          environment: S.optional(__S(32, __c4, 0)),
-          event: S.optional(__S(32, __c4, 0)),
-          eventSource: S.optional(__S(32, __c4, 0).pipe(T.Body("event_source"))),
-          eventType: S.optional(__S(32, __c4, 0).pipe(T.Body("event_type"))),
-          executionInterval: S.optional(__S(32, __c4, 0).pipe(T.Body("execution_interval"))),
-          groupBy: S.optional(__S(32, __c4, 0).pipe(T.Body("group_by"))),
-          healthCheckId: S.optional(__S(32, __c4, 0).pipe(T.Body("health_check_id"))),
-          incidentImpact: S.optional(__S(33, __c4, 1).pipe(T.Body("incident_impact"))),
-          inputId: S.optional(__S(32, __c4, 0).pipe(T.Body("input_id"))),
-          insightClass: S.optional(__S(32, __c4, 0).pipe(T.Body("insight_class"))),
-          limit: S.optional(__S(32, __c4, 0)),
-          logoTag: S.optional(__S(32, __c4, 0).pipe(T.Body("logo_tag"))),
-          megabitsPerSecond: S.optional(__S(32, __c4, 0).pipe(T.Body("megabits_per_second"))),
-          newHealth: S.optional(__S(32, __c4, 0).pipe(T.Body("new_health"))),
-          newStatus: S.optional(__S(32, __c4, 0).pipe(T.Body("new_status"))),
-          packetsPerSecond: S.optional(__S(32, __c4, 0).pipe(T.Body("packets_per_second"))),
-          poolId: S.optional(__S(32, __c4, 0).pipe(T.Body("pool_id"))),
-          popNames: S.optional(__S(32, __c4, 0).pipe(T.Body("pop_names"))),
-          product: S.optional(__S(32, __c4, 0)),
-          projectId: S.optional(__S(32, __c4, 0).pipe(T.Body("project_id"))),
-          protocol: S.optional(__S(32, __c4, 0)),
-          queryId: S.optional(__S(32, __c4, 0).pipe(T.Body("query_id"))),
-          queryTag: S.optional(__S(32, __c4, 0).pipe(T.Body("query_tag"))),
-          requestsPerSecond: S.optional(__S(32, __c4, 0).pipe(T.Body("requests_per_second"))),
-          selectors: S.optional(__S(32, __c4, 0)),
-          services: S.optional(__S(32, __c4, 0)),
-          slo: S.optional(__S(32, __c4, 0)),
-          source: S.optional(__S(32, __c4, 0)),
-          status: S.optional(__S(32, __c4, 0)),
-          targetHostname: S.optional(__S(32, __c4, 0).pipe(T.Body("target_hostname"))),
-          targetIp: S.optional(__S(32, __c4, 0).pipe(T.Body("target_ip"))),
-          targetZoneName: S.optional(__S(32, __c4, 0).pipe(T.Body("target_zone_name"))),
-          tokenId: S.optional(__S(32, __c4, 0).pipe(T.Body("token_id"))),
-          totalSpendDollars: S.optional(__S(32, __c4, 0).pipe(T.Body("total_spend_dollars"))),
-          trafficExclusions: S.optional(__S(33, __c4, 1).pipe(T.Body("traffic_exclusions"))),
-          tunnelId: S.optional(__S(32, __c4, 0).pipe(T.Body("tunnel_id"))),
-          tunnelName: S.optional(__S(32, __c4, 0).pipe(T.Body("tunnel_name"))),
-          type: S.optional(__S(32, __c4, 0)),
-          where: S.optional(__S(32, __c4, 0)),
-          zones: S.optional(__S(32, __c4, 0)),
-        }),
-      ).annotate({ identifier: "PoliciesCreateRequestFilters" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          endTime: S.optional(S.String.pipe(T.Body("end_time"))),
-          policyId: S.optional(S.String.pipe(T.Body("policy_id"))),
-          startTime: S.optional(S.String.pipe(T.Body("start_time"))),
-        }),
-      ).annotate({ identifier: "SilencesCreateRequestBodyItem" });
-    case 1:
-      return S.Array(__S(48, __c6, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          body: __S(49, __c6, 1).pipe(T.HttpBody()),
-        })
-          .pipe(
-            T.Http({
-              method: "POST",
-              uri: "/accounts/{account_id}/alerting/v3/silences",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "CreateSilenceRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({}).pipe(T.KeyDictionary(KEY_DICTIONARY))).annotate({
-        identifier: "CreateSilenceResponse",
-      });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/alerting/v3/destinations/pagerduty",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteDestinationPagerdutyRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          webhookId: S.String.pipe(T.Label("webhook_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteDestinationWebhookRequest" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          policyId: S.String.pipe(T.Label("policy_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeletePolicyRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          silenceId: S.String.pipe(T.Label("silence_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "DELETE",
-              uri: "/accounts/{account_id}/alerting/v3/silences/{silence_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "DeleteSilenceRequest" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/alerting/v3/destinations/eligible",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDestinationEligibleRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          eligible: S.optional(S.NullOr(S.Boolean)),
-          ready: S.optional(S.NullOr(S.Boolean)),
-          type: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DestinationsEligibleGetResultValueItem" });
-    case 2:
-      return S.Array(__S(97, __c12, 1));
-    case 3:
-      return S.Record(S.String, __S(98, __c12, 2));
-    case 4:
-      return S.suspend(() =>
-        __S(99, __c12, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDestinationEligibleResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/alerting/v3/destinations/pagerduty",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDestinationPagerdutyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "DestinationsPagerdutyGetResultItem" });
-    case 2:
-      return S.Array(__S(105, __c13, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(106, __c13, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDestinationPagerdutyResponse" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          webhookId: S.String.pipe(T.Label("webhook_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDestinationWebhookRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
-          lastFailure: S.optional(S.NullOr(S.String).pipe(T.Body("last_failure"))),
-          lastSuccess: S.optional(S.NullOr(S.String).pipe(T.Body("last_success"))),
-          name: S.optional(S.NullOr(S.String)),
-          secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          type: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetDestinationWebhookResponse" });
-  }
-}
-function __c15(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          policyId: S.String.pipe(T.Label("policy_id")),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPolicyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          alertInterval: S.optional(S.NullOr(S.String).pipe(T.Body("alert_interval"))),
-          alertType: S.optional(S.NullOr(S.String).pipe(T.Body("alert_type"))),
-          created: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          enabled: S.optional(S.NullOr(S.Boolean)),
-          filters: S.optional(S.NullOr(__S(128, __c16, 0))),
-          mechanisms: S.optional(S.NullOr(__S(131, __c16, 3))),
-          modified: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "GetPolicyResponse" });
-  }
-}
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           actions: S.optional(S.NullOr(__S(32, __c4, 0))),
@@ -2890,23 +1822,334 @@ function __c16(j: number): any {
           where: S.optional(S.NullOr(__S(32, __c4, 0))),
           zones: S.optional(S.NullOr(__S(32, __c4, 0))),
         }),
-      ).annotate({ identifier: "PoliciesGetResponseFilters" });
-    case 1:
+      ).annotate({ identifier: "AaaFilters" });
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PoliciesGetResponseMechanismsEmailItem" });
+      ).annotate({ identifier: "AaaMechanismsEmailItem" });
+    case 4:
+      return S.Array(__S(35, __c4, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          email: S.optional(S.NullOr(__S(36, __c4, 4))),
+          pagerduty: S.optional(S.NullOr(__S(36, __c4, 4))),
+          webhooks: S.optional(S.NullOr(__S(36, __c4, 4))),
+        }),
+      ).annotate({ identifier: "AaaMechanisms" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          endTime: S.optional(S.String.pipe(T.Body("end_time"))),
+          policyId: S.optional(S.String.pipe(T.Body("policy_id"))),
+          startTime: S.optional(S.String.pipe(T.Body("start_time"))),
+        }),
+      ).annotate({ identifier: "SilenceCreateRequest" });
+    case 1:
+      return S.Array(__S(40, __c5, 0));
     case 2:
-      return S.Array(__S(129, __c16, 1));
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          body: __S(41, __c5, 1).pipe(T.HttpBody()),
+        })
+          .pipe(
+            T.Http({
+              method: "POST",
+              uri: "/accounts/{account_id}/alerting/v3/silences",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "CreateSilenceRequest" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.optional(S.NullOr(S.Number)),
+          message: S.String,
+        }),
+      ).annotate({ identifier: "AaaMessage" });
+    case 1:
+      return S.Array(__S(48, __c6, 0));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(49, __c6, 1),
+          messages: __S(49, __c6, 1),
+          success: S.Boolean,
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDestinationPagerdutyResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/alerting/v3/destinations/pagerduty",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDestinationPagerdutyRequest" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          webhookId: S.String.pipe(T.Label("webhook_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteDestinationWebhookRequest" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          policyId: S.String.pipe(T.Label("policy_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeletePolicyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.NullOr(S.Number)),
+          page: S.optional(S.NullOr(S.Number)),
+          perPage: S.optional(S.NullOr(S.Number).pipe(T.Body("per_page"))),
+          totalCount: S.optional(S.NullOr(S.Number).pipe(T.Body("total_count"))),
+        }),
+      ).annotate({ identifier: "AaaResultInfo" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(49, __c6, 1),
+          messages: __S(49, __c6, 1),
+          success: S.Boolean,
+          resultInfo: S.optional(S.NullOr(__S(81, __c10, 1)).pipe(T.Body("result_info"))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeletePolicyResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          silenceId: S.String.pipe(T.Label("silence_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "DELETE",
+              uri: "/accounts/{account_id}/alerting/v3/silences/{silence_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "DeleteSilenceRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/alerting/v3/destinations/eligible",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDestinationEligibleRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          eligible: S.optional(S.NullOr(S.Boolean)),
+          ready: S.optional(S.NullOr(S.Boolean)),
+          type: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AaaEligibility" });
+    case 2:
+      return S.Array(__S(97, __c12, 1));
+    case 3:
+      return S.Record(S.String, __S(98, __c12, 2));
+    case 4:
+      return S.suspend(() =>
+        __S(99, __c12, 3).pipe(T.EnvelopePayloadRoot(), T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDestinationEligibleResponse" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/alerting/v3/destinations/pagerduty",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDestinationPagerdutyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "AaaPagerduty" });
+    case 2:
+      return S.Array(__S(105, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          email: S.optional(S.NullOr(__S(130, __c16, 2))),
-          pagerduty: S.optional(S.NullOr(__S(130, __c16, 2))),
-          webhooks: S.optional(S.NullOr(__S(130, __c16, 2))),
-        }),
-      ).annotate({ identifier: "PoliciesGetResponseMechanisms" });
+          result: __S(106, __c13, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDestinationPagerdutyResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          webhookId: S.String.pipe(T.Label("webhook_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDestinationWebhookRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
+          lastFailure: S.optional(S.NullOr(S.String).pipe(T.Body("last_failure"))),
+          lastSuccess: S.optional(S.NullOr(S.String).pipe(T.Body("last_success"))),
+          name: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetDestinationWebhookResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          policyId: S.String.pipe(T.Label("policy_id")),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPolicyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          alertInterval: S.optional(S.NullOr(S.String).pipe(T.Body("alert_interval"))),
+          alertType: S.optional(S.NullOr(S.String).pipe(T.Body("alert_type"))),
+          created: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          enabled: S.optional(S.NullOr(S.Boolean)),
+          filters: S.optional(S.NullOr(__S(34, __c4, 2))),
+          id: S.optional(S.NullOr(S.String)),
+          mechanisms: S.optional(S.NullOr(__S(37, __c4, 5))),
+          modified: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPolicyResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          policyId: S.String.pipe(T.Label("policy_id")),
+          email: S.String.pipe(T.Query()),
+          token: S.String.pipe(T.Query(), T.SensitiveValue({})),
+        })
+          .pipe(
+            T.Http({
+              method: "GET",
+              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe",
+              code: 200,
+            }),
+          )
+          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPolicyEmailDetailsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
+          email: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.NullOr(S.String)),
+          token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
+      ).annotate({ identifier: "GetPolicyEmailDetailsResponse" });
   }
 }
 function __c17(j: number): any {
@@ -2929,9 +2172,9 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           endTime: S.optional(S.NullOr(S.String).pipe(T.Body("end_time"))),
+          id: S.optional(S.NullOr(S.String)),
           policyId: S.optional(S.NullOr(S.String).pipe(T.Body("policy_id"))),
           startTime: S.optional(S.NullOr(S.String).pipe(T.Body("start_time"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
@@ -2984,7 +2227,7 @@ function __c19(j: number): any {
           filterOptions: S.optional(S.NullOr(__S(153, __c19, 1)).pipe(T.Body("filter_options"))),
           type: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "AvailableAlertsListResultValueItem" });
+      ).annotate({ identifier: "AlertTypes" });
     case 3:
       return S.Array(__S(154, __c19, 2));
     case 4:
@@ -3014,16 +2257,15 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
+          id: S.optional(S.NullOr(S.String)),
           lastFailure: S.optional(S.NullOr(S.String).pipe(T.Body("last_failure"))),
           lastSuccess: S.optional(S.NullOr(S.String).pipe(T.Body("last_success"))),
           name: S.optional(S.NullOr(S.String)),
-          secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           type: S.optional(S.NullOr(S.String)),
           url: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "DestinationsWebhooksListResultItem" });
+      ).annotate({ identifier: "AaaWebhooksOutput" });
     case 2:
       return S.Array(__S(161, __c20, 1));
     case 3:
@@ -3041,30 +2283,30 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           before: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
           since: S.optional(S.String.pipe(T.Query())),
         })
           .pipe(
             T.Http({ method: "GET", uri: "/accounts/{account_id}/alerting/v3/history", code: 200 }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListHistoriesRequest" });
+      ).annotate({ identifier: "ListHistoryRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           alertBody: S.optional(S.NullOr(S.String).pipe(T.Body("alert_body"))),
           alertType: S.optional(S.NullOr(S.String).pipe(T.Body("alert_type"))),
           description: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
           mechanism: S.optional(S.NullOr(S.String)),
           mechanismType: S.optional(S.NullOr(S.String).pipe(T.Body("mechanism_type"))),
           name: S.optional(S.NullOr(S.String)),
           policyId: S.optional(S.NullOr(S.String).pipe(T.Body("policy_id"))),
           sent: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "HistoryListResultItem" });
+      ).annotate({ identifier: "AaaHistory" });
     case 2:
       return S.Array(__S(169, __c21, 1));
     case 3:
@@ -3073,7 +2315,7 @@ function __c21(j: number): any {
           result: __S(170, __c21, 2).pipe(T.EnvelopePayload()),
           resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "ListHistoriesResponse" });
+      ).annotate({ identifier: "ListHistoryResponse" });
   }
 }
 function __c22(j: number): any {
@@ -3095,18 +2337,18 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           alertInterval: S.optional(S.NullOr(S.String).pipe(T.Body("alert_interval"))),
           alertType: S.optional(S.NullOr(S.String).pipe(T.Body("alert_type"))),
           created: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
           enabled: S.optional(S.NullOr(S.Boolean)),
-          filters: S.optional(S.NullOr(__S(128, __c16, 0))),
-          mechanisms: S.optional(S.NullOr(__S(131, __c16, 3))),
+          filters: S.optional(S.NullOr(__S(34, __c4, 2))),
+          id: S.optional(S.NullOr(S.String)),
+          mechanisms: S.optional(S.NullOr(__S(37, __c4, 5))),
           modified: S.optional(S.NullOr(S.String)),
           name: S.optional(S.NullOr(S.String)),
         }),
-      ).annotate({ identifier: "PoliciesListResultItem" });
+      ).annotate({ identifier: "AaaPolicies" });
     case 2:
       return S.Array(__S(177, __c22, 1));
     case 3:
@@ -3141,14 +2383,14 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           createdAt: S.optional(S.NullOr(S.String).pipe(T.Body("created_at"))),
           endTime: S.optional(S.NullOr(S.String).pipe(T.Body("end_time"))),
+          id: S.optional(S.NullOr(S.String)),
           policyId: S.optional(S.NullOr(S.String).pipe(T.Body("policy_id"))),
           startTime: S.optional(S.NullOr(S.String).pipe(T.Body("start_time"))),
           updatedAt: S.optional(S.NullOr(S.String).pipe(T.Body("updated_at"))),
         }),
-      ).annotate({ identifier: "SilencesListResultItem" });
+      ).annotate({ identifier: "AaaSilence" });
     case 1:
       return S.Array(__S(192, __c24, 0));
     case 2:
@@ -3161,37 +2403,6 @@ function __c24(j: number): any {
   }
 }
 function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          policyId: S.String.pipe(T.Label("policy_id")),
-          token: S.String.pipe(T.Query(), T.SensitiveValue({})),
-          email: S.String.pipe(T.Query()),
-        })
-          .pipe(
-            T.Http({
-              method: "GET",
-              uri: "/accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe",
-              code: 200,
-            }),
-          )
-          .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PoliciesEmailDetailsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.NullOr(S.String)),
-          token: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
-          email: S.optional(S.NullOr(S.String)),
-          name: S.optional(S.NullOr(S.String)),
-        }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "PoliciesEmailDetailsResponse" });
-  }
-}
-function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3214,15 +2425,15 @@ function __c26(j: number): any {
       ).annotate({ identifier: "TestPolicyRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
           policyId: S.String.pipe(T.Label("policy_id")),
-          token: S.String.pipe(T.Query(), T.SensitiveValue({})),
           email: S.String.pipe(T.Query()),
+          token: S.String.pipe(T.Query(), T.SensitiveValue({})),
         })
           .pipe(
             T.Http({
@@ -3232,18 +2443,18 @@ function __c27(j: number): any {
             }),
           )
           .pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UnsubscribePoliciesEmailRequest" });
+      ).annotate({ identifier: "UnsubscribePolicyEmailRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.NullOr(S.String)),
           accountId: S.optional(S.NullOr(S.String).pipe(T.Body("account_id"))),
           email: S.optional(S.NullOr(S.String)),
+          id: S.optional(S.NullOr(S.String)),
         }).pipe(T.KeyDictionary(KEY_DICTIONARY)),
-      ).annotate({ identifier: "UnsubscribePoliciesEmailResponse" });
+      ).annotate({ identifier: "UnsubscribePolicyEmailResponse" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3263,7 +2474,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "UpdateDestinationWebhookRequest" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3274,8 +2485,8 @@ function __c29(j: number): any {
           alertType: S.optional(S.String.pipe(T.Body("alert_type"))),
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          filters: S.optional(__S(43, __c5, 3)),
-          mechanisms: S.optional(__S(42, __c5, 2)),
+          filters: S.optional(__S(34, __c4, 2)),
+          mechanisms: S.optional(__S(37, __c4, 5)),
           name: S.optional(S.String),
         })
           .pipe(
@@ -3289,23 +2500,23 @@ function __c29(j: number): any {
       ).annotate({ identifier: "UpdatePolicyRequest" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
           endTime: S.optional(S.String.pipe(T.Body("end_time"))),
+          id: S.optional(S.String),
           startTime: S.optional(S.String.pipe(T.Body("start_time"))),
         }),
-      ).annotate({ identifier: "SilencesUpdateRequestBodyItem" });
+      ).annotate({ identifier: "SilenceUpdateRequest" });
     case 1:
-      return S.Array(__S(240, __c30, 0));
+      return S.Array(__S(232, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           accountId: S.String.pipe(T.Label("account_id")),
-          body: __S(241, __c30, 1).pipe(T.HttpBody()),
+          body: __S(233, __c29, 1).pipe(T.HttpBody()),
         })
           .pipe(
             T.Http({

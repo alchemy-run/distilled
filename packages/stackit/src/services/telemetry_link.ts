@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Response4xx | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Response4xx | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -67,7 +73,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type CreateFolderBackflushJobRequestRegionId = "eu01" | "eu02";
 export interface CreateFolderBackflushJobRequest {
@@ -125,7 +137,7 @@ export interface CreateOrUpdateFolderTelemetryLinkRequest {
   /** The STACKIT region name the resource is located in. */
   regionId: CreateOrUpdateFolderTelemetryLinkRequestRegionId | (string & {});
   /** The access token. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** The description is a longer text chosen by the user to provide more context for the resource. */
   description?: string | undefined;
   /** The display name is a short name chosen by the user to identify the resource. */
@@ -150,7 +162,7 @@ export type TelemetryLinkResponseStatus =
   | "deleting";
 export interface TelemetryLinkResponse {
   /** The access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The point in time the resource was created. */
   createTime: string;
   /** The description is a longer text chosen by the user to provide more context for the resource. */
@@ -181,7 +193,7 @@ export interface CreateOrUpdateOrganizationTelemetryLinkRequest {
   /** The STACKIT region name the resource is located in. */
   regionId: CreateOrUpdateOrganizationTelemetryLinkRequestRegionId | (string & {});
   /** The access token. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** The description is a longer text chosen by the user to provide more context for the resource. */
   description?: string | undefined;
   /** The display name is a short name chosen by the user to identify the resource. */
@@ -204,7 +216,7 @@ export interface CreateOrUpdateProjectTelemetryLinkRequest {
   /** The STACKIT region name the resource is located in. */
   regionId: CreateOrUpdateProjectTelemetryLinkRequestRegionId | (string & {});
   /** The access token. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** The description is a longer text chosen by the user to provide more context for the resource. */
   description?: string | undefined;
   /** The display name is a short name chosen by the user to identify the resource. */
@@ -349,7 +361,7 @@ export interface PartialUpdateFolderTelemetryLinkRequest {
   /** The STACKIT region name the resource is located in. */
   regionId: PartialUpdateFolderTelemetryLinkRequestRegionId | (string & {});
   /** The access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The description is a longer text chosen by the user to provide more context for the resource. */
   description?: string | undefined;
   /** The display name is a short name chosen by the user to identify the resource. */
@@ -372,7 +384,7 @@ export interface PartialUpdateOrganizationTelemetryLinkRequest {
   /** The STACKIT region name the resource is located in. */
   regionId: PartialUpdateOrganizationTelemetryLinkRequestRegionId | (string & {});
   /** The access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The description is a longer text chosen by the user to provide more context for the resource. */
   description?: string | undefined;
   /** The display name is a short name chosen by the user to identify the resource. */
@@ -395,7 +407,7 @@ export interface PartialUpdateProjectTelemetryLinkRequest {
   /** The STACKIT region name the resource is located in. */
   regionId: PartialUpdateProjectTelemetryLinkRequestRegionId | (string & {});
   /** The access token. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   /** The description is a longer text chosen by the user to provide more context for the resource. */
   description?: string | undefined;
   /** The display name is a short name chosen by the user to identify the resource. */

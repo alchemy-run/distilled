@@ -1,0 +1,85 @@
+{
+  "description": "Operation names the spec does not give: 16 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#AccountsLogsExplorerDatasetsList",
+      "path": "/shapes/com.cloudflare.logs#ListExplorerDatasetsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#AccountsLogsExplorerDatasetsCreate",
+      "path": "/shapes/com.cloudflare.logs#CreateExplorerDatasetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#AccountsLogsExplorerDatasetsDelete",
+      "path": "/shapes/com.cloudflare.logs#DeleteExplorerDatasetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#AccountsLogsExplorerDatasetsGet",
+      "path": "/shapes/com.cloudflare.logs#GetExplorerDatasetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#AccountsLogsExplorerDatasetsUpdate",
+      "path": "/shapes/com.cloudflare.logs#UpdateExplorerDatasetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#AccountsLogsExplorerDatasetsAvailableList",
+      "path": "/shapes/com.cloudflare.logs#ListAvailableExplorerDatasetsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#AccountsLogsExplorerQueryGet",
+      "path": "/shapes/com.cloudflare.logs#GetExplorerQueryForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#AccountsLogsExplorerQueryPost",
+      "path": "/shapes/com.cloudflare.logs#QueryExplorerForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ZonesLogsExplorerDatasetsList",
+      "path": "/shapes/com.cloudflare.logs#ListExplorerDatasetsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ZonesLogsExplorerDatasetsCreate",
+      "path": "/shapes/com.cloudflare.logs#CreateExplorerDatasetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ZonesLogsExplorerDatasetsDelete",
+      "path": "/shapes/com.cloudflare.logs#DeleteExplorerDatasetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ZonesLogsExplorerDatasetsGet",
+      "path": "/shapes/com.cloudflare.logs#GetExplorerDatasetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ZonesLogsExplorerDatasetsUpdate",
+      "path": "/shapes/com.cloudflare.logs#UpdateExplorerDatasetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ZonesLogsExplorerDatasetsAvailableList",
+      "path": "/shapes/com.cloudflare.logs#ListAvailableExplorerDatasetsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ZonesLogsExplorerQueryGet",
+      "path": "/shapes/com.cloudflare.logs#GetExplorerQueryForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.logs#ZonesLogsExplorerQueryPost",
+      "path": "/shapes/com.cloudflare.logs#QueryExplorerForZone"
+    }
+  ]
+}

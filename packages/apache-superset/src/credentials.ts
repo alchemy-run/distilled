@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Apache Superset credentials -- hand-written.
  *
@@ -11,6 +10,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * `POST /api/v1/security/login`. Spec paths already include `/api/v1`, so
  * `apiBaseUrl` is the instance origin.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -29,18 +31,26 @@ export class Credentials
     "ApacheSupersetCredentials",
   ) {}
 
+/**
+ * The instance origin for operations that send no credentials. The
+ * credentials layers set it to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "ApacheSupersetApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
 /** Layer from a JWT access token + optional instance URL. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+}): Layer.Layer<Credentials> => {
+  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
+  return Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed({ apiKey: config.apiKey, apiBaseUrl })),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)),
   );
+};
 
 /**
  * Reads SUPERSET_ACCESS_TOKEN (required) and SUPERSET_URL (optional instance
@@ -49,23 +59,19 @@ export const fromApiKey = (config: {
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
-  /*@__PURE__*/ Effect.map(
-    /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.SUPERSET_ACCESS_TOKEN;
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.gen(function* () {
+    const apiKey = yield* EffectConfig.get("SUPERSET_ACCESS_TOKEN");
 
-      if (!apiKey) {
-        return yield* new ConfigError({
-          message: "SUPERSET_ACCESS_TOKEN environment variable is required",
-        });
-      }
+    if (!apiKey) {
+      return yield* new ConfigError({
+        message: "SUPERSET_ACCESS_TOKEN environment variable is required",
+      });
+    }
 
-      return {
-        apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.SUPERSET_URL ?? DEFAULT_API_BASE_URL,
-      };
-    }),
-    (config) => Effect.succeed(config),
-  ),
+    return fromApiKey({
+      apiKey: Redacted.make(apiKey),
+      apiBaseUrl: (yield* EffectConfig.get("SUPERSET_URL")) ?? DEFAULT_API_BASE_URL,
+    });
+  }),
 );

@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * GustoProtocol -- hand-written.
  *
@@ -21,10 +15,19 @@ import {
  *             classes by status, then the shared HTTP-status classes, then
  *             {@link UnknownGustoError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiEndpoint, Credentials } from "./credentials.ts";
 import { UnknownGustoError, GustoParseError, type GustoServiceError } from "./errors.ts";
 
 /**
@@ -34,10 +37,15 @@ import { UnknownGustoError, GustoParseError, type GustoServiceError } from "./er
  * `API.OperationMethod<I, O, GustoOpError, GustoOpContext>` explicitly so the
  * compiler never infers these back out of the schema generics.
  */
-export type GustoOpError = GustoServiceError | ErrorOf<typeof GustoProtocol>;
+export type GustoOpError =
+  | GustoServiceError
+  | ErrorOf<typeof GustoProtocol | typeof GustoPublicProtocol>;
 
 /** Context (requirements) shared by every generated Gusto operation. */
 export type GustoOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the OAuth token endpoints, which send no credentials. */
+export type GustoPublicOpContext = HttpClient.HttpClient;
 
 /**
  * Gusto's error body is `{ errors: [{ error_key, category, message }] }`.
@@ -68,6 +76,12 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownGustoError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new GustoParseError({ body, cause }),
+};
+
 export const GustoProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
@@ -77,7 +91,14 @@ export const GustoProtocol = /*@__PURE__*/ restProtocol({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
     "X-Gusto-API-Version": creds.apiVersion,
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownGustoError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new GustoParseError({ body, cause }),
+  ...failures,
+});
+
+export const GustoPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiEndpoint),
+  baseUrl: (endpoint) => endpoint.apiBaseUrl,
+  headers: (endpoint) => ({
+    "X-Gusto-API-Version": endpoint.apiVersion,
+  }),
+  ...failures,
 });

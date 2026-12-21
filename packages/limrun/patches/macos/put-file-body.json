@@ -1,5 +1,5 @@
 {
-  "description": "`PUT /files` takes the file's bytes as an `application/octet-stream` body, which the OpenAPI converter drops (it reads JSON, form and multipart bodies only). Observed on 2026-12-04: `PUT /files?path=probe/dir/a.txt` with `Content-Type: application/octet-stream` and body `hello` answered 200 `{\"path\":\"/Users/limrun/probe/dir/a.txt\"}`, and `GET /files/list?path=probe/dir` then listed `a.txt` with `size: 5`. The official TypeScript SDK sends the same request (limrun-inc/typescript-sdk src/internal/file-transfer.ts, `pushFile`).",
+  "description": "`PUT /files` takes the file's bytes as an `application/octet-stream` body. The converter makes it the `body` member; the spec gives it no description, so document it here. Observed on 2026-12-04: `PUT /files?path=probe/dir/a.txt` with `Content-Type: application/octet-stream` and body `hello` answered 200 `{\"path\":\"/Users/limrun/probe/dir/a.txt\"}`, and `GET /files/list?path=probe/dir` then listed `a.txt` with `size: 5`. The official TypeScript SDK sends the same request (limrun-inc/typescript-sdk src/internal/file-transfer.ts, `pushFile`).",
   "patches": [
     {
       "op": "add",
@@ -12,11 +12,6 @@
           "smithy.api#documentation": "The file's bytes."
         }
       }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.limrun.macos#PutFile/traits/smithy.api#http/bodyMediaType",
-      "value": "application/octet-stream"
     }
   ]
 }

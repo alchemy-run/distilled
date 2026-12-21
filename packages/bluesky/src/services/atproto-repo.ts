@@ -34,7 +34,12 @@ export class InvalidSwap
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "InvalidSwap" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The XRPC error `RecordNotFound`. */
 export class RecordNotFound
@@ -45,7 +50,12 @@ export class RecordNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ body: { "/error": "RecordNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type ApplyWritesCreateType = "com.atproto.repo.applyWrites#create";
 /** Operation which creates a new record. */

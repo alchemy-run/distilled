@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateMessageRequestAttachmentsItem {
@@ -289,12 +301,16 @@ export type ExternalMessageEmailStatus =
   | "refused_spam"
   | "delayed";
 export interface ExternalMessageEmail {
+  /** When the recipient first clicked a link in the email, as an ISO 8601 timestamp. `null` when no click was reported. */
+  clicked_at: string | null;
   /** The address the email was sent from. */
   from_address: string | null;
   /** The email's ID, prefixed `emsg_`. */
   id: string;
   /** Always `email_message`. */
   object: ExternalMessageEmailObject;
+  /** When the recipient first opened the email, as an ISO 8601 timestamp. `null` when no open was reported. */
+  opened_at: string | null;
   /** The delivery status for this email. */
   status: ExternalMessageEmailStatus;
   /** The email's subject. */
@@ -1184,9 +1200,11 @@ function __c10(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
+          clicked_at: S.NullOr(S.String),
           from_address: S.NullOr(S.String),
           id: S.String,
           object: S.String,
+          opened_at: S.NullOr(S.String),
           status: S.String,
           subject: S.NullOr(S.String),
           to_address: S.NullOr(S.String),

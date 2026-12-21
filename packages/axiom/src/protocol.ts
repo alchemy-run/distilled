@@ -1,10 +1,3 @@
-import { setOwnKey } from "@distilled.cloud/core/plain-values";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * AxiomProtocol -- hand-written.
  *
@@ -27,10 +20,20 @@ import {
  *             `{ error, message }` (edge-query) -- unified by a lenient
  *             extractor; the HTTP status stays the authoritative signal.
  */
+
+import { setOwnKey } from "@distilled.cloud/core/plain-values";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { UnknownAxiomError, AxiomParseError, type AxiomServiceError } from "./errors.ts";
 
 /**
@@ -40,10 +43,15 @@ import { UnknownAxiomError, AxiomParseError, type AxiomServiceError } from "./er
  * `API.OperationMethod<I, O, AxiomOpError, AxiomOpContext>` explicitly so the
  * compiler never infers these back out of the schema generics.
  */
-export type AxiomOpError = AxiomServiceError | ErrorOf<typeof AxiomProtocol>;
+export type AxiomOpError =
+  | AxiomServiceError
+  | ErrorOf<typeof AxiomProtocol | typeof AxiomPublicProtocol>;
 
-/** Context (requirements) shared by every generated Axiom operation. */
+/** Context (requirements) of every Axiom operation that sends credentials. */
 export type AxiomOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type AxiomPublicOpContext = HttpClient.HttpClient;
 
 /**
  * Axiom's backend (Go) serializes nil slices and omitted optional fields as
@@ -82,6 +90,13 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
+const failures = {
+  errorEnvelope,
+  transformResponse: stripNulls,
+  unknownError: (info: RestErrorInfo) => new UnknownAxiomError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new AxiomParseError({ body, cause }),
+};
+
 export const AxiomProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
@@ -91,8 +106,12 @@ export const AxiomProtocol = /*@__PURE__*/ restProtocol({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
     ...(creds.orgId ? { "X-Axiom-Org-ID": creds.orgId } : {}),
   }),
-  errorEnvelope,
-  transformResponse: stripNulls,
-  unknownError: (info) => new UnknownAxiomError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new AxiomParseError({ body, cause }),
+  ...failures,
+});
+
+export const AxiomPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

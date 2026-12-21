@@ -192,12 +192,12 @@ export interface BatchAssociateAssessmentReportEvidenceResponse {
   evidenceIds?: string[] | undefined;
   errors?: AssessmentReportEvidenceError[] | undefined;
 }
-export type DelegationComment = string | redacted.Redacted<string>;
+export type DelegationComment = redacted.Redacted<string>;
 export type ControlSetId = string;
 export type IamArn = string;
 export type RoleType = "PROCESS_OWNER" | "RESOURCE_OWNER" | (string & {});
 export interface CreateDelegationRequest {
-  comment?: string | redacted.Redacted<string> | undefined;
+  comment?: redacted.Redacted<string> | undefined;
   controlSetId?: string | undefined;
   roleArn?: string | undefined;
   roleType?: RoleType | undefined;
@@ -207,12 +207,12 @@ export interface BatchCreateDelegationByAssessmentRequest {
   createDelegationRequests: CreateDelegationRequest[];
   assessmentId: string;
 }
-export type AssessmentName = string | redacted.Redacted<string>;
+export type AssessmentName = redacted.Redacted<string>;
 export type DelegationStatus = "IN_PROGRESS" | "UNDER_REVIEW" | "COMPLETE" | (string & {});
-export type CreatedBy = string | redacted.Redacted<string>;
+export type CreatedBy = redacted.Redacted<string>;
 export interface Delegation {
   id?: string | undefined;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
   assessmentId?: string | undefined;
   status?: DelegationStatus | undefined;
   roleArn?: string | undefined;
@@ -220,8 +220,8 @@ export interface Delegation {
   creationTime?: Date | undefined;
   lastUpdated?: Date | undefined;
   controlSetId?: string | undefined;
-  comment?: string | redacted.Redacted<string> | undefined;
-  createdBy?: string | redacted.Redacted<string> | undefined;
+  comment?: redacted.Redacted<string> | undefined;
+  createdBy?: redacted.Redacted<string> | undefined;
 }
 export type Delegations = Delegation[];
 export interface BatchCreateDelegationByAssessmentError_ {
@@ -258,12 +258,12 @@ export interface BatchDisassociateAssessmentReportEvidenceResponse {
   errors?: AssessmentReportEvidenceError[] | undefined;
 }
 export type S3Url = string;
-export type ManualEvidenceTextResponse = string | redacted.Redacted<string>;
-export type ManualEvidenceLocalFileName = string | redacted.Redacted<string>;
+export type ManualEvidenceTextResponse = redacted.Redacted<string>;
+export type ManualEvidenceLocalFileName = redacted.Redacted<string>;
 export interface ManualEvidence {
   s3ResourcePath?: string | undefined;
-  textResponse?: string | redacted.Redacted<string> | undefined;
-  evidenceFileName?: string | redacted.Redacted<string> | undefined;
+  textResponse?: redacted.Redacted<string> | undefined;
+  evidenceFileName?: redacted.Redacted<string> | undefined;
 }
 export type ManualEvidenceList = ManualEvidence[];
 export interface BatchImportEvidenceToAssessmentControlRequest {
@@ -282,18 +282,18 @@ export type BatchImportEvidenceToAssessmentControlErrors =
 export interface BatchImportEvidenceToAssessmentControlResponse {
   errors?: BatchImportEvidenceToAssessmentControlError_[] | undefined;
 }
-export type AssessmentDescription = string | redacted.Redacted<string>;
+export type AssessmentDescription = redacted.Redacted<string>;
 export type AssessmentReportDestinationType = "S3" | (string & {});
 export interface AssessmentReportsDestination {
   destinationType?: AssessmentReportDestinationType | undefined;
   destination?: string | undefined;
 }
 export type AccountId = string;
-export type EmailAddress = string | redacted.Redacted<string>;
+export type EmailAddress = redacted.Redacted<string>;
 export type AccountName = string;
 export interface AWSAccount {
   id?: string | undefined;
-  emailAddress?: string | redacted.Redacted<string> | undefined;
+  emailAddress?: redacted.Redacted<string> | undefined;
   name?: string | undefined;
 }
 export type AWSAccounts = AWSAccount[];
@@ -315,8 +315,8 @@ export type TagKey = string;
 export type TagValue = string;
 export type TagMap = { [key: string]: string | undefined };
 export interface CreateAssessmentRequest {
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   assessmentReportsDestination: AssessmentReportsDestination;
   scope: Scope;
   roles: Role[];
@@ -324,13 +324,13 @@ export interface CreateAssessmentRequest {
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type AuditManagerArn = string;
-export type ComplianceType = string | redacted.Redacted<string>;
+export type ComplianceType = redacted.Redacted<string>;
 export type AssessmentStatus = "ACTIVE" | "INACTIVE" | (string & {});
 export interface AssessmentMetadata {
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   id?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   status?: AssessmentStatus | undefined;
   assessmentReportsDestination?: AssessmentReportsDestination | undefined;
   scope?: Scope | undefined;
@@ -342,22 +342,22 @@ export interface AssessmentMetadata {
 export type AssessmentFrameworkDescription = string;
 export type Filename = string;
 export interface FrameworkMetadata {
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   description?: string | undefined;
   logo?: string | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
 }
 export type NonEmptyString = string;
 export type ControlSetStatus = "ACTIVE" | "UNDER_REVIEW" | "REVIEWED" | (string & {});
 export type ControlName = string;
-export type ControlDescription = string | redacted.Redacted<string>;
+export type ControlDescription = redacted.Redacted<string>;
 export type ControlStatus = "UNDER_REVIEW" | "REVIEWED" | "INACTIVE" | (string & {});
 export type ControlResponse = "MANUAL" | "AUTOMATE" | "DEFER" | "IGNORE" | (string & {});
-export type Username = string | redacted.Redacted<string>;
-export type ControlCommentBody = string | redacted.Redacted<string>;
+export type Username = redacted.Redacted<string>;
+export type ControlCommentBody = redacted.Redacted<string>;
 export interface ControlComment {
-  authorName?: string | redacted.Redacted<string> | undefined;
-  commentBody?: string | redacted.Redacted<string> | undefined;
+  authorName?: redacted.Redacted<string> | undefined;
+  commentBody?: redacted.Redacted<string> | undefined;
   postedDate?: Date | undefined;
 }
 export type ControlComments = ControlComment[];
@@ -365,7 +365,7 @@ export type EvidenceSources = string[];
 export interface AssessmentControl {
   id?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status?: ControlStatus | undefined;
   response?: ControlResponse | undefined;
   comments?: ControlComment[] | undefined;
@@ -416,16 +416,16 @@ export type CreateAssessmentFrameworkControlSets = CreateAssessmentFrameworkCont
 export interface CreateAssessmentFrameworkRequest {
   name: string;
   description?: string | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   controlSets: CreateAssessmentFrameworkControlSet[];
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type FrameworkType = "Standard" | "Custom" | (string & {});
 export type ControlSources = string;
 export type ControlType = "Standard" | "Custom" | "Core" | (string & {});
-export type TestingInformation = string | redacted.Redacted<string>;
-export type ActionPlanTitle = string | redacted.Redacted<string>;
-export type ActionPlanInstructions = string | redacted.Redacted<string>;
+export type TestingInformation = redacted.Redacted<string>;
+export type ActionPlanTitle = redacted.Redacted<string>;
+export type ActionPlanInstructions = redacted.Redacted<string>;
 export type SourceName = string;
 export type SourceDescription = string;
 export type SourceSetUpOption =
@@ -448,7 +448,7 @@ export interface SourceKeyword {
   keywordValue?: string | undefined;
 }
 export type SourceFrequency = "DAILY" | "WEEKLY" | "MONTHLY" | (string & {});
-export type TroubleshootingText = string | redacted.Redacted<string>;
+export type TroubleshootingText = redacted.Redacted<string>;
 export interface ControlMappingSource {
   sourceId?: string | undefined;
   sourceName?: string | undefined;
@@ -457,26 +457,26 @@ export interface ControlMappingSource {
   sourceType?: SourceType | undefined;
   sourceKeyword?: SourceKeyword | undefined;
   sourceFrequency?: SourceFrequency | undefined;
-  troubleshootingText?: string | redacted.Redacted<string> | undefined;
+  troubleshootingText?: redacted.Redacted<string> | undefined;
 }
 export type ControlMappingSources = ControlMappingSource[];
-export type LastUpdatedBy = string | redacted.Redacted<string>;
+export type LastUpdatedBy = redacted.Redacted<string>;
 export type ControlState = "ACTIVE" | "END_OF_SUPPORT" | (string & {});
 export interface Control {
   arn?: string | undefined;
   id?: string | undefined;
   type?: ControlType | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
-  testingInformation?: string | redacted.Redacted<string> | undefined;
-  actionPlanTitle?: string | redacted.Redacted<string> | undefined;
-  actionPlanInstructions?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  testingInformation?: redacted.Redacted<string> | undefined;
+  actionPlanTitle?: redacted.Redacted<string> | undefined;
+  actionPlanInstructions?: redacted.Redacted<string> | undefined;
   controlSources?: string | undefined;
   controlMappingSources?: ControlMappingSource[] | undefined;
   createdAt?: Date | undefined;
   lastUpdatedAt?: Date | undefined;
-  createdBy?: string | redacted.Redacted<string> | undefined;
-  lastUpdatedBy?: string | redacted.Redacted<string> | undefined;
+  createdBy?: redacted.Redacted<string> | undefined;
+  lastUpdatedBy?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   state?: ControlState | undefined;
 }
@@ -492,26 +492,26 @@ export interface Framework {
   id?: string | undefined;
   name?: string | undefined;
   type?: FrameworkType | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   description?: string | undefined;
   logo?: string | undefined;
   controlSources?: string | undefined;
   controlSets?: ControlSet[] | undefined;
   createdAt?: Date | undefined;
   lastUpdatedAt?: Date | undefined;
-  createdBy?: string | redacted.Redacted<string> | undefined;
-  lastUpdatedBy?: string | redacted.Redacted<string> | undefined;
+  createdBy?: redacted.Redacted<string> | undefined;
+  lastUpdatedBy?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface CreateAssessmentFrameworkResponse {
   framework?: Framework | undefined;
 }
 export type AssessmentReportName = string;
-export type AssessmentReportDescription = string | redacted.Redacted<string>;
+export type AssessmentReportDescription = redacted.Redacted<string>;
 export type QueryStatement = string;
 export interface CreateAssessmentReportRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   assessmentId: string;
   queryStatement?: string | undefined;
 }
@@ -519,11 +519,11 @@ export type AssessmentReportStatus = "COMPLETE" | "IN_PROGRESS" | "FAILED" | (st
 export interface AssessmentReport {
   id?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   awsAccountId?: string | undefined;
   assessmentId?: string | undefined;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
-  author?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
+  author?: redacted.Redacted<string> | undefined;
   status?: AssessmentReportStatus | undefined;
   creationTime?: Date | undefined;
 }
@@ -537,15 +537,15 @@ export interface CreateControlMappingSource {
   sourceType?: SourceType | undefined;
   sourceKeyword?: SourceKeyword | undefined;
   sourceFrequency?: SourceFrequency | undefined;
-  troubleshootingText?: string | redacted.Redacted<string> | undefined;
+  troubleshootingText?: redacted.Redacted<string> | undefined;
 }
 export type CreateControlMappingSources = CreateControlMappingSource[];
 export interface CreateControlRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  testingInformation?: string | redacted.Redacted<string> | undefined;
-  actionPlanTitle?: string | redacted.Redacted<string> | undefined;
-  actionPlanInstructions?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  testingInformation?: redacted.Redacted<string> | undefined;
+  actionPlanTitle?: redacted.Redacted<string> | undefined;
+  actionPlanInstructions?: redacted.Redacted<string> | undefined;
   controlMappingSources: CreateControlMappingSource[];
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -669,7 +669,7 @@ export interface GetDelegationsRequest {
 }
 export interface DelegationMetadata {
   id?: string | undefined;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
   assessmentId?: string | undefined;
   status?: DelegationStatus | undefined;
   roleArn?: string | undefined;
@@ -731,7 +731,7 @@ export interface GetEvidenceByEvidenceFolderResponse {
   nextToken?: string | undefined;
 }
 export interface GetEvidenceFileUploadUrlRequest {
-  fileName: string | redacted.Redacted<string>;
+  fileName: redacted.Redacted<string>;
 }
 export interface GetEvidenceFileUploadUrlResponse {
   evidenceFileName?: string | undefined;
@@ -844,7 +844,7 @@ export type SettingAttribute =
 export interface GetSettingsRequest {
   attribute: SettingAttribute;
 }
-export type SNSTopic = string | redacted.Redacted<string>;
+export type SNSTopic = redacted.Redacted<string>;
 export type KmsKey = string;
 export type CloudTrailArn = string;
 export type EvidenceFinderEnablementStatus =
@@ -875,7 +875,7 @@ export interface DefaultExportDestination {
 }
 export interface Settings {
   isAwsOrgEnabled?: boolean | undefined;
-  snsTopic?: string | redacted.Redacted<string> | undefined;
+  snsTopic?: redacted.Redacted<string> | undefined;
   defaultAssessmentReportsDestination?: AssessmentReportsDestination | undefined;
   defaultProcessOwners?: Role[] | undefined;
   kmsKey?: string | undefined;
@@ -924,7 +924,7 @@ export interface AssessmentFrameworkMetadata {
   name?: string | undefined;
   description?: string | undefined;
   logo?: string | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   controlsCount?: number | undefined;
   controlSetsCount?: number | undefined;
   createdAt?: Date | undefined;
@@ -967,7 +967,7 @@ export interface AssessmentFrameworkShareRequest {
   comment?: string | undefined;
   standardControlsCount?: number | undefined;
   customControlsCount?: number | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
 }
 export type AssessmentFrameworkShareRequestList = AssessmentFrameworkShareRequest[];
 export interface ListAssessmentFrameworkShareRequestsResponse {
@@ -981,10 +981,10 @@ export interface ListAssessmentReportsRequest {
 export interface AssessmentReportMetadata {
   id?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   assessmentId?: string | undefined;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
-  author?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
+  author?: redacted.Redacted<string> | undefined;
   status?: AssessmentReportStatus | undefined;
   creationTime?: Date | undefined;
 }
@@ -999,9 +999,9 @@ export interface ListAssessmentsRequest {
   maxResults?: number | undefined;
 }
 export interface AssessmentMetadataItem {
-  name?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
   id?: string | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   status?: AssessmentStatus | undefined;
   roles?: Role[] | undefined;
   delegations?: Delegation[] | undefined;
@@ -1100,7 +1100,7 @@ export type TimestampUUID = string;
 export interface Notification {
   id?: string | undefined;
   assessmentId?: string | undefined;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
   controlSetId?: string | undefined;
   controlSetName?: string | undefined;
   description?: string | undefined;
@@ -1154,8 +1154,8 @@ export interface UntagResourceRequest {
 export interface UntagResourceResponse {}
 export interface UpdateAssessmentRequest {
   assessmentId: string;
-  assessmentName?: string | redacted.Redacted<string> | undefined;
-  assessmentDescription?: string | redacted.Redacted<string> | undefined;
+  assessmentName?: redacted.Redacted<string> | undefined;
+  assessmentDescription?: redacted.Redacted<string> | undefined;
   scope: Scope;
   assessmentReportsDestination?: AssessmentReportsDestination | undefined;
   roles?: Role[] | undefined;
@@ -1168,7 +1168,7 @@ export interface UpdateAssessmentControlRequest {
   controlSetId: string;
   controlId: string;
   controlStatus?: ControlStatus | undefined;
-  commentBody?: string | redacted.Redacted<string> | undefined;
+  commentBody?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateAssessmentControlResponse {
   control?: AssessmentControl | undefined;
@@ -1177,7 +1177,7 @@ export interface UpdateAssessmentControlSetStatusRequest {
   assessmentId: string;
   controlSetId: string;
   status: ControlSetStatus;
-  comment: string | redacted.Redacted<string>;
+  comment: redacted.Redacted<string>;
 }
 export interface UpdateAssessmentControlSetStatusResponse {
   controlSet?: AssessmentControlSet | undefined;
@@ -1192,7 +1192,7 @@ export interface UpdateAssessmentFrameworkRequest {
   frameworkId: string;
   name: string;
   description?: string | undefined;
-  complianceType?: string | redacted.Redacted<string> | undefined;
+  complianceType?: redacted.Redacted<string> | undefined;
   controlSets: UpdateAssessmentFrameworkControlSet[];
 }
 export interface UpdateAssessmentFrameworkResponse {
@@ -1217,10 +1217,10 @@ export interface UpdateAssessmentStatusResponse {
 export interface UpdateControlRequest {
   controlId: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
-  testingInformation?: string | redacted.Redacted<string> | undefined;
-  actionPlanTitle?: string | redacted.Redacted<string> | undefined;
-  actionPlanInstructions?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
+  testingInformation?: redacted.Redacted<string> | undefined;
+  actionPlanTitle?: redacted.Redacted<string> | undefined;
+  actionPlanInstructions?: redacted.Redacted<string> | undefined;
   controlMappingSources: ControlMappingSource[];
 }
 export interface UpdateControlResponse {

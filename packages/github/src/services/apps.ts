@@ -41,7 +41,12 @@ export class AppKeyNotReady
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 401, message: { includes: "Integration must generate a public key" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AddRepoToInstallationForAuthenticatedUserRequest {
   /** The unique identifier of the installation. */
@@ -54,7 +59,7 @@ export interface CheckTokenRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
   /** The access_token of the OAuth or GitHub application. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 /** A list of scopes that this authorization is in. */
 export type AuthorizationScopesList = Array<string>;
@@ -382,7 +387,7 @@ export interface Authorization {
   url: string;
   /** A list of scopes that this authorization is in. */
   scopes: AuthorizationScopesList | null;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   token_last_eight: string | null;
   hashed_token: string | null;
   app: AuthorizationApp;
@@ -449,8 +454,8 @@ export interface CreateFromManifestResponse {
   events: CreateFromManifestResponseEventsList;
   /** The number of installations associated with the GitHub app. Only returned when the integration is requesting details about itself. */
   installations_count?: number | undefined;
-  client_secret: string | Redacted.Redacted<string>;
-  webhook_secret: string | Redacted.Redacted<string> | null;
+  client_secret: Redacted.Redacted<string>;
+  webhook_secret: Redacted.Redacted<string> | null;
   pem: string;
 }
 /** List of repository names that the token should have access to */
@@ -460,6 +465,8 @@ export type CreateInstallationAccessTokenRequestRepositoryIdsList = Array<number
 export interface CreateInstallationAccessTokenRequest {
   /** The unique identifier of the installation. */
   installation_id: number;
+  /** The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT. */
+  client_id?: string | undefined;
   /** List of repository names that the token should have access to */
   repositories?: CreateInstallationAccessTokenRequestRepositoriesList | undefined;
   /** List of repository IDs that the token should have access to */
@@ -598,7 +605,7 @@ export interface Repository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -636,7 +643,7 @@ export type InstallationTokenRepositoriesList = Array<Repository>;
 export type InstallationTokenSingleFilePathsList = Array<string>;
 /** Authentication token for a GitHub App installed on a user or org. */
 export interface InstallationToken {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   expires_at: string;
   permissions?: AppPermissions | undefined;
   repository_selection?: InstallationTokenRepositorySelection | undefined;
@@ -649,7 +656,7 @@ export interface DeleteAuthorizationRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
   /** The OAuth access token used to authenticate to the GitHub API. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 export interface DeleteAuthorizationResponse {}
 export interface DeleteInstallationRequest {
@@ -661,10 +668,13 @@ export interface DeleteTokenRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
   /** The OAuth access token used to authenticate to the GitHub API. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 export interface DeleteTokenResponse {}
-export interface GetAuthenticatedRequest {}
+export interface GetAuthenticatedRequest {
+  /** The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT. */
+  client_id?: string | undefined;
+}
 export type IntegrationOwner = NullableSimpleUser | Enterprise;
 /** The set of permissions for the GitHub app */
 export type IntegrationPermissions = CreateFromManifestResponsePermissions;
@@ -735,12 +745,16 @@ export interface Installation {
 export interface GetOrgInstallationRequest {
   /** The organization name. The name is not case sensitive. */
   org: string;
+  /** The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT. */
+  client_id?: string | undefined;
 }
 export interface GetRepoInstallationRequest {
   /** The account owner of the repository. The name is not case sensitive. */
   owner: string;
   /** The name of the repository without the `.git` extension. The name is not case sensitive. */
   repo: string;
+  /** The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT. */
+  client_id?: string | undefined;
 }
 export interface GetSubscriptionPlanForAccountRequest {
   /** account_id parameter */
@@ -799,6 +813,8 @@ export interface GetSubscriptionPlanForAccountStubbedRequest {
 export interface GetUserInstallationRequest {
   /** The handle for the GitHub user account. */
   username: string;
+  /** The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT. */
+  client_id?: string | undefined;
 }
 export interface GetWebhookConfigForAppRequest {}
 export type WebhookConfigInsecureSsl = string | number;
@@ -806,7 +822,7 @@ export type WebhookConfigInsecureSsl = string | number;
 export interface WebhookConfig {
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export interface GetWebhookDeliveryRequest {
@@ -1036,7 +1052,7 @@ export interface ListInstallationReposForAuthenticatedUserResponseRepositoriesIt
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -1285,7 +1301,7 @@ export interface ListReposAccessibleToInstallationResponseRepositoriesItem {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -1430,7 +1446,7 @@ export interface ResetTokenRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
   /** The access_token of the OAuth or GitHub application. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
 }
 export interface RevokeInstallationAccessTokenRequest {}
 export interface RevokeInstallationAccessTokenResponse {}
@@ -1442,7 +1458,7 @@ export interface ScopeTokenRequest {
   /** The client ID of the GitHub app. */
   client_id: string;
   /** The access token used to authenticate to the GitHub API. */
-  access_token: string | Redacted.Redacted<string>;
+  access_token: Redacted.Redacted<string>;
   /** The name of the user or organization to scope the user access token to. **Required** unless `target_id` is specified. */
   target?: string | undefined;
   /** The ID of the user or organization to scope the user access token to. **Required** unless `target` is specified. */
@@ -1466,7 +1482,7 @@ export interface UnsuspendInstallationResponse {}
 export interface UpdateWebhookConfigForAppRequest {
   url?: string | undefined;
   content_type?: string | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
 }
 export type AddRepoToInstallationForAuthenticatedUserError = GithubOpError;
@@ -1524,7 +1540,7 @@ export const createFromManifest: API.OperationMethod<
 }));
 
 export type CreateInstallationAccessTokenError = GithubOpError;
-/** Create an installation access token for an app Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's installation on an organization or individual account. Installation tokens expire one hour from the time you create them. Using an expired token produces a status code of `401 - Unauthorized`, and requires creating a new installation token. By default the installation token has access to all repositories that the installation can access. > [!NOTE] > Starting April 27, 2026, GitHub began a staged rollout of a stateless format (`ghs_APPID_JWT`) to all newly minted GitHub App installation tokens, making them more performant and improving the reliability of our API surface. If your application expects or relies on installation tokens being exactly 40 characters long, it may not handle this new token format correctly. You can now validate your apps and workflows using a temporary request header that lets you enable the token format on demand. For more information about the temporary header, see [the GitHub blog](https://github.blog/changelog/2026-05-15-github-app-installation-tokens-per-request-override-header). Optionally, you can use the `repositories` or `repository_ids` body parameters to specify individual repositories that the installation access token can access. If you don't use `repositories` or `repository_ids` to grant access to specific repositories, the installation access token will have access to all repositories that the installation was granted access to. The installation access token cannot be granted access to repositories that the installation was not granted access to. Up to 500 repositories can be listed in this manner. Optionally, use the `permissions` body parameter to specify the permissions that the installation access token should have. If `permissions` is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted. You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint. */
+/** Create an installation access token for an app Creates an installation access token that enables a GitHub App to make authenticated API requests for the app's installation on an organization or individual account. Installation tokens expire one hour from the time you create them. Using an expired token produces a status code of `401 - Unauthorized`, and requires creating a new installation token. By default the installation token has access to all repositories that the installation can access. > [!NOTE] > Starting April 27, 2026, GitHub began a staged rollout of a stateless format (`ghs_APPID_JWT`) to all newly minted GitHub App installation tokens, making them more performant and improving the reliability of our API surface. If your application expects or relies on installation tokens being exactly 40 characters long, it may not handle this new token format correctly. You can now validate your apps and workflows using a temporary request header that lets you enable the token format on demand. For more information about the temporary header, see [the GitHub blog](https://github.blog/changelog/2026-05-15-github-app-installation-tokens-per-request-override-header). Optionally, you can use the `repositories` or `repository_ids` body parameters to specify individual repositories that the installation access token can access. If you don't use `repositories` or `repository_ids` to grant access to specific repositories, the installation access token will have access to all repositories that the installation was granted access to. The installation access token cannot be granted access to repositories that the installation was not granted access to. Up to 500 repositories can be listed in this manner. Optionally, use the `permissions` body parameter to specify the permissions that the installation access token should have. If `permissions` is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted. To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter. */
 export const createInstallationAccessToken: API.OperationMethod<
   CreateInstallationAccessTokenRequest,
   InstallationToken,
@@ -1596,7 +1612,7 @@ export const deleteToken: API.OperationMethod<
 }));
 
 export type GetAuthenticatedError = GithubOpError;
-/** Get the authenticated app Returns the GitHub App associated with the authentication credentials used. To see how many app installations are associated with this GitHub App, see the `installations_count` in the response. For more details about your app's installations, see the "[List installations for the authenticated app](https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app)" endpoint. You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint. */
+/** Get the authenticated app Returns the GitHub App associated with the authentication credentials used. To see how many app installations are associated with this GitHub App, see the `installations_count` in the response. For more details about your app's installations, see the "[List installations for the authenticated app](https://docs.github.com/rest/apps/apps#list-installations-for-the-authenticated-app)" endpoint. To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter. */
 export const getAuthenticated: API.OperationMethod<
   GetAuthenticatedRequest,
   Integration,
@@ -1650,7 +1666,7 @@ export const getInstallation: API.OperationMethod<
 }));
 
 export type GetOrgInstallationError = GithubOpError;
-/** Get an organization installation for the authenticated app Enables an authenticated GitHub App to find the organization's installation information. You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint. */
+/** Get an organization installation for the authenticated app Enables an authenticated GitHub App to find the organization's installation information. To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter. */
 export const getOrgInstallation: API.OperationMethod<
   GetOrgInstallationRequest,
   Installation,
@@ -1668,7 +1684,7 @@ export const getOrgInstallation: API.OperationMethod<
 }));
 
 export type GetRepoInstallationError = GithubOpError;
-/** Get a repository installation for the authenticated app Enables an authenticated GitHub App to find the repository's installation information. The installation's account type will be either an organization or a user account, depending which account the repository belongs to. You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint. */
+/** Get a repository installation for the authenticated app Enables an authenticated GitHub App to find the repository's installation information. The installation's account type will be either an organization or a user account, depending which account the repository belongs to. To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter. */
 export const getRepoInstallation: API.OperationMethod<
   GetRepoInstallationRequest,
   Installation,
@@ -1722,7 +1738,7 @@ export const getSubscriptionPlanForAccountStubbed: API.OperationMethod<
 }));
 
 export type GetUserInstallationError = GithubOpError;
-/** Get a user installation for the authenticated app Enables an authenticated GitHub App to find the user's installation information. You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint. */
+/** Get a user installation for the authenticated app Enables an authenticated GitHub App to find the user's installation information. To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter. */
 export const getUserInstallation: API.OperationMethod<
   GetUserInstallationRequest,
   Installation,
@@ -2301,6 +2317,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           org: S.String.pipe(T.Label()),
+          client_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/orgs/{org}/installation", code: 200 })),
       ).annotate({ identifier: "GetOrgInstallationRequest" });
   }
@@ -2312,6 +2329,7 @@ function __c5(j: number): any {
         S.Struct({
           owner: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
+          client_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/repos/{owner}/{repo}/installation", code: 200 })),
       ).annotate({ identifier: "GetRepoInstallationRequest" });
   }
@@ -2412,6 +2430,7 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           username: S.String.pipe(T.Label()),
+          client_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/users/{username}/installation", code: 200 })),
       ).annotate({ identifier: "GetUserInstallationRequest" });
   }
@@ -3203,6 +3222,7 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           installation_id: S.Number.pipe(T.Label()),
+          client_id: S.optional(S.String.pipe(T.Query())),
           repositories: S.optional(__S(76, __c19, 0)),
           repository_ids: S.optional(__S(196, __c49, 0)),
           permissions: S.optional(__S(88, __c22, 0)),
@@ -3410,7 +3430,9 @@ function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/app", code: 200 })),
+        S.Struct({
+          client_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/app", code: 200 })),
       ).annotate({ identifier: "GetAuthenticatedRequest" });
   }
 }

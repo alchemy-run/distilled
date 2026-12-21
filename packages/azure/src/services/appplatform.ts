@@ -93,7 +93,7 @@ export interface SsoProperties {
   /** The public identifier for the application */
   clientId?: string | undefined;
   /** The secret known only to the application and the authorization server */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The URI of Issuer Identifier */
   issuerUri?: string | undefined;
 }
@@ -201,9 +201,7 @@ export interface ApiPortalsCreateOrUpdateResponse {
 /** Non-sensitive properties for the APM */
 export type ApmPropertiesInputPropertiesMap = { [key: string]: string | undefined };
 /** Sensitive properties for the APM */
-export type ApmPropertiesInputSecretsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type ApmPropertiesInputSecretsMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** Properties of an APM */
 export interface ApmPropertiesInput {
   /** APM Type */
@@ -236,9 +234,7 @@ export type ApmPropertiesProvisioningState =
 /** Non-sensitive properties for the APM */
 export type ApmPropertiesPropertiesMap = { [key: string]: string | undefined };
 /** Sensitive properties for the APM */
-export type ApmPropertiesSecretsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
-};
+export type ApmPropertiesSecretsMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** Properties of an APM */
 export interface ApmProperties {
   /** APM Type */
@@ -1270,13 +1266,13 @@ export interface GitPatternRepository {
   /** Username of git repository basic auth. */
   username?: string | undefined;
   /** Password of git repository basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Public sshKey of git repository. */
   hostKey?: string | undefined;
   /** SshKey algorithm of git repository. */
   hostKeyAlgorithm?: string | undefined;
   /** Private sshKey algorithm of git repository. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Strict host key checking or not. */
   strictHostKeyChecking?: boolean | undefined;
 }
@@ -1297,13 +1293,13 @@ export interface ConfigServerGitProperty {
   /** Username of git repository basic auth. */
   username?: string | undefined;
   /** Password of git repository basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Public sshKey of git repository. */
   hostKey?: string | undefined;
   /** SshKey algorithm of git repository. */
   hostKeyAlgorithm?: string | undefined;
   /** Private sshKey algorithm of git repository. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Strict host key checking or not. */
   strictHostKeyChecking?: boolean | undefined;
 }
@@ -1400,13 +1396,13 @@ export interface ConfigurationServiceGitRepository {
   /** Username of git repository basic auth. */
   username?: string | undefined;
   /** Password of git repository basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Public sshKey of git repository. */
   hostKey?: string | undefined;
   /** SshKey algorithm of git repository. */
   hostKeyAlgorithm?: string | undefined;
   /** Private sshKey algorithm of git repository. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   /** Strict host key checking or not. */
   strictHostKeyChecking?: boolean | undefined;
   /** Git libraries used to support various repository providers */
@@ -1501,7 +1497,7 @@ export interface ContainerRegistryBasicCredentials {
   /** The username of the Container Registry. */
   username: string;
   /** The password of the Container Registry. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Container registry resource payload. */
 export interface ContainerRegistryPropertiesInput {
@@ -1619,7 +1615,7 @@ export interface AcceleratorBasicAuthSetting {
   /** Username of git repository basic auth. */
   username: string;
   /** Password of git repository basic auth. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The type of the auth setting. */
 export type AcceleratorSshSettingAuthType = "SSH";
@@ -1628,11 +1624,11 @@ export interface AcceleratorSshSetting {
   /** The type of the auth setting. */
   authType: AcceleratorSshSettingAuthType;
   /** Public SSH Key of git repository. */
-  hostKey?: string | Redacted.Redacted<string> | undefined;
+  hostKey?: Redacted.Redacted<string> | undefined;
   /** SSH Key algorithm of git repository. */
-  hostKeyAlgorithm?: string | Redacted.Redacted<string> | undefined;
+  hostKeyAlgorithm?: Redacted.Redacted<string> | undefined;
   /** Private SSH Key algorithm of git repository. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** Auth setting payload. */
 export type AcceleratorAuthSetting =
@@ -2090,7 +2086,7 @@ export interface ImageRegistryCredential {
   /** The username of the image registry credential */
   username?: string | undefined;
   /** The password of the image registry credential */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Custom container payload */
 export interface CustomContainer {
@@ -2296,7 +2292,7 @@ export interface DevToolPortalSsoProperties {
   /** The public identifier for the application */
   clientId?: string | undefined;
   /** The secret known only to the application and the authorization server */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** The URI of a JSON file with generic OIDC provider configuration. */
   metadataUrl?: string | undefined;
 }
@@ -2737,7 +2733,7 @@ export type GatewayPropertiesInputEnvironmentVariablesPropertiesMap = {
 };
 /** Sensitive properties */
 export type GatewayPropertiesInputEnvironmentVariablesSecretsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Environment variables of Spring Cloud Gateway */
 export interface GatewayPropertiesInputEnvironmentVariables {
@@ -2808,7 +2804,7 @@ export type GatewayPropertiesEnvironmentVariablesPropertiesMap = {
 };
 /** Sensitive properties */
 export type GatewayPropertiesEnvironmentVariablesSecretsMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Environment variables of Spring Cloud Gateway */
 export interface GatewayPropertiesEnvironmentVariables {
@@ -3891,7 +3887,7 @@ export interface StorageAccount {
   /** The account name of the Azure Storage Account. */
   accountName: string;
   /** The account key of the Azure Storage Account. */
-  accountKey: string | Redacted.Redacted<string>;
+  accountKey: Redacted.Redacted<string>;
 }
 export interface GetStorageResponse {
   /** Fully qualified resource Id for the resource. */

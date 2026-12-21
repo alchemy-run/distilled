@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#AccessAiControlsMcpPortalsRead with distilled cloudflare/zero-trust readAccessAiControlMcpPortal",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mcp#ReadPortal/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mcp#McpPortalNotFound"
+        },
+        {
+          "target": "com.cloudflare.mcp#Forbidden"
+        }
+      ]
+    }
+  ]
+}

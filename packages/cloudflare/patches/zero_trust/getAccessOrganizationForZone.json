@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#OrganizationsListForZone with distilled cloudflare/zero-trust listOrganizationsForZone",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#ZoneLevelZeroTrustOrganizationGetYourZeroTrustOrganization/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#OrganizationNotFound"
+        }
+      ]
+    }
+  ]
+}

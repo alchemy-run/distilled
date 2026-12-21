@@ -26,7 +26,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -73,22 +74,16 @@ export type AnthropicBetaCase1 =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "mcp-client-2026-11-21"
+  | "platform-efs-attestation-2026-11-05"
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type AddSessionResourceRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Mount a file uploaded via the Files API into the session. */
@@ -132,7 +127,24 @@ export interface ArchiveSessionRequest {
 export type BetaManagedAgentsSessionStatus = "rescheduling" | "running" | "idle" | "terminated";
 export type BetaManagedAgentsSessionMetadataMap = { [key: string]: string | undefined };
 /** The model that will power your agent. See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options. */
-export type BetaManagedAgentsModel = unknown | string;
+export type BetaManagedAgentsModel =
+  | "claude-fable-5-2"
+  | "claude-haiku-5-5"
+  | "claude-sonnet-5-5"
+  | "claude-opus-5-5"
+  | "claude-fable-5-1"
+  | "claude-sonnet-5"
+  | "claude-fable-5"
+  | "claude-opus-5"
+  | "claude-opus-4-8"
+  | "claude-opus-4-7"
+  | "claude-opus-4-6"
+  | "claude-sonnet-4-6"
+  | "claude-haiku-4-5"
+  | "claude-haiku-4-5-20251001"
+  | "claude-opus-4-5"
+  | "claude-opus-4-5-20251101"
+  | (string & {});
 export type BetaManagedAgentsSpeed = "standard" | "fast";
 /** Low effort. Favors latency over reasoning depth. */
 export interface BetaManagedAgentsEffortLow {
@@ -332,6 +344,8 @@ export interface BetaManagedAgentsCustomTool {
   name: string;
   description: string;
   input_schema: BetaManagedAgentsCustomToolInputSchema;
+  /** Permission policy for this tool. Can be absent when none was set, which means always_allow. */
+  permission_policy?: BetaManagedAgentsPermissionPolicy | undefined;
 }
 /** Union type for tool configurations returned in API responses. */
 export type BetaManagedAgentsAgentTool =
@@ -609,6 +623,14 @@ export interface BetaManagedAgentsBudgetLimit {
   /** Maximum list cost the session may accrue. List price is used regardless of any negotiated discount, so the cap fires at or before the actual charge. */
   max_list_cost: BetaMonetaryAmount;
 }
+/** The agent can keep working while its tool calls run. */
+export type BetaManagedAgentsSessionAsyncToolsEnabled = BetaManagedAgentsEffortLow;
+/** The agent waits for the results of its tool calls before resuming work. */
+export type BetaManagedAgentsSessionAsyncToolsDisabled = BetaManagedAgentsEffortLow;
+/** Whether the agent can keep working and respond to messages while its tool calls run. Open union: clients must tolerate unknown variants. */
+export type BetaManagedAgentsSessionAsyncTools =
+  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsEffortLow;
 /** A Managed Agents `session`. */
 export interface BetaManagedAgentsSession {
   type: string;
@@ -635,6 +657,8 @@ export interface BetaManagedAgentsSession {
   deployment_id?: string | null | undefined;
   /** The session's enforced spend ceiling, or null when no budget is set. */
   budget: BetaManagedAgentsBudgetLimit | null;
+  /** Whether the agent can keep working and respond to messages while its tool calls run. */
+  async_tools: BetaManagedAgentsSessionAsyncTools;
 }
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ArchiveSessionThreadRequestAnthropicBetaList = Array<AnthropicBeta>;
@@ -932,7 +956,7 @@ export interface BetaManagedAgentsMCPToolsetParams {
   /** Per-tool configuration overrides. */
   configs?: BetaManagedAgentsMCPToolsetParamsConfigsList | undefined;
 }
-/** A custom tool that is executed by the API client rather than the agent. When the agent calls this tool, an `agent.custom_tool_use` event is emitted and the session goes idle, waiting for the client to provide the result via a `user.custom_tool_result` event. */
+/** A custom tool that the API client runs rather than the agent. Calls reach the client as `agent.custom_tool_use` events, and each event says what the client does next. The tool's `permission_policy` sets how the server decides each call: it allows the call (`always_allow`), asks for a `user.tool_confirmation` first (`always_ask`), or judges each call and can allow it, ask or refuse it (`auto`). */
 export interface BetaManagedAgentsCustomToolParams {
   type: string;
   /** Unique name for the tool. 1-128 characters; letters, digits, underscores, and hyphens. */
@@ -941,6 +965,8 @@ export interface BetaManagedAgentsCustomToolParams {
   description: string;
   /** JSON Schema defining the expected input parameters for the tool. */
   input_schema: BetaManagedAgentsCustomToolInputSchema;
+  /** Permission policy for this tool, evaluated by the server for each call. The decision is in `evaluated_permission` on the call's `agent.custom_tool_use` event. On allow the client runs the tool and sends `user.custom_tool_result`. On ask the client first answers with `user.tool_confirmation` naming the event id and, if it allowed the call, runs the tool and sends `user.custom_tool_result` for the same id. On deny the client does not run the tool: the server closes the call with an error result itself, any result the client sends for that id has no effect, and the agent continues. Defaults to always_allow. */
+  permission_policy?: BetaManagedAgentsPermissionPolicy | null | undefined;
 }
 /** Union type for tool configurations in the tools array. */
 export type BetaManagedAgentsAgentToolParams =
@@ -1016,7 +1042,7 @@ export interface BetaManagedAgentsGitHubRepositoryResourceParams {
   /** Github URL of the repository */
   url: string;
   /** GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones. */
-  authorization_token?: string | Redacted.Redacted<string> | undefined;
+  authorization_token?: Redacted.Redacted<string> | undefined;
   /** Mount path in the container. Defaults to `/workspace/<repo-name>`. */
   mount_path?: string | null | undefined;
   /** Branch or commit to check out. Defaults to the repository's default branch. */
@@ -1168,6 +1194,14 @@ export type BetaManagedAgentsSessionInitialEventParams =
 /** Initial events to send to the `session` at creation, processed in order. Supports `user.message` and `user.define_outcome` events. Maximum 50 events. */
 export type CreateSessionRequestInitialEventsList =
   Array<BetaManagedAgentsSessionInitialEventParams>;
+/** The agent can keep working while its tool calls run. */
+export type BetaManagedAgentsSessionAsyncToolsEnabledParams = BetaManagedAgentsEffortLow;
+/** The agent waits for the results of its tool calls before resuming work. */
+export type BetaManagedAgentsSessionAsyncToolsDisabledParams = BetaManagedAgentsEffortLow;
+/** Whether the agent can keep working and respond to messages while its tool calls run. */
+export type BetaManagedAgentsSessionAsyncToolsParams =
+  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsEffortLow;
 export interface CreateSessionRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
@@ -1191,6 +1225,8 @@ export interface CreateSessionRequest {
   initial_events?: CreateSessionRequestInitialEventsList | undefined;
   /** Enforced spend ceiling for the session. Omit to create an uncapped session. Every model the session can run -- the agent's model and each callable agent's model -- must have a public list price, or the request is rejected with reason `model_not_budgetable`. */
   budget?: BetaManagedAgentsBudgetLimit | undefined;
+  /** Whether the agent can keep working and respond to messages while its tool calls run. Defaults to disabled. Supported on select models; with `enabled`, session creation fails with an error if the model does not support async tools. */
+  async_tools?: BetaManagedAgentsSessionAsyncToolsParams | undefined;
 }
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type DeleteSessionRequestAnthropicBetaList = Array<AnthropicBeta>;
@@ -1367,7 +1403,7 @@ export interface BetaManagedAgentsUserToolConfirmationEvent {
   type: string;
   /** Unique identifier for this event. */
   id: string;
-  /** The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. */
+  /** The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never. */
   tool_use_id: string;
   /** The confirmation result: 'allow' or 'deny'. */
   result: BetaManagedAgentsUserToolConfirmationResult;
@@ -1413,7 +1449,7 @@ export interface BetaManagedAgentsUserCustomToolResultEvent {
   type: string;
   /** Unique identifier for this event. */
   id: string;
-  /** The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. */
+  /** The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never. */
   custom_tool_use_id: string;
   /** The result content returned by the tool. */
   content?: BetaManagedAgentsUserCustomToolResultEventContentList | undefined;
@@ -1425,7 +1461,42 @@ export interface BetaManagedAgentsUserCustomToolResultEvent {
   session_thread_id?: string | null | undefined;
 }
 export type BetaManagedAgentsStruct = { [key: string]: unknown | undefined };
-/** Event emitted when the agent calls a custom tool. The session goes idle until the client sends a `user.custom_tool_result` event with the result. The client can send it as soon as this event arrives, without waiting for `session.status_idle`. */
+export type BetaManagedAgentsAgentEvaluatedPermission = "allow" | "ask" | "deny";
+/** The resolved permission_policy was always_allow; accompanies evaluated_permission "allow". */
+export type BetaManagedAgentsAgentToolEvaluationAlwaysAllow = BetaManagedAgentsEffortLow;
+/** The resolved permission_policy was always_ask; accompanies evaluated_permission "ask". */
+export type BetaManagedAgentsAgentToolEvaluationAlwaysAsk = BetaManagedAgentsEffortLow;
+/** The server judged the invocation safe to execute without client approval. */
+export type BetaManagedAgentsAgentAutoEvaluatedPermissionAllow = BetaManagedAgentsEffortLow;
+/** The server reached no judgement; the invocation is held for client approval. */
+export interface BetaManagedAgentsAgentAutoEvaluatedPermissionAsk {
+  type: string;
+  /** The judgement's grounds in registry-bound terms, for client branching and audit rather than end-user display. Open registry; currently "indeterminate" (no judgement was reached). Clients must tolerate values outside this set. */
+  reason_code: string;
+}
+/** The server judged the invocation high-risk, or reached no judgement and did not hold it for client approval (for example, because the organization is out of credits or has reached a spend limit): it is not executed, and an error tool result is appended in its place. */
+export interface BetaManagedAgentsAgentAutoEvaluatedPermissionDeny {
+  type: string;
+  /** The judgement's grounds in registry-bound terms. Open registry; currently "high_risk" (judged high-risk; the call does not run) and "indeterminate" (no judgement was reached; the call does not run). Clients must tolerate values outside this set. */
+  reason_code: string;
+}
+/** The server's per-invocation judgement under the auto permission policy. Its type always equals the event's top-level evaluated_permission. Open union: clients must tolerate unknown variants. */
+export type BetaManagedAgentsAgentAutoEvaluatedPermission =
+  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsAgentAutoEvaluatedPermissionAsk
+  | BetaManagedAgentsAgentAutoEvaluatedPermissionDeny;
+/** The resolved permission_policy was auto: the server judged this invocation individually. */
+export interface BetaManagedAgentsAgentToolEvaluationAuto {
+  type: string;
+  /** The server's judgement for this invocation. */
+  evaluated_permission: BetaManagedAgentsAgentAutoEvaluatedPermission;
+}
+/** Names the resolved permission_policy that produced evaluated_permission, and under auto carries the judgement. Open union: clients must tolerate unknown variants. */
+export type BetaManagedAgentsAgentToolEvaluation =
+  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsEffortLow
+  | BetaManagedAgentsAgentToolEvaluationAuto;
+/** Event emitted when the agent calls a custom tool. When `evaluated_permission` is present, act on it as soon as this event arrives, without waiting for `session.status_idle`: on `allow`, run the tool and send `user.custom_tool_result`; on `ask`, send `user.tool_confirmation`; on `deny`, do not run the tool. The session stays `running` while it has other work to do, so an idle event for this call can come much later, or never. When `evaluated_permission` is absent, no decision is shown and the server may have refused the call: run it only once a `session.status_idle` lists its id in `stop_reason.event_ids`, even if that takes a long time or never happens. In either case, the server can close a call before the client answers it, for example at an interrupt: a result for this event's id that the client did not send then appears on the thread that made the call. The call is then over: do not start the tool, stop it if it is running, and send nothing more for this id. */
 export interface BetaManagedAgentsAgentCustomToolUseEvent {
   type: string;
   /** Unique identifier for this event. */
@@ -1438,6 +1509,10 @@ export interface BetaManagedAgentsAgentCustomToolUseEvent {
   processed_at: string;
   /** When set, this event was cross-posted from a subagent's thread to surface its custom tool use on the primary thread's stream. Empty on the thread's own events. Informational only: the server routes the matching `user.custom_tool_result` by `custom_tool_use_id`, so clients do not send it back. */
   session_thread_id?: string | null | undefined;
+  /** The server's permission decision for this call. allow: the call waits for the client to run the tool and send `user.custom_tool_result`. ask: the call waits for a `user.tool_confirmation` naming this event's id; if the client allows the call, it then runs the tool and sends `user.custom_tool_result` for the same id, and no new `agent.custom_tool_use` event comes for it. deny: the call is not for the client to run; the server closes it with an error result itself, and any result the client sends for this id has no effect. Can be absent, for example on events recorded before custom tools carried a permission policy. An absent value is not a decision, and the server may have refused the call: run such a call only once a `session.status_idle` lists its id in `stop_reason.event_ids`. If `evaluated_permission` is present, do not wait for an idle event. */
+  evaluated_permission?: BetaManagedAgentsAgentEvaluatedPermission | undefined;
+  /** Which resolved permission_policy produced evaluated_permission: always_allow, always_ask, or auto (with the server's per-invocation judgement). Absent when evaluated_permission is absent, and when the server refused the call before any policy applied (for example, the tool was removed from the session); such a refusal has evaluated_permission deny. */
+  evaluation?: BetaManagedAgentsAgentToolEvaluation | undefined;
 }
 /** Content block in an agent message. */
 export type BetaManagedAgentsAgentMessageContentBlock =
@@ -1464,41 +1539,6 @@ export interface BetaManagedAgentsAgentThinkingEvent {
   /** Timestamp when this thinking was produced. */
   processed_at: string;
 }
-export type BetaManagedAgentsAgentEvaluatedPermission = "allow" | "ask" | "deny";
-/** The resolved permission_policy was always_allow; accompanies evaluated_permission "allow". */
-export type BetaManagedAgentsAgentToolEvaluationAlwaysAllow = BetaManagedAgentsEffortLow;
-/** The resolved permission_policy was always_ask; accompanies evaluated_permission "ask". */
-export type BetaManagedAgentsAgentToolEvaluationAlwaysAsk = BetaManagedAgentsEffortLow;
-/** The server judged the invocation safe to execute without client approval. */
-export type BetaManagedAgentsAgentAutoEvaluatedPermissionAllow = BetaManagedAgentsEffortLow;
-/** The server reached no judgement; the invocation is held for client approval. */
-export interface BetaManagedAgentsAgentAutoEvaluatedPermissionAsk {
-  type: string;
-  /** The judgement's grounds in registry-bound terms, for client branching and audit rather than end-user display. Open registry; currently "indeterminate" (no judgement was reached). Clients must tolerate values outside this set. */
-  reason_code: string;
-}
-/** The server judged the invocation high-risk, or reached no judgement and did not hold it for client approval (for example, because the organization is out of credits or has reached a spend limit); it does not execute and a synthetic error tool result is appended. */
-export interface BetaManagedAgentsAgentAutoEvaluatedPermissionDeny {
-  type: string;
-  /** The judgement's grounds in registry-bound terms. Open registry; currently "high_risk" (judged high-risk; the call does not run) and "indeterminate" (no judgement was reached; the call does not run). Clients must tolerate values outside this set. */
-  reason_code: string;
-}
-/** The server's per-invocation judgement under the auto permission policy. Its type always equals the event's top-level evaluated_permission. Open union: clients must tolerate unknown variants. */
-export type BetaManagedAgentsAgentAutoEvaluatedPermission =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsAgentAutoEvaluatedPermissionAsk
-  | BetaManagedAgentsAgentAutoEvaluatedPermissionDeny;
-/** The resolved permission_policy was auto: the server judged this invocation individually. */
-export interface BetaManagedAgentsAgentToolEvaluationAuto {
-  type: string;
-  /** The server's judgement for this invocation. */
-  evaluated_permission: BetaManagedAgentsAgentAutoEvaluatedPermission;
-}
-/** Names the resolved permission_policy that produced evaluated_permission, and under auto carries the judgement. Open union: clients must tolerate unknown variants. */
-export type BetaManagedAgentsAgentToolEvaluation =
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsEffortLow
-  | BetaManagedAgentsAgentToolEvaluationAuto;
 /** Event emitted when the agent invokes a tool provided by an MCP server. */
 export interface BetaManagedAgentsAgentMcpToolUseEvent {
   type: string;
@@ -1615,7 +1655,7 @@ export interface BetaManagedAgentsAgentThreadContextCompactedEvent {
 }
 /** The server is retrying automatically. Client should wait; the same error type may fire again as retrying, then once as exhausted when the retry budget runs out. */
 export type BetaManagedAgentsRetryStatusRetrying = BetaManagedAgentsEffortLow;
-/** This turn is dead; queued inputs are flushed and the session returns to idle. Client may send a new prompt. */
+/** This turn is dead and the session returns to idle. Client may send a new prompt. User messages that the agent has not yet read stay queued for a later turn. If the session has `async_tools` enabled, it can stay `running` with no time limit. The client can send a new prompt before it goes idle, which can end open tool calls. It can also go idle with `requires_action` if a tool call still waits on the client. */
 export type BetaManagedAgentsRetryStatusExhausted = BetaManagedAgentsEffortLow;
 /** The session encountered a terminal error and will transition to `terminated` state. */
 export type BetaManagedAgentsRetryStatusTerminal = BetaManagedAgentsEffortLow;
@@ -1672,9 +1712,9 @@ export interface BetaManagedAgentsCredentialHostUnreachableError {
   /** ID of the affected credential. */
   credential_id: string;
 }
-/** The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. */
+/** The turn stopped at one of two limits on tool use, not because a request failed. One limit is on tool-use rounds (one model response that calls tools, plus running those tools, is one round). The other is on model responses in a row that each request a single tool call and are cut off by the model's output or context limit before the call is complete. None of those calls runs. `message` states the limit that applied. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client. */
 export type BetaManagedAgentsToolUseLimitReachedError = BetaManagedAgentsUnknownError;
-/** The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. */
+/** The turn stopped because the context was compacted the maximum number of times in a row without the model producing a message or a tool call, not because a request failed. The thread goes idle with `stop_reason: retries_exhausted` (a child thread then terminates); the next `user.message` starts a new turn. If the session has `async_tools` enabled, the thread can stay `running` first. It can also go idle with `requires_action`, without terminating, if a tool call still waits on the client. */
 export type BetaManagedAgentsCompactionLimitReachedError = BetaManagedAgentsUnknownError;
 /** The repository host rejected the credentials, or required credentials and received none. */
 export interface BetaManagedAgentsRepositoryAuthenticationError {
@@ -1697,6 +1737,27 @@ export type BetaManagedAgentsRepositoryCheckoutError =
   BetaManagedAgentsRepositoryAuthenticationError;
 /** The repository could not be cloned. */
 export type BetaManagedAgentsRepositoryCloneError = BetaManagedAgentsRepositoryAuthenticationError;
+/** The agent went on without an image or document, because its URL could not be downloaded. */
+export interface BetaManagedAgentsMediaDownloadFailedError {
+  type: string;
+  /** Human-readable error description. */
+  message: string;
+  /** What the client should do next. Always `retrying`: the session keeps running without the content block. */
+  retry_status: BetaManagedAgentsRetryStatus;
+  /** The `id` of the event whose `content` holds the block. Null when the event is not known. */
+  event_id: string | null;
+  /** The block's zero-based position in that event's `content`. Null when the position is not known. */
+  content_index: number | null;
+}
+/** The agent went on without an image or document, because its content could not be read. */
+export type BetaManagedAgentsMediaProcessingFailedError = BetaManagedAgentsMediaDownloadFailedError;
+/** The agent went on without an image, because its width or height is over the limit. The limit is lower on a model request with many images. */
+export type BetaManagedAgentsImageDimensionsTooLargeError =
+  BetaManagedAgentsMediaDownloadFailedError;
+/** The agent went on without an image or document, because its File no longer exists or the session cannot access it. */
+export type BetaManagedAgentsFileNotFoundError = BetaManagedAgentsMediaDownloadFailedError;
+/** The agent went on without an image or document, because a model request was rejected for a cause that has no type of its own. The image or document may be fine. */
+export type BetaManagedAgentsMediaRejectedError = BetaManagedAgentsMediaDownloadFailedError;
 export type BetaManagedAgentsSessionErrorEventError =
   | BetaManagedAgentsUnknownError
   | BetaManagedAgentsUnknownError
@@ -1712,7 +1773,12 @@ export type BetaManagedAgentsSessionErrorEventError =
   | BetaManagedAgentsRepositoryAuthenticationError
   | BetaManagedAgentsRepositoryAuthenticationError
   | BetaManagedAgentsRepositoryAuthenticationError
-  | BetaManagedAgentsRepositoryAuthenticationError;
+  | BetaManagedAgentsRepositoryAuthenticationError
+  | BetaManagedAgentsMediaDownloadFailedError
+  | BetaManagedAgentsMediaDownloadFailedError
+  | BetaManagedAgentsMediaDownloadFailedError
+  | BetaManagedAgentsMediaDownloadFailedError
+  | BetaManagedAgentsMediaDownloadFailedError;
 /** An error event indicating a problem occurred during session execution. */
 export interface BetaManagedAgentsSessionErrorEvent {
   type: string;
@@ -1738,7 +1804,8 @@ export type BetaManagedAgentsSessionRefusalStopDetailsCategory =
   | "bio"
   | "frontier_llm"
   | "reasoning_extraction"
-  | "general_harms";
+  | "general_harms"
+  | "cryptanalysis";
 /** Structured information about a refusal. */
 export interface BetaManagedAgentsSessionRefusalStopDetails {
   type: string;
@@ -1749,12 +1816,12 @@ export interface BetaManagedAgentsSessionRefusalStopDetails {
 }
 /** The agent completed its turn naturally and is ready for the next user message. */
 export type BetaManagedAgentsSessionEndTurn = BetaManagedAgentsEffortLow;
-/** The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder. */
+/** The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder. If the session has `async_tools` enabled, it can go to `running` first, and the next idle event can list other ids. Several idle events can list the same id, so execute each call only once. */
 export type BetaManagedAgentsSessionRequiresActionEventIdsList = Array<string>;
-/** The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. */
+/** The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running. If the session has `async_tools` enabled, it can also go back to running after some of them are resolved, after an accepted `user.message`, or with no input from the client. */
 export interface BetaManagedAgentsSessionRequiresAction {
   type: string;
-  /** The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder. */
+  /** The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder. If the session has `async_tools` enabled, it can go to `running` first, and the next idle event can list other ids. Several idle events can list the same id, so execute each call only once. */
   event_ids: BetaManagedAgentsSessionRequiresActionEventIdsList;
 }
 /** The turn ended because repeated errors exhausted the retry budget or an error escalated to `retry_status: 'exhausted'`. */
@@ -1965,7 +2032,7 @@ export interface BetaManagedAgentsUserToolResultEvent {
   type: string;
   /** Unique identifier for this event. */
   id: string;
-  /** The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. */
+  /** The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it. */
   tool_use_id: string;
   /** The result content returned by the tool. */
   content?: BetaManagedAgentsUserToolResultEventContentList | undefined;
@@ -2363,7 +2430,7 @@ export interface BetaManagedAgentsUserInterruptEventParams {
 /** Parameters for confirming or denying a tool execution request. */
 export interface BetaManagedAgentsUserToolConfirmationEventParams {
   type: string;
-  /** The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. */
+  /** The id of the `agent.tool_use`, `agent.mcp_tool_use` or `agent.custom_tool_use` event this confirmation answers. That event has `evaluated_permission` `ask`. Answer as soon as it arrives. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never. */
   tool_use_id: string;
   /** The confirmation result: 'allow' or 'deny'. */
   result: BetaManagedAgentsUserToolConfirmationResult | (string & {});
@@ -2376,7 +2443,7 @@ export type BetaManagedAgentsUserCustomToolResultEventParamsContentList =
 /** Parameters for providing the result of a custom tool execution. */
 export interface BetaManagedAgentsUserCustomToolResultEventParams {
   type: string;
-  /** The id of the `agent.custom_tool_use` event this result corresponds to. It is also listed in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. */
+  /** The id of the `agent.custom_tool_use` event this result corresponds to. A `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field can also list the id, but that event can come much later, or never. */
   custom_tool_use_id: string;
   /** The result content returned by the tool. */
   content?: BetaManagedAgentsUserCustomToolResultEventParamsContentList | undefined;
@@ -2389,7 +2456,7 @@ export type BetaManagedAgentsUserToolResultEventParamsContentList =
 /** Parameters for providing the result of an agent-toolset tool execution. Only valid on `self_hosted` environments, where sandbox-routed tools are executed by the client rather than the server. */
 export interface BetaManagedAgentsUserToolResultEventParams {
   type: string;
-  /** The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. */
+  /** The id of the `agent.tool_use` event this result corresponds to, which can be found in the last `session.status_idle` [event's](https://platform.claude.com/docs/en/api/beta/sessions/events/list#beta_managed_agents_session_requires_action.event_ids) `stop_reason.event_ids` field. If the session has `async_tools` enabled, the session may never enter the idle state, so watch for `agent.tool_use` events and not session status. Run a call only if its `evaluated_permission` is `allow`, or after a `user.tool_confirmation` allows it. */
   tool_use_id: string;
   /** The result content returned by the tool. */
   content?: BetaManagedAgentsUserToolResultEventParamsContentList | undefined;
@@ -2491,7 +2558,7 @@ export interface UpdateSessionResourceRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
   /** New authorization token for the resource. Currently only `github_repository` resources support token rotation. */
-  authorization_token: string | Redacted.Redacted<string>;
+  authorization_token: Redacted.Redacted<string>;
 }
 /** The updated session resource. */
 export type BetaManagedAgentsUpdateSessionResource =
@@ -2672,7 +2739,7 @@ export const listSessionEvents: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(352, __c22, 0) as any as S.Schema<ListSessionEventsRequest>,
-    output: __S(385, __c24, 1) as any as S.Schema<BetaManagedAgentsListSessionEvents>,
+    output: __S(369, __c23, 1) as any as S.Schema<BetaManagedAgentsListSessionEvents>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -2759,7 +2826,7 @@ export const listSessionThreadEvents: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(128, __c8, 0) as any as S.Schema<ListSessionThreadEventsRequest>,
-    output: __S(385, __c24, 1) as any as S.Schema<BetaManagedAgentsListSessionThreadEvents>,
+    output: __S(369, __c23, 1) as any as S.Schema<BetaManagedAgentsListSessionThreadEvents>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -2901,7 +2968,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c2(j: number): any {
@@ -2955,7 +3022,7 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.Unknown,
+          id: S.String,
           speed: S.optional(S.String),
           effort: S.optional(S.Unknown),
           inference_geo: S.optional(S.String),
@@ -3054,6 +3121,7 @@ function __c5(j: number): any {
           archived_at: S.NullOr(S.String),
           deployment_id: S.optional(S.NullOr(S.String)),
           budget: S.NullOr(__S(92, __c5, 12)),
+          async_tools: S.Unknown,
         }),
       ).annotate({ identifier: "BetaManagedAgentsSession" });
   }
@@ -3097,7 +3165,7 @@ function __c7(j: number): any {
           order: S.optional(S.String.pipe(T.Query())),
           memory_store_id: S.optional(S.String.pipe(T.Query())),
           deployment_id: S.optional(S.String.pipe(T.Query())),
-          statuses__: S.optional(__S(368, __c23, 0).pipe(T.Query("statuses[]"))),
+          statuses__: S.optional(__S(16, __c1, 0).pipe(T.Query("statuses[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
@@ -3145,7 +3213,7 @@ function __c9(j: number): any {
           session_id: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
-          statuses__: S.optional(__S(368, __c23, 0).pipe(T.Query("statuses[]"))),
+          statuses__: S.optional(__S(16, __c1, 0).pipe(T.Query("statuses[]"))),
           anthropicVersion: S.optional(S.String.pipe(T.Header("anthropic-version"))),
           anthropicBeta: S.optional(__S(16, __c1, 0).pipe(T.Header("anthropic-beta"))),
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
@@ -3321,6 +3389,7 @@ function __c15(j: number): any {
           vault_ids: S.optional(__S(82, __c5, 2)),
           initial_events: S.optional(__S(241, __c15, 1)),
           budget: S.optional(__S(92, __c5, 12)),
+          async_tools: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/v1/sessions", code: 200 })),
       ).annotate({ identifier: "CreateSessionRequest" });
   }
@@ -3435,7 +3504,7 @@ function __c22(j: number): any {
           limit: S.optional(S.Number.pipe(T.Query())),
           page: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
-          types__: S.optional(__S(368, __c23, 0).pipe(T.Query("types[]"))),
+          types__: S.optional(__S(16, __c1, 0).pipe(T.Query("types[]"))),
           created_at_gte_: S.optional(S.String.pipe(T.Query("created_at[gte]"))),
           created_at_gt_: S.optional(S.String.pipe(T.Query("created_at[gt]"))),
           created_at_lte_: S.optional(S.String.pipe(T.Query("created_at[lte]"))),
@@ -3450,17 +3519,11 @@ function __c22(j: number): any {
 function __c23(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(384, __c24, 0),
+          data: __S(368, __c23, 0),
           next_page: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BetaManagedAgentsListSessionEvents" });

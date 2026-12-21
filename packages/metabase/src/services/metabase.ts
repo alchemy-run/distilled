@@ -3070,7 +3070,7 @@ export interface CreateEeMfaDisableRequest {
 export interface CreateEeMfaDisableResponse {}
 export interface CreateEeMfaEnrollRequest {
   /** value must be a non-blank string. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEeMfaEnrollResponse {}
 export interface CreateEeMfaEnrollConfirmRequest {
@@ -3239,7 +3239,7 @@ export interface MetabaseNotificationModelsEchoedUser {
   jwt_attributes?: MetabaseNotificationModelsEchoedUserJwtAttributesMap | null | undefined;
   is_qbnewb?: boolean | null | undefined;
   user_group_memberships?: MetabaseNotificationModelsEchoedUserUserGroupMembershipsList | undefined;
-  reset_token?: string | Redacted.Redacted<string> | null | undefined;
+  reset_token?: Redacted.Redacted<string> | null | undefined;
   settings?: unknown | null | undefined;
   deactivated_at?: string | null | undefined;
   entity_id?: string | null | undefined;
@@ -3247,7 +3247,7 @@ export interface MetabaseNotificationModelsEchoedUser {
   last_login?: string | null | undefined;
   id: number;
   email?: string | null | undefined;
-  password_salt?: string | Redacted.Redacted<string> | null | undefined;
+  password_salt?: Redacted.Redacted<string> | null | undefined;
   deactivated_with_tenant?: boolean | null | undefined;
   is_data_analyst?: boolean | null | undefined;
   locale?: string | null | undefined;
@@ -3261,7 +3261,7 @@ export interface MetabaseNotificationModelsEchoedUser {
   first_name?: string | null | undefined;
   type?: string | null | undefined;
   date_joined?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   common_name?: string | null | undefined;
 }
 export type MetabaseNotificationModelsNotificationRecipientCase0Type =
@@ -5597,8 +5597,16 @@ export interface MetabaseLibSchemaMetadataDimensionGroup {
   type: MetabaseLibSchemaMetadataDimensionGroupType | (string & {});
 }
 export type MetabaseLibMetricSchemaDimensionLibSource =
-  | MetabaseLibSchemaMetadataColumnSource
-  | string;
+  | "source/card"
+  | "source/native"
+  | "source/previous-stage"
+  | "source/table-defaults"
+  | "source/aggregations"
+  | "source/joins"
+  | "source/expressions"
+  | "source/implicitly-joinable"
+  | "source/pivot-grouping"
+  | (string & {});
 /** Schema for a dimension definition, plus what the metrics module annotates a dimension with before handing it to a client: the column it came from, its group, its field values status and how interesting it looks. */
 export interface MetabaseLibMetricSchemaDimension {
   sources?: MetabaseLibMetricSchemaDimensionSourcesList | null | undefined;
@@ -5900,7 +5908,7 @@ export interface CreateNotificationUnsubscribeRequest2 {
 }
 export interface CreateNotificationUnsubscribe2Response {}
 export interface CreateNotificationUnsubscribeUndoRequest {
-  undo_token: string | Redacted.Redacted<string>;
+  undo_token: Redacted.Redacted<string>;
 }
 export interface CreateNotificationUnsubscribeUndoResponse {}
 export interface CreateNotifyDbAttachedDatawarehouseRequest {
@@ -6156,7 +6164,7 @@ export interface CreatePulseUnsubscribeRequest {
 }
 export interface CreatePulseUnsubscribeResponse {}
 export interface CreatePulseUnsubscribeUndoRequest {
-  undo_token: string | Redacted.Redacted<string>;
+  undo_token: Redacted.Redacted<string>;
 }
 export interface CreatePulseUnsubscribeUndoResponse {}
 export type CreateRevisionRevertRequestEntity =
@@ -6188,7 +6196,7 @@ export interface CreateSegmentRequest {
 export interface CreateSegmentResponse {}
 export interface CreateSessionRequest {
   /** value must be a non-blank string. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   username: string;
 }
@@ -6200,25 +6208,25 @@ export interface CreateSessionForgotPasswordRequest {
 export interface CreateSessionForgotPasswordResponse {}
 export interface CreateSessionGoogleAuthRequest {
   /** value must be a non-blank string. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateSessionGoogleAuthResponse {}
 export interface CreateSessionMfaEnrollRequest {
   /** value must be a non-blank string. */
   code: string;
   /** value must be a non-blank string. */
-  enrollment_token: string | Redacted.Redacted<string>;
+  enrollment_token: Redacted.Redacted<string>;
   remember?: boolean | undefined;
 }
 export interface CreateSessionMfaEnrollResponse {}
 export interface CreateSessionMfaSendEmailOtpRequest {
   /** value must be a non-blank string. */
-  challenge_token: string | Redacted.Redacted<string>;
+  challenge_token: Redacted.Redacted<string>;
 }
 export interface CreateSessionMfaSendEmailOtpResponse {}
 export interface CreateSessionMfaVerifyRequest {
   /** value must be a non-blank string. */
-  challenge_token: string | Redacted.Redacted<string>;
+  challenge_token: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
   code: string;
   remember?: boolean | undefined;
@@ -6226,14 +6234,14 @@ export interface CreateSessionMfaVerifyRequest {
 export interface CreateSessionMfaVerifyResponse {}
 export interface CreateSessionPasswordCheckRequest {
   /** password is too common. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateSessionPasswordCheckResponse {}
 export interface CreateSessionResetPasswordRequest {
   /** password is too common. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** value must be a non-blank string. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateSessionResetPasswordResponse {}
 export interface CreateSetupRequestPrefs {
@@ -6247,12 +6255,12 @@ export interface CreateSetupRequestUser {
   first_name?: string | null | undefined;
   last_name?: string | null | undefined;
   /** password is too common. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateSetupRequest {
   prefs: CreateSetupRequestPrefs;
   /** value must be a non-blank string. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   user: CreateSetupRequestUser;
 }
 export interface CreateSetupResponse {}
@@ -6585,7 +6593,7 @@ export interface CreateUserRequest {
   last_name?: string | null | undefined;
   first_name?: string | null | undefined;
   source?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   invite_target?: CreateUserRequestInviteTarget | null | undefined;
 }
 export interface CreateUserResponse {}
@@ -9230,7 +9238,7 @@ export interface GetSessionIllustrationRequest {
 export interface GetSessionIllustrationResponse {}
 export interface GetSessionPasswordResetTokenValidRequest {
   /** value must be a non-blank string. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetSessionPasswordResetTokenValidResponse {}
 export interface GetSessionPropertiesRequest {}
@@ -10211,7 +10219,7 @@ export interface PutEeDatabaseRoutingRouterDatabaseRequest {
 export interface PutEeDatabaseRoutingRouterDatabaseResponse {}
 export interface PutEeEmailOverrideRequest {
   email_smtp_host_override?: string | null | undefined;
-  email_smtp_password_override?: string | Redacted.Redacted<string> | null | undefined;
+  email_smtp_password_override?: Redacted.Redacted<string> | null | undefined;
   email_smtp_port_override?: number | null | undefined;
   email_smtp_security_override?: string | null | undefined;
   email_smtp_username_override?: string | null | undefined;
@@ -10303,7 +10311,7 @@ export interface PutEeTransformTestRequest {
 export interface PutEeTransformTestResponse {}
 export interface PutEmailRequest {
   email_smtp_host?: string | null | undefined;
-  email_smtp_password?: string | Redacted.Redacted<string> | null | undefined;
+  email_smtp_password?: Redacted.Redacted<string> | null | undefined;
   email_smtp_port?: number | null | undefined;
   email_smtp_security?: string | null | undefined;
   email_smtp_username?: string | null | undefined;
@@ -10417,7 +10425,7 @@ export type PutLdapSettingsRequestLdapSecurity = "none" | "ssl" | "starttls";
 export interface PutLdapSettingsRequest {
   ldap_host?: string | null | undefined;
   ldap_attribute_email?: string | null | undefined;
-  ldap_password?: string | Redacted.Redacted<string> | null | undefined;
+  ldap_password?: Redacted.Redacted<string> | null | undefined;
   ldap_port?: number | null | undefined;
   ldap_bind_dn?: string | null | undefined;
   ldap_group_membership_filter?: string | null | undefined;
@@ -10459,9 +10467,9 @@ export interface PutMetabotMetabotRequest {
 }
 export interface PutMetabotMetabotResponse {}
 export interface PutMetabotSlackSettingsRequest {
-  metabot_slack_signing_secret: string | Redacted.Redacted<string> | null;
+  metabot_slack_signing_secret: Redacted.Redacted<string> | null;
   slack_connect_client_id: string | null;
-  slack_connect_client_secret: string | Redacted.Redacted<string> | null;
+  slack_connect_client_secret: Redacted.Redacted<string> | null;
 }
 export interface PutMetabotSlackSettingsResponse {}
 export interface PutMtGtapRequest {
@@ -10918,7 +10926,7 @@ export interface PutSettingByKeyRequest {
 }
 export interface PutSettingByKeyResponse {}
 export interface PutSlackSettingsRequest {
-  slack_app_token?: string | Redacted.Redacted<string> | null | undefined;
+  slack_app_token?: Redacted.Redacted<string> | null | undefined;
   slack_bug_report_channel?: string | null | undefined;
 }
 export interface PutSlackSettingsResponse {}
@@ -11137,9 +11145,9 @@ export interface PutUserModalResponse {}
 export interface PutUserPasswordRequest {
   /** value must be an integer greater than zero. */
   id: number;
-  old_password?: string | Redacted.Redacted<string> | null | undefined;
+  old_password?: Redacted.Redacted<string> | null | undefined;
   /** password is too common. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface PutUserPasswordResponse {}
 export interface PutUserReactivateRequest {
@@ -20061,7 +20069,7 @@ export const getEmbeddingHubChecklist: API.OperationMethod<
 }));
 
 export type GetEmbeddingSdkReact18HostsError = MetabaseOpError;
-/** GET /api/embedding-sdk/react-18-hosts The host apps that used the React embedding SDK with React 18 in the last 4 days, newest first, at most 50. `host` is null when the host app page URL has no hostname. */
+/** GET /api/embedding-sdk/react-18-hosts The host apps that used the React embedding SDK with React below 19.2 in the last 4 days, newest first, at most 50. `host` is null when the host app page URL has no hostname. */
 export const getEmbeddingSdkReact18Hosts: API.OperationMethod<
   GetEmbeddingSdkReact18HostsRequest,
   GetEmbeddingSdkReact18HostsResponse,
@@ -24047,7 +24055,7 @@ export const putSegment: API.OperationMethod<
 }));
 
 export type PutSettingError = MetabaseOpError;
-/** PUT /api/setting Update multiple `Settings` values. If called by a non-superuser, only user-local settings can be updated. */
+/** PUT /api/setting Update multiple `Settings` values. Non-admins with Settings access can update `:public`, `:authenticated` and `:settings-manager` settings; other non-admins can update only user-local settings. */
 export const putSetting: API.OperationMethod<
   PutSettingRequest,
   PutSettingResponse,
@@ -24065,7 +24073,7 @@ export const putSetting: API.OperationMethod<
 }));
 
 export type PutSettingByKeyError = MetabaseOpError;
-/** PUT /api/setting/{key} Create/update a `Setting`. If called by a non-admin, only user-local settings can be updated. This endpoint can also be used to delete Settings by passing `nil` for `:value`. */
+/** PUT /api/setting/{key} Create/update a `Setting`. Non-admins with Settings access can update `:public`, `:authenticated` and `:settings-manager` settings; other non-admins can update only user-local settings. This endpoint can also be used to delete Settings by passing `nil` for `:value`. */
 export const putSettingByKey: API.OperationMethod<
   PutSettingByKeyRequest,
   PutSettingByKeyResponse,
@@ -33291,7 +33299,7 @@ function __c589(j: number): any {
           zoom: S.Number.pipe(T.Label()),
           x: S.Number.pipe(T.Label()),
           y: S.Number.pipe(T.Label()),
-          query: __S(5062, __c158, 6).pipe(T.Query()),
+          query: __S(5062, __c158, 6).pipe(T.Query(), T.QueryParams()),
           latField: __S(21376, __c668, 0).pipe(T.Query()),
           lonField: __S(21376, __c668, 0).pipe(T.Query()),
         }).pipe(T.Http({ method: "GET", uri: "/api/tiles/{zoom}/{x}/{y}", code: 200 })),

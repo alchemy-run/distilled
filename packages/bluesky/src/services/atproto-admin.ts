@@ -197,7 +197,7 @@ export interface UpdateAccountPasswordRequest {
   /** The service the PDS forwards this call to, as `<did>#<service id>` (e.g. `did:web:api.bsky.chat#bsky_chat`). Overrides the `AtprotoProxy` layer and the service's default. */
   atprotoProxy?: string | undefined;
   did: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface UpdateAccountPasswordResponse {}
 export interface UpdateAccountSigningKeyRequest {
@@ -205,7 +205,7 @@ export interface UpdateAccountSigningKeyRequest {
   atprotoProxy?: string | undefined;
   did: string;
   /** Did-key formatted public key */
-  signingKey: string | Redacted.Redacted<string>;
+  signingKey: Redacted.Redacted<string>;
 }
 export interface UpdateAccountSigningKeyResponse {}
 export type UpdateSubjectStatusRequestSubject = RepoRef | RepoStrongRef | RepoBlobRef;

@@ -1,0 +1,20 @@
+{
+  "description": "Align api_gateway#UserSchemasDelete with distilled cloudflare/api-gateway deleteUserSchema",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.api_security#DeleteSchemaValidationLegacySchema/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.api_security#InvalidObjectIdentifier"
+        },
+        {
+          "target": "com.cloudflare.api_security#SchemaNotFound"
+        },
+        {
+          "target": "com.cloudflare.api_security#Forbidden"
+        }
+      ]
+    }
+  ]
+}

@@ -145,8 +145,9 @@ export type HttpCodeInterval =
   | "HTTP_3XX"
   | "HTTP_4XX"
   | "HTTP_5XX"
-  | "HTTP_ALL";
-export type HttpCodeIntervalList = Array<HttpCodeInterval | (string & {})>;
+  | "HTTP_ALL"
+  | (string & {});
+export type HttpCodeIntervalList = Array<HttpCodeInterval>;
 /** LogDiscardRule discards a fraction of logs with certain codes. If neither codes or intervals are provided, rule applies to all logs. */
 export interface LogDiscardRule {
   /** HTTP codes that should be discarded. */
@@ -274,7 +275,8 @@ export type LoadBalancerStatus =
   | "DELETING"
   | "UPDATING"
   | "STOPPING"
-  | "STOPPED";
+  | "STOPPED"
+  | (string & {});
 export interface GetLoadBalancerResponse {
   /** ID of the load balancer. */
   id: string;

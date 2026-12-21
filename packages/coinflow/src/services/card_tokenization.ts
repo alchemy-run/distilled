@@ -26,12 +26,12 @@ const TELEMETRY = {
 
 export interface AssociateCvvRequest {
   /** The token to associate the CVV with. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The value of the CVV you wish to associate with the token. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
   cvv?: string | undefined;
 }
 export interface ServerToServerTokenizationResponse {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   firstSix: string;
   lastFour: string;
   referenceNumber: string;
@@ -42,26 +42,6 @@ export interface ServerToServerTokenizationResponse {
 export interface CardOnlyRequest {
   /** The data to be tokenized. This is the PAN of the card. Example: 4111111111111111 Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
   data?: string | undefined;
-}
-export interface ExtractCardRequest {
-  /** A base64-encoded image of the physical card to extract details from. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card image should be sent. */
-  image?: string | undefined;
-  /** The MIME type of the provided image. Defaults to image/jpeg. Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card image should be sent. */
-  mimeType?: string | undefined;
-}
-export interface ExtractCardResponse {
-  /** The token representing the extracted card. Use this token in the cards endpoint to complete the checkout. */
-  token: string | Redacted.Redacted<string>;
-  /** The first six digits of the extracted card number. */
-  firstSix: string;
-  /** The last four digits of the extracted card number. */
-  lastFour: string;
-  /** The extracted card expiration month, if available. */
-  expirationMonth: string | null;
-  /** The extracted card expiration year, if available. */
-  expirationYear: string | null;
-  /** Whether a CVV/CVC was captured from the image and stored with the token. */
-  cvvCaptured: boolean;
 }
 export interface TokenizeRequest {
   /** The data to be tokenized. This is the PAN of the card. Example: 4111111111111111 Note: This is only for documentation purposes, this endpoint returns an HTTP redirect where the card data should be sent. */
@@ -105,24 +85,6 @@ export const cardOnly: API.OperationMethod<
   span: "CardOnly",
 }));
 
-export type ExtractCardError = CoinflowOpError;
-/** Extract Card From Image Extract the card details from a photo of a physical card and tokenize them. This allows a customer to take a photo of their credit/debit card and have the card details auto-populated during checkout instead of typing them in manually. The card is extracted and stored as a token in Coinflow's PCI-compliant vault, and the resulting token is returned so it can be used in the cards endpoint. In order to gain access to this endpoint your company must have PCI-DSS certification, and provide that to your Coinflow Integrations Representative. */
-export const extractCard: API.OperationMethod<
-  ExtractCardRequest,
-  ExtractCardResponse,
-  ExtractCardError,
-  CoinflowOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(6, __c3, 0) as any as S.Schema<ExtractCardRequest>,
-  output: __S(7, __c3, 1) as any as S.Schema<ExtractCardResponse>,
-  errors: [],
-  serviceErrors: CoinflowServiceErrors,
-  protocol: CoinflowProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ExtractCard",
-}));
-
 export type TokenizeError = CoinflowOpError;
 /** Tokenize Card and CVV Tokenize Card PAN & Optionally CVV in a server to server integration. In order to gain access to this endpoint your company must have PCI-DSS certification, and provide that to your Coinflow Integrations Representative. */
 export const tokenize: API.OperationMethod<
@@ -131,7 +93,7 @@ export const tokenize: API.OperationMethod<
   TokenizeError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c4, 0) as any as S.Schema<TokenizeRequest>,
+  input: __S(6, __c3, 0) as any as S.Schema<TokenizeRequest>,
   output: __S(2, __c1, 0) as any as S.Schema<ServerToServerTokenizationResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
@@ -180,28 +142,6 @@ function __c2(j: number): any {
   }
 }
 function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          image: S.optional(S.String),
-          mimeType: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/tokenize/extract-card", code: 200 })),
-      ).annotate({ identifier: "ExtractCardRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          token: S.String.pipe(T.SensitiveValue({})),
-          firstSix: S.String,
-          lastFour: S.String,
-          expirationMonth: S.NullOr(S.String),
-          expirationYear: S.NullOr(S.String),
-          cvvCaptured: S.Boolean,
-        }),
-      ).annotate({ identifier: "ExtractCardResponse" });
-  }
-}
-function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -311,7 +311,7 @@ export interface AdministratorProperties {
   /** The administrator user name. */
   userName?: string | undefined;
   /** The administrator password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** The status of the DocumentDB cluster resource. */
 export type MongoClusterStatus =
@@ -459,7 +459,7 @@ export interface MongoClusterProperties {
   /** The Mongo DB server version. Defaults to the latest available version if not specified. */
   serverVersion?: string | undefined;
   /** The default mongo connection string for the cluster. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** The provisioning state of the DocumentDB cluster. */
   provisioningState?: ProvisioningState | undefined;
   /** The status of the DocumentDB cluster. */
@@ -711,7 +711,7 @@ export interface ListMongoClusterConnectionStringsRequest {
 /** Connection string for the DocumentDB cluster */
 export interface ConnectionString {
   /** Value of the connection string */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
   /** Description of the connection string */
   description?: string | undefined;
   /** Name of the connection string. */

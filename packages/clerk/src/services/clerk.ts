@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { ClerkServiceErrors } from "../errors.ts";
-import { ClerkProtocol, type ClerkOpError, type ClerkOpContext } from "../protocol.ts";
+import {
+  ClerkProtocol,
+  ClerkPublicProtocol,
+  type ClerkPublicOpContext,
+  type ClerkOpError,
+  type ClerkOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -43,7 +49,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -63,7 +72,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -83,7 +95,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The identifier is already taken, e.g. an enterprise connection name in use elsewhere on the instance (Clerk form_identifier_exists, HTTP 422). */
@@ -100,7 +115,10 @@ export class FormIdentifierExists
     [{ status: 422, body: { "/errors/0/code": "form_identifier_exists" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -120,7 +138,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | Error401Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -136,7 +157,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddDomainRequest {
@@ -1362,7 +1386,7 @@ export interface ActorToken {
   status: ActorTokenStatus;
   user_id: string;
   actor: unknown;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
   /** Unix timestamp of creation. */
   created_at: number;
@@ -1392,7 +1416,7 @@ export interface CreateAdminPortalLinkTokenResponse {
   /** Caller-provided scopes for this token. */
   scopes: CreateAdminPortalLinkTokenResponseScopesList | null;
   /** The single-use admin portal link token. Returned only on creation. URL-borne; treat as a secret. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   revoked: boolean;
   revocation_reason: string | null;
   expired: boolean;
@@ -1491,7 +1515,7 @@ export interface CreateApiKeyResponse {
   description?: string | null | undefined;
   claims: unknown | null;
   scopes: CreateApiKeyResponseScopesList;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   revoked: boolean;
   revocation_reason: string | null;
   expired: boolean;
@@ -1926,8 +1950,8 @@ export interface CreateDirectoryRequestGroupRoleMappingsItem {
 export type CreateDirectoryRequestGroupRoleMappingsList =
   Array<CreateDirectoryRequestGroupRoleMappingsItem>;
 export interface CreateDirectoryRequest {
-  /** The ID of the enterprise connection to associate with this directory. */
-  enterprise_connection_id: string;
+  /** The ID of the enterprise connection to associate with this directory. Required, except on instances that allow a directory without a connection. */
+  enterprise_connection_id?: string | undefined;
   /** A human-friendly name for the directory. */
   name?: string | undefined;
   /** The identity provider for this directory. */
@@ -1980,7 +2004,7 @@ export interface Directory {
   /** Custom attributes to map from the IdP to the user's profile via directory sync. Requires the custom attributes feature to be enabled for the instance. */
   custom_attributes?: DirectoryCustomAttributesList | undefined;
   /** The API key for authenticating provisioning requests. Only returned when the directory is created or the key is rotated. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** Unix timestamp when the directory was created. */
   created_at: number;
   /** Unix timestamp when the directory was last updated. */
@@ -2097,7 +2121,7 @@ export interface CreateEnterpriseConnectionRequestOidc {
   /** OIDC client ID */
   client_id?: string | null | undefined;
   /** OIDC client secret */
-  client_secret?: string | Redacted.Redacted<string> | null | undefined;
+  client_secret?: Redacted.Redacted<string> | null | undefined;
   /** OIDC discovery URL */
   discovery_url?: string | null | undefined;
   /** OIDC authorization URL */
@@ -2328,7 +2352,7 @@ export interface CreateJWTTemplateRequest {
   /** The custom signing algorithm to use when minting JWTs. Required if `custom_signing_key` is `true`. */
   signing_algorithm?: string | null | undefined;
   /** The custom signing private key to use when minting JWTs. Required if `custom_signing_key` is `true`. */
-  signing_key?: string | Redacted.Redacted<string> | null | undefined;
+  signing_key?: Redacted.Redacted<string> | null | undefined;
 }
 export type JWTTemplateObject = "jwt_template";
 export interface JWTTemplate {
@@ -2361,7 +2385,7 @@ export interface CreateM2MTokenResponse {
   subject: string;
   claims?: unknown | null | undefined;
   scopes?: CreateM2MTokenResponseScopesList | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   revoked: boolean;
   revocation_reason: string | null;
   expired: boolean;
@@ -2420,7 +2444,7 @@ export interface CreateMachineResponse {
   /** Array of machines this machine has access to. */
   scoped_machines: CreateMachineResponseScopedMachinesList;
   /** The secret key for the machine, only returned upon creation. */
-  secret_key: string | Redacted.Redacted<string>;
+  secret_key: Redacted.Redacted<string>;
 }
 export interface CreateMachineScopeRequest {
   /** The ID of the machine that will have access to another machine */
@@ -2527,7 +2551,7 @@ export interface CreateOAuthApplicationResponse {
   /** Unix timestamp of last update. */
   updated_at: number;
   /** Empty if public client. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 /** Metadata saved on the organization, accessible only from the Backend API */
 export type CreateOrganizationRequestPrivateMetadataMap = { [key: string]: unknown | undefined };
@@ -2884,7 +2908,7 @@ export interface SCIMDirectory {
   /** Custom attributes to map from the IdP to the user's profile via SCIM provisioning. Requires the custom attributes feature to be enabled for the instance. */
   custom_attributes?: SCIMDirectoryCustomAttributesList | undefined;
   /** The API key for authenticating SCIM requests. Only returned when the directory is created or the key is rotated. */
-  api_key?: string | Redacted.Redacted<string> | null | undefined;
+  api_key?: Redacted.Redacted<string> | null | undefined;
   /** Unix timestamp when the directory was created. */
   created_at: number;
   /** Unix timestamp when the directory was last updated. */
@@ -3030,7 +3054,7 @@ export interface SignInToken {
   id: string;
   status: SignInTokenStatus;
   user_id: string;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   url?: string | null | undefined;
   /** Unix timestamp of creation. */
   created_at: number;
@@ -3073,7 +3097,7 @@ export type TestingTokenObject = "testing_token";
 export interface TestingToken {
   object: TestingTokenObject;
   /** The actual token. This value is meant to be passed in the `__clerk_testing_token` query parameter with requests to the Frontend API. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Unix timestamp of the token's expiration time. */
   expires_at: number;
 }
@@ -3129,10 +3153,10 @@ export interface CreateUserRequest {
   /** The username to give to the user. It must be unique across your instance. */
   username?: string | null | undefined;
   /** The plaintext password to give the user. Must be at least 8 characters long, and cannot be in any list of hacked passwords. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** In case you already have the password digests and not the passwords, you can use them for the newly created user via this property. The digests should be generated with one of the supported algorithms. The hashing algorithm can be specified using the `password_hasher` property. */
-  password_digest?: string | Redacted.Redacted<string> | null | undefined;
-  password_hasher?: string | Redacted.Redacted<string> | undefined;
+  password_digest?: Redacted.Redacted<string> | null | undefined;
+  password_hasher?: Redacted.Redacted<string> | undefined;
   /** When set to `true` all password checks are skipped. It is recommended to use this method only when migrating plaintext passwords to Clerk. Upon migration the user base should be prompted to pick stronger password. */
   skip_password_checks?: boolean | null | undefined;
   /** When set to `true`, `password` is not required anymore when creating the user and can be omitted. This is useful when you are trying to create a user that doesn't have a password, in an instance that is using passwords. Please note that you cannot use this flag if password is the only way for a user to sign into your instance. */
@@ -3140,7 +3164,7 @@ export interface CreateUserRequest {
   /** When set to `true`, the instance's restrictions are not applied to this user. Those settings are the allowlist, the blocklist, blocked disposable email domains and blocked email subaddresses, and they normally reject a matching identifier here just as they do at sign-up. Use this when your backend is creating a user it already trusts, such as during a migration or from an admin tool. */
   skip_restriction_checks?: boolean | null | undefined;
   /** In case TOTP is configured on the instance, you can provide the secret to enable it on the newly created user without the need to reset it. Please note that currently the supported options are: * Period: 30 seconds * Code length: 6 digits * Algorithm: SHA1 */
-  totp_secret?: string | Redacted.Redacted<string> | null | undefined;
+  totp_secret?: Redacted.Redacted<string> | null | undefined;
   /** If Backup Codes are configured on the instance, you can provide them to enable it on the newly created user without the need to reset them. You must provide the backup codes in plain format or the corresponding bcrypt digest. */
   backup_codes?: CreateUserRequestBackupCodesList | undefined;
   /** Metadata saved on the user, that is visible to both your Frontend and Backend APIs */
@@ -3466,7 +3490,7 @@ export interface GetApiKeySecretRequest {
   apiKeyID: string;
 }
 export interface GetApiKeySecretResponse {
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface GetBillingPriceListRequest {
   /** Whether to paginate the results. If true, the results will be paginated. If false, the results will not be paginated. */
@@ -4209,7 +4233,7 @@ export interface GetMachineSecretKeyResponse {
   /** String representing the object's type. */
   object: GetMachineSecretKeyResponseObject;
   /** The secret key for the machine. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface GetOAuthAccessTokenRequest {
   /** The ID of the user for which to retrieve the OAuth access token */
@@ -4234,7 +4258,7 @@ export interface OAuthAccessTokenItem {
   /** The unique ID of the user in the external provider's system */
   provider_user_id: string;
   /** The access token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Unix timestamp of the access token expiration. */
   expires_at: number | null;
   /** The ID of the provider */
@@ -4244,9 +4268,9 @@ export interface OAuthAccessTokenItem {
   /** The list of scopes that the token is valid for. Only present for OAuth 2.0 tokens. */
   scopes?: OAuthAccessTokenItemScopesList | undefined;
   /** The ID token retrieved from the OIDC provider. Only present for OIDC-compliant OAuth 2.0 providers when available. */
-  id_token?: string | Redacted.Redacted<string> | undefined;
+  id_token?: Redacted.Redacted<string> | undefined;
   /** The token secret. Only present for OAuth 1.0 tokens. */
-  token_secret?: string | Redacted.Redacted<string> | undefined;
+  token_secret?: Redacted.Redacted<string> | undefined;
 }
 export type OAuthAccessToken = Array<OAuthAccessTokenItem>;
 export type GetOAuthAccessTokenResponse = OAuthAccessToken;
@@ -4593,7 +4617,7 @@ export interface GetUserListRequest {
   pagination?: GetUserListRequestPagination | (string & {}) | undefined;
   /** With `pagination=cursor`, the `cursor.ending_before` of a previous response. Returns the page before it, in the same order. Cannot be combined with `starting_after`, and a cursor from a different `order_by` is rejected with a 422. A previous page can hold fewer than `limit` users even when more precede it. */
   ending_before?: string | undefined;
-  /** With `pagination=cursor`, also counts the users from the start of this page onward, this page included. On the first page that is every user the request matches. A number counts up to that many. The response's `cursor` then carries one of two fields: `remaining_count_exact` when there are fewer users than the number given, and otherwise `remaining_count_at_least`, set to that number. Larger numbers make the request slower. `exact` counts them all, with no ceiling, and the `cursor` carries `remaining_count_exact`. The count takes longer the more users match, and a request whose count does not finish in time is rejected with a 422 `users_exact_count_timed_out`; retry it with a number, or without this parameter. The count is computed separately from the page and is subject to the same delay. Treat it as a close estimate: it can differ slightly from the number of users that paging through the results returns. */
+  /** With `pagination=cursor`, also counts the users from the start of this page onward, this page included. On the first page that is every user the request matches. A number counts up to that many. The response's `cursor` then carries one of two fields: `remaining_count_exact` when there are fewer users than the number given, and otherwise `remaining_count_at_least`, a lower bound. May return a lower count than requested. Larger numbers make the request slower. `exact` counts them all, with no ceiling, and the `cursor` carries `remaining_count_exact`. The count takes longer the more users match, and a request whose count does not finish in time is rejected with a 422 `users_exact_count_timed_out`; retry it with a number, or without this parameter. The count is computed separately from the page and is subject to the same delay. Treat it as a close estimate: it can differ slightly from the number of users that paging through the results returns. */
   remaining_count?: GetUserListRequestRemainingCount | (string & {}) | undefined;
   /** Allows to return users in a particular order. At the moment, you can order the returned users by their `created_at`,`updated_at`,`email_address`,`web3wallet`,`first_name`,`last_name`,`phone_number`,`username`,`last_active_at`,`last_sign_in_at`. In order to specify the direction, you can use the `+/-` symbols prepended in the property to order by. For example, if you want users to be returned in descending order according to their `created_at` property, you can use `-created_at`. If you don't use `+` or `-`, then `+` is implied. We only support one `order_by` parameter, and if multiple `order_by` parameters are provided, we will only keep the first one. For example, if you pass `order_by=username&order_by=created_at`, we will consider only the first `order_by` parameter, which is `username`. The `created_at` parameter will be ignored in this case. Only the `created_at` orderings can be combined with `starting_after` cursor pagination; see that parameter. */
   order_by?: string | undefined;
@@ -4610,7 +4634,7 @@ export interface UserCursorPageCursor {
   has_next_page: boolean;
   /** The number of users from the start of this page onward, this page included. Present when `remaining_count` was `exact`, or was a number and there are fewer users than it. */
   remaining_count_exact?: number | undefined;
-  /** A lower bound on the number of users from the start of this page onward, this page included. Present when `remaining_count` was a number and the count stopped at it. */
+  /** A lower bound on the number of users from the start of this page onward, this page included. Present when `remaining_count` was a number and the count stopped at it or before it. */
   remaining_count_at_least?: number | undefined;
 }
 /** A page of users from `GET /v1/users` with `pagination=cursor`. */
@@ -4896,8 +4920,8 @@ export interface EnterpriseConnectionTestRunSaml {
 }
 /** OAuth-specific metadata, present for OIDC connections */
 export interface EnterpriseConnectionTestRunOauth {
-  id_token?: string | Redacted.Redacted<string> | undefined;
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  id_token?: Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   user_info?: string | undefined;
 }
 export interface EnterpriseConnectionTestRun {
@@ -5388,6 +5412,8 @@ export interface Roles {
 }
 export type ListOrganizationsRequestUserIdList = Array<string>;
 export type ListOrganizationsRequestOrganizationIdList = Array<string>;
+export type ListOrganizationsRequestMetadataList = Array<string>;
+export type ListOrganizationsRequestPagination = "offset" | "cursor";
 export interface ListOrganizationsRequest {
   /** Flag to denote whether the member counts of each organization should be included in the response or not. */
   include_members_count?: boolean | undefined;
@@ -5399,12 +5425,18 @@ export interface ListOrganizationsRequest {
   user_id?: ListOrganizationsRequestUserIdList | undefined;
   /** Returns organizations with the organization IDs specified. Any organization IDs not found are ignored. For each organization ID, the `+` and `-` can be prepended to the ID, which denote whether the respective organization should be included or excluded from the result set. Accepts up to 100 organization IDs. Example: ?organization_id=+org_1&organization_id=-org_2 */
   organization_id?: ListOrganizationsRequestOrganizationIdList | undefined;
-  /** Allows to return organizations in a particular order. At the moment, you can order the returned organizations either by their `name`, `created_at` or `members_count`. In order to specify the direction, you can use the `+/-` symbols prepended in the property to order by. For example, if you want organizations to be returned in descending order according to their `created_at` property, you can use `-created_at`. If you don't use `+` or `-`, then `+` is implied. Defaults to `-created_at`. */
+  /** Allows to return organizations in a particular order. At the moment, you can order the returned organizations either by their `name`, `created_at` or `members_count`. In order to specify the direction, you can use the `+/-` symbols prepended in the property to order by. For example, if you want organizations to be returned in descending order according to their `created_at` property, you can use `-created_at`. If you don't use `+` or `-`, then `+` is implied. Defaults to `-created_at`. Only the `created_at` orderings can be combined with `pagination=cursor`; see that parameter. */
   order_by?: string | undefined;
+  /** Returns organizations matching every one of the given metadata filters. Repeat it once per filter; each value is a JSON object with these fields: - `scope` (required): `public` or `private`, the metadata to match against. - `key` (required): a case-sensitive, dot-separated path into the metadata, e.g. `billing.tier`. Escape a literal dot in a key as `\.` and a backslash as `\\`. - `match` (required): `exists` matches organizations holding the key. `equals` matches a scalar value or an array element, case-sensitively; `"250"` and `"true"` also match the JSON number and boolean. - `value`: required for `equals`; not allowed for `exists`. - `negate`: `true` inverts the filter. With `exists` it returns the organizations that do not hold the key. With `equals` it returns the organizations that hold the key with a different value. Other fields are rejected. With `metadata`, the response has no `total_count`, `offset` plus `limit` cannot exceed 1000, and `starting_after` requires `pagination=cursor`. */
+  metadata?: ListOrganizationsRequestMetadataList | undefined;
   /** Applies a limit to the number of results returned. Can be used for paginating the results together with `offset`. */
   limit?: number | undefined;
   /** Skip the first `offset` results when paginating. Needs to be an integer greater or equal to zero. To be used in conjunction with `limit`. */
   offset?: number | undefined;
+  /** `cursor` pages by cursor, with any filter, including `metadata`. The response then has no `total_count`: `data` holds the organizations, and `cursor` is `{"starting_after": <string or null>, "ending_before": null, "has_next_page": <boolean>}`. Pass its `starting_after` back as `starting_after` for the next page, keeping every other parameter identical, and stop when `has_next_page` is `false`. Only forward paging is supported. **Requires ordering by `created_at`**: `order_by` omitted, or set to `created_at`, `+created_at` or `-created_at`. Any other `order_by` value is rejected with a 422, as is a non-zero `offset`. `offset` pages by offset, the default, and does not accept `starting_after`. */
+  pagination?: ListOrganizationsRequestPagination | (string & {}) | undefined;
+  /** With `pagination=cursor`, the `cursor.starting_after` of the previous response: the `id` of the last organization on the previous page. Returns the organizations that follow it. An `id` that is not an organization of this instance is rejected with a 422. */
+  starting_after?: string | undefined;
 }
 export type OrganizationsDataList = Array<Organization>;
 export interface Organizations {
@@ -5412,6 +5444,32 @@ export interface Organizations {
   /** Total number of organizations */
   total_count: number;
 }
+export type OrganizationsWithoutTotalCountDataList = Array<Organization>;
+/** A page of organizations from `GET /v1/organizations` with `metadata`, served without a count. */
+export interface OrganizationsWithoutTotalCount {
+  data: OrganizationsWithoutTotalCountDataList;
+}
+export type OrganizationCursorPageDataList = Array<Organization>;
+/** Cursor information for pagination. */
+export interface OrganizationCursorPageCursor {
+  /** Cursor to fetch the next page of results. Pass it back as `starting_after` on the next request. Null on the last page. */
+  starting_after: string | null;
+  /** Always null; this list pages forward only. */
+  ending_before: string | null;
+  /** Whether more results can be fetched using the `starting_after` cursor. */
+  has_next_page: boolean;
+}
+/** A page of organizations from `GET /v1/organizations` with `pagination=cursor`. */
+export interface OrganizationCursorPage {
+  data: OrganizationCursorPageDataList;
+  /** Cursor information for pagination. */
+  cursor: OrganizationCursorPageCursor;
+}
+export type ListOrganizationsResponseBody =
+  | Organizations
+  | OrganizationsWithoutTotalCount
+  | OrganizationCursorPage;
+export type ListOrganizationsResponse = ListOrganizationsResponseBody;
 export interface ListRedirectURLsRequest {
   /** Whether to paginate the results. If true, the results will be paginated. If false, the results will not be paginated. */
   paginated?: boolean | undefined;
@@ -5458,6 +5516,45 @@ export type SCIMGroupRoleMappings = Array<SCIMGroupRoleMapping>;
 export interface ListSCIMGroupRoleMappingsResponse {
   data: SCIMGroupRoleMappings;
   /** Total number of SCIM group role mappings in the directory. */
+  total_count: number;
+}
+export interface ListSigningKeysRequest {
+  /** Applies a limit to the number of results returned. Can be used for paginating the results together with `offset`. */
+  limit?: number | undefined;
+  /** Skip the first `offset` results when paginating. Needs to be an integer greater or equal to zero. To be used in conjunction with `limit`. */
+  offset?: number | undefined;
+}
+/** String representing the object's type. Objects of the same type share the same value. */
+export type SigningKeyObject = "signing_key";
+/** Signing algorithm of the key. */
+export type SigningKeyAlgorithm = "RS256" | "ES256" | "EdDSA";
+/** Current lifecycle status of the signing key: - `signing`: actively signs new tokens and verifies existing tokens. - `verify_only`: published in JWKS to verify existing tokens, but does not sign new tokens. - `revoked`: no longer trusted for verification (returned on revoke responses; excluded from list responses). */
+export type SigningKeyStatus = "signing" | "verify_only" | "revoked";
+/** An instance signing key used to sign or verify tokens. Private key material is never included. */
+export interface SigningKey {
+  /** String representing the object's type. Objects of the same type share the same value. */
+  object: SigningKeyObject;
+  /** Unique identifier of the signing key. */
+  id: string;
+  /** Key ID (`kid`) published in the instance's JWKS and set in the header of JWTs signed with this key. */
+  kid: string;
+  /** Signing algorithm of the key. */
+  algorithm: SigningKeyAlgorithm;
+  /** PEM-encoded public key. */
+  public_key: string;
+  /** Current lifecycle status of the signing key: - `signing`: actively signs new tokens and verifies existing tokens. - `verify_only`: published in JWKS to verify existing tokens, but does not sign new tokens. - `revoked`: no longer trusted for verification (returned on revoke responses; excluded from list responses). */
+  status: SigningKeyStatus;
+  /** Unix timestamp, in milliseconds, of when the key last started signing tokens, or `null` if it has never signed tokens. */
+  signing_started_at: number | null;
+  /** Unix timestamp, in milliseconds, of when the key last stopped signing tokens, or `null` while it is signing or if it has never signed tokens. */
+  signing_stopped_at: number | null;
+  /** Unix timestamp, in milliseconds, of when the signing key was created. */
+  created_at: number;
+}
+export type SigningKeysDataList = Array<SigningKey>;
+export interface SigningKeys {
+  data: SigningKeysDataList;
+  /** Total number of active signing keys for the instance. */
   total_count: number;
 }
 export interface ListSSOBypassAllowlistUsersRequest {
@@ -5591,6 +5688,10 @@ export interface PreparePhoneNumberVerificationResponse {
   /** The channel the code was sent over (phone numbers only). */
   channel?: string | null | undefined;
 }
+export interface PromoteSigningKeyRequest {
+  /** The ID of the signing key to promote. */
+  signing_key_id: string;
+}
 /** The headers of the request. */
 export type RefreshSessionRequestRequestHeadersMap = { [key: string]: unknown | undefined };
 /** The format of the response. */
@@ -5599,9 +5700,9 @@ export interface RefreshSessionRequest {
   /** The ID of the session */
   session_id: string;
   /** The JWT that is sent via the `__session` cookie from your frontend. Note: this JWT must be associated with the supplied session ID. */
-  expired_token: string | Redacted.Redacted<string>;
+  expired_token: Redacted.Redacted<string>;
   /** The refresh token from the `__refresh` cookie set via FAPI's handshake flow. */
-  refresh_token: string | Redacted.Redacted<string>;
+  refresh_token: Redacted.Redacted<string>;
   /** The origin of the request. */
   request_origin: string;
   /** The headers of the request. */
@@ -5951,7 +6052,7 @@ export interface RevokeOAuthApplicationTokenRequest {
   /** The ID of the OAuth application for which to revoke the token */
   oauth_application_id: string;
   /** The opaque OAuth access token or refresh token to revoke. All tokens associated with the same OAuth grant are also revoked. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface RevokeOAuthApplicationTokenResponse {}
 export interface RevokeOrganizationInvitationRequest {
@@ -5970,6 +6071,10 @@ export interface RevokeSessionRequest {
   /** Use `reset_device_trust` instead. The device is forgotten when either parameter is `true`. */
   reset_client_trust?: boolean | undefined;
 }
+export interface RevokeSigningKeyRequest {
+  /** The ID of the signing key to revoke. */
+  signing_key_id: string;
+}
 export interface RevokeSignInTokenRequest {
   /** The ID of the sign-in token to be revoked */
   sign_in_token_id: string;
@@ -5979,6 +6084,10 @@ export interface RevokeUserBiometricCredentialRequest {
   user_id: string;
   /** The ID of the biometric credential to revoke */
   biometric_credential_id: string;
+}
+export interface RollbackSigningKeyRequest {
+  /** The ID of the signing key to roll back to. */
+  signing_key_id: string;
 }
 export interface RotateDirectoryAPIKeyRequest {
   /** The ID of the directory whose API key to rotate */
@@ -5996,7 +6105,7 @@ export interface RotateMachineSecretKeyResponse {
   /** String representing the object's type. */
   object: RotateMachineSecretKeyResponseObject;
   /** The secret key for the machine. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface RotateOAuthApplicationSecretRequest {
   /** The ID of the OAuth application for which to rotate the client secret */
@@ -6040,7 +6149,7 @@ export interface RotateOAuthApplicationSecretResponse {
   /** Unix timestamp of last update. */
   updated_at: number;
   /** Empty if public client. */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface RotateSCIMDirectoryAPIKeyRequest {
   /** The ID of the directory whose API key to rotate */
@@ -6113,6 +6222,23 @@ export interface UpdateApiKeyResponse {
 export type UpdateDirectoryRequestAttributeMappingMap = {
   [key: string]: string | null | undefined;
 };
+export interface UpdateDirectoryRequestCustomAttributesItem {
+  /** Display name for the custom attribute */
+  name: string;
+  /** Key used to store the attribute in the user's metadata */
+  key: string;
+  /** Path to extract the attribute value from SSO claims */
+  sso_path?: string | undefined;
+  /** The legacy name for `directory_path`. Send either one, or both with the same value. Sending both with different values is rejected. */
+  scim_path?: string | undefined;
+  /** GJSON path to extract the attribute value from directory sync user resources */
+  directory_path?: string | undefined;
+  /** When true, the attribute supports multiple values, and values from the IdP are written to public_metadata as an array. Defaults to false. */
+  multi_valued?: boolean | undefined;
+}
+/** Custom attributes to map from the IdP to the user's profile via directory sync. Replaces the current list. A directory that has an enterprise connection shares the list with it, so the connection's custom attributes change too. Requires the custom attributes feature to be enabled for the instance. */
+export type UpdateDirectoryRequestCustomAttributesList =
+  Array<UpdateDirectoryRequestCustomAttributesItem>;
 export interface UpdateDirectoryRequest {
   /** The ID of the directory to update */
   directory_id: string;
@@ -6128,6 +6254,8 @@ export interface UpdateDirectoryRequest {
   attribute_mapping?: UpdateDirectoryRequestAttributeMappingMap | undefined;
   /** Whether group-to-role mapping is enabled for this directory. */
   group_role_mapping_enabled?: boolean | undefined;
+  /** Custom attributes to map from the IdP to the user's profile via directory sync. Replaces the current list. A directory that has an enterprise connection shares the list with it, so the connection's custom attributes change too. Requires the custom attributes feature to be enabled for the instance. */
+  custom_attributes?: UpdateDirectoryRequestCustomAttributesList | undefined;
 }
 export interface UpdateDomainRequest {
   /** The ID of the domain that will be updated. */
@@ -6361,7 +6489,7 @@ export interface UpdateJWTTemplateRequest {
   /** The custom signing algorithm to use when minting JWTs. Required if `custom_signing_key` is `true`. */
   signing_algorithm?: string | null | undefined;
   /** The custom signing private key to use when minting JWTs. Required if `custom_signing_key` is `true`. */
-  signing_key?: string | Redacted.Redacted<string> | null | undefined;
+  signing_key?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UpdateMachineRequest {
   /** The ID of the machine to update */
@@ -6533,6 +6661,23 @@ export interface UpdateRoleSetRequest {
 export type UpdateSCIMDirectoryRequestAttributeMappingMap = {
   [key: string]: string | null | undefined;
 };
+export interface UpdateSCIMDirectoryRequestCustomAttributesItem {
+  /** Display name for the custom attribute */
+  name: string;
+  /** Key used to store the attribute in the user's metadata */
+  key: string;
+  /** Path to extract the attribute value from SSO claims */
+  sso_path?: string | undefined;
+  /** GJSON path to extract the attribute value from SCIM user resources */
+  scim_path?: string | undefined;
+  /** The new name for `scim_path`. Send either one, or both with the same value. Sending both with different values is rejected. */
+  directory_path?: string | undefined;
+  /** When true, the attribute supports multiple values, and values from the IdP are written to public_metadata as an array. Defaults to false. */
+  multi_valued?: boolean | undefined;
+}
+/** Custom attributes to map from the IdP to the user's profile via SCIM provisioning. Replaces the current list. A directory that has an enterprise connection shares the list with it, so the connection's custom attributes change too. Requires the custom attributes feature to be enabled for the instance. */
+export type UpdateSCIMDirectoryRequestCustomAttributesList =
+  Array<UpdateSCIMDirectoryRequestCustomAttributesItem>;
 export interface UpdateSCIMDirectoryRequest {
   /** The ID of the directory to update */
   scim_directory_id: string;
@@ -6548,6 +6693,8 @@ export interface UpdateSCIMDirectoryRequest {
   attribute_mapping?: UpdateSCIMDirectoryRequestAttributeMappingMap | undefined;
   /** Whether group-to-role mapping is enabled for this directory. */
   group_role_mapping_enabled?: boolean | undefined;
+  /** Custom attributes to map from the IdP to the user's profile via SCIM provisioning. Replaces the current list. A directory that has an enterprise connection shares the list with it, so the connection's custom attributes change too. Requires the custom attributes feature to be enabled for the instance. */
+  custom_attributes?: UpdateSCIMDirectoryRequestCustomAttributesList | undefined;
 }
 export interface UpdateSessionRequest {
   /** The ID of the session */
@@ -6591,10 +6738,10 @@ export interface UpdateUserRequest {
   /** The ID of the image to set as the user's profile image */
   profile_image_id?: string | null | undefined;
   /** The plaintext password to give the user. Must be at least 8 characters long, and cannot be in any list of hacked passwords. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** In case you already have the password digests and not the passwords, you can use them for the newly created user via this property. The digests should be generated with one of the supported algorithms. The hashing algorithm can be specified using the `password_hasher` property. */
-  password_digest?: string | Redacted.Redacted<string> | undefined;
-  password_hasher?: string | Redacted.Redacted<string> | undefined;
+  password_digest?: Redacted.Redacted<string> | undefined;
+  password_hasher?: Redacted.Redacted<string> | undefined;
   /** Set it to `true` if you're updating the user's password and want to skip any password policy settings check. This parameter can only be used when providing a `password`. */
   skip_password_checks?: boolean | null | undefined;
   /** Set to `true` to sign out the user from all their active sessions once their password is updated. This parameter can only be used when providing a `password`. */
@@ -6604,7 +6751,7 @@ export interface UpdateUserRequest {
   /** Use `reset_device_trust` instead. The devices are forgotten when either parameter is `true`. */
   reset_client_trust?: boolean | null | undefined;
   /** In case TOTP is configured on the instance, you can provide the secret to enable it on the specific user without the need to reset it. */
-  totp_secret?: string | Redacted.Redacted<string> | null | undefined;
+  totp_secret?: Redacted.Redacted<string> | null | undefined;
   /** If Backup Codes are configured on the instance, you can provide them to enable it on the specific user without the need to reset them. */
   backup_codes?: UpdateUserRequestBackupCodesList | undefined;
   /** If true, the user can delete themselves with the Frontend API. */
@@ -6714,7 +6861,7 @@ export interface UsersGetOrganizationMembershipsRequest {
   offset?: number | undefined;
 }
 export interface VerifyApiKeyRequest {
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export type VerifyApiKeyResponseObject = "api_key";
 export type VerifyApiKeyResponseScopesList = Array<string>;
@@ -6742,7 +6889,7 @@ export interface VerifyApiKeyResponse {
 }
 export interface VerifyClientRequest {
   /** A JWT that represents the active client. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface VerifyDomainProxyRequest {
   /** The ID of the domain that will be updated. */
@@ -6765,7 +6912,7 @@ export interface ProxyCheck {
   updated_at: number;
 }
 export interface VerifyM2MTokenRequest {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type VerifyM2MTokenResponseObject = "machine_to_machine_token";
 export type VerifyM2MTokenResponseScopesList = Array<string>;
@@ -6789,9 +6936,9 @@ export interface VerifyM2MTokenResponse {
 }
 export interface VerifyOAuthAccessTokenRequest {
   /** The access token to verify. */
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   /** The access token to verify. This is deprecated, use `access_token` instead. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export type VerifyOAuthAccessTokenResponseBodyCase0Object = "clerk_idp_oauth_access_token";
 export type VerifyOAuthAccessTokenResponseBodyCase0ScopesList = Array<string>;
@@ -6853,7 +7000,7 @@ export interface VerifyPasswordRequest {
   /** The ID of the user for whom to verify the password */
   user_id: string;
   /** The user password to verify */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** When `true`, a wrong password counts toward the user's lockout, and a locked user is rejected with a `user_locked` error before the password is checked. Has no effect on instances with user lockout disabled. To enforce lockout across a password check and a sign-in token, set this parameter on both requests. */
   honor_lockout?: boolean | undefined;
 }
@@ -6902,8 +7049,8 @@ export const addDomain: API.OperationMethod<
   AddDomainError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<AddDomainRequest>,
-  output: __S(9156, __c286, 4) as any as S.Schema<Domain>,
+  input: __S(9312, __c291, 0) as any as S.Schema<AddDomainRequest>,
+  output: __S(9348, __c292, 4) as any as S.Schema<Domain>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -6925,8 +7072,8 @@ export const addRolesToRoleSet: API.OperationMethod<
   AddRolesToRoleSetError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9568, __c299, 0) as any as S.Schema<AddRolesToRoleSetRequest>,
-  output: __S(9667, __c302, 3) as any as S.Schema<RoleSet>,
+  input: __S(9760, __c305, 0) as any as S.Schema<AddRolesToRoleSetRequest>,
+  output: __S(9859, __c308, 3) as any as S.Schema<RoleSet>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -6949,8 +7096,8 @@ export const adjustOrganizationBillingCreditBalance: API.OperationMethod<
   AdjustOrganizationBillingCreditBalanceError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<AdjustOrganizationBillingCreditBalanceRequest>,
-  output: __S(10048, __c314, 0) as any as S.Schema<CommerceCreditLedgerResponse>,
+  input: __S(10208, __c319, 0) as any as S.Schema<AdjustOrganizationBillingCreditBalanceRequest>,
+  output: __S(10240, __c320, 0) as any as S.Schema<CommerceCreditLedgerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -6973,8 +7120,8 @@ export const adjustUserBillingCreditBalance: API.OperationMethod<
   AdjustUserBillingCreditBalanceError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10464, __c327, 0) as any as S.Schema<AdjustUserBillingCreditBalanceRequest>,
-  output: __S(10048, __c314, 0) as any as S.Schema<CommerceCreditLedgerResponse>,
+  input: __S(10656, __c333, 0) as any as S.Schema<AdjustUserBillingCreditBalanceRequest>,
+  output: __S(10240, __c320, 0) as any as S.Schema<CommerceCreditLedgerResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7151,8 +7298,8 @@ export const createAdminPortalLinkToken: API.OperationMethod<
   CreateAdminPortalLinkTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4320, __c135, 0) as any as S.Schema<CreateAdminPortalLinkTokenRequest>,
-  output: __S(4321, __c135, 1) as any as S.Schema<CreateAdminPortalLinkTokenResponse>,
+  input: __S(4352, __c136, 0) as any as S.Schema<CreateAdminPortalLinkTokenRequest>,
+  output: __S(4353, __c136, 1) as any as S.Schema<CreateAdminPortalLinkTokenResponse>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7169,8 +7316,8 @@ export const createAgentTask: API.OperationMethod<
   CreateAgentTaskError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4673, __c146, 1) as any as S.Schema<CreateAgentTaskRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<AgentTask>,
+  input: __S(4705, __c147, 1) as any as S.Schema<CreateAgentTaskRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<AgentTask>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7187,8 +7334,8 @@ export const createAllowlistIdentifier: API.OperationMethod<
   CreateAllowlistIdentifierError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<CreateAllowlistIdentifierRequest>,
-  output: __S(5088, __c159, 0) as any as S.Schema<AllowlistIdentifier>,
+  input: __S(5088, __c159, 0) as any as S.Schema<CreateAllowlistIdentifierRequest>,
+  output: __S(5120, __c160, 0) as any as S.Schema<AllowlistIdentifier>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7205,8 +7352,8 @@ export const createApiKey: API.OperationMethod<
   CreateApiKeyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5440, __c170, 0) as any as S.Schema<CreateApiKeyRequest>,
-  output: __S(5441, __c170, 1) as any as S.Schema<CreateApiKeyResponse>,
+  input: __S(5472, __c171, 0) as any as S.Schema<CreateApiKeyRequest>,
+  output: __S(5473, __c171, 1) as any as S.Schema<CreateApiKeyResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7247,8 +7394,8 @@ export const createBillingPriceTransition: API.OperationMethod<
   CreateBillingPriceTransitionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6208, __c194, 0) as any as S.Schema<CreateBillingPriceTransitionRequest>,
-  output: __S(6210, __c194, 2) as any as S.Schema<CommercePriceTransitionResponse>,
+  input: __S(6240, __c195, 0) as any as S.Schema<CreateBillingPriceTransitionRequest>,
+  output: __S(6242, __c195, 2) as any as S.Schema<CommercePriceTransitionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7265,8 +7412,8 @@ export const createBlocklistIdentifier: API.OperationMethod<
   CreateBlocklistIdentifierError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6592, __c206, 0) as any as S.Schema<CreateBlocklistIdentifierRequest>,
-  output: __S(6624, __c207, 0) as any as S.Schema<BlocklistIdentifier>,
+  input: __S(6624, __c207, 0) as any as S.Schema<CreateBlocklistIdentifierRequest>,
+  output: __S(6656, __c208, 0) as any as S.Schema<BlocklistIdentifier>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7283,8 +7430,8 @@ export const createBulkInvitations: API.OperationMethod<
   CreateBulkInvitationsError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6978, __c218, 2) as any as S.Schema<CreateBulkInvitationsRequest>,
-  output: __S(7009, __c219, 1) as any as S.Schema<CreateBulkInvitationsResponse>,
+  input: __S(7010, __c219, 2) as any as S.Schema<CreateBulkInvitationsRequest>,
+  output: __S(7041, __c220, 1) as any as S.Schema<CreateBulkInvitationsResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7301,8 +7448,8 @@ export const createBulkWaitlistEntries: API.OperationMethod<
   CreateBulkWaitlistEntriesError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7234, __c226, 2) as any as S.Schema<CreateBulkWaitlistEntriesRequest>,
-  output: __S(7235, __c226, 3) as any as S.Schema<CreateBulkWaitlistEntriesResponse>,
+  input: __S(7394, __c231, 2) as any as S.Schema<CreateBulkWaitlistEntriesRequest>,
+  output: __S(7395, __c231, 3) as any as S.Schema<CreateBulkWaitlistEntriesResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7319,8 +7466,8 @@ export const createDirectory: API.OperationMethod<
   CreateDirectoryError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7330, __c229, 2) as any as S.Schema<CreateDirectoryRequest>,
-  output: __S(7362, __c230, 2) as any as S.Schema<Directory>,
+  input: __S(7490, __c234, 2) as any as S.Schema<CreateDirectoryRequest>,
+  output: __S(7522, __c235, 2) as any as S.Schema<Directory>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7342,8 +7489,8 @@ export const createDirectoryGroupRoleMapping: API.OperationMethod<
   CreateDirectoryGroupRoleMappingError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7392, __c231, 0) as any as S.Schema<CreateDirectoryGroupRoleMappingRequest>,
-  output: __S(7424, __c232, 0) as any as S.Schema<DirectoryGroupRoleMapping>,
+  input: __S(7552, __c236, 0) as any as S.Schema<CreateDirectoryGroupRoleMappingRequest>,
+  output: __S(7584, __c237, 0) as any as S.Schema<DirectoryGroupRoleMapping>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7366,7 +7513,7 @@ export const createEmailAddress: API.OperationMethod<
   CreateEmailAddressError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7456, __c233, 0) as any as S.Schema<CreateEmailAddressRequest>,
+  input: __S(7616, __c238, 0) as any as S.Schema<CreateEmailAddressRequest>,
   output: __S(2240, __c70, 0) as any as S.Schema<EmailAddress>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -7390,8 +7537,8 @@ export const createEnterpriseConnection: API.OperationMethod<
   CreateEnterpriseConnectionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7489, __c234, 1) as any as S.Schema<CreateEnterpriseConnectionRequest>,
-  output: __S(7527, __c235, 7) as any as S.Schema<EnterpriseConnection>,
+  input: __S(7649, __c239, 1) as any as S.Schema<CreateEnterpriseConnectionRequest>,
+  output: __S(7717, __c241, 5) as any as S.Schema<EnterpriseConnection>,
   errors: [Forbidden, NotFound, Conflict, UnprocessableEntity, FormIdentifierExists],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7408,8 +7555,8 @@ export const createEnterpriseConnectionTestRun: API.OperationMethod<
   CreateEnterpriseConnectionTestRunError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7584, __c237, 0) as any as S.Schema<CreateEnterpriseConnectionTestRunRequest>,
-  output: __S(7585, __c237, 1) as any as S.Schema<EnterpriseConnectionTestRunResponse>,
+  input: __S(7776, __c243, 0) as any as S.Schema<CreateEnterpriseConnectionTestRunRequest>,
+  output: __S(7777, __c243, 1) as any as S.Schema<EnterpriseConnectionTestRunResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7426,8 +7573,8 @@ export const createInvitation: API.OperationMethod<
   CreateInvitationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7616, __c238, 0) as any as S.Schema<CreateInvitationRequest>,
-  output: __S(7040, __c220, 0) as any as S.Schema<Invitation>,
+  input: __S(7808, __c244, 0) as any as S.Schema<CreateInvitationRequest>,
+  output: __S(7072, __c221, 0) as any as S.Schema<Invitation>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7444,8 +7591,8 @@ export const createJWTTemplate: API.OperationMethod<
   CreateJWTTemplateError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7648, __c239, 0) as any as S.Schema<CreateJWTTemplateRequest>,
-  output: __S(7680, __c240, 0) as any as S.Schema<JWTTemplate>,
+  input: __S(7840, __c245, 0) as any as S.Schema<CreateJWTTemplateRequest>,
+  output: __S(7872, __c246, 0) as any as S.Schema<JWTTemplate>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7462,8 +7609,8 @@ export const createM2MToken: API.OperationMethod<
   CreateM2MTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<CreateM2MTokenRequest>,
-  output: __S(7713, __c241, 1) as any as S.Schema<CreateM2MTokenResponse>,
+  input: __S(7904, __c247, 0) as any as S.Schema<CreateM2MTokenRequest>,
+  output: __S(7905, __c247, 1) as any as S.Schema<CreateM2MTokenResponse>,
   errors: [BadRequest, Conflict],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7480,8 +7627,8 @@ export const createMachine: API.OperationMethod<
   CreateMachineError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<CreateMachineRequest>,
-  output: __S(7745, __c242, 1) as any as S.Schema<CreateMachineResponse>,
+  input: __S(7936, __c248, 0) as any as S.Schema<CreateMachineRequest>,
+  output: __S(7937, __c248, 1) as any as S.Schema<CreateMachineResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7504,8 +7651,8 @@ export const createMachineScope: API.OperationMethod<
   CreateMachineScopeError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7808, __c244, 0) as any as S.Schema<CreateMachineScopeRequest>,
-  output: __S(7809, __c244, 1) as any as S.Schema<MachineScope>,
+  input: __S(8000, __c250, 0) as any as S.Schema<CreateMachineScopeRequest>,
+  output: __S(8001, __c250, 1) as any as S.Schema<MachineScope>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7526,8 +7673,8 @@ export const createOAuthApplication: API.OperationMethod<
   CreateOAuthApplicationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<CreateOAuthApplicationRequest>,
-  output: __S(7904, __c247, 0) as any as S.Schema<CreateOAuthApplicationResponse>,
+  input: __S(8032, __c251, 0) as any as S.Schema<CreateOAuthApplicationRequest>,
+  output: __S(8096, __c253, 0) as any as S.Schema<CreateOAuthApplicationResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7544,7 +7691,7 @@ export const createOrganization: API.OperationMethod<
   CreateOrganizationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7936, __c248, 0) as any as S.Schema<CreateOrganizationRequest>,
+  input: __S(8128, __c254, 0) as any as S.Schema<CreateOrganizationRequest>,
   output: __S(2272, __c71, 0) as any as S.Schema<Organization>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -7567,8 +7714,8 @@ export const createOrganizationDomain: API.OperationMethod<
   CreateOrganizationDomainError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<CreateOrganizationDomainRequest>,
-  output: __S(8033, __c251, 1) as any as S.Schema<OrganizationDomain>,
+  input: __S(8160, __c255, 0) as any as S.Schema<CreateOrganizationDomainRequest>,
+  output: __S(8225, __c257, 1) as any as S.Schema<OrganizationDomain>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7590,8 +7737,8 @@ export const createOrganizationInvitation: API.OperationMethod<
   CreateOrganizationInvitationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<CreateOrganizationInvitationRequest>,
-  output: __S(8128, __c254, 0) as any as S.Schema<OrganizationInvitation>,
+  input: __S(8256, __c258, 0) as any as S.Schema<CreateOrganizationInvitationRequest>,
+  output: __S(8320, __c260, 0) as any as S.Schema<OrganizationInvitation>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7613,8 +7760,8 @@ export const createOrganizationInvitationBulk: API.OperationMethod<
   CreateOrganizationInvitationBulkError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8162, __c255, 2) as any as S.Schema<CreateOrganizationInvitationBulkRequest>,
-  output: __S(8193, __c256, 1) as any as S.Schema<OrganizationInvitations>,
+  input: __S(8354, __c261, 2) as any as S.Schema<CreateOrganizationInvitationBulkRequest>,
+  output: __S(8385, __c262, 1) as any as S.Schema<OrganizationInvitations>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7636,7 +7783,7 @@ export const createOrganizationMembership: API.OperationMethod<
   CreateOrganizationMembershipError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8224, __c257, 0) as any as S.Schema<CreateOrganizationMembershipRequest>,
+  input: __S(8416, __c263, 0) as any as S.Schema<CreateOrganizationMembershipRequest>,
   output: __S(2305, __c72, 1) as any as S.Schema<OrganizationMembership>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -7658,7 +7805,7 @@ export const createOrganizationPermission: API.OperationMethod<
   CreateOrganizationPermissionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8256, __c258, 0) as any as S.Schema<CreateOrganizationPermissionRequest>,
+  input: __S(8448, __c264, 0) as any as S.Schema<CreateOrganizationPermissionRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<Permission>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -7681,7 +7828,7 @@ export const createOrganizationRole: API.OperationMethod<
   CreateOrganizationRoleError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<CreateOrganizationRoleRequest>,
+  input: __S(8480, __c265, 0) as any as S.Schema<CreateOrganizationRoleRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<Role>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -7704,7 +7851,7 @@ export const createPhoneNumber: API.OperationMethod<
   CreatePhoneNumberError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8320, __c260, 0) as any as S.Schema<CreatePhoneNumberRequest>,
+  input: __S(8512, __c266, 0) as any as S.Schema<CreatePhoneNumberRequest>,
   output: __S(2336, __c73, 0) as any as S.Schema<PhoneNumber>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -7722,8 +7869,8 @@ export const createRedirectURL: API.OperationMethod<
   CreateRedirectURLError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<CreateRedirectURLRequest>,
-  output: __S(8384, __c262, 0) as any as S.Schema<RedirectURL>,
+  input: __S(8544, __c267, 0) as any as S.Schema<CreateRedirectURLRequest>,
+  output: __S(8576, __c268, 0) as any as S.Schema<RedirectURL>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7745,8 +7892,8 @@ export const createRoleSet: API.OperationMethod<
   CreateRoleSetError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<CreateRoleSetRequest>,
-  output: __S(9667, __c302, 3) as any as S.Schema<RoleSet>,
+  input: __S(8608, __c269, 0) as any as S.Schema<CreateRoleSetRequest>,
+  output: __S(9859, __c308, 3) as any as S.Schema<RoleSet>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7763,8 +7910,8 @@ export const createSCIMDirectory: API.OperationMethod<
   CreateSCIMDirectoryError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8450, __c264, 2) as any as S.Schema<CreateSCIMDirectoryRequest>,
-  output: __S(7362, __c230, 2) as any as S.Schema<SCIMDirectory>,
+  input: __S(8642, __c270, 2) as any as S.Schema<CreateSCIMDirectoryRequest>,
+  output: __S(7522, __c235, 2) as any as S.Schema<SCIMDirectory>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7786,8 +7933,8 @@ export const createSCIMGroupRoleMapping: API.OperationMethod<
   CreateSCIMGroupRoleMappingError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8480, __c265, 0) as any as S.Schema<CreateSCIMGroupRoleMappingRequest>,
-  output: __S(8512, __c266, 0) as any as S.Schema<SCIMGroupRoleMapping>,
+  input: __S(8672, __c271, 0) as any as S.Schema<CreateSCIMGroupRoleMappingRequest>,
+  output: __S(8704, __c272, 0) as any as S.Schema<SCIMGroupRoleMapping>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7804,8 +7951,8 @@ export const createSession: API.OperationMethod<
   CreateSessionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<CreateSessionRequest>,
-  output: __S(8610, __c269, 2) as any as S.Schema<Session>,
+  input: __S(8736, __c273, 0) as any as S.Schema<CreateSessionRequest>,
+  output: __S(8802, __c275, 2) as any as S.Schema<Session>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7822,8 +7969,8 @@ export const createSessionToken: API.OperationMethod<
   CreateSessionTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<CreateSessionTokenRequest>,
-  output: __S(8672, __c271, 0) as any as S.Schema<CreateSessionTokenResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<CreateSessionTokenRequest>,
+  output: __S(8864, __c277, 0) as any as S.Schema<CreateSessionTokenResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7840,8 +7987,8 @@ export const createSessionTokenFromTemplate: API.OperationMethod<
   CreateSessionTokenFromTemplateError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<CreateSessionTokenFromTemplateRequest>,
-  output: __S(8672, __c271, 0) as any as S.Schema<CreateSessionTokenFromTemplateResponse>,
+  input: __S(8896, __c278, 0) as any as S.Schema<CreateSessionTokenFromTemplateRequest>,
+  output: __S(8864, __c277, 0) as any as S.Schema<CreateSessionTokenFromTemplateResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7858,8 +8005,8 @@ export const createSignInToken: API.OperationMethod<
   CreateSignInTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<CreateSignInTokenRequest>,
-  output: __S(8768, __c274, 0) as any as S.Schema<SignInToken>,
+  input: __S(8928, __c279, 0) as any as S.Schema<CreateSignInTokenRequest>,
+  output: __S(8960, __c280, 0) as any as S.Schema<SignInToken>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7880,8 +8027,8 @@ export const createSSOBypassAllowlistUser: API.OperationMethod<
   CreateSSOBypassAllowlistUserError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<CreateSSOBypassAllowlistUserRequest>,
-  output: __S(8833, __c276, 1) as any as S.Schema<SSOBypassAllowlistUser>,
+  input: __S(8992, __c281, 0) as any as S.Schema<CreateSSOBypassAllowlistUserRequest>,
+  output: __S(9025, __c282, 1) as any as S.Schema<SSOBypassAllowlistUser>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7898,8 +8045,8 @@ export const createSvixApp: API.OperationMethod<
   CreateSvixAppError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<CreateSvixAppRequest>,
-  output: __S(8896, __c278, 0) as any as S.Schema<SvixURL>,
+  input: __S(9056, __c283, 0) as any as S.Schema<CreateSvixAppRequest>,
+  output: __S(9088, __c284, 0) as any as S.Schema<SvixURL>,
   errors: [BadRequest],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7916,8 +8063,8 @@ export const createTestingToken: API.OperationMethod<
   CreateTestingTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8928, __c279, 0) as any as S.Schema<CreateTestingTokenRequest>,
-  output: __S(8929, __c279, 1) as any as S.Schema<TestingToken>,
+  input: __S(9120, __c285, 0) as any as S.Schema<CreateTestingTokenRequest>,
+  output: __S(9121, __c285, 1) as any as S.Schema<TestingToken>,
   errors: [],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7934,7 +8081,7 @@ export const createUser: API.OperationMethod<
   CreateUserError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8960, __c280, 0) as any as S.Schema<CreateUserRequest>,
+  input: __S(9152, __c286, 0) as any as S.Schema<CreateUserRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -7952,8 +8099,8 @@ export const createWaitlistEntry: API.OperationMethod<
   CreateWaitlistEntryError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9024, __c282, 0) as any as S.Schema<CreateWaitlistEntryRequest>,
-  output: __S(7296, __c228, 0) as any as S.Schema<WaitlistEntry>,
+  input: __S(9216, __c288, 0) as any as S.Schema<CreateWaitlistEntryRequest>,
+  output: __S(7456, __c233, 0) as any as S.Schema<WaitlistEntry>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7970,8 +8117,8 @@ export const deleteAllowlistIdentifier: API.OperationMethod<
   DeleteAllowlistIdentifierError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<DeleteAllowlistIdentifierRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9248, __c289, 0) as any as S.Schema<DeleteAllowlistIdentifierRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -7988,8 +8135,8 @@ export const deleteApiKey: API.OperationMethod<
   DeleteApiKeyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<DeleteApiKeyRequest>,
-  output: __S(9185, __c287, 1) as any as S.Schema<DeleteApiKeyResponse>,
+  input: __S(9376, __c293, 0) as any as S.Schema<DeleteApiKeyRequest>,
+  output: __S(9377, __c293, 1) as any as S.Schema<DeleteApiKeyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8006,8 +8153,8 @@ export const deleteBackupCode: API.OperationMethod<
   DeleteBackupCodeError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9216, __c288, 0) as any as S.Schema<DeleteBackupCodeRequest>,
-  output: __S(9248, __c289, 0) as any as S.Schema<DeleteBackupCodeResponse>,
+  input: __S(9408, __c294, 0) as any as S.Schema<DeleteBackupCodeRequest>,
+  output: __S(9440, __c295, 0) as any as S.Schema<DeleteBackupCodeResponse>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8024,8 +8171,8 @@ export const deleteBlocklistIdentifier: API.OperationMethod<
   DeleteBlocklistIdentifierError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9280, __c290, 0) as any as S.Schema<DeleteBlocklistIdentifierRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9472, __c296, 0) as any as S.Schema<DeleteBlocklistIdentifierRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8042,8 +8189,8 @@ export const deleteDirectory: API.OperationMethod<
   DeleteDirectoryError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9312, __c291, 0) as any as S.Schema<DeleteDirectoryRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9504, __c297, 0) as any as S.Schema<DeleteDirectoryRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8060,8 +8207,8 @@ export const deleteDirectoryGroupRoleMapping: API.OperationMethod<
   DeleteDirectoryGroupRoleMappingError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9344, __c292, 0) as any as S.Schema<DeleteDirectoryGroupRoleMappingRequest>,
-  output: __S(9376, __c293, 0) as any as S.Schema<DeleteDirectoryGroupRoleMappingResponse>,
+  input: __S(9536, __c298, 0) as any as S.Schema<DeleteDirectoryGroupRoleMappingRequest>,
+  output: __S(9568, __c299, 0) as any as S.Schema<DeleteDirectoryGroupRoleMappingResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8078,8 +8225,8 @@ export const deleteDomain: API.OperationMethod<
   DeleteDomainError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9408, __c294, 0) as any as S.Schema<DeleteDomainRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9600, __c300, 0) as any as S.Schema<DeleteDomainRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8096,8 +8243,8 @@ export const deleteEmailAddress: API.OperationMethod<
   DeleteEmailAddressError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9440, __c295, 0) as any as S.Schema<DeleteEmailAddressRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9632, __c301, 0) as any as S.Schema<DeleteEmailAddressRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8114,8 +8261,8 @@ export const deleteEnterpriseConnection: API.OperationMethod<
   DeleteEnterpriseConnectionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9472, __c296, 0) as any as S.Schema<DeleteEnterpriseConnectionRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9664, __c302, 0) as any as S.Schema<DeleteEnterpriseConnectionRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8132,8 +8279,8 @@ export const deleteExternalAccount: API.OperationMethod<
   DeleteExternalAccountError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9504, __c297, 0) as any as S.Schema<DeleteExternalAccountRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9696, __c303, 0) as any as S.Schema<DeleteExternalAccountRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8150,8 +8297,8 @@ export const deleteInvitation: API.OperationMethod<
   DeleteInvitationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9536, __c298, 0) as any as S.Schema<DeleteInvitationRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9728, __c304, 0) as any as S.Schema<DeleteInvitationRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8168,8 +8315,8 @@ export const deleteJWTTemplate: API.OperationMethod<
   DeleteJWTTemplateError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9696, __c303, 0) as any as S.Schema<DeleteJWTTemplateRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9888, __c309, 0) as any as S.Schema<DeleteJWTTemplateRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8191,8 +8338,8 @@ export const deleteMachine: API.OperationMethod<
   DeleteMachineError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<DeleteMachineRequest>,
-  output: __S(9376, __c293, 0) as any as S.Schema<DeleteMachineResponse>,
+  input: __S(9920, __c310, 0) as any as S.Schema<DeleteMachineRequest>,
+  output: __S(9568, __c299, 0) as any as S.Schema<DeleteMachineResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8214,8 +8361,8 @@ export const deleteMachineScope: API.OperationMethod<
   DeleteMachineScopeError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<DeleteMachineScopeRequest>,
-  output: __S(9761, __c305, 1) as any as S.Schema<DeleteMachineScopeResponse>,
+  input: __S(9952, __c311, 0) as any as S.Schema<DeleteMachineScopeRequest>,
+  output: __S(9953, __c311, 1) as any as S.Schema<DeleteMachineScopeResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8232,8 +8379,8 @@ export const deleteOAuthApplication: API.OperationMethod<
   DeleteOAuthApplicationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9792, __c306, 0) as any as S.Schema<DeleteOAuthApplicationRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9984, __c312, 0) as any as S.Schema<DeleteOAuthApplicationRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8250,8 +8397,8 @@ export const deleteOrganization: API.OperationMethod<
   DeleteOrganizationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9824, __c307, 0) as any as S.Schema<DeleteOrganizationRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10016, __c313, 0) as any as S.Schema<DeleteOrganizationRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [NotFound, Conflict],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8273,8 +8420,8 @@ export const deleteOrganizationDomain: API.OperationMethod<
   DeleteOrganizationDomainError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9856, __c308, 0) as any as S.Schema<DeleteOrganizationDomainRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10048, __c314, 0) as any as S.Schema<DeleteOrganizationDomainRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8291,7 +8438,7 @@ export const deleteOrganizationLogo: API.OperationMethod<
   DeleteOrganizationLogoError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9888, __c309, 0) as any as S.Schema<DeleteOrganizationLogoRequest>,
+  input: __S(10080, __c315, 0) as any as S.Schema<DeleteOrganizationLogoRequest>,
   output: __S(2272, __c71, 0) as any as S.Schema<Organization>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -8309,7 +8456,7 @@ export const deleteOrganizationMembership: API.OperationMethod<
   DeleteOrganizationMembershipError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<DeleteOrganizationMembershipRequest>,
+  input: __S(10112, __c316, 0) as any as S.Schema<DeleteOrganizationMembershipRequest>,
   output: __S(2305, __c72, 1) as any as S.Schema<OrganizationMembership>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -8327,8 +8474,8 @@ export const deleteOrganizationPermission: API.OperationMethod<
   DeleteOrganizationPermissionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<DeleteOrganizationPermissionRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10144, __c317, 0) as any as S.Schema<DeleteOrganizationPermissionRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8345,8 +8492,8 @@ export const deleteOrganizationRole: API.OperationMethod<
   DeleteOrganizationRoleError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<DeleteOrganizationRoleRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10176, __c318, 0) as any as S.Schema<DeleteOrganizationRoleRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8363,8 +8510,8 @@ export const deletePhoneNumber: API.OperationMethod<
   DeletePhoneNumberError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10112, __c316, 0) as any as S.Schema<DeletePhoneNumberRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10304, __c322, 0) as any as S.Schema<DeletePhoneNumberRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8381,8 +8528,8 @@ export const deleteRedirectURL: API.OperationMethod<
   DeleteRedirectURLError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<DeleteRedirectURLRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10336, __c323, 0) as any as S.Schema<DeleteRedirectURLRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8399,8 +8546,8 @@ export const deleteSCIMDirectory: API.OperationMethod<
   DeleteSCIMDirectoryError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<DeleteSCIMDirectoryRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10368, __c324, 0) as any as S.Schema<DeleteSCIMDirectoryRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8417,8 +8564,8 @@ export const deleteSCIMGroupRoleMapping: API.OperationMethod<
   DeleteSCIMGroupRoleMappingError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<DeleteSCIMGroupRoleMappingRequest>,
-  output: __S(9376, __c293, 0) as any as S.Schema<DeleteSCIMGroupRoleMappingResponse>,
+  input: __S(10400, __c325, 0) as any as S.Schema<DeleteSCIMGroupRoleMappingRequest>,
+  output: __S(9568, __c299, 0) as any as S.Schema<DeleteSCIMGroupRoleMappingResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8435,8 +8582,8 @@ export const deleteSSOBypassAllowlistUser: API.OperationMethod<
   DeleteSSOBypassAllowlistUserError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10240, __c320, 0) as any as S.Schema<DeleteSSOBypassAllowlistUserRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10432, __c326, 0) as any as S.Schema<DeleteSSOBypassAllowlistUserRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8453,8 +8600,8 @@ export const deleteSvixApp: API.OperationMethod<
   DeleteSvixAppError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<DeleteSvixAppRequest>,
-  output: __S(10304, __c322, 0) as any as S.Schema<DeleteSvixAppResponse>,
+  input: __S(10464, __c327, 0) as any as S.Schema<DeleteSvixAppRequest>,
+  output: __S(10496, __c328, 0) as any as S.Schema<DeleteSvixAppResponse>,
   errors: [BadRequest],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8471,8 +8618,8 @@ export const deleteTOTP: API.OperationMethod<
   DeleteTOTPError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10336, __c323, 0) as any as S.Schema<DeleteTOTPRequest>,
-  output: __S(9248, __c289, 0) as any as S.Schema<DeleteTOTPResponse>,
+  input: __S(10528, __c329, 0) as any as S.Schema<DeleteTOTPRequest>,
+  output: __S(9440, __c295, 0) as any as S.Schema<DeleteTOTPResponse>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8489,8 +8636,8 @@ export const deleteUser: API.OperationMethod<
   DeleteUserError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10368, __c324, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10560, __c330, 0) as any as S.Schema<DeleteUserRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8507,8 +8654,8 @@ export const deleteUserPasskey: API.OperationMethod<
   DeleteUserPasskeyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10400, __c325, 0) as any as S.Schema<DeleteUserPasskeyRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10592, __c331, 0) as any as S.Schema<DeleteUserPasskeyRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8525,7 +8672,7 @@ export const deleteUserProfileImage: API.OperationMethod<
   DeleteUserProfileImageError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10432, __c326, 0) as any as S.Schema<DeleteUserProfileImageRequest>,
+  input: __S(10624, __c332, 0) as any as S.Schema<DeleteUserProfileImageRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -8543,8 +8690,8 @@ export const deleteUserWeb3Wallet: API.OperationMethod<
   DeleteUserWeb3WalletError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10496, __c328, 0) as any as S.Schema<DeleteUserWeb3WalletRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10688, __c334, 0) as any as S.Schema<DeleteUserWeb3WalletRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8566,8 +8713,8 @@ export const deleteWaitlistEntry: API.OperationMethod<
   DeleteWaitlistEntryError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<DeleteWaitlistEntryRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(10720, __c335, 0) as any as S.Schema<DeleteWaitlistEntryRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8584,8 +8731,8 @@ export const disableMFA: API.OperationMethod<
   DisableMFAError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10560, __c330, 0) as any as S.Schema<DisableMFARequest>,
-  output: __S(9248, __c289, 0) as any as S.Schema<DisableMFAResponse>,
+  input: __S(10752, __c336, 0) as any as S.Schema<DisableMFARequest>,
+  output: __S(9440, __c295, 0) as any as S.Schema<DisableMFAResponse>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8607,8 +8754,8 @@ export const extendBillingSubscriptionItemFreeTrial: API.OperationMethod<
   ExtendBillingSubscriptionItemFreeTrialError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10592, __c331, 0) as any as S.Schema<ExtendBillingSubscriptionItemFreeTrialRequest>,
-  output: __S(6245, __c195, 5) as any as S.Schema<CommerceSubscriptionItem2>,
+  input: __S(10784, __c337, 0) as any as S.Schema<ExtendBillingSubscriptionItemFreeTrialRequest>,
+  output: __S(6277, __c196, 5) as any as S.Schema<CommerceSubscriptionItem2>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8625,8 +8772,8 @@ export const generateSvixAuthURL: API.OperationMethod<
   GenerateSvixAuthURLError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10624, __c332, 0) as any as S.Schema<GenerateSvixAuthURLRequest>,
-  output: __S(8896, __c278, 0) as any as S.Schema<SvixURL>,
+  input: __S(10816, __c338, 0) as any as S.Schema<GenerateSvixAuthURLRequest>,
+  output: __S(9088, __c284, 0) as any as S.Schema<SvixURL>,
   errors: [BadRequest],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8643,8 +8790,8 @@ export const getApiKey: API.OperationMethod<
   GetApiKeyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<GetApiKeyRequest>,
-  output: __S(10688, __c334, 0) as any as S.Schema<GetApiKeyResponse>,
+  input: __S(10848, __c339, 0) as any as S.Schema<GetApiKeyRequest>,
+  output: __S(10880, __c340, 0) as any as S.Schema<GetApiKeyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8661,8 +8808,8 @@ export const getApiKeys: API.OperationMethod<
   GetApiKeysError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10720, __c335, 0) as any as S.Schema<GetApiKeysRequest>,
-  output: __S(10722, __c335, 2) as any as S.Schema<GetApiKeysResponse>,
+  input: __S(10912, __c341, 0) as any as S.Schema<GetApiKeysRequest>,
+  output: __S(10914, __c341, 2) as any as S.Schema<GetApiKeysResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8679,8 +8826,8 @@ export const getApiKeySecret: API.OperationMethod<
   GetApiKeySecretError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10752, __c336, 0) as any as S.Schema<GetApiKeySecretRequest>,
-  output: __S(10753, __c336, 1) as any as S.Schema<GetApiKeySecretResponse>,
+  input: __S(10944, __c342, 0) as any as S.Schema<GetApiKeySecretRequest>,
+  output: __S(10945, __c342, 1) as any as S.Schema<GetApiKeySecretResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8697,8 +8844,8 @@ export const getBillingPriceList: API.OperationMethod<
   GetBillingPriceListError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<GetBillingPriceListRequest>,
-  output: __S(10786, __c337, 2) as any as S.Schema<PaginatedBillingPriceResponse>,
+  input: __S(10976, __c343, 0) as any as S.Schema<GetBillingPriceListRequest>,
+  output: __S(10978, __c343, 2) as any as S.Schema<PaginatedBillingPriceResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8715,8 +8862,8 @@ export const getBillingStatement: API.OperationMethod<
   GetBillingStatementError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10816, __c338, 0) as any as S.Schema<GetBillingStatementRequest>,
-  output: __S(10851, __c339, 3) as any as S.Schema<BillingStatement>,
+  input: __S(11008, __c344, 0) as any as S.Schema<GetBillingStatementRequest>,
+  output: __S(11043, __c345, 3) as any as S.Schema<BillingStatement>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8828,7 +8975,7 @@ export const getDirectory: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetDirectoryRequest>,
-  output: __S(7362, __c230, 2) as any as S.Schema<Directory>,
+  output: __S(7522, __c235, 2) as any as S.Schema<Directory>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8882,7 +9029,7 @@ export const getEnterpriseConnection: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetEnterpriseConnectionRequest>,
-  output: __S(7527, __c235, 7) as any as S.Schema<EnterpriseConnection>,
+  output: __S(7717, __c241, 5) as any as S.Schema<EnterpriseConnection>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -8987,13 +9134,13 @@ export const getInterstitial: API.OperationMethod<
   GetInterstitialRequest,
   GetInterstitialResponse,
   GetInterstitialError,
-  ClerkOpContext
+  ClerkPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c31, 0) as any as S.Schema<GetInterstitialRequest>,
-  output: __S(10304, __c322, 0) as any as S.Schema<GetInterstitialResponse>,
+  output: __S(10496, __c328, 0) as any as S.Schema<GetInterstitialResponse>,
   errors: [BadRequest],
   serviceErrors: ClerkServiceErrors,
-  protocol: ClerkProtocol,
+  protocol: ClerkPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInterstitial",
@@ -9022,7 +9169,7 @@ export const getJWTTemplate: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c33, 0) as any as S.Schema<GetJWTTemplateRequest>,
-  output: __S(7680, __c240, 0) as any as S.Schema<JWTTemplate>,
+  output: __S(7872, __c246, 0) as any as S.Schema<JWTTemplate>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -9240,7 +9387,7 @@ export const getOrganizationInvitation: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1696, __c53, 0) as any as S.Schema<GetOrganizationInvitationRequest>,
-  output: __S(8128, __c254, 0) as any as S.Schema<OrganizationInvitation>,
+  output: __S(8320, __c260, 0) as any as S.Schema<OrganizationInvitation>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -9312,7 +9459,7 @@ export const getRedirectURL: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1856, __c58, 0) as any as S.Schema<GetRedirectURLRequest>,
-  output: __S(8384, __c262, 0) as any as S.Schema<RedirectURL>,
+  output: __S(8576, __c268, 0) as any as S.Schema<RedirectURL>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -9348,7 +9495,7 @@ export const getRoleSet: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1920, __c60, 0) as any as S.Schema<GetRoleSetRequest>,
-  output: __S(9667, __c302, 3) as any as S.Schema<RoleSet>,
+  output: __S(9859, __c308, 3) as any as S.Schema<RoleSet>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -9366,7 +9513,7 @@ export const getSCIMDirectory: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1952, __c61, 0) as any as S.Schema<GetSCIMDirectoryRequest>,
-  output: __S(7362, __c230, 2) as any as S.Schema<SCIMDirectory>,
+  output: __S(7522, __c235, 2) as any as S.Schema<SCIMDirectory>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -9384,7 +9531,7 @@ export const getSession: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1984, __c62, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(8610, __c269, 2) as any as S.Schema<Session>,
+  output: __S(8802, __c275, 2) as any as S.Schema<Session>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -9560,7 +9707,7 @@ export const inviteWaitlistEntry: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2592, __c81, 0) as any as S.Schema<InviteWaitlistEntryRequest>,
-  output: __S(7296, __c228, 0) as any as S.Schema<WaitlistEntry>,
+  output: __S(7456, __c233, 0) as any as S.Schema<WaitlistEntry>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -9784,7 +9931,7 @@ export const listInvitations: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3200, __c100, 0) as any as S.Schema<ListInvitationsRequest>,
-  output: __S(7009, __c219, 1) as any as S.Schema<ListInvitationsResponse>,
+  output: __S(7041, __c220, 1) as any as S.Schema<ListInvitationsResponse>,
   errors: [],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -9936,7 +10083,7 @@ export const listOrganizationInvitations: API.OperationMethod<
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3680, __c115, 0) as any as S.Schema<ListOrganizationInvitationsRequest>,
-  output: __S(8193, __c256, 1) as any as S.Schema<OrganizationInvitations>,
+  output: __S(8385, __c262, 1) as any as S.Schema<OrganizationInvitations>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10004,15 +10151,15 @@ export const listOrganizationRoles: API.OperationMethod<
 }));
 
 export type ListOrganizationsError = BadRequest | Forbidden | UnprocessableEntity | ClerkOpError;
-/** Get a list of organizations for an instance This request returns the list of organizations for an instance. Results can be paginated using the optional `limit` and `offset` query parameters. The organizations are ordered by descending creation date. Most recent organizations will be returned first. */
+/** Get a list of organizations for an instance This request returns the list of organizations for an instance. Results can be paginated using the optional `limit` and `offset` query parameters. The organizations are ordered by descending creation date. Most recent organizations will be returned first. To walk more than a few pages, pass `pagination=cursor` and page with `starting_after` rather than `offset`. A cursor page costs the same no matter how far into the list it sits, while a large `offset` has to walk and discard every row before it. Cursor pagination requires the `created_at` ordering, which is the default. */
 export const listOrganizations: API.OperationMethod<
   ListOrganizationsRequest,
-  Organizations,
+  ListOrganizationsResponse,
   ListOrganizationsError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3808, __c119, 0) as any as S.Schema<ListOrganizationsRequest>,
-  output: __S(3810, __c119, 2) as any as S.Schema<Organizations>,
+  output: __S(3809, __c119, 1) as any as S.Schema<ListOrganizationsResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10093,6 +10240,24 @@ export const listSCIMGroupRoleMappings: API.OperationMethod<
   span: "ListSCIMGroupRoleMappings",
 }));
 
+export type ListSigningKeysError = BadRequest | Forbidden | UnprocessableEntity | ClerkOpError;
+/** List signing keys Returns a paginated list of the instance's active (`signing` and `verify_only`) signing keys, ordered newest first. Revoked keys are excluded. Private key material is never returned. */
+export const listSigningKeys: API.OperationMethod<
+  ListSigningKeysRequest,
+  SigningKeys,
+  ListSigningKeysError,
+  ClerkOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4064, __c127, 0) as any as S.Schema<ListSigningKeysRequest>,
+  output: __S(4066, __c127, 2) as any as S.Schema<SigningKeys>,
+  errors: [BadRequest, Forbidden, UnprocessableEntity],
+  serviceErrors: ClerkServiceErrors,
+  protocol: ClerkProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListSigningKeys",
+}));
+
 export type ListSSOBypassAllowlistUsersError = Forbidden | NotFound | ClerkOpError;
 /** List the SSO bypass allowlist Returns the users who may verify an email code instead of reaching their identity provider when enterprise SSO is unreachable. */
 export const listSSOBypassAllowlistUsers: API.OperationMethod<
@@ -10101,8 +10266,8 @@ export const listSSOBypassAllowlistUsers: API.OperationMethod<
   ListSSOBypassAllowlistUsersError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4064, __c127, 0) as any as S.Schema<ListSSOBypassAllowlistUsersRequest>,
-  output: __S(4066, __c127, 2) as any as S.Schema<ListSSOBypassAllowlistUsersResponse>,
+  input: __S(4128, __c129, 0) as any as S.Schema<ListSSOBypassAllowlistUsersRequest>,
+  output: __S(4130, __c129, 2) as any as S.Schema<ListSSOBypassAllowlistUsersResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10119,8 +10284,8 @@ export const listUserBiometricCredentials: API.OperationMethod<
   ListUserBiometricCredentialsError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4096, __c128, 0) as any as S.Schema<ListUserBiometricCredentialsRequest>,
-  output: __S(4098, __c128, 2) as any as S.Schema<ListUserBiometricCredentialsResponse>,
+  input: __S(4160, __c130, 0) as any as S.Schema<ListUserBiometricCredentialsRequest>,
+  output: __S(4162, __c130, 2) as any as S.Schema<ListUserBiometricCredentialsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10137,8 +10302,8 @@ export const listWaitlistEntries: API.OperationMethod<
   ListWaitlistEntriesError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4160, __c130, 0) as any as S.Schema<ListWaitlistEntriesRequest>,
-  output: __S(4161, __c130, 1) as any as S.Schema<ListWaitlistEntriesResponse>,
+  input: __S(4224, __c132, 0) as any as S.Schema<ListWaitlistEntriesRequest>,
+  output: __S(4225, __c132, 1) as any as S.Schema<ListWaitlistEntriesResponse>,
   errors: [],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10151,7 +10316,7 @@ export type LockUserError = Forbidden | ClerkOpError;
 /** Lock a user Marks the given user as locked, which means they are not allowed to sign in again until the lock expires. Lock duration can be configured in the instance's restrictions settings. */
 export const lockUser: API.OperationMethod<LockUserRequest, User, LockUserError, ClerkOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(4192, __c131, 0) as any as S.Schema<LockUserRequest>,
+    input: __S(4256, __c133, 0) as any as S.Schema<LockUserRequest>,
     output: __S(2417, __c75, 17) as any as S.Schema<User>,
     errors: [Forbidden],
     serviceErrors: ClerkServiceErrors,
@@ -10173,7 +10338,7 @@ export const mergeOrganizationMetadata: API.OperationMethod<
   MergeOrganizationMetadataError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4224, __c132, 0) as any as S.Schema<MergeOrganizationMetadataRequest>,
+  input: __S(4288, __c134, 0) as any as S.Schema<MergeOrganizationMetadataRequest>,
   output: __S(2272, __c71, 0) as any as S.Schema<Organization>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10191,8 +10356,8 @@ export const mergeUser: API.OperationMethod<
   MergeUserError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4256, __c133, 0) as any as S.Schema<MergeUserRequest>,
-  output: __S(4257, __c133, 1) as any as S.Schema<MergeUserResponse>,
+  input: __S(4320, __c135, 0) as any as S.Schema<MergeUserRequest>,
+  output: __S(4321, __c135, 1) as any as S.Schema<MergeUserResponse>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10209,7 +10374,7 @@ export const prepareEmailAddressVerification: API.OperationMethod<
   PrepareEmailAddressVerificationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4288, __c134, 0) as any as S.Schema<PrepareEmailAddressVerificationRequest>,
+  input: __S(4384, __c137, 0) as any as S.Schema<PrepareEmailAddressVerificationRequest>,
   output: __S(1280, __c40, 0) as any as S.Schema<PrepareEmailAddressVerificationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -10220,14 +10385,14 @@ export const prepareEmailAddressVerification: API.OperationMethod<
 }));
 
 export type PreparePhoneNumberVerificationError = BadRequest | Forbidden | NotFound | ClerkOpError;
-/** Send a verification code to a phone number Sends a one-time code to the given phone number so that a backend can verify the user controls it (for example, in a custom, backend-driven sign-in flow). The code is tracked on its own verification; confirm it with attempt_verification. */
+/** Send a verification code to a phone number Sends a one-time code to the given phone number so that a backend can verify the user controls it (for example, in a custom, backend-driven sign-in flow). The code is tracked on its own verification; confirm it with attempt_verification. Because this endpoint is called from your backend rather than directly from the end user's device, Clerk has less client context for automated fraud and abuse prevention than when using the Frontend API. Apply your own rate limiting or abuse controls before calling this endpoint, or use the Frontend API when possible. */
 export const preparePhoneNumberVerification: API.OperationMethod<
   PreparePhoneNumberVerificationRequest,
   PreparePhoneNumberVerificationResponse,
   PreparePhoneNumberVerificationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4352, __c136, 0) as any as S.Schema<PreparePhoneNumberVerificationRequest>,
+  input: __S(4416, __c138, 0) as any as S.Schema<PreparePhoneNumberVerificationRequest>,
   output: __S(1280, __c40, 0) as any as S.Schema<PreparePhoneNumberVerificationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -10235,6 +10400,29 @@ export const preparePhoneNumberVerification: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PreparePhoneNumberVerification",
+}));
+
+export type PromoteSigningKeyError =
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | ClerkOpError;
+/** Promote a signing key Promotes a `verify_only` signing key to `signing` so that it signs new tokens, demoting the previously active signing key to `verify_only`. The demoted key continues to verify existing tokens until it is revoked. Only promote a new key after all of your token verifiers and JWKS caches have fetched it; otherwise tokens signed by the promoted key may be rejected until caches refresh. The API does not enforce a wait because only you know when your verifiers have the new key. */
+export const promoteSigningKey: API.OperationMethod<
+  PromoteSigningKeyRequest,
+  SigningKey,
+  PromoteSigningKeyError,
+  ClerkOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4448, __c139, 0) as any as S.Schema<PromoteSigningKeyRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<SigningKey>,
+  errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: ClerkServiceErrors,
+  protocol: ClerkProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PromoteSigningKey",
 }));
 
 export type RefreshSessionError = BadRequest | Forbidden | ClerkOpError;
@@ -10245,8 +10433,8 @@ export const refreshSession: API.OperationMethod<
   RefreshSessionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4384, __c137, 0) as any as S.Schema<RefreshSessionRequest>,
-  output: __S(4385, __c137, 1) as any as S.Schema<RefreshSessionResponse>,
+  input: __S(4480, __c140, 0) as any as S.Schema<RefreshSessionRequest>,
+  output: __S(4481, __c140, 1) as any as S.Schema<RefreshSessionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10268,8 +10456,8 @@ export const rejectWaitlistEntry: API.OperationMethod<
   RejectWaitlistEntryError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4416, __c138, 0) as any as S.Schema<RejectWaitlistEntryRequest>,
-  output: __S(7296, __c228, 0) as any as S.Schema<WaitlistEntry>,
+  input: __S(4512, __c141, 0) as any as S.Schema<RejectWaitlistEntryRequest>,
+  output: __S(7456, __c233, 0) as any as S.Schema<WaitlistEntry>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10292,7 +10480,7 @@ export const removeBillingSubscriptionItemDiscount: API.OperationMethod<
   RemoveBillingSubscriptionItemDiscountError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4448, __c139, 0) as any as S.Schema<RemoveBillingSubscriptionItemDiscountRequest>,
+  input: __S(4544, __c142, 0) as any as S.Schema<RemoveBillingSubscriptionItemDiscountRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<CommerceDiscountRedemptionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10314,7 +10502,7 @@ export const removePermissionFromOrganizationRole: API.OperationMethod<
   RemovePermissionFromOrganizationRoleError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4480, __c140, 0) as any as S.Schema<RemovePermissionFromOrganizationRoleRequest>,
+  input: __S(4576, __c143, 0) as any as S.Schema<RemovePermissionFromOrganizationRoleRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<Role>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10332,7 +10520,7 @@ export const removeUserPassword: API.OperationMethod<
   RemoveUserPasswordError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4512, __c141, 0) as any as S.Schema<RemoveUserPasswordRequest>,
+  input: __S(4608, __c144, 0) as any as S.Schema<RemoveUserPasswordRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -10355,7 +10543,7 @@ export const replaceDirectoryGroupRoleMappings: API.OperationMethod<
   ReplaceDirectoryGroupRoleMappingsError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4546, __c142, 2) as any as S.Schema<ReplaceDirectoryGroupRoleMappingsRequest>,
+  input: __S(4642, __c145, 2) as any as S.Schema<ReplaceDirectoryGroupRoleMappingsRequest>,
   output: __S(2977, __c93, 1) as any as S.Schema<ReplaceDirectoryGroupRoleMappingsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10377,7 +10565,7 @@ export const replaceOrganizationMetadata: API.OperationMethod<
   ReplaceOrganizationMetadataError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4576, __c143, 0) as any as S.Schema<ReplaceOrganizationMetadataRequest>,
+  input: __S(4672, __c146, 0) as any as S.Schema<ReplaceOrganizationMetadataRequest>,
   output: __S(2272, __c71, 0) as any as S.Schema<Organization>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10400,8 +10588,8 @@ export const replaceRoleInRoleSet: API.OperationMethod<
   ReplaceRoleInRoleSetError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4608, __c144, 0) as any as S.Schema<ReplaceRoleInRoleSetRequest>,
-  output: __S(9667, __c302, 3) as any as S.Schema<RoleSet>,
+  input: __S(4768, __c149, 0) as any as S.Schema<ReplaceRoleInRoleSetRequest>,
+  output: __S(9859, __c308, 3) as any as S.Schema<RoleSet>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10423,8 +10611,8 @@ export const replaceRoleSet: API.OperationMethod<
   ReplaceRoleSetError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4640, __c145, 0) as any as S.Schema<ReplaceRoleSetRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<DeletedObject>,
+  input: __S(4800, __c150, 0) as any as S.Schema<ReplaceRoleSetRequest>,
+  output: __S(9280, __c290, 0) as any as S.Schema<DeletedObject>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10446,7 +10634,7 @@ export const replaceSCIMGroupRoleMappings: API.OperationMethod<
   ReplaceSCIMGroupRoleMappingsError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4738, __c148, 2) as any as S.Schema<ReplaceSCIMGroupRoleMappingsRequest>,
+  input: __S(4834, __c151, 2) as any as S.Schema<ReplaceSCIMGroupRoleMappingsRequest>,
   output: __S(4033, __c126, 1) as any as S.Schema<ReplaceSCIMGroupRoleMappingsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10469,7 +10657,7 @@ export const replaceUserEmailAddress: API.OperationMethod<
   ReplaceUserEmailAddressError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4768, __c149, 0) as any as S.Schema<ReplaceUserEmailAddressRequest>,
+  input: __S(4864, __c152, 0) as any as S.Schema<ReplaceUserEmailAddressRequest>,
   output: __S(2240, __c70, 0) as any as S.Schema<EmailAddress>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10487,7 +10675,7 @@ export const replaceUserMetadata: API.OperationMethod<
   ReplaceUserMetadataError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4800, __c150, 0) as any as S.Schema<ReplaceUserMetadataRequest>,
+  input: __S(4896, __c153, 0) as any as S.Schema<ReplaceUserMetadataRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10510,7 +10698,7 @@ export const replaceUserPhoneNumber: API.OperationMethod<
   ReplaceUserPhoneNumberError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4832, __c151, 0) as any as S.Schema<ReplaceUserPhoneNumberRequest>,
+  input: __S(4928, __c154, 0) as any as S.Schema<ReplaceUserPhoneNumberRequest>,
   output: __S(2336, __c73, 0) as any as S.Schema<PhoneNumber>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10528,7 +10716,7 @@ export const revokeActorToken: API.OperationMethod<
   RevokeActorTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4864, __c152, 0) as any as S.Schema<RevokeActorTokenRequest>,
+  input: __S(4960, __c155, 0) as any as S.Schema<RevokeActorTokenRequest>,
   output: __S(3904, __c122, 0) as any as S.Schema<ActorToken>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -10546,8 +10734,8 @@ export const revokeAdminPortalLinkToken: API.OperationMethod<
   RevokeAdminPortalLinkTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4896, __c153, 0) as any as S.Schema<RevokeAdminPortalLinkTokenRequest>,
-  output: __S(4897, __c153, 1) as any as S.Schema<RevokeAdminPortalLinkTokenResponse>,
+  input: __S(4992, __c156, 0) as any as S.Schema<RevokeAdminPortalLinkTokenRequest>,
+  output: __S(4993, __c156, 1) as any as S.Schema<RevokeAdminPortalLinkTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10564,8 +10752,8 @@ export const revokeAgentTask: API.OperationMethod<
   RevokeAgentTaskError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4928, __c154, 0) as any as S.Schema<RevokeAgentTaskRequest>,
-  output: __S(4704, __c147, 0) as any as S.Schema<AgentTask>,
+  input: __S(5024, __c157, 0) as any as S.Schema<RevokeAgentTaskRequest>,
+  output: __S(4736, __c148, 0) as any as S.Schema<AgentTask>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10582,8 +10770,8 @@ export const revokeApiKey: API.OperationMethod<
   RevokeApiKeyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4960, __c155, 0) as any as S.Schema<RevokeApiKeyRequest>,
-  output: __S(10688, __c334, 0) as any as S.Schema<RevokeApiKeyResponse>,
+  input: __S(5056, __c158, 0) as any as S.Schema<RevokeApiKeyRequest>,
+  output: __S(10880, __c340, 0) as any as S.Schema<RevokeApiKeyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10600,8 +10788,8 @@ export const revokeClient: API.OperationMethod<
   RevokeClientError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4992, __c156, 0) as any as S.Schema<RevokeClientRequest>,
-  output: __S(4995, __c156, 3) as any as S.Schema<Client2>,
+  input: __S(5152, __c161, 0) as any as S.Schema<RevokeClientRequest>,
+  output: __S(5155, __c161, 3) as any as S.Schema<Client2>,
   errors: [NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10618,8 +10806,8 @@ export const revokeInvitation: API.OperationMethod<
   RevokeInvitationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5024, __c157, 0) as any as S.Schema<RevokeInvitationRequest>,
-  output: __S(7040, __c220, 0) as any as S.Schema<RevokeInvitationResponse>,
+  input: __S(5184, __c162, 0) as any as S.Schema<RevokeInvitationRequest>,
+  output: __S(7072, __c221, 0) as any as S.Schema<RevokeInvitationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10636,7 +10824,7 @@ export const revokeM2MToken: API.OperationMethod<
   RevokeM2MTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5120, __c160, 0) as any as S.Schema<RevokeM2MTokenRequest>,
+  input: __S(5216, __c163, 0) as any as S.Schema<RevokeM2MTokenRequest>,
   output: __S(1216, __c38, 0) as any as S.Schema<RevokeM2MTokenResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -10659,8 +10847,8 @@ export const revokeOAuthApplicationToken: API.OperationMethod<
   RevokeOAuthApplicationTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5152, __c161, 0) as any as S.Schema<RevokeOAuthApplicationTokenRequest>,
-  output: __S(10304, __c322, 0) as any as S.Schema<RevokeOAuthApplicationTokenResponse>,
+  input: __S(5248, __c164, 0) as any as S.Schema<RevokeOAuthApplicationTokenRequest>,
+  output: __S(10496, __c328, 0) as any as S.Schema<RevokeOAuthApplicationTokenResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10677,8 +10865,8 @@ export const revokeOrganizationInvitation: API.OperationMethod<
   RevokeOrganizationInvitationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5184, __c162, 0) as any as S.Schema<RevokeOrganizationInvitationRequest>,
-  output: __S(8128, __c254, 0) as any as S.Schema<OrganizationInvitation>,
+  input: __S(5280, __c165, 0) as any as S.Schema<RevokeOrganizationInvitationRequest>,
+  output: __S(8320, __c260, 0) as any as S.Schema<OrganizationInvitation>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10695,14 +10883,37 @@ export const revokeSession: API.OperationMethod<
   RevokeSessionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5216, __c163, 0) as any as S.Schema<RevokeSessionRequest>,
-  output: __S(8610, __c269, 2) as any as S.Schema<Session>,
+  input: __S(5312, __c166, 0) as any as S.Schema<RevokeSessionRequest>,
+  output: __S(8802, __c275, 2) as any as S.Schema<Session>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeSession",
+}));
+
+export type RevokeSigningKeyError =
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | ClerkOpError;
+/** Revoke a signing key Revokes a `verify_only` signing key so that it is no longer trusted for token verification or published in JWKS. The currently active `signing` key cannot be revoked; promote another key first. Only revoke a demoted key after all tokens signed with it have expired and no verifiers still rely on it. The API does not enforce a wait because only you know when your verifiers no longer need the old key. */
+export const revokeSigningKey: API.OperationMethod<
+  RevokeSigningKeyRequest,
+  SigningKey,
+  RevokeSigningKeyError,
+  ClerkOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5344, __c167, 0) as any as S.Schema<RevokeSigningKeyRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<SigningKey>,
+  errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: ClerkServiceErrors,
+  protocol: ClerkProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeSigningKey",
 }));
 
 export type RevokeSignInTokenError = BadRequest | NotFound | ClerkOpError;
@@ -10713,8 +10924,8 @@ export const revokeSignInToken: API.OperationMethod<
   RevokeSignInTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5248, __c164, 0) as any as S.Schema<RevokeSignInTokenRequest>,
-  output: __S(8768, __c274, 0) as any as S.Schema<SignInToken>,
+  input: __S(5376, __c168, 0) as any as S.Schema<RevokeSignInTokenRequest>,
+  output: __S(8960, __c280, 0) as any as S.Schema<SignInToken>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10731,14 +10942,37 @@ export const revokeUserBiometricCredential: API.OperationMethod<
   RevokeUserBiometricCredentialError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5280, __c165, 0) as any as S.Schema<RevokeUserBiometricCredentialRequest>,
-  output: __S(4128, __c129, 0) as any as S.Schema<BiometricCredential>,
+  input: __S(5408, __c169, 0) as any as S.Schema<RevokeUserBiometricCredentialRequest>,
+  output: __S(4192, __c131, 0) as any as S.Schema<BiometricCredential>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RevokeUserBiometricCredential",
+}));
+
+export type RollbackSigningKeyError =
+  | Forbidden
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | ClerkOpError;
+/** Roll back to a signing key Promotes a `verify_only` signing key back to `signing` as a rollback of a previous promotion, demoting the currently active signing key to `verify_only` without scheduling automatic revocation of the demoted key. */
+export const rollbackSigningKey: API.OperationMethod<
+  RollbackSigningKeyRequest,
+  SigningKey,
+  RollbackSigningKeyError,
+  ClerkOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(5440, __c170, 0) as any as S.Schema<RollbackSigningKeyRequest>,
+  output: __S(4096, __c128, 0) as any as S.Schema<SigningKey>,
+  errors: [Forbidden, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: ClerkServiceErrors,
+  protocol: ClerkProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RollbackSigningKey",
 }));
 
 export type RotateDirectoryAPIKeyError = Forbidden | NotFound | UnprocessableEntity | ClerkOpError;
@@ -10749,8 +10983,8 @@ export const rotateDirectoryAPIKey: API.OperationMethod<
   RotateDirectoryAPIKeyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5312, __c166, 0) as any as S.Schema<RotateDirectoryAPIKeyRequest>,
-  output: __S(7362, __c230, 2) as any as S.Schema<Directory>,
+  input: __S(5504, __c172, 0) as any as S.Schema<RotateDirectoryAPIKeyRequest>,
+  output: __S(7522, __c235, 2) as any as S.Schema<Directory>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10772,7 +11006,7 @@ export const rotateMachineSecretKey: API.OperationMethod<
   RotateMachineSecretKeyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5344, __c167, 0) as any as S.Schema<RotateMachineSecretKeyRequest>,
+  input: __S(5536, __c173, 0) as any as S.Schema<RotateMachineSecretKeyRequest>,
   output: __S(1408, __c44, 0) as any as S.Schema<RotateMachineSecretKeyResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10794,8 +11028,8 @@ export const rotateOAuthApplicationSecret: API.OperationMethod<
   RotateOAuthApplicationSecretError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5376, __c168, 0) as any as S.Schema<RotateOAuthApplicationSecretRequest>,
-  output: __S(7904, __c247, 0) as any as S.Schema<RotateOAuthApplicationSecretResponse>,
+  input: __S(5568, __c174, 0) as any as S.Schema<RotateOAuthApplicationSecretRequest>,
+  output: __S(8096, __c253, 0) as any as S.Schema<RotateOAuthApplicationSecretResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10816,8 +11050,8 @@ export const rotateSCIMDirectoryAPIKey: API.OperationMethod<
   RotateSCIMDirectoryAPIKeyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5408, __c169, 0) as any as S.Schema<RotateSCIMDirectoryAPIKeyRequest>,
-  output: __S(7362, __c230, 2) as any as S.Schema<SCIMDirectory>,
+  input: __S(5600, __c175, 0) as any as S.Schema<RotateSCIMDirectoryAPIKeyRequest>,
+  output: __S(7522, __c235, 2) as any as S.Schema<SCIMDirectory>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10839,7 +11073,7 @@ export const setUserPasswordCompromised: API.OperationMethod<
   SetUserPasswordCompromisedError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5472, __c171, 0) as any as S.Schema<SetUserPasswordCompromisedRequest>,
+  input: __S(5632, __c176, 0) as any as S.Schema<SetUserPasswordCompromisedRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10857,7 +11091,7 @@ export const setUserProfileImage: API.OperationMethod<
   SetUserProfileImageError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5504, __c172, 0) as any as S.Schema<SetUserProfileImageRequest>,
+  input: __S(5664, __c177, 0) as any as S.Schema<SetUserProfileImageRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -10875,7 +11109,7 @@ export const unbanUser: API.OperationMethod<
   UnbanUserError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5536, __c173, 0) as any as S.Schema<UnbanUserRequest>,
+  input: __S(5696, __c178, 0) as any as S.Schema<UnbanUserRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [],
   serviceErrors: ClerkServiceErrors,
@@ -10893,7 +11127,7 @@ export const unbanUser2: API.OperationMethod<
   UnbanUser2Error,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5568, __c174, 0) as any as S.Schema<UnbanUserRequest2>,
+  input: __S(5728, __c179, 0) as any as S.Schema<UnbanUserRequest2>,
   output: __S(2913, __c91, 1) as any as S.Schema<UnbanUserResponse>,
   errors: [BadRequest],
   serviceErrors: ClerkServiceErrors,
@@ -10911,7 +11145,7 @@ export const unlockUser: API.OperationMethod<
   UnlockUserError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5600, __c175, 0) as any as S.Schema<UnlockUserRequest>,
+  input: __S(5760, __c180, 0) as any as S.Schema<UnlockUserRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [Forbidden],
   serviceErrors: ClerkServiceErrors,
@@ -10934,7 +11168,7 @@ export const unsetUserPasswordCompromised: API.OperationMethod<
   UnsetUserPasswordCompromisedError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5632, __c176, 0) as any as S.Schema<UnsetUserPasswordCompromisedRequest>,
+  input: __S(5792, __c181, 0) as any as S.Schema<UnsetUserPasswordCompromisedRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -10952,8 +11186,8 @@ export const updateApiKey: API.OperationMethod<
   UpdateApiKeyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5664, __c177, 0) as any as S.Schema<UpdateApiKeyRequest>,
-  output: __S(10688, __c334, 0) as any as S.Schema<UpdateApiKeyResponse>,
+  input: __S(5888, __c184, 0) as any as S.Schema<UpdateApiKeyRequest>,
+  output: __S(10880, __c340, 0) as any as S.Schema<UpdateApiKeyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10975,8 +11209,8 @@ export const updateDirectory: API.OperationMethod<
   UpdateDirectoryError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5696, __c178, 0) as any as S.Schema<UpdateDirectoryRequest>,
-  output: __S(7362, __c230, 2) as any as S.Schema<Directory>,
+  input: __S(5920, __c185, 0) as any as S.Schema<UpdateDirectoryRequest>,
+  output: __S(7522, __c235, 2) as any as S.Schema<Directory>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -10998,8 +11232,8 @@ export const updateDomain: API.OperationMethod<
   UpdateDomainError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5760, __c180, 0) as any as S.Schema<UpdateDomainRequest>,
-  output: __S(9156, __c286, 4) as any as S.Schema<Domain>,
+  input: __S(5984, __c187, 0) as any as S.Schema<UpdateDomainRequest>,
+  output: __S(9348, __c292, 4) as any as S.Schema<Domain>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11016,7 +11250,7 @@ export const updateEmailAddress: API.OperationMethod<
   UpdateEmailAddressError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5792, __c181, 0) as any as S.Schema<UpdateEmailAddressRequest>,
+  input: __S(6016, __c188, 0) as any as S.Schema<UpdateEmailAddressRequest>,
   output: __S(2240, __c70, 0) as any as S.Schema<EmailAddress>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: ClerkServiceErrors,
@@ -11040,8 +11274,8 @@ export const updateEnterpriseConnection: API.OperationMethod<
   UpdateEnterpriseConnectionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5889, __c184, 1) as any as S.Schema<UpdateEnterpriseConnectionRequest>,
-  output: __S(7527, __c235, 7) as any as S.Schema<EnterpriseConnection>,
+  input: __S(6049, __c189, 1) as any as S.Schema<UpdateEnterpriseConnectionRequest>,
+  output: __S(7717, __c241, 5) as any as S.Schema<EnterpriseConnection>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, FormIdentifierExists],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11058,8 +11292,8 @@ export const updateInstance: API.OperationMethod<
   UpdateInstanceError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5920, __c185, 0) as any as S.Schema<UpdateInstanceRequest>,
-  output: __S(10304, __c322, 0) as any as S.Schema<UpdateInstanceResponse>,
+  input: __S(6080, __c190, 0) as any as S.Schema<UpdateInstanceRequest>,
+  output: __S(10496, __c328, 0) as any as S.Schema<UpdateInstanceResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11076,7 +11310,7 @@ export const updateInstanceCommunication: API.OperationMethod<
   UpdateInstanceCommunicationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5952, __c186, 0) as any as S.Schema<UpdateInstanceCommunicationRequest>,
+  input: __S(6112, __c191, 0) as any as S.Schema<UpdateInstanceCommunicationRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<InstanceCommunication>,
   errors: [UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11086,7 +11320,10 @@ export const updateInstanceCommunication: API.OperationMethod<
   span: "UpdateInstanceCommunication",
 }));
 
-export type UpdateInstanceOAuthApplicationSettingsError = UnprocessableEntity | ClerkOpError;
+export type UpdateInstanceOAuthApplicationSettingsError =
+  | Forbidden
+  | UnprocessableEntity
+  | ClerkOpError;
 /** Update OAuth application settings Updates the OAuth application settings for the instance. */
 export const updateInstanceOAuthApplicationSettings: API.OperationMethod<
   UpdateInstanceOAuthApplicationSettingsRequest,
@@ -11094,9 +11331,9 @@ export const updateInstanceOAuthApplicationSettings: API.OperationMethod<
   UpdateInstanceOAuthApplicationSettingsError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5984, __c187, 0) as any as S.Schema<UpdateInstanceOAuthApplicationSettingsRequest>,
+  input: __S(6144, __c192, 0) as any as S.Schema<UpdateInstanceOAuthApplicationSettingsRequest>,
   output: __S(832, __c26, 0) as any as S.Schema<OAuthApplicationSettings>,
-  errors: [UnprocessableEntity],
+  errors: [Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
   retry: Retry.Retry,
@@ -11117,7 +11354,7 @@ export const updateInstanceOrganizationSettings: API.OperationMethod<
   UpdateInstanceOrganizationSettingsError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6016, __c188, 0) as any as S.Schema<UpdateInstanceOrganizationSettingsRequest>,
+  input: __S(6176, __c193, 0) as any as S.Schema<UpdateInstanceOrganizationSettingsRequest>,
   output: __S(896, __c28, 0) as any as S.Schema<OrganizationSettings>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11135,7 +11372,7 @@ export const updateInstanceProtect: API.OperationMethod<
   UpdateInstanceProtectError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6048, __c189, 0) as any as S.Schema<UpdateInstanceProtectRequest>,
+  input: __S(6208, __c194, 0) as any as S.Schema<UpdateInstanceProtectRequest>,
   output: __S(960, __c30, 0) as any as S.Schema<InstanceProtect>,
   errors: [UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11153,8 +11390,8 @@ export const updateInstanceRestrictions: API.OperationMethod<
   UpdateInstanceRestrictionsError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6080, __c190, 0) as any as S.Schema<UpdateInstanceRestrictionsRequest>,
-  output: __S(6081, __c190, 1) as any as S.Schema<InstanceRestrictions>,
+  input: __S(6304, __c197, 0) as any as S.Schema<UpdateInstanceRestrictionsRequest>,
+  output: __S(6305, __c197, 1) as any as S.Schema<InstanceRestrictions>,
   errors: [UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11171,8 +11408,8 @@ export const updateJWTTemplate: API.OperationMethod<
   UpdateJWTTemplateError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6112, __c191, 0) as any as S.Schema<UpdateJWTTemplateRequest>,
-  output: __S(7680, __c240, 0) as any as S.Schema<JWTTemplate>,
+  input: __S(6336, __c198, 0) as any as S.Schema<UpdateJWTTemplateRequest>,
+  output: __S(7872, __c246, 0) as any as S.Schema<JWTTemplate>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11194,7 +11431,7 @@ export const updateMachine: API.OperationMethod<
   UpdateMachineError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6144, __c192, 0) as any as S.Schema<UpdateMachineRequest>,
+  input: __S(6368, __c199, 0) as any as S.Schema<UpdateMachineRequest>,
   output: __S(1344, __c42, 0) as any as S.Schema<UpdateMachineResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11217,7 +11454,7 @@ export const updateOAuthApplication: API.OperationMethod<
   UpdateOAuthApplicationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6176, __c193, 0) as any as S.Schema<UpdateOAuthApplicationRequest>,
+  input: __S(6400, __c200, 0) as any as S.Schema<UpdateOAuthApplicationRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<OAuthApplication>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11240,7 +11477,7 @@ export const updateOrganization: API.OperationMethod<
   UpdateOrganizationError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6272, __c196, 0) as any as S.Schema<UpdateOrganizationRequest>,
+  input: __S(6432, __c201, 0) as any as S.Schema<UpdateOrganizationRequest>,
   output: __S(2272, __c71, 0) as any as S.Schema<Organization>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11263,8 +11500,8 @@ export const updateOrganizationDomain: API.OperationMethod<
   UpdateOrganizationDomainError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6304, __c197, 0) as any as S.Schema<UpdateOrganizationDomainRequest>,
-  output: __S(8033, __c251, 1) as any as S.Schema<OrganizationDomain>,
+  input: __S(6464, __c202, 0) as any as S.Schema<UpdateOrganizationDomainRequest>,
+  output: __S(8225, __c257, 1) as any as S.Schema<OrganizationDomain>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11281,7 +11518,7 @@ export const updateOrganizationMembership: API.OperationMethod<
   UpdateOrganizationMembershipError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6336, __c198, 0) as any as S.Schema<UpdateOrganizationMembershipRequest>,
+  input: __S(6496, __c203, 0) as any as S.Schema<UpdateOrganizationMembershipRequest>,
   output: __S(2305, __c72, 1) as any as S.Schema<OrganizationMembership>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11303,7 +11540,7 @@ export const updateOrganizationMembershipMetadata: API.OperationMethod<
   UpdateOrganizationMembershipMetadataError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6368, __c199, 0) as any as S.Schema<UpdateOrganizationMembershipMetadataRequest>,
+  input: __S(6528, __c204, 0) as any as S.Schema<UpdateOrganizationMembershipMetadataRequest>,
   output: __S(2305, __c72, 1) as any as S.Schema<OrganizationMembership>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11326,7 +11563,7 @@ export const updateOrganizationPermission: API.OperationMethod<
   UpdateOrganizationPermissionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6400, __c200, 0) as any as S.Schema<UpdateOrganizationPermissionRequest>,
+  input: __S(6560, __c205, 0) as any as S.Schema<UpdateOrganizationPermissionRequest>,
   output: __S(640, __c20, 0) as any as S.Schema<Permission>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11349,7 +11586,7 @@ export const updateOrganizationRole: API.OperationMethod<
   UpdateOrganizationRoleError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6432, __c201, 0) as any as S.Schema<UpdateOrganizationRoleRequest>,
+  input: __S(6592, __c206, 0) as any as S.Schema<UpdateOrganizationRoleRequest>,
   output: __S(704, __c22, 0) as any as S.Schema<Role>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11367,7 +11604,7 @@ export const updatePhoneNumber: API.OperationMethod<
   UpdatePhoneNumberError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6464, __c202, 0) as any as S.Schema<UpdatePhoneNumberRequest>,
+  input: __S(6688, __c209, 0) as any as S.Schema<UpdatePhoneNumberRequest>,
   output: __S(2336, __c73, 0) as any as S.Schema<PhoneNumber>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -11390,8 +11627,8 @@ export const updateRoleSet: API.OperationMethod<
   UpdateRoleSetError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6496, __c203, 0) as any as S.Schema<UpdateRoleSetRequest>,
-  output: __S(9667, __c302, 3) as any as S.Schema<RoleSet>,
+  input: __S(6720, __c210, 0) as any as S.Schema<UpdateRoleSetRequest>,
+  output: __S(9859, __c308, 3) as any as S.Schema<RoleSet>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11413,8 +11650,8 @@ export const updateSCIMDirectory: API.OperationMethod<
   UpdateSCIMDirectoryError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6528, __c204, 0) as any as S.Schema<UpdateSCIMDirectoryRequest>,
-  output: __S(7362, __c230, 2) as any as S.Schema<SCIMDirectory>,
+  input: __S(6752, __c211, 0) as any as S.Schema<UpdateSCIMDirectoryRequest>,
+  output: __S(7522, __c235, 2) as any as S.Schema<SCIMDirectory>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11431,8 +11668,8 @@ export const updateSession: API.OperationMethod<
   UpdateSessionError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6560, __c205, 0) as any as S.Schema<UpdateSessionRequest>,
-  output: __S(8610, __c269, 2) as any as S.Schema<Session>,
+  input: __S(6784, __c212, 0) as any as S.Schema<UpdateSessionRequest>,
+  output: __S(8802, __c275, 2) as any as S.Schema<Session>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11449,7 +11686,7 @@ export const updateSignUp: API.OperationMethod<
   UpdateSignUpError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6656, __c208, 0) as any as S.Schema<UpdateSignUpRequest>,
+  input: __S(6816, __c213, 0) as any as S.Schema<UpdateSignUpRequest>,
   output: __S(2082, __c65, 2) as any as S.Schema<SignUp>,
   errors: [Forbidden],
   serviceErrors: ClerkServiceErrors,
@@ -11467,7 +11704,7 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6688, __c209, 0) as any as S.Schema<UpdateUserRequest>,
+  input: __S(6848, __c214, 0) as any as S.Schema<UpdateUserRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11485,7 +11722,7 @@ export const updateUserMetadata: API.OperationMethod<
   UpdateUserMetadataError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6720, __c210, 0) as any as S.Schema<UpdateUserMetadataRequest>,
+  input: __S(6880, __c215, 0) as any as S.Schema<UpdateUserMetadataRequest>,
   output: __S(2417, __c75, 17) as any as S.Schema<User>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11508,7 +11745,7 @@ export const uploadOAuthApplicationLogo: API.OperationMethod<
   UploadOAuthApplicationLogoError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6752, __c211, 0) as any as S.Schema<UploadOAuthApplicationLogoRequest>,
+  input: __S(6912, __c216, 0) as any as S.Schema<UploadOAuthApplicationLogoRequest>,
   output: __S(1504, __c47, 0) as any as S.Schema<OAuthApplication>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
@@ -11526,8 +11763,8 @@ export const uploadOrganizationLogo: API.OperationMethod<
   UploadOrganizationLogoError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6784, __c212, 0) as any as S.Schema<UploadOrganizationLogoRequest>,
-  output: __S(6785, __c212, 1) as any as S.Schema<UploadOrganizationLogoResponse>,
+  input: __S(6944, __c217, 0) as any as S.Schema<UploadOrganizationLogoRequest>,
+  output: __S(6945, __c217, 1) as any as S.Schema<UploadOrganizationLogoResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11544,7 +11781,7 @@ export const usersGetOrganizationInvitations: API.OperationMethod<
   UsersGetOrganizationInvitationsError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6816, __c213, 0) as any as S.Schema<UsersGetOrganizationInvitationsRequest>,
+  input: __S(6976, __c218, 0) as any as S.Schema<UsersGetOrganizationInvitationsRequest>,
   output: __S(3170, __c99, 2) as any as S.Schema<OrganizationInvitationsWithPublicOrganizationData>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -11562,7 +11799,7 @@ export const usersGetOrganizationMemberships: API.OperationMethod<
   UsersGetOrganizationMembershipsError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6848, __c214, 0) as any as S.Schema<UsersGetOrganizationMembershipsRequest>,
+  input: __S(7104, __c222, 0) as any as S.Schema<UsersGetOrganizationMembershipsRequest>,
   output: __S(2560, __c80, 0) as any as S.Schema<OrganizationMemberships>,
   errors: [Forbidden],
   serviceErrors: ClerkServiceErrors,
@@ -11580,8 +11817,8 @@ export const verifyApiKey: API.OperationMethod<
   VerifyApiKeyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6880, __c215, 0) as any as S.Schema<VerifyApiKeyRequest>,
-  output: __S(10688, __c334, 0) as any as S.Schema<VerifyApiKeyResponse>,
+  input: __S(7136, __c223, 0) as any as S.Schema<VerifyApiKeyRequest>,
+  output: __S(10880, __c340, 0) as any as S.Schema<VerifyApiKeyResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11598,7 +11835,7 @@ export const verifyClient: API.OperationMethod<
   VerifyClientError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6912, __c216, 0) as any as S.Schema<VerifyClientRequest>,
+  input: __S(7168, __c224, 0) as any as S.Schema<VerifyClientRequest>,
   output: __S(288, __c9, 0) as any as S.Schema<Client>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -11616,8 +11853,8 @@ export const verifyDomainProxy: API.OperationMethod<
   VerifyDomainProxyError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(6944, __c217, 0) as any as S.Schema<VerifyDomainProxyRequest>,
-  output: __S(6945, __c217, 1) as any as S.Schema<ProxyCheck>,
+  input: __S(7200, __c225, 0) as any as S.Schema<VerifyDomainProxyRequest>,
+  output: __S(7201, __c225, 1) as any as S.Schema<ProxyCheck>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11634,7 +11871,7 @@ export const verifyM2MToken: API.OperationMethod<
   VerifyM2MTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7072, __c221, 0) as any as S.Schema<VerifyM2MTokenRequest>,
+  input: __S(7232, __c226, 0) as any as S.Schema<VerifyM2MTokenRequest>,
   output: __S(1216, __c38, 0) as any as S.Schema<VerifyM2MTokenResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
@@ -11652,8 +11889,8 @@ export const verifyOAuthAccessToken: API.OperationMethod<
   VerifyOAuthAccessTokenError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7104, __c222, 0) as any as S.Schema<VerifyOAuthAccessTokenRequest>,
-  output: __S(7105, __c222, 1) as any as S.Schema<VerifyOAuthAccessTokenResponse>,
+  input: __S(7264, __c227, 0) as any as S.Schema<VerifyOAuthAccessTokenRequest>,
+  output: __S(7265, __c227, 1) as any as S.Schema<VerifyOAuthAccessTokenResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11670,8 +11907,8 @@ export const verifyOrganizationDomainOwnership: API.OperationMethod<
   VerifyOrganizationDomainOwnershipError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7136, __c223, 0) as any as S.Schema<VerifyOrganizationDomainOwnershipRequest>,
-  output: __S(8033, __c251, 1) as any as S.Schema<OrganizationDomain>,
+  input: __S(7296, __c228, 0) as any as S.Schema<VerifyOrganizationDomainOwnershipRequest>,
+  output: __S(8225, __c257, 1) as any as S.Schema<OrganizationDomain>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11693,8 +11930,8 @@ export const verifyPassword: API.OperationMethod<
   VerifyPasswordError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7168, __c224, 0) as any as S.Schema<VerifyPasswordRequest>,
-  output: __S(7169, __c224, 1) as any as S.Schema<VerifyPasswordResponse>,
+  input: __S(7328, __c229, 0) as any as S.Schema<VerifyPasswordRequest>,
+  output: __S(7329, __c229, 1) as any as S.Schema<VerifyPasswordResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11716,8 +11953,8 @@ export const verifyTOTP: API.OperationMethod<
   VerifyTOTPError,
   ClerkOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7200, __c225, 0) as any as S.Schema<VerifyTOTPRequest>,
-  output: __S(7201, __c225, 1) as any as S.Schema<VerifyTOTPResponse>,
+  input: __S(7360, __c230, 0) as any as S.Schema<VerifyTOTPRequest>,
+  output: __S(7361, __c230, 1) as any as S.Schema<VerifyTOTPResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkProtocol,
@@ -11807,8 +12044,8 @@ function __c4(j: number): any {
           promo_code: S.optional(S.String),
           effect: S.optional(S.String),
           percent_off: S.optional(S.NullOr(S.Number)),
-          amount_off: S.optional(S.NullOr(__S(10080, __c315, 0))),
-          amount: S.optional(S.NullOr(__S(10080, __c315, 0))),
+          amount_off: S.optional(S.NullOr(__S(10272, __c321, 0))),
+          amount: S.optional(S.NullOr(__S(10272, __c321, 0))),
           cycles_remaining: S.NullOr(S.Number),
           cycles_applied: S.Number,
           status: S.optional(S.String),
@@ -11829,7 +12066,7 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/billing/statements", code: 200 })),
       ).annotate({ identifier: "GetBillingStatementListRequest" });
     case 1:
-      return S.Array(__S(10851, __c339, 3));
+      return S.Array(__S(11043, __c345, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -11859,7 +12096,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10881, __c340, 1),
+          data: __S(11073, __c346, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "PaginatedBillingPaymentAttemptResponse" });
@@ -11878,7 +12115,7 @@ function __c7(j: number): any {
 function __c8(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8610, __c269, 2));
+      return S.Array(__S(8802, __c275, 2));
   }
 }
 function __c9(j: number): any {
@@ -11889,7 +12126,7 @@ function __c9(j: number): any {
           object: S.String,
           id: S.String,
           revoked_at: S.optional(S.NullOr(S.Number)),
-          session_ids: __S(9600, __c300, 0),
+          session_ids: __S(9792, __c306, 0),
           sessions: __S(256, __c8, 0),
           sign_in_id: S.NullOr(S.String),
           sign_up_id: S.NullOr(S.String),
@@ -12031,8 +12268,8 @@ function __c18(j: number): any {
           object: S.String,
           id: S.String,
           environment_type: S.String,
-          allowed_origins: S.NullOr(__S(9600, __c300, 0)),
-          allowed_subdomains: __S(9600, __c300, 0),
+          allowed_origins: S.NullOr(__S(9792, __c306, 0)),
+          allowed_subdomains: __S(9792, __c306, 0),
           subdomain_allowlist_enabled: S.Boolean,
           workspace_id: S.NullOr(S.String),
           max_allowed_users: S.NullOr(S.Number),
@@ -12112,7 +12349,7 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          blocked_country_codes: __S(9600, __c300, 0),
+          blocked_country_codes: __S(9792, __c306, 0),
         }),
       ).annotate({ identifier: "InstanceCommunication" });
   }
@@ -12134,8 +12371,8 @@ function __c26(j: number): any {
         S.Struct({
           object: S.String,
           dynamic_oauth_client_registration: S.Boolean,
-          dynamic_client_allowed_scopes: S.optional(S.NullOr(__S(9600, __c300, 0))),
-          default_scopes: S.NullOr(__S(9600, __c300, 0)),
+          dynamic_client_allowed_scopes: S.optional(S.NullOr(__S(9792, __c306, 0))),
+          default_scopes: S.NullOr(__S(9792, __c306, 0)),
           oauth_jwt_access_tokens: S.Boolean,
           aud_claim_enabled: S.Boolean,
           aud_claim_refresh_backfill_enabled: S.Boolean,
@@ -12176,7 +12413,7 @@ function __c28(j: number): any {
           admin_delete_enabled: S.Boolean,
           domains_enabled: S.Boolean,
           slug_disabled: S.optional(S.Boolean),
-          domains_enrollment_modes: __S(8992, __c281, 0),
+          domains_enrollment_modes: __S(9184, __c287, 0),
           domains_default_role: S.String,
           initial_role_set_key: S.optional(S.NullOr(S.String)),
         }),
@@ -12357,7 +12594,7 @@ function __c36(j: number): any {
           path: S.String,
           type: S.String,
           optional: S.Boolean,
-          enum: S.optional(__S(9600, __c300, 0)),
+          enum: S.optional(__S(9792, __c306, 0)),
         }),
       ).annotate({ identifier: "LogSchemaField" });
     case 1:
@@ -12370,7 +12607,7 @@ function __c36(j: number): any {
           description: S.optional(S.String),
           severity: S.optional(S.String),
           docs_group: S.optional(S.String),
-          matched_event_types: S.optional(__S(9600, __c300, 0)),
+          matched_event_types: S.optional(__S(9792, __c306, 0)),
           fields: __S(1153, __c36, 1),
         }),
       ).annotate({ identifier: "LogSchema" });
@@ -12408,7 +12645,7 @@ function __c38(j: number): any {
           id: S.String,
           subject: S.String,
           claims: S.optional(S.NullOr(S.Unknown)),
-          scopes: S.optional(__S(9600, __c300, 0)),
+          scopes: S.optional(__S(9792, __c306, 0)),
           revoked: S.Boolean,
           revocation_reason: S.NullOr(S.String),
           expired: S.Boolean,
@@ -12477,7 +12714,7 @@ function __c42(j: number): any {
           created_at: S.Number,
           updated_at: S.Number,
           default_token_ttl: S.optional(S.Number),
-          scoped_machines: __S(7777, __c243, 1),
+          scoped_machines: __S(7969, __c249, 1),
         }),
       ).annotate({ identifier: "GetMachineResponse" });
   }
@@ -12532,7 +12769,7 @@ function __c45(j: number): any {
           provider: S.String,
           public_metadata: __S(0, __c0, 0),
           label: S.NullOr(S.String),
-          scopes: S.optional(__S(9600, __c300, 0)),
+          scopes: S.optional(__S(9792, __c306, 0)),
           id_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
           token_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -12571,7 +12808,7 @@ function __c47(j: number): any {
           client_image_url: S.NullOr(S.String),
           dynamically_registered: S.Boolean,
           client_id_metadata_document: S.Boolean,
-          client_id_metadata_document_details: S.NullOr(__S(7872, __c246, 0)),
+          client_id_metadata_document_details: S.NullOr(__S(8064, __c252, 0)),
           consent_screen_enabled: S.Boolean,
           pkce_required: S.Boolean,
           audience_uri: S.NullOr(S.String),
@@ -12579,7 +12816,7 @@ function __c47(j: number): any {
           device_authorization_grant_enabled: S.Boolean,
           public: S.Boolean,
           scopes: S.String,
-          redirect_uris: __S(9600, __c300, 0),
+          redirect_uris: __S(9792, __c306, 0),
           callback_url: S.String,
           authorize_url: S.String,
           token_fetch_url: S.String,
@@ -12626,7 +12863,7 @@ function __c50(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          balance: S.NullOr(__S(10080, __c315, 0)),
+          balance: S.NullOr(__S(10272, __c321, 0)),
         }),
       ).annotate({ identifier: "CommerceCreditBalanceResponse" });
   }
@@ -12653,7 +12890,7 @@ function __c52(j: number): any {
       return S.suspend(() =>
         S.Struct({
           date: S.Number,
-          amount: __S(10080, __c315, 0),
+          amount: __S(10272, __c321, 0),
           per_unit_totals: S.optional(__S(3494, __c109, 6)),
           totals: S.optional(S.NullOr(__S(3497, __c109, 9))),
         }),
@@ -12855,7 +13092,7 @@ function __c65(j: number): any {
         S.StructWithRest(
           S.Struct({
             next_action: S.optional(S.String),
-            supported_strategies: S.optional(__S(9600, __c300, 0)),
+            supported_strategies: S.optional(__S(9792, __c306, 0)),
           }),
           [S.Record(S.String, S.Unknown)],
         ),
@@ -12875,10 +13112,10 @@ function __c65(j: number): any {
           object: S.String,
           id: S.String,
           status: S.String,
-          required_fields: __S(9600, __c300, 0),
-          optional_fields: __S(9600, __c300, 0),
-          missing_fields: __S(9600, __c300, 0),
-          unverified_fields: __S(9600, __c300, 0),
+          required_fields: __S(9792, __c306, 0),
+          optional_fields: __S(9792, __c306, 0),
+          missing_fields: __S(9792, __c306, 0),
+          unverified_fields: __S(9792, __c306, 0),
           verifications: __S(2081, __c65, 1),
           username: S.NullOr(S.String),
           email_address: S.NullOr(S.String),
@@ -13017,7 +13254,7 @@ function __c72(j: number): any {
           object: S.String,
           role: S.String,
           role_name: S.optional(S.String),
-          permissions: __S(9600, __c300, 0),
+          permissions: __S(9792, __c306, 0),
           public_metadata: __S(0, __c0, 0),
           private_metadata: S.optional(__S(0, __c0, 0)),
           organization: __S(2272, __c71, 0),
@@ -13041,7 +13278,7 @@ function __c73(j: number): any {
           reserved: S.Boolean,
           verification: S.NullOr(S.Unknown),
           linked_to: __S(2209, __c69, 1),
-          backup_codes: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          backup_codes: S.optional(S.NullOr(__S(9792, __c306, 0))),
           created_at: S.Number,
           updated_at: S.Number,
         }),
@@ -13263,13 +13500,13 @@ function __c77(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email_address: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          phone_number: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          external_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          username: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          web3_wallet: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          user_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          organization_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
+          email_address: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          phone_number: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          external_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          username: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          web3_wallet: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          user_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          organization_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           email_address_query: S.optional(S.String.pipe(T.Query())),
           phone_number_query: S.optional(S.String.pipe(T.Query())),
@@ -13284,8 +13521,8 @@ function __c77(j: number): any {
           last_sign_in_at_before: S.optional(S.Number.pipe(T.Query())),
           last_sign_in_at_after: S.optional(S.Number.pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
-          provider_user_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          metadata: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
+          provider_user_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          metadata: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
           include_directory_data: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
@@ -13307,13 +13544,13 @@ function __c78(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          email_address: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          phone_number: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          external_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          username: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          web3_wallet: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          user_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          organization_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
+          email_address: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          phone_number: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          external_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          username: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          web3_wallet: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          user_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          organization_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           email_address_query: S.optional(S.String.pipe(T.Query())),
           phone_number_query: S.optional(S.String.pipe(T.Query())),
@@ -13328,7 +13565,7 @@ function __c78(j: number): any {
           last_sign_in_at_before: S.optional(S.Number.pipe(T.Query())),
           last_sign_in_at_after: S.optional(S.Number.pipe(T.Query())),
           provider: S.optional(S.String.pipe(T.Query())),
-          provider_user_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
+          provider_user_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/users/count", code: 200 })),
       ).annotate({ identifier: "GetUsersCountRequest" });
     case 1:
@@ -13387,9 +13624,9 @@ function __c82(j: number): any {
         S.Struct({
           organization_id: S.optional(S.String.pipe(T.Query())),
           verified: S.optional(S.Boolean.pipe(T.Query(), T.StringEncoded())),
-          enrollment_mode: S.optional(__S(8992, __c281, 0).pipe(T.Query())),
+          enrollment_mode: S.optional(__S(9184, __c287, 0).pipe(T.Query(), T.CommaDelimited())),
           query: S.optional(S.String.pipe(T.Query())),
-          domains: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
+          domains: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -13400,7 +13637,7 @@ function __c82(j: number): any {
 function __c83(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8033, __c251, 1));
+      return S.Array(__S(8225, __c257, 1));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -13421,7 +13658,7 @@ function __c84(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/allowlist_identifiers", code: 200 })),
       ).annotate({ identifier: "ListAllowlistIdentifiersRequest" });
     case 1:
-      return S.Array(__S(5088, __c159, 0));
+      return S.Array(__S(5120, __c160, 0));
     case 2:
       return S.suspend(() => __S(2689, __c84, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAllowlistIdentifiersResponse",
@@ -13435,7 +13672,7 @@ function __c85(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/blocklist_identifiers", code: 200 })),
       ).annotate({ identifier: "ListBlocklistIdentifiersRequest" });
     case 1:
-      return S.Array(__S(6624, __c207, 0));
+      return S.Array(__S(6656, __c208, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13459,7 +13696,7 @@ function __c86(j: number): any {
 function __c87(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7362, __c230, 2));
+      return S.Array(__S(7522, __c235, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -13522,7 +13759,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user_ids: __S(9600, __c300, 0),
+          user_ids: __S(9792, __c306, 0),
         }).pipe(T.Http({ method: "POST", uri: "/users/ban", code: 200 })),
       ).annotate({ identifier: "BanUserRequest2" });
   }
@@ -13556,7 +13793,7 @@ function __c92(j: number): any {
 function __c93(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7424, __c232, 0));
+      return S.Array(__S(7584, __c237, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -13595,7 +13832,7 @@ function __c95(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/domains", code: 200 })),
       ).annotate({ identifier: "ListDomainsRequest" });
     case 1:
-      return S.Array(__S(9156, __c286, 4));
+      return S.Array(__S(9348, __c292, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13617,7 +13854,7 @@ function __c96(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/enterprise_connections", code: 200 })),
       ).annotate({ identifier: "ListEnterpriseConnectionsRequest" });
     case 1:
-      return S.Array(__S(7527, __c235, 7));
+      return S.Array(__S(7717, __c241, 5));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -13633,7 +13870,7 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           enterprise_connection_id: S.String.pipe(T.Label()),
-          status: S.optional(__S(8992, __c281, 0).pipe(T.Query())),
+          status: S.optional(__S(9184, __c287, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
@@ -13730,7 +13967,7 @@ function __c99(j: number): any {
           role_name: S.String,
           organization_id: S.optional(S.String),
           inviter_id: S.NullOr(S.String),
-          public_inviter_data: S.NullOr(__S(8096, __c253, 0)),
+          public_inviter_data: S.NullOr(__S(8288, __c259, 0)),
           status: S.optional(S.String),
           public_metadata: __S(0, __c0, 0),
           private_metadata: S.optional(__S(0, __c0, 0)),
@@ -13738,7 +13975,7 @@ function __c99(j: number): any {
           expires_at: S.NullOr(S.Number),
           created_at: S.Number,
           updated_at: S.Number,
-          public_organization_data: S.optional(__S(8000, __c250, 0)),
+          public_organization_data: S.optional(__S(8192, __c256, 0)),
         }),
       ).annotate({ identifier: "OrganizationInvitationWithPublicOrganizationData" });
     case 1:
@@ -13759,7 +13996,7 @@ function __c100(j: number): any {
         S.Struct({
           status: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
-          email_address: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
+          email_address: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
           paginated: S.optional(S.Boolean.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -13779,7 +14016,7 @@ function __c101(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/jwt_templates", code: 200 })),
       ).annotate({ identifier: "ListJWTTemplatesRequest" });
     case 1:
-      return S.Array(__S(7680, __c240, 0));
+      return S.Array(__S(7872, __c246, 0));
     case 2:
       return S.suspend(() => __S(3233, __c101, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListJWTTemplatesResponse",
@@ -13844,15 +14081,15 @@ function __c104(j: number): any {
           session_id: S.optional(S.String.pipe(T.Query())),
           impersonator_user_id: S.optional(S.String.pipe(T.Query())),
           ip_address: S.optional(S.String.pipe(T.Query())),
-          payload_filter: S.optional(__S(9632, __c301, 0).pipe(T.Query())),
+          payload_filter: S.optional(__S(9824, __c307, 0).pipe(T.Query(), T.DeepObject())),
           payload_fields: S.optional(S.String.pipe(T.Query())),
           filter_match: S.optional(S.String.pipe(T.Query())),
           event_time_after: S.optional(S.Number.pipe(T.Query())),
           event_time_before: S.optional(S.Number.pipe(T.Query())),
           end_user_facing_only: S.optional(S.Boolean.pipe(T.Query())),
           view: S.optional(S.String.pipe(T.Query())),
-          group_type: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          status: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
+          group_type: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          status: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/logs", code: 200 })),
       ).annotate({ identifier: "ListLogsRequest" });
     case 1:
@@ -13903,7 +14140,7 @@ function __c106(j: number): any {
         S.Struct({
           starts_at_block: S.Number,
           ends_after_block: S.optional(S.NullOr(S.Number)),
-          fee_per_block: __S(10080, __c315, 0),
+          fee_per_block: __S(10272, __c321, 0),
         }),
       ).annotate({ identifier: "CommercePlanUnitPriceTier" });
     case 3:
@@ -13924,9 +14161,9 @@ function __c106(j: number): any {
           object: S.String,
           id: S.String,
           name: S.String,
-          fee: S.NullOr(__S(10080, __c315, 0)),
-          annual_monthly_fee: S.NullOr(__S(10080, __c315, 0)),
-          annual_fee: S.NullOr(__S(10080, __c315, 0)),
+          fee: S.NullOr(__S(10272, __c321, 0)),
+          annual_monthly_fee: S.NullOr(__S(10272, __c321, 0)),
+          annual_fee: S.NullOr(__S(10272, __c321, 0)),
           description: S.NullOr(S.String),
           product_id: S.String,
           is_default: S.Boolean,
@@ -13967,7 +14204,7 @@ function __c107(j: number): any {
           plan: S.optional(S.NullOr(__S(3398, __c106, 6))),
           plan_period: S.String,
           payment_method: S.optional(__S(3520, __c110, 0)),
-          lifetime_paid: S.optional(__S(10080, __c315, 0)),
+          lifetime_paid: S.optional(__S(10272, __c321, 0)),
           next_payment: S.optional(S.NullOr(__S(3457, __c108, 1))),
           payer_id: S.String,
           payer: S.optional(__S(3521, __c110, 1)),
@@ -13991,14 +14228,14 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(S.NullOr(__S(10080, __c315, 0))),
+          amount: S.optional(S.NullOr(__S(10272, __c321, 0))),
           cycle_remaining_percent: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CommerceSubscriptionCreditResponse" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          amount: S.optional(S.NullOr(__S(10080, __c315, 0))),
+          amount: S.optional(S.NullOr(__S(10272, __c321, 0))),
           date: S.optional(S.NullOr(S.Number)),
           per_unit_totals: S.optional(__S(3494, __c109, 6)),
           totals: S.optional(S.NullOr(__S(3497, __c109, 9))),
@@ -14011,7 +14248,7 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(10080, __c315, 0),
+          amount: __S(10272, __c321, 0),
           cycle_days_remaining: S.Number,
           cycle_days_total: S.Number,
           cycle_remaining_percent: S.Number,
@@ -14020,8 +14257,8 @@ function __c109(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          remaining_balance: __S(10080, __c315, 0),
-          applied_amount: __S(10080, __c315, 0),
+          remaining_balance: __S(10272, __c321, 0),
+          applied_amount: __S(10272, __c321, 0),
         }),
       ).annotate({ identifier: "CommercePayerCreditResponse" });
     case 2:
@@ -14029,15 +14266,15 @@ function __c109(j: number): any {
         S.Struct({
           proration: S.NullOr(__S(3488, __c109, 0)),
           payer: S.NullOr(__S(3489, __c109, 1)),
-          total: __S(10080, __c315, 0),
+          total: __S(10272, __c321, 0),
         }),
       ).annotate({ identifier: "CommerceCreditsResponse" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           quantity: S.optional(S.NullOr(S.Number)),
-          fee_per_block: __S(10080, __c315, 0),
-          total: __S(10080, __c315, 0),
+          fee_per_block: __S(10272, __c321, 0),
+          total: __S(10272, __c321, 0),
         }),
       ).annotate({ identifier: "CommercePerUnitTotalTier" });
     case 4:
@@ -14055,7 +14292,7 @@ function __c109(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          amount: __S(10080, __c315, 0),
+          amount: __S(10272, __c321, 0),
           cycle_days_passed: S.Number,
           cycle_days_total: S.Number,
           cycle_passed_percent: S.Number,
@@ -14065,16 +14302,16 @@ function __c109(j: number): any {
       return S.suspend(() =>
         S.Struct({
           proration: S.NullOr(__S(3495, __c109, 7)),
-          total: __S(10080, __c315, 0),
+          total: __S(10272, __c321, 0),
         }),
       ).annotate({ identifier: "CommerceDiscountsResponse" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          subtotal: __S(10080, __c315, 0),
-          base_fee: __S(10080, __c315, 0),
-          tax_total: __S(10080, __c315, 0),
-          grand_total: __S(10080, __c315, 0),
+          subtotal: __S(10272, __c321, 0),
+          base_fee: __S(10272, __c321, 0),
+          tax_total: __S(10272, __c321, 0),
+          grand_total: __S(10272, __c321, 0),
           per_unit_totals: S.optional(__S(3494, __c109, 6)),
           credits: S.optional(S.NullOr(__S(3490, __c109, 2))),
           discounts: S.optional(S.NullOr(__S(3496, __c109, 8))),
@@ -14119,7 +14356,7 @@ function __c110(j: number): any {
           organization_id: S.optional(S.NullOr(S.String)),
           organization_name: S.optional(S.NullOr(S.String)),
           image_url: S.optional(S.String),
-          credits_balance: S.optional(__S(10080, __c315, 0)),
+          credits_balance: S.optional(__S(10272, __c321, 0)),
           created_at: S.optional(S.Number),
           updated_at: S.optional(S.Number),
         }),
@@ -14229,12 +14466,12 @@ function __c116(j: number): any {
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
           order_by: S.optional(S.String.pipe(T.Query())),
-          user_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          email_address: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          phone_number: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          username: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          web3_wallet: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          role: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
+          user_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          email_address: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          phone_number: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          username: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          web3_wallet: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          role: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           email_address_query: S.optional(S.String.pipe(T.Query())),
           phone_number_query: S.optional(S.String.pipe(T.Query())),
@@ -14302,22 +14539,20 @@ function __c119(j: number): any {
           include_members_count: S.optional(S.Boolean.pipe(T.Query())),
           include_missing_member_with_elevated_permissions: S.optional(S.Boolean.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
-          user_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
-          organization_id: S.optional(__S(9600, __c300, 0).pipe(T.Query())),
+          user_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
+          organization_id: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
+          metadata: S.optional(__S(9792, __c306, 0).pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
+          pagination: S.optional(S.String.pipe(T.Query())),
+          starting_after: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/organizations", code: 200 })),
       ).annotate({ identifier: "ListOrganizationsRequest" });
     case 1:
-      return S.Array(__S(2272, __c71, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(3809, __c119, 1),
-          total_count: S.Number,
-        }),
-      ).annotate({ identifier: "Organizations" });
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListOrganizationsResponse",
+      });
   }
 }
 function __c120(j: number): any {
@@ -14331,7 +14566,7 @@ function __c120(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/redirect_urls", code: 200 })),
       ).annotate({ identifier: "ListRedirectURLsRequest" });
     case 1:
-      return S.Array(__S(8384, __c262, 0));
+      return S.Array(__S(8576, __c268, 0));
     case 2:
       return S.suspend(() => __S(3841, __c120, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRedirectURLsResponse",
@@ -14391,7 +14626,7 @@ function __c123(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/role_sets", code: 200 })),
       ).annotate({ identifier: "ListRoleSetsRequest" });
     case 1:
-      return S.Array(__S(9667, __c302, 3));
+      return S.Array(__S(9859, __c308, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -14431,7 +14666,7 @@ function __c125(j: number): any {
 function __c126(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8512, __c266, 0));
+      return S.Array(__S(8704, __c272, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -14446,18 +14681,56 @@ function __c127(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/signing_keys", code: 200 })),
+      ).annotate({ identifier: "ListSigningKeysRequest" });
+    case 1:
+      return S.Array(__S(4096, __c128, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(4065, __c127, 1),
+          total_count: S.Number,
+        }),
+      ).annotate({ identifier: "SigningKeys" });
+  }
+}
+function __c128(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          kid: S.String,
+          algorithm: S.String,
+          public_key: S.String,
+          status: S.String,
+          signing_started_at: S.NullOr(S.Number),
+          signing_stopped_at: S.NullOr(S.Number),
+          created_at: S.Number,
+        }),
+      ).annotate({ identifier: "SigningKey" });
+  }
+}
+function __c129(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           enterprise_connection_id: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/sso_bypass_allowlist_users", code: 200 })),
       ).annotate({ identifier: "ListSSOBypassAllowlistUsersRequest" });
     case 1:
-      return S.Array(__S(8833, __c276, 1));
+      return S.Array(__S(9025, __c282, 1));
     case 2:
-      return S.suspend(() => __S(4065, __c127, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(4129, __c129, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListSSOBypassAllowlistUsersResponse",
       });
   }
 }
-function __c128(j: number): any {
+function __c130(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14468,17 +14741,17 @@ function __c128(j: number): any {
         ),
       ).annotate({ identifier: "ListUserBiometricCredentialsRequest" });
     case 1:
-      return S.Array(__S(4128, __c129, 0));
+      return S.Array(__S(4192, __c131, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(4097, __c128, 1),
+          data: __S(4161, __c130, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "ListUserBiometricCredentialsResponse" });
   }
 }
-function __c129(j: number): any {
+function __c131(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14498,7 +14771,7 @@ function __c129(j: number): any {
       ).annotate({ identifier: "BiometricCredential" });
   }
 }
-function __c130(j: number): any {
+function __c132(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14513,13 +14786,13 @@ function __c130(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(7264, __c227, 0),
+          data: __S(7424, __c232, 0),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "ListWaitlistEntriesResponse" });
   }
 }
-function __c131(j: number): any {
+function __c133(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14529,7 +14802,7 @@ function __c131(j: number): any {
       ).annotate({ identifier: "LockUserRequest" });
   }
 }
-function __c132(j: number): any {
+function __c134(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14543,7 +14816,7 @@ function __c132(j: number): any {
       ).annotate({ identifier: "MergeOrganizationMetadataRequest" });
   }
 }
-function __c133(j: number): any {
+function __c135(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14562,7 +14835,39 @@ function __c133(j: number): any {
       ).annotate({ identifier: "MergeUserResponse" });
   }
 }
-function __c134(j: number): any {
+function __c136(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          organization_id: S.optional(S.String),
+          it_contact_id: S.optional(S.String),
+          scopes: S.optional(__S(9792, __c306, 0)),
+          seconds_until_expiration: S.optional(S.Number),
+        }).pipe(T.Http({ method: "POST", uri: "/admin_portal_link_tokens", code: 200 })),
+      ).annotate({ identifier: "CreateAdminPortalLinkTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          admin_portal_link_id: S.String,
+          instance_id: S.String,
+          organization_id: S.NullOr(S.String),
+          it_contact_id: S.NullOr(S.String),
+          scopes: S.NullOr(__S(9792, __c306, 0)),
+          token: S.String.pipe(T.SensitiveValue({})),
+          revoked: S.Boolean,
+          revocation_reason: S.NullOr(S.String),
+          expired: S.Boolean,
+          expiration: S.NullOr(S.Number),
+          created_at: S.Number,
+          updated_at: S.Number,
+        }),
+      ).annotate({ identifier: "CreateAdminPortalLinkTokenResponse" });
+  }
+}
+function __c137(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14578,39 +14883,7 @@ function __c134(j: number): any {
       ).annotate({ identifier: "PrepareEmailAddressVerificationRequest" });
   }
 }
-function __c135(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          organization_id: S.optional(S.String),
-          it_contact_id: S.optional(S.String),
-          scopes: S.optional(__S(9600, __c300, 0)),
-          seconds_until_expiration: S.optional(S.Number),
-        }).pipe(T.Http({ method: "POST", uri: "/admin_portal_link_tokens", code: 200 })),
-      ).annotate({ identifier: "CreateAdminPortalLinkTokenRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          admin_portal_link_id: S.String,
-          instance_id: S.String,
-          organization_id: S.NullOr(S.String),
-          it_contact_id: S.NullOr(S.String),
-          scopes: S.NullOr(__S(9600, __c300, 0)),
-          token: S.String.pipe(T.SensitiveValue({})),
-          revoked: S.Boolean,
-          revocation_reason: S.NullOr(S.String),
-          expired: S.Boolean,
-          expiration: S.NullOr(S.Number),
-          created_at: S.Number,
-          updated_at: S.Number,
-        }),
-      ).annotate({ identifier: "CreateAdminPortalLinkTokenResponse" });
-  }
-}
-function __c136(j: number): any {
+function __c138(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14626,7 +14899,19 @@ function __c136(j: number): any {
       ).annotate({ identifier: "PreparePhoneNumberVerificationRequest" });
   }
 }
-function __c137(j: number): any {
+function __c139(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          signing_key_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/signing_keys/{signing_key_id}/promote", code: 200 }),
+        ),
+      ).annotate({ identifier: "PromoteSigningKeyRequest" });
+  }
+}
+function __c140(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14646,7 +14931,7 @@ function __c137(j: number): any {
       });
   }
 }
-function __c138(j: number): any {
+function __c141(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14662,7 +14947,7 @@ function __c138(j: number): any {
       ).annotate({ identifier: "RejectWaitlistEntryRequest" });
   }
 }
-function __c139(j: number): any {
+function __c142(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14679,7 +14964,7 @@ function __c139(j: number): any {
       ).annotate({ identifier: "RemoveBillingSubscriptionItemDiscountRequest" });
   }
 }
-function __c140(j: number): any {
+function __c143(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14696,7 +14981,7 @@ function __c140(j: number): any {
       ).annotate({ identifier: "RemovePermissionFromOrganizationRoleRequest" });
   }
 }
-function __c141(j: number): any {
+function __c144(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14707,7 +14992,7 @@ function __c141(j: number): any {
       ).annotate({ identifier: "RemoveUserPasswordRequest" });
   }
 }
-function __c142(j: number): any {
+function __c145(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14718,12 +15003,12 @@ function __c142(j: number): any {
         }),
       ).annotate({ identifier: "ReplaceDirectoryGroupRoleMappingsRequestMappingsItem" });
     case 1:
-      return S.Array(__S(4544, __c142, 0));
+      return S.Array(__S(4640, __c145, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           directory_id: S.String.pipe(T.Label()),
-          mappings: __S(4545, __c142, 1),
+          mappings: __S(4641, __c145, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -14734,7 +15019,7 @@ function __c142(j: number): any {
       ).annotate({ identifier: "ReplaceDirectoryGroupRoleMappingsRequest" });
   }
 }
-function __c143(j: number): any {
+function __c146(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14748,7 +15033,47 @@ function __c143(j: number): any {
       ).annotate({ identifier: "ReplaceOrganizationMetadataRequest" });
   }
 }
-function __c144(j: number): any {
+function __c147(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.optional(S.String),
+          identifier: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateAgentTaskRequestOnBehalfOf" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          on_behalf_of: __S(4704, __c147, 0),
+          permissions: S.String,
+          agent_name: S.String,
+          task_description: S.String,
+          redirect_url: S.String,
+          session_max_duration_in_seconds: S.optional(S.Number),
+          session_restricted: S.optional(S.Boolean),
+          session_organization_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/agents/tasks", code: 200 })),
+      ).annotate({ identifier: "CreateAgentTaskRequest" });
+  }
+}
+function __c148(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          agent_id: S.String,
+          agent_task_id: S.String,
+          task_id: S.String,
+          session_restricted: S.Boolean,
+          session_organization_id: S.optional(S.NullOr(S.String)),
+          url: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "AgentTask" });
+  }
+}
+function __c149(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14766,61 +15091,21 @@ function __c144(j: number): any {
       ).annotate({ identifier: "ReplaceRoleInRoleSetRequest" });
   }
 }
-function __c145(j: number): any {
+function __c150(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           role_set_key_or_id: S.String.pipe(T.Label()),
           dest_role_set_key: S.String,
-          reassignment_mappings: S.optional(__S(9632, __c301, 0)),
+          reassignment_mappings: S.optional(__S(9824, __c307, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/role_sets/{role_set_key_or_id}/replace", code: 200 }),
         ),
       ).annotate({ identifier: "ReplaceRoleSetRequest" });
   }
 }
-function __c146(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.optional(S.String),
-          identifier: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateAgentTaskRequestOnBehalfOf" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          on_behalf_of: __S(4672, __c146, 0),
-          permissions: S.String,
-          agent_name: S.String,
-          task_description: S.String,
-          redirect_url: S.String,
-          session_max_duration_in_seconds: S.optional(S.Number),
-          session_restricted: S.optional(S.Boolean),
-          session_organization_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/agents/tasks", code: 200 })),
-      ).annotate({ identifier: "CreateAgentTaskRequest" });
-  }
-}
-function __c147(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          agent_id: S.String,
-          agent_task_id: S.String,
-          task_id: S.String,
-          session_restricted: S.Boolean,
-          session_organization_id: S.optional(S.NullOr(S.String)),
-          url: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "AgentTask" });
-  }
-}
-function __c148(j: number): any {
+function __c151(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14830,12 +15115,12 @@ function __c148(j: number): any {
         }),
       ).annotate({ identifier: "ReplaceSCIMGroupRoleMappingsRequestMappingsItem" });
     case 1:
-      return S.Array(__S(4736, __c148, 0));
+      return S.Array(__S(4832, __c151, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           scim_directory_id: S.String.pipe(T.Label()),
-          mappings: __S(4737, __c148, 1),
+          mappings: __S(4833, __c151, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -14846,7 +15131,7 @@ function __c148(j: number): any {
       ).annotate({ identifier: "ReplaceSCIMGroupRoleMappingsRequest" });
   }
 }
-function __c149(j: number): any {
+function __c152(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14859,7 +15144,7 @@ function __c149(j: number): any {
       ).annotate({ identifier: "ReplaceUserEmailAddressRequest" });
   }
 }
-function __c150(j: number): any {
+function __c153(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14872,7 +15157,7 @@ function __c150(j: number): any {
       ).annotate({ identifier: "ReplaceUserMetadataRequest" });
   }
 }
-function __c151(j: number): any {
+function __c154(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14884,7 +15169,7 @@ function __c151(j: number): any {
       ).annotate({ identifier: "ReplaceUserPhoneNumberRequest" });
   }
 }
-function __c152(j: number): any {
+function __c155(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14896,7 +15181,7 @@ function __c152(j: number): any {
       ).annotate({ identifier: "RevokeActorTokenRequest" });
   }
 }
-function __c153(j: number): any {
+function __c156(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14920,7 +15205,7 @@ function __c153(j: number): any {
           instance_id: S.String,
           organization_id: S.NullOr(S.String),
           it_contact_id: S.NullOr(S.String),
-          scopes: S.NullOr(__S(9600, __c300, 0)),
+          scopes: S.NullOr(__S(9792, __c306, 0)),
           revoked: S.Boolean,
           revocation_reason: S.NullOr(S.String),
           expired: S.Boolean,
@@ -14931,7 +15216,7 @@ function __c153(j: number): any {
       ).annotate({ identifier: "RevokeAdminPortalLinkTokenResponse" });
   }
 }
-function __c154(j: number): any {
+function __c157(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14941,7 +15226,7 @@ function __c154(j: number): any {
       ).annotate({ identifier: "RevokeAgentTaskRequest" });
   }
 }
-function __c155(j: number): any {
+function __c158(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14952,7 +15237,35 @@ function __c155(j: number): any {
       ).annotate({ identifier: "RevokeApiKeyRequest" });
   }
 }
-function __c156(j: number): any {
+function __c159(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          identifier: S.String,
+          notify: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/allowlist_identifiers", code: 200 })),
+      ).annotate({ identifier: "CreateAllowlistIdentifierRequest" });
+  }
+}
+function __c160(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.optional(S.String),
+          id: S.optional(S.String),
+          invitation_id: S.optional(S.String),
+          identifier: S.optional(S.String),
+          identifier_type: S.optional(S.String),
+          instance_id: S.optional(S.String),
+          created_at: S.optional(S.Number),
+          updated_at: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "AllowlistIdentifier" });
+  }
+}
+function __c161(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -14971,7 +15284,7 @@ function __c156(j: number): any {
           status: S.String,
           last_active_organization_id: S.optional(S.NullOr(S.String)),
           last_active_at: S.Number,
-          latest_activity: S.optional(S.NullOr(__S(8576, __c268, 0))),
+          latest_activity: S.optional(S.NullOr(__S(8768, __c274, 0))),
           expire_at: S.Number,
           abandon_at: S.Number,
           updated_at: S.Number,
@@ -14979,15 +15292,15 @@ function __c156(j: number): any {
         }),
       ).annotate({ identifier: "Session2" });
     case 2:
-      return S.Array(__S(4993, __c156, 1));
+      return S.Array(__S(5153, __c161, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           id: S.String,
           revoked_at: S.optional(S.NullOr(S.Number)),
-          session_ids: __S(9600, __c300, 0),
-          sessions: __S(4994, __c156, 2),
+          session_ids: __S(9792, __c306, 0),
+          sessions: __S(5154, __c161, 2),
           sign_in_id: S.NullOr(S.String),
           sign_up_id: S.NullOr(S.String),
           last_active_session_id: S.NullOr(S.String),
@@ -14998,7 +15311,7 @@ function __c156(j: number): any {
       ).annotate({ identifier: "Client2" });
   }
 }
-function __c157(j: number): any {
+function __c162(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15008,35 +15321,7 @@ function __c157(j: number): any {
       ).annotate({ identifier: "RevokeInvitationRequest" });
   }
 }
-function __c158(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          identifier: S.String,
-          notify: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "POST", uri: "/allowlist_identifiers", code: 200 })),
-      ).annotate({ identifier: "CreateAllowlistIdentifierRequest" });
-  }
-}
-function __c159(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.optional(S.String),
-          id: S.optional(S.String),
-          invitation_id: S.optional(S.String),
-          identifier: S.optional(S.String),
-          identifier_type: S.optional(S.String),
-          instance_id: S.optional(S.String),
-          created_at: S.optional(S.Number),
-          updated_at: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "AllowlistIdentifier" });
-  }
-}
-function __c160(j: number): any {
+function __c163(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15047,7 +15332,7 @@ function __c160(j: number): any {
       ).annotate({ identifier: "RevokeM2MTokenRequest" });
   }
 }
-function __c161(j: number): any {
+function __c164(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15064,7 +15349,7 @@ function __c161(j: number): any {
       ).annotate({ identifier: "RevokeOAuthApplicationTokenRequest" });
   }
 }
-function __c162(j: number): any {
+function __c165(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15082,7 +15367,7 @@ function __c162(j: number): any {
       ).annotate({ identifier: "RevokeOrganizationInvitationRequest" });
   }
 }
-function __c163(j: number): any {
+function __c166(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15094,7 +15379,19 @@ function __c163(j: number): any {
       ).annotate({ identifier: "RevokeSessionRequest" });
   }
 }
-function __c164(j: number): any {
+function __c167(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          signing_key_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/signing_keys/{signing_key_id}/revoke", code: 200 }),
+        ),
+      ).annotate({ identifier: "RevokeSigningKeyRequest" });
+  }
+}
+function __c168(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15106,7 +15403,7 @@ function __c164(j: number): any {
       ).annotate({ identifier: "RevokeSignInTokenRequest" });
   }
 }
-function __c165(j: number): any {
+function __c169(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15123,7 +15420,58 @@ function __c165(j: number): any {
       ).annotate({ identifier: "RevokeUserBiometricCredentialRequest" });
   }
 }
-function __c166(j: number): any {
+function __c170(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          signing_key_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/signing_keys/{signing_key_id}/rollback", code: 200 }),
+        ),
+      ).annotate({ identifier: "RollbackSigningKeyRequest" });
+  }
+}
+function __c171(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          name: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          subject: S.String,
+          claims: S.optional(S.NullOr(S.Unknown)),
+          scopes: S.optional(__S(9792, __c306, 0)),
+          created_by: S.optional(S.NullOr(S.String)),
+          seconds_until_expiration: S.optional(S.NullOr(S.Number)),
+        }).pipe(T.Http({ method: "POST", uri: "/api_keys", code: 200 })),
+      ).annotate({ identifier: "CreateApiKeyRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          type: S.String,
+          subject: S.String,
+          name: S.String,
+          description: S.optional(S.NullOr(S.String)),
+          claims: S.NullOr(S.Unknown),
+          scopes: __S(9792, __c306, 0),
+          secret: S.String.pipe(T.SensitiveValue({})),
+          revoked: S.Boolean,
+          revocation_reason: S.NullOr(S.String),
+          expired: S.Boolean,
+          expiration: S.NullOr(S.Number),
+          created_by: S.NullOr(S.String),
+          last_used_at: S.NullOr(S.Number),
+          created_at: S.Number,
+          updated_at: S.Number,
+        }),
+      ).annotate({ identifier: "CreateApiKeyResponse" });
+  }
+}
+function __c172(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15135,7 +15483,7 @@ function __c166(j: number): any {
       ).annotate({ identifier: "RotateDirectoryAPIKeyRequest" });
   }
 }
-function __c167(j: number): any {
+function __c173(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15148,7 +15496,7 @@ function __c167(j: number): any {
       ).annotate({ identifier: "RotateMachineSecretKeyRequest" });
   }
 }
-function __c168(j: number): any {
+function __c174(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15164,7 +15512,7 @@ function __c168(j: number): any {
       ).annotate({ identifier: "RotateOAuthApplicationSecretRequest" });
   }
 }
-function __c169(j: number): any {
+function __c175(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15180,46 +15528,7 @@ function __c169(j: number): any {
       ).annotate({ identifier: "RotateSCIMDirectoryAPIKeyRequest" });
   }
 }
-function __c170(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          name: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          subject: S.String,
-          claims: S.optional(S.NullOr(S.Unknown)),
-          scopes: S.optional(__S(9600, __c300, 0)),
-          created_by: S.optional(S.NullOr(S.String)),
-          seconds_until_expiration: S.optional(S.NullOr(S.Number)),
-        }).pipe(T.Http({ method: "POST", uri: "/api_keys", code: 200 })),
-      ).annotate({ identifier: "CreateApiKeyRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          type: S.String,
-          subject: S.String,
-          name: S.String,
-          description: S.optional(S.NullOr(S.String)),
-          claims: S.NullOr(S.Unknown),
-          scopes: __S(9600, __c300, 0),
-          secret: S.String.pipe(T.SensitiveValue({})),
-          revoked: S.Boolean,
-          revocation_reason: S.NullOr(S.String),
-          expired: S.Boolean,
-          expiration: S.NullOr(S.Number),
-          created_by: S.NullOr(S.String),
-          last_used_at: S.NullOr(S.Number),
-          created_at: S.Number,
-          updated_at: S.Number,
-        }),
-      ).annotate({ identifier: "CreateApiKeyResponse" });
-  }
-}
-function __c171(j: number): any {
+function __c176(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15232,7 +15541,7 @@ function __c171(j: number): any {
       ).annotate({ identifier: "SetUserPasswordCompromisedRequest" });
   }
 }
-function __c172(j: number): any {
+function __c177(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15250,7 +15559,7 @@ function __c172(j: number): any {
       ).annotate({ identifier: "SetUserProfileImageRequest" });
   }
 }
-function __c173(j: number): any {
+function __c178(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15260,17 +15569,17 @@ function __c173(j: number): any {
       ).annotate({ identifier: "UnbanUserRequest" });
   }
 }
-function __c174(j: number): any {
+function __c179(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user_ids: __S(9600, __c300, 0),
+          user_ids: __S(9792, __c306, 0),
         }).pipe(T.Http({ method: "POST", uri: "/users/unban", code: 200 })),
       ).annotate({ identifier: "UnbanUserRequest2" });
   }
 }
-function __c175(j: number): any {
+function __c180(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15280,7 +15589,7 @@ function __c175(j: number): any {
       ).annotate({ identifier: "UnlockUserRequest" });
   }
 }
-function __c176(j: number): any {
+function __c181(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15290,69 +15599,6 @@ function __c176(j: number): any {
           T.Http({ method: "POST", uri: "/users/{user_id}/password/unset_compromised", code: 200 }),
         ),
       ).annotate({ identifier: "UnsetUserPasswordCompromisedRequest" });
-  }
-}
-function __c177(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          apiKeyID: S.String.pipe(T.Label()),
-          claims: S.optional(S.NullOr(S.Unknown)),
-          scopes: S.optional(__S(9600, __c300, 0)),
-          description: S.optional(S.NullOr(S.String)),
-          subject: S.optional(S.String),
-          seconds_until_expiration: S.optional(S.NullOr(S.Number)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/api_keys/{apiKeyID}", code: 200 })),
-      ).annotate({ identifier: "UpdateApiKeyRequest" });
-  }
-}
-function __c178(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          directory_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          paused: S.optional(S.Boolean),
-          provider: S.optional(S.String),
-          attribute_mapping: S.optional(__S(5728, __c179, 0)),
-          group_role_mapping_enabled: S.optional(S.Boolean),
-        }).pipe(T.Http({ method: "PATCH", uri: "/directories/{directory_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateDirectoryRequest" });
-  }
-}
-function __c179(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
-  }
-}
-function __c180(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          domain_id: S.String.pipe(T.Label()),
-          name: S.optional(S.NullOr(S.String)),
-          proxy_url: S.optional(S.NullOr(S.String)),
-          is_secondary: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/domains/{domain_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateDomainRequest" });
-  }
-}
-function __c181(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          email_address_id: S.String.pipe(T.Label()),
-          verified: S.optional(S.NullOr(S.Boolean)),
-          primary: S.optional(S.NullOr(S.Boolean)),
-          notify_primary_email_address_changed: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/email_addresses/{email_address_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateEmailAddressRequest" });
   }
 }
 function __c182(j: number): any {
@@ -15383,8 +15629,8 @@ function __c183(j: number): any {
           currency_symbol: S.String,
           amount: S.Number,
           annual_monthly_amount: S.Number,
-          fee: S.NullOr(__S(10080, __c315, 0)),
-          annual_monthly_fee: S.NullOr(__S(10080, __c315, 0)),
+          fee: S.NullOr(__S(10272, __c321, 0)),
+          annual_monthly_fee: S.NullOr(__S(10272, __c321, 0)),
           description: S.optional(S.NullOr(S.String)),
           is_default: S.Boolean,
           created_at: S.Number,
@@ -15398,18 +15644,82 @@ function __c184(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          apiKeyID: S.String.pipe(T.Label()),
+          claims: S.optional(S.NullOr(S.Unknown)),
+          scopes: S.optional(__S(9792, __c306, 0)),
+          description: S.optional(S.NullOr(S.String)),
+          subject: S.optional(S.String),
+          seconds_until_expiration: S.optional(S.NullOr(S.Number)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/api_keys/{apiKeyID}", code: 200 })),
+      ).annotate({ identifier: "UpdateApiKeyRequest" });
+  }
+}
+function __c185(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          directory_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          paused: S.optional(S.Boolean),
+          provider: S.optional(S.String),
+          attribute_mapping: S.optional(__S(5952, __c186, 0)),
+          group_role_mapping_enabled: S.optional(S.Boolean),
+          custom_attributes: S.optional(__S(7681, __c240, 1)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/directories/{directory_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateDirectoryRequest" });
+  }
+}
+function __c186(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
+  }
+}
+function __c187(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          domain_id: S.String.pipe(T.Label()),
+          name: S.optional(S.NullOr(S.String)),
+          proxy_url: S.optional(S.NullOr(S.String)),
+          is_secondary: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/domains/{domain_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateDomainRequest" });
+  }
+}
+function __c188(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          email_address_id: S.String.pipe(T.Label()),
+          verified: S.optional(S.NullOr(S.Boolean)),
+          primary: S.optional(S.NullOr(S.Boolean)),
+          notify_primary_email_address_changed: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/email_addresses/{email_address_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateEmailAddressRequest" });
+  }
+}
+function __c189(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           name: S.optional(S.NullOr(S.String)),
           idp_entity_id: S.optional(S.NullOr(S.String)),
           idp_sso_url: S.optional(S.NullOr(S.String)),
           idp_certificate: S.optional(S.NullOr(S.String)),
-          idp_certificates: S.optional(__S(9600, __c300, 0)),
+          idp_certificates: S.optional(__S(9792, __c306, 0)),
           idp_metadata_url: S.optional(S.NullOr(S.String)),
           idp_metadata: S.optional(S.NullOr(S.String)),
-          attribute_mapping: S.optional(S.NullOr(__S(7552, __c236, 0))),
+          attribute_mapping: S.optional(S.NullOr(__S(7744, __c242, 0))),
           allow_subdomains: S.optional(S.NullOr(S.Boolean)),
           allow_idp_initiated: S.optional(S.NullOr(S.Boolean)),
           force_authn: S.optional(S.NullOr(S.Boolean)),
-          login_hint: S.optional(S.NullOr(__S(7520, __c235, 0))),
+          login_hint: S.optional(S.NullOr(__S(7712, __c241, 0))),
         }),
       ).annotate({ identifier: "UpdateEnterpriseConnectionRequestSaml" });
     case 1:
@@ -15417,15 +15727,15 @@ function __c184(j: number): any {
         S.Struct({
           enterprise_connection_id: S.String.pipe(T.Label()),
           name: S.optional(S.NullOr(S.String)),
-          domains: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          domains: S.optional(S.NullOr(__S(9792, __c306, 0))),
           active: S.optional(S.NullOr(S.Boolean)),
           sync_user_attributes: S.optional(S.NullOr(S.Boolean)),
           disable_additional_identifications: S.optional(S.NullOr(S.Boolean)),
           allow_organization_account_linking: S.optional(S.NullOr(S.Boolean)),
           organization_id: S.optional(S.NullOr(S.String)),
-          saml: S.optional(S.NullOr(__S(5888, __c184, 0))),
-          oidc: S.optional(S.NullOr(__S(7553, __c236, 1))),
-          custom_attributes: S.optional(S.NullOr(__S(7522, __c235, 2))),
+          saml: S.optional(S.NullOr(__S(6048, __c189, 0))),
+          oidc: S.optional(S.NullOr(__S(7745, __c242, 1))),
+          custom_attributes: S.optional(S.NullOr(__S(7681, __c240, 1))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -15436,7 +15746,7 @@ function __c184(j: number): any {
       ).annotate({ identifier: "UpdateEnterpriseConnectionRequest" });
   }
 }
-function __c185(j: number): any {
+function __c190(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15446,8 +15756,8 @@ function __c185(j: number): any {
           support_email: S.optional(S.NullOr(S.String)),
           clerk_js_version: S.optional(S.NullOr(S.String)),
           development_origin: S.optional(S.NullOr(S.String)),
-          allowed_origins: S.optional(S.NullOr(__S(9600, __c300, 0))),
-          allowed_subdomains: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          allowed_origins: S.optional(S.NullOr(__S(9792, __c306, 0))),
+          allowed_subdomains: S.optional(S.NullOr(__S(9792, __c306, 0))),
           subdomain_allowlist_enabled: S.optional(S.NullOr(S.Boolean)),
           cookieless_dev: S.optional(S.NullOr(S.Boolean)),
           url_based_session_syncing: S.optional(S.NullOr(S.Boolean)),
@@ -15456,24 +15766,24 @@ function __c185(j: number): any {
       ).annotate({ identifier: "UpdateInstanceRequest" });
   }
 }
-function __c186(j: number): any {
+function __c191(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          blocked_country_codes: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          blocked_country_codes: S.optional(S.NullOr(__S(9792, __c306, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/instance/communication", code: 200 })),
       ).annotate({ identifier: "UpdateInstanceCommunicationRequest" });
   }
 }
-function __c187(j: number): any {
+function __c192(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           dynamic_oauth_client_registration: S.optional(S.NullOr(S.Boolean)),
-          dynamic_client_allowed_scopes: S.optional(S.NullOr(__S(9600, __c300, 0))),
-          default_scopes: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          dynamic_client_allowed_scopes: S.optional(S.NullOr(__S(9792, __c306, 0))),
+          default_scopes: S.optional(S.NullOr(__S(9792, __c306, 0))),
           oauth_jwt_access_tokens: S.optional(S.NullOr(S.Boolean)),
           aud_claim_enabled: S.optional(S.NullOr(S.Boolean)),
           aud_claim_refresh_backfill_enabled: S.optional(S.NullOr(S.Boolean)),
@@ -15494,7 +15804,7 @@ function __c187(j: number): any {
       ).annotate({ identifier: "UpdateInstanceOAuthApplicationSettingsRequest" });
   }
 }
-function __c188(j: number): any {
+function __c193(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15504,14 +15814,14 @@ function __c188(j: number): any {
           admin_delete_enabled: S.optional(S.NullOr(S.Boolean)),
           domains_enabled: S.optional(S.NullOr(S.Boolean)),
           slug_disabled: S.optional(S.NullOr(S.Boolean)),
-          domains_enrollment_modes: S.optional(__S(9600, __c300, 0)),
+          domains_enrollment_modes: S.optional(__S(9792, __c306, 0)),
           creator_role_id: S.optional(S.NullOr(S.String)),
           domains_default_role_id: S.optional(S.NullOr(S.String)),
         }).pipe(T.Http({ method: "PATCH", uri: "/instance/organization_settings", code: 200 })),
       ).annotate({ identifier: "UpdateInstanceOrganizationSettingsRequest" });
   }
 }
-function __c189(j: number): any {
+function __c194(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15521,84 +15831,7 @@ function __c189(j: number): any {
       ).annotate({ identifier: "UpdateInstanceProtectRequest" });
   }
 }
-function __c190(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          allowlist: S.optional(S.NullOr(S.Boolean)),
-          blocklist: S.optional(S.NullOr(S.Boolean)),
-          allowlist_blocklist_disabled_on_sign_in: S.optional(S.NullOr(S.Boolean)),
-          block_email_subaddresses: S.optional(S.NullOr(S.Boolean)),
-          block_disposable_email_domains: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/instance/restrictions", code: 200 })),
-      ).annotate({ identifier: "UpdateInstanceRestrictionsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          allowlist: S.Boolean,
-          blocklist: S.Boolean,
-          allowlist_blocklist_disabled_on_sign_in: S.Boolean,
-          block_email_subaddresses: S.Boolean,
-          block_disposable_email_domains: S.Boolean,
-        }),
-      ).annotate({ identifier: "InstanceRestrictions" });
-  }
-}
-function __c191(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          template_id: S.String.pipe(T.Label()),
-          name: S.String,
-          claims: S.Unknown,
-          lifetime: S.optional(S.NullOr(S.Number)),
-          allowed_clock_skew: S.optional(S.NullOr(S.Number)),
-          custom_signing_key: S.optional(S.Boolean),
-          signing_algorithm: S.optional(S.NullOr(S.String)),
-          signing_key: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-        }).pipe(T.Http({ method: "PATCH", uri: "/jwt_templates/{template_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateJWTTemplateRequest" });
-  }
-}
-function __c192(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          machine_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          default_token_ttl: S.optional(S.Number),
-        }).pipe(T.Http({ method: "PATCH", uri: "/machines/{machine_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateMachineRequest" });
-  }
-}
-function __c193(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          oauth_application_id: S.String.pipe(T.Label()),
-          name: S.optional(S.NullOr(S.String)),
-          redirect_uris: S.optional(S.NullOr(__S(9600, __c300, 0))),
-          callback_url: S.optional(S.NullOr(S.String)),
-          scopes: S.optional(S.NullOr(S.String)),
-          consent_screen_enabled: S.optional(S.NullOr(S.Boolean)),
-          pkce_required: S.optional(S.NullOr(S.Boolean)),
-          audience_uri: S.optional(S.NullOr(S.String)),
-          token_exchange_enabled: S.optional(S.Boolean),
-          adopt_audience_resource: S.optional(S.Boolean),
-          device_authorization_grant_enabled: S.optional(S.NullOr(S.Boolean)),
-          public: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/oauth_applications/{oauth_application_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateOAuthApplicationRequest" });
-  }
-}
-function __c194(j: number): any {
+function __c195(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15617,13 +15850,13 @@ function __c194(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          previous_plan: __S(6242, __c195, 2),
+          previous_plan: __S(6274, __c196, 2),
           previous_price: __S(5856, __c183, 0),
           effective_at: S.Number,
           effective_mode: S.String,
           next_billing_date: S.optional(S.NullOr(S.Number)),
           charged_immediately: S.Boolean,
-          immediate_charge: S.optional(S.NullOr(__S(10080, __c315, 0))),
+          immediate_charge: S.optional(S.NullOr(__S(10272, __c321, 0))),
           previous_subscription_item_status: S.String,
           previous_subscription_item_id: S.String,
         }),
@@ -15632,13 +15865,13 @@ function __c194(j: number): any {
       return S.suspend(() =>
         S.Struct({
           object: S.String,
-          subscription_item: __S(6245, __c195, 5),
-          transition: __S(6209, __c194, 1),
+          subscription_item: __S(6277, __c196, 5),
+          transition: __S(6241, __c195, 1),
         }),
       ).annotate({ identifier: "CommercePriceTransitionResponse" });
   }
 }
-function __c195(j: number): any {
+function __c196(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15652,16 +15885,16 @@ function __c195(j: number): any {
         }),
       ).annotate({ identifier: "FeatureResponse2" });
     case 1:
-      return S.Array(__S(6240, __c195, 0));
+      return S.Array(__S(6272, __c196, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           id: S.String,
           name: S.String,
-          fee: S.NullOr(__S(10080, __c315, 0)),
-          annual_monthly_fee: S.NullOr(__S(10080, __c315, 0)),
-          annual_fee: S.NullOr(__S(10080, __c315, 0)),
+          fee: S.NullOr(__S(10272, __c321, 0)),
+          annual_monthly_fee: S.NullOr(__S(10272, __c321, 0)),
+          annual_fee: S.NullOr(__S(10272, __c321, 0)),
           amount: S.Number,
           amount_formatted: S.String,
           annual_monthly_amount: S.Number,
@@ -15676,13 +15909,13 @@ function __c195(j: number): any {
           is_recurring: S.Boolean,
           publicly_visible: S.Boolean,
           has_base_fee: S.Boolean,
-          payer_type: __S(9600, __c300, 0),
+          payer_type: __S(9792, __c306, 0),
           for_payer_type: S.String,
           slug: S.String,
           avatar_url: S.String,
           period: S.optional(S.String),
           interval: S.optional(S.Number),
-          features: __S(6241, __c195, 1),
+          features: __S(6273, __c196, 1),
           free_trial_enabled: S.optional(S.Boolean),
           free_trial_days: S.optional(S.NullOr(S.Number)),
         }),
@@ -15722,7 +15955,7 @@ function __c195(j: number): any {
           organization_id: S.optional(S.String),
           organization_name: S.optional(S.String),
           image_url: S.String,
-          credits_balance: S.optional(__S(10080, __c315, 0)),
+          credits_balance: S.optional(__S(10272, __c321, 0)),
           created_at: S.Number,
           updated_at: S.Number,
         }),
@@ -15737,16 +15970,16 @@ function __c195(j: number): any {
           credit: S.optional(S.NullOr(__S(3456, __c108, 0))),
           plan_id: S.String,
           price_id: S.optional(S.String),
-          plan: S.NullOr(__S(6242, __c195, 2)),
+          plan: S.NullOr(__S(6274, __c196, 2)),
           plan_period: S.String,
           payment_source_id: S.String,
-          payment_source: S.optional(S.NullOr(__S(6243, __c195, 3))),
-          lifetime_paid: S.optional(S.NullOr(__S(10080, __c315, 0))),
-          amount: S.optional(S.NullOr(__S(10080, __c315, 0))),
+          payment_source: S.optional(S.NullOr(__S(6275, __c196, 3))),
+          lifetime_paid: S.optional(S.NullOr(__S(10272, __c321, 0))),
+          amount: S.optional(S.NullOr(__S(10272, __c321, 0))),
           next_invoice: S.optional(S.NullOr(__S(3457, __c108, 1))),
           next_payment: S.optional(S.NullOr(__S(3457, __c108, 1))),
           payer_id: S.String,
-          payer: S.optional(S.NullOr(__S(6244, __c195, 4))),
+          payer: S.optional(S.NullOr(__S(6276, __c196, 4))),
           is_free_trial: S.Boolean,
           period_start: S.optional(S.NullOr(S.Number)),
           period_end: S.optional(S.NullOr(S.Number)),
@@ -15760,7 +15993,84 @@ function __c195(j: number): any {
       ).annotate({ identifier: "CommerceSubscriptionItem2" });
   }
 }
-function __c196(j: number): any {
+function __c197(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          allowlist: S.optional(S.NullOr(S.Boolean)),
+          blocklist: S.optional(S.NullOr(S.Boolean)),
+          allowlist_blocklist_disabled_on_sign_in: S.optional(S.NullOr(S.Boolean)),
+          block_email_subaddresses: S.optional(S.NullOr(S.Boolean)),
+          block_disposable_email_domains: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/instance/restrictions", code: 200 })),
+      ).annotate({ identifier: "UpdateInstanceRestrictionsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          allowlist: S.Boolean,
+          blocklist: S.Boolean,
+          allowlist_blocklist_disabled_on_sign_in: S.Boolean,
+          block_email_subaddresses: S.Boolean,
+          block_disposable_email_domains: S.Boolean,
+        }),
+      ).annotate({ identifier: "InstanceRestrictions" });
+  }
+}
+function __c198(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          template_id: S.String.pipe(T.Label()),
+          name: S.String,
+          claims: S.Unknown,
+          lifetime: S.optional(S.NullOr(S.Number)),
+          allowed_clock_skew: S.optional(S.NullOr(S.Number)),
+          custom_signing_key: S.optional(S.Boolean),
+          signing_algorithm: S.optional(S.NullOr(S.String)),
+          signing_key: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+        }).pipe(T.Http({ method: "PATCH", uri: "/jwt_templates/{template_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateJWTTemplateRequest" });
+  }
+}
+function __c199(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          machine_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          default_token_ttl: S.optional(S.Number),
+        }).pipe(T.Http({ method: "PATCH", uri: "/machines/{machine_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateMachineRequest" });
+  }
+}
+function __c200(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          oauth_application_id: S.String.pipe(T.Label()),
+          name: S.optional(S.NullOr(S.String)),
+          redirect_uris: S.optional(S.NullOr(__S(9792, __c306, 0))),
+          callback_url: S.optional(S.NullOr(S.String)),
+          scopes: S.optional(S.NullOr(S.String)),
+          consent_screen_enabled: S.optional(S.NullOr(S.Boolean)),
+          pkce_required: S.optional(S.NullOr(S.Boolean)),
+          audience_uri: S.optional(S.NullOr(S.String)),
+          token_exchange_enabled: S.optional(S.Boolean),
+          adopt_audience_resource: S.optional(S.Boolean),
+          device_authorization_grant_enabled: S.optional(S.NullOr(S.Boolean)),
+          public: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/oauth_applications/{oauth_application_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateOAuthApplicationRequest" });
+  }
+}
+function __c201(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15774,12 +16084,12 @@ function __c196(j: number): any {
           self_serve_directory_sync_enabled: S.optional(S.NullOr(S.Boolean)),
           created_at: S.optional(S.NullOr(S.String)),
           role_set_key: S.optional(S.NullOr(S.String)),
-          reassignment_mappings: S.optional(S.NullOr(__S(9632, __c301, 0))),
+          reassignment_mappings: S.optional(S.NullOr(__S(9824, __c307, 0))),
         }).pipe(T.Http({ method: "PATCH", uri: "/organizations/{organization_id}", code: 200 })),
       ).annotate({ identifier: "UpdateOrganizationRequest" });
   }
 }
-function __c197(j: number): any {
+function __c202(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15798,7 +16108,7 @@ function __c197(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationDomainRequest" });
   }
 }
-function __c198(j: number): any {
+function __c203(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15816,7 +16126,7 @@ function __c198(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationMembershipRequest" });
   }
 }
-function __c199(j: number): any {
+function __c204(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15835,7 +16145,7 @@ function __c199(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationMembershipMetadataRequest" });
   }
 }
-function __c200(j: number): any {
+function __c205(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15850,7 +16160,7 @@ function __c200(j: number): any {
       ).annotate({ identifier: "UpdateOrganizationPermissionRequest" });
   }
 }
-function __c201(j: number): any {
+function __c206(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15859,72 +16169,14 @@ function __c201(j: number): any {
           name: S.optional(S.NullOr(S.String)),
           key: S.optional(S.NullOr(S.String)),
           description: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          permissions: S.optional(S.NullOr(__S(9792, __c306, 0))),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/organization_roles/{organization_role_id}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateOrganizationRoleRequest" });
   }
 }
-function __c202(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          phone_number_id: S.String.pipe(T.Label()),
-          verified: S.optional(S.NullOr(S.Boolean)),
-          primary: S.optional(S.NullOr(S.Boolean)),
-          reserved_for_second_factor: S.optional(S.NullOr(S.Boolean)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/phone_numbers/{phone_number_id}", code: 200 })),
-      ).annotate({ identifier: "UpdatePhoneNumberRequest" });
-  }
-}
-function __c203(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          role_set_key_or_id: S.String.pipe(T.Label()),
-          name: S.optional(S.NullOr(S.String)),
-          key: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.NullOr(S.String)),
-          type: S.optional(S.NullOr(S.String)),
-          default_role_key: S.optional(S.NullOr(S.String)),
-          creator_role_key: S.optional(S.NullOr(S.String)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/role_sets/{role_set_key_or_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateRoleSetRequest" });
-  }
-}
-function __c204(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          scim_directory_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
-          paused: S.optional(S.Boolean),
-          provider: S.optional(S.String),
-          attribute_mapping: S.optional(__S(5728, __c179, 0)),
-          group_role_mapping_enabled: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({ method: "PATCH", uri: "/scim_directories/{scim_directory_id}", code: 200 }),
-        ),
-      ).annotate({ identifier: "UpdateSCIMDirectoryRequest" });
-  }
-}
-function __c205(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          session_id: S.String.pipe(T.Label()),
-          expire_at: S.String,
-        }).pipe(T.Http({ method: "PATCH", uri: "/sessions/{session_id}", code: 200 })),
-      ).annotate({ identifier: "UpdateSessionRequest" });
-  }
-}
-function __c206(j: number): any {
+function __c207(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15934,7 +16186,7 @@ function __c206(j: number): any {
       ).annotate({ identifier: "CreateBlocklistIdentifierRequest" });
   }
 }
-function __c207(j: number): any {
+function __c208(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15950,7 +16202,66 @@ function __c207(j: number): any {
       ).annotate({ identifier: "BlocklistIdentifier" });
   }
 }
-function __c208(j: number): any {
+function __c209(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          phone_number_id: S.String.pipe(T.Label()),
+          verified: S.optional(S.NullOr(S.Boolean)),
+          primary: S.optional(S.NullOr(S.Boolean)),
+          reserved_for_second_factor: S.optional(S.NullOr(S.Boolean)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/phone_numbers/{phone_number_id}", code: 200 })),
+      ).annotate({ identifier: "UpdatePhoneNumberRequest" });
+  }
+}
+function __c210(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          role_set_key_or_id: S.String.pipe(T.Label()),
+          name: S.optional(S.NullOr(S.String)),
+          key: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.NullOr(S.String)),
+          type: S.optional(S.NullOr(S.String)),
+          default_role_key: S.optional(S.NullOr(S.String)),
+          creator_role_key: S.optional(S.NullOr(S.String)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/role_sets/{role_set_key_or_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateRoleSetRequest" });
+  }
+}
+function __c211(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          scim_directory_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String),
+          enabled: S.optional(S.Boolean),
+          paused: S.optional(S.Boolean),
+          provider: S.optional(S.String),
+          attribute_mapping: S.optional(__S(5952, __c186, 0)),
+          group_role_mapping_enabled: S.optional(S.Boolean),
+          custom_attributes: S.optional(__S(7681, __c240, 1)),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/scim_directories/{scim_directory_id}", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateSCIMDirectoryRequest" });
+  }
+}
+function __c212(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          session_id: S.String.pipe(T.Label()),
+          expire_at: S.String,
+        }).pipe(T.Http({ method: "PATCH", uri: "/sessions/{session_id}", code: 200 })),
+      ).annotate({ identifier: "UpdateSessionRequest" });
+  }
+}
+function __c213(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15962,7 +16273,7 @@ function __c208(j: number): any {
       ).annotate({ identifier: "UpdateSignUpRequest" });
   }
 }
-function __c209(j: number): any {
+function __c214(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -15987,7 +16298,7 @@ function __c209(j: number): any {
           reset_device_trust: S.optional(S.NullOr(S.Boolean)),
           reset_client_trust: S.optional(S.NullOr(S.Boolean)),
           totp_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          backup_codes: S.optional(__S(9600, __c300, 0)),
+          backup_codes: S.optional(__S(9792, __c306, 0)),
           delete_self_enabled: S.optional(S.NullOr(S.Boolean)),
           create_organization_enabled: S.optional(S.NullOr(S.Boolean)),
           legal_accepted_at: S.optional(S.NullOr(S.String)),
@@ -16000,7 +16311,7 @@ function __c209(j: number): any {
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c210(j: number): any {
+function __c215(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16013,7 +16324,7 @@ function __c210(j: number): any {
       ).annotate({ identifier: "UpdateUserMetadataRequest" });
   }
 }
-function __c211(j: number): any {
+function __c216(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16032,7 +16343,7 @@ function __c211(j: number): any {
       ).annotate({ identifier: "UploadOAuthApplicationLogoRequest" });
   }
 }
-function __c212(j: number): any {
+function __c217(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16077,7 +16388,7 @@ function __c212(j: number): any {
       ).annotate({ identifier: "UploadOrganizationLogoResponse" });
   }
 }
-function __c213(j: number): any {
+function __c218(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16092,7 +16403,60 @@ function __c213(j: number): any {
       ).annotate({ identifier: "UsersGetOrganizationInvitationsRequest" });
   }
 }
-function __c214(j: number): any {
+function __c219(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          email_address: S.String,
+          public_metadata: S.optional(S.NullOr(__S(0, __c0, 0))),
+          redirect_url: S.optional(S.NullOr(S.String)),
+          notify: S.optional(S.NullOr(S.Boolean)),
+          ignore_existing: S.optional(S.NullOr(S.Boolean)),
+          expires_in_days: S.optional(S.NullOr(S.Number)),
+          template_slug: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateBulkInvitationsRequestBodyItem" });
+    case 1:
+      return S.Array(__S(7008, __c219, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          body: S.optional(__S(7009, __c219, 1).pipe(T.HttpBody())),
+        }).pipe(T.Http({ method: "POST", uri: "/invitations/bulk", code: 200 })),
+      ).annotate({ identifier: "CreateBulkInvitationsRequest" });
+  }
+}
+function __c220(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(7072, __c221, 0));
+    case 1:
+      return S.suspend(() => __S(7040, __c220, 0).pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateBulkInvitationsResponse",
+      });
+  }
+}
+function __c221(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          email_address: S.String,
+          public_metadata: __S(0, __c0, 0),
+          revoked: S.optional(S.Boolean),
+          status: S.String,
+          url: S.optional(S.String),
+          expires_at: S.optional(S.NullOr(S.Number)),
+          created_at: S.Number,
+          updated_at: S.Number,
+        }),
+      ).annotate({ identifier: "Invitation" });
+  }
+}
+function __c222(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16106,7 +16470,7 @@ function __c214(j: number): any {
       ).annotate({ identifier: "UsersGetOrganizationMembershipsRequest" });
   }
 }
-function __c215(j: number): any {
+function __c223(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16116,7 +16480,7 @@ function __c215(j: number): any {
       ).annotate({ identifier: "VerifyApiKeyRequest" });
   }
 }
-function __c216(j: number): any {
+function __c224(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16126,7 +16490,7 @@ function __c216(j: number): any {
       ).annotate({ identifier: "VerifyClientRequest" });
   }
 }
-function __c217(j: number): any {
+function __c225(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16150,60 +16514,7 @@ function __c217(j: number): any {
       ).annotate({ identifier: "ProxyCheck" });
   }
 }
-function __c218(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          email_address: S.String,
-          public_metadata: S.optional(S.NullOr(__S(0, __c0, 0))),
-          redirect_url: S.optional(S.NullOr(S.String)),
-          notify: S.optional(S.NullOr(S.Boolean)),
-          ignore_existing: S.optional(S.NullOr(S.Boolean)),
-          expires_in_days: S.optional(S.NullOr(S.Number)),
-          template_slug: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CreateBulkInvitationsRequestBodyItem" });
-    case 1:
-      return S.Array(__S(6976, __c218, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          body: S.optional(__S(6977, __c218, 1).pipe(T.HttpBody())),
-        }).pipe(T.Http({ method: "POST", uri: "/invitations/bulk", code: 200 })),
-      ).annotate({ identifier: "CreateBulkInvitationsRequest" });
-  }
-}
-function __c219(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(7040, __c220, 0));
-    case 1:
-      return S.suspend(() => __S(7008, __c219, 0).pipe(T.RawResponseRoot())).annotate({
-        identifier: "CreateBulkInvitationsResponse",
-      });
-  }
-}
-function __c220(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          email_address: S.String,
-          public_metadata: __S(0, __c0, 0),
-          revoked: S.optional(S.Boolean),
-          status: S.String,
-          url: S.optional(S.String),
-          expires_at: S.optional(S.NullOr(S.Number)),
-          created_at: S.Number,
-          updated_at: S.Number,
-        }),
-      ).annotate({ identifier: "Invitation" });
-  }
-}
-function __c221(j: number): any {
+function __c226(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16213,7 +16524,7 @@ function __c221(j: number): any {
       ).annotate({ identifier: "VerifyM2MTokenRequest" });
   }
 }
-function __c222(j: number): any {
+function __c227(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16230,7 +16541,7 @@ function __c222(j: number): any {
       });
   }
 }
-function __c223(j: number): any {
+function __c228(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16247,7 +16558,7 @@ function __c223(j: number): any {
       ).annotate({ identifier: "VerifyOrganizationDomainOwnershipRequest" });
   }
 }
-function __c224(j: number): any {
+function __c229(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16265,7 +16576,7 @@ function __c224(j: number): any {
       ).annotate({ identifier: "VerifyPasswordResponse" });
   }
 }
-function __c225(j: number): any {
+function __c230(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16284,7 +16595,7 @@ function __c225(j: number): any {
       ).annotate({ identifier: "VerifyTOTPResponse" });
   }
 }
-function __c226(j: number): any {
+function __c231(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16294,26 +16605,26 @@ function __c226(j: number): any {
         }),
       ).annotate({ identifier: "CreateBulkWaitlistEntriesRequestBodyItem" });
     case 1:
-      return S.Array(__S(7232, __c226, 0));
+      return S.Array(__S(7392, __c231, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          body: S.optional(__S(7233, __c226, 1).pipe(T.HttpBody())),
+          body: S.optional(__S(7393, __c231, 1).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/waitlist_entries/bulk", code: 200 })),
       ).annotate({ identifier: "CreateBulkWaitlistEntriesRequest" });
     case 3:
-      return S.suspend(() => __S(7264, __c227, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(7424, __c232, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateBulkWaitlistEntriesResponse",
       });
   }
 }
-function __c227(j: number): any {
+function __c232(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(7296, __c228, 0));
+      return S.Array(__S(7456, __c233, 0));
   }
 }
-function __c228(j: number): any {
+function __c233(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16325,12 +16636,12 @@ function __c228(j: number): any {
           is_locked: S.optional(S.Boolean),
           created_at: S.Number,
           updated_at: S.Number,
-          invitation: S.optional(S.NullOr(__S(7040, __c220, 0))),
+          invitation: S.optional(S.NullOr(__S(7072, __c221, 0))),
         }),
       ).annotate({ identifier: "WaitlistEntry" });
   }
 }
-function __c229(j: number): any {
+function __c234(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16344,19 +16655,19 @@ function __c229(j: number): any {
         }),
       ).annotate({ identifier: "CreateDirectoryRequestGroupRoleMappingsItem" });
     case 1:
-      return S.Array(__S(7328, __c229, 0));
+      return S.Array(__S(7488, __c234, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          enterprise_connection_id: S.String,
+          enterprise_connection_id: S.optional(S.String),
           name: S.optional(S.String),
           provider: S.String,
-          group_role_mappings: S.optional(__S(7329, __c229, 1)),
+          group_role_mappings: S.optional(__S(7489, __c234, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/directories", code: 200 })),
       ).annotate({ identifier: "CreateDirectoryRequest" });
   }
 }
-function __c230(j: number): any {
+function __c235(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16370,7 +16681,7 @@ function __c230(j: number): any {
         }),
       ).annotate({ identifier: "DirectoryCustomAttributesItem" });
     case 1:
-      return S.Array(__S(7360, __c230, 0));
+      return S.Array(__S(7520, __c235, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16383,8 +16694,8 @@ function __c230(j: number): any {
           enabled: S.Boolean,
           paused: S.Boolean,
           group_role_mapping_enabled: S.Boolean,
-          attribute_mapping: __S(9632, __c301, 0),
-          custom_attributes: S.optional(__S(7361, __c230, 1)),
+          attribute_mapping: __S(9824, __c307, 0),
+          custom_attributes: S.optional(__S(7521, __c235, 1)),
           api_key: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           created_at: S.Number,
           updated_at: S.Number,
@@ -16392,7 +16703,7 @@ function __c230(j: number): any {
       ).annotate({ identifier: "Directory" });
   }
 }
-function __c231(j: number): any {
+function __c236(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16412,7 +16723,7 @@ function __c231(j: number): any {
       ).annotate({ identifier: "CreateDirectoryGroupRoleMappingRequest" });
   }
 }
-function __c232(j: number): any {
+function __c237(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16433,7 +16744,7 @@ function __c232(j: number): any {
       ).annotate({ identifier: "DirectoryGroupRoleMapping" });
   }
 }
-function __c233(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16447,7 +16758,7 @@ function __c233(j: number): any {
       ).annotate({ identifier: "CreateEmailAddressRequest" });
   }
 }
-function __c234(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16455,14 +16766,14 @@ function __c234(j: number): any {
           idp_entity_id: S.optional(S.NullOr(S.String)),
           idp_sso_url: S.optional(S.NullOr(S.String)),
           idp_certificate: S.optional(S.NullOr(S.String)),
-          idp_certificates: S.optional(__S(9600, __c300, 0)),
+          idp_certificates: S.optional(__S(9792, __c306, 0)),
           idp_metadata_url: S.optional(S.NullOr(S.String)),
           idp_metadata: S.optional(S.NullOr(S.String)),
-          attribute_mapping: S.optional(S.NullOr(__S(7552, __c236, 0))),
+          attribute_mapping: S.optional(S.NullOr(__S(7744, __c242, 0))),
           allow_subdomains: S.optional(S.NullOr(S.Boolean)),
           allow_idp_initiated: S.optional(S.NullOr(S.Boolean)),
           force_authn: S.optional(S.NullOr(S.Boolean)),
-          login_hint: S.optional(S.NullOr(__S(7520, __c235, 0))),
+          login_hint: S.optional(S.NullOr(__S(7712, __c241, 0))),
         }),
       ).annotate({ identifier: "CreateEnterpriseConnectionRequestSaml" });
     case 1:
@@ -16470,18 +16781,35 @@ function __c234(j: number): any {
         S.Struct({
           name: S.String,
           provider: S.String,
-          domains: __S(9600, __c300, 0),
+          domains: __S(9792, __c306, 0),
           organization_id: S.optional(S.NullOr(S.String)),
           allow_organization_account_linking: S.optional(S.NullOr(S.Boolean)),
           active: S.optional(S.NullOr(S.Boolean)),
-          saml: S.optional(S.NullOr(__S(7488, __c234, 0))),
-          oidc: S.optional(S.NullOr(__S(7553, __c236, 1))),
-          custom_attributes: S.optional(__S(7522, __c235, 2)),
+          saml: S.optional(S.NullOr(__S(7648, __c239, 0))),
+          oidc: S.optional(S.NullOr(__S(7745, __c242, 1))),
+          custom_attributes: S.optional(__S(7681, __c240, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/enterprise_connections", code: 200 })),
       ).annotate({ identifier: "CreateEnterpriseConnectionRequest" });
   }
 }
-function __c235(j: number): any {
+function __c240(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          key: S.String,
+          sso_path: S.optional(S.String),
+          scim_path: S.optional(S.String),
+          directory_path: S.optional(S.String),
+          multi_valued: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "CreateEnterpriseConnectionRequestCustomAttributesItem" });
+    case 1:
+      return S.Array(__S(7680, __c240, 0));
+  }
+}
+function __c241(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16493,27 +16821,14 @@ function __c235(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          key: S.String,
-          sso_path: S.optional(S.String),
-          scim_path: S.optional(S.String),
-          directory_path: S.optional(S.String),
-          multi_valued: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "CreateEnterpriseConnectionRequestCustomAttributesItem" });
-    case 2:
-      return S.Array(__S(7521, __c235, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
           certificate: S.String,
           issued_at: S.NullOr(S.Number),
           expires_at: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "EnterpriseConnectionSamlConnectionIdpCertificatesItem" });
-    case 4:
-      return S.Array(__S(7523, __c235, 3));
-    case 5:
+    case 2:
+      return S.Array(__S(7713, __c241, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -16523,7 +16838,7 @@ function __c235(j: number): any {
           idp_certificate: S.optional(S.NullOr(S.String)),
           idp_certificate_issued_at: S.optional(S.NullOr(S.Number)),
           idp_certificate_expires_at: S.optional(S.NullOr(S.Number)),
-          idp_certificates: S.optional(__S(7524, __c235, 4)),
+          idp_certificates: S.optional(__S(7714, __c241, 2)),
           idp_metadata_url: S.optional(S.NullOr(S.String)),
           acs_url: S.optional(S.NullOr(S.String)),
           sp_entity_id: S.optional(S.NullOr(S.String)),
@@ -16532,10 +16847,10 @@ function __c235(j: number): any {
           allow_idp_initiated: S.optional(S.Boolean),
           allow_subdomains: S.optional(S.Boolean),
           force_authn: S.optional(S.Boolean),
-          login_hint: S.optional(__S(7520, __c235, 0)),
+          login_hint: S.optional(__S(7712, __c241, 0)),
         }),
       ).annotate({ identifier: "EnterpriseConnectionSamlConnection" });
-    case 6:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
@@ -16553,7 +16868,7 @@ function __c235(j: number): any {
           redirect_uri: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "EnterpriseConnectionOauthConfig" });
-    case 7:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
@@ -16562,21 +16877,21 @@ function __c235(j: number): any {
           provider: S.String,
           logo_public_url: S.optional(S.NullOr(S.String)),
           active: S.Boolean,
-          domains: __S(9600, __c300, 0),
+          domains: __S(9792, __c306, 0),
           organization_id: S.optional(S.NullOr(S.String)),
           sync_user_attributes: S.optional(S.Boolean),
           disable_additional_identifications: S.optional(S.Boolean),
           allow_organization_account_linking: S.optional(S.Boolean),
-          custom_attributes: S.optional(__S(7522, __c235, 2)),
-          saml_connection: S.optional(S.NullOr(__S(7525, __c235, 5))),
-          oauth_config: S.optional(S.NullOr(__S(7526, __c235, 6))),
+          custom_attributes: S.optional(__S(7681, __c240, 1)),
+          saml_connection: S.optional(S.NullOr(__S(7715, __c241, 3))),
+          oauth_config: S.optional(S.NullOr(__S(7716, __c241, 4))),
           created_at: S.Number,
           updated_at: S.Number,
         }),
       ).annotate({ identifier: "EnterpriseConnection" });
   }
 }
-function __c236(j: number): any {
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16601,7 +16916,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "CreateEnterpriseConnectionRequestOidc" });
   }
 }
-function __c237(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16623,7 +16938,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "EnterpriseConnectionTestRunResponse" });
   }
 }
-function __c238(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16639,7 +16954,7 @@ function __c238(j: number): any {
       ).annotate({ identifier: "CreateInvitationRequest" });
   }
 }
-function __c239(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16655,7 +16970,7 @@ function __c239(j: number): any {
       ).annotate({ identifier: "CreateJWTTemplateRequest" });
   }
 }
-function __c240(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16674,7 +16989,7 @@ function __c240(j: number): any {
       ).annotate({ identifier: "JWTTemplate" });
   }
 }
-function __c241(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16692,7 +17007,7 @@ function __c241(j: number): any {
           id: S.String,
           subject: S.String,
           claims: S.optional(S.NullOr(S.Unknown)),
-          scopes: S.optional(__S(9600, __c300, 0)),
+          scopes: S.optional(__S(9792, __c306, 0)),
           token: S.String.pipe(T.SensitiveValue({})),
           revoked: S.Boolean,
           revocation_reason: S.NullOr(S.String),
@@ -16705,13 +17020,13 @@ function __c241(j: number): any {
       ).annotate({ identifier: "CreateM2MTokenResponse" });
   }
 }
-function __c242(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          scoped_machines: S.optional(__S(9600, __c300, 0)),
+          scoped_machines: S.optional(__S(9792, __c306, 0)),
           default_token_ttl: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/machines", code: 200 })),
       ).annotate({ identifier: "CreateMachineRequest" });
@@ -16725,13 +17040,13 @@ function __c242(j: number): any {
           created_at: S.Number,
           updated_at: S.Number,
           default_token_ttl: S.optional(S.Number),
-          scoped_machines: __S(7777, __c243, 1),
+          scoped_machines: __S(7969, __c249, 1),
           secret_key: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "CreateMachineResponse" });
   }
 }
-function __c243(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16746,10 +17061,10 @@ function __c243(j: number): any {
         }),
       ).annotate({ identifier: "MachineWithoutScopedMachines" });
     case 1:
-      return S.Array(__S(7776, __c243, 0));
+      return S.Array(__S(7968, __c249, 0));
   }
 }
-function __c244(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16769,14 +17084,14 @@ function __c244(j: number): any {
       ).annotate({ identifier: "MachineScope" });
   }
 }
-function __c245(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           client_id_metadata_document_url: S.optional(S.String),
-          redirect_uris: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          redirect_uris: S.optional(S.NullOr(__S(9792, __c306, 0))),
           callback_url: S.optional(S.NullOr(S.String)),
           scopes: S.optional(S.NullOr(S.String)),
           consent_screen_enabled: S.optional(S.NullOr(S.Boolean)),
@@ -16790,7 +17105,7 @@ function __c245(j: number): any {
       ).annotate({ identifier: "CreateOAuthApplicationRequest" });
   }
 }
-function __c246(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16804,7 +17119,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "OAuthApplicationClientIDMetadataDocumentDetails" });
   }
 }
-function __c247(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16818,7 +17133,7 @@ function __c247(j: number): any {
           client_image_url: S.NullOr(S.String),
           dynamically_registered: S.Boolean,
           client_id_metadata_document: S.Boolean,
-          client_id_metadata_document_details: S.NullOr(__S(7872, __c246, 0)),
+          client_id_metadata_document_details: S.NullOr(__S(8064, __c252, 0)),
           consent_screen_enabled: S.Boolean,
           pkce_required: S.Boolean,
           audience_uri: S.NullOr(S.String),
@@ -16826,7 +17141,7 @@ function __c247(j: number): any {
           device_authorization_grant_enabled: S.Boolean,
           public: S.Boolean,
           scopes: S.String,
-          redirect_uris: __S(9600, __c300, 0),
+          redirect_uris: __S(9792, __c306, 0),
           callback_url: S.String,
           authorize_url: S.String,
           token_fetch_url: S.String,
@@ -16840,7 +17155,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "CreateOAuthApplicationResponse" });
   }
 }
-function __c248(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16857,7 +17172,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "CreateOrganizationRequest" });
   }
 }
-function __c249(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16872,7 +17187,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "CreateOrganizationDomainRequest" });
   }
 }
-function __c250(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16886,7 +17201,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "OrganizationInvitationPublicOrganizationData" });
   }
 }
-function __c251(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16907,19 +17222,19 @@ function __c251(j: number): any {
           name: S.String,
           enrollment_mode: S.String,
           affiliation_email_address: S.NullOr(S.String),
-          affiliation_verification: S.NullOr(__S(8032, __c251, 0)),
-          ownership_verification: S.NullOr(__S(8032, __c251, 0)),
-          verification: S.NullOr(__S(8032, __c251, 0)),
+          affiliation_verification: S.NullOr(__S(8224, __c257, 0)),
+          ownership_verification: S.NullOr(__S(8224, __c257, 0)),
+          verification: S.NullOr(__S(8224, __c257, 0)),
           total_pending_invitations: S.Number,
           total_pending_suggestions: S.Number,
-          public_organization_data: S.optional(S.NullOr(__S(8000, __c250, 0))),
+          public_organization_data: S.optional(S.NullOr(__S(8192, __c256, 0))),
           created_at: S.Number,
           updated_at: S.Number,
         }),
       ).annotate({ identifier: "OrganizationDomain" });
   }
 }
-function __c252(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16943,7 +17258,7 @@ function __c252(j: number): any {
       ).annotate({ identifier: "CreateOrganizationInvitationRequest" });
   }
 }
-function __c253(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16958,7 +17273,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "OrganizationInvitationPublicUserData" });
   }
 }
-function __c254(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16970,7 +17285,7 @@ function __c254(j: number): any {
           role_name: S.String,
           organization_id: S.optional(S.String),
           inviter_id: S.NullOr(S.String),
-          public_inviter_data: S.NullOr(__S(8096, __c253, 0)),
+          public_inviter_data: S.NullOr(__S(8288, __c259, 0)),
           status: S.optional(S.String),
           public_metadata: __S(0, __c0, 0),
           private_metadata: S.optional(__S(0, __c0, 0)),
@@ -16982,7 +17297,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "OrganizationInvitation" });
   }
 }
-function __c255(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -16998,12 +17313,12 @@ function __c255(j: number): any {
         }),
       ).annotate({ identifier: "CreateOrganizationInvitationBulkRequestBodyItem" });
     case 1:
-      return S.Array(__S(8160, __c255, 0));
+      return S.Array(__S(8352, __c261, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           organization_id: S.String.pipe(T.Label()),
-          body: __S(8161, __c255, 1).pipe(T.HttpBody()),
+          body: __S(8353, __c261, 1).pipe(T.HttpBody()),
         }).pipe(
           T.Http({
             method: "POST",
@@ -17014,20 +17329,20 @@ function __c255(j: number): any {
       ).annotate({ identifier: "CreateOrganizationInvitationBulkRequest" });
   }
 }
-function __c256(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8128, __c254, 0));
+      return S.Array(__S(8320, __c260, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(8192, __c256, 0),
+          data: __S(8384, __c262, 0),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "OrganizationInvitations" });
   }
 }
-function __c257(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17047,7 +17362,7 @@ function __c257(j: number): any {
       ).annotate({ identifier: "CreateOrganizationMembershipRequest" });
   }
 }
-function __c258(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17059,7 +17374,7 @@ function __c258(j: number): any {
       ).annotate({ identifier: "CreateOrganizationPermissionRequest" });
   }
 }
-function __c259(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17067,13 +17382,13 @@ function __c259(j: number): any {
           name: S.String,
           key: S.String,
           description: S.optional(S.NullOr(S.String)),
-          permissions: S.optional(S.NullOr(__S(9600, __c300, 0))),
+          permissions: S.optional(S.NullOr(__S(9792, __c306, 0))),
           include_in_initial_role_set: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "POST", uri: "/organization_roles", code: 200 })),
       ).annotate({ identifier: "CreateOrganizationRoleRequest" });
   }
 }
-function __c260(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17087,7 +17402,7 @@ function __c260(j: number): any {
       ).annotate({ identifier: "CreatePhoneNumberRequest" });
   }
 }
-function __c261(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17097,7 +17412,7 @@ function __c261(j: number): any {
       ).annotate({ identifier: "CreateRedirectURLRequest" });
   }
 }
-function __c262(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17111,7 +17426,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "RedirectURL" });
   }
 }
-function __c263(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17122,12 +17437,12 @@ function __c263(j: number): any {
           default_role_key: S.String,
           creator_role_key: S.String,
           type: S.optional(S.String),
-          roles: __S(9600, __c300, 0),
+          roles: __S(9792, __c306, 0),
         }).pipe(T.Http({ method: "POST", uri: "/role_sets", code: 200 })),
       ).annotate({ identifier: "CreateRoleSetRequest" });
   }
 }
-function __c264(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17139,19 +17454,19 @@ function __c264(j: number): any {
         }),
       ).annotate({ identifier: "CreateSCIMDirectoryRequestGroupRoleMappingsItem" });
     case 1:
-      return S.Array(__S(8448, __c264, 0));
+      return S.Array(__S(8640, __c270, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           enterprise_connection_id: S.String,
           name: S.optional(S.String),
           provider: S.String,
-          group_role_mappings: S.optional(__S(8449, __c264, 1)),
+          group_role_mappings: S.optional(__S(8641, __c270, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/scim_directories", code: 200 })),
       ).annotate({ identifier: "CreateSCIMDirectoryRequest" });
   }
 }
-function __c265(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17170,7 +17485,7 @@ function __c265(j: number): any {
       ).annotate({ identifier: "CreateSCIMGroupRoleMappingRequest" });
   }
 }
-function __c266(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17191,7 +17506,7 @@ function __c266(j: number): any {
       ).annotate({ identifier: "SCIMGroupRoleMapping" });
   }
 }
-function __c267(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17202,7 +17517,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "CreateSessionRequest" });
   }
 }
-function __c268(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17220,7 +17535,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "SessionActivityResponse" });
   }
 }
-function __c269(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17229,7 +17544,7 @@ function __c269(j: number): any {
         }),
       ).annotate({ identifier: "SessionTask" });
     case 1:
-      return S.Array(__S(8608, __c269, 0));
+      return S.Array(__S(8800, __c275, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17241,17 +17556,17 @@ function __c269(j: number): any {
           status: S.String,
           last_active_organization_id: S.optional(S.NullOr(S.String)),
           last_active_at: S.Number,
-          latest_activity: S.optional(S.NullOr(__S(8576, __c268, 0))),
+          latest_activity: S.optional(S.NullOr(__S(8768, __c274, 0))),
           expire_at: S.Number,
           abandon_at: S.Number,
           updated_at: S.Number,
           created_at: S.Number,
-          tasks: S.optional(S.NullOr(__S(8609, __c269, 1))),
+          tasks: S.optional(S.NullOr(__S(8801, __c275, 1))),
         }),
       ).annotate({ identifier: "Session" });
   }
 }
-function __c270(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17262,7 +17577,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "CreateSessionTokenRequest" });
   }
 }
-function __c271(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17273,7 +17588,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "CreateSessionTokenResponse" });
   }
 }
-function __c272(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17291,7 +17606,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "CreateSessionTokenFromTemplateRequest" });
   }
 }
-function __c273(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17305,7 +17620,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "CreateSignInTokenRequest" });
   }
 }
-function __c274(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17322,7 +17637,7 @@ function __c274(j: number): any {
       ).annotate({ identifier: "SignInToken" });
   }
 }
-function __c275(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17332,7 +17647,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "CreateSSOBypassAllowlistUserRequest" });
   }
 }
-function __c276(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17351,14 +17666,14 @@ function __c276(j: number): any {
         S.Struct({
           object: S.String,
           user_id: S.String,
-          public_user_data: __S(8832, __c276, 0),
+          public_user_data: __S(9024, __c282, 0),
           created_at: S.Number,
           updated_at: S.Number,
         }),
       ).annotate({ identifier: "SSOBypassAllowlistUser" });
   }
 }
-function __c277(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17366,7 +17681,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "CreateSvixAppRequest" });
   }
 }
-function __c278(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17376,7 +17691,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "SvixURL" });
   }
 }
-function __c279(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17392,7 +17707,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "TestingToken" });
   }
 }
-function __c280(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17402,11 +17717,11 @@ function __c280(j: number): any {
           last_name: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
           timezone: S.optional(S.NullOr(S.String)),
-          email_address: S.optional(__S(9600, __c300, 0)),
-          email_address_identification_status: S.optional(__S(8992, __c281, 0)),
-          phone_number: S.optional(__S(9600, __c300, 0)),
-          phone_number_identification_status: S.optional(__S(8992, __c281, 0)),
-          web3_wallet: S.optional(__S(9600, __c300, 0)),
+          email_address: S.optional(__S(9792, __c306, 0)),
+          email_address_identification_status: S.optional(__S(9184, __c287, 0)),
+          phone_number: S.optional(__S(9792, __c306, 0)),
+          phone_number_identification_status: S.optional(__S(9184, __c287, 0)),
+          web3_wallet: S.optional(__S(9792, __c306, 0)),
           username: S.optional(S.NullOr(S.String)),
           password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           password_digest: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
@@ -17415,7 +17730,7 @@ function __c280(j: number): any {
           skip_password_requirement: S.optional(S.NullOr(S.Boolean)),
           skip_restriction_checks: S.optional(S.NullOr(S.Boolean)),
           totp_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          backup_codes: S.optional(__S(9600, __c300, 0)),
+          backup_codes: S.optional(__S(9792, __c306, 0)),
           public_metadata: S.optional(__S(0, __c0, 0)),
           private_metadata: S.optional(__S(0, __c0, 0)),
           unsafe_metadata: S.optional(__S(0, __c0, 0)),
@@ -17434,13 +17749,13 @@ function __c280(j: number): any {
       ).annotate({ identifier: "CreateUserRequest" });
   }
 }
-function __c281(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c282(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17451,7 +17766,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "CreateWaitlistEntryRequest" });
   }
 }
-function __c283(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17463,7 +17778,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "DeleteAllowlistIdentifierRequest" });
   }
 }
-function __c284(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17477,7 +17792,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "DeletedObject" });
   }
 }
-function __c285(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17489,7 +17804,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "AddDomainRequest" });
   }
 }
-function __c286(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17500,7 +17815,7 @@ function __c286(j: number): any {
         }),
       ).annotate({ identifier: "CNameTarget" });
     case 1:
-      return S.Array(__S(9152, __c286, 0));
+      return S.Array(__S(9344, __c292, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17512,7 +17827,7 @@ function __c286(j: number): any {
         }),
       ).annotate({ identifier: "DNSTarget" });
     case 3:
-      return S.Array(__S(9154, __c286, 2));
+      return S.Array(__S(9346, __c292, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -17524,13 +17839,13 @@ function __c286(j: number): any {
           accounts_portal_url: S.optional(S.NullOr(S.String)),
           proxy_url: S.optional(S.NullOr(S.String)),
           development_origin: S.String,
-          cname_targets: S.optional(S.NullOr(__S(9153, __c286, 1))),
-          dns_targets: S.optional(S.NullOr(__S(9155, __c286, 3))),
+          cname_targets: S.optional(S.NullOr(__S(9345, __c292, 1))),
+          dns_targets: S.optional(S.NullOr(__S(9347, __c292, 3))),
         }),
       ).annotate({ identifier: "Domain" });
   }
 }
-function __c287(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17548,7 +17863,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "DeleteApiKeyResponse" });
   }
 }
-function __c288(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17558,7 +17873,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "DeleteBackupCodeRequest" });
   }
 }
-function __c289(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17568,7 +17883,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "DeleteBackupCodeResponse" });
   }
 }
-function __c290(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17580,7 +17895,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "DeleteBlocklistIdentifierRequest" });
   }
 }
-function __c291(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17590,7 +17905,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "DeleteDirectoryRequest" });
   }
 }
-function __c292(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17607,7 +17922,7 @@ function __c292(j: number): any {
       ).annotate({ identifier: "DeleteDirectoryGroupRoleMappingRequest" });
   }
 }
-function __c293(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17619,7 +17934,7 @@ function __c293(j: number): any {
       ).annotate({ identifier: "DeleteDirectoryGroupRoleMappingResponse" });
   }
 }
-function __c294(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17629,7 +17944,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "DeleteDomainRequest" });
   }
 }
-function __c295(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17641,7 +17956,7 @@ function __c295(j: number): any {
       ).annotate({ identifier: "DeleteEmailAddressRequest" });
   }
 }
-function __c296(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17657,7 +17972,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "DeleteEnterpriseConnectionRequest" });
   }
 }
-function __c297(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17674,7 +17989,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "DeleteExternalAccountRequest" });
   }
 }
-function __c298(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17684,13 +17999,13 @@ function __c298(j: number): any {
       ).annotate({ identifier: "DeleteInvitationRequest" });
   }
 }
-function __c299(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           role_set_key_or_id: S.String.pipe(T.Label()),
-          role_keys: __S(9600, __c300, 0),
+          role_keys: __S(9792, __c306, 0),
           default_role_key: S.optional(S.String),
           creator_role_key: S.optional(S.String),
         }).pipe(
@@ -17699,19 +18014,19 @@ function __c299(j: number): any {
       ).annotate({ identifier: "AddRolesToRoleSetRequest" });
   }
 }
-function __c300(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c301(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c302(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17728,7 +18043,7 @@ function __c302(j: number): any {
         }),
       ).annotate({ identifier: "RoleSetItem" });
     case 1:
-      return S.Array(__S(9664, __c302, 0));
+      return S.Array(__S(9856, __c308, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17741,7 +18056,7 @@ function __c302(j: number): any {
           trigger_type: S.String,
           status: S.String,
           migrated_members: S.Number,
-          mappings: S.optional(S.NullOr(__S(9632, __c301, 0))),
+          mappings: S.optional(S.NullOr(__S(9824, __c307, 0))),
           started_at: S.optional(S.NullOr(S.Number)),
           completed_at: S.optional(S.NullOr(S.Number)),
           created_at: S.Number,
@@ -17756,18 +18071,18 @@ function __c302(j: number): any {
           name: S.String,
           key: S.String,
           description: S.NullOr(S.String),
-          roles: __S(9665, __c302, 1),
-          default_role: S.optional(S.NullOr(__S(9664, __c302, 0))),
-          creator_role: S.optional(S.NullOr(__S(9664, __c302, 0))),
+          roles: __S(9857, __c308, 1),
+          default_role: S.optional(S.NullOr(__S(9856, __c308, 0))),
+          creator_role: S.optional(S.NullOr(__S(9856, __c308, 0))),
           type: S.String,
-          role_set_migration: S.optional(S.NullOr(__S(9666, __c302, 2))),
+          role_set_migration: S.optional(S.NullOr(__S(9858, __c308, 2))),
           created_at: S.Number,
           updated_at: S.Number,
         }),
       ).annotate({ identifier: "RoleSet" });
   }
 }
-function __c303(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17777,7 +18092,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "DeleteJWTTemplateRequest" });
   }
 }
-function __c304(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17787,7 +18102,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "DeleteMachineRequest" });
   }
 }
-function __c305(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17813,7 +18128,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "DeleteMachineScopeResponse" });
   }
 }
-function __c306(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17829,7 +18144,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "DeleteOAuthApplicationRequest" });
   }
 }
-function __c307(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17839,7 +18154,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationRequest" });
   }
 }
-function __c308(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17856,7 +18171,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationDomainRequest" });
   }
 }
-function __c309(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17868,7 +18183,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationLogoRequest" });
   }
 }
-function __c310(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17885,7 +18200,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationMembershipRequest" });
   }
 }
-function __c311(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17897,7 +18212,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationPermissionRequest" });
   }
 }
-function __c312(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17913,7 +18228,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "DeleteOrganizationRoleRequest" });
   }
 }
-function __c313(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17934,7 +18249,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "AdjustOrganizationBillingCreditBalanceRequest" });
   }
 }
-function __c314(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17942,7 +18257,7 @@ function __c314(j: number): any {
           object: S.String,
           id: S.String,
           payer_id: S.String,
-          amount: __S(10080, __c315, 0),
+          amount: __S(10272, __c321, 0),
           source_type: S.String,
           source_id: S.String,
           note: S.optional(S.NullOr(S.String)),
@@ -17951,7 +18266,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "CommerceCreditLedgerResponse" });
   }
 }
-function __c315(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17964,7 +18279,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "CommerceMoneyResponse" });
   }
 }
-function __c316(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17974,7 +18289,7 @@ function __c316(j: number): any {
       ).annotate({ identifier: "DeletePhoneNumberRequest" });
   }
 }
-function __c317(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17984,7 +18299,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "DeleteRedirectURLRequest" });
   }
 }
-function __c318(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -17996,7 +18311,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "DeleteSCIMDirectoryRequest" });
   }
 }
-function __c319(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18013,7 +18328,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "DeleteSCIMGroupRoleMappingRequest" });
   }
 }
-function __c320(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18025,7 +18340,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "DeleteSSOBypassAllowlistUserRequest" });
   }
 }
-function __c321(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18033,13 +18348,13 @@ function __c321(j: number): any {
       ).annotate({ identifier: "DeleteSvixAppRequest" });
   }
 }
-function __c322(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteSvixAppResponse" });
   }
 }
-function __c323(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18049,7 +18364,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "DeleteTOTPRequest" });
   }
 }
-function __c324(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18059,7 +18374,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "DeleteUserRequest" });
   }
 }
-function __c325(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18076,7 +18391,7 @@ function __c325(j: number): any {
       ).annotate({ identifier: "DeleteUserPasskeyRequest" });
   }
 }
-function __c326(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18086,7 +18401,7 @@ function __c326(j: number): any {
       ).annotate({ identifier: "DeleteUserProfileImageRequest" });
   }
 }
-function __c327(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18101,7 +18416,7 @@ function __c327(j: number): any {
       ).annotate({ identifier: "AdjustUserBillingCreditBalanceRequest" });
   }
 }
-function __c328(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18118,7 +18433,7 @@ function __c328(j: number): any {
       ).annotate({ identifier: "DeleteUserWeb3WalletRequest" });
   }
 }
-function __c329(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18130,7 +18445,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "DeleteWaitlistEntryRequest" });
   }
 }
-function __c330(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18140,7 +18455,7 @@ function __c330(j: number): any {
       ).annotate({ identifier: "DisableMFARequest" });
   }
 }
-function __c331(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18157,7 +18472,7 @@ function __c331(j: number): any {
       ).annotate({ identifier: "ExtendBillingSubscriptionItemFreeTrialRequest" });
   }
 }
-function __c332(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18165,7 +18480,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "GenerateSvixAuthURLRequest" });
   }
 }
-function __c333(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18175,7 +18490,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "GetApiKeyRequest" });
   }
 }
-function __c334(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18187,7 +18502,7 @@ function __c334(j: number): any {
           name: S.String,
           description: S.optional(S.NullOr(S.String)),
           claims: S.NullOr(S.Unknown),
-          scopes: __S(9600, __c300, 0),
+          scopes: __S(9792, __c306, 0),
           revoked: S.Boolean,
           revocation_reason: S.NullOr(S.String),
           expired: S.Boolean,
@@ -18200,7 +18515,7 @@ function __c334(j: number): any {
       ).annotate({ identifier: "GetApiKeyResponse" });
   }
 }
-function __c335(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18214,17 +18529,17 @@ function __c335(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api_keys", code: 200 })),
       ).annotate({ identifier: "GetApiKeysRequest" });
     case 1:
-      return S.Array(__S(10688, __c334, 0));
+      return S.Array(__S(10880, __c340, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10721, __c335, 1),
+          data: __S(10913, __c341, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "GetApiKeysResponse" });
   }
 }
-function __c336(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18240,7 +18555,7 @@ function __c336(j: number): any {
       ).annotate({ identifier: "GetApiKeySecretResponse" });
   }
 }
-function __c337(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18256,13 +18571,13 @@ function __c337(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(10785, __c337, 1),
+          data: __S(10977, __c343, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "PaginatedBillingPriceResponse" });
   }
 }
-function __c338(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18272,15 +18587,15 @@ function __c338(j: number): any {
       ).annotate({ identifier: "GetBillingStatementRequest" });
   }
 }
-function __c339(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          grand_total: __S(10080, __c315, 0),
-          subtotal: __S(10080, __c315, 0),
-          base_fee: __S(10080, __c315, 0),
-          tax_total: __S(10080, __c315, 0),
+          grand_total: __S(10272, __c321, 0),
+          subtotal: __S(10272, __c321, 0),
+          base_fee: __S(10272, __c321, 0),
+          tax_total: __S(10272, __c321, 0),
         }),
       ).annotate({ identifier: "BillingStatementTotals" });
     case 1:
@@ -18288,11 +18603,11 @@ function __c339(j: number): any {
         S.Struct({
           object: S.String,
           timestamp: S.Number,
-          items: __S(10881, __c340, 1),
+          items: __S(11073, __c346, 1),
         }),
       ).annotate({ identifier: "BillingStatementGroupsItem" });
     case 2:
-      return S.Array(__S(10849, __c339, 1));
+      return S.Array(__S(11041, __c345, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -18302,13 +18617,13 @@ function __c339(j: number): any {
           timestamp: S.Number,
           payer: __S(3521, __c110, 1),
           status: S.String,
-          totals: __S(10848, __c339, 0),
-          groups: __S(10850, __c339, 2),
+          totals: __S(11040, __c345, 0),
+          groups: __S(11042, __c345, 2),
         }),
       ).annotate({ identifier: "BillingStatement" });
   }
 }
-function __c340(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18324,7 +18639,7 @@ function __c340(j: number): any {
           payer: __S(3521, __c110, 1),
           subscription_item_id: S.optional(S.String),
           subscription_item: S.optional(S.Unknown),
-          amount: __S(10080, __c315, 0),
+          amount: __S(10272, __c321, 0),
           totals: S.optional(S.NullOr(__S(3497, __c109, 9))),
           payment_method_id: S.String,
           payment_method: __S(3520, __c110, 0),
@@ -18339,7 +18654,7 @@ function __c340(j: number): any {
         }),
       ).annotate({ identifier: "BillingPaymentAttempt" });
     case 1:
-      return S.Array(__S(10880, __c340, 0));
+      return S.Array(__S(11072, __c346, 0));
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

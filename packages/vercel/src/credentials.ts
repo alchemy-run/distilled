@@ -11,6 +11,7 @@
  * fields rather than credential state, because a single token routinely spans
  * several teams.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -31,6 +32,19 @@ export class Credentials
     "VercelCredentials",
   ) {}
 
+/**
+ * The API root of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; `credentials` and `CredentialsFromEnv` set it
+ * to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "VercelApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const apiBaseUrlLayer = (apiBaseUrl: string) =>
+  Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl));
+
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   // `VERCEL_TOKEN` is what the Vercel CLI and the official SDK read.
   token: /*@__PURE__*/ EffectConfig.String("VERCEL_TOKEN"),
@@ -43,8 +57,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -58,7 +71,11 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
         apiBaseUrl,
       })),
     ),
-    (config) => Effect.succeed(config),
+    (config) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(config)),
+        apiBaseUrlLayer(config.apiBaseUrl),
+      ),
   ),
 );
 
@@ -66,11 +83,10 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
 export const credentials = (config: {
   readonly token: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
-}): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      token: config.token,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
+}): Layer.Layer<Credentials> => {
+  const apiBaseUrl = config.apiBaseUrl ?? DEFAULT_API_BASE_URL;
+  return Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed({ token: config.token, apiBaseUrl })),
+    apiBaseUrlLayer(apiBaseUrl),
   );
+};

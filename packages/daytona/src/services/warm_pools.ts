@@ -34,7 +34,12 @@ export class WarmPoolAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The warm pool does not exist (HTTP 404). */
 export class WarmPoolNotFound
@@ -45,7 +50,12 @@ export class WarmPoolNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** This Daytona deployment does not serve warm pools (HTTP 404 on /warm-pools). */
 export class WarmPoolsUnavailable
@@ -56,7 +66,12 @@ export class WarmPoolsUnavailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { matches: "^Cannot (GET|POST|PATCH|DELETE) /api/warm-pools" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateWarmPoolRequest {
   /** Use with JWT to specify the organization ID */

@@ -1,0 +1,35 @@
+{
+  "description": "Type VolumeBeingForked on volume deletion when the volume is currently being forked. Observed live 2026-12-18 on DELETE /v1/apps/{app_name}/volumes/{volume_id}: HTTP 412 {\"error\":\"failed_precondition: volume is being used for fork\"}.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#VolumeBeingForked",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 412,
+              "message": {
+                "includes": "failed_precondition: volume is being used for fork"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#VolumeDelete/errors/-",
+      "value": {
+        "target": "com.flyio.machines#VolumeBeingForked"
+      }
+    }
+  ]
+}

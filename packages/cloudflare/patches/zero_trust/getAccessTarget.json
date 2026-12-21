@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#AccessInfrastructureTargetsGet with distilled cloudflare/zero-trust getAccessInfrastructureTarget",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#GetAccessTarget/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#TargetNotFound"
+        },
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

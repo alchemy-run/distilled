@@ -1,0 +1,17 @@
+{
+  "description": "Align zero_trust#TunnelsWarpConnectorTokenGet with distilled cloudflare/zero-trust getTunnelWarpConnectorToken",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.mesh#GetNodeToken/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.mesh#TunnelNotFound"
+        },
+        {
+          "target": "com.cloudflare.mesh#Forbidden"
+        }
+      ]
+    }
+  ]
+}

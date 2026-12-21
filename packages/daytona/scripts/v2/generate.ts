@@ -18,6 +18,7 @@
  * mapping. Module files are named after the tag slug (`api_keys.ts`) while
  * the barrel exports them camelCased (`apiKeys.listOrgApiKeys`).
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -66,15 +67,11 @@ const spec: SdkSpec = {
   ],
 
   // Sensitive strings (API key tokens, access tokens, passwords, signed
-  // URLs): Redacted on the way out, `string | Redacted` accepted on the way
-  // in (the REST protocol unwraps).
+  // URLs) are `Redacted` both ways (the generator types them; the REST
+  // protocol unwraps them for the wire).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits && m.target === "smithy.api#String"
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // A code's error class (scripts/convert.ts) holds the error envelope's
   // members. Core always fills `message`; the envelope's other members and a
@@ -115,6 +112,7 @@ const spec: SdkSpec = {
     commonErrorType: "DaytonaOpError",
     serviceErrors: "DaytonaServiceErrors",
     protocol: "DaytonaProtocol",
+    noAuth: { protocol: "DaytonaPublicProtocol", contextType: "DaytonaPublicOpContext" },
     retry: "Retry.Retry",
     // Every toolbox operation (`server: "toolbox"`) takes an optional
     // `sandboxId` (`SandboxInput`, src/protocol.ts): the sandbox for that one

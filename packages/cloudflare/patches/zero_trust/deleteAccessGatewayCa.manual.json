@@ -1,0 +1,74 @@
+{
+  "description": "openapi.json leaves out DELETE /accounts/{account_id}/access/gateway_ca/{certificate_id}, which the SDK exported as deleteAccessGatewayCa before the OpenAPI move. Evidence: the official docs page frozen in specs/spec-mirror-cloudflare/specs/api/resources/zero_trust/subresources/access/subresources/gateway_ca/methods/delete/index.md. An unauthenticated call on 2026-12-13 answers 9106 on DELETE …/access/gateway_ca/{certificate_id}; a made-up route under the same prefix (GET …/access/no-such-route-xyz) answers 9106 too, so the probe cannot tell whether the route still exists. Not proven gone. Operation and shapes copied from the SDK's model before the move, so the export name and types stay the same.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessGatewayCa",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.cloudflare.zero_trust#DeleteAccessGatewayCaRequest"
+        },
+        "output": {
+          "target": "com.cloudflare.zero_trust#DeleteAccessGatewayCaResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "DELETE",
+            "uri": "/accounts/{account_id}/access/gateway_ca/{certificate_id}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Deletes an SSH Certificate Authority.",
+          "smithy.api#idempotent": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessGatewayCaRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "account_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "Identifier.",
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          },
+          "certificate_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "UUID.",
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteAccessGatewayCaResponse",
+      "value": {
+        "type": "structure",
+        "members": {
+          "id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#documentation": "UUID."
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#output": {},
+          "smithy.api#documentation": "Unwrapped `result` payload of the Cloudflare v4 response envelope."
+        }
+      }
+    }
+  ]
+}

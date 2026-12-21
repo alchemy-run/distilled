@@ -26,7 +26,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -73,22 +74,16 @@ export type AnthropicBetaCase1 =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "mcp-client-2026-11-21"
+  | "platform-efs-attestation-2026-11-05"
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type ArchiveDeploymentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveDeploymentRequest {
@@ -398,6 +393,14 @@ export interface BetaManagedAgentsBudgetLimit {
   /** Maximum list cost the session may accrue. List price is used regardless of any negotiated discount, so the cap fires at or before the actual charge. */
   max_list_cost: BetaMonetaryAmount;
 }
+/** The agent can keep working while its tool calls run. */
+export type BetaManagedAgentsSessionAsyncToolsEnabled = BetaManagedAgentsRedactedBlock;
+/** The agent waits for the results of its tool calls before resuming work. */
+export type BetaManagedAgentsSessionAsyncToolsDisabled = BetaManagedAgentsRedactedBlock;
+/** Whether the agent can keep working and respond to messages while its tool calls run. Open union: clients must tolerate unknown variants. */
+export type BetaManagedAgentsSessionAsyncTools =
+  | BetaManagedAgentsRedactedBlock
+  | BetaManagedAgentsRedactedBlock;
 /** A deployment is a configured instance of an agent -- it binds the agent to everything needed to run it autonomously: an environment, credentials, initial events, and an optional schedule. */
 export interface BetaManagedAgentsDeployment {
   type: string;
@@ -427,6 +430,8 @@ export interface BetaManagedAgentsDeployment {
   paused_reason: BetaManagedAgentsDeploymentPausedReason | null;
   /** Spend ceiling stamped onto each session created from this deployment. Absent when no budget is set. */
   budget?: BetaManagedAgentsBudgetLimit | null | undefined;
+  /** Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. */
+  async_tools: BetaManagedAgentsSessionAsyncTools;
   /** Time the deployment was created. */
   created_at: string;
   /** Time the deployment was last updated. */
@@ -501,7 +506,7 @@ export interface BetaManagedAgentsGitHubRepositoryResourceParams {
   /** Github URL of the repository */
   url: string;
   /** GitHub authorization token used to clone the repository. Required for private repositories; optional for public ones. */
-  authorization_token?: string | Redacted.Redacted<string> | undefined;
+  authorization_token?: Redacted.Redacted<string> | undefined;
   /** Mount path in the container. Defaults to `/workspace/<repo-name>`. */
   mount_path?: string | null | undefined;
   /** Branch or commit to check out. Defaults to the repository's default branch. */
@@ -536,6 +541,14 @@ export interface BetaManagedAgentsCronScheduleParams {
   /** Required. IANA timezone identifier (e.g., "America/Los_Angeles", "UTC"). Validated against the IANA timezone database. */
   timezone: string;
 }
+/** The agent can keep working while its tool calls run. */
+export type BetaManagedAgentsSessionAsyncToolsEnabledParams = BetaManagedAgentsRedactedBlock;
+/** The agent waits for the results of its tool calls before resuming work. */
+export type BetaManagedAgentsSessionAsyncToolsDisabledParams = BetaManagedAgentsRedactedBlock;
+/** Whether the agent can keep working and respond to messages while its tool calls run. */
+export type BetaManagedAgentsSessionAsyncToolsParams =
+  | BetaManagedAgentsRedactedBlock
+  | BetaManagedAgentsRedactedBlock;
 export interface CreateDeploymentRequest {
   /** The version of the Claude API you want to use. Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning). */
   anthropicVersion?: string | undefined;
@@ -563,6 +576,8 @@ export interface CreateDeploymentRequest {
   schedule?: BetaManagedAgentsCronScheduleParams | null | undefined;
   /** Enforced spend ceiling stamped onto each session created from this deployment, copied at session-creation time. Omit to leave sessions uncapped. The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way. */
   budget?: BetaManagedAgentsBudgetLimit | null | undefined;
+  /** Whether the agent can keep working and respond to messages while its tool calls run. Applies to each session created from this deployment. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Defaults to `{"type": "disabled"}`. */
+  async_tools?: BetaManagedAgentsSessionAsyncToolsParams | undefined;
 }
 /** This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header. */
 export type GetDeploymentRequestAnthropicBetaList = Array<AnthropicBeta>;
@@ -775,6 +790,8 @@ export interface UpdateDeploymentRequest {
   schedule?: BetaManagedAgentsCronScheduleParams | null | undefined;
   /** Spend ceiling for future sessions. Full replacement. Omit to preserve; send null to clear (sessions created afterwards are uncapped). The deployment agent's model must have a public list price, or the request is rejected; a multiagent roster is re-validated in full when each fire copies the cap, which fails closed the same way. */
   budget?: BetaManagedAgentsBudgetLimit | null | undefined;
+  /** Whether the agent in future sessions can keep working and respond to messages while its tool calls run. With `enabled`, the request gets a 400 if a model that the agent can use does not support async tools. Omit to preserve; cannot be null. Applies from the next run. */
+  async_tools?: BetaManagedAgentsSessionAsyncToolsParams | undefined;
 }
 export type ArchiveDeploymentError = AnthropicOpError;
 /** Archive Deployment */
@@ -950,7 +967,7 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -1012,6 +1029,7 @@ function __c2(j: number): any {
           status: S.String,
           paused_reason: S.NullOr(S.Unknown),
           budget: S.optional(S.NullOr(__S(22, __c2, 6))),
+          async_tools: S.Unknown,
           created_at: S.String,
           updated_at: S.String,
           archived_at: S.NullOr(S.String),
@@ -1037,6 +1055,7 @@ function __c3(j: number): any {
           metadata: S.optional(__S(19, __c2, 3)),
           schedule: S.optional(S.NullOr(__S(34, __c4, 2))),
           budget: S.optional(S.NullOr(__S(22, __c2, 6))),
+          async_tools: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/v1/deployments", code: 200 })),
       ).annotate({ identifier: "CreateDeploymentRequest" });
   }
@@ -1175,6 +1194,7 @@ function __c10(j: number): any {
           metadata: S.optional(S.NullOr(__S(80, __c10, 0))),
           schedule: S.optional(S.NullOr(__S(34, __c4, 2))),
           budget: S.optional(S.NullOr(__S(22, __c2, 6))),
+          async_tools: S.optional(S.Unknown),
         }).pipe(T.Http({ method: "POST", uri: "/v1/deployments/{deployment_id}", code: 200 })),
       ).annotate({ identifier: "UpdateDeploymentRequest" });
   }

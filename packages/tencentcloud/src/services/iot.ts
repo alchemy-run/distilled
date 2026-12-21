@@ -46,7 +46,7 @@ export interface AddDeviceRequest {
 export interface Device {
   ProductId?: string | undefined;
   DeviceName?: string | undefined;
-  DeviceSecret?: string | Redacted.Redacted<string> | undefined;
+  DeviceSecret?: Redacted.Redacted<string> | undefined;
   UpdateTime?: string | undefined;
   CreateTime?: string | undefined;
   DeviceInfo?: string | undefined;
@@ -117,7 +117,7 @@ export interface Product {
   DataTemplate?: DataTemplateList | undefined;
   DataProtocol?: string | undefined;
   Username?: string | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   CommProtocol?: string | undefined;
   Qps?: number | undefined;
   Region?: string | undefined;
@@ -202,7 +202,7 @@ export interface AddTopicResponse {
 }
 export interface AppAddUserRequest {
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -218,7 +218,7 @@ export interface AppAddUserResponse {
   RequestId?: string | undefined;
 }
 export interface AppDeleteDeviceRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   ProductId: string;
   DeviceName: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -228,7 +228,7 @@ export interface AppDeleteDeviceResponse {
   RequestId?: string | undefined;
 }
 export interface AppGetDeviceRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   ProductId: string;
   DeviceName: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -250,7 +250,7 @@ export interface AppGetDeviceResponse {
   RequestId?: string | undefined;
 }
 export interface AppGetDeviceDataRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   ProductId: string;
   DeviceName: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -261,7 +261,7 @@ export interface AppGetDeviceDataResponse {
   RequestId?: string | undefined;
 }
 export interface AppGetDevicesRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -280,7 +280,7 @@ export interface AppGetDevicesResponse {
   RequestId?: string | undefined;
 }
 export interface AppGetDeviceStatusesRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   DeviceIds: StringList;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -299,17 +299,17 @@ export interface AppGetDeviceStatusesResponse {
 }
 export interface AppGetTokenRequest {
   UserName: string;
-  Password: string | Redacted.Redacted<string>;
+  Password: Redacted.Redacted<string>;
   Expire?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
 export interface AppGetTokenResponse {
-  AccessToken?: string | Redacted.Redacted<string> | undefined;
+  AccessToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface AppGetUserRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -318,7 +318,7 @@ export interface AppGetUserResponse {
   RequestId?: string | undefined;
 }
 export interface AppIssueDeviceControlRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   ProductId: string;
   DeviceName: string;
   ControlData: string;
@@ -330,9 +330,9 @@ export interface AppIssueDeviceControlResponse {
   RequestId?: string | undefined;
 }
 export interface AppResetPasswordRequest {
-  AccessToken: string | Redacted.Redacted<string>;
-  OldPassword: string | Redacted.Redacted<string>;
-  NewPassword: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
+  OldPassword: Redacted.Redacted<string>;
+  NewPassword: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -340,7 +340,7 @@ export interface AppResetPasswordResponse {
   RequestId?: string | undefined;
 }
 export interface AppSecureAddDeviceRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   DeviceSignature: string;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -350,7 +350,7 @@ export interface AppSecureAddDeviceResponse {
   RequestId?: string | undefined;
 }
 export interface AppUpdateDeviceRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   ProductId: string;
   DeviceName: string;
   AliasName?: string | undefined;
@@ -362,7 +362,7 @@ export interface AppUpdateDeviceResponse {
   RequestId?: string | undefined;
 }
 export interface AppUpdateUserRequest {
-  AccessToken: string | Redacted.Redacted<string>;
+  AccessToken: Redacted.Redacted<string>;
   NickName?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -533,7 +533,7 @@ export interface GetDevicesRequest {
 export interface DeviceEntry {
   ProductId?: string | undefined;
   DeviceName?: string | undefined;
-  DeviceSecret?: string | Redacted.Redacted<string> | undefined;
+  DeviceSecret?: Redacted.Redacted<string> | undefined;
   CreateTime?: string | undefined;
 }
 export type DeviceEntryList = Array<DeviceEntry>;

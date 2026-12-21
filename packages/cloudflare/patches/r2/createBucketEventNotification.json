@@ -1,0 +1,31 @@
+{
+  "description": "Align r2#BucketsEventNotificationsUpdate with distilled cloudflare/r2 putBucketEventNotification",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.r2#CreateBucketEventNotification/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.r2#BucketNotFound"
+        },
+        {
+          "target": "com.cloudflare.r2#InvalidEventNotificationConfig"
+        },
+        {
+          "target": "com.cloudflare.r2#EventNotificationRuleConflict"
+        },
+        {
+          "target": "com.cloudflare.r2#QueueNotFound"
+        },
+        {
+          "target": "com.cloudflare.r2#InvalidRoute"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.r2#CreateBucketEventNotificationRequest/members/cfR2Jurisdiction",
+      "path": "/shapes/com.cloudflare.r2#CreateBucketEventNotificationRequest/members/jurisdiction"
+    }
+  ]
+}

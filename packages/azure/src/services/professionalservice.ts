@@ -222,7 +222,7 @@ export interface ProfessionalServiceResourceProperties {
   /** The billing period (ISO 8601 duration). Server-resolved from ProductCode. */
   billingPeriod?: string | undefined;
   /** The risk property bag header (JSON format). Write-only -- not returned in GET responses. */
-  riskPropertyBagHeader?: string | Redacted.Redacted<string> | undefined;
+  riskPropertyBagHeader?: Redacted.Redacted<string> | undefined;
   /** The start date of the current term. Server-calculated. */
   termStartDate?: string | undefined;
   /** The end date of the current term. Server-calculated. */
@@ -236,7 +236,7 @@ export interface ProfessionalServiceResourceProperties {
   /** The storefront. */
   storefront?: string | undefined;
   /** The purchaser email. Server-derived from authenticated identity. Read-only. Customer data (PII): NEVER returned in `List` (`listByResourceGroup`, `listByAzureSubscription`), `PUT`, `PATCH`, or default point `GET` responses, so Azure Resource Graph and control-plane caches never receive or store PII. Returned exclusively on single-resource point `GET` when the caller explicitly passes `$expandCustomerData=true` (per `ARG002`). Present as an optional property on the shared resource model because `RPC-Get-V1-10` requires collection `GET` `value[]` to use the same resource schema as point `GET`. Callers requesting customer data must have appropriate authorization and handle the value per GDPR requirements. `@secret` is applied so SDK generators emit `format: password`, ensuring the value is redacted in logs, CLI output, and diagnostic traces. */
-  purchaserEmail?: string | Redacted.Redacted<string> | undefined;
+  purchaserEmail?: Redacted.Redacted<string> | undefined;
   /** The quote identifier associated with the purchase. */
   quoteId?: string | undefined;
   /** The private offer identifier. */
@@ -353,7 +353,7 @@ export interface ProfessionalServiceResourcePropertiesInput {
   /** The seat count. */
   quantity?: number | undefined;
   /** The risk property bag header (JSON format). Write-only -- not returned in GET responses. */
-  riskPropertyBagHeader?: string | Redacted.Redacted<string> | undefined;
+  riskPropertyBagHeader?: Redacted.Redacted<string> | undefined;
   /** Whether the Professional Service subscription will auto-renew upon term end. */
   autoRenew?: boolean | undefined;
   /** The storefront. */
@@ -414,7 +414,7 @@ export interface ProfessionalServiceResourceUpdateProperties {
   /** The seat count. */
   quantity?: number | undefined;
   /** The risk property bag header (JSON format). Write-only -- not returned in GET responses. */
-  riskPropertyBagHeader?: string | Redacted.Redacted<string> | undefined;
+  riskPropertyBagHeader?: Redacted.Redacted<string> | undefined;
   /** Whether the Professional Service subscription will auto-renew upon term end. */
   autoRenew?: boolean | undefined;
   /** The storefront. */
@@ -547,7 +547,7 @@ export interface ProfessionalServicePurchaseValidationPropertiesInput {
   /** The seat count. */
   quantity?: number | undefined;
   /** The risk property bag header (JSON format). Write-only -- not returned in GET responses. */
-  riskPropertyBagHeader?: string | Redacted.Redacted<string> | undefined;
+  riskPropertyBagHeader?: Redacted.Redacted<string> | undefined;
   /** Whether the Professional Service subscription will auto-renew upon term end. */
   autoRenew?: boolean | undefined;
   /** The storefront. */

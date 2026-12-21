@@ -133,7 +133,7 @@ export interface ArtifactSourcePropertiesInput {
   /** The artifact source's branch reference. */
   branchRef?: string | undefined;
   /** The security token to authenticate to the artifact source. */
-  securityToken?: string | Redacted.Redacted<string> | undefined;
+  securityToken?: Redacted.Redacted<string> | undefined;
   /** Indicates if the artifact source is enabled (values: Enabled, Disabled). */
   status?: EnableStatus | (string & {}) | undefined;
 }
@@ -189,7 +189,7 @@ export interface ArtifactSourceProperties {
   /** The artifact source's branch reference. */
   branchRef?: string | undefined;
   /** The security token to authenticate to the artifact source. */
-  securityToken?: string | Redacted.Redacted<string> | undefined;
+  securityToken?: Redacted.Redacted<string> | undefined;
   /** Indicates if the artifact source is enabled (values: Enabled, Disabled). */
   status?: EnableStatus | undefined;
   /** The artifact source's creation date. */
@@ -597,7 +597,7 @@ export interface LabVirtualMachineCreationParameterPropertiesInput {
   /** The user name of the virtual machine. */
   userName?: string | undefined;
   /** The password of the virtual machine administrator. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The SSH key of the virtual machine administrator. */
   sshKey?: string | undefined;
   /** Indicates whether this virtual machine uses an SSH key for authentication. */
@@ -1425,7 +1425,7 @@ export interface LabVirtualMachineCreationParameterProperties {
   /** The user name of the virtual machine. */
   userName?: string | undefined;
   /** The password of the virtual machine administrator. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The SSH key of the virtual machine administrator. */
   sshKey?: string | undefined;
   /** Indicates whether this virtual machine uses an SSH key for authentication. */
@@ -2270,7 +2270,7 @@ export interface GetSecretRequest {
 /** Properties of a secret. */
 export interface SecretProperties {
   /** The value of the secret for secret creation. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The provisioning status of the resource. */
   provisioningState?: string | undefined;
   /** The unique immutable identifier of a resource (Guid). */
@@ -2639,7 +2639,7 @@ export interface LabVirtualMachineProperties {
   /** The user name of the virtual machine. */
   userName?: string | undefined;
   /** The password of the virtual machine administrator. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The SSH key of the virtual machine administrator. */
   sshKey?: string | undefined;
   /** Indicates whether this virtual machine uses an SSH key for authentication. */
@@ -4320,7 +4320,7 @@ export interface SchedulesCreateOrUpdateResponse {
 /** Properties of a secret. */
 export interface SecretPropertiesInput {
   /** The value of the secret for secret creation. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Resource tags. */
 export type SecretsCreateOrUpdateRequestTagsMap = { [key: string]: string | undefined };
@@ -5253,7 +5253,7 @@ export interface LabVirtualMachinePropertiesInput {
   /** The user name of the virtual machine. */
   userName?: string | undefined;
   /** The password of the virtual machine administrator. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The SSH key of the virtual machine administrator. */
   sshKey?: string | undefined;
   /** Indicates whether this virtual machine uses an SSH key for authentication. */

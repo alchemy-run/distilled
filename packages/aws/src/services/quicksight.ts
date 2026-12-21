@@ -344,7 +344,7 @@ export type AwsAccountId = string;
 export type TopicId = string;
 export type AnswerId = string;
 export type Arn = string;
-export type LimitedSensitiveString = string | redacted.Redacted<string>;
+export type LimitedSensitiveString = redacted.Redacted<string>;
 export type LimitedString = string;
 export interface Identifier {
   Identity: string;
@@ -408,7 +408,7 @@ export interface TopicIRComparisonMethod {
   Period?: TopicTimeGranularity | undefined;
   WindowSize?: number | undefined;
 }
-export type Expression = string | redacted.Redacted<string>;
+export type Expression = redacted.Redacted<string>;
 export type CalculatedFieldReferenceList = Identifier[];
 export type DisplayFormat =
   | "AUTO"
@@ -455,7 +455,7 @@ export interface TopicIRMetric {
   Function?: AggFunction | undefined;
   Operands?: Identifier[] | undefined;
   ComparisonMethod?: TopicIRComparisonMethod | undefined;
-  Expression?: string | redacted.Redacted<string> | undefined;
+  Expression?: redacted.Redacted<string> | undefined;
   CalculatedFieldReferences?: Identifier[] | undefined;
   DisplayFormat?: DisplayFormat | undefined;
   DisplayFormatOptions?: DisplayFormatOptions | undefined;
@@ -628,7 +628,7 @@ export interface TopicTemplate {
 export interface CreateTopicReviewedAnswer {
   AnswerId: string;
   DatasetArn: string;
-  Question: string | redacted.Redacted<string>;
+  Question: redacted.Redacted<string>;
   Mir?: TopicIR | undefined;
   PrimaryVisual?: TopicVisual | undefined;
   Template?: TopicTemplate | undefined;
@@ -998,7 +998,7 @@ export interface CreateAccountSubscriptionResponse {
   Status?: number | undefined;
   RequestId?: string | undefined;
 }
-export type ActionConnectorName = string | redacted.Redacted<string>;
+export type ActionConnectorName = redacted.Redacted<string>;
 export type ActionConnectorType =
   | "GENERIC_HTTP"
   | "SERVICENOW_NOW_PLATFORM"
@@ -1039,10 +1039,10 @@ export type ConnectionAuthType =
 export type Endpoint = string;
 export type AuthorizationCodeGrantCredentialsSource = "PLAIN_CREDENTIALS" | (string & {});
 export type ClientId = string;
-export type ClientSecret = string | redacted.Redacted<string>;
+export type ClientSecret = redacted.Redacted<string>;
 export interface AuthorizationCodeGrantDetails {
   ClientId: string;
-  ClientSecret: string | redacted.Redacted<string>;
+  ClientSecret: redacted.Redacted<string>;
   TokenEndpoint: string;
   AuthorizationEndpoint: string;
 }
@@ -1058,7 +1058,7 @@ export interface AuthorizationCodeGrantMetadata {
 export type ClientCredentialsSource = "PLAIN_CREDENTIALS" | (string & {});
 export interface ClientCredentialsGrantDetails {
   ClientId: string;
-  ClientSecret: string | redacted.Redacted<string>;
+  ClientSecret: redacted.Redacted<string>;
   TokenEndpoint: string;
 }
 export type ClientCredentialsDetails = {
@@ -1069,19 +1069,19 @@ export interface ClientCredentialsGrantMetadata {
   ClientCredentialsSource?: ClientCredentialsSource | undefined;
   ClientCredentialsDetails?: ClientCredentialsDetails | undefined;
 }
-export type ActionUserName = string | redacted.Redacted<string>;
-export type ActionPassword = string | redacted.Redacted<string>;
+export type ActionUserName = redacted.Redacted<string>;
+export type ActionPassword = redacted.Redacted<string>;
 export interface BasicAuthConnectionMetadata {
   BaseEndpoint: string;
-  Username: string | redacted.Redacted<string>;
-  Password: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
-export type APIKey = string | redacted.Redacted<string>;
-export type Email = string | redacted.Redacted<string>;
+export type APIKey = redacted.Redacted<string>;
+export type Email = redacted.Redacted<string>;
 export interface APIKeyConnectionMetadata {
   BaseEndpoint: string;
-  ApiKey: string | redacted.Redacted<string>;
-  Email?: string | redacted.Redacted<string> | undefined;
+  ApiKey: redacted.Redacted<string>;
+  Email?: redacted.Redacted<string> | undefined;
 }
 export interface NoneConnectionMetadata {
   BaseEndpoint: string;
@@ -1143,7 +1143,7 @@ export interface AuthConfig {
   AuthenticationType: ConnectionAuthType;
   AuthenticationMetadata: AuthenticationMetadata;
 }
-export type ActionConnectorDescription = string | redacted.Redacted<string>;
+export type ActionConnectorDescription = redacted.Redacted<string>;
 export type Principal = string;
 export type ActionList = string[];
 export interface ResourcePermission {
@@ -1154,10 +1154,10 @@ export type ResourcePermissionList = ResourcePermission[];
 export interface CreateActionConnectorRequest {
   AwsAccountId: string;
   ActionConnectorId: string;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   Type: ActionConnectorType;
   AuthenticationConfig: AuthConfig;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Permissions?: ResourcePermission[] | undefined;
   VpcConnectionArn?: string | undefined;
   Tags?: Tag[] | undefined;
@@ -1186,7 +1186,7 @@ export type AgentDescription = string;
 export type IconId = string;
 export type StarterPrompt = string;
 export type StarterPromptList = string[];
-export type WelcomeMessage = string | redacted.Redacted<string>;
+export type WelcomeMessage = redacted.Redacted<string>;
 export type AgentLifecycle = "PREVIEW" | "PUBLISHED" | (string & {});
 export type ModelProfileId = string;
 export type SubscriptionId = string;
@@ -1196,13 +1196,13 @@ export interface CustomPromptProfile {
   SubscriptionId: string;
   QbsAwsAccountId: string;
 }
-export type StyleDescription = string | redacted.Redacted<string>;
+export type StyleDescription = redacted.Redacted<string>;
 export interface CustomPromptInputParameters {
-  ResponseLength?: string | redacted.Redacted<string> | undefined;
-  OutputStyle?: string | redacted.Redacted<string> | undefined;
-  Identity?: string | redacted.Redacted<string> | undefined;
-  Tone?: string | redacted.Redacted<string> | undefined;
-  CustomInstructions?: string | redacted.Redacted<string> | undefined;
+  ResponseLength?: redacted.Redacted<string> | undefined;
+  OutputStyle?: redacted.Redacted<string> | undefined;
+  Identity?: redacted.Redacted<string> | undefined;
+  Tone?: redacted.Redacted<string> | undefined;
+  CustomInstructions?: redacted.Redacted<string> | undefined;
 }
 export type CustomPromptInput =
   | { ExistingPrompt: CustomPromptProfile; NewPrompt?: undefined }
@@ -1216,7 +1216,7 @@ export interface CreateAgentRequest {
   Description?: string | undefined;
   IconId?: string | undefined;
   StarterPrompts?: string[] | undefined;
-  WelcomeMessage?: string | redacted.Redacted<string> | undefined;
+  WelcomeMessage?: redacted.Redacted<string> | undefined;
   AgentLifecycle?: AgentLifecycle | undefined;
   CustomPromptInput?: CustomPromptInput | undefined;
 }
@@ -1231,11 +1231,11 @@ export interface CreateAgentResponse {
 }
 export type AnalysisName = string;
 export type NonEmptyString = string;
-export type SensitiveString = string | redacted.Redacted<string>;
-export type SensitiveStringList = (string | redacted.Redacted<string>)[];
+export type SensitiveString = redacted.Redacted<string>;
+export type SensitiveStringList = redacted.Redacted<string>[];
 export interface StringParameter {
   Name: string;
-  Values: (string | redacted.Redacted<string>)[];
+  Values: redacted.Redacted<string>[];
 }
 export type StringParameterList = StringParameter[];
 export type SensitiveLong = number;
@@ -1669,8 +1669,8 @@ export interface VisualSubtitleLabelOptions {
 }
 export type FieldId = string;
 export type HierarchyId = string;
-export type Prefix = string | redacted.Redacted<string>;
-export type Suffix = string | redacted.Redacted<string>;
+export type Prefix = redacted.Redacted<string>;
+export type Suffix = redacted.Redacted<string>;
 export type NumericSeparatorSymbol = "COMMA" | "DOT" | "SPACE" | (string & {});
 export type DigitGroupingStyle = "DEFAULT" | "LAKHS" | (string & {});
 export interface ThousandSeparatorOptions {
@@ -1690,13 +1690,13 @@ export type NegativeValueDisplayMode = "POSITIVE" | "NEGATIVE" | (string & {});
 export interface NegativeValueConfiguration {
   DisplayMode: NegativeValueDisplayMode;
 }
-export type NullString = string | redacted.Redacted<string>;
+export type NullString = redacted.Redacted<string>;
 export interface NullValueFormatConfiguration {
-  NullString: string | redacted.Redacted<string>;
+  NullString: redacted.Redacted<string>;
 }
 export interface NumberDisplayFormatConfiguration {
-  Prefix?: string | redacted.Redacted<string> | undefined;
-  Suffix?: string | redacted.Redacted<string> | undefined;
+  Prefix?: redacted.Redacted<string> | undefined;
+  Suffix?: redacted.Redacted<string> | undefined;
   SeparatorConfiguration?: NumericSeparatorConfiguration | undefined;
   DecimalPlacesConfiguration?: DecimalPlacesConfiguration | undefined;
   NumberScale?: NumberScale | undefined;
@@ -1705,8 +1705,8 @@ export interface NumberDisplayFormatConfiguration {
 }
 export type CurrencyCode = string;
 export interface CurrencyDisplayFormatConfiguration {
-  Prefix?: string | redacted.Redacted<string> | undefined;
-  Suffix?: string | redacted.Redacted<string> | undefined;
+  Prefix?: redacted.Redacted<string> | undefined;
+  Suffix?: redacted.Redacted<string> | undefined;
   SeparatorConfiguration?: NumericSeparatorConfiguration | undefined;
   Symbol?: string | undefined;
   DecimalPlacesConfiguration?: DecimalPlacesConfiguration | undefined;
@@ -1715,8 +1715,8 @@ export interface CurrencyDisplayFormatConfiguration {
   NullValueFormatConfiguration?: NullValueFormatConfiguration | undefined;
 }
 export interface PercentageDisplayFormatConfiguration {
-  Prefix?: string | redacted.Redacted<string> | undefined;
-  Suffix?: string | redacted.Redacted<string> | undefined;
+  Prefix?: redacted.Redacted<string> | undefined;
+  Suffix?: redacted.Redacted<string> | undefined;
   SeparatorConfiguration?: NumericSeparatorConfiguration | undefined;
   DecimalPlacesConfiguration?: DecimalPlacesConfiguration | undefined;
   NegativeValueConfiguration?: NegativeValueConfiguration | undefined;
@@ -1784,7 +1784,7 @@ export interface DateMeasureField {
 }
 export interface CalculatedMeasureField {
   FieldId: string;
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
 }
 export interface MeasureField {
   NumericalMeasureField?: NumericalMeasureField | undefined;
@@ -2080,7 +2080,7 @@ export interface TableConfiguration {
   Interactions?: VisualInteractionOptions | undefined;
 }
 export interface ConditionalFormattingSolidColor {
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
   Color?: string | undefined;
 }
 export interface GradientStop {
@@ -2093,7 +2093,7 @@ export interface GradientColor {
   Stops?: GradientStop[] | undefined;
 }
 export interface ConditionalFormattingGradientColor {
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
   Color: GradientColor;
 }
 export interface ConditionalFormattingColor {
@@ -2114,7 +2114,7 @@ export type ConditionalFormattingIconSetType =
   | "FOUR_GRAY_ARROW"
   | (string & {});
 export interface ConditionalFormattingIconSet {
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
   IconSetType?: ConditionalFormattingIconSetType | undefined;
 }
 export type Icon =
@@ -2155,7 +2155,7 @@ export interface ConditionalFormattingIconDisplayConfiguration {
   IconDisplayOption?: ConditionalFormattingIconDisplayOption | undefined;
 }
 export interface ConditionalFormattingCustomIconCondition {
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
   IconOptions: ConditionalFormattingCustomIconOptions;
   Color?: string | undefined;
   DisplayConfiguration?: ConditionalFormattingIconDisplayConfiguration | undefined;
@@ -2219,15 +2219,15 @@ export interface CustomActionURLOperation {
   URLTemplate: string;
   URLTarget: URLTargetConfiguration;
 }
-export type SensitiveStringObject = string | redacted.Redacted<string>;
-export type StringDefaultValueList = (string | redacted.Redacted<string>)[];
+export type SensitiveStringObject = redacted.Redacted<string>;
+export type StringDefaultValueList = redacted.Redacted<string>[];
 export type SensitiveLongObject = number;
 export type IntegerDefaultValueList = number[];
 export type SensitiveDoubleObject = number;
 export type DecimalDefaultValueList = number[];
 export type DateTimeDefaultValueList = Date[];
 export interface CustomParameterValues {
-  StringValues?: (string | redacted.Redacted<string>)[] | undefined;
+  StringValues?: redacted.Redacted<string>[] | undefined;
   IntegerValues?: number[] | undefined;
   DecimalValues?: number[] | undefined;
   DateTimeValues?: Date[] | undefined;
@@ -2286,7 +2286,7 @@ export interface PivotTableAggregatedFieldWells {
 export interface PivotTableFieldWells {
   PivotTableAggregatedFieldWells?: PivotTableAggregatedFieldWells | undefined;
 }
-export type FieldValue = string | redacted.Redacted<string>;
+export type FieldValue = redacted.Redacted<string>;
 export type PivotTableDataPathType =
   | "HIERARCHY_ROWS_LAYOUT_COLUMN"
   | "MULTIPLE_ROW_METRICS_COLUMN"
@@ -2298,7 +2298,7 @@ export interface DataPathType {
 }
 export interface DataPathValue {
   FieldId?: string | undefined;
-  FieldValue?: string | redacted.Redacted<string> | undefined;
+  FieldValue?: redacted.Redacted<string> | undefined;
   DataPathType?: DataPathType | undefined;
 }
 export type DataPathValueList = DataPathValue[];
@@ -2640,7 +2640,7 @@ export interface FieldBarSeriesItem {
 }
 export interface DataFieldBarSeriesItem {
   FieldId: string;
-  FieldValue?: string | redacted.Redacted<string> | undefined;
+  FieldValue?: redacted.Redacted<string> | undefined;
   Settings?: BarChartSeriesSettings | undefined;
 }
 export interface BarSeriesItem {
@@ -2663,7 +2663,7 @@ export interface FieldLabelType {
 }
 export interface DataPathLabelType {
   FieldId?: string | undefined;
-  FieldValue?: string | redacted.Redacted<string> | undefined;
+  FieldValue?: redacted.Redacted<string> | undefined;
   Visibility?: Visibility | undefined;
 }
 export interface RangeEndsLabelType {
@@ -3128,7 +3128,7 @@ export interface FieldSeriesItem {
 }
 export interface DataFieldSeriesItem {
   FieldId: string;
-  FieldValue?: string | redacted.Redacted<string> | undefined;
+  FieldValue?: redacted.Redacted<string> | undefined;
   AxisBinding: AxisBinding;
   Settings?: LineChartSeriesSettings | undefined;
 }
@@ -3681,7 +3681,7 @@ export interface FieldComboSeriesItem {
 }
 export interface DataFieldComboSeriesItem {
   FieldId: string;
-  FieldValue?: string | redacted.Redacted<string> | undefined;
+  FieldValue?: redacted.Redacted<string> | undefined;
   Settings?: ComboChartSeriesSettings | undefined;
 }
 export interface ComboSeriesItem {
@@ -4315,7 +4315,7 @@ export interface SheetElementConfigurationOverrides {
   Visibility?: Visibility | undefined;
 }
 export interface SheetElementRenderingRule {
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
   ConfigurationOverrides: SheetElementConfigurationOverrides;
 }
 export type SheetElementRenderingRuleList = SheetElementRenderingRule[];
@@ -4522,12 +4522,12 @@ export interface TooltipSheetDefinition {
   Layouts?: Layout[] | undefined;
 }
 export type TooltipSheetDefinitionList = TooltipSheetDefinition[];
-export type CalculatedFieldExpression = string | redacted.Redacted<string>;
+export type CalculatedFieldExpression = redacted.Redacted<string>;
 export interface CalculatedField {
   DataSetIdentifier?: string | undefined;
   TopicIdentifier?: string | undefined;
   Name: string;
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
 }
 export type CalculatedFields = CalculatedField[];
 export type ParameterValueType = "MULTI_VALUED" | "SINGLE_VALUED" | (string & {});
@@ -4538,12 +4538,12 @@ export interface DynamicDefaultValue {
 }
 export interface StringDefaultValues {
   DynamicValue?: DynamicDefaultValue | undefined;
-  StaticValues?: (string | redacted.Redacted<string>)[] | undefined;
+  StaticValues?: redacted.Redacted<string>[] | undefined;
 }
 export type ValueWhenUnsetOption = "RECOMMENDED_VALUE" | "NULL" | (string & {});
 export interface StringValueWhenUnsetConfiguration {
   ValueWhenUnsetOption?: ValueWhenUnsetOption | undefined;
-  CustomValue?: string | redacted.Redacted<string> | undefined;
+  CustomValue?: redacted.Redacted<string> | undefined;
 }
 export interface MappedDataSetParameter {
   DataSetIdentifier: string;
@@ -4589,7 +4589,7 @@ export interface IntegerParameterDeclaration {
 }
 export interface RollingDateConfiguration {
   DataSetIdentifier?: string | undefined;
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
 }
 export interface DateTimeDefaultValues {
   DynamicValue?: DynamicDefaultValue | undefined;
@@ -4827,13 +4827,13 @@ export interface HierarchyFilterLevel {
   Column: ColumnIdentifier;
 }
 export type HierarchyFilterLevelList = HierarchyFilterLevel[];
-export type HierarchyFilterValue = string | redacted.Redacted<string>;
-export type HierarchyValuesList = (string | redacted.Redacted<string>)[];
+export type HierarchyFilterValue = redacted.Redacted<string>;
+export type HierarchyValuesList = redacted.Redacted<string>[];
 export type HierarchyFilterNodeList = HierarchyFilterNode[];
 export interface HierarchyFilterNode {
   Column: ColumnIdentifier;
-  ParentValue?: string | redacted.Redacted<string> | undefined;
-  HierarchyValues?: (string | redacted.Redacted<string>)[] | undefined;
+  ParentValue?: redacted.Redacted<string> | undefined;
+  HierarchyValues?: redacted.Redacted<string>[] | undefined;
   Children?: HierarchyFilterNode[] | undefined;
 }
 export type HierarchyFilterMatchOperator = "INCLUDE" | "EXCLUDE" | (string & {});
@@ -4886,7 +4886,7 @@ export type FilterGroupList = FilterGroup[];
 export type ColumnRole = "DIMENSION" | "MEASURE" | (string & {});
 export type SpecialValue = "EMPTY" | "NULL" | "OTHER" | (string & {});
 export interface CustomColor {
-  FieldValue?: string | redacted.Redacted<string> | undefined;
+  FieldValue?: redacted.Redacted<string> | undefined;
   Color: string;
   SpecialValue?: SpecialValue | undefined;
 }
@@ -6011,11 +6011,11 @@ export interface RelationalTable {
   InputColumns: InputColumn[];
 }
 export type CustomSqlName = string;
-export type SqlQuery = string | redacted.Redacted<string>;
+export type SqlQuery = redacted.Redacted<string>;
 export interface CustomSql {
   DataSourceArn: string;
   Name: string;
-  SqlQuery: string | redacted.Redacted<string>;
+  SqlQuery: redacted.Redacted<string>;
   Columns?: InputColumn[] | undefined;
 }
 export type FileFormat = "CSV" | "TSV" | "CLF" | "ELF" | "XLSX" | "JSON" | (string & {});
@@ -6117,18 +6117,18 @@ export type DataSetStringComparisonFilterOperator =
   | "STARTS_WITH"
   | "ENDS_WITH"
   | (string & {});
-export type DataSetStringFilterStaticValue = string | redacted.Redacted<string>;
+export type DataSetStringFilterStaticValue = redacted.Redacted<string>;
 export interface DataSetStringFilterValue {
-  StaticValue?: string | redacted.Redacted<string> | undefined;
+  StaticValue?: redacted.Redacted<string> | undefined;
 }
 export interface DataSetStringComparisonFilterCondition {
   Operator: DataSetStringComparisonFilterOperator;
   Value?: DataSetStringFilterValue | undefined;
 }
 export type DataSetStringListFilterOperator = "INCLUDE" | "EXCLUDE" | (string & {});
-export type DataSetStringFilterStaticValueList = (string | redacted.Redacted<string>)[];
+export type DataSetStringFilterStaticValueList = redacted.Redacted<string>[];
 export interface DataSetStringListFilterValue {
-  StaticValues?: (string | redacted.Redacted<string>)[] | undefined;
+  StaticValues?: redacted.Redacted<string>[] | undefined;
 }
 export interface DataSetStringListFilterCondition {
   Operator: DataSetStringListFilterOperator;
@@ -6190,16 +6190,16 @@ export interface DataSetDateFilterCondition {
   RangeFilterCondition?: DataSetDateRangeFilterCondition | undefined;
 }
 export interface FilterOperation {
-  ConditionExpression?: string | redacted.Redacted<string> | undefined;
+  ConditionExpression?: redacted.Redacted<string> | undefined;
   StringFilterCondition?: DataSetStringFilterCondition | undefined;
   NumericFilterCondition?: DataSetNumericFilterCondition | undefined;
   DateFilterCondition?: DataSetDateFilterCondition | undefined;
 }
-export type DataSetCalculatedFieldExpression = string | redacted.Redacted<string>;
+export type DataSetCalculatedFieldExpression = redacted.Redacted<string>;
 export interface CalculatedColumn {
   ColumnName: string;
   ColumnId: string;
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
 }
 export type CalculatedColumnList = CalculatedColumn[];
 export interface CreateColumnsOperation {
@@ -6228,9 +6228,9 @@ export type GeoSpatialDataRole =
   | "LONGITUDE"
   | "LATITUDE"
   | (string & {});
-export type ColumnDescriptiveText = string | redacted.Redacted<string>;
+export type ColumnDescriptiveText = redacted.Redacted<string>;
 export interface ColumnDescription {
-  Text?: string | redacted.Redacted<string> | undefined;
+  Text?: redacted.Redacted<string> | undefined;
 }
 export interface ColumnTag {
   ColumnGeographicRole?: GeoSpatialDataRole | undefined;
@@ -6406,12 +6406,12 @@ export interface RowLevelPermissionDataSet {
 }
 export type SessionTagKey = string;
 export type RowLevelPermissionTagDelimiter = string;
-export type SessionTagValue = string | redacted.Redacted<string>;
+export type SessionTagValue = redacted.Redacted<string>;
 export interface RowLevelPermissionTagRule {
   TagKey: string;
   ColumnName: string;
   TagMultiValueDelimiter?: string | undefined;
-  MatchAllValue?: string | redacted.Redacted<string> | undefined;
+  MatchAllValue?: redacted.Redacted<string> | undefined;
 }
 export type RowLevelPermissionTagRuleList = RowLevelPermissionTagRule[];
 export type RowLevelPermissionTagRuleConfiguration = string[];
@@ -6523,7 +6523,7 @@ export interface CastColumnTypesOperation {
   CastColumnTypeOperations: CastColumnTypeOperation[];
 }
 export type JoinOperationType = "INNER" | "OUTER" | "LEFT" | "RIGHT" | (string & {});
-export type JoinOperationOnClause = string | redacted.Redacted<string>;
+export type JoinOperationOnClause = redacted.Redacted<string>;
 export interface OutputColumnNameOverride {
   SourceColumnName?: string | undefined;
   OutputColumnName: string;
@@ -6537,7 +6537,7 @@ export interface JoinOperation {
   LeftOperand: TransformOperationSource;
   RightOperand: TransformOperationSource;
   Type: JoinOperationType;
-  OnClause: string | redacted.Redacted<string>;
+  OnClause: redacted.Redacted<string>;
   LeftOperandProperties?: JoinOperandProperties | undefined;
   RightOperandProperties?: JoinOperandProperties | undefined;
 }
@@ -6657,9 +6657,9 @@ export interface RowLevelPermissionConfiguration {
   RowLevelPermissionDataSet?: RowLevelPermissionDataSet | undefined;
 }
 export type ColumnNameList = string[];
-export type AdditionalNotesText = string | redacted.Redacted<string>;
+export type AdditionalNotesText = redacted.Redacted<string>;
 export interface AdditionalNotes {
-  Text?: string | redacted.Redacted<string> | undefined;
+  Text?: redacted.Redacted<string> | undefined;
 }
 export interface ColumnSemanticType {
   GeographicalRole?: GeoSpatialDataRole | undefined;
@@ -6685,17 +6685,17 @@ export interface SemanticTable {
   SemanticMetadata?: TableSemanticMetadata | undefined;
 }
 export type SemanticTableMap = { [key: string]: SemanticTable | undefined };
-export type DataSetDescriptiveText = string | redacted.Redacted<string>;
+export type DataSetDescriptiveText = redacted.Redacted<string>;
 export interface DataSetSemanticDescription {
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
 }
-export type InlineCustomInstructionText = string | redacted.Redacted<string>;
+export type InlineCustomInstructionText = redacted.Redacted<string>;
 export type UploadedDocumentName = string;
 export interface UploadedDocumentMetadata {
   Name?: string | undefined;
 }
 export interface InlineCustomInstruction {
-  InstructionText: string | redacted.Redacted<string>;
+  InstructionText: redacted.Redacted<string>;
   UploadedDocumentMetadata?: UploadedDocumentMetadata | undefined;
 }
 export interface CustomInstruction {
@@ -6714,7 +6714,7 @@ export interface SemanticModelConfiguration {
 export interface UnmaterializedCalculatedColumn {
   ColumnId: string;
   ColumnName: string;
-  Expression: string | redacted.Redacted<string>;
+  Expression: redacted.Redacted<string>;
   Type?: ColumnDataType | undefined;
   SubType?: ColumnDataSubType | undefined;
 }
@@ -8489,46 +8489,46 @@ export type Password = string;
 export type DataSourceParametersList = DataSourceParameters[];
 export interface CredentialPair {
   Username: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   AlternateDataSourceParameters?: DataSourceParameters[] | undefined;
 }
 export type CopySourceArn = string;
 export type SecretArn = string;
-export type PrivateKey = string | redacted.Redacted<string>;
-export type PrivateKeyPassphrase = string | redacted.Redacted<string>;
+export type PrivateKey = redacted.Redacted<string>;
+export type PrivateKeyPassphrase = redacted.Redacted<string>;
 export interface KeyPairCredentials {
   KeyPairUsername: string;
-  PrivateKey: string | redacted.Redacted<string>;
-  PrivateKeyPassphrase?: string | redacted.Redacted<string> | undefined;
+  PrivateKey: redacted.Redacted<string>;
+  PrivateKeyPassphrase?: redacted.Redacted<string> | undefined;
 }
 export interface WebProxyCredentials {
   WebProxyUsername: string;
-  WebProxyPassword: string | redacted.Redacted<string>;
+  WebProxyPassword: redacted.Redacted<string>;
 }
-export type OAuthClientId = string | redacted.Redacted<string>;
-export type OAuthClientSecret = string | redacted.Redacted<string>;
-export type OAuthUsername = string | redacted.Redacted<string>;
+export type OAuthClientId = redacted.Redacted<string>;
+export type OAuthClientSecret = redacted.Redacted<string>;
+export type OAuthUsername = redacted.Redacted<string>;
 export interface OAuthClientCredentials {
-  ClientId?: string | redacted.Redacted<string> | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
-  Username?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
 }
 export type AdminAccountEmail = string;
 export type ClientEmail = string;
 export interface ServiceAccountCredentials {
   AdminAccountEmail: string;
-  ServiceAccountPrivateKey: string | redacted.Redacted<string>;
+  ServiceAccountPrivateKey: redacted.Redacted<string>;
   ClientEmail: string;
 }
-export type DataSourceKmsKeyArn = string | redacted.Redacted<string>;
-export type DataSourceCertThumbprint = string | redacted.Redacted<string>;
+export type DataSourceKmsKeyArn = redacted.Redacted<string>;
+export type DataSourceCertThumbprint = redacted.Redacted<string>;
 export interface SharePointClientCredentials {
-  KmsKeyArn: string | redacted.Redacted<string>;
-  CertThumbprint: string | redacted.Redacted<string>;
+  KmsKeyArn: redacted.Redacted<string>;
+  CertThumbprint: redacted.Redacted<string>;
 }
 export interface OneDriveClientCredentials {
-  KmsKeyArn: string | redacted.Redacted<string>;
-  CertThumbprint: string | redacted.Redacted<string>;
+  KmsKeyArn: redacted.Redacted<string>;
+  CertThumbprint: redacted.Redacted<string>;
 }
 export interface DataSourceCredentials {
   CredentialPair?: CredentialPair | undefined;
@@ -8918,18 +8918,18 @@ export interface CreateNamespaceResponse {
 }
 export type OAuthClientApplicationId = string;
 export type OAuthClientAuthenticationType = "TOKEN" | (string & {});
-export type OAuthTokenEndpointUrl = string | redacted.Redacted<string>;
-export type OAuthAuthorizationEndpointUrl = string | redacted.Redacted<string>;
+export type OAuthTokenEndpointUrl = redacted.Redacted<string>;
+export type OAuthAuthorizationEndpointUrl = redacted.Redacted<string>;
 export type OAuthScopesString = string;
 export interface CreateOAuthClientApplicationRequest {
   AwsAccountId: string;
   OAuthClientApplicationId: string;
   Name: string;
   OAuthClientAuthenticationType: OAuthClientAuthenticationType;
-  ClientId: string | redacted.Redacted<string>;
-  ClientSecret: string | redacted.Redacted<string>;
-  OAuthTokenEndpointUrl: string | redacted.Redacted<string>;
-  OAuthAuthorizationEndpointUrl?: string | redacted.Redacted<string> | undefined;
+  ClientId: redacted.Redacted<string>;
+  ClientSecret: redacted.Redacted<string>;
+  OAuthTokenEndpointUrl: redacted.Redacted<string>;
+  OAuthAuthorizationEndpointUrl?: redacted.Redacted<string> | undefined;
   OAuthScopes?: string | undefined;
   DataSourceType?: DataSourceType | undefined;
   IdentityProviderVpcConnectionProperties?: VpcConnectionProperties | undefined;
@@ -9008,12 +9008,12 @@ export interface CreateRoleMembershipResponse {
 }
 export type PublicSpaceId = string;
 export type SpaceName = string;
-export type SpaceDescription = string | redacted.Redacted<string>;
+export type SpaceDescription = redacted.Redacted<string>;
 export interface CreateSpaceRequest {
   AwsAccountId: string;
   SpaceId: string;
   Name: string;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export type PublicSpaceArn = string;
 export interface CreateSpaceResponse {
@@ -9246,9 +9246,9 @@ export interface DataAggregation {
   DatasetRowDateGranularity?: TopicTimeGranularity | undefined;
   DefaultDateColumnName?: string | undefined;
 }
-export type DescriptionSensitiveString = string | redacted.Redacted<string>;
-export type SynonymString = string | redacted.Redacted<string>;
-export type Synonyms = (string | redacted.Redacted<string>)[];
+export type DescriptionSensitiveString = redacted.Redacted<string>;
+export type SynonymString = redacted.Redacted<string>;
+export type Synonyms = redacted.Redacted<string>[];
 export type NamedFilterType =
   | "CATEGORY_FILTER"
   | "NUMERIC_EQUALITY_FILTER"
@@ -9269,7 +9269,7 @@ export interface CollectiveConstant {
 }
 export interface TopicCategoryFilterConstant {
   ConstantType?: ConstantType | undefined;
-  SingularConstant?: string | redacted.Redacted<string> | undefined;
+  SingularConstant?: redacted.Redacted<string> | undefined;
   CollectiveConstant?: CollectiveConstant | undefined;
 }
 export type NullFilterType = "ALL_VALUES" | "NON_NULLS_ONLY" | "NULLS_ONLY" | (string & {});
@@ -9282,7 +9282,7 @@ export interface TopicCategoryFilter {
 }
 export interface TopicSingularFilterConstant {
   ConstantType?: ConstantType | undefined;
-  SingularConstant?: string | redacted.Redacted<string> | undefined;
+  SingularConstant?: redacted.Redacted<string> | undefined;
 }
 export type NamedFilterAggType =
   | "NO_AGGREGATION"
@@ -9305,8 +9305,8 @@ export interface TopicNumericEqualityFilter {
   NullFilter?: NullFilterType | undefined;
 }
 export interface RangeConstant {
-  Minimum?: string | redacted.Redacted<string> | undefined;
-  Maximum?: string | redacted.Redacted<string> | undefined;
+  Minimum?: redacted.Redacted<string> | undefined;
+  Maximum?: redacted.Redacted<string> | undefined;
 }
 export interface TopicRangeFilterConstant {
   ConstantType?: ConstantType | undefined;
@@ -9343,10 +9343,10 @@ export interface TopicNullFilter {
   Inverse?: boolean | undefined;
 }
 export interface TopicFilter {
-  FilterDescription?: string | redacted.Redacted<string> | undefined;
+  FilterDescription?: redacted.Redacted<string> | undefined;
   FilterClass?: FilterClass | undefined;
   FilterName: string;
-  FilterSynonyms?: (string | redacted.Redacted<string>)[] | undefined;
+  FilterSynonyms?: redacted.Redacted<string>[] | undefined;
   OperandFieldName: string;
   FilterType?: NamedFilterType | undefined;
   CategoryFilter?: TopicCategoryFilter | undefined;
@@ -9387,10 +9387,10 @@ export interface SemanticType {
   TypeName?: string | undefined;
   SubTypeName?: string | undefined;
   TypeParameters?: { [key: string]: string | undefined } | undefined;
-  TruthyCellValue?: string | redacted.Redacted<string> | undefined;
-  TruthyCellValueSynonyms?: (string | redacted.Redacted<string>)[] | undefined;
-  FalseyCellValue?: string | redacted.Redacted<string> | undefined;
-  FalseyCellValueSynonyms?: (string | redacted.Redacted<string>)[] | undefined;
+  TruthyCellValue?: redacted.Redacted<string> | undefined;
+  TruthyCellValueSynonyms?: redacted.Redacted<string>[] | undefined;
+  FalseyCellValue?: redacted.Redacted<string> | undefined;
+  FalseyCellValueSynonyms?: redacted.Redacted<string>[] | undefined;
 }
 export type AuthorSpecifiedAggregation =
   | "COUNT"
@@ -9412,15 +9412,15 @@ export interface DefaultFormatting {
   DisplayFormatOptions?: DisplayFormatOptions | undefined;
 }
 export interface CellValueSynonym {
-  CellValue?: string | redacted.Redacted<string> | undefined;
-  Synonyms?: (string | redacted.Redacted<string>)[] | undefined;
+  CellValue?: redacted.Redacted<string> | undefined;
+  Synonyms?: redacted.Redacted<string>[] | undefined;
 }
 export type CellValueSynonyms = CellValueSynonym[];
 export interface TopicColumn {
   ColumnName: string;
-  ColumnFriendlyName?: string | redacted.Redacted<string> | undefined;
-  ColumnDescription?: string | redacted.Redacted<string> | undefined;
-  ColumnSynonyms?: (string | redacted.Redacted<string>)[] | undefined;
+  ColumnFriendlyName?: redacted.Redacted<string> | undefined;
+  ColumnDescription?: redacted.Redacted<string> | undefined;
+  ColumnSynonyms?: redacted.Redacted<string>[] | undefined;
   ColumnDataRole?: ColumnDataRole | undefined;
   Aggregation?: DefaultAggregation | undefined;
   IsIncludedInTopic?: boolean | undefined;
@@ -9437,10 +9437,10 @@ export interface TopicColumn {
 }
 export type TopicColumns = TopicColumn[];
 export interface TopicCalculatedField {
-  CalculatedFieldName: string | redacted.Redacted<string>;
-  CalculatedFieldDescription?: string | redacted.Redacted<string> | undefined;
-  Expression: string | redacted.Redacted<string>;
-  CalculatedFieldSynonyms?: (string | redacted.Redacted<string>)[] | undefined;
+  CalculatedFieldName: redacted.Redacted<string>;
+  CalculatedFieldDescription?: redacted.Redacted<string> | undefined;
+  Expression: redacted.Redacted<string>;
+  CalculatedFieldSynonyms?: redacted.Redacted<string>[] | undefined;
   IsIncludedInTopic?: boolean | undefined;
   DisableIndexing?: boolean | undefined;
   ColumnDataRole?: ColumnDataRole | undefined;
@@ -9501,8 +9501,8 @@ export interface NamedEntitySort {
 export type NamedEntitySortList = NamedEntitySort[];
 export interface TopicNamedEntity {
   EntityName: string;
-  EntityDescription?: string | redacted.Redacted<string> | undefined;
-  EntitySynonyms?: (string | redacted.Redacted<string>)[] | undefined;
+  EntityDescription?: redacted.Redacted<string> | undefined;
+  EntitySynonyms?: redacted.Redacted<string>[] | undefined;
   SemanticEntityType?: SemanticEntityType | undefined;
   Definition?: NamedEntityDefinition[] | undefined;
   Sort?: NamedEntitySort[] | undefined;
@@ -9531,9 +9531,9 @@ export interface TopicDetails {
   DataSets?: DatasetMetadata[] | undefined;
   ConfigOptions?: TopicConfigOptions | undefined;
 }
-export type CustomInstructionsString = string | redacted.Redacted<string>;
+export type CustomInstructionsString = redacted.Redacted<string>;
 export interface CustomInstructions {
-  CustomInstructionsString: string | redacted.Redacted<string>;
+  CustomInstructionsString: redacted.Redacted<string>;
 }
 export interface CreateTopicRequest {
   AwsAccountId: string;
@@ -10253,11 +10253,11 @@ export interface ReadClientCredentialsGrantMetadata {
 }
 export interface ReadBasicAuthConnectionMetadata {
   BaseEndpoint: string;
-  Username: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
 }
 export interface ReadAPIKeyConnectionMetadata {
   BaseEndpoint: string;
-  Email?: string | redacted.Redacted<string> | undefined;
+  Email?: redacted.Redacted<string> | undefined;
 }
 export interface ReadNoneConnectionMetadata {
   BaseEndpoint: string;
@@ -10325,12 +10325,12 @@ export interface ActionConnector {
   Arn: string;
   ActionConnectorId: string;
   Type: ActionConnectorType;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   CreatedTime?: Date | undefined;
   LastUpdatedTime: Date;
   Status?: ResourceStatus | undefined;
   Error?: ActionConnectorError | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   AuthenticationConfig?: ReadAuthConfig | undefined;
   EnabledActions?: string[] | undefined;
   VpcConnectionArn?: string | undefined;
@@ -10357,17 +10357,17 @@ export interface DescribeAgentRequest {
 }
 export type AgentSpacesList = string[];
 export type AgentActionConnectorsList = string[];
-export type SensitiveText = string | redacted.Redacted<string>;
+export type SensitiveText = redacted.Redacted<string>;
 export interface CustomPromptInterface {
   ModelProfileId: string;
   SubscriptionId: string;
   QbsAwsAccountId: string;
-  ResponseLength?: string | redacted.Redacted<string> | undefined;
-  OutputStyle?: string | redacted.Redacted<string> | undefined;
-  Identity?: string | redacted.Redacted<string> | undefined;
-  Tone?: string | redacted.Redacted<string> | undefined;
-  CustomInstructions?: string | redacted.Redacted<string> | undefined;
-  promptSummary?: string | redacted.Redacted<string> | undefined;
+  ResponseLength?: redacted.Redacted<string> | undefined;
+  OutputStyle?: redacted.Redacted<string> | undefined;
+  Identity?: redacted.Redacted<string> | undefined;
+  Tone?: redacted.Redacted<string> | undefined;
+  CustomInstructions?: redacted.Redacted<string> | undefined;
+  promptSummary?: redacted.Redacted<string> | undefined;
 }
 export interface Agent {
   Spaces?: string[] | undefined;
@@ -10376,7 +10376,7 @@ export interface Agent {
   IconId?: string | undefined;
   Name: string;
   StarterPrompts?: string[] | undefined;
-  WelcomeMessage?: string | redacted.Redacted<string> | undefined;
+  WelcomeMessage?: redacted.Redacted<string> | undefined;
   Arn: string;
   AgentId: string;
   AgentLifecycle: AgentLifecycle;
@@ -10522,7 +10522,7 @@ export type AssetBundleExportJobStatus =
   | "SUCCESSFUL"
   | "FAILED"
   | (string & {});
-export type SensitiveS3Uri = string | redacted.Redacted<string>;
+export type SensitiveS3Uri = redacted.Redacted<string>;
 export interface AssetBundleExportJobError {
   Arn?: string | undefined;
   Type?: string | undefined;
@@ -10669,7 +10669,7 @@ export type AssetBundleExportJobWarningList = AssetBundleExportJobWarning[];
 export type IncludeFolderMembers = "RECURSE" | "ONE_LEVEL" | "NONE" | (string & {});
 export interface DescribeAssetBundleExportJobResponse {
   JobStatus?: AssetBundleExportJobStatus | undefined;
-  DownloadUrl?: string | redacted.Redacted<string> | undefined;
+  DownloadUrl?: redacted.Redacted<string> | undefined;
   Errors?: AssetBundleExportJobError[] | undefined;
   Arn?: string | undefined;
   CreatedTime?: Date | undefined;
@@ -10711,7 +10711,7 @@ export interface AssetBundleImportJobError {
 export type AssetBundleImportJobErrorList = AssetBundleImportJobError[];
 export type S3Uri = string;
 export interface AssetBundleImportSourceDescription {
-  Body?: string | redacted.Redacted<string> | undefined;
+  Body?: redacted.Redacted<string> | undefined;
   S3Uri?: string | undefined;
 }
 export interface AssetBundleImportJobResourceIdOverrideConfiguration {
@@ -10736,7 +10736,7 @@ export type AssetBundleImportJobRefreshScheduleOverrideParametersList =
   AssetBundleImportJobRefreshScheduleOverrideParameters[];
 export interface AssetBundleImportJobDataSourceCredentialPair {
   Username: string;
-  Password: string | redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
 }
 export interface AssetBundleImportJobDataSourceCredentials {
   CredentialPair?: AssetBundleImportJobDataSourceCredentialPair | undefined;
@@ -10987,15 +10987,15 @@ export type AutomationJobStatus =
   | "QUEUED"
   | "STOPPED"
   | (string & {});
-export type SensitiveIOPayload = string | redacted.Redacted<string>;
+export type SensitiveIOPayload = redacted.Redacted<string>;
 export interface DescribeAutomationJobResponse {
   Arn: string;
   CreatedAt?: Date | undefined;
   StartedAt?: Date | undefined;
   EndedAt?: Date | undefined;
   JobStatus: AutomationJobStatus;
-  InputPayload?: string | redacted.Redacted<string> | undefined;
-  OutputPayload?: string | redacted.Redacted<string> | undefined;
+  InputPayload?: redacted.Redacted<string> | undefined;
+  OutputPayload?: redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeBrandRequest {
@@ -11194,7 +11194,7 @@ export interface SnapshotJobResultErrorInfo {
 export type SnapshotJobResultErrorInfoList = SnapshotJobResultErrorInfo[];
 export interface SnapshotJobS3Result {
   S3DestinationConfiguration?: SnapshotS3DestinationConfiguration | undefined;
-  S3Uri?: string | redacted.Redacted<string> | undefined;
+  S3Uri?: redacted.Redacted<string> | undefined;
   ErrorInfo?: SnapshotJobResultErrorInfo[] | undefined;
 }
 export type SnapshotJobS3ResultList = SnapshotJobS3Result[];
@@ -11245,7 +11245,7 @@ export interface DescribeDataSetRequest {
 export interface OutputColumn {
   Name?: string | undefined;
   Id?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Type?: ColumnDataType | undefined;
   SubType?: ColumnDataSubType | undefined;
 }
@@ -11695,7 +11695,7 @@ export interface KnowledgeBase {
   KnowledgeBaseSizeBytes?: number | undefined;
   DocumentCount?: number | undefined;
   PrimaryOwnerArn?: string | undefined;
-  PrimaryOwnerUsername?: string | redacted.Redacted<string> | undefined;
+  PrimaryOwnerUsername?: redacted.Redacted<string> | undefined;
 }
 export interface DescribeKnowledgeBaseResponse {
   KnowledgeBase: KnowledgeBase;
@@ -11780,8 +11780,8 @@ export interface OAuthClientApplication {
   OAuthClientApplicationId?: string | undefined;
   Name?: string | undefined;
   OAuthClientAuthenticationType?: OAuthClientAuthenticationType | undefined;
-  OAuthTokenEndpointUrl?: string | redacted.Redacted<string> | undefined;
-  OAuthAuthorizationEndpointUrl?: string | redacted.Redacted<string> | undefined;
+  OAuthTokenEndpointUrl?: redacted.Redacted<string> | undefined;
+  OAuthAuthorizationEndpointUrl?: redacted.Redacted<string> | undefined;
   OAuthScopes?: string | undefined;
   DataSourceType?: DataSourceType | undefined;
   IdentityProviderVpcConnectionProperties?: VpcConnectionProperties | undefined;
@@ -11878,7 +11878,7 @@ export interface SpaceQuickSightResource {
 export type SpaceQuickSightResources = SpaceQuickSightResource[];
 export interface SpaceDetails {
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   resources?: SpaceQuickSightResource[] | undefined;
   createdAt?: Date | undefined;
   updatedAt?: Date | undefined;
@@ -12211,7 +12211,7 @@ export interface DescribeVPCConnectionResponse {
 export type SessionLifetimeInMinutes = number;
 export interface SessionTag {
   Key: string;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type SessionTagList = SessionTag[];
 export type ArnList = string[];
@@ -12266,9 +12266,9 @@ export interface GenerateEmbedUrlForAnonymousUserRequest {
   ExperienceConfiguration: AnonymousUserEmbeddingExperienceConfiguration;
   AllowedDomains?: string[] | undefined;
 }
-export type EmbeddingUrl = string | redacted.Redacted<string>;
+export type EmbeddingUrl = redacted.Redacted<string>;
 export interface GenerateEmbedUrlForAnonymousUserResponse {
-  EmbedUrl: string | redacted.Redacted<string>;
+  EmbedUrl: redacted.Redacted<string>;
   Status: number;
   RequestId: string;
   AnonymousUserArn: string;
@@ -12366,7 +12366,7 @@ export interface GenerateEmbedUrlForRegisteredUserRequest {
   AllowedDomains?: string[] | undefined;
 }
 export interface GenerateEmbedUrlForRegisteredUserResponse {
-  EmbedUrl: string | redacted.Redacted<string>;
+  EmbedUrl: redacted.Redacted<string>;
   Status: number;
   RequestId: string;
 }
@@ -12377,7 +12377,7 @@ export interface GenerateEmbedUrlForRegisteredUserWithIdentityRequest {
   AllowedDomains?: string[] | undefined;
 }
 export interface GenerateEmbedUrlForRegisteredUserWithIdentityResponse {
-  EmbedUrl: string | redacted.Redacted<string>;
+  EmbedUrl: redacted.Redacted<string>;
   Status: number;
   RequestId: string;
 }
@@ -12396,7 +12396,7 @@ export interface GetDashboardEmbedUrlRequest {
   AdditionalDashboardIds?: string[] | undefined;
 }
 export interface GetDashboardEmbedUrlResponse {
-  EmbedUrl?: string | redacted.Redacted<string> | undefined;
+  EmbedUrl?: redacted.Redacted<string> | undefined;
   Status?: number | undefined;
   RequestId?: string | undefined;
 }
@@ -12429,8 +12429,8 @@ export interface GetFlowPermissionsOutput {
   Status?: number | undefined;
 }
 export type UserIdentifier =
-  | { UserName: string | redacted.Redacted<string>; Email?: undefined; UserArn?: undefined }
-  | { UserName?: undefined; Email: string | redacted.Redacted<string>; UserArn?: undefined }
+  | { UserName: redacted.Redacted<string>; Email?: undefined; UserArn?: undefined }
+  | { UserName?: undefined; Email: redacted.Redacted<string>; UserArn?: undefined }
   | { UserName?: undefined; Email?: undefined; UserArn: string };
 export type Region = string;
 export interface GetIdentityContextRequest {
@@ -12466,7 +12466,7 @@ export interface GetSessionEmbedUrlRequest {
   UserArn?: string | undefined;
 }
 export interface GetSessionEmbedUrlResponse {
-  EmbedUrl?: string | redacted.Redacted<string> | undefined;
+  EmbedUrl?: redacted.Redacted<string> | undefined;
   Status?: number | undefined;
   RequestId?: string | undefined;
 }
@@ -12525,7 +12525,7 @@ export interface ActionConnectorSummary {
   Arn: string;
   ActionConnectorId: string;
   Type: ActionConnectorType;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   CreatedTime?: Date | undefined;
   LastUpdatedTime: Date;
   Status?: ResourceStatus | undefined;
@@ -13025,7 +13025,7 @@ export interface KnowledgeBaseSummary {
   KnowledgeBaseSizeBytes?: number | undefined;
   DocumentCount?: number | undefined;
   PrimaryOwnerArn?: string | undefined;
-  PrimaryOwnerUsername?: string | redacted.Redacted<string> | undefined;
+  PrimaryOwnerUsername?: redacted.Redacted<string> | undefined;
 }
 export type KnowledgeBaseSummaries = KnowledgeBaseSummary[];
 export interface ListKnowledgeBasesResponse {
@@ -13183,7 +13183,7 @@ export interface SpaceSummary {
   spaceId: string;
   spaceArn?: string | undefined;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   updatedAt?: Date | undefined;
   consumedSourceSize?: number | undefined;
   consumedSourceDocCount?: number | undefined;
@@ -13341,7 +13341,7 @@ export interface TopicReviewedAnswer {
   Arn?: string | undefined;
   AnswerId: string;
   DatasetArn: string;
-  Question: string | redacted.Redacted<string>;
+  Question: redacted.Redacted<string>;
   Mir?: TopicIR | undefined;
   PrimaryVisual?: TopicVisual | undefined;
   Template?: TopicTemplate | undefined;
@@ -13486,13 +13486,13 @@ export interface ListVPCConnectionsResponse {
   RequestId?: string | undefined;
   Status?: number | undefined;
 }
-export type QAQueryText = string | redacted.Redacted<string>;
+export type QAQueryText = redacted.Redacted<string>;
 export type IncludeQuickSightQIndex = "INCLUDE" | "EXCLUDE" | (string & {});
 export type IncludeGeneratedAnswer = "INCLUDE" | "EXCLUDE" | (string & {});
 export type MaxTopicsToConsider = number;
 export interface PredictQAResultsRequest {
   AwsAccountId: string;
-  QueryText: string | redacted.Redacted<string>;
+  QueryText: redacted.Redacted<string>;
   IncludeQuickSightQIndex?: IncludeQuickSightQIndex | undefined;
   IncludeGeneratedAnswer?: IncludeGeneratedAnswer | undefined;
   MaxTopicsToConsider?: number | undefined;
@@ -13518,11 +13518,11 @@ export type GeneratedAnswerStatus =
   | (string & {});
 export type QuestionId = string;
 export interface GeneratedAnswerResult {
-  QuestionText?: string | redacted.Redacted<string> | undefined;
+  QuestionText?: redacted.Redacted<string> | undefined;
   AnswerStatus?: GeneratedAnswerStatus | undefined;
   TopicId?: string | undefined;
   TopicName?: string | undefined;
-  Restatement?: string | redacted.Redacted<string> | undefined;
+  Restatement?: redacted.Redacted<string> | undefined;
   QuestionId?: string | undefined;
   AnswerId?: string | undefined;
   QuestionUrl?: string | undefined;
@@ -13944,7 +13944,7 @@ export type TopicFilterAttribute =
 export interface TopicSearchFilter {
   Operator: TopicFilterOperator;
   Name: TopicFilterAttribute;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type TopicSearchFilterList = TopicSearchFilter[];
 export interface SearchTopicsRequest {
@@ -13992,9 +13992,9 @@ export interface StartAssetBundleExportJobResponse {
   RequestId?: string | undefined;
   Status?: number | undefined;
 }
-export type AssetBundleImportBodyBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type AssetBundleImportBodyBlob = redacted.Redacted<Uint8Array>;
 export interface AssetBundleImportSource {
-  Body?: Uint8Array | redacted.Redacted<Uint8Array> | undefined;
+  Body?: redacted.Redacted<Uint8Array> | undefined;
   S3Uri?: string | undefined;
 }
 export interface StartAssetBundleImportJobRequest {
@@ -14017,7 +14017,7 @@ export interface StartAutomationJobRequest {
   AwsAccountId: string;
   AutomationGroupId: string;
   AutomationId: string;
-  InputPayload?: string | redacted.Redacted<string> | undefined;
+  InputPayload?: redacted.Redacted<string> | undefined;
 }
 export interface StartAutomationJobResponse {
   Arn: string;
@@ -14155,9 +14155,9 @@ export interface UpdateAccountSettingsResponse {
 export interface UpdateActionConnectorRequest {
   AwsAccountId: string;
   ActionConnectorId: string;
-  Name: string | redacted.Redacted<string>;
+  Name: redacted.Redacted<string>;
   AuthenticationConfig: AuthConfig;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   VpcConnectionArn?: string | undefined;
 }
 export interface UpdateActionConnectorResponse {
@@ -14191,7 +14191,7 @@ export interface UpdateAgentRequest {
   Description?: string | undefined;
   IconId?: string | undefined;
   StarterPrompts?: string[] | undefined;
-  WelcomeMessage?: string | redacted.Redacted<string> | undefined;
+  WelcomeMessage?: redacted.Redacted<string> | undefined;
   CustomPromptInput?: CustomPromptInput | undefined;
   SpacesToAdd?: string[] | undefined;
   SpacesToRemove?: string[] | undefined;
@@ -14696,10 +14696,10 @@ export interface UpdateOAuthClientApplicationRequest {
   AwsAccountId: string;
   OAuthClientApplicationId: string;
   Name: string;
-  ClientId?: string | redacted.Redacted<string> | undefined;
-  ClientSecret?: string | redacted.Redacted<string> | undefined;
-  OAuthTokenEndpointUrl?: string | redacted.Redacted<string> | undefined;
-  OAuthAuthorizationEndpointUrl?: string | redacted.Redacted<string> | undefined;
+  ClientId?: redacted.Redacted<string> | undefined;
+  ClientSecret?: redacted.Redacted<string> | undefined;
+  OAuthTokenEndpointUrl?: redacted.Redacted<string> | undefined;
+  OAuthAuthorizationEndpointUrl?: redacted.Redacted<string> | undefined;
   OAuthScopes?: string | undefined;
   DataSourceType?: DataSourceType | undefined;
   IdentityProviderVpcConnectionProperties?: VpcConnectionProperties | undefined;
@@ -14794,7 +14794,7 @@ export interface UpdateSpaceRequest {
   AwsAccountId: string;
   SpaceId: string;
   Name?: string | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateSpaceResponse {
   spaceId: string;

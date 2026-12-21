@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { ModalServiceErrors } from "../errors.ts";
-import { ModalProtocol, type ModalOpError, type ModalOpContext } from "../protocol.ts";
+import {
+  ModalProtocol,
+  ModalPublicProtocol,
+  type ModalPublicOpContext,
+  type ModalOpError,
+  type ModalOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -35,7 +41,13 @@ export class TokenNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateTokenFlowRequest {
   utmSource?: string | undefined;
@@ -47,7 +59,7 @@ export interface CreateTokenFlowResponse {
   tokenFlowId: string;
   webUrl: string;
   code: string;
-  waitSecret: string | Redacted.Redacted<string>;
+  waitSecret: Redacted.Redacted<string>;
 }
 export type StringList = Array<string>;
 export interface DeleteTokenRequest {
@@ -90,11 +102,11 @@ export interface GetTokenInfoResponse {
 export interface WaitTokenFlowRequest {
   timeout?: number | undefined;
   tokenFlowId?: string | undefined;
-  waitSecret?: string | Redacted.Redacted<string> | undefined;
+  waitSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface WaitTokenFlowResponse {
   tokenId: string;
-  tokenSecret: string | Redacted.Redacted<string>;
+  tokenSecret: Redacted.Redacted<string>;
   timeout: boolean;
   workspaceUsername: string;
 }
@@ -103,13 +115,13 @@ export const createTokenFlow: API.OperationMethod<
   CreateTokenFlowRequest & MaxMessageBytesInput,
   CreateTokenFlowResponse,
   CreateTokenFlowError,
-  ModalOpContext
+  ModalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateTokenFlowRequest>,
   output: __S(1, __c0, 1) as any as S.Schema<CreateTokenFlowResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
-  protocol: ModalProtocol,
+  protocol: ModalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateTokenFlow",
@@ -189,13 +201,13 @@ export const waitTokenFlow: API.OperationMethod<
   WaitTokenFlowRequest & MaxMessageBytesInput,
   WaitTokenFlowResponse,
   WaitTokenFlowError,
-  ModalOpContext
+  ModalPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<WaitTokenFlowRequest>,
   output: __S(29, __c7, 1) as any as S.Schema<WaitTokenFlowResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
-  protocol: ModalProtocol,
+  protocol: ModalPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "WaitTokenFlow",

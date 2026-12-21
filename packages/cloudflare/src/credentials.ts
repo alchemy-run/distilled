@@ -8,6 +8,7 @@
  * resolves it per request and formats the auth headers via
  * {@link formatHeaders}.
  */
+
 import * as Config from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import { refreshing } from "@distilled.cloud/core/token-cache";
@@ -171,11 +172,30 @@ const wrapOAuthError = <A>(
     ),
   );
 
+/**
+ * The API base URL of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; the credentials layers here set it to their
+ * `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "CloudflareApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const withApiBaseUrl = <E>(
+  credentials: Layer.Layer<Credentials, E>,
+  apiBaseUrl: string,
+): Layer.Layer<Credentials, E> =>
+  Layer.mergeAll(credentials, Layer.succeed(ApiBaseUrl, Effect.succeed(apiBaseUrl)));
+
+const fromResolved = (credentials: ResolvedCredentials): Layer.Layer<Credentials> =>
+  withApiBaseUrl(Layer.succeed(Credentials, Effect.succeed(credentials)), credentials.apiBaseUrl);
+
 export const fromApiToken = (config: ApiTokenConfig): Layer.Layer<Credentials> =>
-  Layer.succeed(Credentials, Effect.succeed(apiTokenCredentials(config)));
+  fromResolved(apiTokenCredentials(config));
 
 export const fromApiKey = (config: ApiKeyConfig): Layer.Layer<Credentials> =>
-  Layer.succeed(Credentials, Effect.succeed(apiKeyCredentials(config)));
+  fromResolved(apiKeyCredentials(config));
 
 export const fromOAuth = (provider: OAuthProvider): Layer.Layer<Credentials> => {
   let currentCredentials: OAuthConfig | undefined;
@@ -196,7 +216,10 @@ export const fromOAuth = (provider: OAuthProvider): Layer.Layer<Credentials> => 
     return oauthCredentials(credentials, provider.apiBaseUrl, provider.accountId);
   });
 
-  return Layer.succeed(Credentials, createCachedCredentialsEffect(resolve));
+  return withApiBaseUrl(
+    Layer.succeed(Credentials, createCachedCredentialsEffect(resolve)),
+    resolveApiBaseUrl(provider.apiBaseUrl),
+  );
 };
 
 const fromConfigError = (message: string) => () =>
@@ -275,10 +298,7 @@ export const resolveFromEnv: Effect.Effect<ResolvedCredentials, ConfigError> =
  * layer with `ConfigError`.
  */
 export const fromEnv = (): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    /*@__PURE__*/ Effect.map(resolveFromEnv, (config) => Effect.succeed(config)),
-  );
+  Layer.unwrap(Effect.map(resolveFromEnv, fromResolved));
 
 export const CredentialsFromEnv = /*@__PURE__*/ fromEnv();
 

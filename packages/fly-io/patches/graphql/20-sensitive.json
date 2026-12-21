@@ -1,5 +1,5 @@
 {
-  "description": "The Fly GraphQL schema marks nothing sensitive, so every secret decoded to a plain value that prints and logs. Each field below holds a credential and decodes to Redacted: AddOn.password is the add-on password; AddOn.publicUrl is the connection URL, which embeds the password (redis://default:<password>@...); AddOn.environment is the JSON object of variables Fly sets as secrets on the attached app (Tigris access keys, Redis URL); EnsureDepotRemoteBuilderPayload.buildToken is the single-use token the Depot remote builder authenticates the build with; AttachPostgresClusterPayload.connectionString is the Postgres connection string, which embeds the database password; CreateOrganizationPayload.token is an API token for the new organization; DeleteLimitedAccessTokenPayload.token is the deleted token's value; LimitedAccessToken.token is the limited access token; LimitedAccessToken.tokenHeader is the token formatted for an Authorization header; DummyWireGuardPeerPayload.privkey is a WireGuard private key; IssueCertificatePayload.key is the generated private key. The first four were marked in the previous Smithy SDK (patches/addons/sensitive-add-on-secrets.patch.json, patches/builders/sensitive-build-token.patch.json); the rest are reachable now that the SDK covers the whole graph.",
+  "description": "The Fly GraphQL schema marks nothing sensitive, so every secret decoded to a plain value that prints and logs. Each field below holds a credential or sensitive header/capability URL and decodes to (or accepts) Redacted: AddOn.password is the add-on password; AddOn.publicUrl is the connection URL, which embeds the password (redis://default:<password>@...); AddOn.environment is the JSON object of variables Fly sets as secrets on the attached app (Tigris access keys, Redis URL); AddOn.ssoLink is the dashboard SSO URL, observed live 2026-12-18 on Upstash Redis embedding a rotating 64-character `token` query parameter; EnsureDepotRemoteBuilderPayload.buildToken is the single-use token the Depot remote builder authenticates the build with; AttachPostgresClusterPayload.connectionString is the Postgres connection string, which embeds the database password; CreateOrganizationPayload.token is an API token for the new organization; DeleteLimitedAccessTokenPayload.token is the deleted token's value; LimitedAccessToken.token is the limited access token; LimitedAccessToken.tokenHeader is the token formatted for an Authorization header; DummyWireGuardPeerPayload.privkey is a WireGuard private key; AddWireGuardPeerPayload.presharedKey is the WireGuard pre-shared symmetric key; IssueCertificatePayload.key is the generated private key; Organization.addOnSsoLink and Organization.extensionSsoLink are organization-level SSO dashboard links following the same signed token URL pattern as AddOn.ssoLink; CreateDoctorUrlPayload.putUrl is a presigned PUT upload URL carrying bearer upload capability in query parameters; EnablePostgresConsulPayload.consulUrl is the Consul URL containing the access token; CheckHTTPResponse.headers and CheckHTTPResponse.rawHeaders carry HTTP response headers that can echo Authorization or Set-Cookie values; CheckHeader.value, CheckJobHTTPOptions.headers, and CheckJobHTTPOptionsInput.headers carry outbound HTTP healthcheck headers that may include Authorization or API keys.",
   "patches": [
     {
       "op": "add",
@@ -14,6 +14,11 @@
     {
       "op": "add",
       "path": "/types/AddOn/fields/environment/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/AddOn/fields/ssoLink/sensitive",
       "value": true
     },
     {
@@ -53,7 +58,57 @@
     },
     {
       "op": "add",
+      "path": "/types/AddWireGuardPeerPayload/fields/presharedKey/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
       "path": "/types/IssueCertificatePayload/fields/key/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Organization/fields/addOnSsoLink/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/Organization/fields/extensionSsoLink/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/CreateDoctorUrlPayload/fields/putUrl/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/EnablePostgresConsulPayload/fields/consulUrl/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/CheckHTTPResponse/fields/headers/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/CheckHTTPResponse/fields/rawHeaders/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/CheckHeader/fields/value/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/CheckJobHTTPOptions/fields/headers/sensitive",
+      "value": true
+    },
+    {
+      "op": "add",
+      "path": "/types/CheckJobHTTPOptionsInput/inputFields/headers/sensitive",
       "value": true
     }
   ]

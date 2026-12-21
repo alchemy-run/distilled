@@ -204,11 +204,11 @@ export type CatalogName = "AWS" | "Sandbox" | (string & {});
 export type ClientToken = string;
 export type MarketplaceProductIdentifier = string;
 export type RevenueShareProductAccountType = "DEPLOYMENT" | "ORGANIZATION" | (string & {});
-export type RevenueShareProductAccountId = string | redacted.Redacted<string>;
-export type RevenueShareProductAccountIdList = (string | redacted.Redacted<string>)[];
+export type RevenueShareProductAccountId = redacted.Redacted<string>;
+export type RevenueShareProductAccountIdList = redacted.Redacted<string>[];
 export interface RevenueShareProductAccountEntry {
   AccountType: RevenueShareProductAccountType;
-  AccountIds: (string | redacted.Redacted<string>)[];
+  AccountIds: redacted.Redacted<string>[];
 }
 export type RevenueShareProductAccountEntryList = RevenueShareProductAccountEntry[];
 export interface MarketplaceRevenueShareProductEntry {
@@ -320,7 +320,7 @@ export interface GetMarketplaceRevenueShareInput {
 export interface RevenueShareProductAccountDetail {
   AccountType: RevenueShareProductAccountType;
   Count: number;
-  AccountIds: (string | redacted.Redacted<string>)[];
+  AccountIds: redacted.Redacted<string>[];
 }
 export type RevenueShareProductAccountDetailList = RevenueShareProductAccountDetail[];
 export interface MarketplaceRevenueShareProductDetail {
@@ -396,14 +396,14 @@ export interface GetRevenueAttributionAllocationInput {
 }
 export type EntityType = "OFFER" | "OPPORTUNITY" | (string & {});
 export type EntityIdentifier = string;
-export type CustomerAwsAccountId = string | redacted.Redacted<string>;
+export type CustomerAwsAccountId = redacted.Redacted<string>;
 export interface GetRevenueAttributionAllocationOutput {
   RevenueAttributionAllocationId: string;
   RevenueAttributionIdentifier: string;
   EntityType: EntityType;
   EntityIdentifier: string;
   EntityName?: string | undefined;
-  CustomerAwsAccountId: string | redacted.Redacted<string>;
+  CustomerAwsAccountId: redacted.Redacted<string>;
   RevenueSharePercent: string;
   EffectiveFrom: string;
   EffectiveUntil: string;
@@ -437,7 +437,7 @@ export interface RevenueAttributionAllocationErrorDetail {
   RevenueAttributionAllocationId?: string | undefined;
   EntityType: EntityType;
   EntityId: string;
-  CustomerAwsAccountId: string | redacted.Redacted<string>;
+  CustomerAwsAccountId: redacted.Redacted<string>;
   EffectiveFrom: string;
   EffectiveUntil: string;
   Action: RevenueAttributionAllocationAction;
@@ -540,14 +540,14 @@ export interface ListMarketplaceRevenueSharesOutput {
 }
 export type EntityTypeFilterList = EntityType[];
 export type EntityIdentifierFilterList = string[];
-export type CustomerAwsAccountIdFilterList = (string | redacted.Redacted<string>)[];
+export type CustomerAwsAccountIdFilterList = redacted.Redacted<string>[];
 export type RevenueAttributionAllocationSortField = "EffectiveFrom" | (string & {});
 export interface ListRevenueAttributionAllocationsInput {
   Catalog: CatalogName;
   RevenueAttributionIdentifier: string;
   EntityTypeFilters?: EntityType[] | undefined;
   EntityIdentifierFilters?: string[] | undefined;
-  CustomerAwsAccountIdFilters?: (string | redacted.Redacted<string>)[] | undefined;
+  CustomerAwsAccountIdFilters?: redacted.Redacted<string>[] | undefined;
   StatusFilter?: AllocationStatus | undefined;
   AfterEffectiveFrom?: string | undefined;
   BeforeEffectiveFrom?: string | undefined;
@@ -565,7 +565,7 @@ export interface RevenueAttributionAllocationSummary {
   EntityType: EntityType;
   EntityIdentifier: string;
   EntityName?: string | undefined;
-  CustomerAwsAccountId: string | redacted.Redacted<string>;
+  CustomerAwsAccountId: redacted.Redacted<string>;
   RevenueSharePercent: string;
   EffectiveFrom: string;
   EffectiveUntil: string;
@@ -628,7 +628,7 @@ export interface RevenueShareAllocation {
   RevenueAttributionAllocationId?: string | undefined;
   EntityType: EntityType;
   EntityIdentifier: string;
-  CustomerAwsAccountId: string | redacted.Redacted<string>;
+  CustomerAwsAccountId: redacted.Redacted<string>;
   RevenueSharePercent: string;
   EffectiveFrom: string;
   EffectiveUntil: string;

@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * ClerkProtocol -- hand-written.
  *
@@ -20,10 +14,19 @@ import {
  *             map to the operation's typed error classes by status, then the
  *             shared HTTP-status classes, then {@link UnknownClerkError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials, PlatformCredentials } from "./credentials.ts";
+import { Credentials, PlatformCredentials, PublicConfig } from "./credentials.ts";
 import { UnknownClerkError, ClerkParseError, type ClerkServiceError } from "./errors.ts";
 
 /**
@@ -35,10 +38,13 @@ import { UnknownClerkError, ClerkParseError, type ClerkServiceError } from "./er
  */
 export type ClerkOpError =
   | ClerkServiceError
-  | ErrorOf<typeof ClerkProtocol | typeof ClerkPlatformProtocol>;
+  | ErrorOf<typeof ClerkProtocol | typeof ClerkPlatformProtocol | typeof ClerkPublicProtocol>;
 
 /** Context (requirements) shared by every generated Clerk operation. */
 export type ClerkOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the Backend operations the spec marks public, which send no credentials. */
+export type ClerkPublicOpContext = HttpClient.HttpClient;
 
 /**
  * Context required by Platform operations; Backend credentials cannot satisfy it.
@@ -74,6 +80,12 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownClerkError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new ClerkParseError({ body, cause }),
+};
+
 export const ClerkProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
@@ -83,9 +95,14 @@ export const ClerkProtocol = /*@__PURE__*/ restProtocol({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
     "Clerk-API-Version": creds.apiVersion,
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownClerkError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new ClerkParseError({ body, cause }),
+  ...failures,
+});
+
+export const ClerkPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(PublicConfig),
+  baseUrl: (config) => config.apiBaseUrl,
+  headers: (config) => ({ "Clerk-API-Version": config.apiVersion }),
+  ...failures,
 });
 
 /**
@@ -101,7 +118,5 @@ export const ClerkPlatformProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownClerkError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new ClerkParseError({ body, cause }),
+  ...failures,
 });

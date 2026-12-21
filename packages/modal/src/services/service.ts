@@ -35,7 +35,13 @@ export class ServiceUserAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 6 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The service user doesn't exist (gRPC NOT_FOUND). */
 export class ServiceUserNotFound
@@ -47,7 +53,13 @@ export class ServiceUserNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The workspace's plan doesn't include service users (Modal's Starter plan). */
 export class ServiceUsersNotAvailable
@@ -59,7 +71,13 @@ export class ServiceUsersNotAvailable
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 400, message: { includes: "Service users are not available" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateServiceUserRequest {
   name?: string | undefined;
@@ -70,7 +88,7 @@ export interface CreateServiceUserRequest {
 }
 export interface CreateServiceUserResponse {
   tokenId: string;
-  tokenSecret: string | Redacted.Redacted<string>;
+  tokenSecret: Redacted.Redacted<string>;
   serviceUserId: string;
   expiresAt?: string | undefined;
 }
@@ -86,7 +104,8 @@ export type EnvironmentRole =
   | "ENVIRONMENT_ROLE_CONTRIBUTOR"
   | "ENVIRONMENT_ROLE_NO_ACCESS"
   | "ENVIRONMENT_ROLE_MODAL_ADMINISTERED_OBSERVER"
-  | "ENVIRONMENT_ROLE_CUSTOM";
+  | "ENVIRONMENT_ROLE_CUSTOM"
+  | (string & {});
 export type StringList = Array<string>;
 /** Workspace custom role. Built-in Viewer and Contributor are not represented here. */
 export interface EnvironmentRoleDefinition {
@@ -142,7 +161,7 @@ export interface RotateServiceUserRequest {
 export interface RotateServiceUserResponseRotationInfo {
   serviceUserName: string;
   tokenId: string;
-  tokenSecret: string | Redacted.Redacted<string>;
+  tokenSecret: Redacted.Redacted<string>;
   expiresAt?: string | undefined;
 }
 export type RotateServiceUserResponseRotationInfoList =

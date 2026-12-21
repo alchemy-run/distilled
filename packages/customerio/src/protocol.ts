@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * CustomerioProtocol -- hand-written.
  *
@@ -22,10 +16,19 @@ import {
  *             error classes by status, then the shared HTTP-status classes,
  *             then {@link UnknownCustomerioError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import {
   UnknownCustomerioError,
   CustomerioParseError,
@@ -40,10 +43,15 @@ import {
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
-export type CustomerioOpError = CustomerioServiceError | ErrorOf<typeof CustomerioProtocol>;
+export type CustomerioOpError =
+  | CustomerioServiceError
+  | ErrorOf<typeof CustomerioProtocol | typeof CustomerioPublicProtocol>;
 
-/** Context (requirements) shared by every generated Customer.io operation. */
+/** Context (requirements) of every Customer.io operation that sends credentials. */
 export type CustomerioOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type CustomerioPublicOpContext = HttpClient.HttpClient;
 
 /**
  * Customer.io error bodies are one of:
@@ -85,6 +93,12 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownCustomerioError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new CustomerioParseError({ body, cause }),
+};
+
 export const CustomerioProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
   // request, on the calling fiber) picks up context-provided credentials.
@@ -93,7 +107,12 @@ export const CustomerioProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownCustomerioError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new CustomerioParseError({ body, cause }),
+  ...failures,
+});
+
+export const CustomerioPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

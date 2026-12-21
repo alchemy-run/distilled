@@ -77,6 +77,12 @@ export default defineConfig({
             property: "fetch",
             message: GLOBAL_FETCH,
           })),
+          {
+            object: "process",
+            property: "env",
+            message:
+              "process.env ignores the caller's ConfigProvider. Read it with @distilled.cloud/core/config (EffectConfig.get, String, Redacted).",
+          },
         ],
         "no-restricted-globals": ["error", { name: "fetch", message: GLOBAL_FETCH }],
         "no-empty": ["error", { allowEmptyCatch: false }],
@@ -107,6 +113,7 @@ export default defineConfig({
     },
   ],
   rules: {
+    "distilled/module-doc-first": "error",
     "no-irregular-whitespace": "off",
     "typescript/no-misused-new": "off",
     "require-yield": "off",

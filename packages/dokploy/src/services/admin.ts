@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,38 +57,47 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
-export interface SetupAdminMonitoringRequestMetricsConfigServerThresholds {
+export class NotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 404 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export interface GetAdminAgentSettingsRequest {}
+export type GetAdminAgentSettingsResponse = unknown;
+export interface SetupAdminMonitoringRequestAgentConfigThresholds {
   cpu: number;
   memory: number;
 }
-export interface SetupAdminMonitoringRequestMetricsConfigServer {
-  refreshRate: number;
-  port: number;
-  token: string | Redacted.Redacted<string>;
-  urlCallback: string;
+export interface SetupAdminMonitoringRequestAgentConfig {
+  url: string;
+  token: Redacted.Redacted<string>;
+  interval: number;
+  headers: string;
   retentionDays: number;
-  cronJob: string;
-  thresholds: SetupAdminMonitoringRequestMetricsConfigServerThresholds;
-}
-export type SetupAdminMonitoringRequestMetricsConfigContainersServicesIncludeList = Array<string>;
-export type SetupAdminMonitoringRequestMetricsConfigContainersServicesExcludeList = Array<string>;
-export interface SetupAdminMonitoringRequestMetricsConfigContainersServices {
-  include?: SetupAdminMonitoringRequestMetricsConfigContainersServicesIncludeList | undefined;
-  exclude?: SetupAdminMonitoringRequestMetricsConfigContainersServicesExcludeList | undefined;
-}
-export interface SetupAdminMonitoringRequestMetricsConfigContainers {
-  refreshRate: number;
-  services: SetupAdminMonitoringRequestMetricsConfigContainersServices;
-}
-export interface SetupAdminMonitoringRequestMetricsConfig {
-  server: SetupAdminMonitoringRequestMetricsConfigServer;
-  containers: SetupAdminMonitoringRequestMetricsConfigContainers;
+  thresholds: SetupAdminMonitoringRequestAgentConfigThresholds;
 }
 export interface SetupAdminMonitoringRequest {
-  metricsConfig: SetupAdminMonitoringRequestMetricsConfig;
+  agentConfig?: SetupAdminMonitoringRequestAgentConfig | undefined;
 }
 export type SetupAdminMonitoringResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {
@@ -114,6 +126,35 @@ export interface ErrorFORBIDDEN {
   /** An array of issues that were responsible for the error */
   issues?: ErrorFORBIDDENIssuesList | undefined;
 }
+export type ErrorNOTFOUNDIssuesItem = ErrorBADREQUESTIssuesItem;
+/** An array of issues that were responsible for the error */
+export type ErrorNOTFOUNDIssuesList = Array<ErrorBADREQUESTIssuesItem>;
+/** The error information */
+export interface ErrorNOTFOUND {
+  /** The error message */
+  message: string;
+  /** The error code */
+  code: string;
+  /** An array of issues that were responsible for the error */
+  issues?: ErrorNOTFOUNDIssuesList | undefined;
+}
+export type GetAdminAgentSettingsError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const getAdminAgentSettings: API.OperationMethod<
+  GetAdminAgentSettingsRequest,
+  GetAdminAgentSettingsResponse,
+  GetAdminAgentSettingsError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(4, __c1, 0) as any as S.Schema<GetAdminAgentSettingsRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<GetAdminAgentSettingsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetAdminAgentSettings",
+}));
+
 export type SetupAdminMonitoringError = BadRequest | Forbidden | DokployOpError;
 export const setupAdminMonitoring: API.OperationMethod<
   SetupAdminMonitoringRequest,
@@ -121,8 +162,8 @@ export const setupAdminMonitoring: API.OperationMethod<
   SetupAdminMonitoringError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(14, __c1, 6) as any as S.Schema<SetupAdminMonitoringRequest>,
-  output: __S(15, __c1, 7) as any as S.Schema<SetupAdminMonitoringResponse>,
+  input: __S(14, __c3, 2) as any as S.Schema<SetupAdminMonitoringRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<SetupAdminMonitoringResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -156,56 +197,44 @@ function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/admin.getAgentSettings", code: 200 })),
+      ).annotate({ identifier: "GetAdminAgentSettingsRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "GetAdminAgentSettingsResponse",
+      });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
         S.Struct({
           cpu: S.Number,
           memory: S.Number,
         }),
-      ).annotate({ identifier: "SetupAdminMonitoringRequestMetricsConfigServerThresholds" });
+      ).annotate({ identifier: "SetupAdminMonitoringRequestAgentConfigThresholds" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          refreshRate: S.Number,
-          port: S.Number,
+          url: S.String,
           token: S.String.pipe(T.SensitiveValue({})),
-          urlCallback: S.String,
+          interval: S.Number,
+          headers: S.String,
           retentionDays: S.Number,
-          cronJob: S.String,
-          thresholds: __S(8, __c1, 0),
+          thresholds: __S(12, __c3, 0),
         }),
-      ).annotate({ identifier: "SetupAdminMonitoringRequestMetricsConfigServer" });
+      ).annotate({ identifier: "SetupAdminMonitoringRequestAgentConfig" });
     case 2:
-      return S.Array(S.String);
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          include: S.optional(__S(10, __c1, 2)),
-          exclude: S.optional(__S(10, __c1, 2)),
-        }),
-      ).annotate({ identifier: "SetupAdminMonitoringRequestMetricsConfigContainersServices" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          refreshRate: S.Number,
-          services: __S(11, __c1, 3),
-        }),
-      ).annotate({ identifier: "SetupAdminMonitoringRequestMetricsConfigContainers" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          server: __S(9, __c1, 1),
-          containers: __S(12, __c1, 4),
-        }),
-      ).annotate({ identifier: "SetupAdminMonitoringRequestMetricsConfig" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          metricsConfig: __S(13, __c1, 5),
+          agentConfig: S.optional(__S(13, __c3, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/admin.setupMonitoring", code: 200 })),
       ).annotate({ identifier: "SetupAdminMonitoringRequest" });
-    case 7:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "SetupAdminMonitoringResponse",
-      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

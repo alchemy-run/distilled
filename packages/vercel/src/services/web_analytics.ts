@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +51,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +68,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -67,7 +85,13 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type AggregateEventsRequestByItemCase0 =
   | "hour"
@@ -128,6 +152,7 @@ export interface AggregateEventsResponseDataCase0Item {
   eventName?: string | undefined;
   flags?: string | undefined;
   groupId?: string | undefined;
+  isBot?: string | undefined;
   osName?: string | undefined;
   projectId?: string | undefined;
   projectName?: string | undefined;
@@ -157,6 +182,7 @@ export interface AggregateEventsResponseDataCase1Item {
   eventName: string;
   flags: string;
   groupId: string;
+  isBot: string;
   osName: string;
   projectId: string;
   projectName: string;
@@ -177,7 +203,7 @@ export type AggregateEventsResponseDataCase1List = Array<AggregateEventsResponse
 export type AggregateEventsResponseData =
   | AggregateEventsResponseDataCase0List
   | AggregateEventsResponseDataCase1List;
-export type AggregateEventsResponseQueryGroupByItemCase1 =
+export type AggregateEventsResponseQueryGroupByItem =
   | "browserName"
   | "country"
   | "deviceType"
@@ -193,10 +219,8 @@ export type AggregateEventsResponseQueryGroupByItemCase1 =
   | "utmContent"
   | "utmMedium"
   | "utmSource"
-  | "utmTerm";
-export type AggregateEventsResponseQueryGroupByItem =
-  | string
-  | AggregateEventsResponseQueryGroupByItemCase1;
+  | "utmTerm"
+  | (string & {});
 export type AggregateEventsResponseQueryGroupByList =
   Array<AggregateEventsResponseQueryGroupByItem>;
 export interface AggregateEventsResponseQuery {
@@ -266,6 +290,7 @@ export interface AggregatePageviewsResponseDataCase0Item {
   environment?: string | undefined;
   flags?: string | undefined;
   groupId?: string | undefined;
+  isBot?: string | undefined;
   osName?: string | undefined;
   projectId?: string | undefined;
   projectName?: string | undefined;
@@ -294,6 +319,7 @@ export interface AggregatePageviewsResponseDataCase1Item {
   environment: string;
   flags: string;
   groupId: string;
+  isBot: string;
   osName: string;
   projectId: string;
   projectName: string;
@@ -315,7 +341,7 @@ export type AggregatePageviewsResponseDataCase1List =
 export type AggregatePageviewsResponseData =
   | AggregatePageviewsResponseDataCase0List
   | AggregatePageviewsResponseDataCase1List;
-export type AggregatePageviewsResponseQueryGroupByItemCase1 =
+export type AggregatePageviewsResponseQueryGroupByItem =
   | "browserName"
   | "country"
   | "deviceType"
@@ -329,10 +355,8 @@ export type AggregatePageviewsResponseQueryGroupByItemCase1 =
   | "utmContent"
   | "utmMedium"
   | "utmSource"
-  | "utmTerm";
-export type AggregatePageviewsResponseQueryGroupByItem =
-  | string
-  | AggregatePageviewsResponseQueryGroupByItemCase1;
+  | "utmTerm"
+  | (string & {});
 export type AggregatePageviewsResponseQueryGroupByList =
   Array<AggregatePageviewsResponseQueryGroupByItem>;
 export interface AggregatePageviewsResponseQuery {
@@ -444,7 +468,7 @@ export const aggregateEvents: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1, __c0, 1) as any as S.Schema<AggregateEventsRequest>,
-  output: __S(4, __c0, 4) as any as S.Schema<AggregateEventsResponse>,
+  output: __S(2, __c0, 2) as any as S.Schema<AggregateEventsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -466,8 +490,8 @@ export const aggregatePageviews: API.OperationMethod<
   AggregatePageviewsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9, __c1, 1) as any as S.Schema<AggregatePageviewsRequest>,
-  output: __S(12, __c1, 4) as any as S.Schema<AggregatePageviewsResponse>,
+  input: __S(9, __c2, 1) as any as S.Schema<AggregatePageviewsRequest>,
+  output: __S(10, __c2, 2) as any as S.Schema<AggregatePageviewsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -484,8 +508,8 @@ export const countEvents: API.OperationMethod<
   CountEventsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<CountEventsRequest>,
-  output: __S(17, __c2, 1) as any as S.Schema<CountEventsResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<CountEventsRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<CountEventsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -507,8 +531,8 @@ export const countPageviews: API.OperationMethod<
   CountPageviewsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<CountPageviewsRequest>,
-  output: __S(33, __c4, 1) as any as S.Schema<CountPageviewsResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<CountPageviewsRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<CountPageviewsResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -529,8 +553,8 @@ export const createSpeedInsightsToggle: API.OperationMethod<
   CreateSpeedInsightsToggleError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c5, 0) as any as S.Schema<CreateSpeedInsightsToggleRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<CreateSpeedInsightsToggleResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<CreateSpeedInsightsToggleRequest>,
+  output: __S(25, __c6, 1) as any as S.Schema<CreateSpeedInsightsToggleResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -546,8 +570,8 @@ export const createWebInsightsToggle: API.OperationMethod<
   CreateWebInsightsToggleError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<CreateWebInsightsToggleRequest>,
-  output: __S(49, __c6, 1) as any as S.Schema<CreateWebInsightsToggleResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<CreateWebInsightsToggleRequest>,
+  output: __S(29, __c7, 1) as any as S.Schema<CreateWebInsightsToggleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -577,22 +601,10 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "AggregateEventsRequest" });
     case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(S.String),
-          groupBy: S.optional(__S(2, __c0, 2)),
-          limit: S.Number,
-          since: S.String,
-          until: S.String,
-        }),
-      ).annotate({ identifier: "AggregateEventsResponseQuery" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           data: S.Unknown,
-          query: __S(3, __c0, 3),
+          query: __S(5, __c1, 1),
           version: S.Number,
         }),
       ).annotate({ identifier: "AggregateEventsResponse" });
@@ -601,12 +613,28 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.String);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(S.String),
+          groupBy: S.optional(__S(4, __c1, 0)),
+          limit: S.Number,
+          since: S.String,
+          until: S.String,
+        }),
+      ).annotate({ identifier: "AggregateEventsResponseQuery" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Query()),
-          by: __S(8, __c1, 0).pipe(T.Query()),
+          by: __S(8, __c2, 0).pipe(T.Query()),
           since: S.Unknown.pipe(T.Query()),
           until: S.Unknown.pipe(T.Query()),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -618,28 +646,16 @@ function __c1(j: number): any {
         ),
       ).annotate({ identifier: "AggregatePageviewsRequest" });
     case 2:
-      return S.Array(S.Unknown);
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          filter: S.optional(S.String),
-          groupBy: S.optional(__S(10, __c1, 2)),
-          limit: S.Number,
-          since: S.String,
-          until: S.String,
-        }),
-      ).annotate({ identifier: "AggregatePageviewsResponseQuery" });
-    case 4:
       return S.suspend(() =>
         S.Struct({
           data: S.Unknown,
-          query: __S(11, __c1, 3),
+          query: __S(5, __c1, 1),
           version: S.Number,
         }),
       ).annotate({ identifier: "AggregatePageviewsResponse" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -656,13 +672,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.Unknown,
-          query: __S(24, __c3, 0),
+          query: __S(16, __c4, 0),
           version: S.Number,
         }),
       ).annotate({ identifier: "CountEventsResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -674,7 +690,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CountEventsResponseQuery" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -691,13 +707,13 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: S.Unknown,
-          query: __S(24, __c3, 0),
+          query: __S(16, __c4, 0),
           version: S.Number,
         }),
       ).annotate({ identifier: "CountPageviewsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -715,7 +731,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateSpeedInsightsToggleResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

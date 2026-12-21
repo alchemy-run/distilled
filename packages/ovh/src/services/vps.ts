@@ -64,7 +64,7 @@ export interface ConfirmVpsTerminationRequest {
   /** All reasons you can provide for a service termination */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by email to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmVpsTerminationResponse = string;
 export interface CreateVpsAutomatedBackupRescheduleRequest {
@@ -248,7 +248,7 @@ export interface CreateVpsOpenConsoleAccessRequest {
 /** A VNC connection informations */
 export interface VpsVnc {
   host?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port?: number | undefined;
 }
 /** Id of the vps.Software type fetched in /template/{id}/software */
@@ -4182,7 +4182,7 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(425, __c53, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(425, __c53, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/vps", code: 200 })),
       ).annotate({ identifier: "ListVpsRequest" });
   }

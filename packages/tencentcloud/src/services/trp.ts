@@ -1054,7 +1054,7 @@ export interface DescribeTmpTokenRequest {
   region?: string | undefined;
 }
 export interface DescribeTmpTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface DescribeTraceCodeByIdRequest {

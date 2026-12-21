@@ -26,6 +26,16 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export interface AddCollaboratorRequest {
+  /** The ID of the app to add the collaborator to. */
+  app_id: string;
+  /** The ID of the user to add as a collaborator. */
+  user_id: string;
+}
+export interface AddCollaboratorResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+}
 /** IDs of items to be deleted */
 export type BulkDeleteRequestIdsList = Array<string>;
 export interface BulkDeleteRequest {
@@ -125,17 +135,29 @@ export interface ConnectionsOpenResponse {
   /** The URL to connect to. */
   url: string;
 }
+export interface ConnectManagerRequest {
+  /** The ID of the app to connect to the calling manager app. */
+  app_id: string;
+}
+export interface ConnectManagerResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** The connected app's signing secret. Returned only to manager apps approved to read it, and only in their own org; absent for every other caller. */
+  signing_secret?: Redacted.Redacted<string> | undefined;
+}
 export interface CreateManifestRequest {
   /** A JSON app manifest encoded as a string. This manifest **must** use a valid [app manifest schema - read our guide to creating one](/app-manifests/configuring-apps-with-app-manifests#fields). */
   manifest: string;
   /** When called with an org token, which specific team to create app on */
   team_id?: string | undefined;
+  /** Set to `true` to also return an app-level token for the new app in `app_token`, so you can receive its events and interactions over Socket Mode. The manifest must set `settings.socket_mode_enabled` to `true`, or the call returns `socket_mode_not_enabled`. */
+  generate_app_token?: boolean | undefined;
 }
 export interface CreateManifestResponseCredentials {
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
-  verification_token?: string | Redacted.Redacted<string> | undefined;
-  signing_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
+  verification_token?: Redacted.Redacted<string> | undefined;
+  signing_secret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateManifestResponse {
   /** Always `true` (a failed call raises a typed error instead). */
@@ -147,7 +169,8 @@ export interface CreateManifestResponse {
   team_id?: string | undefined;
   /** The team domain where the app was created on */
   team_domain?: string | undefined;
-  app_token?: string | Redacted.Redacted<string> | undefined;
+  /** An app-level token (`xapp-`) with the `connections:write` and `authorizations:read` scopes. Returned only when `generate_app_token` is `true`. */
+  app_token?: Redacted.Redacted<string> | undefined;
 }
 /** A map of attributes referenced in expression */
 export type DatastoreCountRequestExpressionAttributesMap = { [key: string]: unknown | undefined };
@@ -242,6 +265,14 @@ export interface DeleteManifestResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
 }
+export interface DisconnectManagerRequest {
+  /** The ID of the managed app to disconnect from its manager. */
+  app_id: string;
+}
+export interface DisconnectManagerResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+}
 export interface ExportManifestRequest {
   /** The ID of the app whose configuration you want to export as a manifest. */
   app_id: string;
@@ -260,7 +291,7 @@ export interface GetAuthExternalRequest {
 export interface GetAuthExternalResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
-  external_token: string | Redacted.Redacted<string>;
+  external_token: Redacted.Redacted<string>;
   token_response_extras: unknown;
 }
 export interface GetDatastoreRequest {
@@ -279,6 +310,60 @@ export interface GetDatastoreResponse {
   datastore?: string | undefined;
   /** attribute names and values of the item */
   item?: GetDatastoreResponseItemMap | undefined;
+}
+/** When called with an org token, the workspaces within that org to create grants on. Workspace IDs only: unlike `team_id`, an enterprise ID is rejected, so this argument can never fan the install out to the whole org and never marks the app for future workspaces. Mutually exclusive with `team_id`. Ignored if the API call is sent using a workspace-level token. */
+export type InstallManagedRequestTeamIdsList = Array<string>;
+/** List of bot scopes to request for the managed app. Must be a subset of the app's configured bot scopes. Defaults to all configured bot scopes if omitted. */
+export type InstallManagedRequestBotScopesList = Array<string>;
+/** List of user scopes to request for the managed app, for a user token issued to the calling user. Must be a subset of the app's configured user scopes. Defaults to all configured user scopes if omitted. Only for manager apps enabled for user scopes, and only with a user token: rejected with `user_scopes_not_allowed_for_bot_token` on a bot token. */
+export type InstallManagedRequestUserScopesList = Array<string>;
+export interface InstallManagedRequest {
+  app_id: string;
+  /** When called with an org token, one can specify a single workspace within that org to create a grant on, or provide the enterprise ID to grant to all workspaces. Mutually exclusive with `team_ids`. This field will be ignored if the API call is sent using a workspace-level token. */
+  team_id?: string | undefined;
+  /** When called with an org token, the workspaces within that org to create grants on. Workspace IDs only: unlike `team_id`, an enterprise ID is rejected, so this argument can never fan the install out to the whole org and never marks the app for future workspaces. Mutually exclusive with `team_id`. Ignored if the API call is sent using a workspace-level token. */
+  team_ids?: InstallManagedRequestTeamIdsList | undefined;
+  /** Only applies when the install grants the app to every workspace in the org (an org token with no `team_id`, or the enterprise ID passed as `team_id`). By default such an install also marks the app to be granted automatically on workspaces created later. Set to `true` to grant only the workspaces that exist now, leaving later ones to a subsequent `apps.managedInstall` call. Ignored when `team_id` names a single workspace or when `team_ids` is used, neither of which grants future workspaces. */
+  exclude_future_workspaces?: boolean | undefined;
+  /** List of bot scopes to request for the managed app. Must be a subset of the app's configured bot scopes. Defaults to all configured bot scopes if omitted. */
+  bot_scopes?: InstallManagedRequestBotScopesList | undefined;
+  /** List of user scopes to request for the managed app, for a user token issued to the calling user. Must be a subset of the app's configured user scopes. Defaults to all configured user scopes if omitted. Only for manager apps enabled for user scopes, and only with a user token: rejected with `user_scopes_not_allowed_for_bot_token` on a bot token. */
+  user_scopes?: InstallManagedRequestUserScopesList | undefined;
+  /** Set to `true` to file an admin approval request for the calling user when the install would return `app_approval_request_eligible`; returns `app_approval_request_pending` with `request_id` instead. Scope and app errors are checked first. User tokens only. */
+  request_approval?: boolean | undefined;
+  /** Reason shown to admins on the request filed by `request_approval`. Plain text: `<` and `>` are rejected. Defaults to one naming the manager app and the user. */
+  approval_request_reason?: string | undefined;
+}
+/** Set of corresponding tokens for the managed app. */
+export interface InstallManagedResponseApiAccessTokens {
+  /** App level token with connections:write if socket mode is enabled. */
+  app_level_token?: Redacted.Redacted<string> | undefined;
+  /** Bot API access token if bot scopes are requested. */
+  bot_access_token?: Redacted.Redacted<string> | undefined;
+  /** Bot refresh token if token rotation is enabled. */
+  bot_refresh_token?: Redacted.Redacted<string> | undefined;
+  /** Number of seconds when the bot token expires. */
+  bot_token_expires_in?: number | undefined;
+  /** User API access token for the calling user, if user scopes are requested. Never returned on a bot-token call. */
+  user_access_token?: Redacted.Redacted<string> | undefined;
+  /** User refresh token if token rotation is enabled. */
+  user_refresh_token?: Redacted.Redacted<string> | undefined;
+  /** Number of seconds when the user token expires. */
+  user_token_expires_in?: number | undefined;
+}
+/** The workspaces this call granted the app on, resolved from the `team_ids` argument or from a `team_id` naming a single workspace. Every workspace listed has a grant, because a refused grant returns `installation_failed` instead. Absent when the call named no workspace, including the org-wide install, whose grant covers every workspace in the org and is described by `team_id`. A workspace that already had a grant is still listed, and its existing grant is left untouched. */
+export type InstallManagedResponseTeamIdsList = Array<string>;
+export interface InstallManagedResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  /** Set of corresponding tokens for the managed app. */
+  api_access_tokens?: InstallManagedResponseApiAccessTokens | undefined;
+  app_id: string;
+  /** The managed app's signing secret. Returned only to manager apps approved to read it, and only in their own org; absent for every other caller. */
+  signing_secret?: Redacted.Redacted<string> | undefined;
+  team_id: string;
+  /** The workspaces this call granted the app on, resolved from the `team_ids` argument or from a `team_id` naming a single workspace. Every workspace listed has a grant, because a refused grant returns `installation_failed` instead. Absent when the call named no workspace, including the org-wide install, whose grant covers every workspace in the org and is described by `team_id`. A workspace that already had a grant is still listed, and its existing grant is left untouched. */
+  team_ids?: InstallManagedResponseTeamIdsList | undefined;
 }
 /** The direction you want the data sorted by (always by timestamp) */
 export type ListActivitiesRequestSortDirection = "asc" | "desc";
@@ -317,6 +402,27 @@ export interface ListActivitiesResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
   activities: ListActivitiesResponseActivitiesList;
+  /** Pagination metadata. An empty `next_cursor` means the last page. */
+  response_metadata?: DatastoreQueryResponseResponseMetadata | undefined;
+}
+export interface ListCollaboratorsRequest {
+  /** The ID of the app to list collaborators for. */
+  app_id: string;
+  /** The maximum number of items to return. Must be between 1 - 1000 both inclusive. */
+  limit?: number | undefined;
+  /** Set `cursor` to `next_cursor` returned by the previous call to list items in the next page */
+  cursor?: string | undefined;
+}
+export interface ListCollaboratorsResponseCollaboratorsItem {
+  user_id?: string | undefined;
+}
+export type ListCollaboratorsResponseCollaboratorsList =
+  Array<ListCollaboratorsResponseCollaboratorsItem>;
+/** Pagination metadata. An empty `next_cursor` means the last page. */
+export type ListCollaboratorsResponseResponseMetadata = DatastoreQueryResponseResponseMetadata;
+export interface ListCollaboratorsResponse {
+  ok: boolean;
+  collaborators: ListCollaboratorsResponseCollaboratorsList;
   /** Pagination metadata. An empty `next_cursor` means the last page. */
   response_metadata?: DatastoreQueryResponseResponseMetadata | undefined;
 }
@@ -365,6 +471,18 @@ export interface PutDatastoreResponse {
   /** attribute names and values of the item */
   item?: PutDatastoreResponseItemMap | undefined;
 }
+export interface RemoveCollaboratorRequest {
+  /** The ID of the app the user is a collaborator on. */
+  app_id: string;
+  /** The ID of the user to remove as a collaborator. */
+  user_id: string;
+}
+export type RemoveCollaboratorResponseWarningsList = Array<string>;
+export interface RemoveCollaboratorResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+  warnings?: RemoveCollaboratorResponseWarningsList | undefined;
+}
 /** The connection to render. Its `icon_url` defaults to the app's own avatar when omitted. */
 export interface RequestAuthRequestPrimaryProvider {
   value: string;
@@ -390,6 +508,20 @@ export interface RequestAuthResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
 }
+/** The workspaces to revoke the app's access on. Workspace IDs only: an enterprise ID is rejected, so this method can never revoke the app across the whole org, and it never clears the org-wide install or the setting that grants workspaces created later. A workspace the app has no grant on is accepted and ignored, so the same request can safely be sent again. */
+export type RevokeManagedTeamAccessRequestTeamIdsList = Array<string>;
+export interface RevokeManagedTeamAccessRequest {
+  /** Encoded ID of the managed app to revoke workspace access from. Must be an app the calling manager app manages. */
+  app_id: string;
+  /** The workspaces to revoke the app's access on. Workspace IDs only: an enterprise ID is rejected, so this method can never revoke the app across the whole org, and it never clears the org-wide install or the setting that grants workspaces created later. A workspace the app has no grant on is accepted and ignored, so the same request can safely be sent again. */
+  team_ids: RevokeManagedTeamAccessRequestTeamIdsList;
+  /** Set to `true` to also stop the app being granted automatically on workspaces created later. An org-wide `apps.managedInstall` marks the app for that, and revoking workspaces does not undo it, so an app revoked everywhere otherwise comes back on the next workspace the org creates. Applied before any grant is removed, so a failed request leaves the app's current grants untouched and is safe to retry. */
+  exclude_future_workspaces?: boolean | undefined;
+}
+export interface RevokeManagedTeamAccessResponse {
+  /** Always `true` (a failed call raises a typed error instead). */
+  ok: boolean;
+}
 export interface SetIconRequest {
   /** The ID of the app whose icon you want to set. */
   app_id: string;
@@ -402,13 +534,21 @@ export interface SetIconResponse {
   /** Always `true` (a failed call raises a typed error instead). */
   ok: boolean;
 }
-/** Who can interact with the app. Use everyone to allow all members, or app_owner to restrict access to the app's owner. */
-export type SetManagedPermissionsRequestPermissions = "everyone" | "app_owner";
+/** Who can interact with the app. Use everyone to allow all members, app_owner to restrict access to the app's owner, or specific_users to allow only the members and user groups you list in user_ids and usergroup_ids. */
+export type SetManagedPermissionsRequestPermissions = "everyone" | "app_owner" | "specific_users";
+/** The members who may interact with the app. With specific_users, pass user_ids, usergroup_ids, or both; neither is allowed with any other value. The lists don't include the app's owner unless you list them. user_ids and usergroup_ids together may hold at most 200 entries. */
+export type SetManagedPermissionsRequestUserIdsList = Array<string>;
+/** The user groups whose members may interact with the app. Each must be an org-level or IdP-synced user group in the app's organization. Allowed only with specific_users, alongside or instead of user_ids, and only in Enterprise orgs. */
+export type SetManagedPermissionsRequestUsergroupIdsList = Array<string>;
 export interface SetManagedPermissionsRequest {
   /** Encoded ID of the managed app to configure */
   app_id: string;
-  /** Who can interact with the app. Use everyone to allow all members, or app_owner to restrict access to the app's owner. */
+  /** Who can interact with the app. Use everyone to allow all members, app_owner to restrict access to the app's owner, or specific_users to allow only the members and user groups you list in user_ids and usergroup_ids. */
   permissions: SetManagedPermissionsRequestPermissions | (string & {});
+  /** The members who may interact with the app. With specific_users, pass user_ids, usergroup_ids, or both; neither is allowed with any other value. The lists don't include the app's owner unless you list them. user_ids and usergroup_ids together may hold at most 200 entries. */
+  user_ids?: SetManagedPermissionsRequestUserIdsList | undefined;
+  /** The user groups whose members may interact with the app. Each must be an org-level or IdP-synced user group in the app's organization. Allowed only with specific_users, alongside or instead of user_ids, and only in Enterprise orgs. */
+  usergroup_ids?: SetManagedPermissionsRequestUsergroupIdsList | undefined;
 }
 export interface SetManagedPermissionsResponse {
   /** Always `true` (a failed call raises a typed error instead). */
@@ -418,7 +558,7 @@ export interface UninstallAppRequest {
   /** Issued when you created your application. */
   client_id: string;
   /** Issued when you created your application. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface UninstallAppResponse {
   /** Always `true` (a failed call raises a typed error instead). */
@@ -489,6 +629,24 @@ export interface ValidateManifestResponse {
   /** Non-blocking warnings from app manifest validation. */
   warnings?: ValidateManifestResponseWarningsList | undefined;
 }
+export type AddCollaboratorError = SlackOpError;
+/** Add a collaborator to a managed app Required scopes -- configuration: `app_configurations:write`; user: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `app_edit_disabled` -- The app cannot be edited. - `app_not_found` -- The given app cannot be found. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. - `user_not_found` -- The given user cannot be found. - `user_already_collaborator` -- The user is already a collaborator for this app. - `cannot_add_collaborator` -- Unable to add the given user as a collaborator for this app. See https://docs.slack.dev/reference/methods/apps.collaborators.add */
+export const addCollaborator: API.OperationMethod<
+  AddCollaboratorRequest,
+  AddCollaboratorResponse,
+  AddCollaboratorError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<AddCollaboratorRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<AddCollaboratorResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AddCollaborator",
+}));
+
 export type BulkDeleteError = SlackOpError;
 /** Delete items from a datastore in bulk Required scopes -- bot: `datastore:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `invalid_arguments` -- The request is missing required arguments. - `invalid_datastore` -- The provided datastore is invalid. - `invalid_auth` -- Not authorized to create datastore items. - `app_not_hosted` -- The app developer is not using a Slack-hosted environment. App datastores are exclusively available for Slack-hosted apps. - `datastore_error` -- Datastore error - `access_denied` -- Not authorized to access the datastore. - `invalid_app_id` -- The app_id provided is not valid for team and user. - `free_team_not_allowed` -- Datastore put not allowed on a free team. - `team_quota_exceeded` -- Total number of requests exceeded team quota. - `datastore_migration_in_progress` -- The datastore is currently unavailable due to an in progress Enterprise org migration. - `unknown_method` -- This method does not exist - `partial_failure` -- some items failed to be deleted - `restricted_plan_level` -- Feature is not available on this team See https://docs.slack.dev/reference/methods/apps.datastore.bulkDelete */
 export const bulkDelete: API.OperationMethod<
@@ -497,8 +655,8 @@ export const bulkDelete: API.OperationMethod<
   BulkDeleteError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<BulkDeleteRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<BulkDeleteResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<BulkDeleteRequest>,
+  output: __S(9, __c2, 1) as any as S.Schema<BulkDeleteResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -515,8 +673,8 @@ export const bulkGet: API.OperationMethod<
   BulkGetError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<BulkGetRequest>,
-  output: __S(9, __c2, 1) as any as S.Schema<BulkGetResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<BulkGetRequest>,
+  output: __S(61, __c15, 1) as any as S.Schema<BulkGetResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -533,8 +691,8 @@ export const bulkPut: API.OperationMethod<
   BulkPutError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<BulkPutRequest>,
-  output: __S(65, __c16, 1) as any as S.Schema<BulkPutResponse>,
+  input: __S(112, __c28, 0) as any as S.Schema<BulkPutRequest>,
+  output: __S(113, __c28, 1) as any as S.Schema<BulkPutResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -551,8 +709,8 @@ export const bulkUpdate: API.OperationMethod<
   BulkUpdateError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<BulkUpdateRequest>,
-  output: __S(91, __c22, 3) as any as S.Schema<BulkUpdateResponse>,
+  input: __S(124, __c31, 0) as any as S.Schema<BulkUpdateRequest>,
+  output: __S(127, __c31, 3) as any as S.Schema<BulkUpdateResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -562,15 +720,15 @@ export const bulkUpdate: API.OperationMethod<
 }));
 
 export type ConnectionsOpenError = SlackOpError;
-/** Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive events and interactive payloads over. Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `forbidden_team` -- The authenticated team cannot use this API - `insecure_request` -- The method was not called via a `POST` request. - `internal_error` -- An unexpected exception with the service has occurred. - `invalid_auth` -- The provided [app-level token](/authentication/tokens#app) wasn't valid. - `missing_args` -- An [app-level token](/authentication/tokens#app) wasn't provided. See https://docs.slack.dev/reference/methods/apps.connections.open */
+/** Generate a temporary Socket Mode WebSocket URL that your app can connect to in order to receive events and interactive payloads over. Required scopes -- app_level: `connections:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `forbidden_team` -- The authenticated team cannot use this API - `insecure_request` -- The method was not called via a `POST` request. - `internal_error` -- An unexpected exception with the service has occurred. - `invalid_auth` -- The provided [app-level token](/authentication/tokens#app) wasn't valid. - `missing_args` -- An [app-level token](/authentication/tokens#app) wasn't provided. See https://docs.slack.dev/reference/methods/apps.connections.open */
 export const connectionsOpen: API.OperationMethod<
   ConnectionsOpenRequest,
   ConnectionsOpenResponse,
   ConnectionsOpenError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(92, __c23, 0) as any as S.Schema<ConnectionsOpenRequest>,
-  output: __S(93, __c23, 1) as any as S.Schema<ConnectionsOpenResponse>,
+  input: __S(128, __c32, 0) as any as S.Schema<ConnectionsOpenRequest>,
+  output: __S(129, __c32, 1) as any as S.Schema<ConnectionsOpenResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -579,16 +737,34 @@ export const connectionsOpen: API.OperationMethod<
   span: "ConnectionsOpen",
 }));
 
+export type ConnectManagerError = SlackOpError;
+/** Connect an existing app to the calling manager app so the manager app can configure it. The calling user must be an owner of the app being connected. Required scopes -- user: `app_configurations:write` Rate limit tier: 1 Method-specific errors (the `error` slug on the SlackError): - `invalid_app_id` -- The provided app_id is not valid. - `app_not_found` -- The specified app was not found, has been deleted, is not reachable from the calling token, or the calling user is not an owner of it. These cases are deliberately indistinguishable. - `app_not_eligible` -- The specified app cannot be managed by a manager app. Refer to [eligibility](/reference/methods/apps.connectManager#eligibility) for which apps qualify. - `app_already_managed` -- The specified app is already managed by the calling manager app. - `app_managed_by_other_manager_app` -- The specified app was created by, or is currently managed by, a different manager app. An app can only be connected to the manager app it already belongs to. - `manager_app_not_found` -- The calling token does not belong to an app. - `invalid_manager_app` -- The calling app is not a valid manager app. - `manager_app_outside_org` -- The calling token is for an org other than the manager app's own. A manager app can only connect apps in the org it was developed in. - `managed_app_limit_reached` -- The calling manager app already manages the maximum number of apps allowed in this org. - `no_permission` -- The calling user may not connect this app. Guests cannot connect apps to a manager app. See https://docs.slack.dev/reference/methods/apps.connectManager */
+export const connectManager: API.OperationMethod<
+  ConnectManagerRequest,
+  ConnectManagerResponse,
+  ConnectManagerError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(132, __c33, 0) as any as S.Schema<ConnectManagerRequest>,
+  output: __S(133, __c33, 1) as any as S.Schema<ConnectManagerResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ConnectManager",
+}));
+
 export type CreateManifestError = SlackOpError;
-/** Create an app from an app manifest. Required scopes -- configuration: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_app` -- An app created from the provided manifest would not be valid. - `invalid_arguments` -- Invalid API arguments provided. - `invalid_manager_app` -- The calling app is not enrolled as a manager app. Ensure the app has `app_configurations:write` in its configured scopes and its home team has manager app support enabled. - `invalid_manifest` -- The provided manifest file does not validate against schema. Consult the additional errors field to locate specific issues. - `invalid_team_id` -- The provided team ID is not valid - `not_in_team` -- Cannot create an app in a team that user is not a member of - `failed_adding_collaborator` -- Failed writing a collaborator record for this new app - `failed_creating_app` -- Failed to create the app model - `failed_datastore_operation` -- Failed while managing datastore infrastructure - `failed_generating_app_token` -- App level token failed to generate. - `feature_not_enabled` -- The required feature is not enabled for this workspace. - `managed_app_limit_reached` -- The manager app has reached the maximum number of managed apps it can create. - `ratelimited` -- Too many calls in succession to create endpoint during a short period of time. - `socket_mode_not_enabled` -- Socket mode is not enabled in manifest. - `enterprise_is_restricted` -- Org-level tokens are not allowed. - `unknown_method` -- Unknown method - `dynamic_client_registration_invalid_redirect_uri` -- The remote server rejected Slack's redirect URI during Dynamic Client Registration. The server must allowlist https://oauth2.slack.com/external/auth/callback as a valid redirect URI. - `dynamic_client_registration_failed` -- Dynamic client registration failed for an MCP server that requires OAuth authentication. - `oauth_metadata_not_found` -- Could not discover OAuth metadata for the MCP server. Ensure the server exposes a .well-known/oauth-authorization-server or .well-known/openid-configuration endpoint. - `dynamic_client_registration_not_supported` -- The MCP server's OAuth metadata does not include a registration endpoint. The server may not support Dynamic Client Registration. - `dynamic_client_registration_missing_oauth_endpoints` -- The MCP server's OAuth metadata is missing a required authorization or token endpoint. - `dynamic_client_registration_rejected` -- The MCP server rejected the Dynamic Client Registration request. - `dynamic_client_registration_invalid_response` -- The MCP server returned an invalid response during Dynamic Client Registration. - `restricted_action` -- Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead. See https://docs.slack.dev/reference/methods/apps.manifest.create */
+/** Create an app from an app manifest. Required scopes -- configuration: `app_configurations:write`; user: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_app` -- An app created from the provided manifest would not be valid. - `invalid_arguments` -- Invalid API arguments provided. - `invalid_manager_app` -- The calling app is not enrolled as a manager app. Ensure the app has `app_configurations:write` in its configured scopes and its home team has manager app support enabled. - `invalid_manifest` -- The provided manifest file does not validate against schema. Consult the additional errors field to locate specific issues. For an app with an `a2a` section, it's also returned when Slack can't read or use the agent card the manifest points to; the `errors` entry's `message` says why. - `invalid_team_id` -- The provided team ID is not valid - `not_in_team` -- Cannot create an app in a team that user is not a member of - `failed_adding_collaborator` -- Failed writing a collaborator record for this new app - `failed_creating_app` -- Failed to create the app model - `failed_datastore_operation` -- Failed while managing datastore infrastructure - `failed_generating_app_token` -- App level token failed to generate. - `feature_not_enabled` -- The required feature is not enabled for this workspace. - `managed_app_limit_reached` -- The manager app has reached the maximum number of managed apps it can create. - `ratelimited` -- Too many calls in succession to create endpoint during a short period of time. - `socket_mode_not_enabled` -- `generate_app_token` is `true`, but the manifest doesn't set `settings.socket_mode_enabled` to `true`. - `enterprise_is_restricted` -- Org-level tokens are not allowed. - `unknown_method` -- Unknown method - `dynamic_client_registration_invalid_redirect_uri` -- The remote server rejected Slack's redirect URI during Dynamic Client Registration. The server must allowlist https://oauth2.slack.com/external/auth/callback as a valid redirect URI. - `dynamic_client_registration_failed` -- Dynamic Client Registration failed for an MCP server or A2A agent that requires OAuth authentication. - `oauth_metadata_not_found` -- Could not discover OAuth metadata for the MCP server or A2A agent. Ensure the server exposes a .well-known/oauth-authorization-server or .well-known/openid-configuration endpoint. - `dynamic_client_registration_not_supported` -- The OAuth metadata of the MCP server or A2A agent does not include a registration endpoint. The server may not support Dynamic Client Registration. For an A2A agent, set `a2a.auth_type` to `manual_auth` and name the provider users sign in with in `a2a.auth_provider_key`. - `dynamic_client_registration_missing_oauth_endpoints` -- The OAuth metadata of the MCP server or A2A agent is missing a required authorization or token endpoint. - `dynamic_client_registration_rejected` -- The MCP server or A2A agent rejected the Dynamic Client Registration request. - `dynamic_client_registration_invalid_response` -- The MCP server or A2A agent returned an invalid response during Dynamic Client Registration. - `restricted_action` -- Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead. See https://docs.slack.dev/reference/methods/apps.manifest.create */
 export const createManifest: API.OperationMethod<
   CreateManifestRequest,
   CreateManifestResponse,
   CreateManifestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<CreateManifestRequest>,
-  output: __S(98, __c24, 2) as any as S.Schema<CreateManifestResponse>,
+  input: __S(136, __c34, 0) as any as S.Schema<CreateManifestRequest>,
+  output: __S(138, __c34, 2) as any as S.Schema<CreateManifestResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -605,8 +781,8 @@ export const datastoreCount: API.OperationMethod<
   DatastoreCountError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<DatastoreCountRequest>,
-  output: __S(101, __c25, 1) as any as S.Schema<DatastoreCountResponse>,
+  input: __S(140, __c35, 0) as any as S.Schema<DatastoreCountRequest>,
+  output: __S(141, __c35, 1) as any as S.Schema<DatastoreCountResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -625,8 +801,8 @@ export const datastoreQuery: API.PaginatedOperationMethod<
   DatastoreQueryResponseItemsItemMap
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(104, __c26, 0) as any as S.Schema<DatastoreQueryRequest>,
-    output: __S(105, __c26, 1) as any as S.Schema<DatastoreQueryResponse>,
+    input: __S(144, __c36, 0) as any as S.Schema<DatastoreQueryRequest>,
+    output: __S(145, __c36, 1) as any as S.Schema<DatastoreQueryResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -652,8 +828,8 @@ export const deleteAuthExternal: API.OperationMethod<
   DeleteAuthExternalError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<DeleteAuthExternalRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<DeleteAuthExternalResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<DeleteAuthExternalRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<DeleteAuthExternalResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -670,8 +846,8 @@ export const deleteDatastore: API.OperationMethod<
   DeleteDatastoreError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<DeleteDatastoreRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<DeleteDatastoreResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<DeleteDatastoreRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<DeleteDatastoreResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -681,15 +857,15 @@ export const deleteDatastore: API.OperationMethod<
 }));
 
 export type DeleteManifestError = SlackOpError;
-/** Permanently deletes an app created through app manifests. When called with a manager app token, this method can only delete apps that were created by that manager app. Required scopes -- configuration: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `app_not_eligible` -- The specified app is not eligible for this API. - `app_not_found` -- The specified app was not found. - `internal_error` -- Internal error. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- User described by the used token does not have proper permissions to take this action. - `published_app_only` -- This action is only permitted for published app IDs. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only delete apps that it originally created via apps.manifest.create. - `restricted_action` -- Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead. See https://docs.slack.dev/reference/methods/apps.manifest.delete */
+/** Permanently deletes an app created through app manifests. When called with a manager app token, this method can only delete apps the manager app manages. Required scopes -- configuration: `app_configurations:write`; user: `app_configurations:write`; bot: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `app_not_eligible` -- The specified app is not eligible for this API. - `app_not_found` -- The specified app was not found. - `internal_error` -- Internal error. - `invalid_app_id` -- The app ID passed in was invalid. - `no_permission` -- User described by the used token does not have proper permissions to take this action. - `published_app_only` -- This action is only permitted for published app IDs. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only delete apps it manages, whether it created them with apps.manifest.create or adopted them with apps.connectManager. - `restricted_action` -- Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead. See https://docs.slack.dev/reference/methods/apps.manifest.delete */
 export const deleteManifest: API.OperationMethod<
   DeleteManifestRequest,
   DeleteManifestResponse,
   DeleteManifestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<DeleteManifestRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<DeleteManifestResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<DeleteManifestRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<DeleteManifestResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -698,16 +874,34 @@ export const deleteManifest: API.OperationMethod<
   span: "DeleteManifest",
 }));
 
+export type DisconnectManagerError = SlackOpError;
+/** Disconnect the manager app from a managed app so it is no longer managed. The managed app's developer regains full control. Required scopes -- user: `app_configurations:write`; bot: `app_configurations:write` Rate limit tier: 1 Method-specific errors (the `error` slug on the SlackError): - `invalid_app_id` -- The provided app_id is not valid. - `app_not_found` -- The specified app was not found, has been deleted, or is not reachable from the calling token. These cases are deliberately indistinguishable. - `app_not_managed` -- The specified app is not currently managed by any manager app. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only disconnect apps that it currently manages. - `manager_app_not_found` -- The calling token does not belong to a valid manager app. - `feature_not_enabled` -- A bot token was used, but the bot token path is not enabled for the manager app's home team. Call this method with the manager app's user token instead. See https://docs.slack.dev/reference/methods/apps.disconnectManager */
+export const disconnectManager: API.OperationMethod<
+  DisconnectManagerRequest,
+  DisconnectManagerResponse,
+  DisconnectManagerError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<DisconnectManagerRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<DisconnectManagerResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DisconnectManager",
+}));
+
 export type ExportManifestError = SlackOpError;
-/** Export an app manifest from an existing app. When called with a manager app token, this method can only export apps that were created by that manager app. Required scopes -- configuration: `app_configurations:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `app_not_eligible` -- The specified app is not eligible for this API. - `app_not_found` -- The specified app was not found or has been deleted. - `failed_export` -- Failed to export manifest for given app ID - `internal_error` -- Internal error. - `invalid_app_id` -- The app ID passed is invalid. - `no_permission` -- User does not have proper permissions. - `unknown_method` -- This method does not exist. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only access apps that it originally created via apps.manifest.create. See https://docs.slack.dev/reference/methods/apps.manifest.export */
+/** Export an app manifest from an existing app. When called with a manager app token, this method can only export apps the manager app manages. Required scopes -- configuration: `app_configurations:read`; user: `app_configurations:read`; bot: `app_configurations:read` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `app_not_eligible` -- The specified app is not eligible for this API. - `app_not_found` -- The specified app was not found or has been deleted. - `failed_export` -- Failed to export manifest for given app ID - `internal_error` -- Internal error. - `invalid_app_id` -- The app ID passed is invalid. - `no_permission` -- User does not have proper permissions. - `unknown_method` -- This method does not exist. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only access apps it manages, whether it created them with apps.manifest.create or adopted them with apps.connectManager. See https://docs.slack.dev/reference/methods/apps.manifest.export */
 export const exportManifest: API.OperationMethod<
   ExportManifestRequest,
   ExportManifestResponse,
   ExportManifestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ExportManifestRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<ExportManifestResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<ExportManifestRequest>,
+  output: __S(33, __c8, 1) as any as S.Schema<ExportManifestResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -724,8 +918,8 @@ export const getAuthExternal: API.OperationMethod<
   GetAuthExternalError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetAuthExternalRequest>,
-  output: __S(29, __c7, 1) as any as S.Schema<GetAuthExternalResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetAuthExternalRequest>,
+  output: __S(37, __c9, 1) as any as S.Schema<GetAuthExternalResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -742,14 +936,32 @@ export const getDatastore: API.OperationMethod<
   GetDatastoreError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<GetDatastoreRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<GetDatastoreResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetDatastoreRequest>,
+  output: __S(44, __c11, 0) as any as S.Schema<GetDatastoreResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDatastore",
+}));
+
+export type InstallManagedError = SlackOpError;
+/** Install a managed app on behalf of a manager app Required scopes -- bot: `managed_apps:install`; user: `managed_apps:install` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `feature_not_available` -- The partner install feature is not available for this team - `invalid_app_id` -- App ID provided is not valid for team and user - `app_not_supported` -- Hosted apps are not supported for managed install - `invalid_app` -- Invalid app for team - `unknown_method` -- Unknown method or method not enabled - `service_limits_exceeded` -- Team has exceeded number of apps/integrations that can be installed - `scopes_exceed_app_config` -- Scopes requested exceed app configuration - `installation_failed` -- Installation failed, or the app installed but a requested workspace grant was refused. Safe to retry: the install is idempotent and grants are additive and deduplicated. - `workspace_denied_app` -- The app is denied for a workspace it would be granted to, by that workspace or by the org, so it can't be added there. Checked before installing, so normally nothing is installed. - `user_email_unverified` -- This actor must verify their email address before installing an app that can invite people to Slack - `installation_denied` -- This actor does not have access to install this app - `admin_approval_required` -- Admin Approved Apps is enabled and the app cannot be auto-installed, but there is no approval request to act on (for example, the app is approved and no matching automation rule exists). Includes `oauth_authorize_url`, an OAuth authorize link scoped to the token's workspace that the user can open to install the app manually. - `app_approval_request_eligible` -- This actor can request Admin approval for installation. Also returned on an org with Admin Approved Apps off when a non-admin's install would grant every workspace with no approval or matching rule. Includes `oauth_authorize_url`, an OAuth authorize link pinned to the team that refused: the token's own workspace or org when its check refuses, otherwise the org for an install granting every workspace, or the named workspace that refused. - `app_approval_request_pending` -- This actor's admin approval request is in pending state. Includes `request_id` when this call filed it with `request_approval`. Includes `oauth_authorize_url`, an OAuth authorize link pinned to the team that refused: the token's own workspace or org when its check refuses, otherwise the org for an install granting every workspace, or the named workspace that refused. - `app_approval_request_denied` -- This actor's admin approval request is denied, the org has denied the app, or the workspace does not allow approval requests. Except when the org has denied the app, includes `oauth_authorize_url`, an OAuth authorize link pinned to the team that refused: the token's own workspace or org when its check refuses, otherwise the org for an install granting every workspace, or the named workspace that refused. - `user_cannot_manage_app` -- This actor does not have permission to manage the app installation - `team_access_not_granted` -- The requested team isnt accessible - `specify_team_id_or_team_ids` -- Both `team_id` and `team_ids` were provided. Pass at most one of them. - `invalid_arguments` -- An argument failed schema validation, for example `team_ids` is empty, has more than 100 entries, or includes an ID that isn't a workspace ID. - `manager_app_not_eligible` -- The manager app is not eligible for child app auto-install - `user_scopes_not_permitted` -- The manager app is not enabled to install managed apps with user token scopes. Remove user scopes from the app manifest and use only bot scopes, or have the user install the app manually. Includes `oauth_authorize_url`, an OAuth authorize link scoped to the token's workspace. - `user_scopes_not_allowed_for_bot_token` -- `user_scopes` was passed with a bot token. Bot-token calls never create or change user tokens; call with a user token to request user scopes. - `scopes_not_allowed_on_managed_app` -- The managed app has a scope a managed app can't hold: `app_configurations:read`, `app_configurations:write`, or `managed_apps:install`. - `restricted_scopes` -- At least one of the requested scopes is restricted for this actor, for example an admin or audit user scope, or a Slack Connect bot scope, that the caller can't grant. - `bot_can_only_reinstall` -- Bot tokens can only reinstall a managed app that is already installed on the team. The first install must be performed with a user token. Includes `oauth_authorize_url`, an OAuth authorize link scoped to the token's workspace. - `invalid_approval_request_reason` -- `approval_request_reason` contains `<` or `>`. Send plain text: these characters would let it carry links or mentions into the admin's request message. - `request_approval_not_allowed_for_bot_token` -- `request_approval` requires a user token. - `restricted_action` -- The calling actor is not a member of the workspace given by team_id, or is a guest who can't install this app. Guests can install only a managed app that an admin has approved on every workspace the install lands on, by approving the app or with an automation rule that approves it. For bot tokens, the manager app must be granted access to that workspace. See https://docs.slack.dev/reference/methods/apps.managedInstall */
+export const installManaged: API.OperationMethod<
+  InstallManagedRequest,
+  InstallManagedResponse,
+  InstallManagedError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(48, __c12, 0) as any as S.Schema<InstallManagedRequest>,
+  output: __S(50, __c12, 2) as any as S.Schema<InstallManagedResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "InstallManaged",
 }));
 
 export type ListActivitiesError = SlackOpError;
@@ -762,8 +974,8 @@ export const listActivities: API.PaginatedOperationMethod<
   unknown
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c10, 0) as any as S.Schema<ListActivitiesRequest>,
-    output: __S(42, __c10, 2) as any as S.Schema<ListActivitiesResponse>,
+    input: __S(52, __c13, 0) as any as S.Schema<ListActivitiesRequest>,
+    output: __S(54, __c13, 2) as any as S.Schema<ListActivitiesResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -781,8 +993,37 @@ export const listActivities: API.PaginatedOperationMethod<
   slackPaginate,
 ) as any;
 
+export type ListCollaboratorsError = SlackOpError;
+/** List collaborators for a managed app Required scopes -- configuration: `app_configurations:read`; user: `app_configurations:read` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `app_not_found` -- The given app cannot be found. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. - `cannot_list_collaborators` -- Unable to list collaborators for this app. - `invalid_cursor` -- Value passed for `cursor` was not valid or is no longer valid. See https://docs.slack.dev/reference/methods/apps.collaborators.list */
+export const listCollaborators: API.PaginatedOperationMethod<
+  ListCollaboratorsRequest,
+  ListCollaboratorsResponse,
+  ListCollaboratorsError,
+  SlackOpContext,
+  ListCollaboratorsResponseCollaboratorsItem
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(56, __c14, 0) as any as S.Schema<ListCollaboratorsRequest>,
+    output: __S(59, __c14, 3) as any as S.Schema<ListCollaboratorsResponse>,
+    errors: [],
+    serviceErrors: SlackServiceErrors,
+    protocol: SlackProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListCollaborators",
+    pagination: {
+      mode: "cursor",
+      inputToken: "cursor",
+      outputToken: "response_metadata.next_cursor",
+      items: "collaborators",
+      pageSize: "limit",
+    } as const,
+  }),
+  slackPaginate,
+) as any;
+
 export type ListEventAuthorizationsError = SlackOpError;
-/** Get a list of authorizations for the given event context. Each authorization represents an app installation that the event is visible to. Rate limit tier: 5 Method-specific errors (the `error` slug on the SlackError): - `auth_mismatch` -- The given authorization token is not associated with the app that sent this event. - `internal_error` -- An unexpected error occurred while finding authorizations for this event. - `invalid_cursor` -- The `cursor` argument was invalid. - `invalid_event_context` -- The given `event_context` didn't match an event. See https://docs.slack.dev/reference/methods/apps.event.authorizations.list */
+/** Get a list of authorizations for the given event context. Each authorization represents an app installation that the event is visible to. Required scopes -- app_level: `authorizations:read` Rate limit tier: 5 Method-specific errors (the `error` slug on the SlackError): - `auth_mismatch` -- The given authorization token is not associated with the app that sent this event. - `internal_error` -- An unexpected error occurred while finding authorizations for this event. - `invalid_cursor` -- The `cursor` argument was invalid. - `invalid_event_context` -- The given `event_context` didn't match an event. See https://docs.slack.dev/reference/methods/apps.event.authorizations.list */
 export const listEventAuthorizations: API.PaginatedOperationMethod<
   ListEventAuthorizationsRequest,
   ListEventAuthorizationsResponse,
@@ -791,8 +1032,8 @@ export const listEventAuthorizations: API.PaginatedOperationMethod<
   ListEventAuthorizationsResponseAuthorizationsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(44, __c11, 0) as any as S.Schema<ListEventAuthorizationsRequest>,
-    output: __S(47, __c11, 3) as any as S.Schema<ListEventAuthorizationsResponse>,
+    input: __S(72, __c18, 0) as any as S.Schema<ListEventAuthorizationsRequest>,
+    output: __S(75, __c18, 3) as any as S.Schema<ListEventAuthorizationsResponse>,
     errors: [],
     serviceErrors: SlackServiceErrors,
     protocol: SlackProtocol,
@@ -818,14 +1059,32 @@ export const putDatastore: API.OperationMethod<
   PutDatastoreError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<PutDatastoreRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<PutDatastoreResponse>,
+  input: __S(76, __c19, 0) as any as S.Schema<PutDatastoreRequest>,
+  output: __S(44, __c11, 0) as any as S.Schema<PutDatastoreResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PutDatastore",
+}));
+
+export type RemoveCollaboratorError = SlackOpError;
+/** Remove a collaborator from a managed app Required scopes -- configuration: `app_configurations:write`; user: `app_configurations:write` Rate limit tier: 1 Method-specific errors (the `error` slug on the SlackError): - `app_not_found` -- The given app cannot be found. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. - `user_not_found` -- The given user cannot be found. - `cannot_remove_owner` -- Unable to remove the given user. - `cannot_remove_manager_app_bot` -- While the app is managed, only the manager app can remove its own bot user. This error is returned to any other caller, such as a configuration token. - `cannot_abandon_app` -- The last collaborator cannot be removed. - `cannot_remove_collaborator` -- User is unable to remove collaborator. See https://docs.slack.dev/reference/methods/apps.collaborators.remove */
+export const removeCollaborator: API.OperationMethod<
+  RemoveCollaboratorRequest,
+  RemoveCollaboratorResponse,
+  RemoveCollaboratorError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(80, __c20, 0) as any as S.Schema<RemoveCollaboratorRequest>,
+  output: __S(81, __c20, 1) as any as S.Schema<RemoveCollaboratorResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RemoveCollaborator",
 }));
 
 export type RequestAuthError = SlackOpError;
@@ -836,8 +1095,8 @@ export const requestAuth: API.OperationMethod<
   RequestAuthError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(53, __c13, 1) as any as S.Schema<RequestAuthRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<RequestAuthResponse>,
+  input: __S(85, __c21, 1) as any as S.Schema<RequestAuthRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<RequestAuthResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -846,16 +1105,34 @@ export const requestAuth: API.OperationMethod<
   span: "RequestAuth",
 }));
 
+export type RevokeManagedTeamAccessError = SlackOpError;
+/** Revoke a managed app's access to workspaces in an org. The app stays installed on the org, and only the workspace grants named in `team_ids` are removed. Required scopes -- bot: `managed_apps:install`; user: `managed_apps:install` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_app_id` -- The `app_id` provided is not a valid app. - `app_not_owned_by_manager_app` -- The app is not managed by the calling manager app. A manager app can only revoke workspace access on apps it manages. - `manager_app_not_eligible` -- The manager app is not eligible to manage app installations. - `manager_app_outside_org` -- The calling token is for an org other than the manager app's own. Unless it's an Add to Slack partner, a manager app can only revoke workspace access in the org it was developed in. - `app_not_org_aware` -- The app is not org-ready, so it has no per-workspace grants to revoke. - `app_not_org_installed` -- The app is not installed on the org, so it has no per-workspace grants to revoke. - `revoke_failed` -- The workspace grants could not be revoked. Safe to retry: revocation is idempotent, and a workspace with no grant is ignored. - `internal_error` -- The app's org installation could not be read, so it is unknown whether there are grants to revoke. Safe to retry. - `team_not_found` -- A workspace given in `team_ids` does not exist, or has been deleted. - `restricted_action` -- A workspace given in `team_ids` is not in the token's org. - `invalid_arguments` -- An argument failed validation. Most often, an entry in `team_ids` is not a workspace ID, `team_ids` is empty, or it has more than 100 entries. See https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke */
+export const revokeManagedTeamAccess: API.OperationMethod<
+  RevokeManagedTeamAccessRequest,
+  RevokeManagedTeamAccessResponse,
+  RevokeManagedTeamAccessError,
+  SlackOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(88, __c22, 0) as any as S.Schema<RevokeManagedTeamAccessRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<RevokeManagedTeamAccessResponse>,
+  errors: [],
+  serviceErrors: SlackServiceErrors,
+  protocol: SlackProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeManagedTeamAccess",
+}));
+
 export type SetIconError = SlackOpError;
-/** Sets the app icon Required scopes -- user: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only set icons for apps that it originally created via apps.manifest.create. - `error_bad_format` -- Icon must be a valid image file. - `internal_error` -- Internal error. - `icon_not_accessible` -- The icon URL is not accessible or returned an error (e.g. 404 Not Found). Please verify the URL is publicly reachable and returns a valid image. - `invalid_app` -- App does not exist. - `invalid_app_id` -- App ID is not valid. - `invalid_icon_size` -- Icon dimensions must be between 512x512px and 2000x2000px. - `invalid_parameters` -- Only one of `URL` or `file` can be defined. - `missing_arguments` -- One of `URL` or `file` must be provided. - `no_permission` -- User does not have required permissions for app. - `unable_to_open_file` -- Error with file upload. - `app_edit_disabled` -- The app cannot be edited. - `restricted_action` -- The calling user can't use this method (for example, a guest). See https://docs.slack.dev/reference/methods/apps.icon.set */
+/** Sets the app icon Required scopes -- user: `app_configurations:write`; bot: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `app_not_owned_by_manager_app` -- The call used a manager app's bot token, and the specified app is not managed by that manager app. A bot token can only set icons for apps the manager app manages, whether it created them with apps.manifest.create or adopted them with apps.connectManager. - `error_bad_format` -- Icon must be a valid image file. - `internal_error` -- Internal error. - `icon_not_accessible` -- The icon URL is not accessible or returned an error (e.g. 404 Not Found). Please verify the URL is publicly reachable and returns a valid image. - `invalid_app` -- App does not exist. - `invalid_app_id` -- App ID is not valid. - `invalid_icon_size` -- Icon dimensions must be between 512x512px and 2000x2000px. - `invalid_parameters` -- Only one of `URL` or `file` can be defined. - `missing_arguments` -- One of `URL` or `file` must be provided. - `no_permission` -- User does not have required permissions for app. - `unable_to_open_file` -- Error with file upload. - `app_edit_disabled` -- The app cannot be edited. - `restricted_action` -- Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead. See https://docs.slack.dev/reference/methods/apps.icon.set */
 export const setIcon: API.OperationMethod<
   SetIconRequest,
   SetIconResponse,
   SetIconError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<SetIconRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<SetIconResponse>,
+  input: __S(92, __c23, 0) as any as S.Schema<SetIconRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<SetIconResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -865,15 +1142,15 @@ export const setIcon: API.OperationMethod<
 }));
 
 export type SetManagedPermissionsError = SlackOpError;
-/** Set who can interact with a managed app. Lets the builder who created a managed app on a partner platform configure the app's permissions, using a user token or bot token from the manager app. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions. Required scopes -- configuration: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_auth` -- Invalid authorization token. - `access_denied` -- The token was not issued to a manager app that is eligible to configure managed apps. - `manager_app_not_eligible` -- The manager app the token was issued to is not eligible to configure app permissions, for example because it no longer has `app_configurations:write` in its configuration. - `feature_not_enabled` -- This method is not enabled for the manager app's organization, or bot tokens are not enabled for it. - `app_not_found` -- This app does not exist. - `app_not_managed` -- The specified app is not currently managed by any manager app. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only set permissions for apps that it originally created and currently manages. - `app_owner_not_found` -- The app's owner could not be resolved, so app_owner cannot be applied. - `enterprise_only_feature` -- App permissions are only available on Enterprise Grid plans. Upgrade the app's org to configure who can interact with it. - `internal_error` -- The app's current installations could not be determined, so permissions were not changed. Retry the request. See https://docs.slack.dev/reference/methods/apps.managed.permissions.set */
+/** Set who can interact with a managed app. Lets a manager app configure the permissions of an app it manages, using its user token or bot token. Permissions can only be set before the app is installed: if the app is already installed, this method makes no change and returns the app's current permissions. Required scopes -- user: `app_configurations:write`; bot: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `invalid_auth` -- Invalid authorization token. - `access_denied` -- The token was not issued to a manager app that is eligible to configure managed apps. - `manager_app_not_eligible` -- The manager app the token was issued to is not eligible to configure app permissions, for example because it no longer has `app_configurations:write` in its configuration. - `feature_not_enabled` -- This method is not enabled for the manager app's organization, bot tokens are not enabled for it, or permissions is specific_users and the organization doesn't support it yet. - `app_not_found` -- This app does not exist, was deleted, or is not in the token's organization. - `app_not_managed` -- The specified app is not currently managed by any manager app. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only set permissions for apps it currently manages, whether it created them or connected them with apps.connectManager. - `named_entities_required` -- permissions is specific_users, but neither user_ids nor usergroup_ids holds any entries. - `named_entities_not_allowed` -- user_ids or usergroup_ids were passed, but permissions is not specific_users, or usergroup_ids were passed for an app outside an Enterprise org. Only specific_users accepts lists of users and user groups, and only Enterprise orgs accept user groups. - `user_not_found` -- One or more of the user_ids is not an active member the caller can see in the app's organization. Members of any workspace in the organization can be listed, not only members of the workspace the token was issued for. A retry is checked the same way, so a retry that lists a user who has been deactivated since the first call returns this error rather than ok. - `usergroup_not_found` -- One or more of the usergroup_ids is not an active org-level or IdP-synced user group in the app's organization. A retry is checked the same way, so a retry that lists a user group that has been deleted since the first call returns this error rather than ok. - `too_many_named_entities` -- user_ids and usergroup_ids together hold more than 200 entries. - `acl_already_set` -- The app already has different permissions, for example ones an admin set. This method doesn't change existing permissions, so no change was applied. A call that would set exactly the stored permissions returns ok. - `named_entities_read_untrustworthy` -- The app's current member list couldn't be read reliably, so no change was applied. Retry the request. - `readback_failed` -- The permissions were saved, but reading them back failed. Call the method again to see the current permissions. - `app_acl_write_failed` -- A temporary database error prevented the permission change from being saved. No change was applied. Retry the request. - `app_owner_not_found` -- The app's owner could not be resolved, so app_owner cannot be applied. - `enterprise_only_feature` -- App permissions are only available on Enterprise Grid plans. Upgrade the app's org to configure who can interact with it. - `internal_error` -- The app's current installations could not be determined, so permissions were not changed. Retry the request. See https://docs.slack.dev/reference/methods/apps.managed.permissions.set */
 export const setManagedPermissions: API.OperationMethod<
   SetManagedPermissionsRequest,
   SetManagedPermissionsResponse,
   SetManagedPermissionsError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<SetManagedPermissionsRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<SetManagedPermissionsResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<SetManagedPermissionsRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<SetManagedPermissionsResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -890,8 +1167,8 @@ export const uninstallApp: API.OperationMethod<
   UninstallAppError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<UninstallAppRequest>,
-  output: __S(69, __c17, 1) as any as S.Schema<UninstallAppResponse>,
+  input: __S(100, __c25, 0) as any as S.Schema<UninstallAppRequest>,
+  output: __S(101, __c25, 1) as any as S.Schema<UninstallAppResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -908,8 +1185,8 @@ export const updateDatastore: API.OperationMethod<
   UpdateDatastoreError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<UpdateDatastoreRequest>,
-  output: __S(36, __c9, 0) as any as S.Schema<UpdateDatastoreResponse>,
+  input: __S(104, __c26, 0) as any as S.Schema<UpdateDatastoreRequest>,
+  output: __S(44, __c11, 0) as any as S.Schema<UpdateDatastoreResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -919,15 +1196,15 @@ export const updateDatastore: API.OperationMethod<
 }));
 
 export type UpdateManifestError = SlackOpError;
-/** Update an app from an app manifest. When called with a manager app token, this method can only update apps that were created by that manager app. Required scopes -- configuration: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `app_not_eligible` -- The specified app is not eligible for this API. - `app_not_found` -- The specified app was not found or has been deleted. - `failed_adding_collaborator` -- Failed writing a collaborator record for this new app - `failed_creating_app` -- Failed to create the app model - `failed_datastore_operation` -- Failed while managing datastore infrastructure - `internal_error` -- Internal error. - `invalid_app` -- An app created from the provided manifest would not be valid. - `invalid_app_id` -- The app id passed is invalid. - `invalid_manifest` -- The provided manifest file does not validate against schema. - `no_permission` -- User does not have permission to update app - `unknown_method` -- Unknown method - `dynamic_client_registration_invalid_redirect_uri` -- The remote server rejected Slack's redirect URI during Dynamic Client Registration. The server must allowlist https://oauth2.slack.com/external/auth/callback as a valid redirect URI. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only update apps that it originally created via apps.manifest.create. It cannot modify apps created by other manager apps or apps created manually, even if the same user owns both. - `ratelimited` -- Too many calls in succession to update endpoint during a short period of time. - `dynamic_client_registration_failed` -- Dynamic client registration failed for an MCP server that requires OAuth authentication. - `oauth_metadata_not_found` -- Could not discover OAuth metadata for the MCP server. Ensure the server exposes a .well-known/oauth-authorization-server or .well-known/openid-configuration endpoint. - `dynamic_client_registration_not_supported` -- The MCP server's OAuth metadata does not include a registration endpoint. The server may not support Dynamic Client Registration. - `dynamic_client_registration_missing_oauth_endpoints` -- The MCP server's OAuth metadata is missing a required authorization or token endpoint. - `dynamic_client_registration_rejected` -- The MCP server rejected the Dynamic Client Registration request. - `dynamic_client_registration_invalid_response` -- The MCP server returned an invalid response during Dynamic Client Registration. - `app_edit_disabled` -- The app cannot be edited. - `restricted_action` -- Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead. See https://docs.slack.dev/reference/methods/apps.manifest.update */
+/** Update an app from an app manifest. When called with a manager app token, this method can only update apps the manager app manages. Required scopes -- configuration: `app_configurations:write`; user: `app_configurations:write`; bot: `app_configurations:write` Rate limit tier: 2 Method-specific errors (the `error` slug on the SlackError): - `app_not_eligible` -- The specified app is not eligible for this API. - `app_not_found` -- The specified app was not found or has been deleted. - `failed_adding_collaborator` -- Failed writing a collaborator record for this new app - `failed_creating_app` -- Failed to create the app model - `failed_datastore_operation` -- Failed while managing datastore infrastructure - `internal_error` -- Internal error. - `invalid_app` -- An app created from the provided manifest would not be valid. - `invalid_app_id` -- The app id passed is invalid. - `invalid_manifest` -- The provided manifest file does not validate against schema. For an app with an `a2a` section, it's also returned when Slack can't read or use the agent card the manifest points to; the `errors` entry's `message` says why. - `no_permission` -- User does not have permission to update app - `unknown_method` -- Unknown method - `dynamic_client_registration_invalid_redirect_uri` -- The remote server rejected Slack's redirect URI during Dynamic Client Registration. The server must allowlist https://oauth2.slack.com/external/auth/callback as a valid redirect URI. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only update apps it manages, whether it created them with apps.manifest.create or adopted them with apps.connectManager. It cannot modify apps managed by other manager apps or apps it doesn't manage, even if the same user owns both. - `ratelimited` -- Too many calls in succession to update endpoint during a short period of time. - `dynamic_client_registration_failed` -- Dynamic Client Registration failed for an MCP server or A2A agent that requires OAuth authentication. - `oauth_metadata_not_found` -- Could not discover OAuth metadata for the MCP server or A2A agent. Ensure the server exposes a .well-known/oauth-authorization-server or .well-known/openid-configuration endpoint. - `dynamic_client_registration_not_supported` -- The OAuth metadata of the MCP server or A2A agent does not include a registration endpoint. The server may not support Dynamic Client Registration. For an A2A agent, set `a2a.auth_type` to `manual_auth` and name the provider users sign in with in `a2a.auth_provider_key`. - `dynamic_client_registration_missing_oauth_endpoints` -- The OAuth metadata of the MCP server or A2A agent is missing a required authorization or token endpoint. - `dynamic_client_registration_rejected` -- The MCP server or A2A agent rejected the Dynamic Client Registration request. - `dynamic_client_registration_invalid_response` -- The MCP server or A2A agent returned an invalid response during Dynamic Client Registration. - `app_edit_disabled` -- The app cannot be edited. - `restricted_action` -- Guests can't call this method with a manager app's user token. Use the guest's own session token or the Slack CLI instead. See https://docs.slack.dev/reference/methods/apps.manifest.update */
 export const updateManifest: API.OperationMethod<
   UpdateManifestRequest,
   UpdateManifestResponse,
   UpdateManifestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<UpdateManifestRequest>,
-  output: __S(77, __c19, 1) as any as S.Schema<UpdateManifestResponse>,
+  input: __S(108, __c27, 0) as any as S.Schema<UpdateManifestRequest>,
+  output: __S(109, __c27, 1) as any as S.Schema<UpdateManifestResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -944,8 +1221,8 @@ export const updateUserConnection: API.OperationMethod<
   UpdateUserConnectionError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<UpdateUserConnectionRequest>,
-  output: __S(116, __c29, 0) as any as S.Schema<UpdateUserConnectionResponse>,
+  input: __S(116, __c29, 0) as any as S.Schema<UpdateUserConnectionRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<UpdateUserConnectionResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -955,15 +1232,15 @@ export const updateUserConnection: API.OperationMethod<
 }));
 
 export type ValidateManifestError = SlackOpError;
-/** Validate an app manifest Required scopes -- configuration: `app_configurations:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `app_not_eligible` -- The specified app is not eligible for this API. - `invalid_app` -- An app created from the provided manifest would not be valid. - `invalid_app_id` -- The app id passed is invalid. - `invalid_manifest` -- The provided manifest file does not validate against schema. - `failed_adding_collaborator` -- Failed writing a collaborator record for this new app - `failed_creating_app` -- Failed to create the app model - `unknown_method` -- Unknown method - `no_permission` -- User described by the used token does not have proper permissions to take this action. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only validate apps that it originally created via apps.manifest.create. - `app_edit_disabled` -- The app cannot be edited. See https://docs.slack.dev/reference/methods/apps.manifest.validate */
+/** Validate an app manifest Required scopes -- configuration: `app_configurations:write`; user: `app_configurations:write`; bot: `app_configurations:write` Rate limit tier: 3 Method-specific errors (the `error` slug on the SlackError): - `app_not_eligible` -- The specified app is not eligible for this API. - `invalid_app` -- An app created from the provided manifest would not be valid. - `invalid_app_id` -- The app id passed is invalid. - `invalid_manifest` -- The provided manifest file does not validate against schema. - `failed_adding_collaborator` -- Failed writing a collaborator record for this new app - `failed_creating_app` -- Failed to create the app model - `unknown_method` -- Unknown method - `no_permission` -- User described by the used token does not have proper permissions to take this action. - `app_not_owned_by_manager_app` -- The specified app is not managed by the calling manager app. A manager app can only validate apps it manages, whether it created them with apps.manifest.create or adopted them with apps.connectManager. - `app_edit_disabled` -- The app cannot be edited. See https://docs.slack.dev/reference/methods/apps.manifest.validate */
 export const validateManifest: API.OperationMethod<
   ValidateManifestRequest,
   ValidateManifestResponse,
   ValidateManifestError,
   SlackOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(84, __c21, 0) as any as S.Schema<ValidateManifestRequest>,
-  output: __S(87, __c21, 3) as any as S.Schema<ValidateManifestResponse>,
+  input: __S(120, __c30, 0) as any as S.Schema<ValidateManifestRequest>,
+  output: __S(123, __c30, 3) as any as S.Schema<ValidateManifestResponse>,
   errors: [],
   serviceErrors: SlackServiceErrors,
   protocol: SlackProtocol,
@@ -978,24 +1255,27 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          datastore: S.String,
-          ids: __S(4, __c1, 0),
-          app_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkDelete", code: 200 })),
-      ).annotate({ identifier: "BulkDeleteRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          failed_items: S.optional(__S(4, __c1, 0)),
-        }),
-      ).annotate({ identifier: "BulkDeleteResponse" });
+          app_id: S.String,
+          user_id: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/apps.collaborators.add",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "AddCollaboratorRequest" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+        }),
+      ).annotate({ identifier: "AddCollaboratorResponse" });
   }
 }
 function __c2(j: number): any {
@@ -1004,33 +1284,50 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           datastore: S.String,
-          ids: __S(4, __c1, 0),
+          ids: __S(12, __c3, 0),
           app_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkGet", code: 200 })),
-      ).annotate({ identifier: "BulkGetRequest" });
+        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkDelete", code: 200 })),
+      ).annotate({ identifier: "BulkDeleteRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          items: S.optional(__S(16, __c4, 0)),
-          failed_items: S.optional(__S(4, __c1, 0)),
+          failed_items: S.optional(__S(12, __c3, 0)),
         }),
-      ).annotate({ identifier: "BulkGetResponse" });
+      ).annotate({ identifier: "BulkDeleteResponse" });
   }
 }
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c4(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(12, __c3, 0));
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.optional(S.String),
+          provider_key: S.optional(S.String),
+          external_token_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.auth.external.delete", code: 200 })),
+      ).annotate({ identifier: "DeleteAuthExternalRequest" });
   }
 }
 function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datastore: S.String,
+          id: S.String,
+          app_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.delete", code: 200 })),
+      ).annotate({ identifier: "DeleteDatastoreRequest" });
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1040,7 +1337,17 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeleteManifestRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/apps.disconnectManager", code: 200 })),
+      ).annotate({ identifier: "DisconnectManagerRequest" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1057,7 +1364,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ExportManifestResponse" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1076,7 +1383,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetAuthExternalResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1088,19 +1395,59 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetDatastoreRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           datastore: S.optional(S.String),
-          item: S.optional(__S(12, __c3, 0)),
+          item: S.optional(__S(64, __c16, 0)),
         }),
       ).annotate({ identifier: "GetDatastoreResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+          team_id: S.optional(S.String),
+          team_ids: S.optional(__S(12, __c3, 0)),
+          exclude_future_workspaces: S.optional(S.Boolean),
+          bot_scopes: S.optional(__S(12, __c3, 0)),
+          user_scopes: S.optional(__S(12, __c3, 0)),
+          request_approval: S.optional(S.Boolean),
+          approval_request_reason: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.managedInstall", code: 200 })),
+      ).annotate({ identifier: "InstallManagedRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          app_level_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          bot_access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          bot_refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          bot_token_expires_in: S.optional(S.Number),
+          user_access_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user_refresh_token: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          user_token_expires_in: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "InstallManagedResponseApiAccessTokens" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          api_access_tokens: S.optional(__S(49, __c12, 1)),
+          app_id: S.String,
+          signing_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          team_id: S.String,
+          team_ids: S.optional(__S(12, __c3, 0)),
+        }),
+      ).annotate({ identifier: "InstallManagedResponse" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1133,13 +1480,80 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          activities: __S(41, __c10, 1),
-          response_metadata: S.optional(__S(108, __c27, 0)),
+          activities: __S(53, __c13, 1),
+          response_metadata: S.optional(__S(148, __c37, 0)),
         }),
       ).annotate({ identifier: "ListActivitiesResponse" });
   }
 }
-function __c11(j: number): any {
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+          limit: S.optional(S.Number),
+          cursor: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/apps.collaborators.list",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "ListCollaboratorsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListCollaboratorsResponseCollaboratorsItem" });
+    case 2:
+      return S.Array(__S(57, __c14, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          collaborators: __S(58, __c14, 2),
+          response_metadata: S.optional(__S(148, __c37, 0)),
+        }),
+      ).annotate({ identifier: "ListCollaboratorsResponse" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datastore: S.String,
+          ids: __S(12, __c3, 0),
+          app_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkGet", code: 200 })),
+      ).annotate({ identifier: "BulkGetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          items: S.optional(__S(68, __c17, 0)),
+          failed_items: S.optional(__S(12, __c3, 0)),
+        }),
+      ).annotate({ identifier: "BulkGetResponse" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(64, __c16, 0));
+  }
+}
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1160,31 +1574,56 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ListEventAuthorizationsResponseAuthorizationsItem" });
     case 2:
-      return S.Array(__S(45, __c11, 1));
+      return S.Array(__S(73, __c18, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
           cursor_next: S.optional(S.String),
-          authorizations: __S(46, __c11, 2),
-          response_metadata: S.optional(__S(108, __c27, 0)),
+          authorizations: __S(74, __c18, 2),
+          response_metadata: S.optional(__S(148, __c37, 0)),
         }),
       ).annotate({ identifier: "ListEventAuthorizationsResponse" });
   }
 }
-function __c12(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           datastore: S.String,
-          item: __S(12, __c3, 0),
+          item: __S(64, __c16, 0),
           app_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.put", code: 200 })),
       ).annotate({ identifier: "PutDatastoreRequest" });
   }
 }
-function __c13(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+          user_id: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/apps.collaborators.remove",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "RemoveCollaboratorRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          warnings: S.optional(__S(12, __c3, 0)),
+        }),
+      ).annotate({ identifier: "RemoveCollaboratorResponse" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1206,12 +1645,24 @@ function __c13(j: number): any {
         S.Struct({
           trigger_id: S.optional(S.String),
           user_id: S.optional(S.String),
-          primary_provider: __S(52, __c13, 0),
+          primary_provider: __S(84, __c21, 0),
         }).pipe(T.Http({ method: "POST", uri: "/apps.user.connection.requestAuth", code: 200 })),
       ).annotate({ identifier: "RequestAuthRequest" });
   }
 }
-function __c14(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+          team_ids: __S(12, __c3, 0),
+          exclude_future_workspaces: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.managed.teamAccess.revoke", code: 200 })),
+      ).annotate({ identifier: "RevokeManagedTeamAccessRequest" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1223,38 +1674,20 @@ function __c14(j: number): any {
       ).annotate({ identifier: "SetIconRequest" });
   }
 }
-function __c15(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           app_id: S.String,
           permissions: S.String,
+          user_ids: S.optional(__S(12, __c3, 0)),
+          usergroup_ids: S.optional(__S(12, __c3, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/apps.managed.permissions.set", code: 200 })),
       ).annotate({ identifier: "SetManagedPermissionsRequest" });
   }
 }
-function __c16(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          datastore: S.String,
-          items: __S(16, __c4, 0),
-          app_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkPut", code: 200 })),
-      ).annotate({ identifier: "BulkPutRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-          datastore: S.optional(S.String),
-          failed_items: S.optional(__S(16, __c4, 0)),
-        }),
-      ).annotate({ identifier: "BulkPutResponse" });
-  }
-}
-function __c17(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1279,19 +1712,19 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UninstallAppResponse" });
   }
 }
-function __c18(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           datastore: S.String,
-          item: __S(12, __c3, 0),
+          item: __S(64, __c16, 0),
           app_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.update", code: 200 })),
       ).annotate({ identifier: "UpdateDatastoreRequest" });
   }
 }
-function __c19(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1310,7 +1743,27 @@ function __c19(j: number): any {
       ).annotate({ identifier: "UpdateManifestResponse" });
   }
 }
-function __c20(j: number): any {
+function __c28(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          datastore: S.String,
+          items: __S(68, __c17, 0),
+          app_id: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.bulkPut", code: 200 })),
+      ).annotate({ identifier: "BulkPutRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          datastore: S.optional(S.String),
+          failed_items: S.optional(__S(68, __c17, 0)),
+        }),
+      ).annotate({ identifier: "BulkPutResponse" });
+  }
+}
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1321,7 +1774,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "UpdateUserConnectionRequest" });
   }
 }
-function __c21(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1339,24 +1792,24 @@ function __c21(j: number): any {
         }),
       ).annotate({ identifier: "ValidateManifestResponseWarningsItem" });
     case 2:
-      return S.Array(__S(85, __c21, 1));
+      return S.Array(__S(121, __c30, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          errors: __S(4, __c1, 0),
-          warnings: S.optional(__S(86, __c21, 2)),
+          errors: __S(12, __c3, 0),
+          warnings: S.optional(__S(122, __c30, 2)),
         }),
       ).annotate({ identifier: "ValidateManifestResponse" });
   }
 }
-function __c22(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connected_user_ids: S.optional(__S(4, __c1, 0)),
-          disconnected_user_ids: S.optional(__S(4, __c1, 0)),
+          connected_user_ids: S.optional(__S(12, __c3, 0)),
+          disconnected_user_ids: S.optional(__S(12, __c3, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/apps.user.connection.bulkUpdate", code: 200 })),
       ).annotate({ identifier: "BulkUpdateRequest" });
     case 1:
@@ -1367,18 +1820,18 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "BulkUpdateResponseFailuresItem" });
     case 2:
-      return S.Array(__S(89, __c22, 1));
+      return S.Array(__S(125, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           ok: S.Boolean,
-          changed_user_ids: __S(4, __c1, 0),
-          failures: __S(90, __c22, 2),
+          changed_user_ids: __S(12, __c3, 0),
+          failures: __S(126, __c31, 2),
         }),
       ).annotate({ identifier: "BulkUpdateResponse" });
   }
 }
-function __c23(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1393,13 +1846,31 @@ function __c23(j: number): any {
       ).annotate({ identifier: "ConnectionsOpenResponse" });
   }
 }
-function __c24(j: number): any {
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          app_id: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/apps.connectManager", code: 200 })),
+      ).annotate({ identifier: "ConnectManagerRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ok: S.Boolean,
+          signing_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "ConnectManagerResponse" });
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           manifest: S.String,
           team_id: S.optional(S.String),
+          generate_app_token: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/apps.manifest.create", code: 200 })),
       ).annotate({ identifier: "CreateManifestRequest" });
     case 1:
@@ -1416,7 +1887,7 @@ function __c24(j: number): any {
         S.Struct({
           ok: S.Boolean,
           app_id: S.String,
-          credentials: __S(97, __c24, 1),
+          credentials: __S(137, __c34, 1),
           oauth_authorize_url: S.optional(S.String),
           team_id: S.optional(S.String),
           team_domain: S.optional(S.String),
@@ -1425,15 +1896,15 @@ function __c24(j: number): any {
       ).annotate({ identifier: "CreateManifestResponse" });
   }
 }
-function __c25(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           datastore: S.String,
           expression: S.optional(S.String),
-          expression_attributes: S.optional(__S(12, __c3, 0)),
-          expression_values: S.optional(__S(12, __c3, 0)),
+          expression_attributes: S.optional(__S(64, __c16, 0)),
+          expression_values: S.optional(__S(64, __c16, 0)),
           app_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.count", code: 200 })),
       ).annotate({ identifier: "DatastoreCountRequest" });
@@ -1447,15 +1918,15 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DatastoreCountResponse" });
   }
 }
-function __c26(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           datastore: S.String,
           expression: S.optional(S.String),
-          expression_attributes: S.optional(__S(12, __c3, 0)),
-          expression_values: S.optional(__S(12, __c3, 0)),
+          expression_attributes: S.optional(__S(64, __c16, 0)),
+          expression_values: S.optional(__S(64, __c16, 0)),
           app_id: S.optional(S.String),
           cursor: S.optional(S.String),
           limit: S.optional(S.Number),
@@ -1466,13 +1937,13 @@ function __c26(j: number): any {
         S.Struct({
           ok: S.Boolean,
           datastore: S.optional(S.String),
-          items: __S(16, __c4, 0),
-          response_metadata: S.optional(__S(108, __c27, 0)),
+          items: __S(68, __c17, 0),
+          response_metadata: S.optional(__S(148, __c37, 0)),
         }),
       ).annotate({ identifier: "DatastoreQueryResponse" });
   }
 }
-function __c27(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1480,40 +1951,6 @@ function __c27(j: number): any {
           next_cursor: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatastoreQueryResponseResponseMetadata" });
-  }
-}
-function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          app_id: S.optional(S.String),
-          provider_key: S.optional(S.String),
-          external_token_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.auth.external.delete", code: 200 })),
-      ).annotate({ identifier: "DeleteAuthExternalRequest" });
-  }
-}
-function __c29(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          ok: S.Boolean,
-        }),
-      ).annotate({ identifier: "DeleteAuthExternalResponse" });
-  }
-}
-function __c30(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          datastore: S.String,
-          id: S.String,
-          app_id: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/apps.datastore.delete", code: 200 })),
-      ).annotate({ identifier: "DeleteDatastoreRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

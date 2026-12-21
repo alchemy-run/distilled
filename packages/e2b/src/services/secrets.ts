@@ -32,10 +32,12 @@ export interface CreateSecretRequest {
   /** Name of the secret, unique within the project. Names are lower-cased before storage and returned in that canonical form; the sec_ prefix is reserved for secret identifiers. */
   name: string;
   /** Runtime marker stored as the secret's first version. The runtime resolves it to a value at sandbox egress. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   metadata?: SecretMetadata | undefined;
+  /** Give the secret a randomized placeholder instead of its name reference. The secret keeps it until it is deleted, and updates cannot change it. Omitted or false keeps the name reference. */
+  randomizedPlaceholder?: boolean | undefined;
 }
-/** Metadata of a secret. It never carries the secret value. */
+/** Secret metadata. Creates, reads and lists also return the placeholder to callers with write access. The secret value is never returned. */
 export interface Secret {
   /** Identifier of the secret */
   secretID: string;
@@ -48,6 +50,10 @@ export interface Secret {
   createdAt: string;
   /** Time when the secret was last updated */
   updatedAt: string;
+  /** Whether the secret uses a randomized placeholder. Omitted when the mode is unavailable. */
+  randomizedPlaceholder?: boolean | undefined;
+  /** String that stands for the secret in sandbox environment variables and in network rule headers. A secret created without randomizedPlaceholder returns its name reference, ${e2b.secrets.<name>}. A secret created with it returns its randomized placeholder, ${e2b.secrets.v2.<random>}, and resolves only through it, never through its name. Treat a randomized placeholder like a credential. Returned on create, list and single-secret reads for callers with write access. A single-secret read omits it when includePlaceholder is false or the backend does not report it. Updates return metadata only. */
+  placeholder?: string | undefined;
 }
 export interface DeleteSecretRequest {
   secretID: string;
@@ -55,6 +61,8 @@ export interface DeleteSecretRequest {
 export interface DeleteSecretResponse {}
 export interface GetSecretRequest {
   secretID: string;
+  /** Whether to include the placeholder. When omitted, the placeholder is included for a caller with write access. false returns metadata only. true requires write access and fails when the backend does not report the placeholder. */
+  includePlaceholder?: boolean | undefined;
 }
 export interface ListSecretsRequest {
   /** Cursor to start the list from */
@@ -70,11 +78,11 @@ export interface ListSecretsResponse {
 export interface UpdateSecretRequest {
   secretID: string;
   /** Runtime marker stored as the secret's new version. The runtime resolves it to a value at sandbox egress. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   metadata?: SecretMetadata | undefined;
 }
 export type CreateSecretError = E2BOpError;
-/** Create a secret Create a secret by storing a runtime marker as its first version. The response carries metadata only. The value is not part of the Idempotency-Key comparison: reusing a key with a different value replays the first result. */
+/** Create a secret Create a secret by storing a runtime marker as its first version. The response carries the secret's metadata and its placeholder, never the value. The value is not part of the Idempotency-Key comparison: reusing a key with a different value replays the first result unchanged. */
 export const createSecret: API.OperationMethod<
   CreateSecretRequest,
   Secret,
@@ -110,7 +118,7 @@ export const deleteSecret: API.OperationMethod<
 }));
 
 export type GetSecretError = E2BOpError;
-/** Get a secret Get one secret's metadata, selected by identifier or name. */
+/** Get a secret Get one secret by ID or name. A caller with write access also receives the placeholder unless includePlaceholder is false. A read-only caller receives metadata only. */
 export const getSecret: API.OperationMethod<
   GetSecretRequest,
   Secret,
@@ -128,7 +136,7 @@ export const getSecret: API.OperationMethod<
 }));
 
 export type ListSecretsError = E2BOpError;
-/** List project secrets List the project's secrets. No response carries a secret value. */
+/** List project secrets List the project's secrets. Callers with write access receive each available placeholder. An entry with a missing or unrecognized placeholder contains only metadata. Read-only callers receive metadata only. Secret values are never returned. */
 export const listSecrets: API.PaginatedOperationMethod<
   ListSecretsRequest,
   ListSecretsResponse,
@@ -182,6 +190,7 @@ function __c0(j: number): any {
           name: S.String,
           value: S.String.pipe(T.SensitiveValue({})),
           metadata: S.optional(__S(4, __c1, 0)),
+          randomizedPlaceholder: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/secrets", code: 200 })),
       ).annotate({ identifier: "CreateSecretRequest" });
   }
@@ -199,6 +208,8 @@ function __c1(j: number): any {
           metadata: __S(4, __c1, 0),
           createdAt: S.String,
           updatedAt: S.String,
+          randomizedPlaceholder: S.optional(S.Boolean),
+          placeholder: S.optional(S.String),
         }),
       ).annotate({ identifier: "Secret" });
   }
@@ -221,6 +232,7 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           secretID: S.String.pipe(T.Label()),
+          includePlaceholder: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/secrets/{secretID}", code: 200 })),
       ).annotate({ identifier: "GetSecretRequest" });
   }

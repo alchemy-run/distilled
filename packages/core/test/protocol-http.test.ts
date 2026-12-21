@@ -481,3 +481,19 @@ describe("UnionCases member dictionaries", () => {
     ).toEqual({ type: "service", name: "A", service: "s", props: wire });
   });
 });
+
+describe("key dictionary spellings", () => {
+  test("a struct decodes every listed wire spelling of a member it does not declare", () => {
+    const schema = S.Struct({
+      id: S.optional(S.String),
+    }).pipe(T.KeyDictionary({ scriptName: ["script_name", "script"] }));
+    expect(mapKeys(schema.ast, { id: "1", script: "w" }, "decode")).toEqual({
+      id: "1",
+      scriptName: "w",
+    });
+    expect(mapKeys(schema.ast, { id: "1", script_name: "w" }, "decode")).toEqual({
+      id: "1",
+      scriptName: "w",
+    });
+  });
+});

@@ -217,7 +217,7 @@ export interface RepositoryWebhooksTemplateRepository {
   permissions?: RepositoryWebhooksTemplateRepositoryPermissions | undefined;
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   allow_squash_merge?: boolean | undefined;
   allow_auto_merge?: boolean | undefined;
   delete_branch_on_merge?: boolean | undefined;
@@ -350,7 +350,7 @@ export interface RepositoryWebhooks {
   allow_rebase_merge?: boolean | undefined;
   template_repository?: RepositoryWebhooksTemplateRepository | null | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -808,7 +808,7 @@ export interface MinimalRepository {
   permissions?: RepositoryWebhooksTemplateRepositoryPermissions | undefined;
   role_name?: string | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   delete_branch_on_merge?: boolean | undefined;
   subscribers_count?: number | undefined;
   network_count?: number | undefined;
@@ -2715,6 +2715,63 @@ export interface CodeScanningAlertUpdatedAssignmentEvent {
   repository: RepositoryWebhooks;
   sender: NullableSimpleUser;
 }
+export type CodeScanningAnalysisCompletedEventAction = "completed";
+/** The result of processing the uploaded SARIF file. */
+export type CodeScanningAnalysisCompletedEventCodeScanningAnalysisConclusion =
+  | "success"
+  | "failure";
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsItem {
+  /** The name of a tool represented in the uploaded SARIF file. */
+  name: string;
+}
+/** The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools. */
+export type CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsList =
+  Array<CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsItem>;
+/** Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions. */
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysisWorkflowRun {
+  /** The identifier of the workflow run. */
+  id: number;
+  /** The attempt number of the workflow run. */
+  run_attempt: number;
+  /** The identifier of the workflow definition. This can be `null` if the workflow run is no longer available when the event is processed. */
+  workflow_id: number | null;
+}
+/** Sanitized error messages associated with the failed SARIF processing operation. */
+export type CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailureErrorsList = Array<string>;
+/** Information about why processing failed. */
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailure {
+  /** Sanitized error messages associated with the failed SARIF processing operation. */
+  errors?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailureErrorsList | undefined;
+}
+/** The completed SARIF upload processing operation. */
+export interface CodeScanningAnalysisCompletedEventCodeScanningAnalysis {
+  /** The result of processing the uploaded SARIF file. */
+  conclusion: CodeScanningAnalysisCompletedEventCodeScanningAnalysisConclusion;
+  /** The identifier of the uploaded SARIF file. Together with `repository.id`, this value identifies the upload. */
+  sarif_id: string;
+  /** The full Git reference of the code analyzed by the uploaded SARIF file. */
+  ref: string;
+  /** The SHA of the commit analyzed by the uploaded SARIF file. */
+  commit_sha: string;
+  /** The unordered set of distinct tool names in the uploaded SARIF file. If this property is omitted, the tools are unknown. An empty array indicates that the upload authoritatively contained no tools. */
+  tools?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisToolsList | undefined;
+  /** Information about the workflow run that uploaded the SARIF file. This property is omitted for uploads that did not originate from GitHub Actions. */
+  workflow_run?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisWorkflowRun | undefined;
+  /** The URL for retrieving code scanning analyses associated with the SARIF upload. */
+  analyses_url?: string | undefined;
+  /** Information about why processing failed. */
+  failure?: CodeScanningAnalysisCompletedEventCodeScanningAnalysisFailure | undefined;
+}
+export interface CodeScanningAnalysisCompletedEvent {
+  action: CodeScanningAnalysisCompletedEventAction;
+  /** The completed SARIF upload processing operation. */
+  code_scanning_analysis: CodeScanningAnalysisCompletedEventCodeScanningAnalysis;
+  repository?: RepositoryWebhooks | undefined;
+  enterprise?: EnterpriseWebhooks | undefined;
+  installation?: SimpleInstallation | undefined;
+  organization?: OrganizationSimpleWebhooks | undefined;
+  sender?: NullableSimpleUser | undefined;
+}
 /** The action performed. Can be `created`. */
 export type CommitCommentCreatedEventAction = "created";
 /** How the author is associated with the repository. */
@@ -3877,7 +3934,7 @@ export interface Repository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -16954,7 +17011,7 @@ export type MetaDeletedEventHookConfigContentType = "json" | "form";
 export interface MetaDeletedEventHookConfig {
   content_type: MetaDeletedEventHookConfigContentType;
   insecure_ssl: string;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   url: string;
 }
 export type MetaDeletedEventHookEventsItem =
@@ -17127,7 +17184,7 @@ export interface NullableRepositoryWebhooksTemplateRepository {
   permissions?: RepositoryWebhooksTemplateRepositoryPermissions | undefined;
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   allow_squash_merge?: boolean | undefined;
   allow_auto_merge?: boolean | undefined;
   delete_branch_on_merge?: boolean | undefined;
@@ -17263,7 +17320,7 @@ export interface NullableRepositoryWebhooks {
   allow_rebase_merge?: boolean | undefined;
   template_repository?: NullableRepositoryWebhooksTemplateRepository | null | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -18205,7 +18262,7 @@ export type WebhookConfigInsecureSsl = string | number;
 export interface PingEventHookConfig {
   content_type?: string | undefined;
   insecure_ssl?: WebhookConfigInsecureSsl | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   url?: string | undefined;
 }
 /** Determines what events the hook is triggered for. Default: ['push']. */
@@ -43508,13 +43565,13 @@ export interface RepositoryRuleCodeScanning {
   parameters?: RepositoryRuleCodeScanningParameters | undefined;
 }
 export type RepositoryRuleCodeQualityType = "code_quality";
-/** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+/** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
 export type RepositoryRuleCodeQualityParametersSeverity = "errors" | "warnings" | "notes" | "all";
 export interface RepositoryRuleCodeQualityParameters {
-  /** The lowest severity level at which code quality reviews need to be resolved before commits can be merged. */
+  /** The lowest severity of code quality findings that must be fixed or dismissed before merging. "All" also includes findings without a severity. */
   severity: RepositoryRuleCodeQualityParametersSeverity;
 }
-/** Choose which severity levels of code quality results should block pull request merges. When configured, a code quality analysis must be done on the pull request before the changes can be merged. */
+/** Choose which severity levels of code quality findings block pull request merges. When Code Quality is enabled, merges wait for analysis to finish, and findings at or above the selected severity must be fixed or dismissed. If Code Quality isn't enabled on the repository, this rule has no effect. */
 export interface RepositoryRuleCodeQuality {
   type: RepositoryRuleCodeQualityType;
   parameters?: RepositoryRuleCodeQualityParameters | undefined;
@@ -43526,7 +43583,7 @@ export interface RepositoryRuleCodeCoverageParameters {
   /** The absolute minimum line coverage percentage required. Pull requests with line coverage below this threshold will be blocked. */
   minimum_coverage?: number | undefined;
 }
-/** Enforce minimum line coverage thresholds on pull requests. This rule evaluates uploaded coverage data but does not wait for coverage uploads. To ensure coverage is evaluated before merging, make each status check associated with a coverage upload a required status check. */
+/** Block pull request merges when line coverage is below a minimum or drops more than an allowed amount compared to the default branch. This rule doesn't wait for coverage uploads: if no coverage data exists for the latest commit, the merge isn't blocked. To make sure coverage is evaluated, make the status checks that upload coverage required. Changes must be merged through a pull request. */
 export interface RepositoryRuleCodeCoverage {
   type: RepositoryRuleCodeCoverageType;
   parameters?: RepositoryRuleCodeCoverageParameters | undefined;
@@ -44175,7 +44232,7 @@ export interface SecretScanningLocationDiscussionBody {
 }
 /** Represents a 'discussion_comment' secret scanning location type. This location type shows that a secret was detected in a comment on a discussion. */
 export interface SecretScanningLocationDiscussionComment {
-  /** The API URL to get the discussion comment where the secret was detected. */
+  /** The browser URL for the discussion comment where the secret was detected. */
   discussion_comment_url: string;
 }
 /** Represents a 'pull_request_title' secret scanning location type. This location type shows that a secret was detected in the title of a pull request. */
@@ -44334,19 +44391,77 @@ export interface SecretScanningAlertValidatedEvent {
   repository: RepositoryWebhooks;
   sender?: NullableSimpleUser | undefined;
 }
+export type BulkSecretScanningCustomPatternDryRunCompletedEventAction = "bulk_dry_run_completed";
+/** The overall status of the dry run. */
+export type SecretScanningCustomPatternBulkDryRunStatusStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
+/** The status of the dry run for this pattern. */
+export type SecretScanningCustomPatternDryRunResultStatus =
+  | "pending"
+  | "in_progress"
+  | "completed"
+  | "failed"
+  | "cancelled";
+/** The result of a dry run for a single secret scanning custom pattern. */
+export interface SecretScanningCustomPatternDryRunResult {
+  /** The ID of the custom pattern. */
+  id: number;
+  /** The current name of the custom pattern. */
+  name: string;
+  custom_pattern_version: string | null;
+  /** The status of the dry run for this pattern. */
+  status: SecretScanningCustomPatternDryRunResultStatus;
+  /** The number of matches found so far. */
+  match_count: number;
+  /** Why the dry run for this pattern finished early. `result_cap_reached` means the match count reached the maximum that is recorded. `null` otherwise. */
+  reason: string | null;
+}
+/** The results for each custom pattern in the dry run. Deleted patterns are not included. */
+export type SecretScanningCustomPatternBulkDryRunStatusPatternsList =
+  Array<SecretScanningCustomPatternDryRunResult>;
+/** The status of a bulk dry run, including the dry run result for each custom pattern in the run. */
+export interface SecretScanningCustomPatternBulkDryRunStatus {
+  /** The ID of the dry run. */
+  dry_run_id: number;
+  /** The overall status of the dry run. */
+  status: SecretScanningCustomPatternBulkDryRunStatusStatus;
+  /** The number of repositories being scanned by the dry run. */
+  total_repos: number;
+  /** The date and time the dry run started in ISO 8601 format. `null` if it has not started. */
+  started_at: string | null;
+  /** The date and time the dry run finished in ISO 8601 format. `null` if it has not finished. */
+  finished_at: string | null;
+  /** The results for each custom pattern in the dry run. Deleted patterns are not included. */
+  patterns: SecretScanningCustomPatternBulkDryRunStatusPatternsList;
+}
+export interface BulkSecretScanningCustomPatternDryRunCompletedEvent {
+  action: BulkSecretScanningCustomPatternDryRunCompletedEventAction;
+  dry_run: SecretScanningCustomPatternBulkDryRunStatus;
+  enterprise?: EnterpriseWebhooks | undefined;
+  installation?: SimpleInstallation | undefined;
+  organization?: OrganizationSimpleWebhooks | undefined;
+  repository?: RepositoryWebhooks | undefined;
+  sender: NullableSimpleUser;
+}
 export type SecretScanningScanCompletedEventAction = "completed";
 /** What type of scan was completed */
 export type SecretScanningScanCompletedEventType =
   | "backfill"
   | "custom-pattern-backfill"
-  | "pattern-version-backfill";
+  | "pattern-version-backfill"
+  | "generic-secrets-backfill";
 /** What type of content was scanned */
 export type SecretScanningScanCompletedEventSource =
   | "git"
   | "issues"
   | "pull-requests"
   | "discussions"
-  | "wiki";
+  | "wiki"
+  | "mixed";
 /** List of patterns that were updated. This will be empty for normal backfill scans or custom pattern updates */
 export type SecretScanningScanCompletedEventSecretTypesList = Array<string>;
 /** If the scan was triggered by a custom pattern update, this will be the scope of the pattern that was updated */
@@ -44360,9 +44475,9 @@ export interface SecretScanningScanCompletedEvent {
   type: SecretScanningScanCompletedEventType;
   /** What type of content was scanned */
   source: SecretScanningScanCompletedEventSource;
-  /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
+  /** The time that the scan started in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
   started_at: string;
-  /** The time that the alert was resolved in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
+  /** The time that the scan completed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`. */
   completed_at: string;
   /** List of patterns that were updated. This will be empty for normal backfill scans or custom pattern updates */
   secret_types?: SecretScanningScanCompletedEventSecretTypesList | null | undefined;
@@ -44624,7 +44739,7 @@ export interface NullableRepository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -44760,7 +44875,7 @@ export interface FullRepository {
   allow_rebase_merge?: boolean | undefined;
   template_repository?: NullableRepository | null | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | null | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | null | undefined;
   allow_squash_merge?: boolean | undefined;
   allow_auto_merge?: boolean | undefined;
   delete_branch_on_merge?: boolean | undefined;
@@ -47328,6 +47443,7 @@ export interface WebhookEvents {
     | CodeScanningAlertReopenedByUserEvent
     | CodeScanningAlertReopenedEvent
     | CodeScanningAlertUpdatedAssignmentEvent;
+  code_scanning_analysis: CodeScanningAnalysisCompletedEvent;
   commit_comment: CommitCommentCreatedEvent;
   create: CreateEvent;
   custom_property:
@@ -47571,6 +47687,7 @@ export interface WebhookEvents {
     | SecretScanningAlertUnassignedEvent
     | SecretScanningAlertValidatedEvent;
   secret_scanning_alert_location: SecretScanningAlertLocationCreatedEvent;
+  secret_scanning_custom_pattern: BulkSecretScanningCustomPatternDryRunCompletedEvent;
   secret_scanning_scan: SecretScanningScanCompletedEvent;
   security_advisory:
     | SecurityAdvisoryPublishedEvent

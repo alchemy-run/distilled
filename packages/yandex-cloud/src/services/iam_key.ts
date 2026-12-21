@@ -30,17 +30,17 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type KeyFormat = "PEM_FILE";
-export type KeyAlgorithm = "ALGORITHM_UNSPECIFIED" | "RSA_2048" | "RSA_4096";
+export type KeyFormat = "PEM_FILE" | (string & {});
+export type KeyAlgorithm = "ALGORITHM_UNSPECIFIED" | "RSA_2048" | "RSA_4096" | (string & {});
 export interface CreateKeyRequest {
   /** ID of the service account to create a key pair for. To get the service account ID, use a [yandex.cloud.iam.v1.ServiceAccountService.List] request. If not specified, it defaults to the subject that made the request. */
   serviceAccountId?: string | undefined;
   /** Description of the key pair. */
   description?: string | undefined;
   /** Output format of the key. */
-  format?: KeyFormat | (string & {}) | undefined;
+  format?: KeyFormat | undefined;
   /** An algorithm used to generate a key pair of the Key resource. */
-  keyAlgorithm?: KeyAlgorithm | (string & {}) | undefined;
+  keyAlgorithm?: KeyAlgorithm | undefined;
 }
 /** A Key resource. For more information, see [Authorized keys](/docs/iam/concepts/authorization/key). */
 export interface Key {
@@ -65,7 +65,7 @@ export interface CreateKeyResponse {
   /** Key resource. */
   key?: Key | undefined;
   /** A private key of the Key resource. This key must be stored securely. */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
 }
 export interface DeleteKeyRequest {
   /** ID of the key to delete. To get key ID use a [KeyService.List] request. */
@@ -105,7 +105,7 @@ export interface GetKeyRequest {
   /** ID of the Key resource to return. To get the ID use a [KeyService.List] request. */
   keyId: string;
   /** Output format of the key. */
-  format?: KeyFormat | (string & {}) | undefined;
+  format?: KeyFormat | undefined;
 }
 export interface GetKeyResponse {
   /** ID of the Key resource. */
@@ -127,7 +127,7 @@ export interface GetKeyResponse {
 }
 export interface ListKeysRequest {
   /** Output format of the key. */
-  format?: KeyFormat | (string & {}) | undefined;
+  format?: KeyFormat | undefined;
   /** ID of the service account to list key pairs for. To get the service account ID, use a [yandex.cloud.iam.v1.ServiceAccountService.List] request. If not specified, it defaults to the subject that made the request. */
   serviceAccountId?: string | undefined;
   /** The maximum number of results per page to return. If the number of available results is larger than [page_size], the service returns a [ListKeysResponse.next_page_token] that can be used to get the next page of results in subsequent list requests. Default value: 100. */

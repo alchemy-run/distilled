@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -55,7 +58,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -71,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateVaultItemRequestVault {
@@ -145,7 +154,7 @@ export interface FieldInput {
   /** Some item types, Login and Password, have fields used for autofill. This property indicates that purpose and is required for some item types. */
   purpose?: FieldInputPurpose | (string & {}) | undefined;
   label?: string | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If value is not present then a new value should be generated for this field */
   generate?: boolean | undefined;
   recipe?: GeneratorRecipe | undefined;
@@ -230,7 +239,7 @@ export interface Field {
   /** Some item types, Login and Password, have fields used for autofill. This property indicates that purpose and is required for some item types. */
   purpose?: FieldPurpose | undefined;
   label?: string | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** If value is not present then a new value should be generated for this field */
   generate?: boolean | undefined;
   recipe?: GeneratorRecipe | undefined;

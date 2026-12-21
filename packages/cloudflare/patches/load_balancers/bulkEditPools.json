@@ -1,0 +1,13 @@
+{
+  "description": "Align load_balancers#PoolsBulkEdit with distilled cloudflare/load-balancers bulkPatchPools",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.load_balancers#BulkEditPools/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

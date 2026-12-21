@@ -156,10 +156,10 @@ export class ThrottlingException
     /*@__PURE__*/ T.HttpError(429),
   ).pipe(C.withThrottlingError, C.withRetryableError) {}
 export type ClusterName = string;
-export type JwtToken = string | redacted.Redacted<string>;
+export type JwtToken = redacted.Redacted<string>;
 export interface AssumeRoleForPodIdentityRequest {
   clusterName: string;
-  token: string | redacted.Redacted<string>;
+  token: redacted.Redacted<string>;
   eksNodeName?: string | undefined;
   instanceId?: string | undefined;
   zone?: string | undefined;
@@ -177,8 +177,8 @@ export interface AssumedRoleUser {
   assumeRoleId: string;
 }
 export interface Credentials {
-  sessionToken: string | redacted.Redacted<string>;
-  secretAccessKey: string | redacted.Redacted<string>;
+  sessionToken: redacted.Redacted<string>;
+  secretAccessKey: redacted.Redacted<string>;
   accessKeyId: string;
   expiration: Date;
 }

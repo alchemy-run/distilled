@@ -2,6 +2,7 @@
  * The published `@distilled.cloud/*` catalogue, read from
  * `packages/*\/package.json` at build time.
  */
+
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -21,13 +22,18 @@ export const readPackages = async (packagesDir: string): Promise<Pkg[]> => {
   for (const entry of entries) {
     if (!entry.isDirectory()) continue;
     const pkgPath = join(packagesDir, entry.name, "package.json");
-    let pkg: { name?: unknown; version?: unknown; private?: unknown };
+    let pkg: {
+      name?: unknown;
+      version?: unknown;
+      private?: unknown;
+      distilled?: { renamedTo?: unknown };
+    };
     try {
       pkg = JSON.parse(await readFile(pkgPath, "utf8"));
     } catch {
       continue;
     }
-    if (pkg.private === true) continue;
+    if (pkg.private === true || pkg.distilled?.renamedTo !== undefined) continue;
     if (typeof pkg.name !== "string" || !pkg.name.startsWith("@distilled.cloud/")) {
       continue;
     }
@@ -52,8 +58,9 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
     [
       "aws",
       "azure",
-      "gcp",
+      "google",
       "cloudflare",
+      "bunny",
       "digitalocean",
       "hetzner",
       "ovh",
@@ -75,6 +82,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "namespacelabs",
       "daytona",
       "e2b",
+      "agent37",
       "steel",
       "browserbase",
       "limrun",
@@ -83,7 +91,8 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "sproutboat",
       "coolify",
       "dokploy",
-      "expo-eas",
+      "clowder",
+      "expo",
       "kubernetes",
       "docker",
       "argocd",
@@ -108,9 +117,11 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "prisma",
       "s2",
       "s3",
+      "dropbox",
       "iceberg",
       "starburst-galaxy",
       "turso",
+      "motherduck",
       "clickhouse-cloud",
       "tinybird",
       "convex",
@@ -128,7 +139,10 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "archil",
     ],
   ],
-  ["Identity", ["auth0", "better-auth", "clerk", "workos", "okta", "microsoft-graph"]],
+  [
+    "Identity",
+    ["auth0", "better-auth", "clerk", "workos", "okta", "microsoft-graph", "verified-inc"],
+  ],
   ["Secrets & certificates", ["onepassword", "doppler", "infisical", "unkey", "acme", "zerossl"]],
   [
     "Payments",
@@ -140,6 +154,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "coinbase",
       "coinflow",
       "polymarket",
+      "kalshi",
       "questrade",
       "mercury",
       "polar",
@@ -162,6 +177,8 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "launchdarkly",
       "growthbook",
       "vanta",
+      "runreveal",
+      "braintrust",
     ],
   ],
   [
@@ -179,6 +196,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "x",
       "meta-threads",
       "linkedin",
+      "tiktok",
       "pinterest",
       "snapchat",
       "line",
@@ -195,9 +213,12 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
     "Developer tools",
     [
       "github",
+      "gitlab",
       "bitbucket",
       "jira",
+      "confluence",
       "forgejo",
+      "circleci",
       "entire",
       "npm",
       "clawhub",
@@ -212,14 +233,17 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "anthropic",
       "typesafe-ai",
       "exa",
+      "nanocode",
       "opencode",
       "executor",
+      "radar",
     ],
   ],
   [
     "Business & analytics",
     [
       "notion",
+      "attio",
       "squarespace",
       "porkbun",
       "metabase",
@@ -227,13 +251,17 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "meta-business",
       "tiktok-business",
       "reddit",
+      "x-ads",
       "verified",
+      "ticketco",
     ],
   ],
 ];
 
 /** Extra words the catalogue filter matches on, keyed by `packages/<dir>`. */
 export const SEARCH_HINTS: Record<string, string> = {
+  ticketco: "ticketing events tickets reservations bookings box office season passes",
+  runreveal: "security siem logs detections investigations alerts clickhouse",
   mux: "video streaming live hls playback analytics",
   n8n: "workflow automation executions credentials data tables low-code",
   telegram: "bot api messaging chat groups channels forum topics",
@@ -244,10 +272,14 @@ export const SEARCH_HINTS: Record<string, string> = {
   mastodon: "fediverse activitypub social statuses toots timelines notifications",
   twitch: "helix live streaming chat eventsub clips moderation",
   x: "twitter tweets posts social media direct messages",
+  "x-ads":
+    "twitter ads marketing api campaigns line items funding instruments analytics creatives cards audiences catalogs lead generation conversions oauth1",
   pinterest: "pins boards social media ads analytics catalogs",
   snapchat:
     "snap ads marketing api campaigns ad squads creatives audiences public profile stories spotlight conversions capi pixel",
   verified: "e-signature esign envelopes signing aml kyc compliance bankid",
+  "verified-inc":
+    "verified.inc identity verification kyc 1-click signup verify phone otp sms health insurance eligibility",
   whatsapp: "meta messaging cloud api business templates chat",
   line: "messaging api bot chat official account rich menu liff audiences insight",
   wechat: "weixin mp official accounts platform drafts publishing media comments messages china",
@@ -256,11 +288,15 @@ export const SEARCH_HINTS: Record<string, string> = {
   "meta-threads": "threads social posts replies publishing graph api instagram",
   linkedin:
     "social posts pages organizations community management marketing ads campaigns analytics rest.li",
+  tiktok:
+    "tiktok open api v2 content posting video photo upload display api user info oauth login kit data portability research commercial content",
   "tiktok-business":
     "tiktok marketing api ads campaigns reporting business center audiences pixels catalogs",
   reddit:
     "reddit advertising marketing api campaigns ad groups ads reporting audiences pixels catalogs conversions",
   neon: "postgres serverless",
+  braintrust: "ai observability evals traces prompts datasets experiments llm proxy",
+  circleci: "ci cd continuous integration pipelines workflows jobs builds orbs runners",
   clawhub: "openclaw skills plugins templates registry catalog packages",
   "mcp-registry": "model context protocol mcp servers registry catalog directory discovery",
   supabase: "postgres auth storage",
@@ -270,6 +306,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   s3: "aws object storage buckets r2 tigris minio s3-compatible",
   iceberg: "apache rest catalog lakehouse tables basin polaris",
   "starburst-galaxy": "trino sql query engine data lake",
+  motherduck: "duckdb warehouse analytics dives flights",
   turso: "sqlite libsql",
   "clickhouse-cloud": "olap analytics clickpipes clickstack postgres",
   tinybird: "clickhouse olap analytics real-time events api endpoints",
@@ -280,16 +317,22 @@ export const SEARCH_HINTS: Record<string, string> = {
   "mongodb-atlas": "mongo document",
   opensearch: "search elasticsearch aws amazon serverless aoss knn vector",
   archil: "disks storage s3 filesystem",
+  dropbox:
+    "file storage sync files folders upload download sharing shared links paper team business",
   aws: "s3 lambda dynamodb sqs iam ec2 smithy",
   stackit: "schwarz german cloud iaas",
   scaleway: "french cloud iaas instances kubernetes serverless scw",
-  gcp: "google compute storage discovery workspace gmail drive calendar",
+  google: "gcp cloud compute storage discovery workspace gmail drive calendar youtube ads",
   azure: "microsoft arm",
   tencentcloud: "tencent qcloud cvm vpc tke lighthouse dnspod",
   cloudflare: "workers r2 kv d1",
+  bunny:
+    "bunny.net bunnycdn cdn pull zones edge storage dns stream video edge scripting magic containers database shield waf",
   github: "git repos actions",
+  gitlab: "git repos merge requests pipelines ci cd runners issues",
   bitbucket: "git repos pull requests pipelines atlassian",
   jira: "issues projects jql agile atlassian",
+  confluence: "wiki pages spaces docs atlassian",
   forgejo: "git gitea",
   executor: "mcp agents apps tools self-hosted",
   npm: "registry packages publish javascript node trusted publishing",
@@ -297,6 +340,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   multica: "ai coding agents issues task board squads skills runtimes self-hosted",
   auth0: "auth oidc",
   clerk: "auth users platform applications",
+  attio: "crm records companies people deals lists pipelines notes tasks",
   workos: "auth sso",
   okta: "auth sso",
   "microsoft-graph": "entra azure ad active directory microsoft 365 office",
@@ -315,7 +359,10 @@ export const SEARCH_HINTS: Record<string, string> = {
   coinbase: "crypto",
   coinflow: "payments payouts checkout stablecoin crypto",
   polymarket: "prediction markets crypto order book clob trading",
+  kalshi: "prediction markets event contracts perpetuals perps trading cftc",
   questrade: "brokerage trading stocks options market data canada",
+  radar:
+    "location geofencing geocoding maps routing tracking trips beacons fraud geo-compliance geolocation token",
   mercury: "banking",
   polar: "payments open source",
   whop: "payments",
@@ -337,6 +384,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   inngest: "workflows queues",
   "trigger-dev": "jobs workflows",
   huggingface: "ai models",
+  nanocode: "coding agent runner sessions turns events subagents",
   anthropic: "claude ai llm messages managed agents sessions environments",
   "typesafe-ai": "ai llm inference",
   exa: "ai web search crawl contents answer websets agents",
@@ -345,6 +393,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   namespacelabs: "namespace nsc compute devbox ci runners",
   daytona: "sandboxes dev environments agents code execution computer use",
   e2b: "sandboxes agents code interpreter firecracker",
+  agent37: "sandboxes agents instances hermes claude code harness",
   steel: "headless browsers agents scraping captcha",
   browserbase: "headless browsers agents scraping stagehand playwright",
   limrun: "ios android simulator emulator xcode gradle macos devices mobile testing",
@@ -354,9 +403,10 @@ export const SEARCH_HINTS: Record<string, string> = {
   celld: "workers runtime nodes",
   rivet: "actors durable objects",
   dokploy: "paas self-hosted deploy docker compose traefik",
+  clowder: "paas self-hosted deploy docker compose uncloud kubernetes buckets s3",
   kubernetes: "k8s",
   proxmox: "pve virtualization vms lxc qemu kvm containers self-hosted",
-  "expo-eas": "react native builds",
+  expo: "eas react native builds push notifications",
   notion: "docs wiki pages databases blocks",
   entire: "git forge agents sessions trails checkpoints",
   porkbun: "domains dns",

@@ -979,10 +979,10 @@ export interface CreateKeysAndCertificateRequest {
   setAsActive?: boolean | undefined;
 }
 export type PublicKey = string;
-export type PrivateKey = string | redacted.Redacted<string>;
+export type PrivateKey = redacted.Redacted<string>;
 export interface KeyPair {
   PublicKey?: string | undefined;
-  PrivateKey?: string | redacted.Redacted<string> | undefined;
+  PrivateKey?: redacted.Redacted<string> | undefined;
 }
 export interface CreateKeysAndCertificateResponse {
   certificateArn?: string | undefined;
@@ -1191,11 +1191,11 @@ export interface CreateOTAUpdateResponse {
   awsIotJobArn?: string | undefined;
   otaUpdateStatus?: OTAUpdateStatus | undefined;
 }
-export type ResourceDescription = string | redacted.Redacted<string>;
+export type ResourceDescription = redacted.Redacted<string>;
 export type TagMap = { [key: string]: string | undefined };
 export interface CreatePackageRequest {
   packageName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   clientToken?: string | undefined;
 }
@@ -1203,7 +1203,7 @@ export type PackageArn = string;
 export interface CreatePackageResponse {
   packageName?: string | undefined;
   packageArn?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
 }
 export type ResourceAttributeKey = string;
 export type ResourceAttributeValue = string;
@@ -1211,14 +1211,14 @@ export type ResourceAttributes = { [key: string]: string | undefined };
 export interface PackageVersionArtifact {
   s3Location?: S3Location | undefined;
 }
-export type PackageVersionRecipe = string | redacted.Redacted<string>;
+export type PackageVersionRecipe = redacted.Redacted<string>;
 export interface CreatePackageVersionRequest {
   packageName: string;
   versionName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   attributes?: { [key: string]: string | undefined } | undefined;
   artifact?: PackageVersionArtifact | undefined;
-  recipe?: string | redacted.Redacted<string> | undefined;
+  recipe?: redacted.Redacted<string> | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   clientToken?: string | undefined;
 }
@@ -1228,7 +1228,7 @@ export interface CreatePackageVersionResponse {
   packageVersionArn?: string | undefined;
   packageName?: string | undefined;
   versionName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   attributes?: { [key: string]: string | undefined } | undefined;
   status?: PackageVersionStatus | undefined;
   errorReason?: string | undefined;
@@ -3256,7 +3256,7 @@ export interface GetPackageRequest {
 export interface GetPackageResponse {
   packageName?: string | undefined;
   packageArn?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   defaultVersionName?: string | undefined;
   creationDate?: Date | undefined;
   lastModifiedDate?: Date | undefined;
@@ -3278,7 +3278,7 @@ export interface GetPackageVersionResponse {
   packageVersionArn?: string | undefined;
   packageName?: string | undefined;
   versionName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   attributes?: { [key: string]: string | undefined } | undefined;
   artifact?: PackageVersionArtifact | undefined;
   status?: PackageVersionStatus | undefined;
@@ -3287,7 +3287,7 @@ export interface GetPackageVersionResponse {
   lastModifiedDate?: Date | undefined;
   sbom?: Sbom | undefined;
   sbomValidationStatus?: SbomValidationStatus | undefined;
-  recipe?: string | redacted.Redacted<string> | undefined;
+  recipe?: redacted.Redacted<string> | undefined;
 }
 export type Percent = number;
 export type PercentList = number[];
@@ -3364,9 +3364,9 @@ export interface Statistics {
 export interface GetStatisticsResponse {
   statistics?: Statistics | undefined;
 }
-export type ConnectivityApiThingName = string | redacted.Redacted<string>;
+export type ConnectivityApiThingName = redacted.Redacted<string>;
 export interface GetThingConnectivityDataRequest {
-  thingName: string | redacted.Redacted<string>;
+  thingName: redacted.Redacted<string>;
   includeSocketInformation?: boolean | undefined;
 }
 export type DisconnectReasonValue =
@@ -3386,23 +3386,23 @@ export type DisconnectReasonValue =
   | "UNKNOWN"
   | "NONE"
   | (string & {});
-export type SourceIp = string | redacted.Redacted<string>;
+export type SourceIp = redacted.Redacted<string>;
 export type SourcePort = number;
-export type TargetIp = string | redacted.Redacted<string>;
+export type TargetIp = redacted.Redacted<string>;
 export type TargetPort = number;
-export type VpcEndpointId = string | redacted.Redacted<string>;
+export type VpcEndpointId = redacted.Redacted<string>;
 export type KeepAliveDuration = number;
 export type SessionExpiry = number;
 export interface GetThingConnectivityDataResponse {
-  thingName?: string | redacted.Redacted<string> | undefined;
+  thingName?: redacted.Redacted<string> | undefined;
   connected?: boolean | undefined;
   timestamp?: Date | undefined;
   disconnectReason?: DisconnectReasonValue | undefined;
-  sourceIp?: string | redacted.Redacted<string> | undefined;
+  sourceIp?: redacted.Redacted<string> | undefined;
   sourcePort?: number | undefined;
-  targetIp?: string | redacted.Redacted<string> | undefined;
+  targetIp?: redacted.Redacted<string> | undefined;
   targetPort?: number | undefined;
-  vpcEndpointId?: string | redacted.Redacted<string> | undefined;
+  vpcEndpointId?: redacted.Redacted<string> | undefined;
   keepAliveDuration?: number | undefined;
   cleanSession?: boolean | undefined;
   sessionExpiry?: number | undefined;
@@ -4985,7 +4985,7 @@ export interface UpdateMitigationActionResponse {
 export type UnsetDefaultVersion = boolean;
 export interface UpdatePackageRequest {
   packageName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   defaultVersionName?: string | undefined;
   unsetDefaultVersion?: boolean | undefined;
   clientToken?: string | undefined;
@@ -5000,11 +5000,11 @@ export type PackageVersionAction = "PUBLISH" | "DEPRECATE" | (string & {});
 export interface UpdatePackageVersionRequest {
   packageName: string;
   versionName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   attributes?: { [key: string]: string | undefined } | undefined;
   artifact?: PackageVersionArtifact | undefined;
   action?: PackageVersionAction | undefined;
-  recipe?: string | redacted.Redacted<string> | undefined;
+  recipe?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
 }
 export interface UpdatePackageVersionResponse {}

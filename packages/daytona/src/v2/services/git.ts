@@ -45,7 +45,11 @@ export class GitAuthFailed
     [{ status: 401, body: { "/code": "GIT_AUTH_FAILED" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorEnvelope | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `GIT_BRANCH_EXISTS` (HTTP 409, source `DAYTONA_DAEMON`). */
@@ -63,7 +67,11 @@ export class GitBranchExists
     [{ status: 409, body: { "/code": "GIT_BRANCH_EXISTS" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorEnvelope | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `GIT_BRANCH_NOT_FOUND` (HTTP 404, source `DAYTONA_DAEMON`). */
@@ -81,7 +89,11 @@ export class GitBranchNotFound
     [{ status: 404, body: { "/code": "GIT_BRANCH_NOT_FOUND" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorEnvelope | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `GIT_REPO_NOT_FOUND` (HTTP 404, source `DAYTONA_DAEMON`). */
@@ -99,7 +111,11 @@ export class GitRepoNotFound
     [{ status: 404, body: { "/code": "GIT_REPO_NOT_FOUND" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorEnvelope | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** File paths to stage, relative to the repository root. */
@@ -137,7 +153,7 @@ export interface CloneGitRequest {
   /** Skip TLS certificate verification for this clone invocation only. */
   insecureSkipTls?: boolean | null | undefined;
   /** Password for authenticated remotes; write-only and never returned. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Destination path to clone into. */
   path?: string | undefined;
   /** Repository URL or local source path to clone. */
@@ -285,7 +301,7 @@ export interface PullGitRequest {
   /** Remote branch to push or pull. Omitted keeps the current HEAD push behaviour and git's default pull target. A leading `+` is a literal part of the branch name, never a force flag. */
   branch?: string | null | undefined;
   /** Password for authenticated remotes; write-only and never returned. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Repository path to operate in. */
   path?: string | undefined;
   /** Remote name. Omitted defaults to `origin` for push and for pull when `branch` is set; a pull without `branch` uses git's configured upstream. */
@@ -300,7 +316,7 @@ export interface PushGitRequest {
   /** Remote branch to push or pull. Omitted keeps the current HEAD push behaviour and git's default pull target. A leading `+` is a literal part of the branch name, never a force flag. */
   branch?: string | null | undefined;
   /** Password for authenticated remotes; write-only and never returned. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** Repository path to operate in. */
   path?: string | undefined;
   /** Remote name. Omitted defaults to `origin` for push and for pull when `branch` is set; a pull without `branch` uses git's configured upstream. */

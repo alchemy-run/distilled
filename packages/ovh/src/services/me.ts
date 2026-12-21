@@ -53,13 +53,13 @@ export interface MeAgreementsContractAgreement {
 export interface AcceptMeTaskContactChangeRequest {
   id: number;
   /** The token you received by email for this request */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface AcceptMeTaskContactChangeResponse {}
 export interface AcceptMeTaskEmailChangeRequest {
   id: number;
   /** The token you received by email for this request */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface AcceptMeTaskEmailChangeResponse {}
 export interface ApplyMeSlaRequest {
@@ -116,8 +116,8 @@ export interface CreateMeAccessRestrictionTotpRequest {}
 /** Describe TOTP secret keys */
 export interface NichandleAccessRestrictionTOTPSecret {
   id?: number | undefined;
-  qrcodeHelper?: string | Redacted.Redacted<string> | undefined;
-  secret?: string | Redacted.Redacted<string> | undefined;
+  qrcodeHelper?: Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateMeAccessRestrictionU2fRequest {}
 /** U2F Register Request */
@@ -616,7 +616,7 @@ export interface BillingOrder {
   expirationDate?: string | null | undefined;
   metadatas?: BillingOrderMetadatasList | null | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -1380,7 +1380,7 @@ export interface CreateMeIdentityUserRequest {
   /** User's login */
   login: string;
   /** User's password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Type of user to create */
   type?: AuthUserTypeEnum | (string & {}) | undefined;
 }
@@ -1410,7 +1410,7 @@ export interface AuthPersonalAccessTokenResponse {
   /** Name of this token */
   name?: string | undefined;
   /** Personal access token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Ip registries */
 export type NichandleIpRegistryEnum = "ARIN" | "RIPE";
@@ -1482,7 +1482,7 @@ export interface Oauth2ClientSecret {
   /** client's client_id */
   clientId?: string | undefined;
   /** client's client_secret */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateMeOrderBalanceRequest {
   orderId: number;
@@ -1728,7 +1728,7 @@ export interface MeTagTag {
 export interface CreateMeTaskContactChangeRefuseRequest {
   id: number;
   /** The token you received by email for this request */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateMeTaskContactChangeRefuseResponse {}
 export interface CreateMeTaskDnsAccelerateRequest {
@@ -1754,7 +1754,7 @@ export interface CreateMeTaskDomainRelaunchResponse {}
 export interface CreateMeTaskEmailChangeRefuseRequest {
   id: number;
   /** The token you received by email for this request */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateMeTaskEmailChangeRefuseResponse {}
 /** Phone protocol */
@@ -2019,21 +2019,21 @@ export interface DeleteMeTelephonyDefaultIpRestrictionRequest {
 export interface DeleteMeTelephonyDefaultIpRestrictionResponse {}
 export interface DisableMeAccessRestrictionBackupCodeRequest {
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface DisableMeAccessRestrictionBackupCodeResponse {}
 export interface DisableMeAccessRestrictionSmsRequest {
   /** The Id of the restriction */
   id: number;
   /** SMS code send by a cellphone */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface DisableMeAccessRestrictionSmsResponse {}
 export interface DisableMeAccessRestrictionTotpRequest {
   /** The Id of the restriction */
   id: number;
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface DisableMeAccessRestrictionTotpResponse {}
 export interface DisableMeAccessRestrictionU2fRequest {
@@ -2102,21 +2102,21 @@ export interface EditAccountDetailsRequest {
 export interface EditAccountDetailsResponse {}
 export interface EnableMeAccessRestrictionBackupCodeRequest {
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface EnableMeAccessRestrictionBackupCodeResponse {}
 export interface EnableMeAccessRestrictionSmsRequest {
   /** The Id of the restriction */
   id: number;
   /** SMS code send by a cellphone */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface EnableMeAccessRestrictionSmsResponse {}
 export interface EnableMeAccessRestrictionTotpRequest {
   /** The Id of the restriction */
   id: number;
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface EnableMeAccessRestrictionTotpResponse {}
 export interface EnableMeAccessRestrictionU2fRequest {
@@ -2436,7 +2436,7 @@ export interface BillingBill {
   eInvoicingId?: string | null | undefined;
   eInvoicingStatus?: BillingEInvoicingStatusEnum | null | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -2821,7 +2821,7 @@ export interface BillingCorrectiveInvoice {
   eInvoicingId?: string | null | undefined;
   eInvoicingStatus?: BillingEInvoicingStatusEnum | null | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -3006,7 +3006,7 @@ export interface BillingDeposit {
   date?: string | undefined;
   depositId?: string | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   paymentInfo?: DebtAssociatedObjectPaymentInfo | null | undefined;
   pdfUrl?: string | undefined;
   url?: string | undefined;
@@ -3069,7 +3069,7 @@ export interface BillingDownPaymentInvoice {
   eInvoicingId?: string | null | undefined;
   eInvoicingStatus?: BillingEInvoicingStatusEnum | null | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -3184,7 +3184,7 @@ export interface AuthUser {
   /** User's login suffix */
   login?: string | undefined;
   /** User's password last update date */
-  passwordLastUpdate?: string | Redacted.Redacted<string> | null | undefined;
+  passwordLastUpdate?: Redacted.Redacted<string> | null | undefined;
   /** Current user's status */
   status?: AuthUserStatusEnum | undefined;
   /** Type of user */
@@ -3215,7 +3215,7 @@ export interface GetMeInsightRequest {}
 /** Insight access token */
 export interface MeInsightAccess {
   /** Access token */
-  access?: string | Redacted.Redacted<string> | undefined;
+  access?: Redacted.Redacted<string> | undefined;
   /** Token creation date */
   createdAt?: string | undefined;
   /** Token expiration date */
@@ -3854,7 +3854,7 @@ export interface BillingRefund {
   date?: string | undefined;
   orderId?: number | undefined;
   originalBillId?: string | null | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -3887,7 +3887,7 @@ export interface GetMeReverseBillRequest {
 export interface BillingReverseBill {
   date?: string | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   priceWithTax?: OrderPrice | undefined;
   priceWithoutTax?: OrderPrice | undefined;
@@ -4284,7 +4284,7 @@ export interface BillingWithdrawal {
   country?: string | undefined;
   date?: string | undefined;
   orderId?: number | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   pdfUrl?: string | undefined;
   url?: string | undefined;
   withdrawalId?: string | undefined;
@@ -5058,7 +5058,7 @@ export interface AuditLogUserDetails {
   /** Group of the user */
   group?: string | undefined;
   /** Email of the user */
-  passwordRecoveryEmail?: string | Redacted.Redacted<string> | null | undefined;
+  passwordRecoveryEmail?: Redacted.Redacted<string> | null | undefined;
   /** Type of user created */
   userType?: AuthUserTypeEnum | null | undefined;
 }
@@ -6238,7 +6238,7 @@ export interface SubscribeMeMailingListRequest {
 export interface SubscribeMeMailingListResponse {}
 export interface ValidateMeAccessRestrictionBackupCodeRequest {
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 /** Describe SOTP validation status */
 export interface NichandleAccessRestrictionSOTPValidate {
@@ -6248,14 +6248,14 @@ export interface ValidateMeAccessRestrictionSmsRequest {
   /** The Id of the restriction */
   id: number;
   /** SMS code send to a cellphone */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface ValidateMeAccessRestrictionSmsResponse {}
 export interface ValidateMeAccessRestrictionTotpRequest {
   /** The Id of the restriction */
   id: number;
   /** OTP code given by the application */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
 }
 export interface ValidateMeAccessRestrictionTotpResponse {}
 export interface ValidateMeAccessRestrictionU2fRequest {

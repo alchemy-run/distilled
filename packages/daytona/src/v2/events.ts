@@ -1,6 +1,3 @@
-import * as Category from "@distilled.cloud/core/category";
-import type { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidLabel } from "@distilled.cloud/core/protocol-http";
 /**
  * Daytona sandbox events -- hand-written.
  *
@@ -37,6 +34,10 @@ import { invalidLabel } from "@distilled.cloud/core/protocol-http";
  * );
  * ```
  */
+
+import * as Category from "@distilled.cloud/core/category";
+import type { ConfigError } from "@distilled.cloud/core/errors";
+import { checkLabel } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import * as Lite from "@distilled.cloud/core/schema-lite-typed";
 import type * as Cause from "effect/Cause";
@@ -568,16 +569,12 @@ export const connectSandboxEvents = (
     const region =
       options.region ??
       (first === undefined ? UNTAGGED_REGION : extractRegionFromSandboxId(first.id));
-    if (
-      /[/?#]/.test(region) ||
-      hasControl(region) ||
-      invalidLabel("region", region) !== undefined
-    ) {
-      return yield* new SandboxEventsError({
-        message: `A sandbox events region tag must be one path segment, got ${JSON.stringify(String(region))}`,
-        code: "INVALID_REGION",
-      });
-    }
+    const notASegment = new SandboxEventsError({
+      message: `A sandbox events region tag must be one path segment, got ${JSON.stringify(String(region))}`,
+      code: "INVALID_REGION",
+    });
+    if (/[/?#]/.test(region) || hasControl(region)) return yield* notASegment;
+    yield* checkLabel("region", region).pipe(Effect.mapError(() => notASegment));
     const creds = yield* Effect.flatten(Credentials);
     // Mint with the snapshot whose endpoint the socket opens on.
     const ticket = yield* mintSandboxEventTicket({ region }).pipe(

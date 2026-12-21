@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Kubernetes credentials -- hand-written.
  *
@@ -7,6 +6,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * credentials on every request (the protocol resolves it per request
  * on the calling fiber).
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -64,8 +66,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const token = process.env.KUBERNETES_TOKEN;
-      const apiBaseUrl = process.env.KUBERNETES_API_URL;
+      const token = yield* EffectConfig.get("KUBERNETES_TOKEN");
+      const apiBaseUrl = yield* EffectConfig.get("KUBERNETES_API_URL");
 
       if (!token || !apiBaseUrl) {
         return yield* new ConfigError({

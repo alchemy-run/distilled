@@ -150,14 +150,15 @@ export type GenSearchOptionsSearchFilterDocFormat =
   | "DOC_FORMAT_SWF"
   | "DOC_FORMAT_ODT"
   | "DOC_FORMAT_ODG"
-  | "DOC_FORMAT_DOC";
+  | "DOC_FORMAT_DOC"
+  | (string & {});
 export interface GenSearchOptionsSearchFilter {
   /** Restrict by document date */
   date?: string | undefined;
   /** Restrict by document language. Use ISO 639-1 language codes. */
   lang?: string | undefined;
   /** Restrict by document format. */
-  format?: GenSearchOptionsSearchFilterDocFormat | (string & {}) | undefined;
+  format?: GenSearchOptionsSearchFilterDocFormat | undefined;
 }
 export type GenSearchOptionsSearchFilterList = Array<GenSearchOptionsSearchFilter>;
 export interface GenSearchOptions {
@@ -225,7 +226,8 @@ export type RunStateRunStatus =
   | "IN_PROGRESS"
   | "FAILED"
   | "COMPLETED"
-  | "TOOL_CALLS";
+  | "TOOL_CALLS"
+  | (string & {});
 export interface Error {
   code: string;
   message: string;
@@ -235,11 +237,13 @@ export type MessageMessageStatus =
   | "MESSAGE_STATUS_UNSPECIFIED"
   | "COMPLETED"
   | "TRUNCATED"
-  | "FILTERED_CONTENT";
+  | "FILTERED_CONTENT"
+  | (string & {});
 export type ExpirationConfigExpirationPolicy =
   | "EXPIRATION_POLICY_UNSPECIFIED"
   | "STATIC"
-  | "SINCE_LAST_ACTIVE";
+  | "SINCE_LAST_ACTIVE"
+  | (string & {});
 export interface ExpirationConfig {
   expirationPolicy: ExpirationConfigExpirationPolicy;
   ttlDays: string;
@@ -291,12 +295,17 @@ export interface VectorSearchIndex {
   chunkingStrategy?: ChunkingStrategy | undefined;
 }
 /** Normalization strategy for relevance scores from different indices */
-export type NormalizationStrategy = "NORMALIZATION_STRATEGY_UNSPECIFIED" | "MIN_MAX" | "L2";
+export type NormalizationStrategy =
+  | "NORMALIZATION_STRATEGY_UNSPECIFIED"
+  | "MIN_MAX"
+  | "L2"
+  | (string & {});
 export type MeanCombinationStrategyMeanEvaluationTechnique =
   | "MEAN_EVALUATION_TECHNIQUE_UNSPECIFIED"
   | "ARITHMETIC"
   | "GEOMETRIC"
-  | "HARMONIC";
+  | "HARMONIC"
+  | (string & {});
 export type DoubleList = Array<number>;
 export interface MeanCombinationStrategy {
   /** Technique for averaging relevance scores from different indices. Default is ARITHMETIC */

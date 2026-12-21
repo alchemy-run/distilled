@@ -26,7 +26,7 @@ const TELEMETRY = {
 
 export type ComputePasswordStrengthRequestUserInputsList = Array<string>;
 export interface ComputePasswordStrengthRequest {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   user_inputs?: ComputePasswordStrengthRequestUserInputsList | undefined;
 }
 export type PasswordStrengthScore =

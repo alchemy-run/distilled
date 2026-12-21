@@ -93,6 +93,7 @@ export type AuditTargetScenarioActionsItem =
   | "activate"
   | "deactivate"
   | "update_network_settings"
+  | "reapply_outbound_proxy"
   | "update_secrets"
   | "send_webhook_message"
   | "initialize_webhooks"
@@ -112,6 +113,12 @@ export type AuditTargetScenarioActionsItem =
   | "regenerate_proxy_api_key"
   | "regenerate_ssh_gateway_api_key"
   | "regenerate_snapshot_manager_credentials"
+  | "rotate_runner_api_key"
+  | "commit_runner_api_key_rotation"
+  | "abort_runner_api_key_rotation"
+  | "rollback_runner_api_key_rotation"
+  | "revoke_runner_previous_api_key"
+  | "expire_runner_previous_api_key"
   | "auto_stop"
   | "auto_archive"
   | "auto_delete"
@@ -362,17 +369,17 @@ function __c1(j: number): any {
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
           nextToken: S.optional(S.String.pipe(T.Query())),
-          id: S.optional(__S(17, __c1, 1).pipe(T.Query())),
-          actorId: S.optional(__S(17, __c1, 1).pipe(T.Query())),
-          actorEmail: S.optional(__S(17, __c1, 1).pipe(T.Query())),
-          actorApiKeyPrefix: S.optional(__S(17, __c1, 1).pipe(T.Query())),
-          actorApiKeySuffix: S.optional(__S(17, __c1, 1).pipe(T.Query())),
-          action: S.optional(__S(17, __c1, 1).pipe(T.Query())),
-          targetType: S.optional(__S(17, __c1, 1).pipe(T.Query())),
-          targetId: S.optional(__S(17, __c1, 1).pipe(T.Query())),
-          statusCode: S.optional(__S(19, __c1, 3).pipe(T.Query())),
-          createdAt: S.optional(__S(20, __c1, 4).pipe(T.Query())),
-          actorPartner: S.optional(__S(17, __c1, 1).pipe(T.Query())),
+          id: S.optional(__S(17, __c1, 1).pipe(T.Query(), T.QueryParams())),
+          actorId: S.optional(__S(17, __c1, 1).pipe(T.Query(), T.QueryParams())),
+          actorEmail: S.optional(__S(17, __c1, 1).pipe(T.Query(), T.QueryParams())),
+          actorApiKeyPrefix: S.optional(__S(17, __c1, 1).pipe(T.Query(), T.QueryParams())),
+          actorApiKeySuffix: S.optional(__S(17, __c1, 1).pipe(T.Query(), T.QueryParams())),
+          action: S.optional(__S(17, __c1, 1).pipe(T.Query(), T.QueryParams())),
+          targetType: S.optional(__S(17, __c1, 1).pipe(T.Query(), T.QueryParams())),
+          targetId: S.optional(__S(17, __c1, 1).pipe(T.Query(), T.QueryParams())),
+          statusCode: S.optional(__S(19, __c1, 3).pipe(T.Query(), T.QueryParams())),
+          createdAt: S.optional(__S(20, __c1, 4).pipe(T.Query(), T.QueryParams())),
+          actorPartner: S.optional(__S(17, __c1, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/audit/organizations/{organizationId}", code: 200 })),
       ).annotate({ identifier: "GetOrganizationAuditLogsRequest" });
     case 6:

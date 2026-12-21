@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the per-group Smithy JSON models in .generated-specs into
  * the Microsoft Graph Effect SDK.
@@ -19,13 +18,14 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  *   • `x-ms-pageable` list ops paginate in cursor mode over
  *     `@odata.nextLink` (see src/pagination.ts and src/protocol.ts)
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
-const COMMA_DELIMITED_TRAIT = "com.microsoft.graph#commaDelimited";
 
 /** Microsoft Graph's provider spec for the shared smithy→SDK compiler. */
 const graphSpec: SdkSpec = {
@@ -44,18 +44,11 @@ const graphSpec: SdkSpec = {
   ],
 
   // Sensitive strings (`secretText`, passwords, tokens): the schema member
-  // carries T.SensitiveValue; the protocol delivers Redacted values and
-  // accepts string | Redacted on input.
+  // carries T.SensitiveValue; the protocol wraps decoded values in Redacted and
+  // unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
-    // `$select` / `$expand` / `$orderby`: one comma-joined value (convert
-    // stamps them from the spec's `explode: false`).
-    [COMMA_DELIMITED_TRAIT]: "T.CommaDelimited",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the protocol
   // passes union content through verbatim.
@@ -79,6 +72,10 @@ const graphSpec: SdkSpec = {
     serviceErrors: "MicrosoftGraphServiceErrors",
     protocol: "MicrosoftGraphProtocol",
     retry: "Retry.Retry",
+    noAuth: {
+      protocol: "MicrosoftGraphPublicProtocol",
+      contextType: "MicrosoftGraphPublicOpContext",
+    },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-microsoft-graph)",

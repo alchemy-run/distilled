@@ -228,7 +228,7 @@ export interface LivenessSession {
   /** The unique ID to reference this session. */
   sessionId: string;
   /** Bearer token to provide authentication for the Vision SDK running on a client application. This Bearer token has limited permissions to perform only the required action and expires after the TTL time. It is also auditable. */
-  authToken: string | Redacted.Redacted<string>;
+  authToken: Redacted.Redacted<string>;
   /** The current status of the session. */
   status: AzureCoreFoundationsOperationState;
   /** The model version used for liveness classification. This is an optional parameter, and if this is not specified, then the latest supported model version will be chosen */
@@ -1524,7 +1524,7 @@ export interface LivenessWithVerifySession {
   /** The unique ID to reference this session. */
   sessionId: string;
   /** Bearer token to provide authentication for the Vision SDK running on a client application. This Bearer token has limited permissions to perform only the required action and expires after the TTL time. It is also auditable. */
-  authToken: string | Redacted.Redacted<string>;
+  authToken: Redacted.Redacted<string>;
   /** The current status of the session. */
   status: AzureCoreFoundationsOperationState;
   /** The model version used for liveness classification. This is an optional parameter, and if this is not specified, then the latest supported model version will be chosen */
@@ -3301,7 +3301,7 @@ function __c0(j: number): any {
           endpoint: S.String.pipe(T.HostLabel()),
           largePersonGroupId: S.String.pipe(T.Label()),
           personId: S.String.pipe(T.Label()),
-          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           detectionModel: S.optional(S.String.pipe(T.Query())),
           userData: S.optional(S.String.pipe(T.Query())),
           body: S.String.pipe(T.HttpBody()),
@@ -3338,7 +3338,7 @@ function __c2(j: number): any {
           endpoint: S.String.pipe(T.HostLabel()),
           largePersonGroupId: S.String.pipe(T.Label()),
           personId: S.String.pipe(T.Label()),
-          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           detectionModel: S.optional(S.String.pipe(T.Query())),
           userData: S.optional(S.String.pipe(T.Query())),
           url: S.String,
@@ -3490,9 +3490,7 @@ function __c9(j: number): any {
           detectionModel: S.optional(S.String.pipe(T.Query())),
           recognitionModel: S.optional(S.String.pipe(T.Query())),
           returnFaceId: S.optional(S.Boolean.pipe(T.Query())),
-          returnFaceAttributes: S.optional(
-            __S(320, __c10, 0).pipe(T.Query(), T.CommaDelimited({})),
-          ),
+          returnFaceAttributes: S.optional(__S(320, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           returnFaceLandmarks: S.optional(S.Boolean.pipe(T.Query())),
           returnRecognitionModel: S.optional(S.Boolean.pipe(T.Query())),
           faceIdTimeToLive: S.optional(S.Number.pipe(T.Query())),
@@ -3676,9 +3674,7 @@ function __c11(j: number): any {
           detectionModel: S.optional(S.String.pipe(T.Query())),
           recognitionModel: S.optional(S.String.pipe(T.Query())),
           returnFaceId: S.optional(S.Boolean.pipe(T.Query())),
-          returnFaceAttributes: S.optional(
-            __S(320, __c10, 0).pipe(T.Query(), T.CommaDelimited({})),
-          ),
+          returnFaceAttributes: S.optional(__S(320, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           returnFaceLandmarks: S.optional(S.Boolean.pipe(T.Query())),
           returnRecognitionModel: S.optional(S.Boolean.pipe(T.Query())),
           faceIdTimeToLive: S.optional(S.Number.pipe(T.Query())),
@@ -3705,9 +3701,7 @@ function __c12(j: number): any {
           detectionModel: S.optional(S.String.pipe(T.Query())),
           recognitionModel: S.optional(S.String.pipe(T.Query())),
           returnFaceId: S.optional(S.Boolean.pipe(T.Query())),
-          returnFaceAttributes: S.optional(
-            __S(320, __c10, 0).pipe(T.Query(), T.CommaDelimited({})),
-          ),
+          returnFaceAttributes: S.optional(__S(320, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           returnFaceLandmarks: S.optional(S.Boolean.pipe(T.Query())),
           returnRecognitionModel: S.optional(S.Boolean.pipe(T.Query())),
           faceIdTimeToLive: S.optional(S.Number.pipe(T.Query())),
@@ -3732,7 +3726,7 @@ function __c13(j: number): any {
         S.Struct({
           endpoint: S.String.pipe(T.HostLabel()),
           faceListId: S.String.pipe(T.Label()),
-          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           detectionModel: S.optional(S.String.pipe(T.Query())),
           userData: S.optional(S.String.pipe(T.Query())),
           body: S.String.pipe(T.HttpBody()),
@@ -3757,7 +3751,7 @@ function __c14(j: number): any {
           endpoint: S.String.pipe(T.HostLabel()),
           personGroupId: S.String.pipe(T.Label()),
           personId: S.String.pipe(T.Label()),
-          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           detectionModel: S.optional(S.String.pipe(T.Query())),
           userData: S.optional(S.String.pipe(T.Query())),
           body: S.String.pipe(T.HttpBody()),
@@ -3781,7 +3775,7 @@ function __c15(j: number): any {
         S.Struct({
           endpoint: S.String.pipe(T.HostLabel()),
           faceListId: S.String.pipe(T.Label()),
-          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           detectionModel: S.optional(S.String.pipe(T.Query())),
           userData: S.optional(S.String.pipe(T.Query())),
           url: S.String,
@@ -3805,7 +3799,7 @@ function __c16(j: number): any {
         S.Struct({
           endpoint: S.String.pipe(T.HostLabel()),
           largeFaceListId: S.String.pipe(T.Label()),
-          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           detectionModel: S.optional(S.String.pipe(T.Query())),
           userData: S.optional(S.String.pipe(T.Query())),
           body: S.String.pipe(T.HttpBody()),
@@ -3829,7 +3823,7 @@ function __c17(j: number): any {
         S.Struct({
           endpoint: S.String.pipe(T.HostLabel()),
           largeFaceListId: S.String.pipe(T.Label()),
-          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           detectionModel: S.optional(S.String.pipe(T.Query())),
           userData: S.optional(S.String.pipe(T.Query())),
           url: S.String,
@@ -4030,7 +4024,7 @@ function __c27(j: number): any {
           endpoint: S.String.pipe(T.HostLabel()),
           personGroupId: S.String.pipe(T.Label()),
           personId: S.String.pipe(T.Label()),
-          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          targetFace: S.optional(__S(32, __c1, 0).pipe(T.Query(), T.CommaDelimited())),
           detectionModel: S.optional(S.String.pipe(T.Query())),
           userData: S.optional(S.String.pipe(T.Query())),
           url: S.String,

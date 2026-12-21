@@ -17,6 +17,7 @@
  *   - Ingest / Serve APIs:  `{ errors: [{ status, title, detail }] }`
  *   - Edit API:             `{ success: false, message: string, response?: string | { error?: ... } }`
  */
+
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import {
   restProtocol,
@@ -100,7 +101,6 @@ const makeProtocol = (apiSegment: "edit" | "serve" | "ingest") =>
     baseUrl: (creds) => `${creds.apiBaseUrl}/${apiSegment}/${creds.stage}`,
     headers: (creds) => ({
       "x-api-key": Redacted.value(creds.apiKey),
-      Accept: "application/json",
     }),
     errorEnvelope: shotstackErrorEnvelope,
     unknownError: (info) => new UnknownShotstackError(unknownErrorProps(info)),

@@ -35,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +52,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +69,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +86,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -79,8 +103,89 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
+/** Writes a file. */
+export type BatchDriveFsRequestOpsItemCase0Op = "write";
+/** Writes a regular file, replacing a file or symlink at the path and creating missing parents. A new file gets `644` without `mode`, and a replaced file keeps its own. */
+export interface BatchDriveFsRequestOpsItemCase0 {
+  /** Writes a file. */
+  op: BatchDriveFsRequestOpsItemCase0Op;
+  /** Absolute path from the root of the drive. */
+  path: string;
+  /** The file content as base64, up to 3670016 bytes once decoded. */
+  content: string;
+  /** Permission bits in octal, such as `644` or `0755`. */
+  mode?: string | undefined;
+}
+/** Removes a path. */
+export type BatchDriveFsRequestOpsItemCase1Op = "rm";
+/** Removes a file, symlink or directory, never what a symlink points to. A directory that is not empty needs `recursive`. */
+export interface BatchDriveFsRequestOpsItemCase1 {
+  /** Removes a path. */
+  op: BatchDriveFsRequestOpsItemCase1Op;
+  /** Absolute path from the root of the drive. */
+  path: string;
+  /** Whether to remove a directory with its contents. */
+  recursive?: boolean | undefined;
+}
+/** Renames a path. */
+export type BatchDriveFsRequestOpsItemCase2Op = "rename";
+/** Renames a path as rename(2) does, and creates the missing parents of `to`. */
+export interface BatchDriveFsRequestOpsItemCase2 {
+  /** Renames a path. */
+  op: BatchDriveFsRequestOpsItemCase2Op;
+  /** Absolute path from the root of the drive. */
+  from: string;
+  /** Absolute path from the root of the drive. */
+  to: string;
+}
+/** Creates a directory. */
+export type BatchDriveFsRequestOpsItemCase3Op = "mkdir";
+/** Creates a directory with `mode`, or `755`. With `parents`, missing parents are created and a directory already at the path is kept. */
+export interface BatchDriveFsRequestOpsItemCase3 {
+  /** Creates a directory. */
+  op: BatchDriveFsRequestOpsItemCase3Op;
+  /** Absolute path from the root of the drive. */
+  path: string;
+  /** Whether to create missing parents. */
+  parents?: boolean | undefined;
+  /** Permission bits in octal, such as `644` or `0755`. */
+  mode?: string | undefined;
+}
+export type BatchDriveFsRequestOpsItem =
+  | BatchDriveFsRequestOpsItemCase0
+  | BatchDriveFsRequestOpsItemCase1
+  | BatchDriveFsRequestOpsItemCase2
+  | BatchDriveFsRequestOpsItemCase3;
+/** The changes to run in order, up to 50. */
+export type BatchDriveFsRequestOpsList = Array<BatchDriveFsRequestOpsItem>;
+export interface BatchDriveFsRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  /** The changes to run in order, up to 50. */
+  ops: BatchDriveFsRequestOpsList;
+  /** Runs the batch only if the drive is at this revision and has no writes that are not flushed when the batch starts. */
+  ifRevision?: string | undefined;
+  /** Whether to flush the drive after the last op and return its revision. */
+  flush?: boolean | undefined;
+}
+export interface BatchDriveFsResponse {
+  /** The revision of the drive after the flush, or `null` when it has none. Only set with `flush`. */
+  revision?: string | null | undefined;
+}
 export interface CreateDriveSnapshotRequest {
   /** Name of the source drive. */
   driveName: string;
@@ -174,6 +279,39 @@ export interface Drive {
 export interface DeleteDriveV1Response {
   drive: Drive;
 }
+export interface ExportDriveFsRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** Absolute path of the file or directory to export. Names in the archive are relative to it. Defaults to the root of the drive. */
+  path?: string | undefined;
+  /** The `Drive-Snapshot` of an earlier export of the drive. The archive then has only the changes since that export, and an empty `.wh.<name>` entry for each removed entry. */
+  since?: string | undefined;
+  /** The number of milliseconds after which the export snapshot will expire and be deleted. Use 0 for no expiration. Defaults to 30 days. A later export that uses the snapshot as `since` restarts its expiration. The newest export snapshot of a drive is never deleted for expiring, and only the 10 newest are kept either way. */
+  expiration?: unknown | undefined;
+  /** The archive format. Only `tar`, the default, is supported. */
+  format?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface ExportDriveFsResponse {}
+export interface FlushDriveFsRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface FlushDriveFsResponse {
+  /** The revision of the drive after the flush, or `null` when it has none. */
+  revision: string | null;
+}
 export interface ForkDriveSnapshotV1Request {
   /** Name of the source drive to fork. */
   name: string;
@@ -201,6 +339,62 @@ export interface ForkDriveV1Request {
 }
 export interface ForkDriveV1Response {
   drive: Drive;
+}
+export interface GetDriveFsCapabilitiesRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** `head`, the default, or a drive snapshot ID. */
+  ref?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+/** What the filesystem API supports for a drive at a ref. */
+export interface DriveFsCapabilities {
+  /** Largest file size, in bytes. */
+  maxFileSize: number;
+  /** Whether writes are allowed. Only `head` is writable. */
+  writable: boolean;
+}
+export interface GetDriveFsCapabilitiesResponse {
+  capabilities: DriveFsCapabilities;
+}
+export interface GetDriveFsStatRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** `head`, the default, or a drive snapshot ID. */
+  ref?: string | undefined;
+  /** Absolute path from the root of the drive. */
+  path: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+/** `other` is a device, socket or pipe. */
+export type DriveFsStatType = "dir" | "file" | "other" | "symlink";
+/** Metadata for one entry on a drive. A symlink is described itself, not its target. */
+export interface DriveFsStat {
+  /** Target of a symlink, as stored. */
+  linkTarget?: string | undefined;
+  /** Permission bits. 420 is octal 644. */
+  mode: number;
+  /** Last modification, in milliseconds since the epoch. */
+  mtime: number;
+  /** Absolute from the root of the drive. */
+  path: string;
+  /** Size in bytes. */
+  size: number;
+  /** `other` is a device, socket or pipe. */
+  type: DriveFsStatType;
+}
+export interface GetDriveFsStatResponse {
+  stat: DriveFsStat;
 }
 export interface GetDriveSnapshotRequest {
   /** Name of the source drive. */
@@ -268,6 +462,57 @@ export interface GetOrCreateDriveV1Request {
 export interface GetOrCreateDriveV1Response {
   drive: Drive;
 }
+export interface ImportDriveFsRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** Absolute path of the directory to unpack into. Defaults to the root of the drive. */
+  path?: string | undefined;
+  /** Imports only if the drive is at this revision and has no writes that are not flushed. */
+  ifRevision?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface ImportDriveFsResponse {
+  /** The revision of the drive after the import, or `null` when it has none. */
+  revision: string | null;
+}
+export interface ListDriveFsFilesRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** `head`, the default, or a drive snapshot ID. */
+  ref?: string | undefined;
+  /** Absolute path of the directory. Defaults to the root. */
+  path?: string | undefined;
+  /** Whether to list the contents of subdirectories too. */
+  recursive?: boolean | undefined;
+  /** Maximum number of entries to return. */
+  limit?: number | undefined;
+  /** Opaque pagination cursor from a previous response. */
+  cursor?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+/** The entries of the page, in listing order. */
+export type ListDriveFsFilesResponseEntriesList = Array<DriveFsStat>;
+export interface ListDriveFsFilesResponsePagination {
+  /** Number of entries in the page. */
+  count: number;
+  /** Cursor of the next page, or `null` on the last page. */
+  next: string | null;
+}
+export interface ListDriveFsFilesResponse {
+  /** The entries of the page, in listing order. */
+  entries: ListDriveFsFilesResponseEntriesList;
+  pagination: ListDriveFsFilesResponsePagination;
+}
 /** Field to sort snapshots by. */
 export type ListDriveSnapshotsRequestSortBy = "name" | "createdAt";
 /** Sort direction for results. */
@@ -327,6 +572,90 @@ export interface ListDrivesV1Response {
   drives: ListDrivesV1ResponseDrivesList;
   pagination: ListDriveSnapshotsResponsePagination;
 }
+export interface ReadDriveFsFileRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** `head`, the default, or a drive snapshot ID. */
+  ref?: string | undefined;
+  /** Absolute path of the file from the root of the drive. */
+  path: string;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export interface ReadDriveFsFileResponse {}
+export interface RemoveDriveFsFileRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  /** Absolute path to remove from the root of the drive. */
+  path: string;
+  /** Whether to remove a directory with its contents. */
+  recursive?: boolean | undefined;
+  /** Removes the path only if the drive is at this revision and has no writes that are not flushed. */
+  ifRevision?: string | undefined;
+}
+export type RemoveDriveFsFileResponse = unknown;
+export interface RenameDriveFsFileRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+  /** Absolute path to rename, from the root of the drive. */
+  from: string;
+  /** New absolute path, from the root of the drive. */
+  to: string;
+  /** Renames only if the drive is at this revision and has no writes that are not flushed. */
+  ifRevision?: string | undefined;
+}
+export type RenameDriveFsFileResponse = unknown;
+export interface WriteDriveFsFileRequest {
+  /** The drive name. */
+  name: string;
+  /** The project ID or name of the drive. Required unless using a Vercel OIDC token scoped to a project. */
+  projectId?: string | undefined;
+  /** Absolute path of the file from the root of the drive. */
+  path: string;
+  /** Permission bits in octal, such as `644` or `0755`. A new file gets `644` without it, and a replaced file keeps its own. */
+  mode?: string | undefined;
+  /** Writes only if the drive is at this revision and has no writes that are not flushed. */
+  ifRevision?: string | undefined;
+  /** The Team identifier to perform the request on behalf of. */
+  teamId?: string | undefined;
+  /** The Team slug to perform the request on behalf of. */
+  slug?: string | undefined;
+}
+export type WriteDriveFsFileResponse = unknown;
+export type BatchDriveFsError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
+/** Change drive files in a batch Runs writes, removals, renames and directory creations on a drive in order. With `flush`, it flushes the drive after the last op and returns its revision. A batch is not atomic: it stops at the first op that fails, and the ops before it stay pending without the batch flushing them. A drive can also flush on its own, which can save part of a batch. In the error, `opIndex` is the index of the op that failed. `appliedOps`, when set, is the number of ops known to have been applied. `revision` is set when the flush finished before the error. A 429 `rate_limit_exceeded` means that no op ran; a 503 `throttled` means that the drive got too busy after an op ran, so check `appliedOps` before you send the rest again. */
+export const batchDriveFs: API.OperationMethod<
+  BatchDriveFsRequest,
+  BatchDriveFsResponse,
+  BatchDriveFsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(81, __c20, 1) as any as S.Schema<BatchDriveFsRequest>,
+  output: __S(82, __c20, 2) as any as S.Schema<BatchDriveFsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "BatchDriveFs",
+}));
+
 export type CreateDriveSnapshotError =
   | BadRequest
   | PaymentRequired
@@ -341,8 +670,8 @@ export const createDriveSnapshot: API.OperationMethod<
   CreateDriveSnapshotError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<CreateDriveSnapshotRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<CreateDriveSnapshotResponse>,
+  input: __S(84, __c21, 0) as any as S.Schema<CreateDriveSnapshotRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<CreateDriveSnapshotResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -359,8 +688,8 @@ export const deleteDriveSnapshot: API.OperationMethod<
   DeleteDriveSnapshotError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<DeleteDriveSnapshotRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<DeleteDriveSnapshotResponse>,
+  input: __S(96, __c24, 0) as any as S.Schema<DeleteDriveSnapshotRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<DeleteDriveSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -377,14 +706,56 @@ export const deleteDriveV1: API.OperationMethod<
   DeleteDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<DeleteDriveV1Request>,
-  output: __S(44, __c11, 0) as any as S.Schema<DeleteDriveV1Response>,
+  input: __S(100, __c25, 0) as any as S.Schema<DeleteDriveV1Request>,
+  output: __S(104, __c26, 0) as any as S.Schema<DeleteDriveV1Response>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDriveV1",
+}));
+
+export type ExportDriveFsError =
+  | BadRequest
+  | PaymentRequired
+  | Forbidden
+  | NotFound
+  | Conflict
+  | VercelOpError;
+/** Export drive files Exports a path of a drive, or the whole drive, as a tar archive taken from a new snapshot of the drive, named by the `Drive-Snapshot` header. With `since`, the archive has only the changes since an earlier export. Flush the drive first to include pending writes. Only the 10 newest export snapshots of a drive are kept, plus the one of `since`. */
+export const exportDriveFs: API.OperationMethod<
+  ExportDriveFsRequest,
+  ExportDriveFsResponse,
+  ExportDriveFsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c28, 0) as any as S.Schema<ExportDriveFsRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<ExportDriveFsResponse>,
+  errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExportDriveFs",
+}));
+
+export type FlushDriveFsError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
+/** Flush a drive Saves the pending writes of a drive and returns its revision. A drive with no pending writes keeps its revision. A new drive usually already has a revision, for its empty file system; the revision is `null` until it has one. It fails with `drive_busy` while another write to the drive runs. */
+export const flushDriveFs: API.OperationMethod<
+  FlushDriveFsRequest,
+  FlushDriveFsResponse,
+  FlushDriveFsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(0, __c0, 0) as any as S.Schema<FlushDriveFsRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<FlushDriveFsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "FlushDriveFs",
 }));
 
 export type ForkDriveSnapshotV1Error =
@@ -401,8 +772,8 @@ export const forkDriveSnapshotV1: API.OperationMethod<
   ForkDriveSnapshotV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<ForkDriveSnapshotV1Request>,
-  output: __S(44, __c11, 0) as any as S.Schema<ForkDriveSnapshotV1Response>,
+  input: __S(8, __c2, 0) as any as S.Schema<ForkDriveSnapshotV1Request>,
+  output: __S(104, __c26, 0) as any as S.Schema<ForkDriveSnapshotV1Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -425,14 +796,50 @@ export const forkDriveV1: API.OperationMethod<
   ForkDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<ForkDriveV1Request>,
-  output: __S(44, __c11, 0) as any as S.Schema<ForkDriveV1Response>,
+  input: __S(12, __c3, 0) as any as S.Schema<ForkDriveV1Request>,
+  output: __S(104, __c26, 0) as any as S.Schema<ForkDriveV1Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ForkDriveV1",
+}));
+
+export type GetDriveFsCapabilitiesError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Get drive filesystem capabilities Gets what the filesystem API supports for a drive at a ref. */
+export const getDriveFsCapabilities: API.OperationMethod<
+  GetDriveFsCapabilitiesRequest,
+  GetDriveFsCapabilitiesResponse,
+  GetDriveFsCapabilitiesError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(16, __c4, 0) as any as S.Schema<GetDriveFsCapabilitiesRequest>,
+  output: __S(18, __c4, 2) as any as S.Schema<GetDriveFsCapabilitiesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDriveFsCapabilities",
+}));
+
+export type GetDriveFsStatError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Get a drive file Describes a path on a drive at a ref. A symlink is described itself, not its target. At `head`, it can lag the drive by up to about a minute, and the `Drive-Revision` header gives the revision it read, to pass as `ifRevision`. A drive that was never flushed has no revision. */
+export const getDriveFsStat: API.OperationMethod<
+  GetDriveFsStatRequest,
+  GetDriveFsStatResponse,
+  GetDriveFsStatError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(20, __c5, 0) as any as S.Schema<GetDriveFsStatRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<GetDriveFsStatResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDriveFsStat",
 }));
 
 export type GetDriveSnapshotError = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -443,8 +850,8 @@ export const getDriveSnapshot: API.OperationMethod<
   GetDriveSnapshotError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<GetDriveSnapshotRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<GetDriveSnapshotResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetDriveSnapshotRequest>,
+  output: __S(88, __c22, 0) as any as S.Schema<GetDriveSnapshotResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -461,8 +868,8 @@ export const getDriveV1: API.OperationMethod<
   GetDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<GetDriveV1Request>,
-  output: __S(44, __c11, 0) as any as S.Schema<GetDriveV1Response>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetDriveV1Request>,
+  output: __S(104, __c26, 0) as any as S.Schema<GetDriveV1Response>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -485,14 +892,50 @@ export const getOrCreateDriveV1: API.OperationMethod<
   GetOrCreateDriveV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetOrCreateDriveV1Request>,
-  output: __S(44, __c11, 0) as any as S.Schema<GetOrCreateDriveV1Response>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetOrCreateDriveV1Request>,
+  output: __S(104, __c26, 0) as any as S.Schema<GetOrCreateDriveV1Response>,
   errors: [BadRequest, PaymentRequired, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetOrCreateDriveV1",
+}));
+
+export type ImportDriveFsError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
+/** Import a tar archive into a drive Unpacks a tar archive, the request body, into a directory on the head of a drive, then flushes the drive and returns its revision, null when the drive has none. The directory is `path`, or the root of the drive, and is created when it is missing. The archive merges into what is there: it replaces files and symlinks, never directories. It takes directories, regular files, symlinks and hard links to files earlier in the archive, up to 1,000,000 entries and 64 GiB of file data. The drive saves the import as it goes, so other readers of the drive can see part of it before it ends. A failed import can leave part of the archive in the drive: `entriesApplied`, when set, counts the entries that landed. A long import can also be interrupted. Import the archive again in either case. The import fails with `request_timeout` when the body sends nothing for 30 seconds, or after 60 minutes. A 429 `rate_limit_exceeded` means that nothing changed. A 503 `throttled` means that the drive got too busy after the directory was created and before the archive was sent, so `entriesApplied` is 0. A `revision_conflict` error has `pending`, true when the drive has writes that are not flushed and false when it is at another revision. */
+export const importDriveFs: API.OperationMethod<
+  ImportDriveFsRequest,
+  ImportDriveFsResponse,
+  ImportDriveFsError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c10, 0) as any as S.Schema<ImportDriveFsRequest>,
+  output: __S(4, __c1, 0) as any as S.Schema<ImportDriveFsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ImportDriveFs",
+}));
+
+export type ListDriveFsFilesError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** List drive files Lists a directory of a drive at a ref, a page at a time, in a stable order: a directory comes right before its contents. Symlinks are not followed. At `head`, it can lag the drive by up to about a minute, pages can come from different versions of the drive, and the `Drive-Revision` header gives the revision that the page read, to pass as `ifRevision`. A drive that was never flushed has no revision. */
+export const listDriveFsFiles: API.OperationMethod<
+  ListDriveFsFilesRequest,
+  ListDriveFsFilesResponse,
+  ListDriveFsFilesError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(44, __c11, 0) as any as S.Schema<ListDriveFsFilesRequest>,
+  output: __S(46, __c11, 2) as any as S.Schema<ListDriveFsFilesResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListDriveFsFiles",
 }));
 
 export type ListDriveSnapshotsError = BadRequest | Forbidden | NotFound | VercelOpError;
@@ -503,8 +946,8 @@ export const listDriveSnapshots: API.OperationMethod<
   ListDriveSnapshotsError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<ListDriveSnapshotsRequest>,
-  output: __S(14, __c3, 2) as any as S.Schema<ListDriveSnapshotsResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<ListDriveSnapshotsRequest>,
+  output: __S(54, __c13, 2) as any as S.Schema<ListDriveSnapshotsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -521,8 +964,8 @@ export const listDrivesV1: API.OperationMethod<
   ListDrivesV1Error,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<ListDrivesV1Request>,
-  output: __S(22, __c5, 2) as any as S.Schema<ListDrivesV1Response>,
+  input: __S(56, __c14, 0) as any as S.Schema<ListDrivesV1Request>,
+  output: __S(58, __c14, 2) as any as S.Schema<ListDrivesV1Response>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -531,8 +974,199 @@ export const listDrivesV1: API.OperationMethod<
   span: "ListDrivesV1",
 }));
 
+export type ReadDriveFsFileError = BadRequest | Forbidden | NotFound | VercelOpError;
+/** Read a drive file Reads a regular file of a drive at a ref. Symlinks that stay inside the drive are followed. Supports a single byte range with `Range`, and conditional requests with `If-None-Match` and `If-Range` at a snapshot. At `head`, it can lag the drive by up to about a minute, and the `Drive-Revision` header gives the revision it read, to pass as `ifRevision`. A drive that was never flushed has no revision. */
+export const readDriveFsFile: API.OperationMethod<
+  ReadDriveFsFileRequest,
+  ReadDriveFsFileResponse,
+  ReadDriveFsFileError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(60, __c15, 0) as any as S.Schema<ReadDriveFsFileRequest>,
+  output: __S(116, __c29, 0) as any as S.Schema<ReadDriveFsFileResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ReadDriveFsFile",
+}));
+
+export type RemoveDriveFsFileError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
+/** Remove a drive file Removes a file, symlink or directory from the head of a drive, never what a symlink points to. A directory that is not empty needs `recursive`. The removal stays pending until the drive is flushed. */
+export const removeDriveFsFile: API.OperationMethod<
+  RemoveDriveFsFileRequest,
+  RemoveDriveFsFileResponse,
+  RemoveDriveFsFileError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c16, 0) as any as S.Schema<RemoveDriveFsFileRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<RemoveDriveFsFileResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RemoveDriveFsFile",
+}));
+
+export type RenameDriveFsFileError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
+/** Rename a drive file Renames a path on the head of a drive as rename(2) does, and creates the missing parents of `to`. A symlink is renamed itself. The rename stays pending until the drive is flushed. */
+export const renameDriveFsFile: API.OperationMethod<
+  RenameDriveFsFileRequest,
+  RenameDriveFsFileResponse,
+  RenameDriveFsFileError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c18, 0) as any as S.Schema<RenameDriveFsFileRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<RenameDriveFsFileResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RenameDriveFsFile",
+}));
+
+export type WriteDriveFsFileError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
+/** Write a drive file Writes a file on the head of a drive with the request body as its content, up to 3.5 MiB. It replaces a file or symlink at the path and creates missing parents. The write stays pending until the drive is flushed. A `revision_conflict` error has `pending`, true when the drive has writes that are not flushed and false when it is at another revision. */
+export const writeDriveFsFile: API.OperationMethod<
+  WriteDriveFsFileRequest,
+  WriteDriveFsFileResponse,
+  WriteDriveFsFileError,
+  VercelOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(76, __c19, 0) as any as S.Schema<WriteDriveFsFileRequest>,
+  output: __S(68, __c17, 0) as any as S.Schema<WriteDriveFsFileResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: VercelServiceErrors,
+  protocol: VercelProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "WriteDriveFsFile",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}/fs/flush", code: 200 })),
+      ).annotate({ identifier: "FlushDriveFsRequest" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          revision: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "FlushDriveFsResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          snapshotName: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/drives/{name}/snapshots/{snapshotName}/fork",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ForkDriveSnapshotV1Request" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}/fork", code: 200 })),
+      ).annotate({ identifier: "ForkDriveV1Request" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          ref: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{name}/fs/capabilities", code: 200 })),
+      ).annotate({ identifier: "GetDriveFsCapabilitiesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          maxFileSize: S.Number,
+          writable: S.Boolean,
+        }),
+      ).annotate({ identifier: "DriveFsCapabilities" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          capabilities: __S(17, __c4, 1),
+        }),
+      ).annotate({ identifier: "GetDriveFsCapabilitiesResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          ref: S.optional(S.String.pipe(T.Query())),
+          path: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{name}/fs/stat", code: 200 })),
+      ).annotate({ identifier: "GetDriveFsStatRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          stat: __S(24, __c6, 0),
+        }),
+      ).annotate({ identifier: "GetDriveFsStatResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          linkTarget: S.optional(S.String),
+          mode: S.Number,
+          mtime: S.Number,
+          path: S.String,
+          size: S.Number,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "DriveFsStat" });
+  }
+}
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -552,7 +1186,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "GetDriveSnapshotRequest" });
   }
 }
-function __c1(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -565,7 +1199,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "GetDriveV1Request" });
   }
 }
-function __c2(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -580,7 +1214,60 @@ function __c2(j: number): any {
       ).annotate({ identifier: "GetOrCreateDriveV1Request" });
   }
 }
-function __c3(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          path: S.optional(S.String.pipe(T.Query())),
+          ifRevision: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}/fs/import", code: 200 })),
+      ).annotate({ identifier: "ImportDriveFsRequest" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          ref: S.optional(S.String.pipe(T.Query())),
+          path: S.optional(S.String.pipe(T.Query())),
+          recursive: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{name}/fs/list", code: 200 })),
+      ).annotate({ identifier: "ListDriveFsFilesRequest" });
+    case 1:
+      return S.Array(__S(24, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          entries: __S(45, __c11, 1),
+          pagination: __S(48, __c12, 0),
+        }),
+      ).annotate({ identifier: "ListDriveFsFilesResponse" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.Number,
+          next: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "ListDriveFsFilesResponsePagination" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -596,28 +1283,17 @@ function __c3(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{driveName}/snapshots", code: 200 })),
       ).annotate({ identifier: "ListDriveSnapshotsRequest" });
     case 1:
-      return S.Array(__S(32, __c8, 0));
+      return S.Array(__S(92, __c23, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pagination: __S(16, __c4, 0),
-          snapshots: __S(13, __c3, 1),
+          pagination: __S(48, __c12, 0),
+          snapshots: __S(53, __c13, 1),
         }),
       ).annotate({ identifier: "ListDriveSnapshotsResponse" });
   }
 }
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.Number,
-          next: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "ListDriveSnapshotsResponsePagination" });
-  }
-}
-function __c5(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -633,17 +1309,112 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/drives", code: 200 })),
       ).annotate({ identifier: "ListDrivesV1Request" });
     case 1:
-      return S.Array(__S(48, __c12, 0));
+      return S.Array(__S(108, __c27, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          drives: __S(21, __c5, 1),
-          pagination: __S(16, __c4, 0),
+          drives: __S(57, __c14, 1),
+          pagination: __S(48, __c12, 0),
         }),
       ).annotate({ identifier: "ListDrivesV1Response" });
   }
 }
-function __c6(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          ref: S.optional(S.String.pipe(T.Query())),
+          path: S.String.pipe(T.Query()),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{name}/fs/read", code: 200 })),
+      ).annotate({ identifier: "ReadDriveFsFileRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          path: S.String,
+          recursive: S.optional(S.Boolean),
+          ifRevision: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}/fs/rm", code: 200 })),
+      ).annotate({ identifier: "RemoveDriveFsFileRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "RemoveDriveFsFileResponse",
+      });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          from: S.String,
+          to: S.String,
+          ifRevision: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}/fs/rename", code: 200 })),
+      ).annotate({ identifier: "RenameDriveFsFileRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          path: S.String.pipe(T.Query()),
+          mode: S.optional(S.String.pipe(T.Query())),
+          ifRevision: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}/fs/write", code: 200 })),
+      ).annotate({ identifier: "WriteDriveFsFileRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String.pipe(T.Label()),
+          projectId: S.optional(S.String.pipe(T.Query())),
+          teamId: S.optional(S.String.pipe(T.Query())),
+          slug: S.optional(S.String.pipe(T.Query())),
+          ops: __S(80, __c20, 0),
+          ifRevision: S.optional(S.String),
+          flush: S.optional(S.Boolean),
+        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}/fs/batch", code: 200 })),
+      ).annotate({ identifier: "BatchDriveFsRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          revision: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BatchDriveFsResponse" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -657,17 +1428,17 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateDriveSnapshotRequest" });
   }
 }
-function __c7(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          snapshot: __S(32, __c8, 0),
+          snapshot: __S(92, __c23, 0),
         }),
       ).annotate({ identifier: "CreateDriveSnapshotResponse" });
   }
 }
-function __c8(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -685,7 +1456,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DriveSnapshot" });
   }
 }
-function __c9(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -705,7 +1476,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DeleteDriveSnapshotRequest" });
   }
 }
-function __c10(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -718,17 +1489,17 @@ function __c10(j: number): any {
       ).annotate({ identifier: "DeleteDriveV1Request" });
   }
 }
-function __c11(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          drive: __S(48, __c12, 0),
+          drive: __S(108, __c27, 0),
         }),
       ).annotate({ identifier: "DeleteDriveV1Response" });
   }
 }
-function __c12(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -749,37 +1520,27 @@ function __c12(j: number): any {
       ).annotate({ identifier: "Drive" });
   }
 }
-function __c13(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String.pipe(T.Label()),
-          snapshotName: S.String.pipe(T.Label()),
           projectId: S.optional(S.String.pipe(T.Query())),
+          path: S.optional(S.String.pipe(T.Query())),
+          since: S.optional(S.String.pipe(T.Query())),
+          expiration: S.optional(S.Unknown.pipe(T.Query())),
+          format: S.optional(S.String.pipe(T.Query())),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/v1/drives/{name}/snapshots/{snapshotName}/fork",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ForkDriveSnapshotV1Request" });
+        }).pipe(T.Http({ method: "GET", uri: "/v1/drives/{name}/fs/export", code: 200 })),
+      ).annotate({ identifier: "ExportDriveFsRequest" });
   }
 }
-function __c14(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String.pipe(T.Label()),
-          projectId: S.optional(S.String.pipe(T.Query())),
-          teamId: S.optional(S.String.pipe(T.Query())),
-          slug: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "POST", uri: "/v1/drives/{name}/fork", code: 200 })),
-      ).annotate({ identifier: "ForkDriveV1Request" });
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "ExportDriveFsResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

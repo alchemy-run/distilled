@@ -1,5 +1,3 @@
-import { fromBase64, toBase64 } from "@distilled.cloud/core/base64";
-import { setOwnKey } from "@distilled.cloud/core/plain-values";
 /**
  * Value conversion between the types a generated AWS schema declares and
  * their wire form, by walking the schema's lite AST.
@@ -22,6 +20,9 @@ import { setOwnKey } from "@distilled.cloud/core/plain-values";
  * Which types hold a secret, and how logs and error messages show them, is
  * core's rule (`@distilled.cloud/core/sensitive`).
  */
+
+import { fromBase64, toBase64 } from "@distilled.cloud/core/base64";
+import { setOwnKey } from "@distilled.cloud/core/plain-values";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { encodeKeysKey, type Node } from "@distilled.cloud/core/schema-lite-impl";
 import {
@@ -829,7 +830,7 @@ export const errorBody = (operation: Operation<any, any, any>, body: string): st
 const encodeFailure = (ast: Node, e: unknown): ParseError =>
   new ParseError({ message: decodeFailure(e, holdsSensitive(ast)) });
 
-/* oxlint-disable distilled/or-throw -- both run on every call, so they catch what encodeOrThrow throws in a plain try; the function inputEncoderSync returns throws it as ParseError, as documented, under the plain try around a protocol's serialize */
+/* oxlint-disable distilled/or-throw -- both run on every call, so they catch what encodeOrThrow throws in a plain try; the function inputEncoderSync returns throws it as ParseError, as documented, inside the Effect.try of a protocol's serialize */
 /**
  * An operation input encoder for protocols: encode failures become
  * `ParseError`, without the value found when the input can hold a secret.

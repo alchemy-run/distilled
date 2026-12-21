@@ -10,6 +10,7 @@
  * (`benches/sdks/targets.json`): a credentials layer and one call for each
  * protocol, with dummy credentials. Nothing reaches the network.
  */
+
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as Cause from "effect/Cause";
@@ -357,7 +358,7 @@ const SELF_CONTAINING = new Set([
   "cloudflare CloudflareProtocol",
   "coinbase CoinbaseProtocol",
   "fly-io SpritesProtocol",
-  "gcp GcpProtocol",
+  "google GcpProtocol",
   "microsoft-graph MicrosoftGraphProtocol",
   "mongodb-atlas MongodbAtlasProtocol",
   "slack SlackProtocol",

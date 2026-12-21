@@ -37,7 +37,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ListPermissionsRequest {
@@ -81,6 +84,10 @@ export type PermissionAction =
   | "app_authorization:delete"
   | "app_authorization:read"
   | "app_authorization:update"
+  | "article:create"
+  | "article:delete"
+  | "article:read"
+  | "article:update"
   | "audience:basic:read"
   | "audience:update"
   | "authorized_role:attach"
@@ -103,6 +110,12 @@ export type PermissionAction =
   | "bounty:submission:delete"
   | "bounty:submission:vote"
   | "bounty:update"
+  | "calendar_event:check_in"
+  | "calendar_event:create"
+  | "calendar_event:delete"
+  | "calendar_event:manage"
+  | "calendar_event:read"
+  | "calendar_event:update"
   | "chat:manage_webhook"
   | "chat:message:create"
   | "chat:moderate"
@@ -148,6 +161,7 @@ export type PermissionAction =
   | "custom_emoji:update"
   | "developer:app_installation:read"
   | "developer:app_installation:update"
+  | "developer:app_script:create"
   | "developer:basic:read"
   | "developer:create_app"
   | "developer:logs:read"
@@ -226,6 +240,7 @@ export type PermissionAction =
   | "partner:commission_advance:accept"
   | "partner:commission_advance:update"
   | "partner:create"
+  | "partner:deal_participants:update"
   | "partner:email:read"
   | "partner:fees:update"
   | "partner:handoff"
@@ -235,6 +250,7 @@ export type PermissionAction =
   | "partner:referral_request:create"
   | "partner:referral_request:decline"
   | "partner:referral_request:read"
+  | "partner:referral_request:update"
   | "payment:basic:export"
   | "payment:basic:read"
   | "payment:charge"

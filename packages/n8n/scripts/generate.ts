@@ -11,6 +11,7 @@
  * patches/*.json apply to the Smithy model via finalizeConvert in
  * scripts/convert.ts — never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -48,18 +49,11 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings (passwords, client secrets, private keys): Redacted on the way out,
-  // `string | Redacted` accepted on the way in.
+  // Sensitive strings (passwords, client secrets, private keys): Redacted both
+  // ways: decoded values arrive Redacted, and a caller sends Redacted.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  // A sensitive map (credential `data`) keeps its own type: only its logs
-  // are redacted.
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits && m.target === "smithy.api#String"
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
-
   // A `oneOf` in the spec is a plain value alternative — the TS type is the
   // case union, the schema stays opaque.
   union: ({ name, caseTargets, tsRef }) => [

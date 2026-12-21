@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ConnectError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ConnectError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ConnectError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,7 +97,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ConnectError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -104,7 +116,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ConnectError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Intended key use: signing or encryption. */
@@ -284,13 +299,13 @@ export interface ConnectConnectorCreateDataCase0ServerConfig {
     | undefined;
   [key: string]: unknown;
 }
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorCreateDataCase0UserAuthorizationScopesList = Array<string>;
 /** User authorization grant settings. */
 export interface ConnectConnectorCreateDataCase0UserAuthorization {
   /** Whether this OAuth grant is enabled. */
   enabled: boolean;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorCreateDataCase0UserAuthorizationScopesList | undefined;
 }
 /** Refresh token settings. */
@@ -298,13 +313,13 @@ export interface ConnectConnectorCreateDataCase0RefreshTokens {
   /** Whether this OAuth grant is enabled. */
   enabled: boolean;
 }
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorCreateDataCase0ClientCredentialsScopesList = Array<string>;
 /** Client credentials grant settings. */
 export interface ConnectConnectorCreateDataCase0ClientCredentials {
   /** Whether this OAuth grant is enabled. */
   enabled: boolean;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorCreateDataCase0ClientCredentialsScopesList | undefined;
 }
 /** ID token claim names that Connect can expose. */
@@ -318,7 +333,7 @@ export interface ConnectConnectorCreateDataCase0ForwardedClaims {
 export type ConnectConnectorCreateDataCase0AuthorizationUrlParamsMap = {
   [key: string]: string | undefined;
 };
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorCreateDataCase0JwtBearerScopesList = Array<string>;
 /** Additional claims included in generated JWT assertions. */
 export type ConnectConnectorCreateDataCase0JwtBearerAdditionalClaimsMap = {
@@ -328,7 +343,7 @@ export type ConnectConnectorCreateDataCase0JwtBearerAdditionalClaimsMap = {
 export interface ConnectConnectorCreateDataCase0JwtBearer {
   /** Whether JWT bearer grants are enabled. */
   enabled?: boolean | undefined;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorCreateDataCase0JwtBearerScopesList | undefined;
   /** Default JWT subject claim. */
   sub?: string | undefined;
@@ -366,7 +381,7 @@ export interface ConnectConnectorCreateDataCase0 {
   /** OAuth client name. */
   clientName?: string | undefined;
   /** OAuth client secret. On update, an empty string removes the stored secret. An update that changes the authorization server also removes it unless the same update sends a new one. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth token endpoint authentication method. Common values are client_secret_post, client_secret_basic, none, and private_key_jwt. If omitted, Vercel selects a supported method from serverConfig and otherwise uses client_secret_post. */
   tokenEndpointAuthMethod?: string | undefined;
   /** OAuth authorization response type. Defaults to code. Other provider-supported values are accepted. An empty string clears the configured type. */
@@ -396,7 +411,7 @@ export interface ConnectConnectorCreateDataCase0 {
   /** `private_key_jwt` client assertion settings. */
   clientAssertion?: ConnectConnectorCreateDataCase0ClientAssertion | undefined;
 }
-/** Which subject the connector issues tokens for. Defaults to \"app\" (connector-level keys). \"user\" connectors store no connector-level values; each user supplies their own key during authorization. */
+/** Which subject the connector issues tokens for. Defaults to "app" (connector-level keys). "user" connectors store no connector-level values; each user supplies their own key during authorization. */
 export type ConnectConnectorCreateDataCase1SubjectType = "app" | "user";
 export interface ConnectConnectorCreateDataCase1ValuesItem {
   /** API key value. */
@@ -412,7 +427,7 @@ export type ConnectConnectorCreateDataCase1ValuesList =
 /** The HTTPS resources the API key authenticates against. */
 export type ConnectConnectorCreateDataCase1ServiceUrlsList = Array<string>;
 export interface ConnectConnectorCreateDataCase1 {
-  /** Which subject the connector issues tokens for. Defaults to \"app\" (connector-level keys). \"user\" connectors store no connector-level values; each user supplies their own key during authorization. */
+  /** Which subject the connector issues tokens for. Defaults to "app" (connector-level keys). "user" connectors store no connector-level values; each user supplies their own key during authorization. */
   subjectType?: ConnectConnectorCreateDataCase1SubjectType | (string & {}) | undefined;
   /** Initial API key values stored by the connector. */
   values?: ConnectConnectorCreateDataCase1ValuesList | undefined;
@@ -452,11 +467,11 @@ export interface ConnectConnectorCreateDataCase2 {
   /** GitHub App owner. */
   owner?: ConnectConnectorCreateDataCase2Owner | undefined;
   /** GitHub App OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** GitHub App private key in PEM format. */
   privateKeyPem?: string | undefined;
   /** GitHub App webhook secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** Additional provider metadata stored with the connector. */
   extras?: ConnectConnectorCreateDataCase2ExtrasMap | undefined;
 }
@@ -522,9 +537,9 @@ export interface ConnectConnectorCreateDataCase3 {
   /** OAuth client ID assigned by Linear. */
   clientId: string;
   /** Linear OAuth client secret. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** Linear webhook verification secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes requested for Linear application tokens. */
   appScopes?: ConnectConnectorCreateDataCase3AppScopesList | undefined;
   /** OAuth scopes requested for Linear user tokens. */
@@ -539,14 +554,14 @@ export interface ConnectConnectorCreateDataCase3 {
 export type ConnectConnectorCreateDataCase4PhoneNumbersList = Array<string>;
 export interface ConnectConnectorCreateDataCase4 {
   /** Linq partner API token for the shared line. */
-  apiToken: string | Redacted.Redacted<string>;
+  apiToken: Redacted.Redacted<string>;
   phoneNumbers?: ConnectConnectorCreateDataCase4PhoneNumbersList | undefined;
 }
 export interface ConnectConnectorCreateDataCase5 {
   /** Salesforce connected app consumer key. */
   consumerKey: string;
   /** Salesforce connected app consumer secret. */
-  consumerSecret: string | Redacted.Redacted<string>;
+  consumerSecret: Redacted.Redacted<string>;
   /** Salesforce login host, such as login.salesforce.com. */
   loginHost: string;
 }
@@ -556,7 +571,7 @@ export interface ConnectConnectorCreateDataCase6 {
   /** Sendblue API key id (`sb-api-key-id`). */
   apiKeyId: string;
   /** Sendblue API secret key (`sb-api-secret-key`). */
-  apiSecretKey: string | Redacted.Redacted<string>;
+  apiSecretKey: Redacted.Redacted<string>;
   /** E.164 Sendblue lines this connector sends and receives on. Used as the connector's display name, and the only lines its webhooks are registered for; an empty array clears them, which also removes the webhook subscription. */
   phoneNumbers?: ConnectConnectorCreateDataCase6PhoneNumbersList | undefined;
 }
@@ -634,13 +649,13 @@ export interface ConnectConnectorCreateDataCase7 {
   /** OAuth client ID assigned by Slack. */
   clientId: string;
   /** Slack app OAuth client secret. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** Slack workspace metadata. */
   slackTeam?: ConnectConnectorCreateDataCase7SlackTeam | undefined;
   /** Slack request signing secret. */
-  signingSecret?: string | Redacted.Redacted<string> | undefined;
+  signingSecret?: Redacted.Redacted<string> | undefined;
   /** Legacy Slack webhook verification token. */
-  verificationToken?: string | Redacted.Redacted<string> | undefined;
+  verificationToken?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes requested for Slack bot tokens. */
   botScopes?: ConnectConnectorCreateDataCase7BotScopesList | undefined;
   /** OAuth scopes requested for Slack user tokens. */
@@ -684,9 +699,9 @@ export interface ConnectConnectorCreateDataCase10 {
   /** Photon project ID. */
   projectId: string;
   /** Photon project secret. */
-  projectSecret: string | Redacted.Redacted<string>;
+  projectSecret: Redacted.Redacted<string>;
   /** Photon webhook verification secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
 }
 export type ConnectConnectorCreateDataCase11Map = { [key: string]: unknown | undefined };
 /** Provider configuration. With type, provide the complete configuration for that type. With service and connectionMethod, provide only credentials and preferences; Connect supplies the type, endpoints, templates, and defaults. Other connector types accept an arbitrary object. */
@@ -705,11 +720,12 @@ export type ConnectConnectorCreateData =
   | ConnectConnectorCreateDataCase11Map;
 /** Values for the selected connection method's template fields. Requires connectionMethod. */
 export type CreateConnectorRequestParamsMap = { [key: string]: string | undefined };
-export type CreateConnectorRequestEnvironmentsItemCase0 = "development" | "preview" | "production";
 /** A built-in environment name or the stable env_* ID of a custom environment. */
 export type CreateConnectorRequestEnvironmentsItem =
-  | CreateConnectorRequestEnvironmentsItemCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 /** Environments for the project connection. Requires projectId. Use one or more built-in environment names or stable custom environment IDs that belong to the project. Duplicate values are accepted and removed. */
 export type CreateConnectorRequestEnvironmentsList = Array<CreateConnectorRequestEnvironmentsItem>;
 /** Plaintext verification inputs, validated by the trigger driver and encrypted into stored triggerData. An empty object makes no changes. */
@@ -770,7 +786,7 @@ export interface CreateConnectorRequest {
   connectionMethod?: string | undefined;
   /** Values for the selected connection method's template fields. Requires connectionMethod. */
   params?: CreateConnectorRequestParamsMap | undefined;
-  /** Which of the service's targets this connector is for. Requires \"connectionMethod\" and must be one that method serves. Optional. */
+  /** Which of the service's targets this connector is for. Requires "connectionMethod" and must be one that method serves. Optional. */
   target?: string | undefined;
   /** Optional team-scoped unique identifier for the connector. If omitted or empty, Connect generates a value. */
   uid?: string | undefined;
@@ -832,13 +848,11 @@ export interface ConnectConnectorCreateResultCreatedByCase1 {
   /** Principal kind. */
   type: ConnectConnectorCreateResultCreatedByCase1Type;
 }
-export type ConnectConnectorCreateResultCreatedByCase2EnvironmentCase1 =
+export type ConnectConnectorCreateResultCreatedByCase2Environment =
   | "development"
   | "preview"
-  | "production";
-export type ConnectConnectorCreateResultCreatedByCase2Environment =
-  | string
-  | ConnectConnectorCreateResultCreatedByCase2EnvironmentCase1;
+  | "production"
+  | (string & {});
 /** Principal kind. */
 export type ConnectConnectorCreateResultCreatedByCase2Type = "project";
 /** Principal that originally created the connector -- either a Vercel user (interactive dashboard / CLI flow) or a Vercel deployment (OIDC-authenticated project, used by runtime auto-provisioning). See {@link ConnexPrincipal}. Optional: pre-existing rows from before this shape was introduced may carry no attribution at all. */
@@ -919,13 +933,11 @@ export interface ConnectConnectorCreateResultUpdatedByCase1 {
   /** Principal kind. */
   type: ConnectConnectorCreateResultUpdatedByCase1Type;
 }
-export type ConnectConnectorCreateResultUpdatedByCase2EnvironmentCase1 =
+export type ConnectConnectorCreateResultUpdatedByCase2Environment =
   | "development"
   | "preview"
-  | "production";
-export type ConnectConnectorCreateResultUpdatedByCase2Environment =
-  | string
-  | ConnectConnectorCreateResultUpdatedByCase2EnvironmentCase1;
+  | "production"
+  | (string & {});
 /** Principal kind. */
 export type ConnectConnectorCreateResultUpdatedByCase2Type = "project";
 /** Principal that most recently mutated the connector. Same shape as {@link createdBy} but tracks the most recent updater, not the original creator. At create time the two fields point at the same principal; they diverge on the first subsequent update. */
@@ -1077,7 +1089,7 @@ export interface CreateConnectorAuthorizationRequestRequestSubjectCase2 {
 export type CreateConnectorAuthorizationRequestRequestSubjectCase3Type = "token";
 export interface CreateConnectorAuthorizationRequestRequestSubjectCase3 {
   type: CreateConnectorAuthorizationRequestRequestSubjectCase3Type;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface CreateConnectorAuthorizationRequestRequestSubjectCase4 {
   type: string;
@@ -1221,13 +1233,11 @@ export interface ConnectConnectorCreatedByCase1 {
   /** Principal kind. */
   type: ConnectConnectorCreatedByCase1Type;
 }
-export type ConnectConnectorCreatedByCase2EnvironmentCase1 =
+export type ConnectConnectorCreatedByCase2Environment =
   | "development"
   | "preview"
-  | "production";
-export type ConnectConnectorCreatedByCase2Environment =
-  | string
-  | ConnectConnectorCreatedByCase2EnvironmentCase1;
+  | "production"
+  | (string & {});
 /** Principal kind. */
 export type ConnectConnectorCreatedByCase2Type = "project";
 /** Principal that originally created the connector -- either a Vercel user (interactive dashboard / CLI flow) or a Vercel deployment (OIDC-authenticated project, used by runtime auto-provisioning). See {@link ConnexPrincipal}. Optional: pre-existing rows from before this shape was introduced may carry no attribution at all. */
@@ -1289,13 +1299,11 @@ export interface ConnectConnectorUpdatedByCase1 {
   /** Principal kind. */
   type: ConnectConnectorUpdatedByCase1Type;
 }
-export type ConnectConnectorUpdatedByCase2EnvironmentCase1 =
+export type ConnectConnectorUpdatedByCase2Environment =
   | "development"
   | "preview"
-  | "production";
-export type ConnectConnectorUpdatedByCase2Environment =
-  | string
-  | ConnectConnectorUpdatedByCase2EnvironmentCase1;
+  | "production"
+  | (string & {});
 /** Principal kind. */
 export type ConnectConnectorUpdatedByCase2Type = "project";
 /** Principal that most recently mutated the connector. Same shape as {@link createdBy} but tracks the most recent updater, not the original creator. At create time the two fields point at the same principal; they diverge on the first subsequent update. */
@@ -1436,13 +1444,11 @@ export interface GetConnectorProjectConnectionRequest {
   /** The team slug that scopes the request. Do not send it with teamId. If both are omitted, Vercel uses the team associated with the token or the authenticated user's default team. The request returns 401 if no team can be selected. */
   slug?: string | undefined;
 }
-export type ConnectProjectConnectionEnabledEnvironmentsItemCase1 =
+export type ConnectProjectConnectionEnabledEnvironmentsItem =
   | "development"
   | "preview"
-  | "production";
-export type ConnectProjectConnectionEnabledEnvironmentsItem =
-  | string
-  | ConnectProjectConnectionEnabledEnvironmentsItemCase1;
+  | "production"
+  | (string & {});
 /** Environments where the connector is enabled for the project. */
 export type ConnectProjectConnectionEnabledEnvironmentsList =
   Array<ConnectProjectConnectionEnabledEnvironmentsItem>;
@@ -1505,7 +1511,7 @@ export interface GetConnectorTokenRequestSubjectCase2 {
 export type GetConnectorTokenRequestSubjectCase3Type = "token";
 export interface GetConnectorTokenRequestSubjectCase3 {
   type: GetConnectorTokenRequestSubjectCase3Type;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type GetConnectorTokenRequestSubjectCase4 =
   CreateConnectorAuthorizationRequestRequestSubjectCase4;
@@ -1559,7 +1565,7 @@ export interface GetConnectorTokenResponse {
   metadata?: GetConnectorTokenResponseMetadataMap | undefined;
   name?: string | undefined;
   tenantId?: string | undefined;
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Stable id that groups all tokens with the same parameters across refreshes. */
   tokenGroupId?: string | undefined;
   tokenId: string;
@@ -1871,25 +1877,25 @@ export interface ConnectConnectorUpdateDataCase0ServerConfig {
     | undefined;
   [key: string]: unknown;
 }
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorUpdateDataCase0UserAuthorizationScopesList = Array<string>;
 /** User authorization grant settings. */
 export interface ConnectConnectorUpdateDataCase0UserAuthorization {
   /** Whether this OAuth grant is enabled. */
   enabled: boolean;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorUpdateDataCase0UserAuthorizationScopesList | undefined;
 }
 /** Refresh token settings. */
 export type ConnectConnectorUpdateDataCase0RefreshTokens =
   ConnectConnectorCreateDataCase0RefreshTokens;
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorUpdateDataCase0ClientCredentialsScopesList = Array<string>;
 /** Client credentials grant settings. */
 export interface ConnectConnectorUpdateDataCase0ClientCredentials {
   /** Whether this OAuth grant is enabled. */
   enabled: boolean;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorUpdateDataCase0ClientCredentialsScopesList | undefined;
 }
 /** ID token claim names that Connect can expose. */
@@ -1903,7 +1909,7 @@ export interface ConnectConnectorUpdateDataCase0ForwardedClaims {
 export type ConnectConnectorUpdateDataCase0AuthorizationUrlParamsMap = {
   [key: string]: string | undefined;
 };
-/** Default scopes to request when token params specify scopes: [\"*\"]. */
+/** Default scopes to request when token params specify scopes: ["*"]. */
 export type ConnectConnectorUpdateDataCase0JwtBearerScopesList = Array<string>;
 /** Additional claims included in generated JWT assertions. */
 export type ConnectConnectorUpdateDataCase0JwtBearerAdditionalClaimsMap = {
@@ -1913,7 +1919,7 @@ export type ConnectConnectorUpdateDataCase0JwtBearerAdditionalClaimsMap = {
 export interface ConnectConnectorUpdateDataCase0JwtBearer {
   /** Whether JWT bearer grants are enabled. */
   enabled?: boolean | undefined;
-  /** Default scopes to request when token params specify scopes: [\"*\"]. */
+  /** Default scopes to request when token params specify scopes: ["*"]. */
   scopes?: ConnectConnectorUpdateDataCase0JwtBearerScopesList | undefined;
   /** Default JWT subject claim. */
   sub?: string | undefined;
@@ -1951,7 +1957,7 @@ export interface ConnectConnectorUpdateDataCase0 {
   /** OAuth client name. */
   clientName?: string | undefined;
   /** OAuth client secret. On update, an empty string removes the stored secret. An update that changes the authorization server also removes it unless the same update sends a new one. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth token endpoint authentication method. Common values are client_secret_post, client_secret_basic, none, and private_key_jwt. If omitted, Vercel selects a supported method from serverConfig and otherwise uses client_secret_post. */
   tokenEndpointAuthMethod?: string | undefined;
   /** OAuth authorization response type. Defaults to code. Other provider-supported values are accepted. An empty string clears the configured type. */
@@ -2043,11 +2049,11 @@ export interface ConnectConnectorUpdateDataCase2 {
   /** GitHub App owner. */
   owner?: ConnectConnectorUpdateDataCase2Owner | undefined;
   /** GitHub App OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** GitHub App private key in PEM format. */
   privateKeyPem?: string | undefined;
   /** GitHub App webhook secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** Additional provider metadata stored with the connector. */
   extras?: ConnectConnectorUpdateDataCase2ExtrasMap | undefined;
 }
@@ -2105,9 +2111,9 @@ export interface ConnectConnectorUpdateDataCase3 {
   /** Linear OAuth client ID. */
   clientId?: string | undefined;
   /** Linear OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Linear webhook verification secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes requested for Linear application tokens. */
   appScopes?: ConnectConnectorUpdateDataCase3AppScopesList | undefined;
   /** OAuth scopes requested for Linear user tokens. */
@@ -2123,7 +2129,7 @@ export interface ConnectConnectorUpdateDataCase4 {
   /** Salesforce connected app consumer key. */
   consumerKey?: string | undefined;
   /** Salesforce connected app consumer secret. */
-  consumerSecret?: string | Redacted.Redacted<string> | undefined;
+  consumerSecret?: Redacted.Redacted<string> | undefined;
   /** Salesforce login host, such as login.salesforce.com. */
   loginHost?: string | undefined;
 }
@@ -2177,13 +2183,13 @@ export interface ConnectConnectorUpdateDataCase5 {
   /** Slack app OAuth client ID. */
   clientId?: string | undefined;
   /** Slack app OAuth client secret. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Slack workspace metadata. */
   slackTeam?: ConnectConnectorCreateDataCase7SlackTeam | undefined;
   /** Slack request signing secret. */
-  signingSecret?: string | Redacted.Redacted<string> | undefined;
+  signingSecret?: Redacted.Redacted<string> | undefined;
   /** Legacy Slack webhook verification token. */
-  verificationToken?: string | Redacted.Redacted<string> | undefined;
+  verificationToken?: Redacted.Redacted<string> | undefined;
   /** OAuth scopes requested for Slack bot tokens. */
   botScopes?: ConnectConnectorUpdateDataCase5BotScopesList | undefined;
   /** OAuth scopes requested for Slack user tokens. */
@@ -2214,7 +2220,7 @@ export interface ConnectConnectorUpdateDataCase7 {
 export type ConnectConnectorUpdateDataCase8PhoneNumbersList = Array<string>;
 export interface ConnectConnectorUpdateDataCase8 {
   /** Linq partner API token for the shared line. */
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   phoneNumbers?: ConnectConnectorUpdateDataCase8PhoneNumbersList | undefined;
 }
 /** E.164 Sendblue lines this connector sends and receives on. Used as the connector's display name, and the only lines its webhooks are registered for; an empty array clears them, which also removes the webhook subscription. */
@@ -2223,15 +2229,15 @@ export interface ConnectConnectorUpdateDataCase9 {
   /** Sendblue API key id (`sb-api-key-id`). */
   apiKeyId?: string | undefined;
   /** Sendblue API secret key (`sb-api-secret-key`). */
-  apiSecretKey?: string | Redacted.Redacted<string> | undefined;
+  apiSecretKey?: Redacted.Redacted<string> | undefined;
   /** E.164 Sendblue lines this connector sends and receives on. Used as the connector's display name, and the only lines its webhooks are registered for; an empty array clears them, which also removes the webhook subscription. */
   phoneNumbers?: ConnectConnectorUpdateDataCase9PhoneNumbersList | undefined;
 }
 export interface ConnectConnectorUpdateDataCase10 {
   /** Photon project secret. */
-  projectSecret?: string | Redacted.Redacted<string> | undefined;
+  projectSecret?: Redacted.Redacted<string> | undefined;
   /** Photon webhook verification secret. */
-  webhookSecret?: string | Redacted.Redacted<string> | undefined;
+  webhookSecret?: Redacted.Redacted<string> | undefined;
   /** Whether Connect should recreate the Photon webhook. */
   repairWebhook?: boolean | undefined;
 }
@@ -2322,14 +2328,12 @@ export interface ConnectConnectorUpdateResult {
   /** When true, scopes were removed. The provider keeps scopes it already granted, so remove the app from the provider workspace and install it again before the removal takes effect. Reinstalling alone does not remove scopes. */
   uninstallNeeded?: boolean | undefined;
 }
-export type UpsertConnectorProjectConnectionRequestEnvironmentsItemCase0 =
-  | "development"
-  | "preview"
-  | "production";
 /** A built-in environment name or the stable env_* ID of a custom environment. */
 export type UpsertConnectorProjectConnectionRequestEnvironmentsItem =
-  | UpsertConnectorProjectConnectionRequestEnvironmentsItemCase0
-  | string;
+  | "development"
+  | "preview"
+  | "production"
+  | (string & {});
 /** One or more built-in environment names or stable custom environment IDs that belong to the project. Duplicate values are accepted and removed. */
 export type UpsertConnectorProjectConnectionRequestEnvironmentsList =
   Array<UpsertConnectorProjectConnectionRequestEnvironmentsItem>;
@@ -2372,8 +2376,8 @@ export const createConnector: API.OperationMethod<
   CreateConnectorError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(121, __c15, 1) as any as S.Schema<CreateConnectorRequest>,
-  output: __S(122, __c15, 2) as any as S.Schema<ConnectConnectorCreateResult>,
+  input: __S(120, __c15, 0) as any as S.Schema<CreateConnectorRequest>,
+  output: __S(121, __c15, 1) as any as S.Schema<ConnectConnectorCreateResult>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2396,8 +2400,8 @@ export const createConnectorAuthorizationRequest: API.OperationMethod<
   CreateConnectorAuthorizationRequestError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<CreateConnectorAuthorizationRequestRequest>,
-  output: __S(162, __c20, 2) as any as S.Schema<CreateConnectorAuthorizationRequestResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<CreateConnectorAuthorizationRequestRequest>,
+  output: __S(170, __c21, 2) as any as S.Schema<CreateConnectorAuthorizationRequestResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2420,8 +2424,8 @@ export const deleteConnector: API.OperationMethod<
   DeleteConnectorError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DeleteConnectorRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<DeleteConnectorResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DeleteConnectorRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<DeleteConnectorResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2444,8 +2448,8 @@ export const deleteConnectorProjectConnection: API.OperationMethod<
   DeleteConnectorProjectConnectionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DeleteConnectorProjectConnectionRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<DeleteConnectorProjectConnectionResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteConnectorProjectConnectionRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<DeleteConnectorProjectConnectionResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2468,8 +2472,8 @@ export const disconnectConnectorProjectEnvironment: API.OperationMethod<
   DisconnectConnectorProjectEnvironmentError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DisconnectConnectorProjectEnvironmentRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<DisconnectConnectorProjectEnvironmentResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DisconnectConnectorProjectEnvironmentRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<DisconnectConnectorProjectEnvironmentResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2540,7 +2544,7 @@ export const getConnectorProjectConnection: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c4, 0) as any as S.Schema<GetConnectorProjectConnectionRequest>,
-  output: __S(44, __c5, 4) as any as S.Schema<ConnectProjectConnection>,
+  output: __S(43, __c5, 3) as any as S.Schema<ConnectProjectConnection>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2704,8 +2708,8 @@ export const upsertConnectorProjectConnection: API.OperationMethod<
   UpsertConnectorProjectConnectionError,
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(113, __c14, 1) as any as S.Schema<UpsertConnectorProjectConnectionRequest>,
-  output: __S(44, __c5, 4) as any as S.Schema<ConnectProjectConnection>,
+  input: __S(112, __c14, 0) as any as S.Schema<UpsertConnectorProjectConnectionRequest>,
+  output: __S(43, __c5, 3) as any as S.Schema<ConnectProjectConnection>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -2769,7 +2773,7 @@ function __c2(j: number): any {
           devsite: S.optional(S.String),
           displayName: S.String,
           docsite: S.optional(S.String),
-          events: S.optional(__S(152, __c19, 0)),
+          events: S.optional(__S(160, __c20, 0)),
           hasMcpEventDeliveries: S.optional(S.Boolean),
           icon: S.optional(S.String),
           id: S.String,
@@ -2781,7 +2785,7 @@ function __c2(j: number): any {
           reinstallAt: S.optional(S.Number),
           service: S.String,
           serviceIcon: S.optional(S.String),
-          supportedSubjectTypes: __S(152, __c19, 0),
+          supportedSubjectTypes: __S(160, __c20, 0),
           supportsIcon: S.Unknown,
           supportsInstallation: S.Boolean,
           supportsManagedEjection: S.optional(S.Boolean),
@@ -2836,31 +2840,29 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           slug: S.String,
         }),
       ).annotate({ identifier: "ConnectProjectConnectionProjectCustomEnvironmentsItem" });
+    case 1:
+      return S.Array(__S(40, __c5, 0));
     case 2:
-      return S.Array(__S(41, __c5, 1));
-    case 3:
       return S.suspend(() =>
         S.Struct({
-          customEnvironments: S.optional(__S(42, __c5, 2)),
+          customEnvironments: S.optional(__S(41, __c5, 1)),
           id: S.String,
           name: S.String,
         }),
       ).annotate({ identifier: "ConnectProjectConnectionProject" });
-    case 4:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           connectorId: S.String,
           createdAt: S.Number,
-          enabledEnvironments: __S(40, __c5, 0),
-          project: __S(43, __c5, 3),
+          enabledEnvironments: __S(136, __c17, 0),
+          project: __S(42, __c5, 2),
           updatedAt: S.Number,
         }),
       ).annotate({ identifier: "ConnectProjectConnection" });
@@ -2876,10 +2878,10 @@ function __c6(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           subject: S.optional(S.Unknown),
           installationId: S.optional(S.String),
-          audience: S.optional(__S(152, __c19, 0)),
-          scopes: S.optional(__S(152, __c19, 0)),
-          resources: S.optional(__S(152, __c19, 0)),
-          authorizationDetails: S.optional(__S(169, __c21, 1)),
+          audience: S.optional(__S(160, __c20, 0)),
+          scopes: S.optional(__S(160, __c20, 0)),
+          resources: S.optional(__S(160, __c20, 0)),
+          authorizationDetails: S.optional(__S(177, __c22, 1)),
           validityBufferMs: S.optional(S.Number),
         }).pipe(T.Http({ method: "POST", uri: "/v1/connect/token/{connector}", code: 200 })),
       ).annotate({ identifier: "GetConnectorTokenRequest" });
@@ -2896,12 +2898,12 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           authorizationId: S.optional(S.String),
-          claims: S.optional(__S(136, __c17, 0)),
+          claims: S.optional(__S(144, __c18, 0)),
           connector: __S(49, __c6, 1),
           expiresAt: S.Number,
           externalSubject: S.optional(S.String),
           installationId: S.optional(S.String),
-          metadata: S.optional(__S(136, __c17, 0)),
+          metadata: S.optional(__S(144, __c18, 0)),
           name: S.optional(S.String),
           tenantId: S.optional(S.String),
           token: S.String.pipe(T.SensitiveValue({})),
@@ -2947,7 +2949,7 @@ function __c8(j: number): any {
 function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(44, __c5, 4));
+      return S.Array(__S(43, __c5, 3));
   }
 }
 function __c10(j: number): any {
@@ -3030,9 +3032,9 @@ function __c13(j: number): any {
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
           triggers: S.optional(S.Boolean),
-          triggerVerificationInput: S.optional(__S(136, __c17, 0)),
-          triggerRegistrationInput: S.optional(__S(136, __c17, 0)),
-          events: S.optional(__S(152, __c19, 0)),
+          triggerVerificationInput: S.optional(__S(144, __c18, 0)),
+          triggerRegistrationInput: S.optional(__S(144, __c18, 0)),
+          events: S.optional(__S(160, __c20, 0)),
           mcpEventsUiVisibility: S.optional(S.String),
           data: S.optional(S.Unknown),
           icon: S.optional(S.String),
@@ -3051,9 +3053,9 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          fields: S.optional(__S(152, __c19, 0)),
+          fields: S.optional(__S(160, __c20, 0)),
           message: S.String,
-          vendor: S.optional(__S(136, __c17, 0)),
+          vendor: S.optional(__S(144, __c18, 0)),
         }),
       ).annotate({ identifier: "ConnectServiceSyncError" });
     case 3:
@@ -3080,15 +3082,13 @@ function __c13(j: number): any {
 function __c14(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           connector: S.String.pipe(T.Label()),
           projectId: S.String.pipe(T.Label()),
           teamId: S.optional(S.String.pipe(T.Query())),
           slug: S.optional(S.String.pipe(T.Query())),
-          environments: __S(112, __c14, 0),
+          environments: __S(136, __c17, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3102,8 +3102,6 @@ function __c14(j: number): any {
 function __c15(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           teamId: S.optional(S.String.pipe(T.Query())),
@@ -3115,21 +3113,21 @@ function __c15(j: number): any {
           type: S.optional(S.String),
           service: S.optional(S.String),
           connectionMethod: S.optional(S.String),
-          params: S.optional(__S(144, __c18, 0)),
+          params: S.optional(__S(152, __c19, 0)),
           target: S.optional(S.String),
           uid: S.optional(S.String),
           name: S.optional(S.String),
           projectId: S.optional(S.String),
-          environments: S.optional(__S(120, __c15, 0)),
+          environments: S.optional(__S(136, __c17, 0)),
           triggers: S.optional(S.Boolean),
           triggerType: S.optional(S.String),
-          triggerVerificationInput: S.optional(__S(136, __c17, 0)),
-          triggerRegistrationInput: S.optional(__S(136, __c17, 0)),
+          triggerVerificationInput: S.optional(__S(144, __c18, 0)),
+          triggerRegistrationInput: S.optional(__S(144, __c18, 0)),
           triggerDestination: S.optional(S.Unknown),
-          events: S.optional(__S(152, __c19, 0)),
+          events: S.optional(__S(160, __c20, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/connect/connectors", code: 200 })),
       ).annotate({ identifier: "CreateConnectorRequest" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           accentColor: S.optional(S.String),
@@ -3144,7 +3142,7 @@ function __c15(j: number): any {
           devsite: S.optional(S.String),
           displayName: S.String,
           docsite: S.optional(S.String),
-          events: S.optional(__S(152, __c19, 0)),
+          events: S.optional(__S(160, __c20, 0)),
           hasMcpEventDeliveries: S.optional(S.Boolean),
           icon: S.optional(S.String),
           id: S.String,
@@ -3156,7 +3154,7 @@ function __c15(j: number): any {
           reinstallAt: S.optional(S.Number),
           service: S.String,
           serviceIcon: S.optional(S.String),
-          supportedSubjectTypes: __S(152, __c19, 0),
+          supportedSubjectTypes: __S(160, __c20, 0),
           supportsIcon: S.Unknown,
           supportsInstallation: S.Boolean,
           supportsManagedEjection: S.optional(S.Boolean),
@@ -3192,8 +3190,8 @@ function __c16(j: number): any {
           isStaticCredential: S.Boolean,
           permissionsUrl: S.optional(S.String),
           requiresReinstallation: S.optional(S.Boolean),
-          scopes: S.optional(__S(152, __c19, 0)),
-          supportedAuthorizationDetails: S.optional(__S(152, __c19, 0)),
+          scopes: S.optional(__S(160, __c20, 0)),
+          supportedAuthorizationDetails: S.optional(__S(160, __c20, 0)),
           supportsRefinement: S.Boolean,
           supportsResources: S.optional(S.Boolean),
         }),
@@ -3221,8 +3219,8 @@ function __c16(j: number): any {
           crossInstallation: S.Boolean,
           isStaticCredential: S.Boolean,
           manualCredentialInput: S.optional(S.Boolean),
-          scopes: S.optional(__S(152, __c19, 0)),
-          supportedAuthorizationDetails: S.optional(__S(152, __c19, 0)),
+          scopes: S.optional(__S(160, __c20, 0)),
+          supportedAuthorizationDetails: S.optional(__S(160, __c20, 0)),
           supportsRefinement: S.Boolean,
           supportsResources: S.optional(S.Boolean),
         }),
@@ -3232,22 +3230,28 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c18(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.Record(S.String, S.Unknown);
   }
 }
 function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.Record(S.String, S.String);
   }
 }
 function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3257,17 +3261,17 @@ function __c20(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           subject: S.optional(S.Unknown),
           installationId: S.optional(S.String),
-          audience: S.optional(__S(152, __c19, 0)),
-          scopes: S.optional(__S(152, __c19, 0)),
-          resources: S.optional(__S(152, __c19, 0)),
-          authorizationDetails: S.optional(__S(169, __c21, 1)),
+          audience: S.optional(__S(160, __c20, 0)),
+          scopes: S.optional(__S(160, __c20, 0)),
+          resources: S.optional(__S(160, __c20, 0)),
+          authorizationDetails: S.optional(__S(177, __c22, 1)),
           validityBufferMs: S.optional(S.Number),
           returnUrl: S.optional(S.String),
           webhook: S.optional(S.String),
           prompt: S.optional(S.String),
           deviceCode: S.optional(S.Boolean),
           expiresInMs: S.optional(S.Number),
-          additionalParams: S.optional(__S(144, __c18, 0)),
+          additionalParams: S.optional(__S(152, __c19, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/connect/authorize/{connector}", code: 200 })),
       ).annotate({ identifier: "CreateConnectorAuthorizationRequestRequest" });
     case 1:
@@ -3285,7 +3289,7 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          connector: __S(161, __c20, 1),
+          connector: __S(169, __c21, 1),
           deviceCode: S.optional(S.String),
           expiresAt: S.Number,
           request: S.String,
@@ -3295,7 +3299,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateConnectorAuthorizationRequestResponse" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3309,10 +3313,10 @@ function __c21(j: number): any {
         identifier: "CreateConnectorAuthorizationRequestRequestAuthorizationDetailsItem",
       });
     case 1:
-      return S.Array(__S(168, __c21, 0));
+      return S.Array(__S(176, __c22, 0));
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3324,13 +3328,13 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteConnectorRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteConnectorResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3349,7 +3353,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteConnectorProjectConnectionRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

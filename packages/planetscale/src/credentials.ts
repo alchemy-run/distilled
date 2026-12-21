@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * PlanetScale credentials -- hand-written.
  *
@@ -10,6 +9,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * refresh tokens (e.g. alchemy's AuthProvider) Just Work -- the protocol
  * resolves it per request.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -68,6 +69,22 @@ export const formatHeaders = (config: Config): Record<string, string> =>
       };
 
 /**
+ * The API base URL of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; `fromOAuth` and `CredentialsFromEnv` set it
+ * to their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "PlanetScaleApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const configLayer = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+  );
+
+/**
  * Build a `Credentials` Layer from an OAuth access token.
  */
 export const fromOAuth = (input: {
@@ -75,15 +92,12 @@ export const fromOAuth = (input: {
   organization: string;
   apiBaseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      type: "oauth",
-      accessToken: input.accessToken,
-      organization: input.organization,
-      apiBaseUrl: input.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-    }),
-  );
+  configLayer({
+    type: "oauth",
+    accessToken: input.accessToken,
+    organization: input.organization,
+    apiBaseUrl: input.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+  });
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   tokenId: /*@__PURE__*/ EffectConfig.Redacted("PLANETSCALE_API_TOKEN_ID"),
@@ -95,8 +109,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -113,6 +126,6 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
         apiBaseUrl: DEFAULT_API_BASE_URL,
       })),
     ),
-    (config) => Effect.succeed(config),
+    configLayer,
   ),
 );

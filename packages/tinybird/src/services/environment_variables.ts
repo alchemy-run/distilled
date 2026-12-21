@@ -31,7 +31,7 @@ export interface CreateVariableRequest {
   /** The name of the variable */
   name?: string | undefined;
   /** The variable value */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type CreateVariableResponseBodyMap = { [key: string]: unknown | undefined };
 export type CreateVariableResponse = CreateVariableResponseBodyMap;
@@ -51,7 +51,7 @@ export type ListVariablesResponse = ListVariablesResponseBodyMap;
 export interface UpdateVariableRequest {
   variable: string;
   /** The new variable value. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export type UpdateVariableResponseBodyMap = { [key: string]: unknown | undefined };
 export type UpdateVariableResponse = UpdateVariableResponseBodyMap;

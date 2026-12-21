@@ -1,0 +1,17 @@
+{
+  "description": "Align zones#CustomNameserversGet with distilled cloudflare/zones getCustomNameserver",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.custom_nameservers#AccountLevelCustomNameserversUsageForAZoneGetAccountCustomNameserverRelatedZoneMetadata/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.custom_nameservers#InvalidZoneIdentifier"
+        },
+        {
+          "target": "com.cloudflare.custom_nameservers#Forbidden"
+        }
+      ]
+    }
+  ]
+}

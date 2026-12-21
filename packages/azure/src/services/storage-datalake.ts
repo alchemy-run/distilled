@@ -44,7 +44,13 @@ export class DirectoryNotEmpty
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "DirectoryNotEmpty" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Data Lake: the filesystem already exists. Code `FilesystemAlreadyExists`. */
 export class FilesystemAlreadyExists
@@ -56,7 +62,13 @@ export class FilesystemAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "FilesystemAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Data Lake: the filesystem does not exist. Code `FilesystemNotFound`. */
 export class FilesystemNotFound
@@ -68,7 +80,13 @@ export class FilesystemNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ headers: { "x-ms-error-code": "FilesystemNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage (File, Data Lake): the parent directory does not exist. Code `ParentNotFound`. */
 export class ParentNotFound
@@ -80,7 +98,13 @@ export class ParentNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ headers: { "x-ms-error-code": "ParentNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Data Lake: the path already exists (a conditional create). Code `PathAlreadyExists`. */
 export class PathAlreadyExists
@@ -92,7 +116,13 @@ export class PathAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "PathAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Data Lake: the file or directory does not exist. Code `PathNotFound`. */
 export class PathNotFound
@@ -104,7 +134,13 @@ export class PathNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError, C.withNotFoundError),
     [{ headers: { "x-ms-error-code": "PathNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the request carries no valid credential (missing, malformed or expired token, bad SAS signature). Codes `AuthenticationFailed`, `NoAuthenticationInformation`, `InvalidAuthenticationInfo`. / */
 export class StorageAuthenticationFailed
@@ -120,7 +156,13 @@ export class StorageAuthenticationFailed
       { headers: { "x-ms-error-code": "NoAuthenticationInformation" } },
       { headers: { "x-ms-error-code": "InvalidAuthenticationInfo" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the account refuses the request regardless of role (network rules, disabled shared-key or SAS access). Codes `AuthorizationFailure`, `KeyBasedAuthenticationNotPermitted`. / */
 export class StorageAuthorizationFailure
@@ -135,7 +177,13 @@ export class StorageAuthorizationFailure
       { headers: { "x-ms-error-code": "AuthorizationFailure" } },
       { headers: { "x-ms-error-code": "KeyBasedAuthenticationNotPermitted" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the container, queue, share or filesystem is still being deleted, so a create with the same name fails; retry after a delay. Codes `ContainerBeingDeleted`, `QueueBeingDeleted`, `ShareBeingDeleted`, `FilesystemBeingDeleted`. / */
 export class StorageBeingDeleted
@@ -152,7 +200,13 @@ export class StorageBeingDeleted
       { headers: { "x-ms-error-code": "ShareBeingDeleted" } },
       { headers: { "x-ms-error-code": "FilesystemBeingDeleted" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: the operation (e.g. Set Blob Expiry) needs an account with a hierarchical namespace. Code `HierarchicalNamespaceNotEnabled`. / */
 export class StorageHierarchicalNamespaceNotEnabled
@@ -167,7 +221,13 @@ export class StorageHierarchicalNamespaceNotEnabled
       },
     ).pipe(C.withBadRequestError),
     [{ headers: { "x-ms-error-code": "HierarchicalNamespaceNotEnabled" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage: a lease blocks the operation, or the request names the wrong lease. Codes `LeaseAlreadyPresent`, `LeaseIdMissing`, `LeaseIdMismatchWithBlobOperation`, `LeaseIdMismatchWithContainerOperation`, `LeaseNotPresentWithBlobOperation`, `LeaseNotPresentWithContainerOperation`. / */
 export class StorageLeaseConflict
@@ -186,7 +246,13 @@ export class StorageLeaseConflict
       { headers: { "x-ms-error-code": "LeaseNotPresentWithBlobOperation" } },
       { headers: { "x-ms-error-code": "LeaseNotPresentWithContainerOperation" } },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Storage (File): the directory or file already exists. Code `ResourceAlreadyExists`. */
 export class StorageResourceAlreadyExists
@@ -198,7 +264,13 @@ export class StorageResourceAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ headers: { "x-ms-error-code": "ResourceAlreadyExists" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateFileSystemRequest {
   /** The URL of the service account, container, or blob that is the target of the desired operation. */
@@ -290,7 +362,7 @@ export interface CreatePathRequest {
   /** Specify this header value to operate only on a blob if it has not been modified since the specified date/time. */
   xMsSourceIfUnmodifiedSince?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -446,7 +518,7 @@ export interface FlushPathDataRequest {
   /** Provides a client-generated, opaque value with a 1 KB character limit that is recorded in the analytics logs when storage analytics logging is enabled. */
   xMsClientRequestId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -816,7 +888,7 @@ export interface PathAppendDataRequest {
   /** Provides a client-generated, opaque value with a 1 KB character limit that is recorded in the analytics logs when storage analytics logging is enabled. */
   xMsClientRequestId?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -925,7 +997,7 @@ export interface ReadPathRequest {
   /** Specify this header value to operate only on a blob if it has not been modified since the specified date/time. */
   ifUnmodifiedSince?: string | undefined;
   /** Optional. Specifies the encryption key to use to encrypt the data provided in the request. If not specified, encryption is performed with the root account encryption key. For more information, see Encryption at Rest for Azure Storage Services. */
-  xMsEncryptionKey?: string | Redacted.Redacted<string> | undefined;
+  xMsEncryptionKey?: Redacted.Redacted<string> | undefined;
   /** The SHA-256 hash of the provided encryption key. Must be provided if the x-ms-encryption-key header is provided. */
   xMsEncryptionKeySha256?: string | undefined;
   /** The algorithm used to produce the encryption key hash. Currently, the only accepted value is "AES256". Must be provided if the x-ms-encryption-key header is provided. */
@@ -2499,7 +2571,7 @@ function __c7(j: number): any {
           delimiter: S.optional(S.String.pipe(T.Query())),
           marker: S.optional(S.String.pipe(T.Query())),
           maxResults: S.optional(S.Number.pipe(T.Query())),
-          include: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          include: S.optional(__S(112, __c7, 0).pipe(T.Query(), T.CommaDelimited())),
           showonly: S.optional(S.String.pipe(T.Query())),
           timeout: S.optional(S.Number.pipe(T.Query())),
           xMsClientRequestId: S.optional(S.String.pipe(T.Header("x-ms-client-request-id"))),

@@ -9,6 +9,7 @@
  * The RFC-6902 patches in patches/*.json apply to the Smithy model via
  * finalizeConvert in scripts/convert.ts -- never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -44,10 +45,6 @@ const grafanaCloudSpec: SdkSpec = {
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   union: ({ name, caseTargets, tsRef }) => [
     `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
@@ -75,6 +72,7 @@ const grafanaCloudSpec: SdkSpec = {
     commonErrorType: "GrafanaCloudOpError",
     serviceErrors: "GrafanaCloudServiceErrors",
     protocol: "GrafanaCloudProtocol",
+    noAuth: { protocol: "GrafanaCloudPublicProtocol", contextType: "GrafanaCloudPublicOpContext" },
     retry: "Retry.Retry",
   },
 

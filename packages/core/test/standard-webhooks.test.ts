@@ -1,6 +1,11 @@
 import * as Effect from "effect/Effect";
 import { describe, expect, test } from "vitest";
 import { secretKey, verify } from "../src/standard-webhooks.ts";
+import * as TimingSafeEqualNode from "../src/timing-safe-equal-node.ts";
+import type { TimingSafeEqual } from "../src/timing-safe-equal.ts";
+
+const run = <A, E>(effect: Effect.Effect<A, E, TimingSafeEqual>) =>
+  Effect.runPromise(effect.pipe(Effect.provide(TimingSafeEqualNode.layer)));
 
 // The reference delivery from the Standard Webhooks spec.
 const SECRET = "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw";
@@ -12,15 +17,13 @@ const headers = {
 };
 const key = secretKey(SECRET)!;
 
-const message = (effect: Effect.Effect<void, { message: string }>) =>
-  Effect.runPromise(Effect.flip(effect)).then((error) => error.message);
+const message = (effect: Effect.Effect<void, { message: string }, TimingSafeEqual>) =>
+  run(Effect.flip(effect)).then((error) => error.message);
 
 describe("verify", () => {
   test("accepts the reference delivery, as text or bytes", async () => {
-    await Effect.runPromise(
-      verify({ payload: PAYLOAD, headers, keys: [key], toleranceSeconds: 0 }),
-    );
-    await Effect.runPromise(
+    await run(verify({ payload: PAYLOAD, headers, keys: [key], toleranceSeconds: 0 }));
+    await run(
       verify({
         payload: new TextEncoder().encode(PAYLOAD),
         headers,
@@ -31,7 +34,7 @@ describe("verify", () => {
   });
 
   test("accepts a match on any key, among several signatures", async () => {
-    await Effect.runPromise(
+    await run(
       verify({
         payload: PAYLOAD,
         headers: { ...headers, signature: `v1,AAAA ${headers.signature}` },

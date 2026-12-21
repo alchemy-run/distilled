@@ -12,6 +12,7 @@
  *   response: 2xx JSON is the payload; non-2xx `{ error, code? }` bodies map
  *             to core's HTTP-status classes, then {@link UnknownMulticaError}.
  */
+
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
 import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";

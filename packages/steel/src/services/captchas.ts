@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface GetCaptchaStatusRequest {
@@ -151,7 +157,7 @@ export const getCaptchaStatus: API.OperationMethod<
 }));
 
 export type SolveCaptchaError = BadRequest | Forbidden | SteelOpError;
-/** Solve captcha(s) Solves captcha(s) for the session. If pageId, url, or taskId is provided, solves that specific captcha. If no parameters are provided, solves all detected captchas. Use this when autoCaptchaSolving is disabled in stealthConfig. */
+/** Solve captcha(s) Solves captcha(s) for the session. If pageId, url, or taskId is provided, solves that specific captcha. If no parameters are provided, solves all detected captchas. Needs a session created with `solveCaptcha: true`. Use it to start solving yourself when `stealth.autoCaptchaSolving` is `false`. */
 export const solveCaptcha: API.OperationMethod<
   SolveCaptchaRequest,
   CaptchaActionResponse,

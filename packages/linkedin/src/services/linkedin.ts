@@ -4,7 +4,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { LinkedInServiceErrors } from "../errors.ts";
-import { LinkedInProtocol, type LinkedInOpError, type LinkedInOpContext } from "../protocol.ts";
+import {
+  LinkedInProtocol,
+  LinkedInPublicProtocol,
+  type LinkedInPublicOpContext,
+  type LinkedInOpError,
+  type LinkedInOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -2083,17 +2089,17 @@ export type CompleteMultiPartUploadAssetResponseBodyMap = { [key: string]: unkno
 export type CompleteMultiPartUploadAssetResponse = CompleteMultiPartUploadAssetResponseBodyMap;
 export interface CreateAccessTokenRequest {
   grant_type?: string | undefined;
-  code?: string | Redacted.Redacted<string> | undefined;
+  code?: Redacted.Redacted<string> | undefined;
   client_id?: string | undefined;
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   redirect_uri?: string | undefined;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateAccessTokenResponse {
-  access_token?: string | Redacted.Redacted<string> | undefined;
+  access_token?: Redacted.Redacted<string> | undefined;
   expires_in?: number | undefined;
   scope?: string | undefined;
-  refresh_token?: string | Redacted.Redacted<string> | undefined;
+  refresh_token?: Redacted.Redacted<string> | undefined;
   refresh_token_expires_in?: number | undefined;
 }
 export interface CreateAdAccountRequest {
@@ -3898,7 +3904,7 @@ export interface EndLiveAssetActionResponse {
 export type FinalizeUploadVideoRequestFinalizeUploadRequestUploadedPartIdsList = Array<string>;
 export interface FinalizeUploadVideoRequestFinalizeUploadRequest {
   video?: string | undefined;
-  uploadToken?: string | Redacted.Redacted<string> | undefined;
+  uploadToken?: Redacted.Redacted<string> | undefined;
   uploadedPartIds?: FinalizeUploadVideoRequestFinalizeUploadRequestUploadedPartIdsList | undefined;
 }
 export interface FinalizeUploadVideoRequest {
@@ -9346,7 +9352,7 @@ export interface InitializeUploadVideoResponseValue {
   uploadUrlsExpireAt?: number | undefined;
   video?: string | undefined;
   uploadInstructions?: InitializeUploadVideoResponseValueUploadInstructionsList | undefined;
-  uploadToken?: string | Redacted.Redacted<string> | undefined;
+  uploadToken?: Redacted.Redacted<string> | undefined;
 }
 export interface InitializeUploadVideoResponse {
   value?: InitializeUploadVideoResponseValue | undefined;
@@ -11879,13 +11885,13 @@ export const createAccessToken: API.OperationMethod<
   CreateAccessTokenRequest,
   CreateAccessTokenResponse,
   CreateAccessTokenError,
-  LinkedInOpContext
+  LinkedInPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(12768, __c399, 0) as any as S.Schema<CreateAccessTokenRequest>,
   output: __S(12769, __c399, 1) as any as S.Schema<CreateAccessTokenResponse>,
   errors: [],
   serviceErrors: LinkedInServiceErrors,
-  protocol: LinkedInProtocol,
+  protocol: LinkedInPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateAccessToken",
@@ -17792,7 +17798,7 @@ function __c40(j: number): any {
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
-          filterCriteria: S.optional(__S(1280, __c40, 0).pipe(T.Query())),
+          filterCriteria: S.optional(__S(1280, __c40, 0).pipe(T.Query(), T.QueryParams())),
           start: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/accountIntelligence?q=account", code: 200 })),
       ).annotate({ identifier: "FindAccountIntelligenceByAccountRequest" });
@@ -17865,7 +17871,7 @@ function __c43(j: number): any {
         S.Struct({
           adAccountId: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          search: S.optional(__S(1376, __c43, 0).pipe(T.Query())),
+          search: S.optional(__S(1376, __c43, 0).pipe(T.Query(), T.QueryParams())),
           search_test: S.optional(S.Boolean.pipe(T.Query("search.test"))),
           sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -17940,7 +17946,7 @@ function __c46(j: number): any {
           adAccountId: S.String.pipe(T.Label()),
           count: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          search: S.optional(__S(1472, __c46, 0).pipe(T.Query())),
+          search: S.optional(__S(1472, __c46, 0).pipe(T.Query(), T.QueryParams())),
           search_test: S.optional(S.Boolean.pipe(T.Query("search.test"))),
           sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -18122,7 +18128,7 @@ function __c52(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          search: S.optional(__S(1664, __c52, 0).pipe(T.Query())),
+          search: S.optional(__S(1664, __c52, 0).pipe(T.Query(), T.QueryParams())),
           search_test: S.optional(S.Boolean.pipe(T.Query("search.test"))),
           sortOrder: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adAccounts?q=search", code: 200 })),
@@ -18301,7 +18307,7 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(__S(1952, __c61, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(1952, __c61, 0).pipe(T.Query(), T.QueryParams())),
           fields: S.optional(S.String.pipe(T.Query())),
           pivots: S.optional(__S(32, __c1, 0).pipe(T.Query())),
         }).pipe(
@@ -18378,7 +18384,7 @@ function __c62(j: number): any {
       return S.suspend(() =>
         S.Struct({
           campaigns: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          dateRange: S.optional(__S(1984, __c62, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(1984, __c62, 0).pipe(T.Query(), T.QueryParams())),
           pivots: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           timeGranularity: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adAnalytics?q=statistics", code: 200 })),
@@ -18474,7 +18480,7 @@ function __c64(j: number): any {
           account: S.optional(S.String.pipe(T.Query())),
           bidType: S.optional(S.String.pipe(T.Query())),
           campaignType: S.optional(S.String.pipe(T.Query())),
-          dailyBudget: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
+          dailyBudget: S.optional(__S(2080, __c65, 0).pipe(T.Query(), T.QueryParams())),
           matchType: S.optional(S.String.pipe(T.Query())),
           objectiveType: S.optional(S.String.pipe(T.Query())),
           optimizationTargetType: S.optional(S.String.pipe(T.Query())),
@@ -18539,7 +18545,7 @@ function __c66(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          criteria: S.optional(__S(2112, __c66, 0).pipe(T.Query())),
+          criteria: S.optional(__S(2112, __c66, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adExperimentResults?q=search", code: 200 })),
       ).annotate({ identifier: "FindAdExperimentResultsBySearchRequest" });
   }
@@ -18555,7 +18561,7 @@ function __c67(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          criteria: S.optional(__S(2144, __c67, 0).pipe(T.Query())),
+          criteria: S.optional(__S(2144, __c67, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/adExperimentResults?q=searchByCriteria", code: 200 }),
         ),
@@ -18607,7 +18613,7 @@ function __c69(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          search: S.optional(__S(2208, __c69, 0).pipe(T.Query())),
+          search: S.optional(__S(2208, __c69, 0).pipe(T.Query(), T.QueryParams())),
           sort: S.optional(__S(2210, __c69, 2).pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adExperiments?q=search", code: 200 })),
       ).annotate({ identifier: "FindAdExperimentsBySearchRequest" });
@@ -18769,7 +18775,7 @@ function __c74(j: number): any {
       return S.suspend(() =>
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
-          adLiftTestEntity: S.optional(__S(13280, __c415, 0).pipe(T.Query())),
+          adLiftTestEntity: S.optional(__S(13280, __c415, 0).pipe(T.Query(), T.QueryParams())),
           executionState: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adLiftTests?q=criteria", code: 200 })),
       ).annotate({ identifier: "FindAdLiftTestsByCriteriaRequest" });
@@ -18994,13 +19000,13 @@ function __c82(j: number): any {
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
           campaignType: S.optional(S.String.pipe(T.Query())),
-          competingBid: S.optional(__S(2625, __c82, 1).pipe(T.Query())),
-          dailyBudget: S.optional(__S(2080, __c65, 0).pipe(T.Query())),
+          competingBid: S.optional(__S(2625, __c82, 1).pipe(T.Query(), T.QueryParams())),
+          dailyBudget: S.optional(__S(2080, __c65, 0).pipe(T.Query(), T.QueryParams())),
           targetingCriteria: S.optional(S.Unknown.pipe(T.Query())),
-          timeRange: S.optional(__S(13248, __c414, 0).pipe(T.Query())),
+          timeRange: S.optional(__S(13248, __c414, 0).pipe(T.Query(), T.QueryParams())),
           timeRange_end: S.optional(S.String.pipe(T.Query("timeRange.end"))),
           timeRange_start: S.optional(S.String.pipe(T.Query("timeRange.start"))),
-          totalBudget: S.optional(__S(192, __c6, 0).pipe(T.Query())),
+          totalBudget: S.optional(__S(192, __c6, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adSupplyForecasts?q=criteriaV2", code: 200 })),
       ).annotate({ identifier: "FindAdSupplyForecastsByCriteriaV2Request" });
     case 3:
@@ -19028,7 +19034,7 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           facet: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query())),
+          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
           queryVersion: S.optional(S.String.pipe(T.Query())),
           totals: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
@@ -19063,7 +19069,7 @@ function __c85(j: number): any {
         S.Struct({
           entities: S.optional(__S(32, __c1, 0).pipe(T.Query())),
           facet: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query())),
+          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
           queryVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/adTargetingEntities?q=similarEntities", code: 200 }),
@@ -19099,7 +19105,7 @@ function __c87(j: number): any {
         S.Struct({
           entityType: S.optional(S.String.pipe(T.Query())),
           facet: S.optional(S.String.pipe(T.Query())),
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query())),
+          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
           query: S.optional(S.String.pipe(T.Query())),
           queryVersion: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adTargetingEntities?q=typeahead", code: 200 })),
@@ -19132,7 +19138,7 @@ function __c90(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query())),
+          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
           queryVersion: S.optional(S.String.pipe(T.Query())),
           urns: S.optional(S.Unknown.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/adTargetingEntities?q=urns", code: 200 })),
@@ -19284,7 +19290,7 @@ function __c96(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          targetingCriteria: S.optional(__S(3076, __c96, 4).pipe(T.Query())),
+          targetingCriteria: S.optional(__S(3076, __c96, 4).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v2/audienceCountsV2?q=targetingCriteriaV2", code: 200 }),
         ),
@@ -19377,7 +19383,7 @@ function __c98(j: number): any {
         S.Struct({
           account: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query())),
+          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/boostTargetingCriteria?q=account", code: 200 }),
         ),
@@ -19456,7 +19462,7 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           brand: S.optional(S.String.pipe(T.Query())),
-          timeIntervals: S.optional(__S(3328, __c104, 0).pipe(T.Query())),
+          timeIntervals: S.optional(__S(3328, __c104, 0).pipe(T.Query(), T.QueryParams())),
           timeIntervals_timeGranularityType: S.optional(
             S.String.pipe(T.Query("timeIntervals.timeGranularityType")),
           ),
@@ -19751,7 +19757,7 @@ function __c112(j: number): any {
           organizer: S.optional(S.String.pipe(T.Query())),
           sortOrder: S.optional(S.String.pipe(T.Query())),
           start: S.optional(S.Number.pipe(T.Query())),
-          timeBasedFilter: S.optional(__S(3584, __c112, 0).pipe(T.Query())),
+          timeBasedFilter: S.optional(__S(3584, __c112, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/events?q=eventsByOrganizer", code: 200 })),
       ).annotate({ identifier: "FindEventsByEventsByOrganizerRequest" });
     case 2:
@@ -19895,7 +19901,7 @@ function __c116(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query())),
+          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
           query: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/geoTypeahead?q=search", code: 200 })),
       ).annotate({ identifier: "FindGeoTypeaheadBySearchRequest" });
@@ -19968,7 +19974,7 @@ function __c119(j: number): any {
         S.Struct({
           associatedAccount: S.optional(S.String.pipe(T.Query())),
           count: S.optional(S.Number.pipe(T.Query())),
-          mediaLibraryStatus: S.optional(__S(3840, __c120, 0).pipe(T.Query())),
+          mediaLibraryStatus: S.optional(__S(3840, __c120, 0).pipe(T.Query(), T.QueryParams())),
           start: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/images?q=associatedAccount", code: 200 })),
       ).annotate({ identifier: "FindImagesByAssociatedAccountRequest" });
@@ -20084,9 +20090,9 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          leadType: S.optional(__S(11360, __c355, 0).pipe(T.Query())),
+          leadType: S.optional(__S(11360, __c355, 0).pipe(T.Query(), T.QueryParams())),
           limitedToTestLeads: S.optional(S.Boolean.pipe(T.Query())),
-          owner: S.optional(__S(128, __c4, 0).pipe(T.Query())),
+          owner: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.QueryParams())),
           versionedLeadGenFormUrn: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/leadFormResponses?q=owner", code: 200 })),
       ).annotate({ identifier: "FindLeadFormResponsesByOwnerRequest" });
@@ -20107,7 +20113,7 @@ function __c125(j: number): any {
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number.pipe(T.Query())),
-          owner: S.optional(__S(4032, __c126, 0).pipe(T.Query())),
+          owner: S.optional(__S(4032, __c126, 0).pipe(T.Query(), T.QueryParams())),
           start: S.optional(S.Number.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/leadForms?q=owner", code: 200 })),
       ).annotate({ identifier: "FindLeadFormsByOwnerRequest" });
@@ -20202,8 +20208,8 @@ function __c128(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          leadType: S.optional(__S(11360, __c355, 0).pipe(T.Query())),
-          owner: S.optional(__S(4096, __c128, 0).pipe(T.Query())),
+          leadType: S.optional(__S(11360, __c355, 0).pipe(T.Query(), T.QueryParams())),
+          owner: S.optional(__S(4096, __c128, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/leadNotifications?q=criteria", code: 200 })),
       ).annotate({ identifier: "FindLeadNotificationsByCriteriaRequest" });
     case 2:
@@ -20271,8 +20277,8 @@ function __c132(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggregation: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(__S(4256, __c133, 0).pipe(T.Query())),
-          entity: S.optional(__S(4288, __c134, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(4256, __c133, 0).pipe(T.Query(), T.QueryParams())),
+          entity: S.optional(__S(4288, __c134, 0).pipe(T.Query(), T.QueryParams())),
           queryType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/memberCreatorPostAnalytics?q=entity", code: 200 }),
@@ -20365,7 +20371,7 @@ function __c136(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggregation: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(__S(4256, __c133, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(4256, __c133, 0).pipe(T.Query(), T.QueryParams())),
           queryType: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/memberCreatorPostAnalytics?q=me", code: 200 })),
       ).annotate({ identifier: "FindMemberCreatorPostAnalyticsByMeRequest" });
@@ -20394,8 +20400,8 @@ function __c137(j: number): any {
       return S.suspend(() =>
         S.Struct({
           aggregation: S.optional(S.String.pipe(T.Query())),
-          dateRange: S.optional(__S(4256, __c133, 0).pipe(T.Query())),
-          entity: S.optional(__S(4288, __c134, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(4256, __c133, 0).pipe(T.Query(), T.QueryParams())),
+          entity: S.optional(__S(4288, __c134, 0).pipe(T.Query(), T.QueryParams())),
           queryType: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/memberCreatorVideoAnalytics?q=entity", code: 200 }),
@@ -20426,7 +20432,7 @@ function __c138(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dateRange: S.optional(__S(1952, __c61, 0).pipe(T.Query())),
+          dateRange: S.optional(__S(1952, __c61, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(
           T.Http({ method: "GET", uri: "/rest/memberFollowersCount?q=dateRange", code: 200 }),
         ),
@@ -20547,7 +20553,7 @@ function __c143(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organizationalEntity: S.optional(S.String.pipe(T.Query())),
-          timeIntervals: S.optional(__S(3328, __c104, 0).pipe(T.Query())),
+          timeIntervals: S.optional(__S(3328, __c104, 0).pipe(T.Query(), T.QueryParams())),
           timeIntervals_timeGranularityType: S.optional(
             S.String.pipe(T.Query("timeIntervals.timeGranularityType")),
           ),
@@ -20870,7 +20876,7 @@ function __c149(j: number): any {
       return S.suspend(() =>
         S.Struct({
           organization: S.optional(S.String.pipe(T.Query())),
-          timeIntervals: S.optional(__S(3328, __c104, 0).pipe(T.Query())),
+          timeIntervals: S.optional(__S(3328, __c104, 0).pipe(T.Query(), T.QueryParams())),
           timeIntervals_timeGranularityType: S.optional(
             S.String.pipe(T.Query("timeIntervals.timeGranularityType")),
           ),
@@ -21362,7 +21368,7 @@ function __c159(j: number): any {
         S.Struct({
           aggregation: S.optional(S.String.pipe(T.Query())),
           entity: S.optional(S.String.pipe(T.Query())),
-          timeRange: S.optional(__S(13248, __c414, 0).pipe(T.Query())),
+          timeRange: S.optional(__S(13248, __c414, 0).pipe(T.Query(), T.QueryParams())),
           type: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/rest/videoAnalytics?q=entity", code: 200 })),
       ).annotate({ identifier: "FindVideoAnalyticsByEntityRequest" });
@@ -22870,7 +22876,7 @@ function __c211(j: number): any {
       return S.suspend(() =>
         S.Struct({
           geoId: S.String.pipe(T.Label()),
-          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query())),
+          locale: S.optional(__S(13312, __c416, 0).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/geo/{geoId}", code: 200 })),
       ).annotate({ identifier: "GetGeoRequest" });
     case 1:
@@ -26771,8 +26777,8 @@ function __c354(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ids: S.optional(__S(32, __c1, 0).pipe(T.Query())),
-          leadType: S.optional(__S(11360, __c355, 0).pipe(T.Query())),
-          owner: S.optional(__S(128, __c4, 0).pipe(T.Query())),
+          leadType: S.optional(__S(11360, __c355, 0).pipe(T.Query(), T.QueryParams())),
+          owner: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.QueryParams())),
         })
           .pipe(T.Http({ method: "GET", uri: "/rest/leadFormResponses", code: 200 }))
           .pipe(T.RestliMethod("BATCH_GET")),

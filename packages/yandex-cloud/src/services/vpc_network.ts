@@ -243,8 +243,13 @@ export type SecurityGroupStatus =
   | "CREATING"
   | "ACTIVE"
   | "UPDATING"
-  | "DELETING";
-export type SecurityGroupRuleDirection = "DIRECTION_UNSPECIFIED" | "INGRESS" | "EGRESS";
+  | "DELETING"
+  | (string & {});
+export type SecurityGroupRuleDirection =
+  | "DIRECTION_UNSPECIFIED"
+  | "INGRESS"
+  | "EGRESS"
+  | (string & {});
 export interface PortRange {
   /** The lowest port in the range. The value must be between 0 and 65535. */
   fromPort: string;

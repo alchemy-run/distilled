@@ -168,6 +168,12 @@ export type BudgetBudgetScope =
   | "multi_user_customer"
   | "multi_user_cost_center"
   | "user";
+export interface BudgetBudgetThresholdsValue {
+  /** The number of users who reached this consumption threshold. */
+  userCount: number;
+}
+/** The number of users who reached each consumption threshold, keyed by threshold percentage. */
+export type BudgetBudgetThresholdsMap = { [key: string]: BudgetBudgetThresholdsValue | undefined };
 /** Array of user login names who will receive alerts. Ignored for user-scope as alerting is disabled for them. */
 export type BudgetBudgetAlertingAlertRecipientsList = Array<string>;
 export interface BudgetBudgetAlerting {
@@ -189,10 +195,14 @@ export interface Budget {
   budget_scope: BudgetBudgetScope;
   /** The name of the entity for the budget (enterprise does not require a name). */
   budget_entity_name?: string | undefined;
+  /** The cost center UUID. When available, this field is returned by the enterprise budgets list endpoint for `cost_center` and `multi_user_cost_center` budgets. */
+  budget_entity_id?: string | undefined;
   /** The user login when the budget is scoped to a single user (`user` scope). */
   user?: string | undefined;
   /** The amount consumed for a user-scoped budget, or for a multi-user budget when filtering by user. */
   consumed_amount?: number | undefined;
+  /** The number of users who reached each consumption threshold, keyed by threshold percentage. */
+  budget_thresholds?: BudgetBudgetThresholdsMap | undefined;
   /** A single product or sku to apply the budget to. */
   budget_product_sku: string;
   budget_alerting: BudgetBudgetAlerting;
@@ -249,6 +259,11 @@ export interface GetBudgetBudgetAlerting {
   /** Array of user login names who will receive alerts. Present but not applicable for user-scope as alerting is always disabled for them. */
   alert_recipients?: GetBudgetBudgetAlertingAlertRecipientsList | undefined;
 }
+export type GetBudgetBudgetThresholdsValueList = Array<string>;
+/** The logins of users who reached each consumption threshold, keyed by threshold percentage. */
+export type GetBudgetBudgetThresholdsMap = {
+  [key: string]: GetBudgetBudgetThresholdsValueList | undefined;
+};
 export interface GetBudget {
   /** ID of the budget. */
   id: string;
@@ -256,6 +271,8 @@ export interface GetBudget {
   budget_scope: GetBudgetBudgetScope;
   /** The name of the entity to apply the budget to */
   budget_entity_name: string;
+  /** The cost center UUID. When available, this field is returned by the enterprise get-budget endpoint for `cost_center` and `multi_user_cost_center` budgets. */
+  budget_entity_id?: string | undefined;
   /** The user login when the budget is scoped to a single user (`user` scope). */
   user?: string | undefined;
   /** The budget amount in whole dollars. For license-based products, this represents the number of licenses. */
@@ -269,6 +286,10 @@ export interface GetBudget {
   budget_alerting: GetBudgetBudgetAlerting;
   /** The current usage amount counted toward the budget. How usage is calculated may vary by budget type. */
   consumed_amount?: number | undefined;
+  /** The logins of users who reached each consumption threshold, keyed by threshold percentage. */
+  budget_thresholds?: GetBudgetBudgetThresholdsMap | undefined;
+  /** Whether additional user states are available for the budget thresholds. */
+  has_next_page?: boolean | undefined;
 }
 export interface GetGithubBillingAiCreditUsageReportOrgRequest {
   /** The organization name. The name is not case sensitive. */
@@ -740,7 +761,7 @@ export const getAllBudgetsOrg: API.PaginatedOperationMethod<
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
     input: __S(64, __c8, 0) as any as S.Schema<GetAllBudgetsOrgRequest>,
-    output: __S(69, __c8, 5) as any as S.Schema<GetAllBudgets>,
+    output: __S(71, __c8, 7) as any as S.Schema<GetAllBudgets>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -766,7 +787,7 @@ export const getBudgetOrg: API.OperationMethod<
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(72, __c9, 0) as any as S.Schema<GetBudgetOrgRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<GetBudget>,
+  output: __S(74, __c9, 2) as any as S.Schema<GetBudget>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1183,11 +1204,19 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          userCount: S.Number,
+        }),
+      ).annotate({ identifier: "BudgetBudgetThresholdsValue" });
+    case 2:
+      return S.Record(S.String, __S(65, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
           will_alert: S.Boolean,
           alert_recipients: __S(8, __c1, 0),
         }),
       ).annotate({ identifier: "BudgetBudgetAlerting" });
-    case 2:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1196,16 +1225,18 @@ function __c8(j: number): any {
           prevent_further_usage: S.Boolean,
           budget_scope: S.String,
           budget_entity_name: S.optional(S.String),
+          budget_entity_id: S.optional(S.String),
           user: S.optional(S.String),
           consumed_amount: S.optional(S.Number),
+          budget_thresholds: S.optional(__S(66, __c8, 2)),
           budget_product_sku: S.String,
-          budget_alerting: __S(65, __c8, 1),
+          budget_alerting: __S(67, __c8, 3),
           expires_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "Budget" });
-    case 3:
-      return S.Array(__S(66, __c8, 2));
-    case 4:
+    case 5:
+      return S.Array(__S(68, __c8, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -1213,12 +1244,12 @@ function __c8(j: number): any {
           consumed_amount: S.Number,
         }),
       ).annotate({ identifier: "GetAllBudgetsEffectiveBudget" });
-    case 5:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          budgets: __S(67, __c8, 3),
+          budgets: __S(69, __c8, 5),
           user: S.optional(S.String),
-          effective_budget: S.optional(__S(68, __c8, 4)),
+          effective_budget: S.optional(__S(70, __c8, 6)),
           has_next_page: S.optional(S.Boolean),
           total_count: S.optional(S.Number),
         }),
@@ -1241,11 +1272,14 @@ function __c9(j: number): any {
         ),
       ).annotate({ identifier: "GetBudgetOrgRequest" });
     case 1:
+      return S.Record(S.String, __S(8, __c1, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           budget_scope: S.String,
           budget_entity_name: S.String,
+          budget_entity_id: S.optional(S.String),
           user: S.optional(S.String),
           budget_amount: S.Number,
           prevent_further_usage: S.Boolean,
@@ -1253,6 +1287,8 @@ function __c9(j: number): any {
           budget_type: S.Unknown,
           budget_alerting: __S(16, __c2, 0),
           consumed_amount: S.optional(S.Number),
+          budget_thresholds: S.optional(__S(73, __c9, 1)),
+          has_next_page: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetBudget" });
   }

@@ -34,7 +34,13 @@ export class DomainAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 6 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The domain doesn't exist (gRPC NOT_FOUND). */
 export class DomainNotFound
@@ -46,12 +52,22 @@ export class DomainNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateDomainRequest {
   domainName?: string | undefined;
 }
-export type DNSRecordType = "DNS_RECORD_TYPE_A" | "DNS_RECORD_TYPE_TXT" | "DNS_RECORD_TYPE_CNAME";
+export type DNSRecordType =
+  | "DNS_RECORD_TYPE_A"
+  | "DNS_RECORD_TYPE_TXT"
+  | "DNS_RECORD_TYPE_CNAME"
+  | (string & {});
 export interface DNSRecord {
   type: DNSRecordType;
   name: string;
@@ -67,7 +83,8 @@ export type CertificateStatus =
   | "CERTIFICATE_STATUS_PENDING"
   | "CERTIFICATE_STATUS_ISSUED"
   | "CERTIFICATE_STATUS_FAILED"
-  | "CERTIFICATE_STATUS_REVOKED";
+  | "CERTIFICATE_STATUS_REVOKED"
+  | (string & {});
 export interface Domain {
   domainId: string;
   domainName: string;

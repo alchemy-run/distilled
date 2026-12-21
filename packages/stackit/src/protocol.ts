@@ -1,3 +1,21 @@
+/**
+ * StackitProtocol -- the shared bearer-REST protocol instantiated for STACKIT.
+ *
+ * STACKIT speaks plain JSON with no success envelope. FAILURES are
+ * `{ "message": "...", "error": "..." }` (the `ErrorMessage` schema most
+ * product specs share). Each product has its own host, baked into the
+ * generated operation's `T.Http({ baseUrl })` from the OpenAPI `servers`
+ * entry; this protocol reads that URL and rewrites it for the configured
+ * region (`eu01` by default).
+ *
+ * Auth is `Authorization: Bearer <token>`. The API version is a PATH
+ * segment (`/v1`, `/v2`, ...), so the generated operations carry versioned
+ * routes against a version-less host.
+ *
+ * A failed status becomes the operation's typed error, then core's class
+ * for the status, which the service declares (`StackitServiceErrors`).
+ */
+
 import type { Checked } from "@distilled.cloud/core/config";
 import { InternalServerError } from "@distilled.cloud/core/errors";
 import type {
@@ -22,28 +40,11 @@ import {
 import { parseRetryAfterForStatus } from "@distilled.cloud/core/retry-after";
 import { SdkError } from "@distilled.cloud/core/sdk-error";
 import { httpSymbol } from "@distilled.cloud/core/trait";
-/**
- * StackitProtocol -- the shared bearer-REST protocol instantiated for STACKIT.
- *
- * STACKIT speaks plain JSON with no success envelope. FAILURES are
- * `{ "message": "...", "error": "..." }` (the `ErrorMessage` schema most
- * product specs share). Each product has its own host, baked into the
- * generated operation's `T.Http({ baseUrl })` from the OpenAPI `servers`
- * entry; this protocol reads that URL and rewrites it for the configured
- * region (`eu01` by default).
- *
- * Auth is `Authorization: Bearer <token>`. The API version is a PATH
- * segment (`/v1`, `/v2`, ...), so the generated operations carry versioned
- * routes against a version-less host.
- *
- * A failed status becomes the operation's typed error, then core's class
- * for the status, which the service declares (`StackitServiceErrors`).
- */
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
-import { Credentials, type Config } from "./credentials.ts";
+import { ApiEndpoint, Credentials, type Endpoint } from "./credentials.ts";
 import { StackitParseError, UnknownStackitError, type StackitServiceError } from "./errors.ts";
 import type { StackitHttpTrait } from "./traits.ts";
 
@@ -54,10 +55,15 @@ import type { StackitHttpTrait } from "./traits.ts";
  * `API.OperationMethod<I, O, StackitOpError, StackitOpContext>` explicitly
  * so the compiler never infers these back out of the schema generics.
  */
-export type StackitOpError = StackitServiceError | ErrorOf<typeof StackitProtocol>;
+export type StackitOpError =
+  | StackitServiceError
+  | ErrorOf<typeof StackitProtocol | typeof StackitPublicProtocol>;
 
 /** Context (requirements) shared by every generated STACKIT operation. */
 export type StackitOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials (`StackitPublicProtocol`). */
+export type StackitPublicOpContext = HttpClient.HttpClient;
 
 /**
  * Rewrite a spec `servers` URL for the configured region.
@@ -99,7 +105,7 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
-const baseUrlFor = (creds: Checked<Config>, inputAst: AST.AST): string | SdkError => {
+const baseUrlFor = (creds: Checked<Endpoint>, inputAst: AST.AST): string | SdkError => {
   if (creds.apiBaseUrl !== undefined && creds.apiBaseUrl !== "") {
     return creds.apiBaseUrl;
   }
@@ -115,21 +121,26 @@ const baseUrlFor = (creds: Checked<Config>, inputAst: AST.AST): string | SdkErro
   return applyRegion(specUrl, creds.region);
 };
 
+const requestFor = (
+  endpoint: Checked<Endpoint>,
+  headers: Record<string, string>,
+  { input, inputAst }: EncodeArgs,
+) => {
+  const baseUrl = baseUrlFor(endpoint, inputAst);
+  if (typeof baseUrl !== "string") return Effect.fail(baseUrl);
+  return buildRequest({ input: unwrapRedactedDeep(input), inputAst, baseUrl, headers });
+};
+
 const stackitProtocolMethods = {
-  encode: ({ input, inputAst }: EncodeArgs) =>
+  encode: (args: EncodeArgs) =>
     Effect.gen(function* () {
       const resolve = yield* Credentials;
       const creds = yield* resolve;
-      const baseUrl = baseUrlFor(creds, inputAst);
-      if (typeof baseUrl !== "string") return yield* baseUrl;
-      return yield* buildRequest({
-        input: unwrapRedactedDeep(input),
-        inputAst,
-        baseUrl,
-        headers: {
-          Authorization: `Bearer ${Redacted.value(creds.token)}`,
-        },
-      });
+      return yield* requestFor(
+        creds,
+        { Authorization: `Bearer ${Redacted.value(creds.token)}` },
+        args,
+      );
     }),
   decode: ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
     Effect.gen(function* () {
@@ -210,3 +221,13 @@ const stackitProtocolMethods = {
 } satisfies Protocol<unknown, unknown>;
 
 export const StackitProtocol: ProtocolOf<typeof stackitProtocolMethods> = stackitProtocolMethods;
+
+const stackitPublicProtocolMethods = {
+  encode: (args: EncodeArgs) =>
+    Effect.flatMap(Effect.flatten(ApiEndpoint), (endpoint) => requestFor(endpoint, {}, args)),
+  decode: stackitProtocolMethods.decode,
+} satisfies Protocol<unknown, unknown>;
+
+/** The operations the spec marks public (`security: []`): no `Authorization` header. */
+export const StackitPublicProtocol: ProtocolOf<typeof stackitPublicProtocolMethods> =
+  stackitPublicProtocolMethods;

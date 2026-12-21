@@ -52,6 +52,7 @@ export interface AddOrganizationMemberEmailRequest {
   Email: string;
   CountryCode: string;
   Phone: string;
+  IsSyncReceiver?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -462,7 +463,7 @@ export interface CreateSCIMCredentialResponse {
   CreateTime?: string | undefined;
   ExpireTime?: string | undefined;
   CredentialStatus?: string | undefined;
-  CredentialSecret?: string | Redacted.Redacted<string> | undefined;
+  CredentialSecret?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface CreateUserRequest {
@@ -492,7 +493,7 @@ export interface UserInfo {
   CreateTime?: string | undefined;
   UpdateTime?: string | undefined;
   IsSelected?: boolean | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   NeedResetPassword?: boolean | undefined;
 }
 export interface CreateUserResponse {
@@ -2138,6 +2139,7 @@ export interface UpdateOrganizationMemberEmailBindRequest {
   Email: string;
   CountryCode: string;
   Phone: string;
+  IsSyncReceiver?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -5571,6 +5573,7 @@ function __c38(j: number): any {
           Email: S.String,
           CountryCode: S.String,
           Phone: S.String,
+          IsSyncReceiver: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -5969,6 +5972,7 @@ function __c59(j: number): any {
           Email: S.String,
           CountryCode: S.String,
           Phone: S.String,
+          IsSyncReceiver: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({

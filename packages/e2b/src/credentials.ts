@@ -25,6 +25,7 @@
  * call without its connection fails on the call: only that call knows it
  * needs one.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
@@ -73,6 +74,21 @@ export interface Config {
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("E2BCredentials") {}
 
+/**
+ * The control plane root of the operations that send no credentials. Default
+ * `https://api.e2b.app`; `credentials` and `CredentialsFromEnv` set it to
+ * their `apiBaseUrl`.
+ */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>("E2BApiBaseUrl", {
+  defaultValue: () => Effect.succeed(apiBaseUrlFor(DEFAULT_DOMAIN)),
+});
+
+const layerOf = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+  );
+
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.Redacted("E2B_API_KEY").pipe(EffectConfig.option),
   accessToken: /*@__PURE__*/ EffectConfig.Redacted("E2B_ACCESS_TOKEN").pipe(EffectConfig.option),
@@ -120,9 +136,8 @@ const fromEnvironment: Effect.Effect<Config, ConfigError> = /*@__PURE__*/ envCon
  * there when neither the API key nor the access token is set, or when the
  * domain is not DNS labels.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
-  /*@__PURE__*/ Effect.map(fromEnvironment, (config) => Effect.succeed(config)),
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
+  /*@__PURE__*/ Effect.map(fromEnvironment, (config) => layerOf(config)),
 );
 
 /**
@@ -137,10 +152,9 @@ export const credentials = (config: {
   readonly apiBaseUrl?: string;
 }): Layer.Layer<Credentials, ConfigError> => {
   const domain = config.domain ?? DEFAULT_DOMAIN;
-  return Layer.effect(
-    Credentials,
+  return Layer.unwrap(
     Effect.map(resolveApiBaseUrl(domain, config.apiBaseUrl), (apiBaseUrl) =>
-      Effect.succeed({
+      layerOf({
         apiKey: config.apiKey,
         accessToken: config.accessToken,
         teamId: config.teamId,

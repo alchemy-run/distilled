@@ -64,13 +64,13 @@ export interface ClickPipeKafkaSchemaRegistryCredentials {
   /** Username for the schema registry. */
   username: string;
   /** Password for the schema registry. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface ClickPipeKafkaSchemaRegistryClientCredentials {
   /** OAuth2 client ID for the schema registry. */
   clientId: string;
   /** OAuth2 client secret for the schema registry. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
 }
 /** Credentials for the schema registry. Use a username and password for PLAIN, or a client ID and secret for CLIENT_CREDENTIALS. */
 export type ClickPipeMutateKafkaConfluentSchemaRegistryCredentials =
@@ -117,23 +117,23 @@ export interface PLAIN {
   /** Database username. */
   username?: string | undefined;
   /** Database password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface MskIamUser {
   /** IAM access key ID. */
   accessKeyId?: string | undefined;
   /** IAM secret key. */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface AzureEventHub {
   /** Connection string for Azure EventHub source. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface MutualTLS {
   /** PEM encoded client certificate for mTLS authentication. */
   certificate?: string | undefined;
   /** PEM encoded client private key for mTLS authentication. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** Credentials for Kafka source. Choose one that is supported by the authentication method. */
 export type ClickPipePostKafkaSourceCredentials = PLAIN | MskIamUser | AzureEventHub | MutualTLS;
@@ -219,7 +219,7 @@ export type ClickPipePostPubSubServiceAccountSourceAuthentication = "SERVICE_ACC
 export type ClickPipePostPubSubServiceAccountSourceSeekType = "latest" | "earliest" | "timestamp";
 export interface ServiceAccount {
   /** Google Cloud service account JSON key file content, base64 encoded. */
-  serviceAccountFile: string | Redacted.Redacted<string>;
+  serviceAccountFile: Redacted.Redacted<string>;
 }
 export interface ClickPipePostPubSubServiceAccountSource {
   /** Format of messages in the Pub/Sub topic. GCP Pub/Sub ClickPipes are in private preview -- contact support to enable this feature for your organization. */
@@ -330,15 +330,15 @@ export interface ClickPipePostObjectStorageSource {
   authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
-  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
   /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
   path?: string | null | undefined;
   /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
   azureContainerName?: string | null | undefined;
   accessKey?: MskIamUser | null | undefined;
+  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
+  connectionString?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT. */
-  serviceAccountKey?: string | Redacted.Redacted<string> | null | undefined;
+  serviceAccountKey?: Redacted.Redacted<string> | null | undefined;
 }
 export interface ClickPipeSchemaDiscoverySource {
   kafka?: ClickPipePostKafkaSource | undefined;
@@ -607,10 +607,10 @@ function __c0(j: number): any {
           startAfter: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
-          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           path: S.optional(S.NullOr(S.String)),
           azureContainerName: S.optional(S.NullOr(S.String)),
           accessKey: S.optional(S.NullOr(__S(9, __c0, 9))),
+          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           serviceAccountKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ClickPipePostObjectStorageSource" });

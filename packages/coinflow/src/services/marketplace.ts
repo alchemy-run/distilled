@@ -43,7 +43,20 @@ export class VerificationRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 451 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: {
+    readonly verificationLink?: string;
+    readonly redirectLink?: string;
+    readonly additionalVerificationLinks?: unknown;
+    readonly rejectionReasons?: unknown;
+    readonly verification?: unknown;
+    readonly withdrawer?: unknown;
+    readonly message?: string;
+  };
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface KybInformationBusiness {
   /** Main business country */
@@ -106,7 +119,7 @@ export type SellerUsKybBodyUbosList = Array<UboInfo>;
 export interface SellerUsKybBody {
   email: string;
   /** Server-signed onboarding token minted by the parent marketplace. The parent is derived from this token -- it cannot be supplied directly. Not required when the request is authenticated with the marketplace's API key; the parent is then derived from the key. */
-  onboardingToken?: string | Redacted.Redacted<string> | undefined;
+  onboardingToken?: Redacted.Redacted<string> | undefined;
   /** MerchantId of the individual seller */
   sellerId: string;
   /** (optional): The URL to which the seller will be redirected after successfully completing verification via verificationLink. This applies when the API responds with a 451 status code, instructing the caller to direct the seller to verificationLink first. Defaults to the marketplace's Coinflow seller login page. Web (http/https) URLs must point at an origin you have registered with Coinflow -- a whitelisted embedding URL or your account's website. Native app deep links (for example `myapp://verified`) are also accepted. */
@@ -134,7 +147,7 @@ export interface KycUserInformation {
 export interface SellerUsKycBody {
   email: string;
   /** Server-signed onboarding token minted by the parent marketplace. The parent is derived from this token -- it cannot be supplied directly. Not required when the request is authenticated with the marketplace's API key; the parent is then derived from the key. */
-  onboardingToken?: string | Redacted.Redacted<string> | undefined;
+  onboardingToken?: Redacted.Redacted<string> | undefined;
   /** MerchantId of the individual seller */
   sellerId: string;
   /** (optional): The URL to which the seller will be redirected after successfully completing verification via verificationLink. This applies when the API responds with a 451 status code, instructing the caller to direct the seller to verificationLink first. Defaults to the marketplace's Coinflow seller login page. Web (http/https) URLs must point at an origin you have registered with Coinflow -- a whitelisted embedding URL or your account's website. Native app deep links (for example `myapp://verified`) are also accepted. */
@@ -145,7 +158,7 @@ export interface SellerUsKycBody {
 export interface SellerDocVKybBody {
   email: string;
   /** Server-signed onboarding token minted by the parent marketplace. The parent is derived from this token -- it cannot be supplied directly. Not required when the request is authenticated with the marketplace's API key; the parent is then derived from the key. */
-  onboardingToken?: string | Redacted.Redacted<string> | undefined;
+  onboardingToken?: Redacted.Redacted<string> | undefined;
   /** MerchantId of the individual seller */
   sellerId: string;
   /** (optional): The URL to which the seller will be redirected after successfully completing verification via verificationLink. This applies when the API responds with a 451 status code, instructing the caller to direct the seller to verificationLink first. Defaults to the marketplace's Coinflow seller login page. Web (http/https) URLs must point at an origin you have registered with Coinflow -- a whitelisted embedding URL or your account's website. Native app deep links (for example `myapp://verified`) are also accepted. */
@@ -156,7 +169,7 @@ export interface SellerDocVKybBody {
 export interface SellerDocVKycBody {
   email: string;
   /** Server-signed onboarding token minted by the parent marketplace. The parent is derived from this token -- it cannot be supplied directly. Not required when the request is authenticated with the marketplace's API key; the parent is then derived from the key. */
-  onboardingToken?: string | Redacted.Redacted<string> | undefined;
+  onboardingToken?: Redacted.Redacted<string> | undefined;
   /** MerchantId of the individual seller */
   sellerId: string;
   /** (optional): The URL to which the seller will be redirected after successfully completing verification via verificationLink. This applies when the API responds with a 451 status code, instructing the caller to direct the seller to verificationLink first. Defaults to the marketplace's Coinflow seller login page. Web (http/https) URLs must point at an origin you have registered with Coinflow -- a whitelisted embedding URL or your account's website. Native app deep links (for example `myapp://verified`) are also accepted. */
@@ -204,23 +217,11 @@ export interface GetSellerRegisterLinkRequest {
   /** Optional url for post registration navigation */
   redirectUrl?: string | undefined;
 }
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
 export interface GetVerifyTransactionRequest {
   /** - The submerchant onboarding token minted by the parent marketplace. The parent merchant is taken from this token. Required. */
-  onboardingToken?: string | Redacted.Redacted<string> | undefined;
-  /** The web3 wallet of the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authWallet: string;
-  /** The blockchain associated with the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
-  authBlockchain: Blockchain | (string & {});
+  onboardingToken?: Redacted.Redacted<string> | undefined;
+  /** The session key generated for the end user - see https://docs.coinflow.cash/api-reference/api-reference/authentication/get-session-key */
+  authSessionKey: Redacted.Redacted<string>;
 }
 export type GetVerifyTransactionResponse = string;
 export interface RemoveUsdcWithdrawRecipientRequest {
@@ -247,9 +248,9 @@ export interface Verification {
   vendor: VerificationVendor;
   name?: string | undefined;
   attested?: boolean | undefined;
-  shareToken?: string | Redacted.Redacted<string> | undefined;
+  shareToken?: Redacted.Redacted<string> | undefined;
   shareTokenStatus?: string | undefined;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
   rejectionReasons?: VerificationRejectionReasonsList | undefined;
 }
 export interface AdditionalVerification {
@@ -257,7 +258,7 @@ export interface AdditionalVerification {
   link: string;
   reference: string;
   vendor: VerificationVendor;
-  sessionToken?: string | Redacted.Redacted<string> | undefined;
+  sessionToken?: Redacted.Redacted<string> | undefined;
 }
 /** Additional links which can be hosted in an iframe or redirect the user to complete verification. */
 export type VerificationRequiredResponseAdditionalVerificationLinksList =
@@ -455,8 +456,10 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           onboardingToken: S.optional(S.String.pipe(T.Query(), T.SensitiveValue({}))),
-          authWallet: S.String.pipe(T.Header("x-coinflow-auth-wallet")),
-          authBlockchain: S.String.pipe(T.Header("x-coinflow-auth-blockchain")),
+          authSessionKey: S.String.pipe(
+            T.Header("x-coinflow-auth-session-key"),
+            T.SensitiveValue({}),
+          ),
         }).pipe(T.Http({ method: "GET", uri: "/seller/verifyTransaction", code: 200 })),
       ).annotate({ identifier: "GetVerifyTransactionRequest" });
     case 1:

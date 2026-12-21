@@ -1,0 +1,518 @@
+{
+  "description": "Errors shared by the k2 operations, declared once here; each operation lists the ones it returns in its own `errors` array (#421).",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2AppendOutcomeUnknown",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "server",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10212
+            }
+          ],
+          "smithy.api#documentation": "10212 (HTTP 503): K2 could not append the batch and it MAY have been stored. K2 does not deduplicate, so retrying can store it twice; never retried automatically."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2BatchPending",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "smithy.api#retryable": {},
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10217
+            }
+          ],
+          "smithy.api#documentation": "10217: K2 is still reading a batch for this worker_id from an earlier request. Retry to receive it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2InvalidRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10204
+            }
+          ],
+          "smithy.api#documentation": "10204: the request is invalid (malformed JSON or base64, a field out of range, both inputs disabled, an empty batch)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2LeaseLost",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 409,
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10218
+            }
+          ],
+          "smithy.api#documentation": "10218: the lease is no longer held by this worker (expired, released, acknowledged, or redelivered). Do not retry; consume a new batch."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2LeasesExhausted",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 429,
+          "smithy.api#retryable": {
+            "throttling": true
+          },
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10216
+            }
+          ],
+          "smithy.api#documentation": "10216: every one of the subscription's 128 leases is held. Retry after a lease is acknowledged, released, or expires."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2NameAlreadyExists",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 422,
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10201
+            }
+          ],
+          "smithy.api#documentation": "10201: a stream with this name exists, or a subscription with this name exists with different settings."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2ReadFailed",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "server",
+          "smithy.api#httpError": 503,
+          "smithy.api#retryable": {},
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10214
+            }
+          ],
+          "smithy.api#documentation": "10214: K2 could not read records from storage. Retry the request."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2RecordTooLarge",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 413,
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10207
+            }
+          ],
+          "smithy.api#documentation": "10207: a record exceeds 1 MB (content and headers combined)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2RequestTooLarge",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 413,
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10206
+            }
+          ],
+          "smithy.api#documentation": "10206: the produce request exceeds 5 MB, before or after decompression."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2StreamNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10200
+            }
+          ],
+          "smithy.api#documentation": "10200: the stream does not exist (or, on produce, the input is not enabled)."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2SubscriptionLimitExceeded",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 422,
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10219
+            }
+          ],
+          "smithy.api#documentation": "10219: the stream already has the maximum of 100 subscriptions."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2SubscriptionNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10215
+            }
+          ],
+          "smithy.api#documentation": "10215: the subscription does not exist."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#K2Unavailable",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "server",
+          "smithy.api#httpError": 503,
+          "smithy.api#retryable": {},
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 10211
+            }
+          ],
+          "smithy.api#documentation": "10211: K2 is temporarily unavailable. On produce the batch was NOT stored; retry it."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#AckDataConsumeBatch/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2SubscriptionNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#ConsumeDataRecords/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2SubscriptionNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2InvalidRequest"
+        },
+        {
+          "target": "com.cloudflare.k2#K2Unavailable"
+        },
+        {
+          "target": "com.cloudflare.k2#K2ReadFailed"
+        },
+        {
+          "target": "com.cloudflare.k2#K2LeasesExhausted"
+        },
+        {
+          "target": "com.cloudflare.k2#K2BatchPending"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#CreateStream/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2NameAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.k2#K2InvalidRequest"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#CreateDataConsumeSubscription/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2NameAlreadyExists"
+        },
+        {
+          "target": "com.cloudflare.k2#K2InvalidRequest"
+        },
+        {
+          "target": "com.cloudflare.k2#K2SubscriptionLimitExceeded"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#DeleteDataConsumeSubscription/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2SubscriptionNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#ExtendDataConsumeBatch/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2SubscriptionNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2LeaseLost"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#GetStream/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#GetDataConsumeSubscription/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2SubscriptionNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#ListStreamSubscriptions/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#ListDataConsumeSubscriptions/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#NackDataConsumeBatch/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2SubscriptionNotFound"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#ProduceDataRecords/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2InvalidRequest"
+        },
+        {
+          "target": "com.cloudflare.k2#K2RequestTooLarge"
+        },
+        {
+          "target": "com.cloudflare.k2#K2RecordTooLarge"
+        },
+        {
+          "target": "com.cloudflare.k2#K2Unavailable"
+        },
+        {
+          "target": "com.cloudflare.k2#K2AppendOutcomeUnknown"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.k2#UpdateStream/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.k2#K2StreamNotFound"
+        },
+        {
+          "target": "com.cloudflare.k2#K2InvalidRequest"
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@
  * one team and every call acts on that team's apps. `SPROUTBOAT_API_KEY`
  * holds it; `SPROUTBOAT_BASE_URL` points at another Cloud.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -37,13 +38,27 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
 });
 
 /**
+ * The base URL of the operations that send no credentials (`getHealth`).
+ * Default {@link DEFAULT_BASE_URL}; `fromApiKey` and `CredentialsFromEnv` set
+ * it to their `baseUrl`.
+ */
+export const BaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>("SproutboatBaseUrl", {
+  defaultValue: () => Effect.succeed(DEFAULT_BASE_URL),
+});
+
+const withBaseUrl = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(BaseUrl, Effect.succeed(config.baseUrl)),
+  );
+
+/**
  * Reads `SPROUTBOAT_API_KEY` (required) and `SPROUTBOAT_BASE_URL` (optional).
  *
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.map(({ apiKey, baseUrl }) => ({
@@ -54,7 +69,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         () => new ConfigError({ message: "SPROUTBOAT_API_KEY environment variable is required" }),
       ),
     ),
-    (config) => Effect.succeed(config),
+    withBaseUrl,
   ),
 );
 
@@ -63,10 +78,7 @@ export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly baseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      baseUrl: (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, ""),
-    }),
-  );
+  withBaseUrl({
+    apiKey: config.apiKey,
+    baseUrl: (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, ""),
+  });

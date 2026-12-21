@@ -1,0 +1,105 @@
+{
+  "description": "POST /sprites/{name}/exec answers 200 with its own binary format. The spec types the body as `ExecOutput`: \"The command's stdout and stderr, multiplexed with its exit code\" (`format: binary`); each chunk starts with a stream byte, 1 stdout and 2 stderr, and the body ends with 3 and the exit code. No other Sprites operation answers in this format: readFile's `FileContents` is \"Raw file bytes\". The converter reads only JSON bodies, so the output converts to Unit. Model the body as a stream of typed chunks, one per frame (`{ type: \"stdout\", data }`, `{ type: \"stderr\", data }`, `{ type: \"exit\", exit_code }`), mark the operation server-streaming, and mark it `com.distilled.flyio#execFrames`, so scripts/generate.ts gives it SpritesExecProtocol and the exec frame framing.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecChunkType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "STDOUT": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "stdout" } },
+          "STDERR": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "stderr" } }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecExitType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "EXIT": { "target": "smithy.api#Unit", "traits": { "smithy.api#enumValue": "exit" } }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecOutputChunk",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.flyio.sprites#ExecChunkType",
+            "traits": { "smithy.api#required": {} }
+          },
+          "data": {
+            "target": "smithy.api#String",
+            "traits": { "smithy.api#required": {} }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecExitChunk",
+      "value": {
+        "type": "structure",
+        "members": {
+          "type": {
+            "target": "com.flyio.sprites#ExecExitType",
+            "traits": { "smithy.api#required": {} }
+          },
+          "exit_code": {
+            "target": "smithy.api#Integer",
+            "traits": { "smithy.api#required": {} }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecChunk",
+      "value": {
+        "type": "union",
+        "members": {
+          "output": { "target": "com.flyio.sprites#ExecOutputChunk" },
+          "exit": { "target": "com.flyio.sprites#ExecExitChunk" }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecChunkList",
+      "value": { "type": "list", "member": { "target": "com.flyio.sprites#ExecChunk" } }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecChunks",
+      "value": {
+        "type": "structure",
+        "members": {
+          "items": {
+            "target": "com.flyio.sprites#ExecChunkList",
+            "traits": { "smithy.api#required": {} }
+          }
+        },
+        "traits": { "smithy.api#output": {} }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecCommand/output",
+      "value": { "target": "com.flyio.sprites#ExecChunks" }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecCommand/traits/com.distilled.grpc#serverStreaming",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.sprites#ExecCommand/traits/com.distilled.flyio#execFrames",
+      "value": {}
+    }
+  ]
+}

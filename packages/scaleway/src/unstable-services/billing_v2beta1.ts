@@ -337,6 +337,8 @@ export interface InvoiceLine {
   organization_id?: string | undefined;
   /** Organization name of the consumer for this line. */
   organization_name?: string | undefined;
+  /** External identifier of the consumer for this line. */
+  external_identifier?: string | undefined;
   /** Project ID of the line. (UUID format) */
   project_id?: string | undefined;
   /** Project name of the line. */
@@ -392,9 +394,9 @@ export type ListInvoicesRequestOrderBy =
 export interface ListInvoicesRequest {
   /** Organization ID. If specified, only invoices from this Organization will be returned. (UUID format) */
   organization_id?: string | undefined;
-  /** Return only invoice with start date greater than billing_period_start. (RFC 3339 format) */
+  /** Return only invoice with start date greater than the first day of the month of billing_period_start. (RFC 3339 format) */
   billing_period_start_after?: string | undefined;
-  /** Return only invoice with start date less than billing_period_start. (RFC 3339 format) */
+  /** Return only invoice with start date less than the last day of the month of billing_period_start. (RFC 3339 format) */
   billing_period_start_before?: string | undefined;
   /** Invoice type. It can either be `periodic`, `purchase` or `credit_note`. */
   invoice_type?: InvoiceType | (string & {}) | undefined;
@@ -1138,6 +1140,7 @@ function __c15(j: number): any {
           invoice_id: S.optional(S.String),
           organization_id: S.optional(S.String),
           organization_name: S.optional(S.String),
+          external_identifier: S.optional(S.String),
           project_id: S.optional(S.String),
           project_name: S.optional(S.String),
           sku: S.optional(S.String),

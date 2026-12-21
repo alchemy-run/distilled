@@ -1,4 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
 /**
  * Fly.io credentials -- hand-written.
  *
@@ -17,6 +16,8 @@ import * as EffectConfig from "@distilled.cloud/core/config";
  * Create a Sprites token at sprites.dev/account or with `sprite login`,
  * and pass it as `SPRITES_TOKEN` or to {@link spritesCredentials}.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -61,6 +62,18 @@ export class Credentials
     "Fly-ioCredentials",
   ) {}
 
+/** Base URL of the operations that send no credentials; `credentials` and `CredentialsFromEnv` set it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "Fly-ioApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
+const layerOf = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(ApiBaseUrl, Effect.succeed(config.apiBaseUrl)),
+  );
+
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   apiKey: /*@__PURE__*/ EffectConfig.String("FLY_API_TOKEN").pipe(
     /*@__PURE__*/ EffectConfig.orElse(() => EffectConfig.String("FLY_IO_API_KEY")),
@@ -74,8 +87,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -89,7 +101,7 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
         apiBaseUrl: normalizeApiBaseUrl(apiBaseUrl || undefined),
       })),
     ),
-    (config) => Effect.succeed(config),
+    layerOf,
   ),
 );
 
@@ -98,13 +110,10 @@ export const credentials = (config: {
   readonly apiKey: Redacted.Redacted<string>;
   readonly apiBaseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: normalizeApiBaseUrl(config.apiBaseUrl),
-    }),
-  );
+  layerOf({
+    apiKey: config.apiKey,
+    apiBaseUrl: normalizeApiBaseUrl(config.apiBaseUrl),
+  });
 
 export interface SpritesConfig {
   /** Sprites token (`org-slug/org-id/token-id/secret`), sent as `Authorization: Bearer`. */

@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * VercelProtocol -- the shared bearer-REST protocol instantiated for Vercel.
  *
@@ -17,10 +11,19 @@ import {
  * header, so each generated operation carries the version it was generated
  * from; a retired version answers 410 (see `Gone` in errors.ts).
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { UnknownVercelError, VercelParseError, type VercelServiceError } from "./errors.ts";
 
 /**
@@ -30,10 +33,15 @@ import { UnknownVercelError, VercelParseError, type VercelServiceError } from ".
  * `API.OperationMethod<I, O, VercelOpError, VercelOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
-export type VercelOpError = VercelServiceError | ErrorOf<typeof VercelProtocol>;
+export type VercelOpError =
+  | VercelServiceError
+  | ErrorOf<typeof VercelProtocol | typeof VercelPublicProtocol>;
 
 /** Context (requirements) shared by every generated Vercel operation. */
 export type VercelOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type VercelPublicOpContext = HttpClient.HttpClient;
 
 /**
  * Vercel error bodies nest under `error`: `{ error: { code, message } }`.
@@ -51,6 +59,12 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   };
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownVercelError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new VercelParseError({ body, cause }),
+};
+
 // A failed status becomes the class the service declares for it
 // (`VercelServiceErrors`: core's status classes, and the two statuses Vercel
 // uses that core has no class for: 402, billing, and 410, a retired path
@@ -64,7 +78,12 @@ export const VercelProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.token)}`,
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownVercelError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new VercelParseError({ body, cause }),
+  ...failures,
+});
+
+export const VercelPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

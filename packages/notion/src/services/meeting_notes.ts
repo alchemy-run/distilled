@@ -348,7 +348,7 @@ export interface RichTextItemResponseEquation {
 }
 export interface RichTextItemResponse {
   /** The plain text content of the rich text object, without any styling. */
-  plain_text: string | Redacted.Redacted<string>;
+  plain_text: Redacted.Redacted<string>;
   /** A URL that the rich text object links to or mentions. */
   href: string | null;
   /** All rich text objects contain an annotations object that sets the styling for the rich text. */
@@ -363,9 +363,9 @@ export interface RichTextItemResponse {
   equation?: RichTextItemResponseEquation | undefined;
 }
 /** Title of the meeting note as rich text. */
-export type CreateMeetingNoteResponseBodyCase1MeetingNotesTitleList = Array<RichTextItemResponse>;
+export type MeetingNoteResultResponseMeetingNotesTitleList = Array<RichTextItemResponse>;
 /** Current processing status of the meeting note transcription. */
-export type CreateMeetingNoteResponseBodyCase1MeetingNotesStatus =
+export type MeetingNoteResultResponseMeetingNotesStatus =
   | "transcription_not_started"
   | "transcription_paused"
   | "transcription_in_progress"
@@ -373,7 +373,7 @@ export type CreateMeetingNoteResponseBodyCase1MeetingNotesStatus =
   | "summary_in_progress"
   | "notes_ready";
 /** Block IDs for each tab (summary, notes, transcript). */
-export interface CreateMeetingNoteResponseBodyCase1MeetingNotesChildren {
+export interface MeetingNoteResultResponseMeetingNotesChildren {
   /** Block ID of the AI summary tab. */
   summary_block_id?: string | undefined;
   /** Block ID of the meeting notes tab. */
@@ -382,10 +382,9 @@ export interface CreateMeetingNoteResponseBodyCase1MeetingNotesChildren {
   transcript_block_id?: string | undefined;
 }
 /** List of attendee user IDs. */
-export type CreateMeetingNoteResponseBodyCase1MeetingNotesCalendarEventAttendeesList =
-  Array<string>;
+export type MeetingNoteResultResponseMeetingNotesCalendarEventAttendeesList = Array<string>;
 /** Calendar event metadata associated with this meeting note. */
-export interface CreateMeetingNoteResponseBodyCase1MeetingNotesCalendarEvent {
+export interface MeetingNoteResultResponseMeetingNotesCalendarEvent {
   /** ISO-8601 start time of the calendar event. */
   start_time: string;
   /** ISO-8601 end time of the calendar event. */
@@ -393,31 +392,31 @@ export interface CreateMeetingNoteResponseBodyCase1MeetingNotesCalendarEvent {
   /** ID of the calendar event, as returned by the calendar tools. */
   event_id?: string | undefined;
   /** List of attendee user IDs. */
-  attendees?: CreateMeetingNoteResponseBodyCase1MeetingNotesCalendarEventAttendeesList | undefined;
+  attendees?: MeetingNoteResultResponseMeetingNotesCalendarEventAttendeesList | undefined;
 }
 /** Start and end times of the actual recording. */
-export interface CreateMeetingNoteResponseBodyCase1MeetingNotesRecording {
+export interface MeetingNoteResultResponseMeetingNotesRecording {
   /** ISO-8601 timestamp when the recording started. */
   start_time?: string | undefined;
   /** ISO-8601 timestamp when the recording ended. */
   end_time?: string | undefined;
 }
 /** Meeting note content fields. */
-export interface CreateMeetingNoteResponseBodyCase1MeetingNotes {
+export interface MeetingNoteResultResponseMeetingNotes {
   /** Whether this is a full-page meeting note. */
   is_full_page: boolean;
   /** Title of the meeting note as rich text. */
-  title?: CreateMeetingNoteResponseBodyCase1MeetingNotesTitleList | undefined;
+  title?: MeetingNoteResultResponseMeetingNotesTitleList | undefined;
   /** Current processing status of the meeting note transcription. */
-  status?: CreateMeetingNoteResponseBodyCase1MeetingNotesStatus | undefined;
+  status?: MeetingNoteResultResponseMeetingNotesStatus | undefined;
   /** Block IDs for each tab (summary, notes, transcript). */
-  children?: CreateMeetingNoteResponseBodyCase1MeetingNotesChildren | undefined;
+  children?: MeetingNoteResultResponseMeetingNotesChildren | undefined;
   /** Calendar event metadata associated with this meeting note. */
-  calendar_event?: CreateMeetingNoteResponseBodyCase1MeetingNotesCalendarEvent | undefined;
+  calendar_event?: MeetingNoteResultResponseMeetingNotesCalendarEvent | undefined;
   /** Start and end times of the actual recording. */
-  recording?: CreateMeetingNoteResponseBodyCase1MeetingNotesRecording | undefined;
+  recording?: MeetingNoteResultResponseMeetingNotesRecording | undefined;
 }
-export interface CreateMeetingNoteResponseBodyCase1 {
+export interface MeetingNoteResultResponse {
   /** Always "block". */
   object: string;
   /** The ID of the meeting note block. */
@@ -425,7 +424,7 @@ export interface CreateMeetingNoteResponseBodyCase1 {
   /** Always "meeting_notes". */
   type: string;
   /** Meeting note content fields. */
-  meeting_notes: CreateMeetingNoteResponseBodyCase1MeetingNotes;
+  meeting_notes: MeetingNoteResultResponseMeetingNotes;
   /** ISO-8601 timestamp when this meeting note was created. */
   created_time: string;
   /** ISO-8601 timestamp when this meeting note was last edited. */
@@ -441,7 +440,7 @@ export interface CreateMeetingNoteResponseBodyCase1 {
 }
 export type CreateMeetingNoteResponseBody =
   | CreateMeetingNoteResponseBodyCase0
-  | CreateMeetingNoteResponseBodyCase1;
+  | MeetingNoteResultResponse;
 export type CreateMeetingNoteResponse = CreateMeetingNoteResponseBody;
 export interface CreateMeetingNotePageRequestParentCase0 {
   /** Always `page_id` */
@@ -487,82 +486,11 @@ export interface CreateMeetingNotePageRequest {
   /** The Markdown syntax to use. `v2` is [Notion-flavored Markdown](/guides/data-apis/notion-flavored-markdown) and is recommended. `v1` is enhanced markdown. It's deprecated. It's the default on `2026-03-11` and older. On `2026-12-01`, `v2` is the default and `v1` returns a `400` `validation_error`. */
   markdown_version?: CreateMeetingNotePageRequestMarkdownVersion | (string & {}) | undefined;
 }
-/** Title of the meeting note as rich text. */
-export type CreateMeetingNotePageResponseMeetingNoteMeetingNotesTitleList =
-  Array<RichTextItemResponse>;
-/** Current processing status of the meeting note transcription. */
-export type CreateMeetingNotePageResponseMeetingNoteMeetingNotesStatus =
-  | "transcription_not_started"
-  | "transcription_paused"
-  | "transcription_in_progress"
-  | "transcription_failed"
-  | "summary_in_progress"
-  | "notes_ready";
-/** Block IDs for each tab (summary, notes, transcript). */
-export type CreateMeetingNotePageResponseMeetingNoteMeetingNotesChildren =
-  CreateMeetingNoteResponseBodyCase1MeetingNotesChildren;
-/** List of attendee user IDs. */
-export type CreateMeetingNotePageResponseMeetingNoteMeetingNotesCalendarEventAttendeesList =
-  Array<string>;
-/** Calendar event metadata associated with this meeting note. */
-export interface CreateMeetingNotePageResponseMeetingNoteMeetingNotesCalendarEvent {
-  /** ISO-8601 start time of the calendar event. */
-  start_time: string;
-  /** ISO-8601 end time of the calendar event. */
-  end_time: string;
-  /** ID of the calendar event, as returned by the calendar tools. */
-  event_id?: string | undefined;
-  /** List of attendee user IDs. */
-  attendees?:
-    | CreateMeetingNotePageResponseMeetingNoteMeetingNotesCalendarEventAttendeesList
-    | undefined;
-}
-/** Start and end times of the actual recording. */
-export type CreateMeetingNotePageResponseMeetingNoteMeetingNotesRecording =
-  CreateMeetingNoteResponseBodyCase1MeetingNotesRecording;
-/** Meeting note content fields. */
-export interface CreateMeetingNotePageResponseMeetingNoteMeetingNotes {
-  /** Whether this is a full-page meeting note. */
-  is_full_page: boolean;
-  /** Title of the meeting note as rich text. */
-  title?: CreateMeetingNotePageResponseMeetingNoteMeetingNotesTitleList | undefined;
-  /** Current processing status of the meeting note transcription. */
-  status?: CreateMeetingNotePageResponseMeetingNoteMeetingNotesStatus | undefined;
-  /** Block IDs for each tab (summary, notes, transcript). */
-  children?: CreateMeetingNoteResponseBodyCase1MeetingNotesChildren | undefined;
-  /** Calendar event metadata associated with this meeting note. */
-  calendar_event?: CreateMeetingNotePageResponseMeetingNoteMeetingNotesCalendarEvent | undefined;
-  /** Start and end times of the actual recording. */
-  recording?: CreateMeetingNoteResponseBodyCase1MeetingNotesRecording | undefined;
-}
-/** The full-page meeting note, as a meeting_notes block. */
-export interface CreateMeetingNotePageResponseMeetingNote {
-  /** Always "block". */
-  object: string;
-  /** The ID of the meeting note block. */
-  id: string;
-  /** Always "meeting_notes". */
-  type: string;
-  /** Meeting note content fields. */
-  meeting_notes: CreateMeetingNotePageResponseMeetingNoteMeetingNotes;
-  /** ISO-8601 timestamp when this meeting note was created. */
-  created_time: string;
-  /** ISO-8601 timestamp when this meeting note was last edited. */
-  last_edited_time: string;
-  /** User who created this meeting note. */
-  created_by: PartialUserObjectResponse;
-  /** User who last edited this meeting note. */
-  last_edited_by: PartialUserObjectResponse;
-  /** Whether this block has child blocks. */
-  has_children: boolean;
-  /** Whether this meeting note is in the trash. */
-  in_trash: boolean;
-}
 export interface CreateMeetingNotePageResponse {
   /** Always "meeting_note_page_result". */
   object: string;
   /** The full-page meeting note, as a meeting_notes block. */
-  meeting_note: CreateMeetingNotePageResponseMeetingNote;
+  meeting_note: MeetingNoteResultResponse;
   /** Whether the meeting note was created, rather than an existing meeting note for the event returned. */
   created: boolean;
 }
@@ -836,77 +764,8 @@ export interface QueryMeetingNotesRequest {
   /** Maximum number of results to return. Defaults to 50. */
   limit?: number | undefined;
 }
-/** Title of the meeting note as rich text. */
-export type QueryMeetingNotesResponseResultsItemMeetingNotesTitleList = Array<RichTextItemResponse>;
-/** Current processing status of the meeting note transcription. */
-export type QueryMeetingNotesResponseResultsItemMeetingNotesStatus =
-  | "transcription_not_started"
-  | "transcription_paused"
-  | "transcription_in_progress"
-  | "transcription_failed"
-  | "summary_in_progress"
-  | "notes_ready";
-/** Block IDs for each tab (summary, notes, transcript). */
-export type QueryMeetingNotesResponseResultsItemMeetingNotesChildren =
-  CreateMeetingNoteResponseBodyCase1MeetingNotesChildren;
-/** List of attendee user IDs. */
-export type QueryMeetingNotesResponseResultsItemMeetingNotesCalendarEventAttendeesList =
-  Array<string>;
-/** Calendar event metadata associated with this meeting note. */
-export interface QueryMeetingNotesResponseResultsItemMeetingNotesCalendarEvent {
-  /** ISO-8601 start time of the calendar event. */
-  start_time: string;
-  /** ISO-8601 end time of the calendar event. */
-  end_time: string;
-  /** ID of the calendar event, as returned by the calendar tools. */
-  event_id?: string | undefined;
-  /** List of attendee user IDs. */
-  attendees?:
-    | QueryMeetingNotesResponseResultsItemMeetingNotesCalendarEventAttendeesList
-    | undefined;
-}
-/** Start and end times of the actual recording. */
-export type QueryMeetingNotesResponseResultsItemMeetingNotesRecording =
-  CreateMeetingNoteResponseBodyCase1MeetingNotesRecording;
-/** Meeting note content fields. */
-export interface QueryMeetingNotesResponseResultsItemMeetingNotes {
-  /** Whether this is a full-page meeting note. */
-  is_full_page: boolean;
-  /** Title of the meeting note as rich text. */
-  title?: QueryMeetingNotesResponseResultsItemMeetingNotesTitleList | undefined;
-  /** Current processing status of the meeting note transcription. */
-  status?: QueryMeetingNotesResponseResultsItemMeetingNotesStatus | undefined;
-  /** Block IDs for each tab (summary, notes, transcript). */
-  children?: CreateMeetingNoteResponseBodyCase1MeetingNotesChildren | undefined;
-  /** Calendar event metadata associated with this meeting note. */
-  calendar_event?: QueryMeetingNotesResponseResultsItemMeetingNotesCalendarEvent | undefined;
-  /** Start and end times of the actual recording. */
-  recording?: CreateMeetingNoteResponseBodyCase1MeetingNotesRecording | undefined;
-}
-export interface QueryMeetingNotesResponseResultsItem {
-  /** Always "block". */
-  object: string;
-  /** The ID of the meeting note block. */
-  id: string;
-  /** Always "meeting_notes". */
-  type: string;
-  /** Meeting note content fields. */
-  meeting_notes: QueryMeetingNotesResponseResultsItemMeetingNotes;
-  /** ISO-8601 timestamp when this meeting note was created. */
-  created_time: string;
-  /** ISO-8601 timestamp when this meeting note was last edited. */
-  last_edited_time: string;
-  /** User who created this meeting note. */
-  created_by: PartialUserObjectResponse;
-  /** User who last edited this meeting note. */
-  last_edited_by: PartialUserObjectResponse;
-  /** Whether this block has child blocks. */
-  has_children: boolean;
-  /** Whether this meeting note is in the trash. */
-  in_trash: boolean;
-}
 /** Meeting note block objects. */
-export type QueryMeetingNotesResponseResultsList = Array<QueryMeetingNotesResponseResultsItem>;
+export type QueryMeetingNotesResponseResultsList = Array<MeetingNoteResultResponse>;
 export interface QueryMeetingNotesResponse {
   /** Meeting note block objects. */
   results: QueryMeetingNotesResponseResultsList;
@@ -925,84 +784,13 @@ export interface UpdateMeetingNotePageRequest {
   /** Link even when other meeting notes are linked to the same event. Defaults to false, which returns a 409 listing them instead. */
   allow_other_meeting_notes?: boolean | undefined;
 }
-/** Title of the meeting note as rich text. */
-export type UpdateMeetingNotePageResponseMeetingNoteMeetingNotesTitleList =
-  Array<RichTextItemResponse>;
-/** Current processing status of the meeting note transcription. */
-export type UpdateMeetingNotePageResponseMeetingNoteMeetingNotesStatus =
-  | "transcription_not_started"
-  | "transcription_paused"
-  | "transcription_in_progress"
-  | "transcription_failed"
-  | "summary_in_progress"
-  | "notes_ready";
-/** Block IDs for each tab (summary, notes, transcript). */
-export type UpdateMeetingNotePageResponseMeetingNoteMeetingNotesChildren =
-  CreateMeetingNoteResponseBodyCase1MeetingNotesChildren;
-/** List of attendee user IDs. */
-export type UpdateMeetingNotePageResponseMeetingNoteMeetingNotesCalendarEventAttendeesList =
-  Array<string>;
-/** Calendar event metadata associated with this meeting note. */
-export interface UpdateMeetingNotePageResponseMeetingNoteMeetingNotesCalendarEvent {
-  /** ISO-8601 start time of the calendar event. */
-  start_time: string;
-  /** ISO-8601 end time of the calendar event. */
-  end_time: string;
-  /** ID of the calendar event, as returned by the calendar tools. */
-  event_id?: string | undefined;
-  /** List of attendee user IDs. */
-  attendees?:
-    | UpdateMeetingNotePageResponseMeetingNoteMeetingNotesCalendarEventAttendeesList
-    | undefined;
-}
-/** Start and end times of the actual recording. */
-export type UpdateMeetingNotePageResponseMeetingNoteMeetingNotesRecording =
-  CreateMeetingNoteResponseBodyCase1MeetingNotesRecording;
-/** Meeting note content fields. */
-export interface UpdateMeetingNotePageResponseMeetingNoteMeetingNotes {
-  /** Whether this is a full-page meeting note. */
-  is_full_page: boolean;
-  /** Title of the meeting note as rich text. */
-  title?: UpdateMeetingNotePageResponseMeetingNoteMeetingNotesTitleList | undefined;
-  /** Current processing status of the meeting note transcription. */
-  status?: UpdateMeetingNotePageResponseMeetingNoteMeetingNotesStatus | undefined;
-  /** Block IDs for each tab (summary, notes, transcript). */
-  children?: CreateMeetingNoteResponseBodyCase1MeetingNotesChildren | undefined;
-  /** Calendar event metadata associated with this meeting note. */
-  calendar_event?: UpdateMeetingNotePageResponseMeetingNoteMeetingNotesCalendarEvent | undefined;
-  /** Start and end times of the actual recording. */
-  recording?: CreateMeetingNoteResponseBodyCase1MeetingNotesRecording | undefined;
-}
-/** The full-page meeting note, as a meeting_notes block. */
-export interface UpdateMeetingNotePageResponseMeetingNote {
-  /** Always "block". */
-  object: string;
-  /** The ID of the meeting note block. */
-  id: string;
-  /** Always "meeting_notes". */
-  type: string;
-  /** Meeting note content fields. */
-  meeting_notes: UpdateMeetingNotePageResponseMeetingNoteMeetingNotes;
-  /** ISO-8601 timestamp when this meeting note was created. */
-  created_time: string;
-  /** ISO-8601 timestamp when this meeting note was last edited. */
-  last_edited_time: string;
-  /** User who created this meeting note. */
-  created_by: PartialUserObjectResponse;
-  /** User who last edited this meeting note. */
-  last_edited_by: PartialUserObjectResponse;
-  /** Whether this block has child blocks. */
-  has_children: boolean;
-  /** Whether this meeting note is in the trash. */
-  in_trash: boolean;
-}
 /** IDs of other meeting notes you can read that are linked to the same event. For a meeting note inside a page, this is the page's ID. Only the first 50 meeting notes found are checked. */
 export type UpdateMeetingNotePageResponseOtherMeetingNoteIdsList = Array<string>;
 export interface UpdateMeetingNotePageResponse {
   /** Always "meeting_note_page_result". */
   object: string;
   /** The full-page meeting note, as a meeting_notes block. */
-  meeting_note: UpdateMeetingNotePageResponseMeetingNote;
+  meeting_note: MeetingNoteResultResponse;
   /** IDs of other meeting notes you can read that are linked to the same event. For a meeting note inside a page, this is the page's ID. Only the first 50 meeting notes found are checked. */
   other_meeting_note_ids: UpdateMeetingNotePageResponseOtherMeetingNoteIdsList;
 }
@@ -1200,7 +988,7 @@ function __c2(j: number): any {
           notes_block_id: S.optional(S.String),
           transcript_block_id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateMeetingNoteResponseBodyCase1MeetingNotesChildren" });
+      ).annotate({ identifier: "MeetingNoteResultResponseMeetingNotesChildren" });
     case 8:
       return S.Array(S.String);
     case 9:
@@ -1211,14 +999,14 @@ function __c2(j: number): any {
           event_id: S.optional(S.String),
           attendees: S.optional(__S(40, __c2, 8)),
         }),
-      ).annotate({ identifier: "CreateMeetingNoteResponseBodyCase1MeetingNotesCalendarEvent" });
+      ).annotate({ identifier: "MeetingNoteResultResponseMeetingNotesCalendarEvent" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           start_time: S.optional(S.String),
           end_time: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CreateMeetingNoteResponseBodyCase1MeetingNotesRecording" });
+      ).annotate({ identifier: "MeetingNoteResultResponseMeetingNotesRecording" });
     case 11:
       return S.suspend(() =>
         S.Struct({
@@ -1229,7 +1017,7 @@ function __c2(j: number): any {
           calendar_event: S.optional(__S(41, __c2, 9)),
           recording: S.optional(__S(42, __c2, 10)),
         }),
-      ).annotate({ identifier: "CreateMeetingNoteResponseBodyCase1MeetingNotes" });
+      ).annotate({ identifier: "MeetingNoteResultResponseMeetingNotes" });
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -1244,7 +1032,7 @@ function __c2(j: number): any {
           has_children: S.Boolean,
           in_trash: S.Boolean,
         }),
-      ).annotate({ identifier: "CreateMeetingNoteResponseBodyCase1" });
+      ).annotate({ identifier: "MeetingNoteResultResponse" });
   }
 }
 function __c3(j: number): any {

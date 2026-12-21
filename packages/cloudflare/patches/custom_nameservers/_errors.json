@@ -1,5 +1,5 @@
 {
-  "description": "Errors shared by the custom_nameservers operations. Declared once here rather than repeated in every operation's patch file (#421); each operation still lists the ones it returns in its own `errors` array.",
+  "description": "Errors shared by the custom_nameservers operations, declared once here; each operation lists the ones it returns in its own `errors` array (#421).",
   "patches": [
     {
       "op": "add",
@@ -93,6 +93,32 @@
           "com.cloudflare.protocols#errorMatchers": [
             {
               "status": 403
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.custom_nameservers#InvalidZoneIdentifier",
+      "value": {
+        "type": "structure",
+        "members": {
+          "code": {
+            "target": "smithy.api#Integer"
+          },
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "com.cloudflare.protocols#errorMatchers": [
+            {
+              "code": 9109,
+              "message": {
+                "includes": "Invalid zone identifier"
+              }
             }
           ]
         }

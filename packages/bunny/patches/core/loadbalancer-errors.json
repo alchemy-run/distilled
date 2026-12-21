@@ -1,0 +1,301 @@
+{
+  "description": "Typed errors for load balancers, their origin groups and origins. The spec declares only bare 400 and 404 on these calls, so a missing load balancer, a missing group and a missing origin were all `NotFound`, and a taken name was `BadRequest`. Observed live (2026-12-19) against load balancers 1428-1430 created and deleted for the probe; every body is `{ErrorKey, Field, Message}`. 404 `loadbalancer.not_found` \"The requested Load Balancer was not found\": `GET`, `POST` and `DELETE /loadbalancer/1`, `GET /loadbalancer/1/usage`, and every origin group and origin call under `/loadbalancer/1/...` (add, update, delete), which check the load balancer first. 404 `origingroup.not_found` \"Origin group not found\": `POST` and `DELETE /loadbalancer/1428/origingroup/999999999`, and `POST /loadbalancer/1428/origingroup/999999999/origin`. 404 `origin.not_found` \"Origin not found\": `POST` and `DELETE /loadbalancer/1428/origingroup/1608/origin/999999999`; the same answer for an existing origin addressed through a missing group or through another group of the load balancer (`/origingroup/999999999/origin/2508`, `/origingroup/1610/origin/2508`), so update and delete origin never return `origingroup.not_found`. 400 `loadbalancer.duplicate_name` \"Load balancer profile with the same name already exists\": `POST /loadbalancer` with an existing name, and `POST /loadbalancer/1430` renaming to the name of 1429. 400 `origingroup.duplicate_name` \"An origin group with the same name already exists within this load balancer\": adding a second group `g1`, and renaming group 1610 to `g1`. 400 `origin.duplicate_name` \"An origin with the same name already exists within this load balancer\": adding a second origin `o1` (the name is unique across the load balancer, not the group). The generic `NotFound` and `BadRequest` stay as fallbacks: `origin.url_required` and `origin.storage_zone_not_found` are plain 400s.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "No load balancer with this ID exists on the account.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "loadbalancer.not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerProfileEndpointGetLoadBalancer/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerProfileEndpointUpdateLoadBalancerProfile/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerProfileEndpointDeleteLoadBalancerProfile/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginGroupEndpointAddOriginGroup/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginGroupEndpointUpdateOriginGroup/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginGroupEndpointDeleteOriginGroup/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginEndpointAddOrigin/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginEndpointUpdateOrigin/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginEndpointDeleteOrigin/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerUsageEndpointGetLoadBalancerUsage/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginGroupNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The load balancer has no origin group with this ID.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "origingroup.not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginGroupEndpointUpdateOriginGroup/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerOriginGroupNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginGroupEndpointDeleteOriginGroup/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerOriginGroupNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginEndpointAddOrigin/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerOriginGroupNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginNotFound",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "The origin group has no origin with this ID.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 404,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 404,
+              "body": {
+                "/ErrorKey": "origin.not_found"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["NotFoundError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginEndpointUpdateOrigin/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerOriginNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginEndpointDeleteOrigin/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerOriginNotFound"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Another load balancer on the account has this name.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "loadbalancer.duplicate_name"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerProfileEndpointCreateLoadBalancerProfile/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNameTaken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerProfileEndpointUpdateLoadBalancerProfile/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerNameTaken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginGroupNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Another origin group of the load balancer has this name.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "origingroup.duplicate_name"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginGroupEndpointAddOriginGroup/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerOriginGroupNameTaken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginGroupEndpointUpdateOriginGroup/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerOriginGroupNameTaken"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginNameTaken",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#documentation": "Another origin of the load balancer, in any of its groups, has this name.",
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 400,
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 400,
+              "body": {
+                "/ErrorKey": "origin.duplicate_name"
+              }
+            }
+          ],
+          "distilled.errors#categories": ["AlreadyExistsError"]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/net.bunny.core#LoadBalancerOriginEndpointAddOrigin/errors/-",
+      "value": {
+        "target": "net.bunny.core#LoadBalancerOriginNameTaken"
+      }
+    }
+  ]
+}

@@ -1,6 +1,3 @@
-import { toBase64 } from "@distilled.cloud/core/base64";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * Zendesk credentials -- hand-written.
  *
@@ -19,6 +16,11 @@ import { originFromConfig } from "@distilled.cloud/core/protocol-http";
  *
  * @see https://developer.zendesk.com/api-reference/introduction/security-and-auth/
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -123,12 +125,12 @@ export const fromAccessToken = (config: {
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ layer(
   /*@__PURE__*/ Effect.gen(function* () {
-    const subdomain = process.env.ZENDESK_SUBDOMAIN;
-    const apiBaseUrl = process.env.ZENDESK_API_BASE_URL;
-    const email = process.env.ZENDESK_EMAIL;
-    const apiTokenEnv = process.env.ZENDESK_API_TOKEN;
+    const subdomain = yield* EffectConfig.get("ZENDESK_SUBDOMAIN");
+    const apiBaseUrl = yield* EffectConfig.get("ZENDESK_API_BASE_URL");
+    const email = yield* EffectConfig.get("ZENDESK_EMAIL");
+    const apiTokenEnv = yield* EffectConfig.get("ZENDESK_API_TOKEN");
     const apiToken = apiTokenEnv ? Redacted.make(apiTokenEnv) : undefined;
-    const accessTokenEnv = process.env.ZENDESK_ACCESS_TOKEN;
+    const accessTokenEnv = yield* EffectConfig.get("ZENDESK_ACCESS_TOKEN");
     const accessToken = accessTokenEnv ? Redacted.make(accessTokenEnv) : undefined;
 
     if (!subdomain && !apiBaseUrl) {

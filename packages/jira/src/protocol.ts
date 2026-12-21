@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * JiraProtocol -- the shared REST protocol instantiated for the Jira Cloud
  * platform REST API v3.
@@ -17,10 +11,17 @@ import {
  *             bodies map to the operation's typed error classes, then the
  *             shared HTTP-status classes, then {@link UnknownJiraError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { AuthServer, Credentials } from "./credentials.ts";
 import { JiraParseError, UnknownJiraError, type JiraServiceError } from "./errors.ts";
 
 /**
@@ -33,10 +34,15 @@ import { JiraParseError, UnknownJiraError, type JiraServiceError } from "./error
  * `API.OperationMethod<I, O, JiraOpError, JiraOpContext>` explicitly so the
  * compiler never infers these back out of the schema generics.
  */
-export type JiraOpError = JiraServiceError | ErrorOf<typeof JiraProtocol>;
+export type JiraOpError =
+  | JiraServiceError
+  | ErrorOf<typeof JiraProtocol | typeof JiraOAuthProtocol>;
 
 /** Context (requirements) shared by every generated Jira operation. */
 export type JiraOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that take no credentials (`JiraOAuthProtocol`). */
+export type JiraOAuthOpContext = HttpClient.HttpClient;
 
 const str = (value: unknown): string | undefined =>
   typeof value === "string" && value !== "" ? value : undefined;
@@ -76,6 +82,29 @@ export const JiraProtocol = /*@__PURE__*/ restProtocol({
     Authorization: Redacted.value(creds.authorization),
   }),
   errorEnvelope,
+  unknownError: (info) => new UnknownJiraError(unknownErrorProps(info)),
+  parseError: ({ body, cause }) => new JiraParseError({ body, cause }),
+});
+
+/** Atlassian's OAuth 2.0 `{ error, error_description }`; `error` is the code (`invalid_grant`). */
+const oauthErrorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
+  if (body === null || typeof body !== "object") return undefined;
+  const rec = body as Record<string, unknown>;
+  const code = str(rec.error);
+  const message = str(rec.error_description) ?? code;
+  return message === undefined ? undefined : { ...(code === undefined ? {} : { code }), message };
+};
+
+/**
+ * The operations that take no credentials: Atlassian's OAuth 2.0 token
+ * endpoint on {@link AuthServer} (default `https://auth.atlassian.com`),
+ * which reads the app's client credentials from the body.
+ */
+export const JiraOAuthProtocol = /*@__PURE__*/ restProtocol({
+  credentials: AuthServer,
+  baseUrl: (server) => server.baseUrl,
+  headers: () => ({}),
+  errorEnvelope: oauthErrorEnvelope,
   unknownError: (info) => new UnknownJiraError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new JiraParseError({ body, cause }),
 });

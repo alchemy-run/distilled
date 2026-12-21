@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type ChangeLibsqlStatusRequestApplicationStatus = "idle" | "running" | "done" | "error";
@@ -87,7 +96,7 @@ export interface CreateLibsqlRequest {
   environmentId: string;
   description: string | null;
   databaseUser: string;
-  databasePassword: string | Redacted.Redacted<string>;
+  databasePassword: Redacted.Redacted<string>;
   sqldNode: CreateLibsqlRequestSqldNode | (string & {});
   sqldPrimaryUrl: string | null;
   enableNamespaces: boolean;
@@ -241,7 +250,7 @@ export interface UpdateLibsqlRequest {
   appName?: string | undefined;
   description?: string | null | undefined;
   databaseUser?: string | undefined;
-  databasePassword?: string | Redacted.Redacted<string> | undefined;
+  databasePassword?: Redacted.Redacted<string> | undefined;
   sqldNode?: UpdateLibsqlRequestSqldNode | (string & {}) | undefined;
   sqldPrimaryUrl?: string | null | undefined;
   enableNamespaces?: boolean | undefined;

@@ -64,7 +64,7 @@ export interface ActivateTransferResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type Flavor = "FLAVOR_UNSPECIFIED" | "SMALL" | "MEDIUM" | "LARGE" | "TINY";
+export type Flavor = "FLAVOR_UNSPECIFIED" | "SMALL" | "MEDIUM" | "LARGE" | "TINY" | (string & {});
 /** Parallel snapshot parameters */
 export interface ShardingUploadParams {
   /** Number of workers. */
@@ -76,7 +76,7 @@ export interface ShardingUploadParams {
 export interface YcRuntime {
   /** Number of workers in parallel replication. */
   jobCount?: string | undefined;
-  flavor?: Flavor | (string & {}) | undefined;
+  flavor?: Flavor | undefined;
   /** Parallel snapshot parameters */
   uploadShardParams?: ShardingUploadParams | undefined;
 }
@@ -87,7 +87,8 @@ export type TransferType =
   | "TRANSFER_TYPE_UNSPECIFIED"
   | "SNAPSHOT_AND_INCREMENT"
   | "SNAPSHOT_ONLY"
-  | "INCREMENT_ONLY";
+  | "INCREMENT_ONLY"
+  | (string & {});
 export type StringMap = { [key: string]: string | undefined };
 export type RegularSnapshotScheduleInterval =
   | "REGULAR_SNAPSHOT_SCHEDULE_INTERVAL_UNSPECIFIED"
@@ -99,7 +100,8 @@ export type RegularSnapshotScheduleInterval =
   | "REGULAR_SNAPSHOT_SCHEDULE_INTERVAL_6HOUR"
   | "REGULAR_SNAPSHOT_SCHEDULE_INTERVAL_8HOUR"
   | "REGULAR_SNAPSHOT_SCHEDULE_INTERVAL_12HOUR"
-  | "REGULAR_SNAPSHOT_SCHEDULE_INTERVAL_DAY";
+  | "REGULAR_SNAPSHOT_SCHEDULE_INTERVAL_DAY"
+  | (string & {});
 export interface IncrementalTable {
   tableNamespace?: string | undefined;
   tableName?: string | undefined;
@@ -114,7 +116,7 @@ export interface RegularSnapshotSettingsRetryConfig {
 /** Regular snapshot settings */
 export interface RegularSnapshotSettings {
   /** User predefined periods to schedule regular snapshots: REGULAR_SNAPSHOT_SCHEDULE_INTERVAL_15MIN, REGULAR_SNAPSHOT_SCHEDULE_INTERVAL_HOUR, etc. only one of schedule or cron_expression should be set */
-  schedule?: RegularSnapshotScheduleInterval | (string & {}) | undefined;
+  schedule?: RegularSnapshotScheduleInterval | undefined;
   /** Incremental tables configuration for regular snapshot. If not empty, each snapshot will copy only data changed since last snapshot based on cursor column value. */
   tables?: IncrementalTableList | undefined;
   /** Use a cron expression to schedule transfer regular snapshots in UTC time. The used cron expression format is 5 columns specifying the execution time (minute, hour, day, month, day of the week), they can contain a numeric list separated by commas, a range of numbers separated by a hyphen, symbols * or /. only one of schedule or cron_expression should be set */
@@ -271,7 +273,7 @@ export interface CreateTransferRequest {
   /** ID of the folder to create the transfer in. To get the folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request. */
   folderId?: string | undefined;
   runtime?: Runtime | undefined;
-  type?: TransferType | (string & {}) | undefined;
+  type?: TransferType | undefined;
   /** The transfer name. Must be unique within the folder. */
   name?: string | undefined;
   /** Transfer labels as `key:value` pairs. For details about the concept, see [documentation]({{ api-url-prefix }}/resource-manager/concepts/labels). */
@@ -393,13 +395,14 @@ export interface MysqlConnection {
 }
 export interface Secret {
   /** Raw secret value */
-  raw?: string | Redacted.Redacted<string> | undefined;
+  raw?: Redacted.Redacted<string> | undefined;
 }
 export type ObjectTransferStage =
   | "OBJECT_TRANSFER_STAGE_UNSPECIFIED"
   | "BEFORE_DATA"
   | "AFTER_DATA"
-  | "NEVER";
+  | "NEVER"
+  | (string & {});
 export interface MysqlObjectTransferSettings {
   /** Views CREATE VIEW ... */
   view: ObjectTransferStage;
@@ -418,7 +421,7 @@ export interface MysqlSource {
   /** User for database access. Required unless connection manager connection is used */
   user: string;
   /** Password for database access. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Secret | undefined;
   /** Database timezone Is used for parsing timestamps for saving source timezones. Accepts values from IANA timezone database. Default: local timezone. */
   timezone: string;
   /** Schema migration Defines which database schema objects should be transferred, e.g. views, routines, etc. All of the attrubutes in the block are optional and should be either `BEFORE_DATA`, `AFTER_DATA` or `NEVER`." */
@@ -496,7 +499,7 @@ export interface PostgresSource {
   /** User for database access. Required unless Connection Manager connection is used. */
   user: string;
   /** Password for database access. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Secret | undefined;
   /** List of tables to transfer, formatted as `schemaname.tablename`. If omitted or an empty list is specified, all tables will be transferred. Can contain schema_name.* patterns. */
   includeTables: StringList;
   /** List of tables which will not be transfered, formatted as `schemaname.tablename` If omitted or empty list is specified, all tables are replicated. Can contain schema_name.* patterns. */
@@ -561,7 +564,8 @@ export type YdsCompressionCodec =
   | "YDS_COMPRESSION_CODEC_UNSPECIFIED"
   | "YDS_COMPRESSION_CODEC_RAW"
   | "YDS_COMPRESSION_CODEC_GZIP"
-  | "YDS_COMPRESSION_CODEC_ZSTD";
+  | "YDS_COMPRESSION_CODEC_ZSTD"
+  | (string & {});
 export type YdsCompressionCodecList = Array<YdsCompressionCodec>;
 export type ColumnType =
   | "COLUMN_TYPE_UNSPECIFIED"
@@ -578,7 +582,8 @@ export type ColumnType =
   | "UTF8"
   | "ANY"
   | "DATETIME"
-  | "INT64";
+  | "INT64"
+  | (string & {});
 export interface ColSchema {
   /** Field name */
   name: string;
@@ -620,7 +625,7 @@ export interface BasicAuthSR {
   /** User */
   user: string;
   /** Password for user. Write-only: it is never returned, and an empty value on update keeps the stored one */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Secret | undefined;
 }
 export interface ConfluentSchemaRegistryAuth {
   /** Connect to the schema registry without authentication */
@@ -639,11 +644,13 @@ export interface ConfluentSchemaRegistryConnection {
 export type SchemaRegistryTableNamePolicyDerivedJSONType =
   | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_JSON_TYPE_UNSPECIFIED"
   | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_JSON_TYPE_DEBEZIUM_LIKE"
-  | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_JSON_TYPE_TITLE";
+  | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_JSON_TYPE_TITLE"
+  | (string & {});
 export type SchemaRegistryTableNamePolicyDerivedProtobufType =
   | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_PROTOBUF_TYPE_UNSPECIFIED"
   | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_PROTOBUF_TYPE_DEBEZIUM_LIKE"
-  | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_PROTOBUF_TYPE_MESSAGE_NAME";
+  | "SCHEMA_REGISTRY_TABLE_NAME_POLICY_DERIVED_PROTOBUF_TYPE_MESSAGE_NAME"
+  | (string & {});
 /** Table name is derived from the message schema */
 export interface SchemaRegistryTableNamePolicyDerived {
   /** Naming for messages with JSON Schema */
@@ -755,14 +762,15 @@ export interface KafkaConnectionOptions {
 export type KafkaMechanism =
   | "KAFKA_MECHANISM_UNSPECIFIED"
   | "KAFKA_MECHANISM_SHA256"
-  | "KAFKA_MECHANISM_SHA512";
+  | "KAFKA_MECHANISM_SHA512"
+  | (string & {});
 export interface KafkaSaslSecurity {
   /** User name */
   user: string;
   /** SASL mechanism for authentication, use one of: KAFKA_MECHANISM_SHA256, KAFKA_MECHANISM_SHA512 */
   mechanism: KafkaMechanism;
   /** Password for user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Secret | undefined;
 }
 export interface KafkaAuth {
   /** Authentication with SASL */
@@ -827,7 +835,7 @@ export interface MongoConnectionOptions {
   /** User name, required unless connection_manager_connection is used */
   user: string;
   /** Password for user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Secret | undefined;
   /** Database name associated with the credentials */
   authSource: string;
 }
@@ -876,7 +884,7 @@ export interface ClickhouseConnectionOptions {
   /** User for database access. Required unless connection_manager_connection is used */
   user: string;
   /** Password for the database access */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Secret | undefined;
   /** Database name */
   database: string;
 }
@@ -898,7 +906,12 @@ export interface ClickhouseSource {
   /** Name of the ClickHouse cluster. For Managed ClickHouse that is name of ShardGroup or managed cluster ID by default */
   clickhouseClusterName: string;
 }
-export type CleanupPolicy = "CLEANUP_POLICY_UNSPECIFIED" | "DISABLED" | "DROP" | "TRUNCATE";
+export type CleanupPolicy =
+  | "CLEANUP_POLICY_UNSPECIFIED"
+  | "DISABLED"
+  | "DROP"
+  | "TRUNCATE"
+  | (string & {});
 /** Settings specific to the MySQL target endpoint */
 export interface MysqlTarget {
   /** Database connection settings */
@@ -908,7 +921,7 @@ export interface MysqlTarget {
   /** User for database access. Required unless connection manager connection is used */
   user: string;
   /** Password for database access. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Secret | undefined;
   /** [sql_mode](https://dev.mysql.com/doc/refman/5.7/en/sql-mode.html) to use when interacting with the server. Defaults to `NO_AUTO_VALUE_ON_ZERO,NO_DIR_IN_CREATE,NO_ENGINE_SUBSTITUTION` */
   sqlMode: string;
   /** Disable constraints checks When `true`, disables foreign key checks and unique checks. `False` by default. See [foreign_key_checks](https://dev.mysql.com/doc/refman/5.7/en/server-system-variables.html#sysvar_foreign_key_checks). Recommend to disable for increase replication speed unless schema contains cascading operations */
@@ -933,7 +946,7 @@ export interface PostgresTarget {
   /** User for database access. Required unless Connection Manager connection is used */
   user: string;
   /** Password for database access. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Secret | undefined;
   /** Cleanup policy for activate, reactivate and reupload processes. One of: DISABLED, DROP, TRUNCATE. Default is TRUNCATE */
   cleanupPolicy: CleanupPolicy;
   /** List of security groups that the transfer associated with this endpoint should use */
@@ -952,7 +965,8 @@ export type ClickhouseCleanupPolicy =
   | "CLICKHOUSE_CLEANUP_POLICY_UNSPECIFIED"
   | "CLICKHOUSE_CLEANUP_POLICY_DISABLED"
   | "CLICKHOUSE_CLEANUP_POLICY_DROP"
-  | "CLICKHOUSE_CLEANUP_POLICY_TRUNCATE";
+  | "CLICKHOUSE_CLEANUP_POLICY_TRUNCATE"
+  | (string & {});
 export interface ClickhouseShardingColumnValueHash {
   /** The name of the column to calculate hash from */
   columnName: string;
@@ -1006,11 +1020,13 @@ export interface ClickhouseTarget {
 export type YdbCleanupPolicy =
   | "YDB_CLEANUP_POLICY_UNSPECIFIED"
   | "YDB_CLEANUP_POLICY_DISABLED"
-  | "YDB_CLEANUP_POLICY_DROP";
+  | "YDB_CLEANUP_POLICY_DROP"
+  | (string & {});
 export type YdbDefaultCompression =
   | "YDB_DEFAULT_COMPRESSION_UNSPECIFIED"
   | "YDB_DEFAULT_COMPRESSION_DISABLED"
-  | "YDB_DEFAULT_COMPRESSION_LZ4";
+  | "YDB_DEFAULT_COMPRESSION_LZ4"
+  | (string & {});
 /** Settings specific to the YDB target endpoint */
 export interface YdbTarget {
   /** Database path in YDB where tables are stored. Example: `/ru/transfer_manager/prod/data-transfer` */
@@ -1105,7 +1121,8 @@ export type MetrikaStreamType =
   | "METRIKA_STREAM_TYPE_UNSPECIFIED"
   | "METRIKA_STREAM_TYPE_HITS"
   | "METRIKA_STREAM_TYPE_VISITS"
-  | "METRIKA_STREAM_TYPE_HITS_V2";
+  | "METRIKA_STREAM_TYPE_HITS_V2"
+  | (string & {});
 export interface MetrikaStream {
   /** Stream type, one of: METRIKA_STREAM_TYPE_HITS, METRIKA_STREAM_TYPE_VISITS, METRIKA_STREAM_TYPE_HITS_V2 */
   type: MetrikaStreamType;
@@ -1185,7 +1202,8 @@ export type TransferStatus =
   | "SNAPSHOTTING"
   | "DONE"
   | "PAUSED"
-  | "PREPARING";
+  | "PREPARING"
+  | (string & {});
 export interface GetTransferResponse {
   id: string;
   folderId: string;

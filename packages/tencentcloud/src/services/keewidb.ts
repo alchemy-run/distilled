@@ -62,7 +62,7 @@ export interface CleanUpInstanceResponse {
 }
 export interface ClearInstanceRequest {
   InstanceId: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -84,7 +84,7 @@ export interface CreateBackupManuallyResponse {
 export interface CreateInstanceAccountRequest {
   InstanceId: string;
   AccountName: string;
-  AccountPassword: string | Redacted.Redacted<string>;
+  AccountPassword: Redacted.Redacted<string>;
   ReadonlyPolicy: StringList;
   Privilege: string;
   Remark?: string | undefined;
@@ -121,7 +121,7 @@ export interface CreateInstancesRequest {
   ZoneName?: string | undefined;
   InstanceName?: string | undefined;
   NoAuth?: boolean | undefined;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   VPort?: number | undefined;
   AutoRenew?: number | undefined;
   SecurityGroupIdList?: StringList | undefined;
@@ -770,7 +770,7 @@ export interface ModifyInstanceResponse {
 export interface ModifyInstanceAccountRequest {
   InstanceId: string;
   AccountName: string;
-  AccountPassword?: string | Redacted.Redacted<string> | undefined;
+  AccountPassword?: Redacted.Redacted<string> | undefined;
   Remark?: string | undefined;
   ReadonlyPolicy?: StringList | undefined;
   Privilege?: string | undefined;
@@ -838,7 +838,7 @@ export interface RenewInstanceResponse {
 }
 export interface ResetPasswordRequest {
   InstanceId: string;
-  Password?: string | Redacted.Redacted<string> | undefined;
+  Password?: Redacted.Redacted<string> | undefined;
   NoAuth?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

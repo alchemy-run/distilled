@@ -182,7 +182,7 @@ export interface CreateAccountAssociationRequest {
   Tags?: { [key: string]: string | undefined } | undefined;
   GeneralAuthorization?: GeneralAuthorizationName | undefined;
 }
-export type OAuthAuthorizationUrlOutput = string | redacted.Redacted<string>;
+export type OAuthAuthorizationUrlOutput = redacted.Redacted<string>;
 export type AccountAssociationId = string;
 export type AssociationState =
   | "ASSOCIATION_IN_PROGRESS"
@@ -193,7 +193,7 @@ export type AssociationState =
   | (string & {});
 export type AccountAssociationArn = string;
 export interface CreateAccountAssociationResponse {
-  OAuthAuthorizationUrl: string | redacted.Redacted<string>;
+  OAuthAuthorizationUrl: redacted.Redacted<string>;
   AccountAssociationId: string;
   AssociationState: AssociationState;
   Arn?: string | undefined;
@@ -267,9 +267,9 @@ export interface CreateConnectorDestinationRequest {
 export interface CreateConnectorDestinationResponse {
   Id?: string | undefined;
 }
-export type CredentialLockerName = string | redacted.Redacted<string>;
+export type CredentialLockerName = redacted.Redacted<string>;
 export interface CreateCredentialLockerRequest {
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ClientToken?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -312,8 +312,8 @@ export interface CreateEventLogConfigurationResponse {
   Id?: string | undefined;
 }
 export type Role = "CONTROLLER" | "DEVICE" | (string & {});
-export type Owner = string | redacted.Redacted<string>;
-export type AuthMaterialString = string | redacted.Redacted<string>;
+export type Owner = redacted.Redacted<string>;
+export type AuthMaterialString = redacted.Redacted<string>;
 export type AuthMaterialType =
   | "CUSTOM_PROTOCOL_QR_BAR_CODE"
   | "WIFI_SETUP_QR_BAR_CODE"
@@ -330,9 +330,9 @@ export interface WiFiSimpleSetupConfiguration {
   EnableAsProvisionee?: boolean | undefined;
   TimeoutInMinutes?: number | undefined;
 }
-export type SerialNumber = string | redacted.Redacted<string>;
-export type Brand = string | redacted.Redacted<string>;
-export type Model = string | redacted.Redacted<string>;
+export type SerialNumber = redacted.Redacted<string>;
+export type Brand = redacted.Redacted<string>;
+export type Model = redacted.Redacted<string>;
 export type Name = string;
 export type CapabilityReportVersion = string;
 export type NodeId = string;
@@ -381,26 +381,26 @@ export interface CapabilitySchemaItem {
 }
 export type CapabilitySchemas = CapabilitySchemaItem[];
 export type Capabilities = string;
-export type Classification = string | redacted.Redacted<string>;
+export type Classification = redacted.Redacted<string>;
 export type AttributeName = string;
 export type AttributeValue = string;
 export type MetaData = { [key: string]: string | undefined };
 export interface CreateManagedThingRequest {
   Role: Role;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   CredentialLockerId?: string | undefined;
-  AuthenticationMaterial: string | redacted.Redacted<string>;
+  AuthenticationMaterial: redacted.Redacted<string>;
   AuthenticationMaterialType: AuthMaterialType;
   WiFiSimpleSetupConfiguration?: WiFiSimpleSetupConfiguration | undefined;
-  SerialNumber?: string | redacted.Redacted<string> | undefined;
-  Brand?: string | redacted.Redacted<string> | undefined;
-  Model?: string | redacted.Redacted<string> | undefined;
+  SerialNumber?: redacted.Redacted<string> | undefined;
+  Brand?: redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   CapabilityReport?: CapabilityReport | undefined;
   CapabilitySchemas?: CapabilitySchemaItem[] | undefined;
   Capabilities?: string | undefined;
   ClientToken?: string | undefined;
-  Classification?: string | redacted.Redacted<string> | undefined;
+  Classification?: redacted.Redacted<string> | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
   MetaData?: { [key: string]: string | undefined } | undefined;
 }
@@ -493,7 +493,7 @@ export interface CreateOtaTaskResponse {
   TaskArn?: string | undefined;
   Description?: string | undefined;
 }
-export type OtaTaskConfigurationName = string | redacted.Redacted<string>;
+export type OtaTaskConfigurationName = redacted.Redacted<string>;
 export type AbortCriteriaAction = "CANCEL" | (string & {});
 export type AbortCriteriaFailureType = "FAILED" | "REJECTED" | "TIMED_OUT" | "ALL" | (string & {});
 export type MinNumberOfExecutedThings = number;
@@ -537,7 +537,7 @@ export interface PushConfig {
 }
 export interface CreateOtaTaskConfigurationRequest {
   Description?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   PushConfig?: PushConfig | undefined;
   ClientToken?: string | undefined;
 }
@@ -545,13 +545,13 @@ export interface CreateOtaTaskConfigurationResponse {
   TaskConfigurationId?: string | undefined;
 }
 export type ProvisioningType = "FLEET_PROVISIONING" | "JITR" | (string & {});
-export type CaCertificate = string | redacted.Redacted<string>;
-export type ClaimCertificate = string | redacted.Redacted<string>;
+export type CaCertificate = redacted.Redacted<string>;
+export type ClaimCertificate = redacted.Redacted<string>;
 export type ProvisioningProfileName = string;
 export interface CreateProvisioningProfileRequest {
   ProvisioningType: ProvisioningType;
-  CaCertificate?: string | redacted.Redacted<string> | undefined;
-  ClaimCertificate?: string | redacted.Redacted<string> | undefined;
+  CaCertificate?: redacted.Redacted<string> | undefined;
+  ClaimCertificate?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   ClientToken?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
@@ -565,15 +565,15 @@ export type ProvisioningProfileStatus =
   | "DELETE_IN_PROGRESS"
   | "DELETE_FAILED"
   | (string & {});
-export type ClaimCertificatePrivateKey = string | redacted.Redacted<string>;
+export type ClaimCertificatePrivateKey = redacted.Redacted<string>;
 export interface CreateProvisioningProfileResponse {
   Arn?: string | undefined;
   Name?: string | undefined;
   ProvisioningType?: ProvisioningType | undefined;
   Id?: string | undefined;
   Status?: ProvisioningProfileStatus | undefined;
-  ClaimCertificate?: string | redacted.Redacted<string> | undefined;
-  ClaimCertificatePrivateKey?: string | redacted.Redacted<string> | undefined;
+  ClaimCertificate?: redacted.Redacted<string> | undefined;
+  ClaimCertificatePrivateKey?: redacted.Redacted<string> | undefined;
 }
 export interface DeleteAccountAssociationRequest {
   AccountAssociationId: string;
@@ -637,7 +637,7 @@ export interface GetAccountAssociationResponse {
   Name?: string | undefined;
   Description?: string | undefined;
   Arn?: string | undefined;
-  OAuthAuthorizationUrl: string | redacted.Redacted<string>;
+  OAuthAuthorizationUrl: redacted.Redacted<string>;
   Tags?: { [key: string]: string | undefined } | undefined;
   GeneralAuthorization?: GeneralAuthorizationName | undefined;
 }
@@ -673,7 +673,7 @@ export interface GetCredentialLockerRequest {
 export interface GetCredentialLockerResponse {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -782,12 +782,12 @@ export type ProvisioningStatus =
   | "ISOLATED"
   | "DELETED"
   | (string & {});
-export type UniversalProductCode = string | redacted.Redacted<string>;
-export type InternationalArticleNumber = string | redacted.Redacted<string>;
+export type UniversalProductCode = redacted.Redacted<string>;
+export type InternationalArticleNumber = redacted.Redacted<string>;
 export type ConnectorPolicyId = string;
-export type ConnectorDeviceId = string | redacted.Redacted<string>;
-export type DeviceSpecificKey = string | redacted.Redacted<string>;
-export type MacAddress = string | redacted.Redacted<string>;
+export type ConnectorDeviceId = redacted.Redacted<string>;
+export type DeviceSpecificKey = redacted.Redacted<string>;
+export type MacAddress = redacted.Redacted<string>;
 export type ParentControllerId = string;
 export type UpdatedAt = Date;
 export type SetupAt = Date;
@@ -795,24 +795,24 @@ export type HubNetworkMode = "STANDARD" | "NETWORK_WIDE_EXCLUSION" | (string & {
 export interface GetManagedThingResponse {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   CredentialLockerId?: string | undefined;
   AdvertisedProductId?: string | undefined;
   Role?: Role | undefined;
   ProvisioningStatus?: ProvisioningStatus | undefined;
   Name?: string | undefined;
-  Model?: string | redacted.Redacted<string> | undefined;
-  Brand?: string | redacted.Redacted<string> | undefined;
-  SerialNumber?: string | redacted.Redacted<string> | undefined;
-  UniversalProductCode?: string | redacted.Redacted<string> | undefined;
-  InternationalArticleNumber?: string | redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
+  Brand?: redacted.Redacted<string> | undefined;
+  SerialNumber?: redacted.Redacted<string> | undefined;
+  UniversalProductCode?: redacted.Redacted<string> | undefined;
+  InternationalArticleNumber?: redacted.Redacted<string> | undefined;
   ConnectorPolicyId?: string | undefined;
   ConnectorDestinationId?: string | undefined;
-  ConnectorDeviceId?: string | redacted.Redacted<string> | undefined;
-  DeviceSpecificKey?: string | redacted.Redacted<string> | undefined;
-  MacAddress?: string | redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
+  DeviceSpecificKey?: redacted.Redacted<string> | undefined;
+  MacAddress?: redacted.Redacted<string> | undefined;
   ParentControllerId?: string | undefined;
-  Classification?: string | redacted.Redacted<string> | undefined;
+  Classification?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
   ActivatedAt?: Date | undefined;
@@ -948,7 +948,7 @@ export interface GetOtaTaskConfigurationRequest {
 }
 export interface GetOtaTaskConfigurationResponse {
   TaskConfigurationId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   PushConfig?: PushConfig | undefined;
   Description?: string | undefined;
   CreatedAt?: Date | undefined;
@@ -962,7 +962,7 @@ export interface GetProvisioningProfileResponse {
   ProvisioningType?: ProvisioningType | undefined;
   Id?: string | undefined;
   Status?: ProvisioningProfileStatus | undefined;
-  ClaimCertificate?: string | redacted.Redacted<string> | undefined;
+  ClaimCertificate?: redacted.Redacted<string> | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
 }
 export interface GetRuntimeLogConfigurationRequest {
@@ -1072,7 +1072,7 @@ export interface ListCredentialLockersRequest {
 export interface CredentialLockerSummary {
   Id?: string | undefined;
   Arn?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
 }
 export type CredentialLockerListDefinition = CredentialLockerSummary[];
@@ -1122,15 +1122,15 @@ export type DeviceTypeList = string[];
 export type DiscoveryModification = "DISCOVERED" | "UPDATED" | "NO_CHANGE" | (string & {});
 export type DiscoveredAt = Date;
 export interface DiscoveredDeviceSummary {
-  ConnectorDeviceId?: string | redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
   ConnectorDeviceName?: string | undefined;
   DeviceTypes?: string[] | undefined;
   ManagedThingId?: string | undefined;
   Modification?: DiscoveryModification | undefined;
   DiscoveredAt?: Date | undefined;
-  Brand?: string | redacted.Redacted<string> | undefined;
-  Model?: string | redacted.Redacted<string> | undefined;
-  AuthenticationMaterial?: string | redacted.Redacted<string> | undefined;
+  Brand?: redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
+  AuthenticationMaterial?: redacted.Redacted<string> | undefined;
 }
 export type DiscoveredDeviceListDefinition = DiscoveredDeviceSummary[];
 export interface ListDiscoveredDevicesResponse {
@@ -1170,14 +1170,14 @@ export interface ListManagedThingAccountAssociationsResponse {
   NextToken?: string | undefined;
 }
 export interface ListManagedThingsRequest {
-  OwnerFilter?: string | redacted.Redacted<string> | undefined;
+  OwnerFilter?: redacted.Redacted<string> | undefined;
   CredentialLockerFilter?: string | undefined;
   RoleFilter?: Role | undefined;
   ParentControllerIdentifierFilter?: string | undefined;
   ConnectorPolicyIdFilter?: string | undefined;
   ConnectorDestinationIdFilter?: string | undefined;
-  ConnectorDeviceIdFilter?: string | redacted.Redacted<string> | undefined;
-  SerialNumberFilter?: string | redacted.Redacted<string> | undefined;
+  ConnectorDeviceIdFilter?: redacted.Redacted<string> | undefined;
+  SerialNumberFilter?: redacted.Redacted<string> | undefined;
   ProvisioningStatusFilter?: ProvisioningStatus | undefined;
   NextToken?: string | undefined;
   MaxResults?: number | undefined;
@@ -1186,19 +1186,19 @@ export interface ManagedThingSummary {
   Id?: string | undefined;
   Arn?: string | undefined;
   AdvertisedProductId?: string | undefined;
-  Brand?: string | redacted.Redacted<string> | undefined;
-  Classification?: string | redacted.Redacted<string> | undefined;
-  ConnectorDeviceId?: string | redacted.Redacted<string> | undefined;
+  Brand?: redacted.Redacted<string> | undefined;
+  Classification?: redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
   ConnectorPolicyId?: string | undefined;
   ConnectorDestinationId?: string | undefined;
-  Model?: string | redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   CredentialLockerId?: string | undefined;
   ParentControllerId?: string | undefined;
   ProvisioningStatus?: ProvisioningStatus | undefined;
   Role?: Role | undefined;
-  SerialNumber?: string | redacted.Redacted<string> | undefined;
+  SerialNumber?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
   UpdatedAt?: Date | undefined;
   ActivatedAt?: Date | undefined;
@@ -1245,7 +1245,7 @@ export interface ListOtaTaskConfigurationsRequest {
 }
 export interface OtaTaskConfigurationSummary {
   TaskConfigurationId?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   CreatedAt?: Date | undefined;
 }
 export type OtaTaskConfigurationListDefinition = OtaTaskConfigurationSummary[];
@@ -1391,7 +1391,7 @@ export interface ResetRuntimeLogConfigurationRequest {
 }
 export interface ResetRuntimeLogConfigurationResponse {}
 export type ConnectorId = string;
-export type ThirdPartyUserId = string | redacted.Redacted<string>;
+export type ThirdPartyUserId = redacted.Redacted<string>;
 export type ConnectorEventOperation =
   | "DEVICE_COMMAND_RESPONSE"
   | "DEVICE_DISCOVERY"
@@ -1400,7 +1400,7 @@ export type ConnectorEventOperation =
   | (string & {});
 export type ConnectorEventOperationVersion = string;
 export type ConnectorEventStatusCode = number;
-export type ConnectorEventMessage = string | redacted.Redacted<string>;
+export type ConnectorEventMessage = redacted.Redacted<string>;
 export type TraceId = string;
 export type ClusterId = string;
 export type SpecVersion = string;
@@ -1453,7 +1453,7 @@ export interface MatterCapabilityReport {
 }
 export type DeviceMetadata = unknown;
 export interface Device {
-  ConnectorDeviceId: string | redacted.Redacted<string>;
+  ConnectorDeviceId: redacted.Redacted<string>;
   ConnectorDeviceName?: string | undefined;
   CapabilityReport: MatterCapabilityReport;
   CapabilitySchemas?: CapabilitySchemaItem[] | undefined;
@@ -1477,13 +1477,13 @@ export interface MatterEndpoint {
 }
 export interface SendConnectorEventRequest {
   ConnectorId: string;
-  UserId?: string | redacted.Redacted<string> | undefined;
+  UserId?: redacted.Redacted<string> | undefined;
   Operation: ConnectorEventOperation;
   OperationVersion?: string | undefined;
   StatusCode?: number | undefined;
-  Message?: string | redacted.Redacted<string> | undefined;
+  Message?: redacted.Redacted<string> | undefined;
   DeviceDiscoveryId?: string | undefined;
-  ConnectorDeviceId?: string | redacted.Redacted<string> | undefined;
+  ConnectorDeviceId?: redacted.Redacted<string> | undefined;
   TraceId?: string | undefined;
   Devices?: Device[] | undefined;
   MatterEndpoint?: MatterEndpoint | undefined;
@@ -1526,14 +1526,14 @@ export interface StartAccountAssociationRefreshRequest {
   AccountAssociationId: string;
 }
 export interface StartAccountAssociationRefreshResponse {
-  OAuthAuthorizationUrl: string | redacted.Redacted<string>;
+  OAuthAuthorizationUrl: redacted.Redacted<string>;
 }
 export type CustomProtocolDetailKey = string;
 export type CustomProtocolDetailValue = string;
 export type CustomProtocolDetail = { [key: string]: string | undefined };
-export type DiscoveryAuthMaterialString = string | redacted.Redacted<string>;
+export type DiscoveryAuthMaterialString = redacted.Redacted<string>;
 export type DiscoveryAuthMaterialType = "ZWAVE_INSTALL_CODE" | (string & {});
-export type ConnectorDeviceIdList = (string | redacted.Redacted<string>)[];
+export type ConnectorDeviceIdList = redacted.Redacted<string>[];
 export type ProtocolType = "ZWAVE" | "ZIGBEE" | "CUSTOM" | (string & {});
 export interface StartDeviceDiscoveryRequest {
   DiscoveryType: DiscoveryType;
@@ -1541,11 +1541,11 @@ export interface StartDeviceDiscoveryRequest {
   ControllerIdentifier?: string | undefined;
   ConnectorAssociationIdentifier?: string | undefined;
   AccountAssociationId?: string | undefined;
-  AuthenticationMaterial?: string | redacted.Redacted<string> | undefined;
+  AuthenticationMaterial?: redacted.Redacted<string> | undefined;
   AuthenticationMaterialType?: DiscoveryAuthMaterialType | undefined;
   ClientToken?: string | undefined;
   Tags?: { [key: string]: string | undefined } | undefined;
-  ConnectorDeviceIdList?: (string | redacted.Redacted<string>)[] | undefined;
+  ConnectorDeviceIdList?: redacted.Redacted<string>[] | undefined;
   Protocol?: ProtocolType | undefined;
   EndDeviceIdentifier?: string | undefined;
 }
@@ -1612,17 +1612,17 @@ export interface UpdateEventLogConfigurationRequest {
 export interface UpdateEventLogConfigurationResponse {}
 export interface UpdateManagedThingRequest {
   Identifier: string;
-  Owner?: string | redacted.Redacted<string> | undefined;
+  Owner?: redacted.Redacted<string> | undefined;
   CredentialLockerId?: string | undefined;
-  SerialNumber?: string | redacted.Redacted<string> | undefined;
+  SerialNumber?: redacted.Redacted<string> | undefined;
   WiFiSimpleSetupConfiguration?: WiFiSimpleSetupConfiguration | undefined;
-  Brand?: string | redacted.Redacted<string> | undefined;
-  Model?: string | redacted.Redacted<string> | undefined;
+  Brand?: redacted.Redacted<string> | undefined;
+  Model?: redacted.Redacted<string> | undefined;
   Name?: string | undefined;
   CapabilityReport?: CapabilityReport | undefined;
   CapabilitySchemas?: CapabilitySchemaItem[] | undefined;
   Capabilities?: string | undefined;
-  Classification?: string | redacted.Redacted<string> | undefined;
+  Classification?: redacted.Redacted<string> | undefined;
   HubNetworkMode?: HubNetworkMode | undefined;
   MetaData?: { [key: string]: string | undefined } | undefined;
 }

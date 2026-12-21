@@ -35,12 +35,14 @@ export type MemberRole =
   | "MEMBER_ROLE_UNSPECIFIED"
   | "MEMBER_ROLE_USER"
   | "MEMBER_ROLE_MANAGER"
-  | "MEMBER_ROLE_OWNER";
+  | "MEMBER_ROLE_OWNER"
+  | (string & {});
 export type IdentityProviderType =
   | "IDENTITY_PROVIDER_TYPE_UNSPECIFIED"
   | "IDENTITY_PROVIDER_TYPE_GITHUB"
   | "IDENTITY_PROVIDER_TYPE_SAML"
-  | "IDENTITY_PROVIDER_TYPE_GOOGLE_OAUTH";
+  | "IDENTITY_PROVIDER_TYPE_GOOGLE_OAUTH"
+  | (string & {});
 export interface WorkspaceMembersListItem {
   memberId: string;
   memberDisplayname: string;
@@ -120,14 +122,20 @@ export type EnvironmentBlockUnauthenticatedResources =
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_UNSPECIFIED"
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_INHERIT"
   | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_BLOCK"
-  | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_ALLOW";
+  | "ENVIRONMENT_BLOCK_UNAUTHENTICATED_RESOURCES_ALLOW"
+  | (string & {});
 export interface WorkspaceSetDefaultEnvironmentSettingsRequest {
   /** Omitted = no-op. INHERIT clears the workspace default so environments with no override have no block. Rejects UNSPECIFIED. */
-  blockUnauthenticatedResources?:
-    | EnvironmentBlockUnauthenticatedResources
-    | (string & {})
-    | undefined;
+  blockUnauthenticatedResources?: EnvironmentBlockUnauthenticatedResources | undefined;
 }
+/** Geographic groups for an environment's compute and routing settings. */
+export type EnvironmentRegion =
+  | "ENVIRONMENT_REGION_UNSPECIFIED"
+  | "ENVIRONMENT_REGION_ALL"
+  | "ENVIRONMENT_REGION_US"
+  | "ENVIRONMENT_REGION_EU"
+  | (string & {});
+export type EnvironmentRegionList = Array<EnvironmentRegion>;
 /** Environment-scoped settings, with workspace-level defaults. Note that we use MergeFrom to combine workspace / environment settings, which will *append* any `repeated` fields! */
 export interface EnvironmentSettings {
   imageBuilderVersion: string;
@@ -136,6 +144,10 @@ export interface EnvironmentSettings {
   maxConcurrentTasks?: number | undefined;
   /** When true, new unauthenticated web functions, Servers, tunnels, and Endpoints in this environment are rejected. Unset inherits the workspace default. */
   blockUnauthenticatedResources?: boolean | undefined;
+  /** Where workloads in this environment can run. */
+  computeRegions: EnvironmentRegionList;
+  /** Where Modal can route requests for this environment. */
+  routingRegion?: EnvironmentRegion | undefined;
 }
 export interface WorkspaceSetDefaultEnvironmentSettingsResponse {
   defaultEnvironmentSettings?: EnvironmentSettings | undefined;
@@ -279,7 +291,7 @@ export const workspaceSetDefaultEnvironmentSettings: API.OperationMethod<
   ModalOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(64, __c8, 0) as any as S.Schema<WorkspaceSetDefaultEnvironmentSettingsRequest>,
-  output: __S(66, __c8, 2) as any as S.Schema<WorkspaceSetDefaultEnvironmentSettingsResponse>,
+  output: __S(67, __c8, 3) as any as S.Schema<WorkspaceSetDefaultEnvironmentSettingsResponse>,
   errors: [],
   serviceErrors: ModalServiceErrors,
   protocol: ModalProtocol,
@@ -538,6 +550,8 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "WorkspaceSetDefaultEnvironmentSettingsRequest" });
     case 1:
+      return S.Array(S.String);
+    case 2:
       return S.suspend(() =>
         S.Struct({
           imageBuilderVersion: S.String,
@@ -545,12 +559,14 @@ function __c8(j: number): any {
           maxConcurrentGpus: S.optional(S.Number),
           maxConcurrentTasks: S.optional(S.Number),
           blockUnauthenticatedResources: S.optional(S.Boolean),
+          computeRegions: __S(65, __c8, 1),
+          routingRegion: S.optional(S.String),
         }),
       ).annotate({ identifier: "EnvironmentSettings" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          defaultEnvironmentSettings: S.optional(__S(65, __c8, 1)),
+          defaultEnvironmentSettings: S.optional(__S(66, __c8, 2)),
         }),
       ).annotate({ identifier: "WorkspaceSetDefaultEnvironmentSettingsResponse" });
   }

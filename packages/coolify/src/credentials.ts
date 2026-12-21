@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Coolify credentials -- hand-written.
  *
@@ -8,6 +7,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * `Authorization: Bearer <apiKey>`. Self-hosted instances override the
  * Cloud default base URL.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -48,7 +50,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.COOLIFY_TOKEN;
+      const apiKey = yield* EffectConfig.get("COOLIFY_TOKEN");
 
       if (!apiKey) {
         return yield* new ConfigError({
@@ -58,7 +60,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.COOLIFY_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: (yield* EffectConfig.get("COOLIFY_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
       };
     }),
     (config) => Effect.succeed(config),

@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AccountVerifyEmailConfirmRequest {
@@ -521,6 +533,8 @@ export interface ApikeySharesResponseSharesItem {
   claimedVia?: string | null | undefined;
   /** The link to send the other person: https://porkbun.com/share/<token>. Opening it never claims anything. */
   shareUrl?: string | undefined;
+  /** On an `ACTIVE` share, when this credential may not hand out the link, code and prompt: says why. The account holder can see them on porkbun.com. */
+  shareUrlNote?: string | undefined;
   /** An SVG QR code of shareUrl. */
   qrCodeUrl?: string | undefined;
   /** Short code (e.g. `ABCD-2345`) for connecting the Claude app or ChatGPT: they add the Porkbun connector, choose Connect, then "I have a share code". */
@@ -597,11 +611,11 @@ export interface AnsCheckResponse {
 }
 export interface ClaimApikeyRequest {
   /** The token from the share link (the part after /share/) or the handoff prompt. */
-  shareToken: string | Redacted.Redacted<string>;
+  shareToken: Redacted.Redacted<string>;
 }
 export interface ClaimApikeyResponse {
   status?: string | undefined;
-  apikey?: string | Redacted.Redacted<string> | undefined;
+  apikey?: Redacted.Redacted<string> | undefined;
   /** Returned once. */
   secretapikey?: string | undefined;
   domain?: string | undefined;
@@ -759,7 +773,7 @@ export interface CreateAccountInviteRequest {
 export interface CreateAccountInviteResponse {
   status: string;
   /** Opaque token -- pass to `/account/inviteStatus` to track completion */
-  inviteToken: string | Redacted.Redacted<string>;
+  inviteToken: Redacted.Redacted<string>;
   /** URL to send to the prospective user. Opens Porkbun's standard registration page. */
   inviteUrl: string;
   /** UTC datetime when the invite token expires (48 hours from creation) */
@@ -927,6 +941,8 @@ export interface CreateHostingRequest {
   agreeToTerms: CreateHostingRequestAgreeToTerms | (string & {});
   /** Required (true) when the domain is not already on Porkbun nameservers -- provisioning will switch them. */
   agreeToNameserverChange?: boolean | undefined;
+  /** On a subdomain: set true, after the user agreed, to let setup replace the A/AAAA/CNAME/ALIAS records listed in a `DNS_CHANGE_CONFIRMATION_REQUIRED` answer (or a dry run's `dnsChanges.recordsReplaced`). */
+  confirmDnsChanges?: boolean | undefined;
   /** Optional. `"usdc"` pays for this purchase directly in USDC on Base over x402 instead of from account credit. The first call answers HTTP 402 (`PAYMENT_REQUIRED`) with Coinbase's terms in the `PAYMENT-REQUIRED` header and charges nothing; an x402 client pays and repeats the same request with a `PAYMENT-SIGNATURE` header, and the purchase completes in that call. If it then fails, the payment stays on the account as account credit; it is not sent back to the wallet. If your wallet pays URLs itself instead, pay the 402's `x402Url` (or have a person pay `payUrl`) and repeat the request with `usdcCheckoutId`. See the guide: https://porkbun.com/llms/guides/pay-with-usdc-x402. `"card"` pays by card through a Stripe Link agent wallet over MPP instead, with a real hold: the 402 carries a single-use `payUrl` and a `cardPaymentId`; pay the link (it authorizes, not charges), then repeat with `cardPaymentId`; the hold is captured if the purchase succeeds and released if it fails. Guide: https://porkbun.com/llms/guides/pay-with-card-mpp */
   payWith?: CreateHostingRequestPayWith | (string & {}) | undefined;
   /** With `payWith: "usdc"`: the `checkoutId` from an earlier `PAYMENT_REQUIRED`, once its `x402Url` or `payUrl` has been paid. Send it with otherwise the same request; the purchase completes if the checkout is paid and was opened for this purchase. */
@@ -1134,7 +1150,7 @@ export interface WebhookEndpoint {
   /** Destination HTTPS URL. */
   url?: string | undefined;
   /** Signing secret used to verify the X-Porkbun-Signature header (HMAC-SHA256 key). Returned on create and rotateSecret, and on list/get only to keys with full access or the account scope (omitted for read-only keys, since it can sign events to your endpoint). */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Subscribed event types, or ["*"] for all. */
   events?: WebhookEndpointEventsList | undefined;
   /** ACTIVE or DISABLED. */
@@ -1170,6 +1186,9 @@ export interface BasicResponse {
 }
 export interface DeleteHostingRequest {
   domain: string;
+  /** The domain name, typed back, to confirm the cancellation. */
+  confirm: string;
+  dryRun?: boolean | undefined;
 }
 export interface DeleteWebhookRequest {
   /** Endpoint id. */
@@ -1896,7 +1915,7 @@ export interface EmailCreateMailboxRequest {
   /** The part before the @ (`me`) or the whole address. 1-30 characters: letters, digits and + . - _ */
   address: string;
   /** Optional. 12-72 bytes with an upper case letter, a lower case letter, a number and a special character. Leave out to have a strong one generated and returned once */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Agree to DNS changes a DNS_CHANGE_CONFIRMATION_REQUIRED response described */
   confirmDnsChanges?: boolean | undefined;
   dryRun?: boolean | undefined;
@@ -1932,11 +1951,11 @@ export interface EmailCreateMailboxResponse {
   domain?: string | undefined;
   mailbox?: EmailCreateMailboxResponseMailbox | undefined;
   /** Only when the password was generated (no `password` in the request). Shown once; give it to the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   passwordGenerated?: boolean | undefined;
   /** Same shape as /email/addForward's dnsChanges: mxRecordsRemoved and spf */
   dnsChanges?: unknown | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
   /** createMailbox only */
   orderId?: number | undefined;
@@ -2002,7 +2021,7 @@ export interface EmailGetMailboxesResponse {
   status?: string | undefined;
   mailboxes?: EmailGetMailboxesResponseMailboxesList | undefined;
   price?: CreateHostingResponseCost | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
 }
 export type EmailRenewMailboxRequestAgreeToTerms = "yes";
@@ -2030,14 +2049,14 @@ export interface EmailSetPasswordRequest {
   /** The full email address (e.g. user@example.com) */
   emailAddress: string;
   /** The new password. Must pass Porkbun password validation rules. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface EmailSetupMailboxRequest {
   domain: string;
   /** The part before the @ (`me`) or the whole address. 1-30 characters: letters, digits and + . - _ */
   address: string;
   /** Optional. 12-72 bytes with an upper case letter, a lower case letter, a number and a special character. Leave out to have a strong one generated and returned once */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Agree to DNS changes a DNS_CHANGE_CONFIRMATION_REQUIRED response described */
   confirmDnsChanges?: boolean | undefined;
   dryRun?: boolean | undefined;
@@ -2068,11 +2087,11 @@ export interface EmailSetupMailboxResponse {
   domain?: string | undefined;
   mailbox?: EmailSetupMailboxResponseMailbox | undefined;
   /** Only when the password was generated (no `password` in the request). Shown once; give it to the user */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   passwordGenerated?: boolean | undefined;
   /** Same shape as /email/addForward's dnsChanges: mxRecordsRemoved and spf */
   dnsChanges?: unknown | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
   /** createMailbox only */
   orderId?: number | undefined;
@@ -2082,7 +2101,7 @@ export interface EmailSetupMailboxResponse {
 }
 export interface GetAccountInviteStatusRequest {
   /** The `inviteToken` returned by `/account/invite` */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Current state of the invite */
 export type GetAccountInviteStatusResponseInviteStatus = "PENDING" | "ACCEPTED" | "EXPIRED";
@@ -2113,7 +2132,7 @@ export type GetApikeyResponseDomainsList = Array<string>;
 export interface GetApikeyResponse {
   status?: GetApikeyResponseStatus | undefined;
   /** The approved public API key. Present only when status is SUCCESS. */
-  apikey?: string | Redacted.Redacted<string> | undefined;
+  apikey?: Redacted.Redacted<string> | undefined;
   /** The secret API key. Returned ONLY for a PKCE request, exactly once, on the retrieve that presents a valid codeVerifier. Never returned for legacy requests, and never again after the first successful claim (later calls return apikey only, with code SECRET_ALREADY_CLAIMED). Store it immediately. */
   secretapikey?: string | undefined;
   message?: string | undefined;
@@ -2145,6 +2164,8 @@ export interface GetApikeyShareResponseSharesItem {
   claimedVia?: string | null | undefined;
   /** The link to send the other person: https://porkbun.com/share/<token>. Opening it never claims anything. */
   shareUrl?: string | undefined;
+  /** On an `ACTIVE` share, when this credential may not hand out the link, code and prompt: says why. The account holder can see them on porkbun.com. */
+  shareUrlNote?: string | undefined;
   /** An SVG QR code of shareUrl. */
   qrCodeUrl?: string | undefined;
   /** Short code (e.g. `ABCD-2345`) for connecting the Claude app or ChatGPT: they add the Porkbun connector, choose Connect, then "I have a share code". */
@@ -2534,7 +2555,7 @@ export interface GetEmailMailboxesResponse {
   status?: string | undefined;
   mailboxes?: GetEmailMailboxesResponseMailboxesList | undefined;
   price?: CreateHostingResponseCost | undefined;
-  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.com; the username is the full address */
+  /** Mail client settings: IMAP imap.porkbun.com:993 SSL/TLS, POP pop.porkbun.com:995, SMTP smtp.porkbun.com:587 STARTTLS (or 465 implicit TLS, 50587), webmail https://webmail.porkbun.email; the username is the full address */
   clientSettings?: unknown | undefined;
 }
 export interface GetHostingRequest {
@@ -2849,7 +2870,7 @@ export interface GetSslResponse {
   /** The full PEM-encoded certificate chain (certificate + intermediates) */
   certificatechain?: string | undefined;
   /** The PEM-encoded private key */
-  privatekey?: string | Redacted.Redacted<string> | undefined;
+  privatekey?: Redacted.Redacted<string> | undefined;
   /** The PEM-encoded public key */
   publickey?: string | undefined;
 }
@@ -2861,7 +2882,7 @@ export interface GetSslRetrieveResponse {
   /** The full PEM-encoded certificate chain (certificate + intermediates) */
   certificatechain?: string | undefined;
   /** The PEM-encoded private key */
-  privatekey?: string | Redacted.Redacted<string> | undefined;
+  privatekey?: Redacted.Redacted<string> | undefined;
   /** The PEM-encoded public key */
   publickey?: string | undefined;
 }
@@ -2951,7 +2972,7 @@ export interface WordPressStagingPasswordProtection {
   /** Visitors must enter the password. */
   enabled?: boolean | undefined;
   /** The staging password. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 export interface WordPressStagingOutbound {
   guardInstalled?: boolean | undefined;
@@ -3000,7 +3021,7 @@ export interface HostingCreateWpCredentialsRequest {
 }
 export interface HostingCreateWpCredentialsResponseCredentials {
   username?: string | undefined;
-  applicationPassword?: string | Redacted.Redacted<string> | undefined;
+  applicationPassword?: Redacted.Redacted<string> | undefined;
   role?: string | undefined;
   name?: string | undefined;
   restUrl?: string | undefined;
@@ -3344,11 +3365,11 @@ export interface HostingSetStagingGateRequest {
   domain: string;
   enabled?: boolean | undefined;
   /** 4-64 characters. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface HostingSetStagingGateResponsePasswordProtection {
   enabled?: boolean | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface HostingSetStagingGateResponse {
   status?: string | undefined;
@@ -4108,7 +4129,7 @@ export interface RevokeApikeyRequest {
 export interface RevokeApikeyResponseRevoked {
   title?: string | undefined;
   /** The public key, shortened. */
-  apikey?: string | Redacted.Redacted<string> | undefined;
+  apikey?: Redacted.Redacted<string> | undefined;
   /** The key belongs to an app connected over OAuth (revoking it disconnects the app). */
   connectedApp?: boolean | undefined;
 }
@@ -4648,7 +4669,7 @@ export const accountVerifyPhoneSend: API.OperationMethod<
 }));
 
 export type AnsAdvanceError = BadRequest | PorkbunOpError;
-/** Advance an agent toward ACTIVE One validation round: publishes the DNS records the registry wants now (challenge, then discovery records: `_ans`, `_ans-badge`, TLSA, HTTPS) and asks it to check them. Repeat until `agentStatus` is `ACTIVE`, usually 2 to 4 calls. On `ANS_DNS_PENDING` wait about 30 seconds and call again; `missingRecords` says what it is still waiting for. Safe to repeat. Supports `dryRun`. A key limited to certain domains can only use agents on those domains or their subdomains. **Errors:** `AGENT_NOT_FOUND`, `AGENT_LEGACY`, `ANS_DNS_PENDING` (retry), `ANS_VALIDATION_FAILED`, `ANS_REGISTRY_ERROR`, `DOMAIN_NOT_ALLOWED` (the key is limited to other domains). */
+/** Advance an agent toward ACTIVE One validation round: publishes the DNS records the registry wants now (challenge, then discovery records: SVCB or `_ans` TXT, plus `_ans-badge`; no TLSA, which is the operator's choice under the ANS specs) and asks it to check them. Repeat until `agentStatus` is `ACTIVE`, usually 2 to 4 calls. On `ANS_DNS_PENDING` wait about 30 seconds and call again; `missingRecords` says what it is still waiting for. Safe to repeat. Supports `dryRun`. A key limited to certain domains can only use agents on those domains or their subdomains. **Errors:** `AGENT_NOT_FOUND`, `AGENT_LEGACY`, `ANS_DNS_PENDING` (retry), `ANS_VALIDATION_FAILED`, `ANS_REGISTRY_ERROR`, `DOMAIN_NOT_ALLOWED` (the key is limited to other domains). */
 export const ansAdvance: API.OperationMethod<
   AnsAdvanceRequest,
   AnsAdvanceResponse,
@@ -4684,7 +4705,7 @@ export const ansCertificates: API.OperationMethod<
 }));
 
 export type AnsEnableDnssecError = BadRequest | PorkbunOpError;
-/** Turn on DNSSEC for an agent's domain Signs the agent domain's zone and publishes the DS record at the registry in one step, so the agent's TLSA record counts: without DNSSEC a TLSA record is ignored (RFC 6698 section 4) and the DANE step of `/ans/check` does not apply. Only for domains registered at Porkbun, on Porkbun nameservers, in this account. Resolvers pick up the DS within a few hours. Turn it off from Domain Management if ever needed. Supports `dryRun`. A key limited to certain domains can only use agents on those domains or their subdomains. **Errors:** `AGENT_NOT_FOUND`, `ANS_DNSSEC_UNAVAILABLE`, `ANS_DNSSEC_FAILED`, `DOMAIN_NOT_ALLOWED` (the key is limited to other domains). */
+/** Turn on DNSSEC for an agent's domain Signs the agent domain's zone and publishes the DS record at the registry in one step, so callers can authenticate the agent's DNS records and the registry records that they were DNSSEC-validated. It is also what any TLSA (DANE) records the owner adds rely on. Only for domains registered at Porkbun, on Porkbun nameservers, in this account. Resolvers pick up the DS within a few hours. Turn it off from Domain Management if ever needed. Supports `dryRun`. A key limited to certain domains can only use agents on those domains or their subdomains. **Errors:** `AGENT_NOT_FOUND`, `ANS_DNSSEC_UNAVAILABLE`, `ANS_DNSSEC_FAILED`, `DOMAIN_NOT_ALLOWED` (the key is limited to other domains). */
 export const ansEnableDnssec: API.OperationMethod<
   AnsEnableDnssecRequest,
   AnsDnssecResponse,
@@ -4792,7 +4813,7 @@ export const ansVerifyArtifact: API.OperationMethod<
 }));
 
 export type AnsVerifyHostError = BadRequest | PorkbunOpError;
-/** Verify any agent by hostname (public) The third-party check, and the only ANS endpoint that needs no API key. Give it a bare hostname and it answers from **public data only**, the way a caller about to connect would (ANS-6 section 5.1 plus the ANS-5 checks): the host's `_ans-badge` record, the transparency log that record names (**only logs we trust count**, with their keys pinned; a badge pointing anywhere else fails), the entry, its inclusion proof and signed checkpoint, the certificate the host actually serves, DANE where the zone is DNSSEC-signed, and whether the DNS records sealed at registration are still published. It reads nothing from the caller's account, works whether or not the agent is yours, and works for agents registered with **any registry whose log we trust** (currently Porkbun's and GoDaddy's production logs; GoDaddy's OTE test log is recognised but not trusted). Returns `verdict`: `PASS`, `FAIL`, or `INCONCLUSIVE` (we could not look, e.g. the host or log was unreachable; that is not a finding). It also returns `proofs`, the three facts a caller needs before trusting a peer (ANS-6 section 3.1), each `pass` / `fail` / `unknown`: `identity` (a transparency log we trust seals this exact host and the certificate it serves), `liveness` (that registration is valid now), and `possession` (the host completed a TLS handshake with that certificate, which chains to a public root and names the host; where the zone is DNSSEC-signed its TLSA record must agree). `checks` lists every step with `result` `pass` / `fail` / `skip` (does not apply) / `unreachable`, a `severity` (`verdict` steps decide the verdict; `evidence` steps, such as whether the DNS records sealed at registration are still published, are reported only), and a human-readable `detail`. `log` names the transparency log and registry that vouched. There are no assurance tiers: the normative ANS specs (ANS-0..ANS-6, https://github.com/agentnameservice/ans-spec) verify and do not score, so Bronze/Silver/Gold was removed in v3.88. Works for both discovery profiles (ANS-3 section 6): `_ans` TXT records (`ANS_TXT`) and DNS-AID SVCB records (`ANS_DNSAID`). `endpoints` lists what the sealed records describe; DNS-AID records carry protocol and port but no URL, so `agentUrl` is null for those agents. Pass `?version=1.0.0` to check one published version instead of the newest the host advertises. `identityCerts` lists the identity certificates the log attests for the agent, so a third party can verify something the agent *signed* (a content manifest, a response) and not merely that its host is live: hash the DER of the certificate carried in the signature and require it to be one of these -- and check that certificate's own validity dates too, because the list accumulates across renewals. The certificate's single SAN is the URI (`ans://...`), not a DNS name, and it must equal the agent's `ansName`; chain it to the identity root fetched from the log host, or pinned at `sha256(DER) = d914e2e37b5810362cb9575d54784ff3a95abe01ba3ec703d9bff826a280edcc`. A passing verdict says the agent is who it claims to be. It says nothing about whether what the agent does is safe or useful. Results are cached for 10 minutes per host and version (`cached` says which you got; `INCONCLUSIVE` results are not cached), and the endpoint is limited to 60 uncached checks per hour per IP. **Errors:** `INVALID_INPUT` (not a hostname -- the agent name `ans://v1.0.0.myagent.example.com` is not one; use the part after the version), `RATE_LIMIT_EXCEEDED`. */
+/** Verify any agent by hostname (public) The third-party check, and the only ANS endpoint that needs no API key. Give it a bare hostname and it answers from **public data only**, the way a caller about to connect would (ANS-6 section 5.1 plus the ANS-5 checks): the host's `_ans-badge` record, the transparency log that record names (**only logs we trust count**, with their keys pinned; a badge pointing anywhere else fails), the entry, its inclusion proof and signed checkpoint, the certificate the host actually serves, DANE where the zone is DNSSEC-signed, and whether the DNS records sealed at registration are still published. It reads nothing from the caller's account, works whether or not the agent is yours, and works for agents registered with **any registry whose log we trust** (currently Porkbun's and GoDaddy's production logs; GoDaddy's OTE test log is recognised but not trusted). Returns `verdict`: `PASS`, `FAIL`, or `INCONCLUSIVE` (we could not look, e.g. the host or log was unreachable; that is not a finding). It also returns `proofs`, the three facts a caller needs before trusting a peer (ANS-6 section 3.1), each `pass` / `fail` / `unknown`: `identity` (a transparency log we trust seals this exact host and the certificate it serves), `liveness` (that registration is valid now), and `possession` (the host completed a TLS handshake with that certificate, which chains to a public root and names the host; where the zone is DNSSEC-signed and the operator publishes TLSA records, one must match). `checks` lists every step with `result` `pass` / `fail` / `skip` (does not apply) / `unreachable`, a `severity` (`verdict` steps decide the verdict; `evidence` steps, such as whether the DNS records sealed at registration are still published, are reported only), and a human-readable `detail`. `log` names the transparency log and registry that vouched. There are no assurance tiers: the normative ANS specs (ANS-0..ANS-6, https://github.com/agentnameservice/ans-spec) verify and do not score, so Bronze/Silver/Gold was removed in v3.88. Works for both discovery profiles (ANS-3 section 6): `_ans` TXT records (`ANS_TXT`) and DNS-AID SVCB records (`ANS_DNSAID`). `endpoints` lists what the sealed records describe; DNS-AID records carry protocol and port but no URL, so `agentUrl` is null for those agents. Pass `?version=1.0.0` to check one published version instead of the newest the host advertises. `identityCerts` lists the identity certificates the log attests for the agent, so a third party can verify something the agent *signed* (a content manifest, a response) and not merely that its host is live: hash the DER of the certificate carried in the signature and require it to be one of these -- and check that certificate's own validity dates too, because the list accumulates across renewals. The certificate's single SAN is the URI (`ans://...`), not a DNS name, and it must equal the agent's `ansName`; chain it to the identity root fetched from the log host, or pinned at `sha256(DER) = d914e2e37b5810362cb9575d54784ff3a95abe01ba3ec703d9bff826a280edcc`. A passing verdict says the agent is who it claims to be. It says nothing about whether what the agent does is safe or useful. Results are cached for 10 minutes per host and version (`cached` says which you got; `INCONCLUSIVE` results are not cached), and the endpoint is limited to 60 uncached checks per hour per IP. **Errors:** `INVALID_INPUT` (not a hostname -- the agent name `ans://v1.0.0.myagent.example.com` is not one; use the part after the version), `RATE_LIMIT_EXCEEDED`. */
 export const ansVerifyHost: API.OperationMethod<
   AnsVerifyHostRequest,
   AnsVerifyHostResponse,
@@ -4864,7 +4885,7 @@ export const apikeyRevokeShare: API.OperationMethod<
 }));
 
 export type ApikeySharesError = BadRequest | PorkbunOpError;
-/** List site shares This account's site shares (`/apikey/share`), newest first: `status` is `PENDING` (waiting for the account holder's approval), `ACTIVE` (approved, link not used), `CLAIMED` (the other person connected), `REVOKED` or `EXPIRED`. For an `ACTIVE` share, keys with full access or the `account` permission also get `shareUrl`, `qrCodeUrl`, `shareCode` and `handoffPrompt` to pass on; other keys see the share without them. A domain-limited key sees only its domains' shares. Also available via GET. */
+/** List site shares This account's site shares (`/apikey/share`), newest first: `status` is `PENDING` (waiting for the account holder's approval), `ACTIVE` (approved, link not used), `CLAIMED` (the other person connected), `REVOKED` or `EXPIRED`. For an `ACTIVE` share, the account holder's own keys with full access or the `account` permission, and full-access connected apps, also get `shareUrl`, `qrCodeUrl`, `shareCode` and `handoffPrompt` to pass on; other credentials (including a connected app with limited access, which could otherwise claim the share for itself) see the share without them and get `shareUrlNote` instead. A domain-limited key sees only its domains' shares. Also available via GET. */
 export const apikeyShares: API.OperationMethod<
   ApikeySharesRequest,
   ApikeySharesResponse,
@@ -4900,7 +4921,7 @@ export const bulkDomainCheckDomain: API.OperationMethod<
 }));
 
 export type CheckAnsError = BadRequest | PorkbunOpError;
-/** Verify an agent independently The independent check anyone can run, from public data only: discovery records, a transparency log we trust (only logs on Porkbun's allowlist count, ANS-6 section 4.2), the entry and its Merkle inclusion proof, the log's signed checkpoint, the certificate the host serves, and DANE. Returns `verdict`: `PASS`, `FAIL`, or `INCONCLUSIVE` (we could not look, e.g. the host or log was unreachable; that is not a finding). It also returns `proofs`, the three facts a caller needs before trusting a peer (ANS-6 section 3.1), each `pass` / `fail` / `unknown`: `identity` (a transparency log we trust seals this exact host and the certificate it serves), `liveness` (that registration is valid now), and `possession` (the host completed a TLS handshake with that certificate, which chains to a public root and names the host; where the zone is DNSSEC-signed its TLSA record must agree). `checks` lists every step with `result` `pass` / `fail` / `skip` (does not apply) / `unreachable`, a `severity` (`verdict` steps decide the verdict; `evidence` steps, such as whether the DNS records sealed at registration are still published, are reported only), and a human-readable `detail`. `log` names the transparency log and registry that vouched. There are no assurance tiers: the normative ANS specs (ANS-0..ANS-6, https://github.com/agentnameservice/ans-spec) verify and do not score, so Bronze/Silver/Gold was removed in v3.88. `dnssecOffer` names the domain when `/ans/enableDnssec` can sign the zone so the DANE step applies. **Errors:** `AGENT_NOT_FOUND`, `RATE_LIMIT_EXCEEDED` (120 per hour), `DOMAIN_NOT_ALLOWED` (the key is limited to other domains). */
+/** Verify an agent independently The independent check anyone can run, from public data only: discovery records, a transparency log we trust (only logs on Porkbun's allowlist count, ANS-6 section 4.2), the entry and its Merkle inclusion proof, the log's signed checkpoint, the certificate the host serves, and DANE. Returns `verdict`: `PASS`, `FAIL`, or `INCONCLUSIVE` (we could not look, e.g. the host or log was unreachable; that is not a finding). It also returns `proofs`, the three facts a caller needs before trusting a peer (ANS-6 section 3.1), each `pass` / `fail` / `unknown`: `identity` (a transparency log we trust seals this exact host and the certificate it serves), `liveness` (that registration is valid now), and `possession` (the host completed a TLS handshake with that certificate, which chains to a public root and names the host; where the zone is DNSSEC-signed and the operator publishes TLSA records, one must match). `checks` lists every step with `result` `pass` / `fail` / `skip` (does not apply) / `unreachable`, a `severity` (`verdict` steps decide the verdict; `evidence` steps, such as whether the DNS records sealed at registration are still published, are reported only), and a human-readable `detail`. `log` names the transparency log and registry that vouched. There are no assurance tiers: the normative ANS specs (ANS-0..ANS-6, https://github.com/agentnameservice/ans-spec) verify and do not score, so Bronze/Silver/Gold was removed in v3.88. `dnssecOffer` names the domain when `/ans/enableDnssec` can sign the zone so callers can authenticate the agent's DNS records. **Errors:** `AGENT_NOT_FOUND`, `RATE_LIMIT_EXCEEDED` (120 per hour), `DOMAIN_NOT_ALLOWED` (the key is limited to other domains). */
 export const checkAns: API.OperationMethod<
   CheckAnsRequest,
   AnsCheckResponse,
@@ -5242,7 +5263,7 @@ export const createDomain: API.OperationMethod<
 }));
 
 export type CreateHostingError = BadRequest | PorkbunOpError;
-/** Buy a hosting plan (static, WordPress or paid Link in Bio) **Applies to:** Secure Static Hosting, Cloud for WordPress and paid Link in Bio. The `sku` decides which; list them with `/hosting/plans`. Buys a hosting plan for a domain in the account. Send the plan's `sku`, and its `price` from `/hosting/plans` as `acknowledgedCost`, which confirms the person was told the price. **Price and trial:** the first time a domain gets a product, it starts with a **15-day free trial** ($0 now) and then **auto-renews** at the plan price. One trial per domain per product: buying the same product again after cancelling is charged immediately, to account credit, in USDC with `"payWith": "usdc"` (HTTP 402, then repeat with `PAYMENT-SIGNATURE`; kept as account credit if provisioning fails), or by card with `"payWith": "card"` (a hold, captured only if provisioning succeeds). Charges count toward the monthly API spend limit. **Nameservers:** the domain is switched to Porkbun nameservers if it isn't on them already; send `agreeToNameserverChange: true` to allow that. **By product:** - **Secure Static Hosting** (`PIXIESECURESTATIC...`): setup can take a moment; if `status` is `PENDING`, poll `/hosting/get` until `ACTIVE`, then upload with `/hosting/deploy`. - **Cloud for WordPress** (`CLOUDWORDPRESS...`): a managed WordPress site. Edit its content with `/hosting/wpRequest` and `/hosting/wpUploadMedia` (no WordPress password needed), or mint REST API credentials with `/hosting/createWpCredentials` for your own code; the file endpoints don't apply. - **Link in Bio** (`PIXIELINKSM1` monthly, `PIXIELINKSY1` yearly): a paid page of links (1000 links and every feature). Over a free Link in Bio page (most .com domains registered at Porkbun have one) it upgrades the page and keeps its title, links and settings. For a free page, use `/linkinbio/create` instead. Edit the page with the `/linkinbio` endpoints. The free Link in Bio page and the free WordPress preview that come with a domain never block a purchase: the product you buy replaces them. The call can take 30 seconds or more while the site is set up; wait for it rather than retrying (an `Idempotency-Key` makes a retry safe). Supports `dryRun`. **Rate limit:** 10 purchases per account per hour (`dryRun` calls are free). */
+/** Buy a hosting plan (static, WordPress or paid Link in Bio) **Applies to:** Secure Static Hosting, Cloud for WordPress and paid Link in Bio. The `sku` decides which; list them with `/hosting/plans`. Buys a hosting plan for a domain in the account. Send the plan's `sku`, and its `price` from `/hosting/plans` as `acknowledgedCost`, which confirms the person was told the price. **Price and trial:** the first time a domain gets a product, it starts with a **15-day free trial** ($0 now) and then **auto-renews** at the plan price. One trial per domain per product: buying the same product again after cancelling is charged immediately, to account credit, in USDC with `"payWith": "usdc"` (HTTP 402, then repeat with `PAYMENT-SIGNATURE`; kept as account credit if provisioning fails), or by card with `"payWith": "card"` (a hold, captured only if provisioning succeeds). Charges count toward the monthly API spend limit. **Nameservers:** the domain is switched to Porkbun nameservers if it isn't on them already; send `agreeToNameserverChange: true` to allow that. A subdomain's parent is never switched. **On a subdomain** (`/hosting/create/blog.example.com`, a subdomain of a domain in the account): it gets its own plan, paid plans only. `www.` is refused. Before anything is ordered: - Static hosting and Link in Bio need the parent on Porkbun nameservers, or the call answers `PARENT_NAMESERVERS_REQUIRED` (with `parentDomain`). Cloud for WordPress works on any nameservers. - Setup replaces any A/AAAA/CNAME/ALIAS records already at that name. If there are any, the call answers `DNS_CHANGE_CONFIRMATION_REQUIRED` listing them in `dnsChanges.recordsReplaced` and creates and charges nothing; tell the user, and resend with `confirmDnsChanges: true` once they agree. A dry run reports `dnsChanges` and `confirmationRequired` instead of refusing. - If the account's login or backup email is delivered at that very name, only a full-access credential may do it (`LOGIN_EMAIL_PROTECTED`). Cancelling the plan later removes its records from the parent's zone. **By product:** - **Secure Static Hosting** (`PIXIESECURESTATIC...`): setup can take a moment; if `status` is `PENDING`, poll `/hosting/get` until `ACTIVE`, then upload with `/hosting/deploy`. - **Cloud for WordPress** (`CLOUDWORDPRESS...`): a managed WordPress site. Edit its content with `/hosting/wpRequest` and `/hosting/wpUploadMedia` (no WordPress password needed), or mint REST API credentials with `/hosting/createWpCredentials` for your own code; the file endpoints don't apply. - **Link in Bio** (`PIXIELINKSM1` monthly, `PIXIELINKSY1` yearly): a paid page of links (1000 links and every feature). Over a free Link in Bio page (most .com domains registered at Porkbun have one) it upgrades the page and keeps its title, links and settings. For a free page, use `/linkinbio/create` instead. Edit the page with the `/linkinbio` endpoints. The free Link in Bio page and the free WordPress preview that come with a domain never block a purchase: the product you buy replaces them. The call can take 30 seconds or more while the site is set up; wait for it rather than retrying (an `Idempotency-Key` makes a retry safe). Supports `dryRun`. **Rate limit:** 10 purchases per account per hour (`dryRun` calls are free). */
 export const createHosting: API.OperationMethod<
   CreateHostingRequest,
   CreateHostingResponse,
@@ -5314,7 +5335,7 @@ export const deleteDns: API.OperationMethod<
 }));
 
 export type DeleteHostingError = BadRequest | PorkbunOpError;
-/** Cancel a hosting plan **Applies to:** Secure Static Hosting, Cloud for WordPress and paid Link in Bio. Cancels the hosting on a domain now. To let a plan run to the end of its term instead, turn auto-renew off with `/hosting/updateAutoRenew`. **By product:** - **Secure Static Hosting and Cloud for WordPress:** the site is taken down (Porkbun schedules the teardown). The domain has used its free trial, so buying the same product again later is charged. - **Link in Bio:** a paid page is taken down too. Its content is archived, not deleted (support can restore it); `/linkinbio/create` starts a new free page from placeholder content. A free page has nothing to cancel and returns `NOT_SUPPORTED_FOR_PRODUCT`; free pages can't be turned off through the API. **Errors:** `HOSTING_NOT_FOUND`, `NOT_SUPPORTED_FOR_PRODUCT`. */
+/** Cancel a hosting plan **Applies to:** Secure Static Hosting, Cloud for WordPress and paid Link in Bio. Cancels the hosting on a domain now. To let a plan run to the end of its term instead, turn auto-renew off with `/hosting/updateAutoRenew`. **By product:** - **Secure Static Hosting and Cloud for WordPress:** the site is taken down (Porkbun schedules the teardown). The domain has used its free trial, so buying the same product again later is charged. - **Link in Bio:** a paid page is taken down too. Its content is archived, not deleted (support can restore it); `/linkinbio/create` starts a new free page from placeholder content. A free page has nothing to cancel and returns `NOT_SUPPORTED_FOR_PRODUCT`; free pages can't be turned off through the API. **Confirmation:** send `"confirm": "<the domain>"` (confirm with the account holder first). Without it nothing is cancelled and the call returns `CONFIRMATION_REQUIRED`. `dryRun` previews it, and checks `confirm` the same way. The account holder is emailed when hosting is cancelled through the API. **Errors:** `HOSTING_NOT_FOUND`, `NOT_SUPPORTED_FOR_PRODUCT`, `CONFIRMATION_REQUIRED`. */
 export const deleteHosting: API.OperationMethod<
   DeleteHostingRequest,
   BasicResponse,
@@ -5332,7 +5353,7 @@ export const deleteHosting: API.OperationMethod<
 }));
 
 export type DeleteWebhookError = NotFound | PorkbunOpError;
-/** Delete a webhook endpoint Delete a webhook endpoint by id. Deliveries stop immediately. */
+/** Delete a webhook endpoint Delete a webhook endpoint by id. Deliveries stop immediately. A limited connected app can delete only webhooks it created (INSUFFICIENT_SCOPE otherwise). */
 export const deleteWebhook: API.OperationMethod<
   DeleteWebhookRequest,
   DeleteWebhookResponse,
@@ -5818,7 +5839,7 @@ export const domainStartTransfer: API.OperationMethod<
 }));
 
 export type DomainUpdateAutoRenewError = BadRequest | PorkbunOpError;
-/** Update auto-renew setting Update the auto-renew setting for one or more domains. The domain can be passed in the URL path or in the `domains` array in the request body (or both). Both are combined and deduplicated. */
+/** Update auto-renew setting Update the auto-renew setting for one or more domains. The domain can be passed in the URL path or in the `domains` array in the request body (or both). Both are combined and deduplicated. Turning auto-renew **on** also needs the `purchase` scope, because it sets up renewal charges; turning it off needs only `domains`. Without `purchase`, `on` returns `INSUFFICIENT_SCOPE` with `requiredScope: purchase`. */
 export const domainUpdateAutoRenew: API.OperationMethod<
   DomainUpdateAutoRenewRequest,
   DomainUpdateAutoRenewResponse,
@@ -6034,7 +6055,7 @@ export const emailRenewMailbox: API.OperationMethod<
 }));
 
 export type EmailSetPasswordError = BadRequest | PorkbunOpError;
-/** Set email hosting password Set the password for an email hosting account associated with a domain managed by your API key. */
+/** Set email hosting password Set the password for an email hosting account associated with a domain managed by your API key. A limited connected app can set passwords only on mailboxes it set up (INSUFFICIENT_SCOPE otherwise). */
 export const emailSetPassword: API.OperationMethod<
   EmailSetPasswordRequest,
   BasicResponse,
@@ -6106,7 +6127,7 @@ export const getAns: API.OperationMethod<
 }));
 
 export type GetAnsCheckError = BadRequest | PorkbunOpError;
-/** Verify an agent independently The independent check anyone can run, from public data only: discovery records, a transparency log we trust (only logs on Porkbun's allowlist count, ANS-6 section 4.2), the entry and its Merkle inclusion proof, the log's signed checkpoint, the certificate the host serves, and DANE. Returns `verdict`: `PASS`, `FAIL`, or `INCONCLUSIVE` (we could not look, e.g. the host or log was unreachable; that is not a finding). It also returns `proofs`, the three facts a caller needs before trusting a peer (ANS-6 section 3.1), each `pass` / `fail` / `unknown`: `identity` (a transparency log we trust seals this exact host and the certificate it serves), `liveness` (that registration is valid now), and `possession` (the host completed a TLS handshake with that certificate, which chains to a public root and names the host; where the zone is DNSSEC-signed its TLSA record must agree). `checks` lists every step with `result` `pass` / `fail` / `skip` (does not apply) / `unreachable`, a `severity` (`verdict` steps decide the verdict; `evidence` steps, such as whether the DNS records sealed at registration are still published, are reported only), and a human-readable `detail`. `log` names the transparency log and registry that vouched. There are no assurance tiers: the normative ANS specs (ANS-0..ANS-6, https://github.com/agentnameservice/ans-spec) verify and do not score, so Bronze/Silver/Gold was removed in v3.88. `dnssecOffer` names the domain when `/ans/enableDnssec` can sign the zone so the DANE step applies. **Errors:** `AGENT_NOT_FOUND`, `RATE_LIMIT_EXCEEDED` (120 per hour), `DOMAIN_NOT_ALLOWED` (the key is limited to other domains). */
+/** Verify an agent independently The independent check anyone can run, from public data only: discovery records, a transparency log we trust (only logs on Porkbun's allowlist count, ANS-6 section 4.2), the entry and its Merkle inclusion proof, the log's signed checkpoint, the certificate the host serves, and DANE. Returns `verdict`: `PASS`, `FAIL`, or `INCONCLUSIVE` (we could not look, e.g. the host or log was unreachable; that is not a finding). It also returns `proofs`, the three facts a caller needs before trusting a peer (ANS-6 section 3.1), each `pass` / `fail` / `unknown`: `identity` (a transparency log we trust seals this exact host and the certificate it serves), `liveness` (that registration is valid now), and `possession` (the host completed a TLS handshake with that certificate, which chains to a public root and names the host; where the zone is DNSSEC-signed and the operator publishes TLSA records, one must match). `checks` lists every step with `result` `pass` / `fail` / `skip` (does not apply) / `unreachable`, a `severity` (`verdict` steps decide the verdict; `evidence` steps, such as whether the DNS records sealed at registration are still published, are reported only), and a human-readable `detail`. `log` names the transparency log and registry that vouched. There are no assurance tiers: the normative ANS specs (ANS-0..ANS-6, https://github.com/agentnameservice/ans-spec) verify and do not score, so Bronze/Silver/Gold was removed in v3.88. `dnssecOffer` names the domain when `/ans/enableDnssec` can sign the zone so callers can authenticate the agent's DNS records. **Errors:** `AGENT_NOT_FOUND`, `RATE_LIMIT_EXCEEDED` (120 per hour), `DOMAIN_NOT_ALLOWED` (the key is limited to other domains). */
 export const getAnsCheck: API.OperationMethod<
   GetAnsCheckRequest,
   AnsCheckResponse,
@@ -6142,7 +6163,7 @@ export const getApikey: API.OperationMethod<
 }));
 
 export type GetApikeyShareError = BadRequest | PorkbunOpError;
-/** List site shares This account's site shares (`/apikey/share`), newest first: `status` is `PENDING` (waiting for the account holder's approval), `ACTIVE` (approved, link not used), `CLAIMED` (the other person connected), `REVOKED` or `EXPIRED`. For an `ACTIVE` share, keys with full access or the `account` permission also get `shareUrl`, `qrCodeUrl`, `shareCode` and `handoffPrompt` to pass on; other keys see the share without them. A domain-limited key sees only its domains' shares. Also available via GET. **`approveUrl` is null on a PENDING share, on purpose.** The approval link grants access to the domain, so it is returned once -- when the share is created -- and never again; re-serving it here would let any key that can read shares harvest pending links. `approveUrlNote` says so in the response. A lost link is replaced by revoking the share and creating another. */
+/** List site shares This account's site shares (`/apikey/share`), newest first: `status` is `PENDING` (waiting for the account holder's approval), `ACTIVE` (approved, link not used), `CLAIMED` (the other person connected), `REVOKED` or `EXPIRED`. For an `ACTIVE` share, the account holder's own keys with full access or the `account` permission, and full-access connected apps, also get `shareUrl`, `qrCodeUrl`, `shareCode` and `handoffPrompt` to pass on; other credentials (including a connected app with limited access, which could otherwise claim the share for itself) see the share without them and get `shareUrlNote` instead. A domain-limited key sees only its domains' shares. Also available via GET. **`approveUrl` is null on a PENDING share, on purpose.** The approval link grants access to the domain, so it is returned once -- when the share is created -- and never again; re-serving it here would let any key that can read shares harvest pending links. `approveUrlNote` says so in the response. A lost link is replaced by revoking the share and creating another. */
 export const getApikeyShare: API.OperationMethod<
   GetApikeyShareRequest,
   GetApikeyShareResponse,
@@ -6624,7 +6645,7 @@ export const getPricingGet: API.OperationMethod<
 }));
 
 export type GetSslError = BadRequest | PorkbunOpError;
-/** Retrieve SSL bundle Retrieve the Let's Encrypt SSL certificate bundle for a domain. The certificate must already be issued (status HAVECERT). Token-based access is not supported for this endpoint. Supports both GET (with header auth) and POST (with body or header auth). */
+/** Retrieve SSL bundle Retrieve the Let's Encrypt SSL certificate bundle for a domain. The certificate must already be issued (status HAVECERT). Token-based access is not supported for this endpoint. A connected app with limited access gets `INSUFFICIENT_SCOPE` (the private key would outlive its connection); your own keys and full-access apps are not affected. Supports both GET (with header auth) and POST (with body or header auth). */
 export const getSsl: API.OperationMethod<
   GetSslRequest,
   GetSslResponse,
@@ -6642,7 +6663,7 @@ export const getSsl: API.OperationMethod<
 }));
 
 export type GetSslRetrieveError = BadRequest | PorkbunOpError;
-/** Retrieve SSL bundle Retrieve the Let's Encrypt SSL certificate bundle for a domain. The certificate must already be issued (status HAVECERT). Token-based access is not supported for this endpoint. Supports both GET (with header auth) and POST (with body or header auth). */
+/** Retrieve SSL bundle Retrieve the Let's Encrypt SSL certificate bundle for a domain. The certificate must already be issued (status HAVECERT). Token-based access is not supported for this endpoint. A connected app with limited access gets `INSUFFICIENT_SCOPE` (the private key would outlive its connection); your own keys and full-access apps are not affected. Supports both GET (with header auth) and POST (with body or header auth). */
 export const getSslRetrieve: API.OperationMethod<
   GetSslRetrieveRequest,
   GetSslRetrieveResponse,
@@ -6678,7 +6699,7 @@ export const getTransferGet: API.OperationMethod<
 }));
 
 export type GetWebhookError = NotFound | PorkbunOpError;
-/** Get a webhook endpoint Fetch a single webhook endpoint by id, with delivery health. The signing secret is included for keys with full access or the account scope; read-only keys get it omitted. Read-only; supports GET (header auth) or POST (body or header auth). */
+/** Get a webhook endpoint Fetch a single webhook endpoint by id, with delivery health. The signing secret is included for keys with full access or the account scope; read-only keys get it omitted, and a limited connected app gets it only for webhooks it created. Read-only; supports GET (header auth) or POST (body or header auth). */
 export const getWebhook: API.OperationMethod<
   GetWebhookRequest,
   WebhookEndpointResponse,
@@ -6750,7 +6771,7 @@ export const hostingCreateStaging: API.OperationMethod<
 }));
 
 export type HostingCreateWpCredentialsError = BadRequest | PorkbunOpError;
-/** Mint WordPress REST API credentials (WordPress only) **To edit a site's content from an agent, use `/hosting/wpRequest` and `/hosting/wpUploadMedia` instead: they run inside the site and need no password.** This endpoint is for code that calls the WordPress REST API itself. **Applies to:** Cloud for WordPress only. Creates a WordPress **Application Password** so an agent or integration can drive the site over the WP REST API at `https://{domain}/wp-json/` using HTTP Basic auth. The password is returned **once** -- WordPress stores only a hash. Defaults to a dedicated least-privilege `porkbun-agent` user with the `editor` role (created on first use), which can manage content but not install code. `role: "administrator"` grants full site control **including plugin installation (arbitrary code execution on the site)** and therefore requires `acknowledgeFullAccess: true`. Revoke any time via `/hosting/deleteWpCredentials/{domain}` or in wp-admin under Users -> Profile; the response's `uuid` is what identifies this password there. Requires the site to be provisioned and ACTIVE (poll `/hosting/get/{domain}`). **Site-share keys.** A key from an approved site share (`site`) may mint an `editor` password only, and that password is recorded against the share and **deleted when the share ends** (revoked, returned, or its `accessHours` run out). `role: "administrator"` from a share key returns `SHARE_CANNOT_MINT_ADMIN`, because the password would outlive the share: use `/hosting/wpRequest/{domain}` with `asAdministrator`, which runs inside WordPress and stores no password. Free **preview** sites (the $0 parked plan) are excluded -- they return `PREVIEW_SITE_NOT_SUPPORTED`; upgrade to a paid plan first. Works on any Cloud for WordPress site in the account regardless of whether it was provisioned via the API or the website, including sites migrated onto WP Cloud from the legacy WordPress product. For `role: "administrator"` the site's actual administrator account is looked up rather than assumed, so a renamed admin user is handled. **Rate limit:** 20 mints per account per hour (`dryRun` calls are free). */
+/** Mint WordPress REST API credentials (WordPress only) **To edit a site's content from an agent, use `/hosting/wpRequest` and `/hosting/wpUploadMedia` instead: they run inside the site and need no password.** This endpoint is for code that calls the WordPress REST API itself. **Applies to:** Cloud for WordPress only. Creates a WordPress **Application Password** so an agent or integration can drive the site over the WP REST API at `https://{domain}/wp-json/` using HTTP Basic auth. The password is returned **once** -- WordPress stores only a hash. Defaults to a dedicated least-privilege `porkbun-agent` user with the `editor` role (created on first use), which can manage content but not install code. `role: "administrator"` grants full site control **including plugin installation (arbitrary code execution on the site)** and therefore requires `acknowledgeFullAccess: true`. Revoke any time via `/hosting/deleteWpCredentials/{domain}` or in wp-admin under Users -> Profile; the response's `uuid` is what identifies this password there. Requires the site to be provisioned and ACTIVE (poll `/hosting/get/{domain}`). **Connected apps.** A password minted by a connected app (editor or administrator) is recorded against it and **deleted when the app is disconnected** from API Access. Passwords minted with your own API keys are not affected when you delete or rotate the key. **Site-share keys.** A key from an approved site share (`site`) may mint an `editor` password only, and that password is recorded against the share and **deleted when the share ends** (revoked, returned, or its `accessHours` run out). `role: "administrator"` from a share key returns `SHARE_CANNOT_MINT_ADMIN`, because the password would outlive the share: use `/hosting/wpRequest/{domain}` with `asAdministrator`, which runs inside WordPress and stores no password. Free **preview** sites (the $0 parked plan) are excluded -- they return `PREVIEW_SITE_NOT_SUPPORTED`; upgrade to a paid plan first. Works on any Cloud for WordPress site in the account regardless of whether it was provisioned via the API or the website, including sites migrated onto WP Cloud from the legacy WordPress product. For `role: "administrator"` the site's actual administrator account is looked up rather than assumed, so a renamed admin user is handled. **Rate limit:** 20 mints per account per hour (`dryRun` calls are free). */
 export const hostingCreateWpCredentials: API.OperationMethod<
   HostingCreateWpCredentialsRequest,
   HostingCreateWpCredentialsResponse,
@@ -7128,7 +7149,7 @@ export const hostingSetStagingEnvironment: API.OperationMethod<
 }));
 
 export type HostingSetStagingGateError = BadRequest | PorkbunOpError;
-/** Set staging password protection **Applies to:** Cloud for WordPress (not the free preview). `enabled` turns the password page on or off; `password` (4-64 characters) changes it. Turning protection off makes a copy of the live site public (it stays marked not to be indexed). The response includes the current password. Supports `dryRun`. Not available with sandbox keys. **Errors:** `STAGING_NOT_FOUND`, `STAGING_NOT_READY`, `INVALID_INPUT`, `UPSTREAM_UNAVAILABLE`. */
+/** Set staging password protection **Applies to:** Cloud for WordPress (not the free preview). `enabled` turns the password page on or off; `password` (4-64 characters) changes it. While it is on, direct links to uploaded files are blocked too. Turning protection off makes a copy of the live site public (it stays marked not to be indexed). The response includes the current password. Supports `dryRun`. Not available with sandbox keys. **Errors:** `STAGING_NOT_FOUND`, `STAGING_NOT_READY`, `INVALID_INPUT`, `UPSTREAM_UNAVAILABLE`. */
 export const hostingSetStagingGate: API.OperationMethod<
   HostingSetStagingGateRequest,
   HostingSetStagingGateResponse,
@@ -7182,7 +7203,7 @@ export const hostingSetWordPressVersion: API.OperationMethod<
 }));
 
 export type HostingUpdateAutoRenewError = BadRequest | PorkbunOpError;
-/** Turn hosting auto-renew on or off **Applies to:** Secure Static Hosting, Cloud for WordPress and paid Link in Bio. The same switch as on the hosting page on porkbun.com. Off: the plan stays active until `expireDate` and is not charged again (a trial ends without a charge); after that the hosting is removed (a Link in Bio page is taken down; its content is archived). On: it renews before `expireDate` at the plan price. `GET /hosting/get` shows the current setting (`autoRenew`). Free plans never renew, so they return `NOT_SUPPORTED_FOR_PRODUCT`. Supports `dryRun`. Not available with sandbox keys. **Errors:** `HOSTING_NOT_FOUND`, `NOT_SUPPORTED_FOR_PRODUCT`, `INVALID_INPUT`, `UPDATE_FAILED`. */
+/** Turn hosting auto-renew on or off **Applies to:** Secure Static Hosting, Cloud for WordPress and paid Link in Bio. The same switch as on the hosting page on porkbun.com. Off: the plan stays active until `expireDate` and is not charged again (a trial ends without a charge); after that the hosting is removed (a Link in Bio page is taken down; its content is archived). On: it renews before `expireDate` at the plan price. `GET /hosting/get` shows the current setting (`autoRenew`). Free plans never renew, so they return `NOT_SUPPORTED_FOR_PRODUCT`. Supports `dryRun`. Not available with sandbox keys. Turning auto-renew **on** also needs the `purchase` scope, because it leads to a charge; turning it off needs only `hosting`. **Errors:** `HOSTING_NOT_FOUND`, `NOT_SUPPORTED_FOR_PRODUCT`, `INVALID_INPUT`, `UPDATE_FAILED`, `INSUFFICIENT_SCOPE`. */
 export const hostingUpdateAutoRenew: API.OperationMethod<
   HostingUpdateAutoRenewRequest,
   HostingUpdateAutoRenewResponse,
@@ -7200,7 +7221,7 @@ export const hostingUpdateAutoRenew: API.OperationMethod<
 }));
 
 export type HostingWpRequestError = BadRequest | PorkbunOpError;
-/** Edit a WordPress site: one REST API call, run inside the site **Applies to:** Cloud for WordPress (not the free preview). The way to change a WordPress site's content without credentials: one WordPress REST API call, e.g. `GET /wp/v2/pages` (list), `GET /wp/v2/pages/12` with `{"context": "edit"}` (raw block markup to edit), `POST /wp/v2/pages/12` with `{"content": "..."}` (update), `POST /wp/v2/posts` (create). Runs inside the site: WordPress's own REST handling is called in-process over WP-CLI, as a WordPress user, so no application password is created, stored or returned, and it works whatever the domain's DNS points at. By default it acts as the dedicated `porkbun-agent` editor (created on first use): pages, posts, media, comments, menus. Site settings (title, tagline, homepage), plugins, themes and users need an administrator: send `asAdministrator` and `acknowledgeFullAccess`. Each call takes a few seconds. The response is WordPress's own: `httpStatus`, `data` (its JSON), and `total`/`totalPages` on lists. A WordPress error (4xx/5xx) returns `status: ERROR`, `code: WP_REST_ERROR`, with WordPress's code and message in `data`. Answers over about 400 KB return `WP_RESPONSE_TOO_LARGE`: narrow them with `_fields`, `per_page` or a single id. Writes support `dryRun`. Rate limit: 600 calls per account per hour. Site-share keys (`site`) can use it. Agents that make their own HTTP requests can instead mint credentials with `/hosting/createWpCredentials` and call `https://{domain}/wp-json/` directly. **Errors:** `WP_REST_ERROR`, `WP_RESPONSE_TOO_LARGE`, `FULL_ACCESS_ACKNOWLEDGMENT_REQUIRED`, `WP_CLI_FAILED` (the site did not answer), `INVALID_INPUT`, `HOSTING_NOT_FOUND`, `PREVIEW_SITE_NOT_SUPPORTED`, `NOT_SUPPORTED_FOR_PRODUCT`. */
+/** Edit a WordPress site: one REST API call, run inside the site **Applies to:** Cloud for WordPress (not the free preview). The way to change a WordPress site's content without credentials: one WordPress REST API call, e.g. `GET /wp/v2/pages` (list), `GET /wp/v2/pages/12` with `{"context": "edit"}` (raw block markup to edit), `POST /wp/v2/pages/12` with `{"content": "..."}` (update), `POST /wp/v2/posts` (create). Runs inside the site: WordPress's own REST handling is called in-process over WP-CLI, as a WordPress user, so no application password is created, stored or returned, and it works whatever the domain's DNS points at. By default it acts as the dedicated `porkbun-agent` editor (created on first use): pages, posts, media, comments, menus. Site settings (title, tagline, homepage), plugins, themes and users need an administrator: send `asAdministrator` and `acknowledgeFullAccess`. Each call takes a few seconds. The response is WordPress's own: `httpStatus`, `data` (its JSON), and `total`/`totalPages` on lists. A WordPress error (4xx/5xx) returns `status: ERROR`, `code: WP_REST_ERROR`, with WordPress's code and message in `data`. Answers over about 400 KB return `WP_RESPONSE_TOO_LARGE`: narrow them with `_fields`, `per_page` or a single id. Writes support `dryRun`. Rate limit: 600 calls per account per hour. Keys and connected apps without full access, and site-share keys, can use it except to create or change WordPress users, create application passwords, or use `/batch/` (`INSUFFICIENT_SCOPE`): that access would outlast the key. Reading users is allowed. Agents that make their own HTTP requests can instead mint credentials with `/hosting/createWpCredentials` and call `https://{domain}/wp-json/` directly. **Errors:** `WP_REST_ERROR`, `WP_RESPONSE_TOO_LARGE`, `FULL_ACCESS_ACKNOWLEDGMENT_REQUIRED`, `WP_CLI_FAILED` (the site did not answer), `INVALID_INPUT`, `HOSTING_NOT_FOUND`, `PREVIEW_SITE_NOT_SUPPORTED`, `NOT_SUPPORTED_FOR_PRODUCT`. */
 export const hostingWpRequest: API.OperationMethod<
   HostingWpRequestRequest,
   HostingWpRequestResponse,
@@ -7506,7 +7527,7 @@ export const listTransfersGet: API.OperationMethod<
 }));
 
 export type ListWebhookError = BadRequest | PorkbunOpError;
-/** List webhook endpoints List all webhook endpoints registered on the authenticated account, with delivery health. Each endpoint's signing secret is included for keys with full access or the account scope; read-only keys get it omitted. Read-only; supports GET (header auth) or POST (body or header auth). */
+/** List webhook endpoints List all webhook endpoints registered on the authenticated account, with delivery health. Each endpoint's signing secret is included for keys with full access or the account scope; read-only keys get it omitted, and a limited connected app gets it only for webhooks it created. Read-only; supports GET (header auth) or POST (body or header auth). */
 export const listWebhook: API.OperationMethod<
   ListWebhookRequest,
   WebhookListResponse,
@@ -7732,7 +7753,7 @@ export const revokeAns: API.OperationMethod<
 }));
 
 export type RevokeApikeyError = BadRequest | PorkbunOpError;
-/** Revoke the calling API key Permanently revokes **the key making this call**, nothing else: a key can only revoke itself, so this cannot be used to change any other key. Use it when an agent or script is finished, or suspects its key has leaked. Any key can call it, including a read-only one. Requires `"confirm": "revoke"` (without it the response says which key would be revoked). Supports `dryRun`. The key stops working within a few seconds and cannot be restored; if it belongs to an app connected over OAuth, that app is disconnected. Works for sandbox keys too. A key made by site sharing can call it to give its access back; the share is then recorded as revoked and the account holder is emailed. **Errors:** `CONFIRMATION_REQUIRED`, `NOT_SUPPORTED_FOR_PRODUCT` (the request was not made with an API key). */
+/** Revoke the calling API key Permanently revokes **the key making this call**, nothing else: a key can only revoke itself, so this cannot be used to change any other key. Use it when an agent or script is finished, or suspects its key has leaked. Any key can call it, including a read-only one. Requires `"confirm": "revoke"` (without it the response says which key would be revoked). Supports `dryRun`, which checks `confirm` the same way. The key stops working within a few seconds and cannot be restored; if it belongs to an app connected over OAuth, that app is disconnected. Works for sandbox keys too. A key made by site sharing can call it to give its access back; the share is then recorded as revoked and the account holder is emailed. **Errors:** `CONFIRMATION_REQUIRED`, `NOT_SUPPORTED_FOR_PRODUCT` (the request was not made with an API key). */
 export const revokeApikey: API.OperationMethod<
   RevokeApikeyRequest,
   RevokeApikeyResponse,
@@ -7840,7 +7861,7 @@ export const searchCloseout: API.OperationMethod<
 }));
 
 export type SetAutoTopupError = BadRequest | PorkbunOpError;
-/** Configure auto top-up Set the top-up amount, and/or switch auto top-up on or off. `amount` stands on its own. It is what a top-up adds, and `POST /account/topup` charges the same figure on demand, so setting it without automating anything is a normal call: `{"amount": 10000}`. `enabled: true` additionally makes it fire by itself and requires `threshold` (the balance, in integer US cents, below which a top-up happens) plus an amount -- either in the same call or already on file. `enabled: false` stops it firing on a threshold and **keeps the amount**, because on-demand top-ups still use it. **`amount` set over the API is capped at $500** ($5 minimum), because that value is also what `POST /account/topup` charges -- an API key free to set it to anything would be setting its own limit, which is not a limit. A larger amount set by the account holder at porkbun.com/account/api is honoured as-is. No card is touched here, and one cannot be added over the API. Supports `dryRun`. */
+/** Configure auto top-up Set the top-up amount, and/or switch auto top-up on or off. `amount` stands on its own. It is what a top-up adds, and `POST /account/topup` charges the same figure on demand, so setting it without automating anything is a normal call: `{"amount": 10000}`. `enabled: true` additionally makes it fire by itself and requires `threshold` (the balance, in integer US cents, below which a top-up happens) plus an amount -- either in the same call or already on file. `enabled: false` stops it firing on a threshold and **keeps the amount**, because on-demand top-ups still use it. **`amount` set over the API is capped at $500** ($5 minimum), because that value is also what `POST /account/topup` charges -- an API key free to set it to anything would be setting its own limit, which is not a limit. A larger amount set by the account holder at porkbun.com/account/api is honoured as-is. No card is touched here, and one cannot be added over the API. Supports `dryRun`. Accounts that pay by bank transfer only (ACH) cannot switch auto top-up on (`TOPUP_NOT_AVAILABLE`): it charges a card. */
 export const setAutoTopup: API.OperationMethod<
   SetAutoTopupRequest,
   AutoTopupResponse,
@@ -7894,7 +7915,7 @@ export const testWebhook: API.OperationMethod<
 }));
 
 export type TopupAccountCreditError = BadRequest | PorkbunOpError;
-/** Top up account credit now **Charges the saved payment method** and adds the money to account credit immediately. The call that unblocks work already in progress: enabling auto top-up does nothing until the next order trips the threshold, which is no help to a caller holding an `INSUFFICIENT_FUNDS` response right now. **`amount` is optional.** Omitted, it charges the account's configured top-up amount, or $50 if the account has never set one -- `amountSource` in the response says which of `configured`, `default` or `request` applied. Supplied, it charges that figure for this call only and leaves the stored setting alone, which is the point: an agent could always have written the amount to `/account/autoTopup` first, and making it do that turns a one-off charge into a silent edit of a setting the customer owns. The card itself can only be saved outside the API, and a supplied amount is held to the same 500-50000 cent range as one set through `/account/autoTopup`. On top of that the dollars are bounded by the month: the account's **monthly spend limit** caps top-ups as well as domain spend (it is the account saying how much the API may move, and a card charge is the API moving money), and an account that has never set one still gets a $100/month ceiling. Card, auto top-ups set off by an API purchase, MPP and USDC all count toward it -- `monthlyCeiling` and `ceilingSource` on `GET /account/autoTopup` say which is in force. Top-ups are also limited to 5 per day and 20 per month (`TOPUP_LIMIT_EXCEEDED`), and every successful charge emails the account holder. **Primary and backup cards.** An account can save up to three cards on the website, one primary and the rest backups. A top-up charges the primary; if it is declined, it tries each backup in turn and charges at most one card. It does not fall back after a decline that suggests fraud (Radar blocks, lost or stolen cards). The response names the card that paid (`card`), sets `usedBackup` when a backup stepped in, and lists any card declined first in `declinedFirst`, so you can tell the account holder their primary card needs attention. `GET /account/autoTopup` lists the saved cards. Errors that matter: `NO_PAYMENT_METHOD` (nothing saved to charge, or every card is marked as no longer chargeable -- the account holder has to add a card or buy credit on the website), `CARD_DECLINED` (every card tried was declined and nothing was added; `declined` lists each card with its decline code), `TOPUP_FAILED` (nothing was charged; retry once). With a sandbox key this grants simulated credit and charges nothing (`simulated: true`). Supports `dryRun`, which previews the amount and charges nothing in any environment. Honours `Idempotency-Key`. */
+/** Top up account credit now **Charges the saved payment method** and adds the money to account credit immediately. The call that unblocks work already in progress: enabling auto top-up does nothing until the next order trips the threshold, which is no help to a caller holding an `INSUFFICIENT_FUNDS` response right now. **`amount` is optional.** Omitted, it charges the account's configured top-up amount, or $50 if the account has never set one -- `amountSource` in the response says which of `configured`, `default` or `request` applied. Supplied, it charges that figure for this call only and leaves the stored setting alone, which is the point: an agent could always have written the amount to `/account/autoTopup` first, and making it do that turns a one-off charge into a silent edit of a setting the customer owns. The card itself can only be saved outside the API, and a supplied amount is held to the same 500-50000 cent range as one set through `/account/autoTopup`. On top of that the dollars are bounded by the month: the account's **monthly spend limit** caps top-ups as well as domain spend (it is the account saying how much the API may move, and a card charge is the API moving money), and an account that has never set one still gets a $100/month ceiling. Card, auto top-ups set off by an API purchase, MPP and USDC all count toward it -- `monthlyCeiling` and `ceilingSource` on `GET /account/autoTopup` say which is in force. Top-ups are also limited to 5 per day and 20 per month (`TOPUP_LIMIT_EXCEEDED`), and every successful charge emails the account holder. **Primary and backup cards.** An account can save up to three cards on the website, one primary and the rest backups. A top-up charges the primary; if it is declined, it tries each backup in turn and charges at most one card. It does not fall back after a decline that suggests fraud (Radar blocks, lost or stolen cards). The response names the card that paid (`card`), sets `usedBackup` when a backup stepped in, and lists any card declined first in `declinedFirst`, so you can tell the account holder their primary card needs attention. `GET /account/autoTopup` lists the saved cards. Errors that matter: `NO_PAYMENT_METHOD` (nothing saved to charge, or every card is marked as no longer chargeable -- the account holder has to add a card or buy credit on the website), `CARD_DECLINED` (every card tried was declined and nothing was added; `declined` lists each card with its decline code), `TOPUP_FAILED` (nothing was charged; retry once). With a sandbox key this grants simulated credit and charges nothing (`simulated: true`). Supports `dryRun`, which previews the amount and charges nothing in any environment. Honours `Idempotency-Key`. An account that pays by bank transfer only (ACH) is never topped up by card: this call returns `TOPUP_NOT_AVAILABLE`, and the user adds credit by bank transfer on the website. */
 export const topupAccountCredit: API.OperationMethod<
   TopupAccountCreditRequest,
   TopupAccountCreditResponse,
@@ -7966,7 +7987,7 @@ export const topupMpp: API.OperationMethod<
 }));
 
 export type TransferDomainError = PorkbunOpError;
-/** Initiate a domain transfer Initiates an inbound domain transfer to Porkbun, paid from account credit, directly in USDC, or by card. The transfer is processed asynchronously and typically takes 5-7 days to complete. **Requirements:** - Account email and phone must be verified. - Sufficient account credit to cover the transfer cost, or `"payWith": "usdc"` / `"card"` to pay directly. - Domain must not already be in your account. - No other active transfer for the same domain. - `.uk` and manage-only TLDs are not supported via API. - Premium domain transfers are not supported via API. - Some registries refuse registrant contacts on temporary or encrypted email providers and suspend domains that use one. `.in` and its second levels are the first; a transfer whose registrant contact uses one is refused with `REGISTRANT_EMAIL_NOT_ACCEPTED` before any charge. This is about the contact recorded on the domain, not about who hosts mail for it. ## Dry run Add `dryRun: true` to validate everything and preview the cost WITHOUT initiating the transfer or charging -- nothing is created. Example response: ```json { "status": "SUCCESS", "dryRun": true, "wouldSucceed": true, "operation": "transfer", "domain": "example.com", "tld": "com", "available": "unavailable", "premium": false, "duration": 1, "cost": 999, "costDisplay": "$9.99", "balance": 5000, "sufficientFunds": true, "message": "Dry run: this transfer would succeed and cost $9.99. No order was created and no charge was made.", "requestId": "019e04fa-5f22-7c93-8a41-2e9d0b3f6c77" } ``` **Paying for it.** Two ways. **From prepaid account credit** (the default): no card on file is charged at purchase time, so the balance has to be there first. Read it with `GET /account/balance`; add to it with `POST /account/topup` (a saved card, with the account holder's OK), `POST /account/topupMpp` (the user's card from a Stripe Link agent wallet), `POST /account/topupCrypto` (USDC) or at https://porkbun.com/account/credit, and auto top-up at https://porkbun.com/account/api keeps it filled. Too little credit returns `INSUFFICIENT_FUNDS` with `cost`, `balance`, `shortfall` and `usdcAmountToCover` in cents. **Or directly in USDC:** add `"payWith": "usdc"` and an x402 client pays the HTTP 402 this returns (`PAYMENT_REQUIRED`, terms in the `PAYMENT-REQUIRED` header) and repeats the request with `PAYMENT-SIGNATURE`; no credit is needed, and if the purchase fails the payment stays on the account as credit (https://porkbun.com/llms/guides/pay-with-usdc-x402). **Or by card with a hold:** `"payWith": "card"` returns a single-use `payUrl` to pay from a Stripe Link agent wallet (it only authorizes); repeat with `cardPaymentId`, and the hold is captured if the purchase succeeds or released if it fails (https://porkbun.com/llms/guides/pay-with-card-mpp). Either way the account's monthly API spend limit applies ($100 a month until the account holder sets their own; `MONTHLY_SPEND_LIMIT_EXCEEDED`). `dryRun: true` reports cost and balance without charging, and `dryRun` with `cost: 0` returns a quote. */
+/** Initiate a domain transfer Initiates an inbound domain transfer to Porkbun, paid from account credit, directly in USDC, or by card. The transfer is processed asynchronously and typically takes 5-7 days to complete. **Requirements:** - Account email and phone must be verified. - Sufficient account credit to cover the transfer cost, or `"payWith": "usdc"` / `"card"` to pay directly. - Domain must not already be registered at Porkbun, in your account or another (`DOMAIN_ALREADY_AT_PORKBUN` for another account; nothing is charged, dry runs included). - No other active transfer for the same domain, in your account or another (`TRANSFER_IN_PROGRESS`; nothing is charged). Long-failed attempts by other accounts do not block it. - `.uk` and manage-only TLDs are not supported via API. - Premium domain transfers are not supported via API. - Some registries refuse registrant contacts on temporary or encrypted email providers and suspend domains that use one. `.in` and its second levels are the first; a transfer whose registrant contact uses one is refused with `REGISTRANT_EMAIL_NOT_ACCEPTED` before any charge. This is about the contact recorded on the domain, not about who hosts mail for it. ## Dry run Add `dryRun: true` to validate everything and preview the cost WITHOUT initiating the transfer or charging -- nothing is created. Example response: ```json { "status": "SUCCESS", "dryRun": true, "wouldSucceed": true, "operation": "transfer", "domain": "example.com", "tld": "com", "available": "unavailable", "premium": false, "duration": 1, "cost": 999, "costDisplay": "$9.99", "balance": 5000, "sufficientFunds": true, "message": "Dry run: this transfer would succeed and cost $9.99. No order was created and no charge was made.", "requestId": "019e04fa-5f22-7c93-8a41-2e9d0b3f6c77" } ``` **Paying for it.** Two ways. **From prepaid account credit** (the default): no card on file is charged at purchase time, so the balance has to be there first. Read it with `GET /account/balance`; add to it with `POST /account/topup` (a saved card, with the account holder's OK), `POST /account/topupMpp` (the user's card from a Stripe Link agent wallet), `POST /account/topupCrypto` (USDC) or at https://porkbun.com/account/credit, and auto top-up at https://porkbun.com/account/api keeps it filled. Too little credit returns `INSUFFICIENT_FUNDS` with `cost`, `balance`, `shortfall` and `usdcAmountToCover` in cents. **Or directly in USDC:** add `"payWith": "usdc"` and an x402 client pays the HTTP 402 this returns (`PAYMENT_REQUIRED`, terms in the `PAYMENT-REQUIRED` header) and repeats the request with `PAYMENT-SIGNATURE`; no credit is needed, and if the purchase fails the payment stays on the account as credit (https://porkbun.com/llms/guides/pay-with-usdc-x402). **Or by card with a hold:** `"payWith": "card"` returns a single-use `payUrl` to pay from a Stripe Link agent wallet (it only authorizes); repeat with `cardPaymentId`, and the hold is captured if the purchase succeeds or released if it fails (https://porkbun.com/llms/guides/pay-with-card-mpp). Either way the account's monthly API spend limit applies ($100 a month until the account holder sets their own; `MONTHLY_SPEND_LIMIT_EXCEEDED`). `dryRun: true` reports cost and balance without charging, and `dryRun` with `cost: 0` returns a quote. */
 export const transferDomain: API.OperationMethod<
   TransferDomainRequest,
   TransferDomainResponse2,
@@ -10905,6 +10926,7 @@ function __c131(j: number): any {
           claimed: S.optional(S.NullOr(S.String)),
           claimedVia: S.optional(S.NullOr(S.String)),
           shareUrl: S.optional(S.String),
+          shareUrlNote: S.optional(S.String),
           qrCodeUrl: S.optional(S.String),
           shareCode: S.optional(S.String),
           handoffPrompt: S.optional(S.String),
@@ -11302,6 +11324,7 @@ function __c157(j: number): any {
           acknowledgedCost: S.Number,
           agreeToTerms: S.String,
           agreeToNameserverChange: S.optional(S.Boolean),
+          confirmDnsChanges: S.optional(S.Boolean),
           payWith: S.optional(S.String),
           usdcCheckoutId: S.optional(S.String),
           cardPaymentId: S.optional(S.String),
@@ -11575,6 +11598,8 @@ function __c167(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.String.pipe(T.Label()),
+          confirm: S.String,
+          dryRun: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/hosting/delete/{domain}", code: 200 })),
       ).annotate({ identifier: "DeleteHostingRequest" });
   }

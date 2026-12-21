@@ -42,7 +42,8 @@ export type ZonalShiftTaskState =
   | "CANCEL_REQUESTED"
   | "CANCELED"
   | "COMPLETED"
-  | "FAILED";
+  | "FAILED"
+  | (string & {});
 /** Parameters of a `DISABLE_ZONE` drill. */
 export interface DisableZoneDrillConfig {
   /** ID of the availability zone to disable during the drill. */

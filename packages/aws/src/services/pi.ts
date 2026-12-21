@@ -209,11 +209,11 @@ export interface GetPerformanceAnalysisReportRequest {
 export type AnalysisStatus = "RUNNING" | "SUCCEEDED" | "FAILED" | (string & {});
 export type ContextType = "CAUSAL" | "CONTEXTUAL" | (string & {});
 export type Severity = "LOW" | "MEDIUM" | "HIGH" | (string & {});
-export type MarkdownString = string | redacted.Redacted<string>;
+export type MarkdownString = redacted.Redacted<string>;
 export interface Recommendation {
   RecommendationId?: string | undefined;
-  RecommendationDescription?: string | redacted.Redacted<string> | undefined;
-  RecommendationDetails?: string | redacted.Redacted<string> | undefined;
+  RecommendationDescription?: redacted.Redacted<string> | undefined;
+  RecommendationDetails?: redacted.Redacted<string> | undefined;
 }
 export type RecommendationList = Recommendation[];
 export type DescriptiveString = string;
@@ -237,7 +237,7 @@ export interface Insight {
   EndTime?: Date | undefined;
   Severity?: Severity | undefined;
   SupportingInsights?: Insight[] | undefined;
-  Description?: string | redacted.Redacted<string> | undefined;
+  Description?: redacted.Redacted<string> | undefined;
   Recommendations?: Recommendation[] | undefined;
   InsightData?: Data[] | undefined;
   BaselineData?: Data[] | undefined;

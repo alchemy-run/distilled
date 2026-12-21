@@ -54,12 +54,12 @@ export interface ChangeDatabaseUserPasswordRequest {
   /** Name of the user to update. */
   username: string;
   /** New password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type CreateDatabaseRequestRegion = "fr-par" | "nl-ams" | "pl-waw";
 export interface CreateDatabaseRequestUser {
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateDatabaseRequest {
   /** The region you want to target */
@@ -90,7 +90,7 @@ export interface CreateDatabaseUserRequest {
   /** Name of the user to create. If it is not already prefixed with the hosting's cPanel username followed by an underscore (e.g. `cpe1234_`), this prefix is automatically added. The resulting name must not exceed 32 characters. */
   username?: string | undefined;
   /** Password of the user to create. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type DeleteDatabaseRequestRegion = "fr-par" | "nl-ams" | "pl-waw";
 export interface DeleteDatabaseRequest {

@@ -3,19 +3,7 @@
   "patches": [
     {
       "op": "remove",
-      "path": "/shapes/com.cloudflare.zero_trust#GatewayProxyEndpointsCreateResultIP/members/ips/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.zero_trust#GatewayProxyEndpointsGetResultIP/members/ips/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.zero_trust#GatewayProxyEndpointsEditResultIP/members/ips/traits/smithy.api#required"
-    },
-    {
-      "op": "remove",
-      "path": "/shapes/com.cloudflare.zero_trust#GatewayProxyEndpointsListResultItemIP/members/ips/traits/smithy.api#required"
+      "path": "/shapes/com.cloudflare.zero_trust#ZeroTrustGatewayProxyEndpointIp/members/ips/traits/smithy.api#required"
     }
   ]
 }

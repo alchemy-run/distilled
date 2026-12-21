@@ -1,0 +1,13 @@
+{
+  "description": "Align zero_trust#DevicesPoliciesDefaultExcludesUpdate with distilled cloudflare/zero-trust putDevicePolicyDefaultExclude",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#UpdateDeviceProfileDefaultExclude/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

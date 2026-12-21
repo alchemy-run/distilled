@@ -43,7 +43,13 @@ export class VaultExtendedInfoAlreadySet
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ status: 412 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CheckRecoveryServiceNameAvailabilityRequest {
   /** The ID of the target subscription. */
@@ -733,7 +739,7 @@ export interface VaultExtendedInfo {
   /** Integrity key. */
   integrityKey?: string | undefined;
   /** Encryption key. */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** Encryption key thumbprint. */
   encryptionKeyThumbprint?: string | undefined;
   /** Algorithm for Vault ExtendedInfo */

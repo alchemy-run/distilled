@@ -1,10 +1,3 @@
-import type { DecodeArgs, EncodeArgs, ErrorOf, ProtocolOf } from "@distilled.cloud/core/protocol";
-import { InvalidInput } from "@distilled.cloud/core/protocol-http";
-import {
-  restProtocol,
-  unknownErrorProps,
-  type RestErrorEnvelope,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * Verified protocols -- the shared bearer-REST protocol, once per API.
  *
@@ -25,11 +18,21 @@ import {
  *             `{ code, message }`, `{ err }` (eSign); its message becomes
  *             the error's `message`.
  */
+
+import type { DecodeArgs, EncodeArgs, ErrorOf, ProtocolOf } from "@distilled.cloud/core/protocol";
+import { InvalidInput } from "@distilled.cloud/core/protocol-http";
+import {
+  restProtocol,
+  unknownErrorProps,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials, invalidNamespace } from "./credentials.ts";
+import { Credentials, invalidNamespace, LoginBaseUrl } from "./credentials.ts";
 import { UnknownVerifiedError, VerifiedParseError, type VerifiedServiceError } from "./errors.ts";
 import type { NamespaceInput } from "./namespace.ts";
 
@@ -41,10 +44,15 @@ import type { NamespaceInput } from "./namespace.ts";
  * so the compiler never infers these back out of the schema generics.
  */
 // Both protocols are built the same way, so they fail the same ways.
-export type VerifiedOpError = VerifiedServiceError | ErrorOf<typeof EsignProtocol>;
+export type VerifiedOpError =
+  | VerifiedServiceError
+  | ErrorOf<typeof EsignProtocol | typeof EsignPublicProtocol>;
 
 /** Context (requirements) shared by every generated Verified operation. */
 export type VerifiedOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the login, which sends no credentials. */
+export type VerifiedPublicOpContext = HttpClient.HttpClient;
 
 /** The call's own namespace, for the credentials of that one call. */
 const CallNamespace = /*@__PURE__*/ Context.Reference<string | undefined>(
@@ -76,6 +84,12 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownVerifiedError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new VerifiedParseError({ body, cause }),
+};
+
 const rest = (path: string) =>
   restProtocol({
     // Resolved on the calling fiber per request.
@@ -85,13 +99,18 @@ const rest = (path: string) =>
       Authorization: `Bearer ${Redacted.value(creds.token)}`,
       ...(creds.namespace === undefined ? {} : { "X-Namespace": creds.namespace }),
     }),
-    errorEnvelope,
     // The docs create an envelope with `POST ... {}`; a bodied call with no
     // body members sends that `{}`.
     emptyJsonBody: true,
-    unknownError: (info) => new UnknownVerifiedError(unknownErrorProps(info)),
-    parseError: ({ body, cause }) => new VerifiedParseError({ body, cause }),
+    ...failures,
   });
+
+const publicRest = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.map(Effect.service(LoginBaseUrl), (baseUrl) => baseUrl),
+  baseUrl: (baseUrl: string) => baseUrl,
+  headers: () => ({}),
+  ...failures,
+});
 
 /**
  * The input without its `namespace`, and that namespace; a namespace that
@@ -131,8 +150,19 @@ const withNamespace = <P extends ReturnType<typeof rest>>(protocol: P) => ({
 
 const esign = /*@__PURE__*/ withNamespace(/*@__PURE__*/ rest(""));
 const aml = /*@__PURE__*/ withNamespace(/*@__PURE__*/ rest("/aml/v1"));
+const esignPublic = {
+  encode: (args: EncodeArgs) => {
+    const split = splitNamespace(args.input);
+    return split instanceof InvalidInput
+      ? Effect.fail(split)
+      : publicRest.encode({ ...args, input: split.input });
+  },
+  decode: (args: DecodeArgs) => publicRest.decode(args),
+};
 
 /** The eSign API: envelopes, documents, recipients, signing. */
 export const EsignProtocol: ProtocolOf<typeof esign> = esign;
+/** The eSign operations that send no credentials: the login. */
+export const EsignPublicProtocol: ProtocolOf<typeof esignPublic> = esignPublic;
 /** The AML API v3: projects, persons, assessments, forms, workflows. */
 export const AmlProtocol: ProtocolOf<typeof aml> = aml;

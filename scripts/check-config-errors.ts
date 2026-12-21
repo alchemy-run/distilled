@@ -36,10 +36,14 @@ class ConfigErrorOnCall extends Data.TaggedError("ConfigErrorOnCall")<{
  * SDK's own class, such as `TokenRequestFailed`).
  */
 const ON_CALL: Record<string, string> = {
+  auth0: "postOauthToken with no tenant domain, from Credentials or TokenBaseUrl",
+  agent37: "an Agent API call with no instance, from the call or an AgentInstance layer",
   azure: "an operation that needs a subscription, when the credentials have none",
   convex: "an API that needs a token or a deployment URL, when the credentials have none",
   daytona: "a toolbox call, when the credentials name no sandbox",
   e2b: "an envd call with no sandbox connection, a volume call with no volume connection",
+  executor: "getHealth with no instance URL, which only a credentials layer sets",
+  okta: "a public /.well-known/ operation with no org URL, from Credentials or ApiBaseUrl",
   s2: "a stream operation, when the credentials have no basin",
   unifi: "a console-hosted call with no console, from the call or a Console layer",
 };
@@ -51,14 +55,14 @@ const ON_CALL: Record<string, string> = {
 const OTHER_TYPES: Record<string, { file: string; name: string; kind: "union" | "service" }> = {
   aws: { file: "errors.ts", name: "CommonErrors", kind: "union" },
   s3: { file: "errors.ts", name: "CommonErrors", kind: "union" },
-  "expo-eas": { file: "credentials.ts", name: "Credentials", kind: "service" },
+  expo: { file: "credentials.ts", name: "Credentials", kind: "service" },
   hashnode: { file: "credentials.ts", name: "Credentials", kind: "service" },
   linear: { file: "credentials.ts", name: "Credentials", kind: "service" },
   railway: { file: "credentials.ts", name: "Credentials", kind: "service" },
 };
 
-/** Packages that are not SDKs. */
-const NOT_SDKS = new Set(["aws4signer", "core", "dev", "upload"]);
+/** Packages that are not SDKs: `gcp` only re-exports `google`. */
+const NOT_SDKS = new Set(["aws4signer", "core", "dev", "gcp", "upload"]);
 
 interface Probe {
   readonly pkg: string;

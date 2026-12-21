@@ -41,7 +41,7 @@ export interface ApplyChorusRequest {
   region?: string | undefined;
 }
 export interface ApplyChorusResponse {
-  ChorusToken?: string | Redacted.Redacted<string> | undefined;
+  ChorusToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface BatchDescribeKTVMusicDetailsRequest {
@@ -84,7 +84,7 @@ export interface KTVBPMInfo {
 }
 export interface KTVMusicDetailInfo {
   KTVMusicBaseInfo?: KTVMusicBaseInfo | undefined;
-  PlayToken?: string | Redacted.Redacted<string> | undefined;
+  PlayToken?: Redacted.Redacted<string> | undefined;
   LyricsUrl?: string | undefined;
   MidiUrl?: string | undefined;
   ChorusClipSet?: ChorusClipList | undefined;

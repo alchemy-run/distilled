@@ -744,17 +744,15 @@ export interface CreateRepoAutomationRequestTriggers {
   /** Runs on the default branch when a security alert of this kind is created in the repository. These are system events without an issue, pull request, or human actor, and cannot be run manually. */
   dependabot_alert?: CreateRepoAutomationRequestTriggersDependabotAlert | undefined;
 }
-export type CreateRepoAutomationRequestReasoningEffortCase1 =
+/** The reasoning effort to use for sessions triggered by this automation. Omit or leave empty to use the model's default. */
+export type CreateRepoAutomationRequestReasoningEffort =
   | "none"
   | "low"
   | "medium"
   | "high"
   | "xhigh"
-  | "max";
-/** The reasoning effort to use for sessions triggered by this automation. Omit or leave empty to use the model's default. */
-export type CreateRepoAutomationRequestReasoningEffort =
-  | string
-  | CreateRepoAutomationRequestReasoningEffortCase1;
+  | "max"
+  | (string & {});
 /** The tools available to the automation. */
 export type CreateRepoAutomationRequestToolsList = Array<string>;
 /** The type of automation, fixed at creation. `personal` keeps it private to its creator and its runs act as that user. `shared` makes it belong to the repository, visible to anyone with read access to the repository and maintainable by anyone with write access to the repository, and its runs act as the Copilot app rather than as a person. `shared` is rejected when repository ownership is not available for the repository. Supported values: `personal`, `shared`. Defaults to `personal`. */
@@ -1525,17 +1523,15 @@ export interface DetachAutomationTagResponse {
   /** Opaque membership version for the next attach or detach. */
   version: string;
 }
-export type EditRepoAutomationRequestReasoningEffortCase1 =
+/** The reasoning effort to use for sessions triggered by this automation. Omit to leave unchanged. Send an empty string to clear the override and use the model's default. */
+export type EditRepoAutomationRequestReasoningEffort =
   | "none"
   | "low"
   | "medium"
   | "high"
   | "xhigh"
-  | "max";
-/** The reasoning effort to use for sessions triggered by this automation. Omit to leave unchanged. Send an empty string to clear the override and use the model's default. */
-export type EditRepoAutomationRequestReasoningEffort =
-  | string
-  | EditRepoAutomationRequestReasoningEffortCase1;
+  | "max"
+  | (string & {});
 export type EditRepoAutomationRequestTriggersIntervalCadenceItem = "hourly" | "daily" | "weekly";
 /** One or more schedules on which the Automation runs. */
 export type EditRepoAutomationRequestTriggersIntervalCadenceList = Array<
@@ -4273,6 +4269,22 @@ export interface GetRepoAutomationResponse {
   updated_at: string;
   /** A GitHub user */
   created_by: CreateRepoAutomationResponseCreatedBy;
+}
+export interface GetRepoAutomationConfigurationRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository. The name is not case sensitive. */
+  repo: string;
+}
+export interface GetRepoAutomationConfigurationResponse {
+  /** Whether repository rollout, visibility restrictions, and effective organization and repository policies permit automations, independent of the caller's write permission. */
+  automations_enabled: boolean;
+  /** Whether automations are enabled and the authenticated caller's token has the repository permission required to manage them. Always false when automations_enabled is false. Creating or changing an automation still validates the submitted definition and current authorization. */
+  can_manage_automations: boolean;
+  /** Whether repository policy permits an automation to accept events from read-access actors. Individual automations may still require write access. */
+  allow_read_access_triggers: boolean;
+  /** Whether effective policy and its enforcement rollout require writes to stay scoped to the triggering resource. */
+  require_trigger_scoped_writes: boolean;
 }
 export interface GetRepoAutomationTagRequest {
   /** The account owner of the repository. The name is not case sensitive. */
@@ -7116,8 +7128,8 @@ export const createRepoAutomationTag: API.OperationMethod<
   CreateRepoAutomationTagError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<CreateRepoAutomationTagRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<CreateRepoAutomationTagResponse>,
+  input: __S(544, __c17, 0) as any as S.Schema<CreateRepoAutomationTagRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<CreateRepoAutomationTagResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -7134,8 +7146,8 @@ export const createRepoAutomationTask: API.OperationMethod<
   CreateRepoAutomationTaskError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<CreateRepoAutomationTaskRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<CreateRepoAutomationTaskResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<CreateRepoAutomationTaskRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<CreateRepoAutomationTaskResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -7152,8 +7164,8 @@ export const deleteRepoAutomation: API.OperationMethod<
   DeleteRepoAutomationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<DeleteRepoAutomationRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<DeleteRepoAutomationResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<DeleteRepoAutomationRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<DeleteRepoAutomationResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -7170,8 +7182,8 @@ export const deleteRepoAutomationTag: API.OperationMethod<
   DeleteRepoAutomationTagError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<DeleteRepoAutomationTagRequest>,
-  output: __S(608, __c19, 0) as any as S.Schema<DeleteRepoAutomationTagResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<DeleteRepoAutomationTagRequest>,
+  output: __S(640, __c20, 0) as any as S.Schema<DeleteRepoAutomationTagResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -7188,7 +7200,7 @@ export const detachAutomationTag: API.OperationMethod<
   DetachAutomationTagError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<DetachAutomationTagRequest>,
+  input: __S(736, __c23, 0) as any as S.Schema<DetachAutomationTagRequest>,
   output: __S(64, __c2, 0) as any as S.Schema<DetachAutomationTagResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -7206,7 +7218,7 @@ export const editRepoAutomation: API.OperationMethod<
   EditRepoAutomationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<EditRepoAutomationRequest>,
+  input: __S(768, __c24, 0) as any as S.Schema<EditRepoAutomationRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<EditRepoAutomationResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -7224,8 +7236,8 @@ export const getAutomationRevision: API.OperationMethod<
   GetAutomationRevisionError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<GetAutomationRevisionRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<GetAutomationRevisionResponse>,
+  input: __S(800, __c25, 0) as any as S.Schema<GetAutomationRevisionRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<GetAutomationRevisionResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -7242,7 +7254,7 @@ export const getRepoAutomation: API.OperationMethod<
   GetRepoAutomationError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetRepoAutomationRequest>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetRepoAutomationRequest>,
   output: __S(192, __c6, 0) as any as S.Schema<GetRepoAutomationResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
@@ -7250,6 +7262,24 @@ export const getRepoAutomation: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRepoAutomation",
+}));
+
+export type GetRepoAutomationConfigurationError = GithubOpError;
+/** Get repository automation configuration > [!NOTE] > This endpoint is in public preview and is subject to change. Returns server-resolved automation enablement, management permission for the authenticated caller's token, and effective repository policy constraints. Requires repository automation read permission, but remains available when the automation rollout, public repository restrictions, or admin policy disables automations. This read does not authorize a subsequent mutation or guarantee that any particular automation can execute. To call this endpoint, OAuth app tokens and personal access tokens (classic) need the `repo` scope, or the `public_repo` scope for public repositories. Fine-grained user tokens need "Agent tasks" repository permissions (read) when the repository uses Agent tasks permission mode, or "Contents" repository permissions (read) in legacy mode. GitHub App installation access tokens are not supported. **Fine-grained access tokens for "Get repository automation configuration"** This endpoint works with the following fine-grained token types: * [GitHub App user access tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app) * [Fine-grained personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token) The required fine-grained token permission depends on the repository permission mode: * "Agent tasks" repository permissions (read) when Agent tasks permission mode is enabled * "Contents" repository permissions (read) in legacy mode GitHub App installation access tokens are not supported for this endpoint. */
+export const getRepoAutomationConfiguration: API.OperationMethod<
+  GetRepoAutomationConfigurationRequest,
+  GetRepoAutomationConfigurationResponse,
+  GetRepoAutomationConfigurationError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(224, __c7, 0) as any as S.Schema<GetRepoAutomationConfigurationRequest>,
+  output: __S(225, __c7, 1) as any as S.Schema<GetRepoAutomationConfigurationResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetRepoAutomationConfiguration",
 }));
 
 export type GetRepoAutomationTagError = GithubOpError;
@@ -7260,8 +7290,8 @@ export const getRepoAutomationTag: API.OperationMethod<
   GetRepoAutomationTagError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetRepoAutomationTagRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<GetRepoAutomationTagResponse>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetRepoAutomationTagRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<GetRepoAutomationTagResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -7278,8 +7308,8 @@ export const listAutomationRevisions: API.OperationMethod<
   ListAutomationRevisionsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<ListAutomationRevisionsRequest>,
-  output: __S(258, __c8, 2) as any as S.Schema<ListAutomationRevisionsResponse>,
+  input: __S(288, __c9, 0) as any as S.Schema<ListAutomationRevisionsRequest>,
+  output: __S(290, __c9, 2) as any as S.Schema<ListAutomationRevisionsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -7298,8 +7328,8 @@ export const listAutomations: API.PaginatedOperationMethod<
   ListAutomationsResponseBodyItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c9, 0) as any as S.Schema<ListAutomationsRequest>,
-    output: __S(292, __c9, 4) as any as S.Schema<ListAutomationsResponse>,
+    input: __S(320, __c10, 0) as any as S.Schema<ListAutomationsRequest>,
+    output: __S(324, __c10, 4) as any as S.Schema<ListAutomationsResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -7319,8 +7349,8 @@ export const listAvailableRepoAutomationTools: API.OperationMethod<
   ListAvailableRepoAutomationToolsError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c10, 0) as any as S.Schema<ListAvailableRepoAutomationToolsRequest>,
-  output: __S(329, __c10, 9) as any as S.Schema<ListAvailableRepoAutomationToolsResponse>,
+  input: __S(352, __c11, 0) as any as S.Schema<ListAvailableRepoAutomationToolsRequest>,
+  output: __S(361, __c11, 9) as any as S.Schema<ListAvailableRepoAutomationToolsResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -7337,8 +7367,8 @@ export const listAvailableRepoAutomationTriggers: API.OperationMethod<
   ListAvailableRepoAutomationTriggersError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c11, 0) as any as S.Schema<ListAvailableRepoAutomationTriggersRequest>,
-  output: __S(357, __c11, 5) as any as S.Schema<ListAvailableRepoAutomationTriggersResponse>,
+  input: __S(384, __c12, 0) as any as S.Schema<ListAvailableRepoAutomationTriggersRequest>,
+  output: __S(389, __c12, 5) as any as S.Schema<ListAvailableRepoAutomationTriggersResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -7357,8 +7387,8 @@ export const listRepoAutomations: API.PaginatedOperationMethod<
   ListRepoAutomationsResponseAutomationsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c12, 0) as any as S.Schema<ListRepoAutomationsRequest>,
-    output: __S(387, __c12, 3) as any as S.Schema<ListRepoAutomationsResponse>,
+    input: __S(416, __c13, 0) as any as S.Schema<ListRepoAutomationsRequest>,
+    output: __S(419, __c13, 3) as any as S.Schema<ListRepoAutomationsResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -7385,8 +7415,8 @@ export const listRepoAutomationTags: API.PaginatedOperationMethod<
   ListRepoAutomationTagsResponseTagsItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(416, __c13, 0) as any as S.Schema<ListRepoAutomationTagsRequest>,
-    output: __S(418, __c13, 2) as any as S.Schema<ListRepoAutomationTagsResponse>,
+    input: __S(448, __c14, 0) as any as S.Schema<ListRepoAutomationTagsRequest>,
+    output: __S(450, __c14, 2) as any as S.Schema<ListRepoAutomationTagsResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -7408,8 +7438,8 @@ export const listRepoAutomationTasks: API.PaginatedOperationMethod<
   ListRepoAutomationTasksResponseTasksItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(448, __c14, 0) as any as S.Schema<ListRepoAutomationTasksRequest>,
-    output: __S(457, __c14, 9) as any as S.Schema<ListRepoAutomationTasksResponse>,
+    input: __S(480, __c15, 0) as any as S.Schema<ListRepoAutomationTasksRequest>,
+    output: __S(489, __c15, 9) as any as S.Schema<ListRepoAutomationTasksResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -7429,8 +7459,8 @@ export const updateRepoAutomationTag: API.OperationMethod<
   UpdateRepoAutomationTagError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<UpdateRepoAutomationTagRequest>,
-  output: __S(544, __c17, 0) as any as S.Schema<UpdateRepoAutomationTagResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<UpdateRepoAutomationTagRequest>,
+  output: __S(576, __c18, 0) as any as S.Schema<UpdateRepoAutomationTagResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -7490,7 +7520,7 @@ function __c3(j: number): any {
           triggers: S.optional(__S(145, __c4, 17)),
           prompt: S.String,
           model: S.optional(S.String),
-          reasoning_effort: S.optional(S.Unknown),
+          reasoning_effort: S.optional(S.String),
           tools: S.optional(__S(32, __c1, 0)),
           enabled: S.optional(S.Boolean),
           type: S.optional(S.String),
@@ -7738,6 +7768,32 @@ function __c7(j: number): any {
         S.Struct({
           owner: S.String.pipe(T.Label()),
           repo: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/agents/repos/{owner}/{repo}/automations/configuration",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetRepoAutomationConfigurationRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          automations_enabled: S.Boolean,
+          can_manage_automations: S.Boolean,
+          allow_read_access_triggers: S.Boolean,
+          require_trigger_scoped_writes: S.Boolean,
+        }),
+      ).annotate({ identifier: "GetRepoAutomationConfigurationResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
           tag_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -7749,7 +7805,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GetRepoAutomationTagRequest" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7768,16 +7824,16 @@ function __c8(j: number): any {
         ),
       ).annotate({ identifier: "ListAutomationRevisionsRequest" });
     case 1:
-      return S.Array(__S(801, __c25, 1));
+      return S.Array(__S(833, __c26, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          revisions: __S(257, __c8, 1),
+          revisions: __S(289, __c9, 1),
         }),
       ).annotate({ identifier: "ListAutomationRevisionsResponse" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7800,7 +7856,7 @@ function __c9(j: number): any {
         S.Struct({
           tools: S.optional(__S(32, __c1, 0)),
           id: S.String,
-          repository: __S(289, __c9, 1),
+          repository: __S(321, __c10, 1),
           name: S.String,
           enabled: S.optional(S.Boolean),
           type: S.optional(S.String),
@@ -7814,14 +7870,14 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "ListAutomationsResponseBodyItem" });
     case 3:
-      return S.Array(__S(290, __c9, 2));
+      return S.Array(__S(322, __c10, 2));
     case 4:
-      return S.suspend(() => __S(291, __c9, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(323, __c10, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAutomationsResponse",
       });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7846,17 +7902,17 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ListAvailableRepoAutomationToolsResponseToolGroupsItemToolsItem" });
     case 2:
-      return S.Array(__S(321, __c10, 1));
+      return S.Array(__S(353, __c11, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.String,
-          tools: __S(322, __c10, 2),
+          tools: __S(354, __c11, 2),
         }),
       ).annotate({ identifier: "ListAvailableRepoAutomationToolsResponseToolGroupsItem" });
     case 4:
-      return S.Array(__S(323, __c10, 3));
+      return S.Array(__S(355, __c11, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -7864,27 +7920,27 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ListAvailableRepoAutomationToolsResponseMcpServersItemToolsItem" });
     case 6:
-      return S.Array(__S(325, __c10, 5));
+      return S.Array(__S(357, __c11, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          tools: __S(326, __c10, 6),
+          tools: __S(358, __c11, 6),
           supports_wildcard: S.Boolean,
         }),
       ).annotate({ identifier: "ListAvailableRepoAutomationToolsResponseMcpServersItem" });
     case 8:
-      return S.Array(__S(327, __c10, 7));
+      return S.Array(__S(359, __c11, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          tool_groups: __S(324, __c10, 4),
-          mcp_servers: __S(328, __c10, 8),
+          tool_groups: __S(356, __c11, 4),
+          mcp_servers: __S(360, __c11, 8),
         }),
       ).annotate({ identifier: "ListAvailableRepoAutomationToolsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7910,25 +7966,25 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "ListAvailableRepoAutomationTriggersResponseBodyItemFieldsItem" });
     case 2:
-      return S.Array(__S(353, __c11, 1));
+      return S.Array(__S(385, __c12, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           title: S.String,
           description: S.String,
-          fields: __S(354, __c11, 2),
+          fields: __S(386, __c12, 2),
         }),
       ).annotate({ identifier: "ListAvailableRepoAutomationTriggersResponseBodyItem" });
     case 4:
-      return S.Array(__S(355, __c11, 3));
+      return S.Array(__S(387, __c12, 3));
     case 5:
-      return S.suspend(() => __S(356, __c11, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(388, __c12, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAvailableRepoAutomationTriggersResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7965,17 +8021,17 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "ListRepoAutomationsResponseAutomationsItem" });
     case 2:
-      return S.Array(__S(385, __c12, 1));
+      return S.Array(__S(417, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          automations: __S(386, __c12, 2),
+          automations: __S(418, __c13, 2),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "ListRepoAutomationsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7989,17 +8045,17 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListRepoAutomationTagsRequest" });
     case 1:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(576, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          tags: __S(417, __c13, 1),
+          tags: __S(449, __c14, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "ListRepoAutomationTagsResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8030,7 +8086,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "ListRepoAutomationTasksResponseTasksItemClientsItem" });
     case 2:
-      return S.Array(__S(449, __c14, 1));
+      return S.Array(__S(481, __c15, 1));
     case 3:
       return S.Array(__S(160, __c5, 0));
     case 4:
@@ -8042,7 +8098,7 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "ListRepoAutomationTasksResponseTasksItemArtifactsItem" });
     case 5:
-      return S.Array(__S(452, __c14, 4));
+      return S.Array(__S(484, __c15, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -8056,32 +8112,32 @@ function __c14(j: number): any {
           url: S.optional(S.String),
           html_url: S.optional(S.String),
           name: S.optional(S.String),
-          clients: S.optional(__S(450, __c14, 2)),
+          clients: S.optional(__S(482, __c15, 2)),
           creator: S.optional(__S(160, __c5, 0)),
           creator_type: S.optional(S.String),
-          user_collaborators: S.optional(__S(451, __c14, 3)),
+          user_collaborators: S.optional(__S(483, __c15, 3)),
           owner: S.optional(__S(160, __c5, 0)),
           repository: S.optional(__S(160, __c5, 0)),
           state: S.String,
           session_count: S.optional(S.Number),
-          artifacts: S.optional(__S(453, __c14, 5)),
+          artifacts: S.optional(__S(485, __c15, 5)),
           archived_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.String),
           created_at: S.String,
-          custom_agent: S.optional(__S(454, __c14, 6)),
+          custom_agent: S.optional(__S(486, __c15, 6)),
         }),
       ).annotate({ identifier: "ListRepoAutomationTasksResponseTasksItem" });
     case 8:
-      return S.Array(__S(455, __c14, 7));
+      return S.Array(__S(487, __c15, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          tasks: __S(456, __c14, 8),
+          tasks: __S(488, __c15, 8),
         }),
       ).annotate({ identifier: "ListRepoAutomationTasksResponse" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8102,7 +8158,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateRepoAutomationTagRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8122,7 +8178,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateRepoAutomationTagRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8137,7 +8193,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "CreateRepoAutomationTagResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8157,7 +8213,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CreateRepoAutomationTaskRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -8165,7 +8221,7 @@ function __c19(j: number): any {
       });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8183,7 +8239,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteRepoAutomationRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8202,7 +8258,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteRepoAutomationTagRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8222,7 +8278,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DetachAutomationTagRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8235,7 +8291,7 @@ function __c23(j: number): any {
           require_actor_write_permission: S.optional(S.Boolean),
           continuous_history: S.optional(S.Boolean),
           model: S.optional(S.String),
-          reasoning_effort: S.optional(S.Unknown),
+          reasoning_effort: S.optional(S.String),
           triggers: S.optional(__S(145, __c4, 17)),
           prompt: S.optional(S.String),
           tools: S.optional(__S(32, __c1, 0)),
@@ -8249,7 +8305,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "EditRepoAutomationRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8268,7 +8324,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetAutomationRevisionRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8300,12 +8356,12 @@ function __c25(j: number): any {
           editor_type: S.optional(S.String),
           changed_at: S.String,
           restored_from_revision_id: S.optional(S.String),
-          snapshot: S.optional(__S(800, __c25, 0)),
+          snapshot: S.optional(__S(832, __c26, 0)),
         }),
       ).annotate({ identifier: "GetAutomationRevisionResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

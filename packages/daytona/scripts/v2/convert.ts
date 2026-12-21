@@ -32,6 +32,7 @@
  *
  * `scripts/generate.ts` then compiles the models.
  */
+
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { getErrorMatchers } from "@distilled.cloud/core/trait";
@@ -176,7 +177,8 @@ const citedCodes = (spec: Json): Map<string, CitedCode[]> => {
   for (const [pathTemplate, pathItem] of Object.entries<Json>(spec.paths ?? {})) {
     for (const method of HTTP_METHODS) {
       const op = pathItem[method];
-      if (!op) continue;
+      // The converter skips deprecated operations, so they cite no codes.
+      if (!op || op.deprecated === true) continue;
       const cited: CitedCode[] = [];
       for (const [status, rawResponse] of Object.entries<any>(op.responses ?? {})) {
         if (!/^[45]\d\d$/.test(status)) continue;

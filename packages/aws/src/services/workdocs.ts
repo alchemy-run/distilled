@@ -255,11 +255,11 @@ export class UnauthorizedResourceAccessException
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
   ).pipe(C.withBadRequestError, C.withAuthError) {}
-export type AuthenticationHeaderType = string | redacted.Redacted<string>;
+export type AuthenticationHeaderType = redacted.Redacted<string>;
 export type ResourceIdType = string;
 export type DocumentVersionIdType = string;
 export interface AbortDocumentVersionUploadRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
   VersionId: string;
 }
@@ -267,11 +267,11 @@ export interface AbortDocumentVersionUploadResponse {}
 export type IdType = string;
 export interface ActivateUserRequest {
   UserId: string;
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
 }
-export type UsernameType = string | redacted.Redacted<string>;
-export type EmailAddressType = string | redacted.Redacted<string>;
-export type UserAttributeValueType = string | redacted.Redacted<string>;
+export type UsernameType = redacted.Redacted<string>;
+export type EmailAddressType = redacted.Redacted<string>;
+export type UserAttributeValueType = redacted.Redacted<string>;
 export type UserStatusType = "ACTIVE" | "INACTIVE" | "PENDING" | (string & {});
 export type UserType =
   | "USER"
@@ -307,10 +307,10 @@ export interface UserStorageMetadata {
 }
 export interface User {
   Id?: string | undefined;
-  Username?: string | redacted.Redacted<string> | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  GivenName?: string | redacted.Redacted<string> | undefined;
-  Surname?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  GivenName?: redacted.Redacted<string> | undefined;
+  Surname?: redacted.Redacted<string> | undefined;
   OrganizationId?: string | undefined;
   RootFolderId?: string | undefined;
   RecycleBinFolderId?: string | undefined;
@@ -339,13 +339,13 @@ export interface SharePrincipal {
   Role: RoleType;
 }
 export type SharePrincipalList = SharePrincipal[];
-export type MessageType = string | redacted.Redacted<string>;
+export type MessageType = redacted.Redacted<string>;
 export interface NotificationOptions {
   SendEmail?: boolean | undefined;
-  EmailMessage?: string | redacted.Redacted<string> | undefined;
+  EmailMessage?: redacted.Redacted<string> | undefined;
 }
 export interface AddResourcePermissionsRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   ResourceId: string;
   Principals: SharePrincipal[];
   NotificationOptions?: NotificationOptions | undefined;
@@ -357,22 +357,22 @@ export interface ShareResult {
   Role?: RoleType | undefined;
   Status?: ShareStatusType | undefined;
   ShareId?: string | undefined;
-  StatusMessage?: string | redacted.Redacted<string> | undefined;
+  StatusMessage?: redacted.Redacted<string> | undefined;
 }
 export type ShareResultsList = ShareResult[];
 export interface AddResourcePermissionsResponse {
   ShareResults?: ShareResult[] | undefined;
 }
 export type CommentIdType = string;
-export type CommentTextType = string | redacted.Redacted<string>;
+export type CommentTextType = redacted.Redacted<string>;
 export type CommentVisibilityType = "PUBLIC" | "PRIVATE" | (string & {});
 export interface CreateCommentRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
   VersionId: string;
   ParentId?: string | undefined;
   ThreadId?: string | undefined;
-  Text: string | redacted.Redacted<string>;
+  Text: redacted.Redacted<string>;
   Visibility?: CommentVisibilityType | undefined;
   NotifyCollaborators?: boolean | undefined;
 }
@@ -381,7 +381,7 @@ export interface Comment {
   CommentId: string;
   ParentId?: string | undefined;
   ThreadId?: string | undefined;
-  Text?: string | redacted.Redacted<string> | undefined;
+  Text?: redacted.Redacted<string> | undefined;
   Contributor?: User | undefined;
   CreatedTimestamp?: Date | undefined;
   Status?: CommentStatusType | undefined;
@@ -395,16 +395,16 @@ export type CustomMetadataKeyType = string;
 export type CustomMetadataValueType = string;
 export type CustomMetadataMap = { [key: string]: string | undefined };
 export interface CreateCustomMetadataRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   ResourceId: string;
   VersionId?: string | undefined;
   CustomMetadata: { [key: string]: string | undefined };
 }
 export interface CreateCustomMetadataResponse {}
-export type ResourceNameType = string | redacted.Redacted<string>;
+export type ResourceNameType = redacted.Redacted<string>;
 export interface CreateFolderRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ParentFolderId: string;
 }
 export type ResourceStateType = "ACTIVE" | "RESTORING" | "RECYCLING" | "RECYCLED" | (string & {});
@@ -413,7 +413,7 @@ export type SharedLabel = string;
 export type SharedLabels = string[];
 export interface FolderMetadata {
   Id?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   CreatorId?: string | undefined;
   ParentFolderId?: string | undefined;
   CreatedTimestamp?: Date | undefined;
@@ -430,7 +430,7 @@ export interface CreateFolderResponse {
 export interface CreateLabelsRequest {
   ResourceId: string;
   Labels: string[];
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
 }
 export interface CreateLabelsResponse {}
 export type SubscriptionEndPointType = string;
@@ -450,28 +450,28 @@ export interface Subscription {
 export interface CreateNotificationSubscriptionResponse {
   Subscription?: Subscription | undefined;
 }
-export type PasswordType = string | redacted.Redacted<string>;
+export type PasswordType = redacted.Redacted<string>;
 export interface CreateUserRequest {
   OrganizationId?: string | undefined;
-  Username: string | redacted.Redacted<string>;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
-  GivenName: string | redacted.Redacted<string>;
-  Surname: string | redacted.Redacted<string>;
-  Password: string | redacted.Redacted<string>;
+  Username: redacted.Redacted<string>;
+  EmailAddress?: redacted.Redacted<string> | undefined;
+  GivenName: redacted.Redacted<string>;
+  Surname: redacted.Redacted<string>;
+  Password: redacted.Redacted<string>;
   TimeZoneId?: string | undefined;
   StorageRule?: StorageRuleType | undefined;
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
 }
 export interface CreateUserResponse {
   User?: User | undefined;
 }
 export interface DeactivateUserRequest {
   UserId: string;
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
 }
 export interface DeactivateUserResponse {}
 export interface DeleteCommentRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
   VersionId: string;
   CommentId: string;
@@ -479,7 +479,7 @@ export interface DeleteCommentRequest {
 export interface DeleteCommentResponse {}
 export type CustomMetadataKeyList = string[];
 export interface DeleteCustomMetadataRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   ResourceId: string;
   VersionId?: string | undefined;
   Keys?: string[] | undefined;
@@ -487,30 +487,30 @@ export interface DeleteCustomMetadataRequest {
 }
 export interface DeleteCustomMetadataResponse {}
 export interface DeleteDocumentRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
 }
 export interface DeleteDocumentResponse {}
 export interface DeleteDocumentVersionRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
   VersionId: string;
   DeletePriorVersions: boolean;
 }
 export interface DeleteDocumentVersionResponse {}
 export interface DeleteFolderRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   FolderId: string;
 }
 export interface DeleteFolderResponse {}
 export interface DeleteFolderContentsRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   FolderId: string;
 }
 export interface DeleteFolderContentsResponse {}
 export interface DeleteLabelsRequest {
   ResourceId: string;
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   Labels?: string[] | undefined;
   DeleteAll?: boolean | undefined;
 }
@@ -521,7 +521,7 @@ export interface DeleteNotificationSubscriptionRequest {
 }
 export interface DeleteNotificationSubscriptionResponse {}
 export interface DeleteUserRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   UserId: string;
 }
 export interface DeleteUserResponse {}
@@ -529,7 +529,7 @@ export type ActivityNamesFilterType = string;
 export type LimitType = number;
 export type SearchMarkerType = string;
 export interface DescribeActivitiesRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   StartTime?: Date | undefined;
   EndTime?: Date | undefined;
   OrganizationId?: string | undefined;
@@ -577,10 +577,10 @@ export type ActivityType =
   | (string & {});
 export interface UserMetadata {
   Id?: string | undefined;
-  Username?: string | redacted.Redacted<string> | undefined;
-  GivenName?: string | redacted.Redacted<string> | undefined;
-  Surname?: string | redacted.Redacted<string> | undefined;
-  EmailAddress?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
+  GivenName?: redacted.Redacted<string> | undefined;
+  Surname?: redacted.Redacted<string> | undefined;
+  EmailAddress?: redacted.Redacted<string> | undefined;
 }
 export type UserMetadataList = UserMetadata[];
 export type GroupNameType = string;
@@ -596,8 +596,8 @@ export interface Participants {
 export type ResourceType = "FOLDER" | "DOCUMENT" | (string & {});
 export interface ResourceMetadata {
   Type?: ResourceType | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
-  OriginalName?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
+  OriginalName?: redacted.Redacted<string> | undefined;
   Id?: string | undefined;
   VersionId?: string | undefined;
   Owner?: UserMetadata | undefined;
@@ -629,7 +629,7 @@ export interface DescribeActivitiesResponse {
 }
 export type MarkerType = string;
 export interface DescribeCommentsRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
   VersionId: string;
   Limit?: number | undefined;
@@ -643,7 +643,7 @@ export interface DescribeCommentsResponse {
 export type PageMarkerType = string;
 export type FieldNamesType = string;
 export interface DescribeDocumentVersionsRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
   Marker?: string | undefined;
   Limit?: number | undefined;
@@ -653,17 +653,17 @@ export interface DescribeDocumentVersionsRequest {
 export type DocumentContentType = string;
 export type DocumentStatusType = "INITIALIZED" | "ACTIVE" | (string & {});
 export type DocumentThumbnailType = "SMALL" | "SMALL_HQ" | "LARGE" | (string & {});
-export type UrlType = string | redacted.Redacted<string>;
+export type UrlType = redacted.Redacted<string>;
 export type DocumentThumbnailUrlMap = {
-  [key in DocumentThumbnailType]?: string | redacted.Redacted<string> | undefined;
+  [key in DocumentThumbnailType]?: redacted.Redacted<string> | undefined;
 };
 export type DocumentSourceType = "ORIGINAL" | "WITH_COMMENTS" | (string & {});
 export type DocumentSourceUrlMap = {
-  [key in DocumentSourceType]?: string | redacted.Redacted<string> | undefined;
+  [key in DocumentSourceType]?: redacted.Redacted<string> | undefined;
 };
 export interface DocumentVersionMetadata {
   Id?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ContentType?: string | undefined;
   Size?: number | undefined;
   Signature?: string | undefined;
@@ -673,8 +673,8 @@ export interface DocumentVersionMetadata {
   ContentCreatedTimestamp?: Date | undefined;
   ContentModifiedTimestamp?: Date | undefined;
   CreatorId?: string | undefined;
-  Thumbnail?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  Source?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  Thumbnail?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  Source?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export type DocumentVersionMetadataList = DocumentVersionMetadata[];
 export interface DescribeDocumentVersionsResponse {
@@ -685,7 +685,7 @@ export type ResourceSortType = "DATE" | "NAME" | (string & {});
 export type OrderType = "ASCENDING" | "DESCENDING" | (string & {});
 export type FolderContentType = "ALL" | "DOCUMENT" | "FOLDER" | (string & {});
 export interface DescribeFolderContentsRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   FolderId: string;
   Sort?: ResourceSortType | undefined;
   Order?: OrderType | undefined;
@@ -711,11 +711,11 @@ export interface DescribeFolderContentsResponse {
   Documents?: DocumentMetadata[] | undefined;
   Marker?: string | undefined;
 }
-export type SearchQueryType = string | redacted.Redacted<string>;
+export type SearchQueryType = redacted.Redacted<string>;
 export type PositiveIntegerType = number;
 export interface DescribeGroupsRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
-  SearchQuery: string | redacted.Redacted<string>;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
+  SearchQuery: redacted.Redacted<string>;
   OrganizationId?: string | undefined;
   Marker?: string | undefined;
   Limit?: number | undefined;
@@ -735,7 +735,7 @@ export interface DescribeNotificationSubscriptionsResponse {
   Marker?: string | undefined;
 }
 export interface DescribeResourcePermissionsRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   ResourceId: string;
   PrincipalId?: string | undefined;
   Limit?: number | undefined;
@@ -758,7 +758,7 @@ export interface DescribeResourcePermissionsResponse {
   Marker?: string | undefined;
 }
 export interface DescribeRootFoldersRequest {
-  AuthenticationToken: string | redacted.Redacted<string>;
+  AuthenticationToken: redacted.Redacted<string>;
   Limit?: number | undefined;
   Marker?: string | undefined;
 }
@@ -776,10 +776,10 @@ export type UserSortType =
   | "STORAGE_USED"
   | (string & {});
 export interface DescribeUsersRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   OrganizationId?: string | undefined;
   UserIds?: string | undefined;
-  Query?: string | redacted.Redacted<string> | undefined;
+  Query?: redacted.Redacted<string> | undefined;
   Include?: UserFilterType | undefined;
   Order?: OrderType | undefined;
   Sort?: UserSortType | undefined;
@@ -794,13 +794,13 @@ export interface DescribeUsersResponse {
   Marker?: string | undefined;
 }
 export interface GetCurrentUserRequest {
-  AuthenticationToken: string | redacted.Redacted<string>;
+  AuthenticationToken: redacted.Redacted<string>;
 }
 export interface GetCurrentUserResponse {
   User?: User | undefined;
 }
 export interface GetDocumentRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
   IncludeCustomMetadata?: boolean | undefined;
 }
@@ -809,7 +809,7 @@ export interface GetDocumentResponse {
   CustomMetadata?: { [key: string]: string | undefined } | undefined;
 }
 export interface GetDocumentPathRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
   Limit?: number | undefined;
   Fields?: string | undefined;
@@ -817,7 +817,7 @@ export interface GetDocumentPathRequest {
 }
 export interface ResourcePathComponent {
   Id?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
 }
 export type ResourcePathComponentList = ResourcePathComponent[];
 export interface ResourcePath {
@@ -827,7 +827,7 @@ export interface GetDocumentPathResponse {
   Path?: ResourcePath | undefined;
 }
 export interface GetDocumentVersionRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
   VersionId: string;
   Fields?: string | undefined;
@@ -838,7 +838,7 @@ export interface GetDocumentVersionResponse {
   CustomMetadata?: { [key: string]: string | undefined } | undefined;
 }
 export interface GetFolderRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   FolderId: string;
   IncludeCustomMetadata?: boolean | undefined;
 }
@@ -847,7 +847,7 @@ export interface GetFolderResponse {
   CustomMetadata?: { [key: string]: string | undefined } | undefined;
 }
 export interface GetFolderPathRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   FolderId: string;
   Limit?: number | undefined;
   Fields?: string | undefined;
@@ -858,7 +858,7 @@ export interface GetFolderPathResponse {
 }
 export type ResourceCollectionType = "SHARED_WITH_ME" | (string & {});
 export interface GetResourcesRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   UserId?: string | undefined;
   CollectionType?: ResourceCollectionType | undefined;
   Limit?: number | undefined;
@@ -870,9 +870,9 @@ export interface GetResourcesResponse {
   Marker?: string | undefined;
 }
 export interface InitiateDocumentVersionUploadRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   Id?: string | undefined;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ContentCreatedTimestamp?: Date | undefined;
   ContentModifiedTimestamp?: Date | undefined;
   ContentType?: string | undefined;
@@ -883,7 +883,7 @@ export type HeaderNameType = string;
 export type HeaderValueType = string;
 export type SignedHeaderMap = { [key: string]: string | undefined };
 export interface UploadMetadata {
-  UploadUrl?: string | redacted.Redacted<string> | undefined;
+  UploadUrl?: redacted.Redacted<string> | undefined;
   SignedHeaders?: { [key: string]: string | undefined } | undefined;
 }
 export interface InitiateDocumentVersionUploadResponse {
@@ -891,19 +891,19 @@ export interface InitiateDocumentVersionUploadResponse {
   UploadMetadata?: UploadMetadata | undefined;
 }
 export interface RemoveAllResourcePermissionsRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   ResourceId: string;
 }
 export interface RemoveAllResourcePermissionsResponse {}
 export interface RemoveResourcePermissionRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   ResourceId: string;
   PrincipalId: string;
   PrincipalType?: PrincipalType | undefined;
 }
 export interface RemoveResourcePermissionResponse {}
 export interface RestoreDocumentVersionsRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
 }
 export interface RestoreDocumentVersionsResponse {}
@@ -1014,8 +1014,8 @@ export type SearchResultSortList = SearchSortResult[];
 export type SearchResultsLimitType = number;
 export type NextMarkerType = string;
 export interface SearchResourcesRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
-  QueryText?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
+  QueryText?: redacted.Redacted<string> | undefined;
   QueryScopes?: SearchQueryScopeType[] | undefined;
   OrganizationId?: string | undefined;
   AdditionalResponseFields?: AdditionalResponseFieldType[] | undefined;
@@ -1030,10 +1030,10 @@ export type ResponseItemType =
   | "COMMENT"
   | "DOCUMENT_VERSION"
   | (string & {});
-export type ResponseItemWebUrl = string | redacted.Redacted<string>;
+export type ResponseItemWebUrl = redacted.Redacted<string>;
 export interface ResponseItem {
   ResourceType?: ResponseItemType | undefined;
-  WebUrl?: string | redacted.Redacted<string> | undefined;
+  WebUrl?: redacted.Redacted<string> | undefined;
   DocumentMetadata?: DocumentMetadata | undefined;
   FolderMetadata?: FolderMetadata | undefined;
   CommentMetadata?: CommentMetadata | undefined;
@@ -1045,35 +1045,35 @@ export interface SearchResourcesResponse {
   Marker?: string | undefined;
 }
 export interface UpdateDocumentRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ParentFolderId?: string | undefined;
   ResourceState?: ResourceStateType | undefined;
 }
 export interface UpdateDocumentResponse {}
 export type DocumentVersionStatus = "ACTIVE" | (string & {});
 export interface UpdateDocumentVersionRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   DocumentId: string;
   VersionId: string;
   VersionStatus?: DocumentVersionStatus | undefined;
 }
 export interface UpdateDocumentVersionResponse {}
 export interface UpdateFolderRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   FolderId: string;
-  Name?: string | redacted.Redacted<string> | undefined;
+  Name?: redacted.Redacted<string> | undefined;
   ParentFolderId?: string | undefined;
   ResourceState?: ResourceStateType | undefined;
 }
 export interface UpdateFolderResponse {}
 export type BooleanEnumType = "TRUE" | "FALSE" | (string & {});
 export interface UpdateUserRequest {
-  AuthenticationToken?: string | redacted.Redacted<string> | undefined;
+  AuthenticationToken?: redacted.Redacted<string> | undefined;
   UserId: string;
-  GivenName?: string | redacted.Redacted<string> | undefined;
-  Surname?: string | redacted.Redacted<string> | undefined;
+  GivenName?: redacted.Redacted<string> | undefined;
+  Surname?: redacted.Redacted<string> | undefined;
   Type?: UserType | undefined;
   StorageRule?: StorageRuleType | undefined;
   TimeZoneId?: string | undefined;

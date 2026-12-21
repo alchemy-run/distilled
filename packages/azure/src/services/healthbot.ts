@@ -272,7 +272,7 @@ export interface HealthBotKey {
   /** The name of the key. */
   keyName?: string | undefined;
   /** The value of the key. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Array of Azure Health Bot Secrets. */
 export type HealthBotKeysResponseSecretsList = Array<HealthBotKey>;

@@ -49,7 +49,7 @@ export interface CreatedTeamAPIKey {
   /** Identifier of the API key */
   id: string;
   /** Raw value of the API key */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
   mask: IdentifierMaskingDetails;
   /** Name of the API key */
   name: string;

@@ -39,7 +39,29 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: GenericJsonResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class Conflict
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Conflict>()("Conflict", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withConflictError),
+    [{ status: 409 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: GenericJsonResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -55,7 +77,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: GenericJsonResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -71,7 +96,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: GenericJsonResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type HttpBackendCreateGeofencingValueList = Array<string>;
@@ -94,8 +122,8 @@ export interface HttpBackendCreate {
   type: HttpBackendCreateType;
 }
 export interface BucketCredentials {
-  accessKeyId: string | Redacted.Redacted<string>;
-  secretAccessKey: string | Redacted.Redacted<string>;
+  accessKeyId: Redacted.Redacted<string>;
+  secretAccessKey: Redacted.Redacted<string>;
 }
 /** Defines the type of content origin. For this schema, it must be set to `bucket`. */
 export type BucketBackendCreateType = "bucket";
@@ -132,7 +160,7 @@ export type CreateDistributionRequestLabelsMap = { [key: string]: string | undef
 /** The authentication credentials required for the CDN to push logs to your Loki instance. */
 export interface LokiLogSinkCredentials {
   /** The password corresponding to your username. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** The username used to authenticate against your Loki instance. */
   username: string;
 }
@@ -150,7 +178,7 @@ export type OtlpLogSinkBearerCredentialsType = "bearer";
 /** Bearer token authentication credentials for OTLP. */
 export interface OtlpLogSinkBearerCredentials {
   /** The bearer token used to authenticate against your OTLP endpoint. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** Defines bearer token authentication. */
   type: OtlpLogSinkBearerCredentialsType;
 }
@@ -159,7 +187,7 @@ export type OtlpLogSinkBasicCredentialsType = "basic";
 /** Basic authentication credentials for OTLP. */
 export interface OtlpLogSinkBasicCredentials {
   /** The password corresponding to your username. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Defines basic authentication. */
   type: OtlpLogSinkBasicCredentialsType;
   /** The username used to authenticate against your OTLP endpoint. */
@@ -240,27 +268,27 @@ export type WafConfigAllowedRequestContentTypesList = Array<string>;
 export type WafConfigDisabledRuleCollectionIdsList = Array<string>;
 /** Ids of WAF Rule Groups to mark as disabled */
 export type WafConfigDisabledRuleGroupIdsList = Array<string>;
-/** Ids of WAF Rules that are **explicitly** disabled for this distribution. */
+/** Ids of WAF Rules that are **explicitly** disabled for this distribution. - **Built-in Rules (OWASP CRS):** Overrides parent Rule Group and Collection selectors to exclude false positives. - **Custom Rules (UUIDs):** Deactivates the custom rule on this distribution (unbinding it from the distribution, removing it from the CDN edge, and freeing up distribution custom rule quota). */
 export type WafConfigDisabledRuleIdsList = Array<string>;
 /** Ids of WAF Collections to mark as enabled */
 export type WafConfigEnabledRuleCollectionIdsList = Array<string>;
 /** Ids of WAF Rule Groups to mark as enabled */
 export type WafConfigEnabledRuleGroupIdsList = Array<string>;
-/** Ids of the WAF rules that are **explicitly** enabled for this distribution. If this rule is in a disabled / log Only RuleGroup or Collection, it will be enabled regardless as `enabledRuleIds` overrides those in specificity. Do note that rules can also be enabled because a Rulegroup or Collection is enabled. **DO NOT** use this property to find all active rules. Instead, pass `?withWafStatus=true` as a query parameter to `GetDistribution` or `ListDistributions`. This will expose the `waf` Property on distribution Level. From there you can `$.waf.enabledRules.map(e => e.id)` to get a list of all enabled rules. */
+/** Ids of the WAF rules that are **explicitly** enabled for this distribution. - **Built-in Rules (OWASP CRS):** Overrides parent Rule Group and Collection selectors. - **Custom Rules (UUIDs):** Enables the custom rule to **block** matching requests (`PREMIUM` tier only; at most 10 active custom rules across `enabledRuleIds` and `logOnlyRuleIds` combined per distribution). Do note that rules can also be enabled because a Rulegroup or Collection is enabled. **DO NOT** use this property to find all active rules. Instead, pass `?withWafStatus=true` as a query parameter to `GetDistribution` or `ListDistributions`. This will expose the `waf` Property on distribution Level. From there you can `$.waf.enabledRules.map(e => e.id)` to get a list of all enabled rules. */
 export type WafConfigEnabledRuleIdsList = Array<string>;
 /** Ids of WAF Collections to mark as log Only. */
 export type WafConfigLogOnlyRuleCollectionIdsList = Array<string>;
 /** Ids of WAF Rule Groups to mark as log Only. */
 export type WafConfigLogOnlyRuleGroupIdsList = Array<string>;
-/** Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. */
+/** Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. - **Built-in Rules (OWASP CRS):** Logs matching requests without blocking. - **Custom Rules (UUIDs):** Evaluates the custom rule in **log-only** mode (`PREMIUM` tier only; counts toward the 10-active-custom-rule limit per distribution). */
 export type WafConfigLogOnlyRuleIdsList = Array<string>;
 /** - `ENABLED`: The WAF actively inspects and blocks malicious requests. - `DISABLED`: The WAF is completely off. No inspection occurs. - `LOG_ONLY`: The WAF inspects requests and logs matches but never blocks. */
 export type WafMode = "DISABLED" | "ENABLED" | "LOG_ONLY";
 /** The paranoia level defines how aggressively the WAF should action on requests. It ranges from `L1` (least strict, lowest chance of false positives) to `L4` (most strict, highest chance of false positives). A higher paranoia level is more effective at catching attacks but can also block legitimate traffic. */
 export type WafParanoiaLevel = "L1" | "L2" | "L3" | "L4";
-/** Enable or disable the Premium WAF. Do note that enabling the Premium WAF will cause additional fees. Some features are gated behind the Premium WAF, like additional, **premium-only rules** and the ability to create **custom rules** (not yet implemented) */
+/** Enable or disable the Premium WAF. Do note that enabling the Premium WAF will cause additional fees. Some features are gated behind the Premium WAF, such as additional **premium-only rules** and attaching **custom rules** to a distribution (any project may create custom rules in its rule library). */
 export type WafType = "FREE" | "PREMIUM";
-/** Configuration of the WAF of a distribution A WAF Config always contains a WAF Mode and Type. If a WAF was never enabled, most of the properties are not present. To **enable** the WAF for your Distribution, you must set the `mode` to `ENABLED` or `LOG_ONLY`. This causes the other properties to be populated. ## Rules There are 9 properties used to control which Rules are enabled, disabled or set to Log-Only. These properties can be grouped in 3 groups of 3. Each of these groups varies in specificity: Rules are more specific than Rule Groups, which in turn are more specific than Collections. More specific definitions override more generic definitions. ### Collections - `enabledRuleCollectionIds` - `disabledRuleCollectionIds` - `logOnlyRuleCollectionIds` These are the least specific selectors. As of 2025, only two collections exist: - `@builtin/crs/response`, containing all Rules regarding Responses - `@builtin/crs/request`, containing all Rules regarding Requests More collections may be added in the future ### Rule Groups - `enabledRuleGroupIds` - `disabledRuleGroupIds` - `logOnlyRuleGroupIds` These are more specific than Collections and will override their selector. You can find all available Rule Groups by calling the `ListWafCollections` Operation. ### Rules - `enabledRuleIds` - `disabledRuleIds` - `logOnlyRuleGds` Being the most specific selectors, these will override both Collection and Rule Group selectors. You can find all available Rule Groups by calling the `ListWafCollections` Operation. ### TIP: Review resolved config If you call `GetDistribution` with `?withWafStatus=true`, you get back a resolved WAF Rules Config which contains a `waf` property which you can inspect to see why a Rule is either enabled, disabled or logOnly. */
+/** Configuration of the WAF of a distribution A WAF Config always contains a WAF Mode and Type. If a WAF was never enabled, most of the properties are not present. To **enable** the WAF for your Distribution, you must set the `mode` to `ENABLED` or `LOG_ONLY`. This causes the other properties to be populated. ## Rules There are 9 properties used to control which Rules are enabled, disabled or set to Log-Only. These properties can be grouped in 3 groups of 3. Each of these groups varies in specificity: Rules are more specific than Rule Groups, which in turn are more specific than Collections. More specific definitions override more generic definitions. ### Collections - `enabledRuleCollectionIds` - `disabledRuleCollectionIds` - `logOnlyRuleCollectionIds` These are the least specific selectors. Built-in collections include: - `@builtin/crs/response`, containing all Rules regarding Responses - `@builtin/crs/request`, containing all Rules regarding Requests More collections may be added in the future. Note: `ListWafCollections` also returns a dynamic `@custom` collection for read-only discovery of your project's custom rules. Do **not** pass `"@custom"` to `*RuleCollectionIds` -- reference individual custom rule UUIDs in `enabledRuleIds`, `logOnlyRuleIds`, or `disabledRuleIds` instead. ### Rule Groups - `enabledRuleGroupIds` - `disabledRuleGroupIds` - `logOnlyRuleGroupIds` These are more specific than Collections and will override their selector. You can find all available Rule Groups by calling the `ListWafCollections` Operation. ### Rules - `enabledRuleIds` - `disabledRuleIds` - `logOnlyRuleIds` Being the most specific selectors, these will override both Collection and Rule Group selectors. You can find all available Rule Groups by calling the `ListWafCollections` Operation. For built-in rules, `disabledRuleIds` excludes rules inherited from parent Collections or Groups. For custom rules, placing a rule in `disabledRuleIds` deactivates it on this distribution without deleting it from your project library. ### TIP: Review resolved config If you call `GetDistribution` with `?withWafStatus=true`, you get back a resolved WAF Rules Config which contains a `waf` property which you can inspect to see why a Rule is either enabled, disabled or logOnly. */
 export interface WafConfig {
   /** This whitelist restricts which HTTP methods the distribution accepts. Requests using non-whitelisted methods are blocked by the WAF before reaching the origin. Common methods: `GET`, `POST`, `PUT`, `DELETE`, `PATCH`, `HEAD`, `OPTIONS`, `CONNECT`, `TRACE` Validation ensures: 1. At least one method is allowed 2. No duplicate methods (e.g., `GET` appearing twice) 3. Each method is valid per HTTP standards */
   allowedHttpMethods?: WafConfigAllowedHttpMethodsList | undefined;
@@ -271,19 +299,19 @@ export interface WafConfig {
   disabledRuleCollectionIds?: WafConfigDisabledRuleCollectionIdsList | undefined;
   /** Ids of WAF Rule Groups to mark as disabled */
   disabledRuleGroupIds?: WafConfigDisabledRuleGroupIdsList | undefined;
-  /** Ids of WAF Rules that are **explicitly** disabled for this distribution. */
+  /** Ids of WAF Rules that are **explicitly** disabled for this distribution. - **Built-in Rules (OWASP CRS):** Overrides parent Rule Group and Collection selectors to exclude false positives. - **Custom Rules (UUIDs):** Deactivates the custom rule on this distribution (unbinding it from the distribution, removing it from the CDN edge, and freeing up distribution custom rule quota). */
   disabledRuleIds?: WafConfigDisabledRuleIdsList | undefined;
   /** Ids of WAF Collections to mark as enabled */
   enabledRuleCollectionIds?: WafConfigEnabledRuleCollectionIdsList | undefined;
   /** Ids of WAF Rule Groups to mark as enabled */
   enabledRuleGroupIds?: WafConfigEnabledRuleGroupIdsList | undefined;
-  /** Ids of the WAF rules that are **explicitly** enabled for this distribution. If this rule is in a disabled / log Only RuleGroup or Collection, it will be enabled regardless as `enabledRuleIds` overrides those in specificity. Do note that rules can also be enabled because a Rulegroup or Collection is enabled. **DO NOT** use this property to find all active rules. Instead, pass `?withWafStatus=true` as a query parameter to `GetDistribution` or `ListDistributions`. This will expose the `waf` Property on distribution Level. From there you can `$.waf.enabledRules.map(e => e.id)` to get a list of all enabled rules. */
+  /** Ids of the WAF rules that are **explicitly** enabled for this distribution. - **Built-in Rules (OWASP CRS):** Overrides parent Rule Group and Collection selectors. - **Custom Rules (UUIDs):** Enables the custom rule to **block** matching requests (`PREMIUM` tier only; at most 10 active custom rules across `enabledRuleIds` and `logOnlyRuleIds` combined per distribution). Do note that rules can also be enabled because a Rulegroup or Collection is enabled. **DO NOT** use this property to find all active rules. Instead, pass `?withWafStatus=true` as a query parameter to `GetDistribution` or `ListDistributions`. This will expose the `waf` Property on distribution Level. From there you can `$.waf.enabledRules.map(e => e.id)` to get a list of all enabled rules. */
   enabledRuleIds: WafConfigEnabledRuleIdsList;
   /** Ids of WAF Collections to mark as log Only. */
   logOnlyRuleCollectionIds?: WafConfigLogOnlyRuleCollectionIdsList | undefined;
   /** Ids of WAF Rule Groups to mark as log Only. */
   logOnlyRuleGroupIds?: WafConfigLogOnlyRuleGroupIdsList | undefined;
-  /** Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. */
+  /** Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. - **Built-in Rules (OWASP CRS):** Logs matching requests without blocking. - **Custom Rules (UUIDs):** Evaluates the custom rule in **log-only** mode (`PREMIUM` tier only; counts toward the 10-active-custom-rule limit per distribution). */
   logOnlyRuleIds?: WafConfigLogOnlyRuleIdsList | undefined;
   mode: WafMode | (string & {});
   paranoiaLevel?: WafParanoiaLevel | (string & {}) | undefined;
@@ -426,7 +454,8 @@ export type StatusErrorKey =
   | "CUSTOM_DOMAIN_ALREADY_IN_USE"
   | "PUBLIC_BETA_QUOTA_REACHED"
   | "LOG_SINK_INSTANCE_UNAVAILABLE"
-  | "EXTERNAL_QUOTA_REACHED";
+  | "EXTERNAL_QUOTA_REACHED"
+  | "WAF_CUSTOM_RULES_OUT_OF_QUOTA";
 export interface StatusError {
   /** A german translation string corresponding to the error key. Note that we do not guarantee german translations are present. */
   de?: string | undefined;
@@ -526,6 +555,91 @@ export interface Distribution {
 export interface CreateDistributionResponse {
   distribution: Distribution;
 }
+export type WafCustomRuleOperator = "BEGINS_WITH" | "CONTAINS" | "EQUALS" | "REGEX" | "MATCH_IP";
+export type WafCustomRulePredefinedHeader =
+  | "USER_AGENT"
+  | "REFERER"
+  | "ORIGIN"
+  | "COOKIE"
+  | "HOST"
+  | "CONTENT_TYPE"
+  | "AUTHORIZATION"
+  | "X_REQUESTED_WITH"
+  | "X_FORWARDED_FOR";
+/** Request header selector. Exactly one of `predefined` or `custom` must be set. */
+export interface WafCustomRuleRequestHeader {
+  /** Custom HTTP header name (RFC 9110 token) */
+  custom?: string | undefined;
+  predefined?: WafCustomRulePredefinedHeader | (string & {}) | undefined;
+}
+export type WafCustomRuleSimpleVariable =
+  | "REMOTE_ADDR"
+  | "REQUEST_URI"
+  | "QUERY_STRING"
+  | "REQUEST_METHOD"
+  | "REQUEST_URI_RAW"
+  | "REQUEST_BASENAME";
+/** Target request variable. Exactly one of `simple` or `requestHeader` must be set. */
+export interface WafCustomRuleVariable {
+  requestHeader?: WafCustomRuleRequestHeader | undefined;
+  simple?: WafCustomRuleSimpleVariable | (string & {}) | undefined;
+}
+export interface WafCustomRuleCondition {
+  operator: WafCustomRuleOperator | (string & {});
+  /** Expected value to match against. When `operator` is `MATCH_IP`, must be a valid single IPv4 or IPv6 address (CIDR ranges are not supported). When `operator` is `REGEX`, must be a valid regular expression. */
+  value: string;
+  variable: WafCustomRuleVariable;
+}
+/** Matching conditions for this rule (at least 1 and at most 10). All conditions must match for the rule to trigger (logical AND). */
+export type CreateWafCustomRuleRequestConditionsList = Array<WafCustomRuleCondition>;
+/** Transformation applied to input values before condition evaluation: - `LOWERCASE`: Converts characters to lowercase. - `URL_DECODE`: Decodes URL-encoded sequences. - `REMOVE_WHITESPACE`: Removes **all** whitespace characters from the value. - `COMPRESS_WHITESPACE`: Collapses consecutive whitespace characters into a single space. - `HTML_ENTITY_DECODE`: Decodes HTML entities. */
+export type WafCustomRuleTransformation =
+  | "LOWERCASE"
+  | "URL_DECODE"
+  | "REMOVE_WHITESPACE"
+  | "COMPRESS_WHITESPACE"
+  | "HTML_ENTITY_DECODE";
+/** Ordered transformations to apply before matching conditions: - `LOWERCASE`: Converts characters to lowercase. - `URL_DECODE`: Decodes URL-encoded sequences. - `REMOVE_WHITESPACE`: Removes **all** whitespace characters from the value. - `COMPRESS_WHITESPACE`: Collapses consecutive whitespace characters into a single space. - `HTML_ENTITY_DECODE`: Decodes HTML entities. */
+export type CreateWafCustomRuleRequestTransformationsList = Array<
+  WafCustomRuleTransformation | (string & {})
+>;
+export interface CreateWafCustomRuleRequest {
+  /** Your STACKIT Project Id */
+  projectId: string;
+  /** Matching conditions for this rule (at least 1 and at most 10). All conditions must match for the rule to trigger (logical AND). */
+  conditions: CreateWafCustomRuleRequestConditionsList;
+  /** Human-readable description of the custom WAF rule. Must contain only ASCII letters (`a-zA-Z`), digits (`0-9`), and spaces. */
+  description?: string | undefined;
+  /** Name of the custom WAF rule. Must contain only ASCII letters (`a-zA-Z`) and digits (`0-9`). */
+  name: string;
+  /** Ordered transformations to apply before matching conditions: - `LOWERCASE`: Converts characters to lowercase. - `URL_DECODE`: Decodes URL-encoded sequences. - `REMOVE_WHITESPACE`: Removes **all** whitespace characters from the value. - `COMPRESS_WHITESPACE`: Collapses consecutive whitespace characters into a single space. - `HTML_ENTITY_DECODE`: Decodes HTML entities. */
+  transformations?: CreateWafCustomRuleRequestTransformationsList | undefined;
+}
+/** Conditions evaluated with logical AND */
+export type WafCustomRuleConditionsList = Array<WafCustomRuleCondition>;
+/** Ordered transformations applied before matching conditions: - `LOWERCASE`: Converts characters to lowercase. - `URL_DECODE`: Decodes URL-encoded sequences. - `REMOVE_WHITESPACE`: Removes **all** whitespace characters from the value. - `COMPRESS_WHITESPACE`: Collapses consecutive whitespace characters into a single space. - `HTML_ENTITY_DECODE`: Decodes HTML entities. */
+export type WafCustomRuleTransformationsList = Array<WafCustomRuleTransformation>;
+export interface WafCustomRule {
+  /** Conditions evaluated with logical AND */
+  conditions: WafCustomRuleConditionsList;
+  /** Creation timestamp */
+  createdAt: string;
+  /** Rule description */
+  description?: string | undefined;
+  /** Server-generated unique identifier of the rule */
+  id: string;
+  /** Rule name */
+  name: string;
+  /** STACKIT Project identifier owning this custom rule */
+  projectId: string;
+  /** Ordered transformations applied before matching conditions: - `LOWERCASE`: Converts characters to lowercase. - `URL_DECODE`: Decodes URL-encoded sequences. - `REMOVE_WHITESPACE`: Removes **all** whitespace characters from the value. - `COMPRESS_WHITESPACE`: Collapses consecutive whitespace characters into a single space. - `HTML_ENTITY_DECODE`: Decodes HTML entities. */
+  transformations: WafCustomRuleTransformationsList;
+  /** Last update timestamp */
+  updatedAt: string;
+}
+export interface CreateWafCustomRuleResponse {
+  customRule: WafCustomRule;
+}
 export interface DeleteCustomDomainRequest {
   /** Your STACKIT Project Id */
   projectId: string;
@@ -557,6 +671,13 @@ export interface DeleteDistributionRequest {
 export interface DeleteDistributionResponse {
   distribution?: Distribution | undefined;
 }
+export interface DeleteWafCustomRuleRequest {
+  /** Your STACKIT Project Id */
+  projectId: string;
+  /** Custom WAF rule UUID */
+  ruleId: string;
+}
+export type DeleteWafCustomRuleResponse2 = unknown;
 export interface FindCachePathsRequest {
   /** Your STACKIT Project Id */
   projectId: string;
@@ -786,6 +907,15 @@ export type GetStatisticsResponseRecordsList = Array<DistributionStatisticsRecor
 export interface GetStatisticsResponse {
   records: GetStatisticsResponseRecordsList;
 }
+export interface GetWafCustomRuleRequest {
+  /** Your STACKIT Project Id */
+  projectId: string;
+  /** Custom WAF rule UUID */
+  ruleId: string;
+}
+export interface GetWafCustomRuleResponse {
+  customRule: WafCustomRule;
+}
 export type ListDistributionsRequestSortBy =
   | "id"
   | "updatedAt"
@@ -839,6 +969,14 @@ export interface WafRuleCollection {
 export type ListWafCollectionsResponseCollectionsList = Array<WafRuleCollection>;
 export interface ListWafCollectionsResponse {
   collections: ListWafCollectionsResponseCollectionsList;
+}
+export interface ListWafCustomRulesRequest {
+  /** Your STACKIT Project Id */
+  projectId: string;
+}
+export type ListWafCustomRulesResponseCustomRulesList = Array<WafCustomRule>;
+export interface ListWafCustomRulesResponse {
+  customRules: ListWafCustomRulesResponseCustomRulesList;
 }
 export type HttpBackendPatchGeofencingValueList = Array<string>;
 /** An object mapping multiple alternative origins to country codes. Any request from one of those country codes will route to the alternative origin. Do note that country codes may only be used once. You cannot have a country be assigned to multiple alternative origins. */
@@ -933,21 +1071,21 @@ export type WafConfigPatchAllowedRequestContentTypesList = Array<string>;
 export type WafConfigPatchDisabledRuleCollectionIdsList = Array<string>;
 /** Ids of WAF Rule Groups to mark as disabled */
 export type WafConfigPatchDisabledRuleGroupIdsList = Array<string>;
-/** Ids of WAF Rules that are **explicitly** disabled for this distribution. */
+/** Ids of WAF Rules that are **explicitly** disabled for this distribution. - **Built-in Rules (OWASP CRS):** Overrides parent Rule Group and Collection selectors to exclude false positives. - **Custom Rules (UUIDs):** Deactivates the custom rule on this distribution (unbinding it from the distribution, removing it from the CDN edge, and freeing up distribution custom rule quota). */
 export type WafConfigPatchDisabledRuleIdsList = Array<string>;
 /** Ids of WAF Collections to mark as enabled */
 export type WafConfigPatchEnabledRuleCollectionIdsList = Array<string>;
 /** Ids of WAF Rule Groups to mark as enabled */
 export type WafConfigPatchEnabledRuleGroupIdsList = Array<string>;
-/** Ids of WAF Rules that are **explicitly** enabled for this distribution. */
+/** Ids of WAF Rules that are **explicitly** enabled for this distribution. Custom rule UUIDs placed here **block** matching requests (`PREMIUM` tier only; max 10 active custom rules across `enabledRuleIds` and `logOnlyRuleIds`). */
 export type WafConfigPatchEnabledRuleIdsList = Array<string>;
 /** Ids of WAF Collections to mark as log Only. */
 export type WafConfigPatchLogOnlyRuleCollectionIdsList = Array<string>;
 /** Ids of WAF Rule Groups to mark as log Only. */
 export type WafConfigPatchLogOnlyRuleGroupIdsList = Array<string>;
-/** Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. */
+/** Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. Custom rule UUIDs placed here **log** matching requests without blocking (`PREMIUM` tier only; counts toward the 10-active-custom-rule limit). */
 export type WafConfigPatchLogOnlyRuleIdsList = Array<string>;
-/** Modify the WAF Configuration ## WAF Rules You can modify the set of enabled, disabled and log-only Rules by modifying these 9 properties: - enabledRuleIds - disabledRuleIds - logOnlyRuleIds - enabledRuleGroupIds - disabledRuleGroupIds - logOnlyRuleGroupIds - enabledRuleCollectionIds - disabledRuleCollectionIds - logOnlyRuleCollectionIds Please inquire the `WafConfig` Description on how the effective configuration is determined. For patching, if an ID is already used in one of the properties, it will be removed (and effectively moved) to the new property. If patching multiple properties with the same ID (e.g. writing `@builtin/crs/response` to `logOnlyRuleCollectionIds` and `enabledRuleCollectionIds`), the request will be rejected with a 400. */
+/** Modify the WAF Configuration ## WAF Rules You can modify the set of enabled, disabled and log-only Rules by modifying these 9 properties: - enabledRuleIds - disabledRuleIds - logOnlyRuleIds - enabledRuleGroupIds - disabledRuleGroupIds - logOnlyRuleGroupIds - enabledRuleCollectionIds - disabledRuleCollectionIds - logOnlyRuleCollectionIds Please inquire the `WafConfig` Description on how the effective configuration is determined. For patching, if an ID is already used in one of the properties, it will be removed (and effectively moved) to the new property. If patching multiple properties with the same ID (e.g. writing `@builtin/crs/response` to `logOnlyRuleCollectionIds` and `enabledRuleCollectionIds`), the request will be rejected with a 400. **Custom WAF Rules:** Custom rules can be moved between `enabledRuleIds`, `logOnlyRuleIds`, and `disabledRuleIds`. Moving a custom rule to `disabledRuleIds` deactivates it on the distribution. */
 export interface WafConfigPatch {
   allowedHttpMethods?: WafConfigPatchAllowedHttpMethodsList | undefined;
   allowedHttpVersions?: WafConfigPatchAllowedHttpVersionsList | undefined;
@@ -956,19 +1094,19 @@ export interface WafConfigPatch {
   disabledRuleCollectionIds?: WafConfigPatchDisabledRuleCollectionIdsList | undefined;
   /** Ids of WAF Rule Groups to mark as disabled */
   disabledRuleGroupIds?: WafConfigPatchDisabledRuleGroupIdsList | undefined;
-  /** Ids of WAF Rules that are **explicitly** disabled for this distribution. */
+  /** Ids of WAF Rules that are **explicitly** disabled for this distribution. - **Built-in Rules (OWASP CRS):** Overrides parent Rule Group and Collection selectors to exclude false positives. - **Custom Rules (UUIDs):** Deactivates the custom rule on this distribution (unbinding it from the distribution, removing it from the CDN edge, and freeing up distribution custom rule quota). */
   disabledRuleIds?: WafConfigPatchDisabledRuleIdsList | undefined;
   /** Ids of WAF Collections to mark as enabled */
   enabledRuleCollectionIds?: WafConfigPatchEnabledRuleCollectionIdsList | undefined;
   /** Ids of WAF Rule Groups to mark as enabled */
   enabledRuleGroupIds?: WafConfigPatchEnabledRuleGroupIdsList | undefined;
-  /** Ids of WAF Rules that are **explicitly** enabled for this distribution. */
+  /** Ids of WAF Rules that are **explicitly** enabled for this distribution. Custom rule UUIDs placed here **block** matching requests (`PREMIUM` tier only; max 10 active custom rules across `enabledRuleIds` and `logOnlyRuleIds`). */
   enabledRuleIds?: WafConfigPatchEnabledRuleIdsList | undefined;
   /** Ids of WAF Collections to mark as log Only. */
   logOnlyRuleCollectionIds?: WafConfigPatchLogOnlyRuleCollectionIdsList | undefined;
   /** Ids of WAF Rule Groups to mark as log Only. */
   logOnlyRuleGroupIds?: WafConfigPatchLogOnlyRuleGroupIdsList | undefined;
-  /** Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. */
+  /** Ids of WAF Rules that are **explicitly** marked as Log Only for this distribution. Custom rule UUIDs placed here **log** matching requests without blocking (`PREMIUM` tier only; counts toward the 10-active-custom-rule limit). */
   logOnlyRuleIds?: WafConfigPatchLogOnlyRuleIdsList | undefined;
   mode?: WafMode | (string & {}) | undefined;
   paranoiaLevel?: WafParanoiaLevel | (string & {}) | undefined;
@@ -1012,6 +1150,29 @@ export interface PatchDistributionRequest {
 }
 export interface PatchDistributionResponse {
   distribution: Distribution;
+}
+/** Replacement list of conditions (1 to 10 items). All conditions must match for the rule to trigger (logical AND). */
+export type PatchWafCustomRuleRequestConditionsList = Array<WafCustomRuleCondition>;
+/** Replacement list of transformations, or null / `[]` to clear: - `LOWERCASE`: Converts characters to lowercase. - `URL_DECODE`: Decodes URL-encoded sequences. - `REMOVE_WHITESPACE`: Removes **all** whitespace characters from the value. - `COMPRESS_WHITESPACE`: Collapses consecutive whitespace characters into a single space. - `HTML_ENTITY_DECODE`: Decodes HTML entities. */
+export type PatchWafCustomRuleRequestTransformationsList = Array<
+  WafCustomRuleTransformation | (string & {})
+>;
+export interface PatchWafCustomRuleRequest {
+  /** Your STACKIT Project Id */
+  projectId: string;
+  /** Custom WAF rule UUID */
+  ruleId: string;
+  /** Replacement list of conditions (1 to 10 items). All conditions must match for the rule to trigger (logical AND). */
+  conditions?: PatchWafCustomRuleRequestConditionsList | undefined;
+  /** Updated description (ASCII letters `a-zA-Z`, digits `0-9`, and spaces only), or null to unset per AIP-180 */
+  description?: string | null | undefined;
+  /** Updated name of the custom rule. Must contain only ASCII letters (`a-zA-Z`) and digits (`0-9`). */
+  name?: string | undefined;
+  /** Replacement list of transformations, or null / `[]` to clear: - `LOWERCASE`: Converts characters to lowercase. - `URL_DECODE`: Decodes URL-encoded sequences. - `REMOVE_WHITESPACE`: Removes **all** whitespace characters from the value. - `COMPRESS_WHITESPACE`: Collapses consecutive whitespace characters into a single space. - `HTML_ENTITY_DECODE`: Decodes HTML entities. */
+  transformations?: PatchWafCustomRuleRequestTransformationsList | null | undefined;
+}
+export interface PatchWafCustomRuleResponse {
+  customRule: WafCustomRule;
 }
 export interface PurgeCacheRequest {
   /** Your STACKIT Project Id */
@@ -1085,14 +1246,32 @@ export const createDistribution: API.OperationMethod<
   CreateDistributionError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<CreateDistributionRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<CreateDistributionResponse>,
+  input: __S(240, __c15, 0) as any as S.Schema<CreateDistributionRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<CreateDistributionResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateDistribution",
+}));
+
+export type CreateWafCustomRuleError = BadRequest | UnprocessableEntity | StackitOpError;
+/** Create a custom WAF rule Creates a new custom WAF rule in the project's rule library. Any project can create custom rules; attaching a custom rule to a distribution requires the `PREMIUM` WAF tier. */
+export const createWafCustomRule: API.OperationMethod<
+  CreateWafCustomRuleRequest,
+  CreateWafCustomRuleResponse,
+  CreateWafCustomRuleError,
+  StackitOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(368, __c23, 0) as any as S.Schema<CreateWafCustomRuleRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<CreateWafCustomRuleResponse>,
+  errors: [BadRequest, UnprocessableEntity],
+  serviceErrors: StackitServiceErrors,
+  protocol: StackitProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateWafCustomRule",
 }));
 
 export type DeleteCustomDomainError = UnprocessableEntity | StackitOpError;
@@ -1103,8 +1282,8 @@ export const deleteCustomDomain: API.OperationMethod<
   DeleteCustomDomainError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteCustomDomainRequest>,
-  output: __S(257, __c16, 1) as any as S.Schema<DeleteCustomDomainResponse>,
+  input: __S(416, __c26, 0) as any as S.Schema<DeleteCustomDomainRequest>,
+  output: __S(417, __c26, 1) as any as S.Schema<DeleteCustomDomainResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1121,14 +1300,37 @@ export const deleteDistribution: API.OperationMethod<
   DeleteDistributionError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DeleteDistributionRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<DeleteDistributionResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<DeleteDistributionRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<DeleteDistributionResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteDistribution",
+}));
+
+export type DeleteWafCustomRuleError =
+  | BadRequest
+  | NotFound
+  | Conflict
+  | UnprocessableEntity
+  | StackitOpError;
+/** Delete a custom WAF rule Deletes an existing custom WAF rule if not bound to any active distributions. Returns `404` if the rule does not exist or was already deleted, and `409` if still referenced by an active distribution. */
+export const deleteWafCustomRule: API.OperationMethod<
+  DeleteWafCustomRuleRequest,
+  DeleteWafCustomRuleResponse2,
+  DeleteWafCustomRuleError,
+  StackitOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(464, __c29, 0) as any as S.Schema<DeleteWafCustomRuleRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<DeleteWafCustomRuleResponse2>,
+  errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
+  serviceErrors: StackitServiceErrors,
+  protocol: StackitProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeleteWafCustomRule",
 }));
 
 export type FindCachePathsError = UnprocessableEntity | StackitOpError;
@@ -1139,8 +1341,8 @@ export const findCachePaths: API.OperationMethod<
   FindCachePathsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<FindCachePathsRequest>,
-  output: __S(307, __c19, 3) as any as S.Schema<FindCachePathsResponse>,
+  input: __S(496, __c31, 0) as any as S.Schema<FindCachePathsRequest>,
+  output: __S(499, __c31, 3) as any as S.Schema<FindCachePathsResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1157,8 +1359,8 @@ export const getCacheInfo: API.OperationMethod<
   GetCacheInfoError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetCacheInfoRequest>,
-  output: __S(323, __c20, 3) as any as S.Schema<GetCacheInfoResponse>,
+  input: __S(16, __c1, 0) as any as S.Schema<GetCacheInfoRequest>,
+  output: __S(19, __c1, 3) as any as S.Schema<GetCacheInfoResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1175,8 +1377,8 @@ export const getCustomDomain: API.OperationMethod<
   GetCustomDomainError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetCustomDomainRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<GetCustomDomainResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<GetCustomDomainRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<GetCustomDomainResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1193,8 +1395,8 @@ export const getDistribution: API.OperationMethod<
   GetDistributionError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetDistributionRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<GetDistributionResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<GetDistributionRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<GetDistributionResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1211,8 +1413,8 @@ export const getLogs: API.OperationMethod<
   GetLogsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<GetLogsRequest>,
-  output: __S(20, __c1, 4) as any as S.Schema<GetLogsResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<GetLogsRequest>,
+  output: __S(68, __c4, 4) as any as S.Schema<GetLogsResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1229,8 +1431,8 @@ export const getLogsSearchFilters: API.OperationMethod<
   GetLogsSearchFiltersError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<GetLogsSearchFiltersRequest>,
-  output: __S(37, __c2, 5) as any as S.Schema<GetLogsSearchFiltersResponse>,
+  input: __S(80, __c5, 0) as any as S.Schema<GetLogsSearchFiltersRequest>,
+  output: __S(85, __c5, 5) as any as S.Schema<GetLogsSearchFiltersResponse>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1247,14 +1449,32 @@ export const getStatistics: API.OperationMethod<
   GetStatisticsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<GetStatisticsRequest>,
-  output: __S(53, __c3, 5) as any as S.Schema<GetStatisticsResponse>,
+  input: __S(96, __c6, 0) as any as S.Schema<GetStatisticsRequest>,
+  output: __S(101, __c6, 5) as any as S.Schema<GetStatisticsResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetStatistics",
+}));
+
+export type GetWafCustomRuleError = BadRequest | NotFound | UnprocessableEntity | StackitOpError;
+/** Get a specific custom WAF rule Returns the custom WAF rule identified by ruleId */
+export const getWafCustomRule: API.OperationMethod<
+  GetWafCustomRuleRequest,
+  GetWafCustomRuleResponse,
+  GetWafCustomRuleError,
+  StackitOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(112, __c7, 0) as any as S.Schema<GetWafCustomRuleRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<GetWafCustomRuleResponse>,
+  errors: [BadRequest, NotFound, UnprocessableEntity],
+  serviceErrors: StackitServiceErrors,
+  protocol: StackitProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetWafCustomRule",
 }));
 
 export type ListDistributionsError = UnprocessableEntity | StackitOpError;
@@ -1265,8 +1485,8 @@ export const listDistributions: API.OperationMethod<
   ListDistributionsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<ListDistributionsRequest>,
-  output: __S(66, __c4, 2) as any as S.Schema<ListDistributionsResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<ListDistributionsRequest>,
+  output: __S(130, __c8, 2) as any as S.Schema<ListDistributionsResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1283,14 +1503,32 @@ export const listWafCollections: API.OperationMethod<
   ListWafCollectionsError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<ListWafCollectionsRequest>,
-  output: __S(87, __c5, 7) as any as S.Schema<ListWafCollectionsResponse>,
+  input: __S(144, __c9, 0) as any as S.Schema<ListWafCollectionsRequest>,
+  output: __S(151, __c9, 7) as any as S.Schema<ListWafCollectionsResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListWafCollections",
+}));
+
+export type ListWafCustomRulesError = UnprocessableEntity | StackitOpError;
+/** List all custom WAF rules of the project Returns all custom WAF rules defined for the project, sorted by `createdAt` ascending. Returns an empty list (`[]`) when no custom rules exist. */
+export const listWafCustomRules: API.OperationMethod<
+  ListWafCustomRulesRequest,
+  ListWafCustomRulesResponse,
+  ListWafCustomRulesError,
+  StackitOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c10, 0) as any as S.Schema<ListWafCustomRulesRequest>,
+  output: __S(162, __c10, 2) as any as S.Schema<ListWafCustomRulesResponse>,
+  errors: [UnprocessableEntity],
+  serviceErrors: StackitServiceErrors,
+  protocol: StackitProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListWafCustomRules",
 }));
 
 export type PatchDistributionError = UnprocessableEntity | StackitOpError;
@@ -1301,14 +1539,32 @@ export const patchDistribution: API.OperationMethod<
   PatchDistributionError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(101, __c6, 5) as any as S.Schema<PatchDistributionRequest>,
-  output: __S(240, __c15, 0) as any as S.Schema<PatchDistributionResponse>,
+  input: __S(181, __c11, 5) as any as S.Schema<PatchDistributionRequest>,
+  output: __S(256, __c16, 0) as any as S.Schema<PatchDistributionResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "PatchDistribution",
+}));
+
+export type PatchWafCustomRuleError = BadRequest | NotFound | UnprocessableEntity | StackitOpError;
+/** Partially update a custom WAF rule Partially updates an existing custom WAF rule per RFC 7396 JSON Merge Patch semantics. Updates to rule definitions propagate asynchronously to all distributions currently bound to this rule. */
+export const patchWafCustomRule: API.OperationMethod<
+  PatchWafCustomRuleRequest,
+  PatchWafCustomRuleResponse,
+  PatchWafCustomRuleError,
+  StackitOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(192, __c12, 0) as any as S.Schema<PatchWafCustomRuleRequest>,
+  output: __S(400, __c25, 0) as any as S.Schema<PatchWafCustomRuleResponse>,
+  errors: [BadRequest, NotFound, UnprocessableEntity],
+  serviceErrors: StackitServiceErrors,
+  protocol: StackitProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "PatchWafCustomRule",
 }));
 
 export type PurgeCacheError = UnprocessableEntity | StackitOpError;
@@ -1319,8 +1575,8 @@ export const purgeCache: API.OperationMethod<
   PurgeCacheError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<PurgeCacheRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<PurgeCacheResponse2>,
+  input: __S(208, __c13, 0) as any as S.Schema<PurgeCacheRequest>,
+  output: __S(480, __c30, 0) as any as S.Schema<PurgeCacheResponse2>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1337,8 +1593,8 @@ export const putCustomDomain: API.OperationMethod<
   PutCustomDomainError,
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<PutCustomDomainRequest>,
-  output: __S(129, __c8, 1) as any as S.Schema<PutCustomDomainResponse>,
+  input: __S(224, __c14, 0) as any as S.Schema<PutCustomDomainRequest>,
+  output: __S(225, __c14, 1) as any as S.Schema<PutCustomDomainResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1377,6 +1633,86 @@ function __c1(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           distributionId: S.String.pipe(T.Label()),
+          purgePath: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/projects/{projectId}/distributions/{distributionId}/cache",
+            code: 200,
+            baseUrl: "https://cdn.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "GetCacheInfoRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          occurredAt: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetCacheInfoResponseHistoryEntry" });
+    case 2:
+      return S.Array(__S(17, __c1, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          history: __S(18, __c1, 2),
+          lastPurgeTime: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "GetCacheInfoResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          distributionId: S.String.pipe(T.Label()),
+          domain: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/projects/{projectId}/distributions/{distributionId}/customDomains/{domain}",
+            code: 200,
+            baseUrl: "https://cdn.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "GetCustomDomainRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          certificate: S.Unknown,
+          customDomain: __S(432, __c27, 0),
+        }),
+      ).annotate({ identifier: "GetCustomDomainResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          distributionId: S.String.pipe(T.Label()),
+          withWafStatus: S.optional(S.Boolean.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/projects/{projectId}/distributions/{distributionId}",
+            code: 200,
+            baseUrl: "https://cdn.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "GetDistributionRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          distributionId: S.String.pipe(T.Label()),
           from: S.optional(S.String.pipe(T.Query())),
           to: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
@@ -1404,7 +1740,7 @@ function __c1(j: number): any {
           asn: S.String,
           message: S.String,
           method: S.String,
-          requestHeaders: __S(192, __c12, 0),
+          requestHeaders: __S(320, __c20, 0),
           ruleId: S.String,
         }),
       ).annotate({ identifier: "WAFViolation" });
@@ -1420,21 +1756,21 @@ function __c1(j: number): any {
           size: S.Number,
           statusCode: S.Number,
           timestamp: S.String,
-          wafViolation: S.optional(__S(17, __c1, 1)),
+          wafViolation: S.optional(__S(65, __c4, 1)),
         }),
       ).annotate({ identifier: "DistributionLogsRecord" });
     case 3:
-      return S.Array(__S(18, __c1, 2));
+      return S.Array(__S(66, __c4, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(19, __c1, 3),
+          logs: __S(67, __c4, 3),
           nextPageIdentifier: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetLogsResponse" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1459,15 +1795,15 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "GetLogsSearchFiltersResponseDatacenterBlockItem" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(81, __c5, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          AF: __S(34, __c2, 2),
-          ASIA: __S(34, __c2, 2),
-          EU: __S(34, __c2, 2),
-          NA: __S(34, __c2, 2),
-          SA: __S(34, __c2, 2),
+          AF: __S(82, __c5, 2),
+          ASIA: __S(82, __c5, 2),
+          EU: __S(82, __c5, 2),
+          NA: __S(82, __c5, 2),
+          SA: __S(82, __c5, 2),
         }),
       ).annotate({ identifier: "GetLogsSearchFiltersResponseDatacenterBlock" });
     case 4:
@@ -1475,15 +1811,15 @@ function __c2(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cache: __S(209, __c13, 1),
-          dataCenter: __S(35, __c2, 3),
-          remoteCountry: __S(208, __c13, 0),
-          status: __S(36, __c2, 4),
+          cache: __S(288, __c18, 0),
+          dataCenter: __S(83, __c5, 3),
+          remoteCountry: __S(336, __c21, 0),
+          status: __S(84, __c5, 4),
         }),
       ).annotate({ identifier: "GetLogsSearchFiltersResponse" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1513,11 +1849,11 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          AF: __S(49, __c3, 1),
-          ASIA: __S(49, __c3, 1),
-          EU: __S(49, __c3, 1),
-          SA: __S(49, __c3, 1),
-          US: __S(49, __c3, 1),
+          AF: __S(97, __c6, 1),
+          ASIA: __S(97, __c6, 1),
+          EU: __S(97, __c6, 1),
+          SA: __S(97, __c6, 1),
+          US: __S(97, __c6, 1),
         }),
       ).annotate({ identifier: "DistributionStatisticsRecordRegions" });
     case 3:
@@ -1527,21 +1863,39 @@ function __c3(j: number): any {
           totalRequests: S.Number,
           totalTrafficBytes: S.Number,
           end: S.String,
-          regions: __S(50, __c3, 2),
+          regions: __S(98, __c6, 2),
           start: S.String,
         }),
       ).annotate({ identifier: "DistributionStatisticsRecord" });
     case 4:
-      return S.Array(__S(51, __c3, 3));
+      return S.Array(__S(99, __c6, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          records: __S(52, __c3, 4),
+          records: __S(100, __c6, 4),
         }),
       ).annotate({ identifier: "GetStatisticsResponse" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          ruleId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/projects/{projectId}/waf/customRules/{ruleId}",
+            code: 200,
+            baseUrl: "https://cdn.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "GetWafCustomRuleRequest" });
+  }
+}
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1562,17 +1916,17 @@ function __c4(j: number): any {
         ),
       ).annotate({ identifier: "ListDistributionsRequest" });
     case 1:
-      return S.Array(__S(239, __c14, 15));
+      return S.Array(__S(367, __c22, 15));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          distributions: __S(65, __c4, 1),
+          distributions: __S(129, __c8, 1),
           nextPageIdentifier: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDistributionsResponse" });
   }
 }
-function __c5(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1591,41 +1945,66 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           code: S.optional(S.String),
-          description: __S(192, __c12, 0),
+          description: __S(320, __c20, 0),
           id: S.String,
         }),
       ).annotate({ identifier: "WafRule" });
     case 2:
-      return S.Array(__S(81, __c5, 1));
+      return S.Array(__S(145, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          description: __S(192, __c12, 0),
-          name: __S(192, __c12, 0),
-          rules: __S(82, __c5, 2),
+          description: __S(320, __c20, 0),
+          name: __S(320, __c20, 0),
+          rules: __S(146, __c9, 2),
         }),
       ).annotate({ identifier: "WafRuleGroup" });
     case 4:
-      return S.Array(__S(83, __c5, 3));
+      return S.Array(__S(147, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(84, __c5, 4),
+          groups: __S(148, __c9, 4),
           id: S.String,
-          name: __S(192, __c12, 0),
+          name: __S(320, __c20, 0),
         }),
       ).annotate({ identifier: "WafRuleCollection" });
     case 6:
-      return S.Array(__S(85, __c5, 5));
+      return S.Array(__S(149, __c9, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          collections: __S(86, __c5, 6),
+          collections: __S(150, __c9, 6),
         }),
       ).annotate({ identifier: "ListWafCollectionsResponse" });
   }
 }
-function __c6(j: number): any {
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/projects/{projectId}/waf/customRules",
+            code: 200,
+            baseUrl: "https://cdn.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "ListWafCustomRulesRequest" });
+    case 1:
+      return S.Array(__S(388, __c24, 4));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          customRules: __S(161, __c10, 1),
+        }),
+      ).annotate({ identifier: "ListWafCustomRulesResponse" });
+  }
+}
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.NullOr(S.String));
@@ -1645,18 +2024,18 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          allowedHttpMethods: S.optional(__S(208, __c13, 0)),
-          allowedHttpVersions: S.optional(__S(208, __c13, 0)),
-          allowedRequestContentTypes: S.optional(__S(208, __c13, 0)),
-          disabledRuleCollectionIds: S.optional(__S(208, __c13, 0)),
-          disabledRuleGroupIds: S.optional(__S(208, __c13, 0)),
-          disabledRuleIds: S.optional(__S(208, __c13, 0)),
-          enabledRuleCollectionIds: S.optional(__S(208, __c13, 0)),
-          enabledRuleGroupIds: S.optional(__S(208, __c13, 0)),
-          enabledRuleIds: S.optional(__S(208, __c13, 0)),
-          logOnlyRuleCollectionIds: S.optional(__S(208, __c13, 0)),
-          logOnlyRuleGroupIds: S.optional(__S(208, __c13, 0)),
-          logOnlyRuleIds: S.optional(__S(208, __c13, 0)),
+          allowedHttpMethods: S.optional(__S(336, __c21, 0)),
+          allowedHttpVersions: S.optional(__S(336, __c21, 0)),
+          allowedRequestContentTypes: S.optional(__S(336, __c21, 0)),
+          disabledRuleCollectionIds: S.optional(__S(336, __c21, 0)),
+          disabledRuleGroupIds: S.optional(__S(336, __c21, 0)),
+          disabledRuleIds: S.optional(__S(336, __c21, 0)),
+          enabledRuleCollectionIds: S.optional(__S(336, __c21, 0)),
+          enabledRuleGroupIds: S.optional(__S(336, __c21, 0)),
+          enabledRuleIds: S.optional(__S(336, __c21, 0)),
+          logOnlyRuleCollectionIds: S.optional(__S(336, __c21, 0)),
+          logOnlyRuleGroupIds: S.optional(__S(336, __c21, 0)),
+          logOnlyRuleIds: S.optional(__S(336, __c21, 0)),
           mode: S.optional(S.String),
           paranoiaLevel: S.optional(S.String),
           type: S.optional(S.String),
@@ -1666,22 +2045,22 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           backend: S.optional(S.Unknown),
-          blockedCountries: S.optional(__S(208, __c13, 0)),
-          blockedIps: S.optional(__S(208, __c13, 0)),
-          cacheConfig: S.optional(__S(160, __c10, 0)),
+          blockedCountries: S.optional(__S(336, __c21, 0)),
+          blockedIps: S.optional(__S(336, __c21, 0)),
+          cacheConfig: S.optional(__S(272, __c17, 0)),
           custom404ErrorResponse: S.optional(S.NullOr(S.String)),
           defaultCacheDuration: S.optional(S.NullOr(S.String)),
           defaultRootObject: S.optional(S.NullOr(S.String)),
           forwardHostHeader: S.optional(S.Boolean),
-          labels: S.optional(__S(96, __c6, 0)),
+          labels: S.optional(__S(176, __c11, 0)),
           logSink: S.optional(S.NullOr(S.Unknown)),
           monthlyLimitBytes: S.optional(S.NullOr(S.Number)),
-          optimizer: S.optional(__S(97, __c6, 1)),
-          redirects: S.optional(__S(229, __c14, 5)),
-          regions: S.optional(__S(209, __c13, 1)),
+          optimizer: S.optional(__S(177, __c11, 1)),
+          redirects: S.optional(__S(357, __c22, 5)),
+          regions: S.optional(__S(288, __c18, 0)),
           stripResponseCookies: S.optional(S.Boolean),
-          tls: S.optional(__S(98, __c6, 2)),
-          waf: S.optional(__S(99, __c6, 3)),
+          tls: S.optional(__S(178, __c11, 2)),
+          waf: S.optional(__S(179, __c11, 3)),
         }),
       ).annotate({ identifier: "ConfigPatch" });
     case 5:
@@ -1689,7 +2068,7 @@ function __c6(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           distributionId: S.String.pipe(T.Label()),
-          config: S.optional(__S(100, __c6, 4)),
+          config: S.optional(__S(180, __c11, 4)),
           intentId: S.optional(S.String),
         }).pipe(
           T.Http({
@@ -1702,7 +2081,29 @@ function __c6(j: number): any {
       ).annotate({ identifier: "PatchDistributionRequest" });
   }
 }
-function __c7(j: number): any {
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          ruleId: S.String.pipe(T.Label()),
+          conditions: S.optional(__S(387, __c24, 3)),
+          description: S.optional(S.NullOr(S.String)),
+          name: S.optional(S.String),
+          transformations: S.optional(S.NullOr(__S(288, __c18, 0))),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/v1/projects/{projectId}/waf/customRules/{ruleId}",
+            code: 200,
+            baseUrl: "https://cdn.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "PatchWafCustomRuleRequest" });
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1719,13 +2120,9 @@ function __c7(j: number): any {
           }),
         ),
       ).annotate({ identifier: "PurgeCacheRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "PurgeCacheResponse2",
-      });
   }
 }
-function __c8(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1748,35 +2145,35 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           certificate: S.optional(S.Unknown),
-          customDomain: __S(272, __c17, 0),
+          customDomain: __S(432, __c27, 0),
         }),
       ).annotate({ identifier: "PutCustomDomainResponse" });
   }
 }
-function __c9(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           backend: S.Unknown,
-          blockedCountries: S.optional(__S(208, __c13, 0)),
-          blockedIps: S.optional(__S(208, __c13, 0)),
-          cacheConfig: S.optional(__S(160, __c10, 0)),
+          blockedCountries: S.optional(__S(336, __c21, 0)),
+          blockedIps: S.optional(__S(336, __c21, 0)),
+          cacheConfig: S.optional(__S(272, __c17, 0)),
           custom404ErrorResponse: S.optional(S.String),
           defaultCacheDuration: S.optional(S.String),
           defaultRootObject: S.optional(S.String),
           forwardHostHeader: S.optional(S.Boolean),
           intentId: S.optional(S.String),
-          labels: S.optional(__S(192, __c12, 0)),
+          labels: S.optional(__S(320, __c20, 0)),
           logSink: S.optional(S.Unknown),
           monthlyLimitBytes: S.optional(S.Number),
-          optimizer: S.optional(__S(224, __c14, 0)),
-          redirects: S.optional(__S(229, __c14, 5)),
-          regions: __S(209, __c13, 1),
+          optimizer: S.optional(__S(352, __c22, 0)),
+          redirects: S.optional(__S(357, __c22, 5)),
+          regions: __S(288, __c18, 0),
           stripResponseCookies: S.optional(S.Boolean),
-          tls: S.optional(__S(230, __c14, 6)),
-          waf: S.optional(__S(231, __c14, 7)),
+          tls: S.optional(__S(358, __c22, 6)),
+          waf: S.optional(__S(359, __c22, 7)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1788,19 +2185,35 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateDistributionRequest" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          cacheKeyHeaders: S.optional(__S(208, __c13, 0)),
+          distribution: __S(367, __c22, 15),
+        }),
+      ).annotate({ identifier: "CreateDistributionResponse" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          cacheKeyHeaders: S.optional(__S(336, __c21, 0)),
           queryStringVaryEnabled: S.optional(S.Boolean),
-          queryStringVaryParameters: S.optional(__S(208, __c13, 0)),
+          queryStringVaryParameters: S.optional(__S(336, __c21, 0)),
         }),
       ).annotate({ identifier: "CacheConfigCreate" });
   }
 }
-function __c11(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1811,24 +2224,22 @@ function __c11(j: number): any {
         }),
       ).annotate({ identifier: "StatusError" });
     case 1:
-      return S.Array(__S(176, __c11, 0));
+      return S.Array(__S(304, __c19, 0));
   }
 }
-function __c12(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c13(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
-    case 1:
-      return S.Array(S.String);
   }
 }
-function __c14(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1840,28 +2251,28 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           valueMatchCondition: S.optional(S.String),
-          values: __S(208, __c13, 0),
+          values: __S(336, __c21, 0),
         }),
       ).annotate({ identifier: "Matcher" });
     case 2:
-      return S.Array(__S(225, __c14, 1));
+      return S.Array(__S(353, __c22, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           description: S.optional(S.String),
           enabled: S.optional(S.Boolean),
-          matchers: __S(226, __c14, 2),
+          matchers: __S(354, __c22, 2),
           ruleMatchCondition: S.optional(S.String),
           statusCode: S.Number,
           targetUrl: S.String,
         }),
       ).annotate({ identifier: "RedirectRule" });
     case 4:
-      return S.Array(__S(227, __c14, 3));
+      return S.Array(__S(355, __c22, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(228, __c14, 4)),
+          rules: S.optional(__S(356, __c22, 4)),
         }),
       ).annotate({ identifier: "RedirectConfig" });
     case 6:
@@ -1874,18 +2285,18 @@ function __c14(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          allowedHttpMethods: S.optional(__S(208, __c13, 0)),
-          allowedHttpVersions: S.optional(__S(208, __c13, 0)),
-          allowedRequestContentTypes: S.optional(__S(208, __c13, 0)),
-          disabledRuleCollectionIds: S.optional(__S(208, __c13, 0)),
-          disabledRuleGroupIds: S.optional(__S(208, __c13, 0)),
-          disabledRuleIds: S.optional(__S(208, __c13, 0)),
-          enabledRuleCollectionIds: S.optional(__S(208, __c13, 0)),
-          enabledRuleGroupIds: S.optional(__S(208, __c13, 0)),
-          enabledRuleIds: __S(208, __c13, 0),
-          logOnlyRuleCollectionIds: S.optional(__S(208, __c13, 0)),
-          logOnlyRuleGroupIds: S.optional(__S(208, __c13, 0)),
-          logOnlyRuleIds: S.optional(__S(208, __c13, 0)),
+          allowedHttpMethods: S.optional(__S(336, __c21, 0)),
+          allowedHttpVersions: S.optional(__S(336, __c21, 0)),
+          allowedRequestContentTypes: S.optional(__S(336, __c21, 0)),
+          disabledRuleCollectionIds: S.optional(__S(336, __c21, 0)),
+          disabledRuleGroupIds: S.optional(__S(336, __c21, 0)),
+          disabledRuleIds: S.optional(__S(336, __c21, 0)),
+          enabledRuleCollectionIds: S.optional(__S(336, __c21, 0)),
+          enabledRuleGroupIds: S.optional(__S(336, __c21, 0)),
+          enabledRuleIds: __S(336, __c21, 0),
+          logOnlyRuleCollectionIds: S.optional(__S(336, __c21, 0)),
+          logOnlyRuleGroupIds: S.optional(__S(336, __c21, 0)),
+          logOnlyRuleIds: S.optional(__S(336, __c21, 0)),
           mode: S.String,
           paranoiaLevel: S.optional(S.String),
           type: S.String,
@@ -1894,45 +2305,45 @@ function __c14(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          cacheKeyHeaders: __S(208, __c13, 0),
+          cacheKeyHeaders: __S(336, __c21, 0),
           queryStringVaryEnabled: S.Boolean,
-          queryStringVaryParameters: __S(208, __c13, 0),
+          queryStringVaryParameters: __S(336, __c21, 0),
         }),
       ).annotate({ identifier: "CacheConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           backend: S.Unknown,
-          blockedCountries: __S(208, __c13, 0),
-          blockedIps: __S(208, __c13, 0),
-          cacheConfig: __S(232, __c14, 8),
+          blockedCountries: __S(336, __c21, 0),
+          blockedIps: __S(336, __c21, 0),
+          cacheConfig: __S(360, __c22, 8),
           custom404ErrorResponse: S.optional(S.NullOr(S.String)),
           defaultCacheDuration: S.optional(S.NullOr(S.String)),
           defaultRootObject: S.optional(S.NullOr(S.String)),
           forwardHostHeader: S.Boolean,
-          labels: S.optional(__S(192, __c12, 0)),
+          labels: S.optional(__S(320, __c20, 0)),
           logSink: S.optional(S.Unknown),
           monthlyLimitBytes: S.optional(S.NullOr(S.Number)),
-          optimizer: S.optional(__S(224, __c14, 0)),
-          redirects: S.optional(__S(229, __c14, 5)),
-          regions: __S(209, __c13, 1),
+          optimizer: S.optional(__S(352, __c22, 0)),
+          redirects: S.optional(__S(357, __c22, 5)),
+          regions: __S(288, __c18, 0),
           stripResponseCookies: S.Boolean,
-          tls: __S(230, __c14, 6),
-          waf: __S(231, __c14, 7),
+          tls: __S(358, __c22, 6),
+          waf: __S(359, __c22, 7),
         }),
       ).annotate({ identifier: "Config" });
     case 10:
       return S.suspend(() =>
         S.Struct({
           certificateType: S.String,
-          errors: S.optional(__S(177, __c11, 1)),
+          errors: S.optional(__S(305, __c19, 1)),
           name: S.String,
           status: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "Domain" });
     case 11:
-      return S.Array(__S(234, __c14, 10));
+      return S.Array(__S(362, __c22, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -1941,42 +2352,104 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "WafStatusRuleBlock" });
     case 13:
-      return S.Array(__S(236, __c14, 12));
+      return S.Array(__S(364, __c22, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          disabledRules: __S(237, __c14, 13),
-          enabledRules: __S(237, __c14, 13),
-          logOnlyRules: __S(237, __c14, 13),
+          disabledRules: __S(365, __c22, 13),
+          enabledRules: __S(365, __c22, 13),
+          logOnlyRules: __S(365, __c22, 13),
         }),
       ).annotate({ identifier: "DistributionWaf" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          config: __S(233, __c14, 9),
+          config: __S(361, __c22, 9),
           createdAt: S.String,
-          domains: __S(235, __c14, 11),
-          errors: S.optional(__S(177, __c11, 1)),
+          domains: __S(363, __c22, 11),
+          errors: S.optional(__S(305, __c19, 1)),
           id: S.String,
           projectId: S.String,
           status: S.String,
           updatedAt: S.String,
-          waf: S.optional(__S(238, __c14, 14)),
+          waf: S.optional(__S(366, __c22, 14)),
         }),
       ).annotate({ identifier: "Distribution" });
   }
 }
-function __c15(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          distribution: __S(239, __c14, 15),
-        }),
-      ).annotate({ identifier: "CreateDistributionResponse" });
+          projectId: S.String.pipe(T.Label()),
+          conditions: __S(387, __c24, 3),
+          description: S.optional(S.String),
+          name: S.String,
+          transformations: S.optional(__S(288, __c18, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/v1/projects/{projectId}/waf/customRules",
+            code: 200,
+            baseUrl: "https://cdn.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "CreateWafCustomRuleRequest" });
   }
 }
-function __c16(j: number): any {
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          custom: S.optional(S.String),
+          predefined: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WafCustomRuleRequestHeader" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          requestHeader: S.optional(__S(384, __c24, 0)),
+          simple: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WafCustomRuleVariable" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          operator: S.String,
+          value: S.String,
+          variable: __S(385, __c24, 1),
+        }),
+      ).annotate({ identifier: "WafCustomRuleCondition" });
+    case 3:
+      return S.Array(__S(386, __c24, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          conditions: __S(387, __c24, 3),
+          createdAt: S.String,
+          description: S.optional(S.String),
+          id: S.String,
+          name: S.String,
+          projectId: S.String,
+          transformations: __S(288, __c18, 0),
+          updatedAt: S.String,
+        }),
+      ).annotate({ identifier: "WafCustomRule" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          customRule: __S(388, __c24, 4),
+        }),
+      ).annotate({ identifier: "CreateWafCustomRuleResponse" });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1997,24 +2470,24 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          customDomain: S.optional(__S(272, __c17, 0)),
+          customDomain: S.optional(__S(432, __c27, 0)),
         }),
       ).annotate({ identifier: "DeleteCustomDomainResponse" });
   }
 }
-function __c17(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          errors: S.optional(__S(177, __c11, 1)),
+          errors: S.optional(__S(305, __c19, 1)),
           name: S.String,
           status: S.String,
         }),
       ).annotate({ identifier: "CustomDomain" });
   }
 }
-function __c18(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2034,12 +2507,38 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          distribution: S.optional(__S(239, __c14, 15)),
+          distribution: S.optional(__S(367, __c22, 15)),
         }),
       ).annotate({ identifier: "DeleteDistributionResponse" });
   }
 }
-function __c19(j: number): any {
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          projectId: S.String.pipe(T.Label()),
+          ruleId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/v1/projects/{projectId}/waf/customRules/{ruleId}",
+            code: 200,
+            baseUrl: "https://cdn.api.stackit.cloud",
+          }),
+        ),
+      ).annotate({ identifier: "DeleteWafCustomRuleRequest" });
+  }
+}
+function __c30(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "DeleteWafCustomRuleResponse2",
+      });
+  }
+}
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2063,93 +2562,13 @@ function __c19(j: number): any {
         }),
       ).annotate({ identifier: "FindCachePathsResponseEntry" });
     case 2:
-      return S.Array(__S(305, __c19, 1));
+      return S.Array(__S(497, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          response: __S(306, __c19, 2),
+          response: __S(498, __c31, 2),
         }),
       ).annotate({ identifier: "FindCachePathsResponse" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          distributionId: S.String.pipe(T.Label()),
-          purgePath: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/projects/{projectId}/distributions/{distributionId}/cache",
-            code: 200,
-            baseUrl: "https://cdn.api.stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "GetCacheInfoRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          occurredAt: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GetCacheInfoResponseHistoryEntry" });
-    case 2:
-      return S.Array(__S(321, __c20, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          history: __S(322, __c20, 2),
-          lastPurgeTime: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "GetCacheInfoResponse" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          distributionId: S.String.pipe(T.Label()),
-          domain: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/projects/{projectId}/distributions/{distributionId}/customDomains/{domain}",
-            code: 200,
-            baseUrl: "https://cdn.api.stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "GetCustomDomainRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          certificate: S.Unknown,
-          customDomain: __S(272, __c17, 0),
-        }),
-      ).annotate({ identifier: "GetCustomDomainResponse" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          projectId: S.String.pipe(T.Label()),
-          distributionId: S.String.pipe(T.Label()),
-          withWafStatus: S.optional(S.Boolean.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/v1/projects/{projectId}/distributions/{distributionId}",
-            code: 200,
-            baseUrl: "https://cdn.api.stackit.cloud",
-          }),
-        ),
-      ).annotate({ identifier: "GetDistributionRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

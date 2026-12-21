@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON models in .generated-specs into the Vercel
  * Effect SDK.
@@ -29,6 +28,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * two endpoints can drive and the rest can't, `limit`/`since`/`until` stay
  * plain input fields; callers advance them.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -62,15 +63,11 @@ const spec: SdkSpec = {
   ],
 
   // Sensitive strings (access tokens, client secrets, webhook secrets):
-  // Redacted on the way out, `string | Redacted` accepted on the way in (the
-  // REST protocol unwraps).
+  // Redacted both ways: decoded values arrive Redacted, and a caller sends
+  // Redacted (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Vercel's oneOf/anyOf unions (deployment source variants, per-provider
   // integration configs, nullable alternates) are decoded passthrough: the TS
@@ -93,6 +90,7 @@ const spec: SdkSpec = {
     serviceErrors: "VercelServiceErrors",
     protocol: "VercelProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "VercelPublicProtocol", contextType: "VercelPublicOpContext" },
   },
 
   // `effect/Redacted` is only referenced by modules with sensitive members —

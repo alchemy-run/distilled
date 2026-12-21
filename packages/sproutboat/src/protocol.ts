@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * SproutboatProtocol -- the shared REST protocol instantiated for the
  * Sproutboat Cloud API.
@@ -17,10 +11,17 @@ import {
  *             error classes (matched on `reason`), then the service's
  *             HTTP-status classes, then {@link UnknownSproutboatError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { BaseUrl, Credentials } from "./credentials.ts";
 import {
   SproutboatParseError,
   UnknownSproutboatError,
@@ -36,19 +37,24 @@ import {
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
-export type SproutboatOpError = SproutboatServiceError | ErrorOf<typeof SproutboatProtocol>;
+export type SproutboatOpError =
+  | SproutboatServiceError
+  | ErrorOf<typeof SproutboatProtocol | typeof SproutboatPublicProtocol>;
 
 /** Context (requirements) shared by every generated Sproutboat operation. */
 export type SproutboatOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials (`SproutboatPublicProtocol`). */
+export type SproutboatPublicOpContext = HttpClient.HttpClient;
 
 const str = (value: unknown): string | undefined => (typeof value === "string" ? value : undefined);
 
 /**
  * `{ error: "<message for people>", reason?: "<stable cause>" }`. `reason`
  * is the machine-readable code; some errors (a missing app, a wrong method)
- * have none. One 403 puts its code in `error` and the text in `message`
- * (`{"error": "module-upload-disabled", "message": "..."}`), so `message`
- * wins when both are present.
+ * have none. The 403 `module-upload-disabled` has a `reason` and puts the
+ * text in `message` (`error` repeats its code, for older clients), so
+ * `message` wins when both are present.
  */
 const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   if (body === null || typeof body !== "object") return undefined;
@@ -66,6 +72,15 @@ export const SproutboatProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
+  errorEnvelope,
+  unknownError: (info) => new UnknownSproutboatError(unknownErrorProps(info)),
+  parseError: ({ body, cause }) => new SproutboatParseError({ body, cause }),
+});
+
+export const SproutboatPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(BaseUrl),
+  baseUrl: (baseUrl) => baseUrl,
+  headers: () => ({}),
   errorEnvelope,
   unknownError: (info) => new UnknownSproutboatError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new SproutboatParseError({ body, cause }),

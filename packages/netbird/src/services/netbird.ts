@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { NetBirdServiceErrors } from "../errors.ts";
-import { NetBirdProtocol, type NetBirdOpError, type NetBirdOpContext } from "../protocol.ts";
+import {
+  NetBirdProtocol,
+  NetBirdPublicProtocol,
+  type NetBirdPublicOpContext,
+  type NetBirdOpError,
+  type NetBirdOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -39,7 +45,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -59,7 +68,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | AgentNetworkManagedProxyConflict | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -75,7 +87,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -91,7 +106,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -103,13 +121,19 @@ export class UnprocessableEntity
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AcceptUsersInviteRequest {
   /** The invite token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The password the user wants to set. Must be at least 8 characters long and contain at least one uppercase letter, one digit, and one special character (any character that is not a letter or digit, including spaces). */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** Response after accepting an invite */
 export interface UserInviteAcceptResponse {
@@ -144,7 +168,7 @@ export interface User {
   /** User's email address */
   email: string;
   /** User's password. Only present when user is created (create user endpoint is called) and only when IdP supports user creation with password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** User's name from idp provider */
   name: string;
   /** User's NetBird account role */
@@ -244,7 +268,7 @@ export interface CreateAgentNetworkCatalogProviderModelRequest {
   /** The upstream being configured. Used to reach vendors that serve their listing from the same host as inference, and to read back the region for those whose host embeds one. Sent alongside provider_id, it overrides the stored upstream, so an edit can be listed against the URL on the form before it is saved. */
   upstream_url?: string | undefined;
   /** Credential to query the vendor with, for a provider that has not been saved yet. Mutually exclusive with provider_id. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Existing Agent Network provider record to query with. Its stored credential is used, and its upstream unless upstream_url overrides it, so the form can refresh the list without the client holding the key. */
   provider_id?: string | undefined;
 }
@@ -383,7 +407,7 @@ export interface CreateAgentNetworkProviderRequest {
   /** Full upstream URL (with scheme) that NetBird forwards traffic to. */
   upstream_url: string;
   /** Upstream provider API key. Sealed at rest on the management server and never returned in responses. Required on create; optional on update (omit to keep the existing key). */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Models exposed through this endpoint, with the operator's per-1k input/output prices. Empty means all catalog models are allowed at catalog prices. */
   models?: CreateAgentNetworkProviderRequestModelsList | undefined;
   /** Operator-typed values for catalog-declared extra headers (see AgentNetworkProvider.extra_values). The request's map replaces the stored values; empty strings drop the corresponding key. */
@@ -480,7 +504,7 @@ export interface CreateAzureIntegrationRequest {
   /** DEX connector ID for embedded IDP setups */
   connector_id?: string | undefined;
   /** Base64-encoded Azure AD client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** Azure AD application (client) ID */
   client_id: string;
   /** Azure AD tenant ID */
@@ -653,7 +677,7 @@ export interface CreateEDRIntegrationRequest {
   /** The Azure tenant id */
   tenant_id: string;
   /** The Azure application client secret */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: CreateEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours. */
@@ -730,7 +754,7 @@ export interface CreateFalconEDRIntegrationRequest {
   /** CrowdStrike API client ID */
   client_id: string;
   /** CrowdStrike API client secret */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** CrowdStrike cloud identifier (e.g., "us-1", "us-2", "eu-1") */
   cloud_id: string;
   /** The Groups this integration applies to */
@@ -790,7 +814,7 @@ export interface CreateFleetDMEDRIntegrationRequest {
   /** FleetDM server URL */
   api_url: string;
   /** FleetDM API token */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: CreateFleetDMEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours */
@@ -841,7 +865,7 @@ export interface CreateGoogleIntegrationRequest {
   /** DEX connector ID for embedded IDP setups */
   connector_id?: string | undefined;
   /** Base64-encoded Google service account key */
-  service_account_key: string | Redacted.Redacted<string>;
+  service_account_key: Redacted.Redacted<string>;
   /** Customer ID from Google Workspace Account Settings */
   customer_id: string;
   /** Sync interval in seconds (minimum 300). Defaults to 300 if not specified. */
@@ -914,9 +938,9 @@ export interface HuntressMatchAttributes {
 }
 export interface CreateHuntressEDRIntegrationRequest {
   /** Huntress API key */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Huntress API secret */
-  api_secret: string | Redacted.Redacted<string>;
+  api_secret: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: CreateHuntressEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours */
@@ -972,7 +996,7 @@ export interface CreateIdentityProviderRequest {
   /** OAuth2 client ID */
   client_id: string;
   /** OAuth2 client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface IdentityProvider {
   /** Identity provider ID */
@@ -1293,7 +1317,7 @@ export interface CreateOktaScimIntegrationResponse {
   /** The unique identifier for the integration */
   id: number;
   /** SCIM API token (full on creation/regeneration, masked on retrieval) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of the last synchronization */
   last_synced_at: string;
 }
@@ -1608,7 +1632,7 @@ export interface PasswordAuthConfig {
   /** Whether password auth is enabled */
   enabled: boolean;
   /** Auth password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface PINAuthConfig {
   /** Whether PIN auth is enabled */
@@ -1733,7 +1757,7 @@ export interface CreateReverseProxyProxyTokenResponse {
   last_used?: string | undefined;
   revoked: boolean;
   /** The plain text token (shown only once) */
-  plain_token: string | Redacted.Redacted<string>;
+  plain_token: Redacted.Redacted<string>;
 }
 /** Service mode. "http" for L7 reverse proxy, "tcp"/"udp"/"tls" for L4 passthrough. */
 export type CreateReverseProxyServiceRequestMode = "http" | "tcp" | "udp" | "tls";
@@ -1877,7 +1901,7 @@ export interface CreateSCIMIntegrationResponse {
   /** Name of the SCIM identity provider */
   provider: string;
   /** SCIM API token (full on creation, masked otherwise) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of when the integration was last synced */
   last_synced_at: string;
 }
@@ -1906,7 +1930,7 @@ export interface SentinelOneMatchAttributes {
 }
 export interface CreateSentinelOneEDRIntegrationRequest {
   /** SentinelOne API token */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** The Base URL of SentinelOne API */
   api_url: string;
   /** The Groups this integrations applies to */
@@ -1951,7 +1975,7 @@ export interface CreateSetupRequest {
   /** Email address for the admin user */
   email: string;
   /** Password for the admin user (minimum 8 characters) */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Display name for the admin user (defaults to email if not provided) */
   name: string;
   /** If true and the server has setup-time PAT issuance enabled (NB_SETUP_PAT_ENABLED=true), create a Personal Access Token for the new owner user and return it in the response. Ignored when the server feature is disabled. */
@@ -1966,7 +1990,7 @@ export interface SetupResponse {
   /** Email address of the created user */
   email: string;
   /** Plain text Personal Access Token created during setup. Present only when create_pat was requested and the NB_SETUP_PAT_ENABLED feature was enabled on the server. */
-  personal_access_token?: string | Redacted.Redacted<string> | undefined;
+  personal_access_token?: Redacted.Redacted<string> | undefined;
 }
 /** List of group IDs to auto-assign to peers registered with this key */
 export type CreateSetupKeyRequestAutoGroupsList = Array<string>;
@@ -2018,7 +2042,7 @@ export interface CreateSetupKeyResponse {
   /** Allow extra DNS labels to be added to the peer */
   allow_extra_dns_labels: boolean;
   /** Setup Key as plain text */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 /** Group IDs to auto-assign to peers registered by this user */
 export type CreateUserRequestAutoGroupsList = Array<string>;
@@ -2069,7 +2093,7 @@ export interface UserInvite {
   /** Whether the invite has expired */
   expired: boolean;
   /** The invite link to be shared with the user. Only returned when the invite is created or regenerated. */
-  invite_token?: string | Redacted.Redacted<string> | undefined;
+  invite_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateUserTokenRequest {
   /** The unique identifier of a user */
@@ -2095,7 +2119,7 @@ export interface PersonalAccessToken {
 }
 export interface PersonalAccessTokenGenerated {
   /** Plain text representation of the generated token */
-  plain_token: string | Redacted.Redacted<string>;
+  plain_token: Redacted.Redacted<string>;
   personal_access_token: PersonalAccessToken;
 }
 export interface DeleteAccountRequest {
@@ -2608,7 +2632,7 @@ export interface OktaScimIntegration {
   /** The unique identifier for the integration */
   id: number;
   /** SCIM API token (full on creation/regeneration, masked on retrieval) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of the last synchronization */
   last_synced_at: string;
 }
@@ -2635,7 +2659,7 @@ export interface ScimIntegration {
   /** Name of the SCIM identity provider */
   provider: string;
   /** SCIM API token (full on creation, masked otherwise) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of when the integration was last synced */
   last_synced_at: string;
 }
@@ -3121,7 +3145,7 @@ export interface GetOktaScimIntegrationResponse {
   /** The unique identifier for the integration */
   id: number;
   /** SCIM API token (full on creation/regeneration, masked on retrieval) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of the last synchronization */
   last_synced_at: string;
 }
@@ -3335,7 +3359,7 @@ export interface GetSCIMIntegrationResponse {
   /** Name of the SCIM identity provider */
   provider: string;
   /** SCIM API token (full on creation, masked otherwise) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of when the integration was last synced */
   last_synced_at: string;
 }
@@ -3381,12 +3405,12 @@ export interface GetSetupKeyResponse {
   /** Allow extra DNS labels to be added to the peer */
   allow_extra_dns_labels: boolean;
   /** Setup Key as secret */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 export interface GetUserCurrentRequest {}
 export interface GetUserInviteRequest {
   /** The invite token */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** Public information about an invite */
 export interface UserInviteInfo {
@@ -4330,7 +4354,7 @@ export interface SetupKey {
   /** Allow extra DNS labels to be added to the peer */
   allow_extra_dns_labels: boolean;
   /** Setup Key as secret */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 export type ListSetupKeysResponseBodyList = Array<SetupKey>;
 export type ListSetupKeysResponse = ListSetupKeysResponseBodyList;
@@ -4474,7 +4498,7 @@ export interface PutAgentNetworkProviderRequest {
   /** Full upstream URL (with scheme) that NetBird forwards traffic to. */
   upstream_url: string;
   /** Upstream provider API key. Sealed at rest on the management server and never returned in responses. Required on create; optional on update (omit to keep the existing key). */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Models exposed through this endpoint, with the operator's per-1k input/output prices. Empty means all catalog models are allowed at catalog prices. */
   models?: PutAgentNetworkProviderRequestModelsList | undefined;
   /** Operator-typed values for catalog-declared extra headers (see AgentNetworkProvider.extra_values). The request's map replaces the stored values; empty strings drop the corresponding key. */
@@ -4671,7 +4695,7 @@ export interface PutIdentityProviderRequest {
   /** OAuth2 client ID */
   client_id: string;
   /** OAuth2 client secret */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
 }
 export interface PutIntegrationBillingSubscriptionRequest {
   /** The Price ID to change the subscription to. */
@@ -5076,7 +5100,7 @@ export interface PutSetupKeyResponse {
   /** Allow extra DNS labels to be added to the peer */
   allow_extra_dns_labels: boolean;
   /** Setup Key as secret */
-  key: string | Redacted.Redacted<string>;
+  key: Redacted.Redacted<string>;
 }
 /** Group IDs to auto-assign to peers registered by this user */
 export type PutUserRequestAutoGroupsList = Array<string>;
@@ -5094,9 +5118,9 @@ export interface PutUserPasswordRequest {
   /** The unique identifier of a user */
   userId: string;
   /** The current password */
-  old_password: string | Redacted.Redacted<string>;
+  old_password: Redacted.Redacted<string>;
   /** The new password to set */
-  new_password: string | Redacted.Redacted<string>;
+  new_password: Redacted.Redacted<string>;
 }
 export interface PutUserPasswordResponse {}
 export interface RegenerateOktaScimTokenRequest {
@@ -5106,7 +5130,7 @@ export interface RegenerateOktaScimTokenRequest {
 /** Response containing the regenerated SCIM token */
 export interface ScimTokenResponse {
   /** The newly generated SCIM API token */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
 }
 export interface RegenerateSCIMTokenRequest {
   /** The unique identifier of the SCIM IDP integration. */
@@ -5121,7 +5145,7 @@ export interface RegenerateUsersInviteRequest {
 /** Response after regenerating an invite */
 export interface UserInviteRegenerateResponse {
   /** The new invite token */
-  invite_token: string | Redacted.Redacted<string>;
+  invite_token: Redacted.Redacted<string>;
   /** New invite expiration time */
   invite_expires_at: string;
 }
@@ -5165,7 +5189,7 @@ export interface UpdateAzureIntegrationRequest {
   /** DEX connector ID for embedded IDP setups */
   connector_id?: string | undefined;
   /** Base64-encoded Azure AD client secret */
-  client_secret?: string | Redacted.Redacted<string> | undefined;
+  client_secret?: Redacted.Redacted<string> | undefined;
   /** Azure AD application (client) ID */
   client_id?: string | undefined;
   /** Azure AD tenant ID */
@@ -5207,7 +5231,7 @@ export interface UpdateEDRIntegrationRequest {
   /** The Azure tenant id */
   tenant_id: string;
   /** The Azure application client secret */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: UpdateEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours. */
@@ -5223,7 +5247,7 @@ export interface UpdateFalconEDRIntegrationRequest {
   /** CrowdStrike API client ID */
   client_id: string;
   /** CrowdStrike API client secret */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** CrowdStrike cloud identifier (e.g., "us-1", "us-2", "eu-1") */
   cloud_id: string;
   /** The Groups this integration applies to */
@@ -5241,7 +5265,7 @@ export interface UpdateFleetDMEDRIntegrationRequest {
   /** FleetDM server URL */
   api_url: string;
   /** FleetDM API token */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: UpdateFleetDMEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours */
@@ -5268,7 +5292,7 @@ export interface UpdateGoogleIntegrationRequest {
   /** DEX connector ID for embedded IDP setups */
   connector_id?: string | undefined;
   /** Base64-encoded Google service account key */
-  service_account_key?: string | Redacted.Redacted<string> | undefined;
+  service_account_key?: Redacted.Redacted<string> | undefined;
   /** Customer ID from Google Workspace Account Settings */
   customer_id?: string | undefined;
   /** Sync interval in seconds (minimum 300) */
@@ -5300,9 +5324,9 @@ export interface UpdateGoogleIntegrationResponse {
 export type UpdateHuntressEDRIntegrationRequestGroupsList = Array<string>;
 export interface UpdateHuntressEDRIntegrationRequest {
   /** Huntress API key */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** Huntress API secret */
-  api_secret: string | Redacted.Redacted<string>;
+  api_secret: Redacted.Redacted<string>;
   /** The Groups this integrations applies to */
   groups: UpdateHuntressEDRIntegrationRequestGroupsList;
   /** The devices last sync requirement interval in hours. Minimum value is 24 hours */
@@ -5374,7 +5398,7 @@ export interface UpdateOktaScimIntegrationResponse {
   /** The unique identifier for the integration */
   id: number;
   /** SCIM API token (full on creation/regeneration, masked on retrieval) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of the last synchronization */
   last_synced_at: string;
 }
@@ -5416,7 +5440,7 @@ export interface UpdateSCIMIntegrationResponse {
   /** Name of the SCIM identity provider */
   provider: string;
   /** SCIM API token (full on creation, masked otherwise) */
-  auth_token: string | Redacted.Redacted<string>;
+  auth_token: Redacted.Redacted<string>;
   /** Timestamp of when the integration was last synced */
   last_synced_at: string;
 }
@@ -5424,7 +5448,7 @@ export interface UpdateSCIMIntegrationResponse {
 export type UpdateSentinelOneEDRIntegrationRequestGroupsList = Array<string>;
 export interface UpdateSentinelOneEDRIntegrationRequest {
   /** SentinelOne API token */
-  api_token: string | Redacted.Redacted<string>;
+  api_token: Redacted.Redacted<string>;
   /** The Base URL of SentinelOne API */
   api_url: string;
   /** The Groups this integrations applies to */
@@ -5453,13 +5477,13 @@ export const acceptUsersInvite: API.OperationMethod<
   AcceptUsersInviteRequest,
   UserInviteAcceptResponse,
   AcceptUsersInviteError,
-  NetBirdOpContext
+  NetBirdPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3488, __c218, 0) as any as S.Schema<AcceptUsersInviteRequest>,
   output: __S(3489, __c218, 1) as any as S.Schema<UserInviteAcceptResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: NetBirdServiceErrors,
-  protocol: NetBirdProtocol,
+  protocol: NetBirdPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: { op: "AcceptUsersInvite", input: { token: [] } },
@@ -6239,13 +6263,13 @@ export const createSetup: API.OperationMethod<
   CreateSetupRequest,
   SetupResponse,
   CreateSetupError,
-  NetBirdOpContext
+  NetBirdPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3424, __c214, 0) as any as S.Schema<CreateSetupRequest>,
   output: __S(3425, __c214, 1) as any as S.Schema<SetupResponse>,
   errors: [BadRequest],
   serviceErrors: NetBirdServiceErrors,
-  protocol: NetBirdProtocol,
+  protocol: NetBirdPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateSetup",
@@ -7450,13 +7474,13 @@ export const getInstance: API.OperationMethod<
   GetInstanceRequest,
   InstanceStatus,
   GetInstanceError,
-  NetBirdOpContext
+  NetBirdPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<GetInstanceRequest>,
   output: __S(321, __c20, 1) as any as S.Schema<InstanceStatus>,
   errors: [],
   serviceErrors: NetBirdServiceErrors,
-  protocol: NetBirdProtocol,
+  protocol: NetBirdPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInstance",
@@ -7990,13 +8014,13 @@ export const getUserInvite: API.OperationMethod<
   GetUserInviteRequest,
   UserInviteInfo,
   GetUserInviteError,
-  NetBirdOpContext
+  NetBirdPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(944, __c59, 0) as any as S.Schema<GetUserInviteRequest>,
   output: __S(945, __c59, 1) as any as S.Schema<UserInviteInfo>,
   errors: [BadRequest, NotFound],
   serviceErrors: NetBirdServiceErrors,
-  protocol: NetBirdProtocol,
+  protocol: NetBirdPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: { op: "GetUserInvite", input: { token: [] } },

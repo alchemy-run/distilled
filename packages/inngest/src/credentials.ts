@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Inngest credentials -- hand-written.
  *
@@ -7,6 +6,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * on the calling fiber). Inngest authenticates with an API key or signing
  * key as `Authorization: Bearer <key>`.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -50,7 +52,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.INNGEST_API_KEY;
+      const apiKey = yield* EffectConfig.get("INNGEST_API_KEY");
 
       if (!apiKey) {
         return yield* new ConfigError({
@@ -60,7 +62,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.INNGEST_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: (yield* EffectConfig.get("INNGEST_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
       };
     }),
     (config) => Effect.succeed(config),

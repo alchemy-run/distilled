@@ -50,6 +50,8 @@ export interface SessionListItem {
   isPublic: boolean;
   kind: string | null;
   lastActivityAt: string;
+  linkClaimedByUsername?: string | undefined;
+  linkUnverified?: boolean | undefined;
   model: string | null;
   outputTokens: number | null;
   prompt: string | null;
@@ -490,11 +492,15 @@ export type ResolveSessionNamesBatchRequestIncludeList = Array<
 >;
 /** Session ids to resolve under this repo */
 export type SessionNamesBatchRepoRefsSessionIdsList = Array<string>;
+/** Matters only when this repo stores its own sessions and other code repos store theirs in it too. include returns those other repos' sessions as well; exclude returns only sessions linked to this repo's own commits. */
+export type SessionNamesBatchRepoRefsSharedStorage = "include" | "exclude";
 export interface SessionNamesBatchRepoRefs {
   /** Code repo id (ULID) */
   repoId: string;
   /** Session ids to resolve under this repo */
   sessionIds: SessionNamesBatchRepoRefsSessionIdsList | null;
+  /** Matters only when this repo stores its own sessions and other code repos store theirs in it too. include returns those other repos' sessions as well; exclude returns only sessions linked to this repo's own commits. */
+  sharedStorage?: SessionNamesBatchRepoRefsSharedStorage | (string & {}) | undefined;
 }
 /** Repo groups to resolve; the total session ids across groups is capped at 500 */
 export type ResolveSessionNamesBatchRequestReposList = Array<SessionNamesBatchRepoRefs>;
@@ -528,7 +534,7 @@ export interface UnshareSessionRequest {
   session_id: string;
 }
 export type GetSessionError = EntireOpError;
-/** A single session **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Also requires pull on a separate checkpoint-storage repository when configured; denial on that repository returns 404. Separate anonymous exception: with no bearer, X-Anon-Repo can authorize public-repository reads when anonymous signing is configured; a separate checkpoint-storage repository must also be public. This exception is outside the user/plugin credential labels. */
+/** A single session **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Also requires pull on a separate checkpoint-storage repository when configured; denial on that repository returns 404. Separate anonymous exception: with no bearer, X-Anon-Repo can authorize public-repository reads on the isolated anonymous deployment; a separate checkpoint-storage repository must also be public. This exception is outside the user/plugin credential labels. */
 export const getSession: API.OperationMethod<
   GetSessionRequest,
   SessionListItem,
@@ -582,7 +588,7 @@ export const getSessionSubagentTranscript: API.OperationMethod<
 }));
 
 export type GetSessionTranscriptError = EntireOpError;
-/** A session's full transcript as a message tree **Accepted credentials:** User token, Plugin installation token. A session's full transcript, merged across all of its checkpoints. When the session has been shared, it is served from that public snapshot, so it stays readable after sharing. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Live reads require pull on the repository storing the checkpoint payload (contents:read for plugin installations). Other authorized automation principals are accepted. Separate public/share exceptions: with no bearer, X-Anon-Repo supports public-repository reads when anonymous signing is configured; the storage repository must be readable for live content. A caller without storage-repository access, including a tokenless caller without X-Anon-Repo, may instead read an existing visible share snapshot, even for a private repository. Missing or disabled shares return 404; access-check failures do not fall back to snapshots. These exceptions are outside the user/plugin credential labels. */
+/** A session's full transcript as a message tree **Accepted credentials:** User token, Plugin installation token. A session's full transcript, merged across all of its checkpoints. When the session has been shared, it is served from that public snapshot, so it stays readable after sharing. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Live reads require pull on the repository storing the checkpoint payload (contents:read for plugin installations). Other authorized automation principals are accepted. Separate public/share exceptions: with no bearer, X-Anon-Repo supports public-repository reads on the isolated anonymous deployment; the storage repository must be readable for live content. A caller without storage-repository access, including a tokenless caller without X-Anon-Repo, may instead read an existing visible share snapshot, even for a private repository. Missing or disabled shares return 404; access-check failures do not fall back to snapshots. These exceptions are outside the user/plugin credential labels. */
 export const getSessionTranscript: API.OperationMethod<
   GetSessionTranscriptRequest,
   SessionTranscriptOutputBody,
@@ -672,7 +678,7 @@ export const getSharedSessionTranscript: API.OperationMethod<
 }));
 
 export type ListSessionsError = EntireOpError;
-/** Sessions in a repository **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Also requires pull on a separate checkpoint-storage repository when configured; denial on that repository returns 404. Separate anonymous exception: with no bearer, X-Anon-Repo can authorize public-repository reads when anonymous signing is configured; a separate checkpoint-storage repository must also be public. This exception is outside the user/plugin credential labels. */
+/** Sessions in a repository **Accepted credentials:** User token, Plugin installation token. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Also requires pull on a separate checkpoint-storage repository when configured; denial on that repository returns 404. Separate anonymous exception: with no bearer, X-Anon-Repo can authorize public-repository reads on the isolated anonymous deployment; a separate checkpoint-storage repository must also be public. This exception is outside the user/plugin credential labels. */
 export const listSessions: API.PaginatedOperationMethod<
   ListSessionsRequest,
   RepoSessionsOutputBody,
@@ -792,7 +798,7 @@ export const resolveSessionNames: API.OperationMethod<
 }));
 
 export type ResolveSessionNamesBatchError = EntireOpError;
-/** Resolve sessions' display names and list rows across repos The cross-repo batch form of the per-repo sessions:resolve-names: one call resolves session display names (and, with include:["rows"], full list rows) for every repo group on a search page, keyed by the requested repo id. Authorization is per repo -- a repo the caller cannot read (including its checkpoint-storage repo when that is separate), that this region does not host, or whose read failed is silently absent from the response, and its ids must be treated as unanswered, not as authoritatively absent. Session ids unknown to a RESOLVED repo are absent from that repo's maps, which IS authoritative. The total session ids across all groups is capped at 500 (one search page). Row items carry the stored ingest-time author login; this read performs no live identity resolve (the search caller renders authors from its own index), so it stays cell-local. */
+/** Resolve sessions' display names and list rows across repos The cross-repo batch form of the per-repo sessions:resolve-names: one call resolves session display names (and, with include:["rows"], full list rows) for every repo group on a search page, keyed by the requested repo id. Authorization is per repo -- a repo the caller cannot read (including its checkpoint-storage repo when that is separate), that this cell does not serve as processing primary, or whose read failed is silently absent from the response, and its ids must be treated as unanswered, not as authoritatively absent. Session ids unknown to a RESOLVED repo are absent from that repo's maps, which IS authoritative. Sessions are scoped to those linked to the repo by an ingested commit; a session whose commit has not been ingested yet is absent. When several code repos store their sessions in one storage repo, each gets only its own. The one exception is a repo that is itself that storage repo: by default it also returns the other repos' sessions, and sharedStorage:"exclude" limits it to its own. The total session ids across all groups is capped at 500 (one search page). Row items carry the stored ingest-time author login; this read performs no live identity resolve (the search caller renders authors from its own index), so it stays cell-local. */
 export const resolveSessionNamesBatch: API.OperationMethod<
   ResolveSessionNamesBatchRequest,
   SessionNamesBatchResolveOutputBody,
@@ -887,6 +893,8 @@ function __c1(j: number): any {
           isPublic: S.Boolean,
           kind: S.NullOr(S.String),
           lastActivityAt: S.String,
+          linkClaimedByUsername: S.optional(S.String),
+          linkUnverified: S.optional(S.Boolean),
           model: S.NullOr(S.String),
           outputTokens: S.NullOr(S.Number),
           prompt: S.NullOr(S.String),
@@ -1042,6 +1050,7 @@ function __c8(j: number): any {
         S.Struct({
           repoId: S.String,
           sessionIds: S.NullOr(__S(480, __c15, 0)),
+          sharedStorage: S.optional(S.String),
         }),
       ).annotate({ identifier: "SessionNamesBatchRepoRefs" });
     case 1:

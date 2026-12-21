@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { WhopServiceErrors } from "../errors.ts";
 import { paginateRelay } from "../pagination.ts";
-import { WhopProtocol, type WhopOpError, type WhopOpContext } from "../protocol.ts";
+import {
+  WhopProtocol,
+  WhopPublicProtocol,
+  type WhopPublicOpContext,
+  type WhopOpError,
+  type WhopOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -39,7 +45,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +64,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +83,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +102,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CancelTradeRequest {
@@ -462,7 +480,7 @@ export const listCandles: API.PaginatedOperationMethod<
   ListCandlesRequest,
   ListCandlesResponse,
   ListCandlesError,
-  WhopOpContext,
+  WhopPublicOpContext,
   Candle
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -470,7 +488,7 @@ export const listCandles: API.PaginatedOperationMethod<
     output: __S(27, __c6, 3) as any as S.Schema<ListCandlesResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
-    protocol: WhopProtocol,
+    protocol: WhopPublicProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListCandles",
@@ -492,7 +510,7 @@ export const listMarkets: API.PaginatedOperationMethod<
   ListMarketsRequest,
   ListMarketsResponse,
   ListMarketsError,
-  WhopOpContext,
+  WhopPublicOpContext,
   Market
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -500,7 +518,7 @@ export const listMarkets: API.PaginatedOperationMethod<
     output: __S(35, __c8, 3) as any as S.Schema<ListMarketsResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
-    protocol: WhopProtocol,
+    protocol: WhopPublicProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListMarkets",

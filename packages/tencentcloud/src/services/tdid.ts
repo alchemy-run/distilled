@@ -31,7 +31,7 @@ const TELEMETRY = {
 
 export interface CreateDisclosedCredentialRequest {
   PolicyId?: number | undefined;
-  CredentialData?: string | Redacted.Redacted<string> | undefined;
+  CredentialData?: Redacted.Redacted<string> | undefined;
   PolicyJson?: string | undefined;
   DAPId?: number | undefined;
   UAPId?: number | undefined;
@@ -39,12 +39,12 @@ export interface CreateDisclosedCredentialRequest {
   region?: string | undefined;
 }
 export interface CreateDisclosedCredentialResponse {
-  CredentialData?: string | Redacted.Redacted<string> | undefined;
+  CredentialData?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export type StringList = Array<string>;
 export interface CredentialProof {
-  Credential: string | Redacted.Redacted<string>;
+  Credential: Redacted.Redacted<string>;
 }
 export type CredentialProofList = Array<CredentialProof>;
 export interface CreatePresentationRequest {
@@ -92,7 +92,7 @@ export interface CreateTDidByPubKeyResponse {
 }
 export interface DeactivateTDidRequest {
   Did?: string | undefined;
-  OperateCredential?: string | Redacted.Redacted<string> | undefined;
+  OperateCredential?: Redacted.Redacted<string> | undefined;
   DAPId?: number | undefined;
   Deactivated?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -199,7 +199,7 @@ export interface IssueCredentialRequest {
   region?: string | undefined;
 }
 export interface IssueCredentialResponse {
-  CredentialData?: string | Redacted.Redacted<string> | undefined;
+  CredentialData?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface QueryAuthorityInfoRequest {
@@ -236,7 +236,7 @@ export interface SetTDidAttributeRequest {
   Did?: string | undefined;
   Attributes?: DidAttributeList | undefined;
   DAPId?: number | undefined;
-  OperateCredential?: string | Redacted.Redacted<string> | undefined;
+  OperateCredential?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -251,8 +251,8 @@ export interface CredentialStatusInfo {
 }
 export interface UpdateCredentialStateRequest {
   DAPId?: number | undefined;
-  OperateCredential?: string | Redacted.Redacted<string> | undefined;
-  OriginCredential?: string | Redacted.Redacted<string> | undefined;
+  OperateCredential?: Redacted.Redacted<string> | undefined;
+  OriginCredential?: Redacted.Redacted<string> | undefined;
   CredentialStatus?: CredentialStatusInfo | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
@@ -263,7 +263,7 @@ export interface UpdateCredentialStateResponse {
 }
 export interface VerifyCredentialsRequest {
   VerifyType?: number | undefined;
-  CredentialData?: string | Redacted.Redacted<string> | undefined;
+  CredentialData?: Redacted.Redacted<string> | undefined;
   DAPId?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

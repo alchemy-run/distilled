@@ -1,7 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * Doppler credentials -- hand-written.
  *
@@ -10,6 +6,11 @@ import { originFromConfig } from "@distilled.cloud/core/protocol-http";
  * on the calling fiber). Auth is a Doppler API token sent as
  * `Authorization: Bearer <token>`.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

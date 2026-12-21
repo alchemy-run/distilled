@@ -228,7 +228,7 @@ export interface FullBackupRequest {
   /** Azure Blob storage container Uri */
   storageResourceUri: string;
   /** The SAS token pointing to an Azure Blob storage container */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Indicates which authentication method should be used. If set to true, Managed HSM will use the configured user-assigned managed identity to authenticate with Azure Storage. Otherwise, a SAS token has to be specified. */
   useManagedIdentity?: boolean | undefined;
 }
@@ -290,7 +290,7 @@ export interface SASTokenParameter {
   /** Azure Blob storage container Uri */
   storageResourceUri: string;
   /** The SAS token pointing to an Azure Blob storage container */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Indicates which authentication method should be used. If set to true, Managed HSM will use the configured user-assigned managed identity to authenticate with Azure Storage. Otherwise, a SAS token has to be specified. */
   useManagedIdentity?: boolean | undefined;
 }
@@ -425,7 +425,7 @@ export interface PreFullBackupRequest {
   /** Azure Blob storage container Uri */
   storageResourceUri?: string | undefined;
   /** The SAS token pointing to an Azure Blob storage container */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** Indicates which authentication method should be used. If set to true, Managed HSM will use the configured user-assigned managed identity to authenticate with Azure Storage. Otherwise, a SAS token has to be specified. */
   useManagedIdentity?: boolean | undefined;
 }

@@ -40,7 +40,9 @@ export class ExecNotFound
     [{ status: 404, body: { "/reason": { matches: "^no execution " } } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: GuestError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Nothing exists at the path. */
@@ -56,7 +58,9 @@ export class FileNotFound
     [{ status: 404, body: { "/reason": { includes: ": No such file or directory" } } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: GuestError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The body is not exactly one PEM-encoded CA certificate. */
@@ -72,7 +76,9 @@ export class InvalidCaCertificate
     [{ status: 400 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: GuestError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The guest refused the execution request: a missing `commandLine`, or a `command` other than `run`. */
@@ -88,7 +94,9 @@ export class InvalidExecRequest
     [{ status: 400 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: GuestError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The guest refused the snapshot request, such as one with neither `key` nor `restoreKeys`, or an empty `key`. */
@@ -104,7 +112,9 @@ export class InvalidSnapshotRequest
     [{ status: 400 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: GuestError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The path is a folder, which downloads only with `archive: "tar"`. */
@@ -120,7 +130,9 @@ export class IsADirectory
     [{ status: 400, body: { "/reason": { includes: "is a folder; pull it with archive=tar" } } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: GuestError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The instance already saves its snapshot under another key, which is set once. */
@@ -132,7 +144,12 @@ export class SnapshotKeyConflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409, body: { "/reason": { includes: "already saves to another key" } } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** No destination tunnel runs under this id. */
 export class TunnelNotActive
@@ -143,7 +160,12 @@ export class TunnelNotActive
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, message: { matches: "^no active tunnel with ID " } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AddTrustedCaCertificateRequest {
   /** One PEM-encoded CA certificate (`-----BEGIN CERTIFICATE-----`). */
@@ -166,11 +188,11 @@ export type CreateExecRequestCommand = "run";
 export type CreateExecRequestEnvList = Array<string>;
 /** Environment variables resolved from Limrun secrets, by variable name. */
 export type CreateExecRequestEnvFromSecretMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 /** Files written from Limrun secrets, by path. */
 export type CreateExecRequestFileFromSecretMap = {
-  [key: string]: string | Redacted.Redacted<string> | undefined;
+  [key: string]: Redacted.Redacted<string> | undefined;
 };
 export interface CreateExecRequest {
   /** The kind of execution. macOS instances run shell command lines only. */
@@ -328,7 +350,7 @@ export interface RestoreSnapshotRequest {
   /** Asset names, or name prefixes, to restore from, in order. Defaults to `key`. */
   restoreKeys?: RestoreSnapshotRequestRestoreKeysList | undefined;
   /** A base64 AES-256 key, 32 random bytes, that encrypts the save and decrypts the restore. Limrun stores no copy. */
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
   /** Guest paths the save under `key` leaves out, absolute or relative to the guest user's home, with `*`, `?`, `[...]` and `**` globs. Up to 100; they need `key`. */
   excludePaths?: RestoreSnapshotRequestExcludePathsList | undefined;
 }

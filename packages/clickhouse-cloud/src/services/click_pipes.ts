@@ -66,13 +66,13 @@ export interface ClickPipeKafkaSchemaRegistryCredentials {
   /** Username for the schema registry. */
   username: string;
   /** Password for the schema registry. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface ClickPipeKafkaSchemaRegistryClientCredentials {
   /** OAuth2 client ID for the schema registry. */
   clientId: string;
   /** OAuth2 client secret for the schema registry. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
 }
 /** Credentials for the schema registry. Use a username and password for PLAIN, or a client ID and secret for CLIENT_CREDENTIALS. */
 export type ClickPipeMutateKafkaConfluentSchemaRegistryCredentials =
@@ -119,23 +119,23 @@ export interface PLAIN {
   /** Database username. */
   username?: string | undefined;
   /** Database password. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface MskIamUser {
   /** IAM access key ID. */
   accessKeyId?: string | undefined;
   /** IAM secret key. */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
 }
 export interface AzureEventHub {
   /** Connection string for Azure EventHub source. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 export interface MutualTLS {
   /** PEM encoded client certificate for mTLS authentication. */
   certificate?: string | undefined;
   /** PEM encoded client private key for mTLS authentication. */
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
 }
 /** Credentials for Kafka source. Choose one that is supported by the authentication method. */
 export type ClickPipePostKafkaSourceCredentials = PLAIN | MskIamUser | AzureEventHub | MutualTLS;
@@ -223,15 +223,15 @@ export interface ClickPipePostObjectStorageSource {
   authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
-  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
   /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
   path?: string | null | undefined;
   /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
   azureContainerName?: string | null | undefined;
   accessKey?: MskIamUser | null | undefined;
+  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
+  connectionString?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT. */
-  serviceAccountKey?: string | Redacted.Redacted<string> | null | undefined;
+  serviceAccountKey?: Redacted.Redacted<string> | null | undefined;
 }
 /** Format of the Kinesis stream. */
 export type ClickPipePostKinesisSourceFormat =
@@ -285,7 +285,7 @@ export type ClickPipePostPubSubServiceAccountSourceAuthentication = "SERVICE_ACC
 export type ClickPipePostPubSubServiceAccountSourceSeekType = "latest" | "earliest" | "timestamp";
 export interface ServiceAccount {
   /** Google Cloud service account JSON key file content, base64 encoded. */
-  serviceAccountFile: string | Redacted.Redacted<string>;
+  serviceAccountFile: Redacted.Redacted<string>;
 }
 export interface ClickPipePostPubSubServiceAccountSource {
   /** Format of messages in the Pub/Sub topic. GCP Pub/Sub ClickPipes are in private preview -- contact support to enable this feature for your organization. */
@@ -388,6 +388,12 @@ export type ClickPipeMutatePostgresSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
   | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
+export interface ClickPipePostgresMutualTLS {
+  /** PEM encoded client certificate for mTLS authentication. */
+  certificate: string;
+  /** PEM encoded client private key for mTLS authentication. Must not be passphrase protected. */
+  privateKey: Redacted.Redacted<string>;
+}
 /** List of column names to exclude from replication. Column names must be unique within this list. */
 export type ClickPipePostgresPipeTableMappingExcludedColumnsList = Array<string>;
 /** Ordered list of column names to use as the sorting (ORDER BY) key in ClickHouse. Only used when useCustomSortingKey is true. Column names must be unique within this list. */
@@ -439,6 +445,7 @@ export interface ClickPipeMutatePostgresSource {
   tlsHost?: string | undefined;
   /** PEM encoded CA certificate to validate the Postgres server certificate. */
   caCertificate?: string | undefined;
+  mutualTls?: ClickPipePostgresMutualTLS | undefined;
   /** Disable TLS for the Postgres connection. Use with caution in production environments. Defaults to false when omitted. */
   disableTls?: boolean | undefined;
   /** Skip TLS certificate verification for the Postgres connection. Use with caution in production environments. */
@@ -538,6 +545,8 @@ export interface ClickPipeMutateMySQLSource {
   skipCertVerification?: boolean | undefined;
   /** Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned automatically. */
   serverId?: number | undefined;
+  /** Skip validating MySQL binlog retention settings (binlog_expire_logs_seconds, expire_logs_days, RDS binlog retention hours). When enabled, ClickPipes does not check that binlogs are retained for at least 72 hours; if binlogs are purged before the pipe reads them, the pipe requires a resync. Defaults to false when omitted. */
+  skipBinlogRetentionCheck?: boolean | undefined;
   /** List of table mappings defining which MySQL tables to replicate and how they map to ClickHouse tables. */
   tableMappings: ClickPipeMutateMySQLSourceTableMappingsList;
 }
@@ -712,10 +721,16 @@ export interface ClickPipeMongoDBPipeTableMapping {
 export type ClickPipeMutateMongoDBSourceTableMappingsList = Array<ClickPipeMongoDBPipeTableMapping>;
 export interface ClickPipeMutateMongoDBSource {
   credentials?: PLAIN | undefined;
+  /** Type of the MongoDB source: 'mongodb', 'documentdb'. Defaults to "mongodb" if not specified. */
+  type?: string | undefined;
   /** MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...). Embedded credentials are redacted from API responses, so the returned value can differ from what was submitted. */
-  uri: string | Redacted.Redacted<string>;
+  uri: Redacted.Redacted<string>;
   /** MongoDB read preference for replica set reads. */
   readPreference: ClickPipeMutateMongoDBSourceReadPreference | (string & {});
+  /** Authentication method for the MongoDB connection: 'basic', 'IAM_ROLE'. IAM_ROLE is supported for Amazon DocumentDB only. */
+  authentication?: string | undefined;
+  /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication). Register the role as a DocumentDB user in the $external database. */
+  iamRole?: string | undefined;
   /** TLS/SSL host for secure connections. */
   tlsHost?: string | undefined;
   /** Disable TLS for the MongoDB connection. Defaults to false (TLS enabled). */
@@ -997,8 +1012,6 @@ export interface ClickPipeObjectStorageSource {
   authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
-  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
   /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
   path?: string | null | undefined;
   /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
@@ -1077,6 +1090,10 @@ export type ClickPipePostgresSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
   | "SERVICE_ACCOUNT_WORKLOAD_IDENTITY";
+export interface ClickPipePostgresMutualTLSStatus {
+  /** Whether a client certificate and private key are stored for mutual TLS. They are never returned. */
+  configured: boolean;
+}
 /** List of table mappings defining which PostgreSQL tables to replicate and how they map to ClickHouse tables. */
 export type ClickPipePostgresSourceTableMappingsList = Array<ClickPipePostgresPipeTableMapping>;
 export interface ClickPipePostgresSource {
@@ -1100,6 +1117,7 @@ export interface ClickPipePostgresSource {
   disableTls?: boolean | undefined;
   /** Skip TLS certificate verification for the Postgres connection. Use with caution in production environments. */
   skipCertVerification?: boolean | undefined;
+  mutualTls?: ClickPipePostgresMutualTLSStatus | undefined;
   settings?: ClickPipePostgresPipeSettings | undefined;
   /** List of table mappings defining which PostgreSQL tables to replicate and how they map to ClickHouse tables. */
   tableMappings?: ClickPipePostgresSourceTableMappingsList | undefined;
@@ -1140,6 +1158,8 @@ export interface ClickPipeMySQLSource {
   skipCertVerification?: boolean | undefined;
   /** Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned automatically. */
   serverId?: number | undefined;
+  /** Skip validating MySQL binlog retention settings (binlog_expire_logs_seconds, expire_logs_days, RDS binlog retention hours). When enabled, ClickPipes does not check that binlogs are retained for at least 72 hours; if binlogs are purged before the pipe reads them, the pipe requires a resync. */
+  skipBinlogRetentionCheck?: boolean | undefined;
   settings: ClickPipeMySQLPipeSettings;
   /** List of table mappings defining which MySQL tables to replicate and how they map to ClickHouse tables. */
   tableMappings: ClickPipeMySQLSourceTableMappingsList;
@@ -1190,8 +1210,14 @@ export type ClickPipeMongoDBSourceReadPreference =
 /** List of collection mappings defining which MongoDB collections to replicate and how they map to ClickHouse tables. */
 export type ClickPipeMongoDBSourceTableMappingsList = Array<ClickPipeMongoDBPipeTableMapping>;
 export interface ClickPipeMongoDBSource {
+  /** Type of the MongoDB source: 'mongodb', 'documentdb'. Defaults to "mongodb" if not specified. */
+  type?: string | undefined;
   /** MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...). Embedded credentials are redacted from API responses, so the returned value can differ from what was submitted. */
   uri: string;
+  /** Authentication method for the MongoDB connection: 'basic', 'IAM_ROLE'. IAM_ROLE is supported for Amazon DocumentDB only. */
+  authentication?: string | undefined;
+  /** IAM role ARN for IAM authentication (required for IAM_ROLE authentication). Register the role as a DocumentDB user in the $external database. */
+  iamRole?: string | undefined;
   /** MongoDB read preference for replica set reads. */
   readPreference: ClickPipeMongoDBSourceReadPreference;
   /** TLS/SSL host for secure connections. */
@@ -1534,23 +1560,15 @@ export interface ClickPipePatchKafkaSource {
   credentials?: ClickPipePatchKafkaSourceCredentials | undefined;
 }
 export interface ClickPipePatchObjectStorageSource {
-  /** If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queueUrl is provided. */
-  skipInitialLoad?: boolean | null | undefined;
-  /** Skip all files up to and including this object key during the initial load. Cannot be provided when skipInitialLoad is true. */
-  startAfter?: string | null | undefined;
   /** Authentication method. IAM_USER is for S3, GCS, and DigitalOcean Spaces. IAM_ROLE is for S3 only. SERVICE_ACCOUNT is for GCS only. For GCS, SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Beta. ClickPipes uses the GCP service account returned in gcpWorkloadIdentity.principal by the operation with operationId clickPipesServiceContextGet; grant it access to the source resources. CONNECTION_STRING is for Azure Blob Storage. PUBLIC uses no authentication and is not supported for DigitalOcean Spaces or Azure Blob Storage. To create a public source, omit it or set PUBLIC. Set PUBLIC on update to switch an existing source to public access. Responses omit it for public sources. One of 'IAM_ROLE', 'IAM_USER', 'CONNECTION_STRING', 'SERVICE_ACCOUNT', 'SERVICE_ACCOUNT_WORKLOAD_IDENTITY', 'PUBLIC'. */
   authentication?: string | null | undefined;
   /** IAM role to be used with IAM role authentication. Read more in ClickPipes documentation: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication */
   iamRole?: string | null | undefined;
-  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
-  connectionString?: string | Redacted.Redacted<string> | null | undefined;
-  /** Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations */
-  path?: string | null | undefined;
-  /** Container name for Azure Blob Storage. Required when type is azureblobstorage. */
-  azureContainerName?: string | null | undefined;
   accessKey?: MskIamUser | null | undefined;
+  /** Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. */
+  connectionString?: Redacted.Redacted<string> | null | undefined;
   /** Base64-encoded GCP service account JSON key. Required when authentication is SERVICE_ACCOUNT. */
-  serviceAccountKey?: string | Redacted.Redacted<string> | null | undefined;
+  serviceAccountKey?: Redacted.Redacted<string> | null | undefined;
 }
 /** Authentication method to use with the Kinesis stream. */
 export type ClickPipePatchKinesisSourceAuthentication = "IAM_ROLE" | "IAM_USER";
@@ -1572,7 +1590,7 @@ export interface ClickPipePatchPubSubSource {
   ackDeadline?: number | null | undefined;
   serviceAccountKey?: ServiceAccount | null | undefined;
 }
-/** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlpostgres pipe; switching to basic needs credentials with a password. Omit to leave it unchanged. */
+/** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlpostgres pipe; switching to basic needs credentials with a password. Switching to SERVICE_ACCOUNT_WORKLOAD_IDENTITY is rejected while a mutual TLS client certificate is stored, unless mutualTls is null in the same request. Omit to leave it unchanged. */
 export type ClickPipePatchPostgresSourceAuthentication =
   | "basic"
   | "IAM_ROLE"
@@ -1623,7 +1641,7 @@ export interface ClickPipePatchPostgresSource {
   port?: number | null | undefined;
   /** PostgreSQL database name to replicate from. */
   database?: string | null | undefined;
-  /** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlpostgres pipe; switching to basic needs credentials with a password. Omit to leave it unchanged. */
+  /** Switch the authentication method. IAM_ROLE needs iamRole and a service on AWS; SERVICE_ACCOUNT_WORKLOAD_IDENTITY needs a cloudsqlpostgres pipe; switching to basic needs credentials with a password. Switching to SERVICE_ACCOUNT_WORKLOAD_IDENTITY is rejected while a mutual TLS client certificate is stored, unless mutualTls is null in the same request. Omit to leave it unchanged. */
   authentication?: ClickPipePatchPostgresSourceAuthentication | (string & {}) | null | undefined;
   /** IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch. */
   iamRole?: string | null | undefined;
@@ -1631,7 +1649,8 @@ export interface ClickPipePatchPostgresSource {
   tlsHost?: string | null | undefined;
   /** PEM encoded CA certificate to validate the Postgres server certificate. */
   caCertificate?: string | null | undefined;
-  /** Disable TLS for the Postgres connection. Use with caution in production environments. */
+  mutualTls?: ClickPipePostgresMutualTLS | null | undefined;
+  /** Disable TLS for the Postgres connection. Use with caution in production environments. Setting it to true is rejected while a mutual TLS client certificate is stored, unless mutualTls is null in the same request. Omit to leave it unchanged. */
   disableTls?: boolean | null | undefined;
   /** Skip TLS certificate verification for the Postgres connection. Use with caution in production environments. */
   skipCertVerification?: boolean | null | undefined;
@@ -1707,6 +1726,8 @@ export interface ClickPipePatchMySQLSource {
   skipCertVerification?: boolean | null | undefined;
   /** Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned automatically. */
   serverId?: number | null | undefined;
+  /** Skip validating MySQL binlog retention settings (binlog_expire_logs_seconds, expire_logs_days, RDS binlog retention hours). When enabled, ClickPipes does not check that binlogs are retained for at least 72 hours; if binlogs are purged before the pipe reads them, the pipe requires a resync. */
+  skipBinlogRetentionCheck?: boolean | null | undefined;
   settings?: ClickPipePatchMySQLPipeSettings | undefined;
   /** Table mappings to add to the pipe. Can be an empty array if no tables are being added. */
   tableMappingsToAdd?: ClickPipePatchMySQLSourceTableMappingsToAddList | undefined;
@@ -1798,10 +1819,14 @@ export type ClickPipePatchMongoDBSourceTableMappingsToResyncList =
   Array<ClickPipeMongoDBPipeResyncTableMapping>;
 export interface ClickPipePatchMongoDBSource {
   credentials?: PLAIN | undefined;
-  /** MongoDB connection URI (mongodb:// or mongodb+srv://). Credentials are redacted in responses; a masked value is never saved as a credential, so a real credential equal to [REDACTED] cannot be set. To change the connection, send the full URI with real credentials; omit this field or resend the redacted value to leave it unchanged. */
-  uri: string | Redacted.Redacted<string> | null;
+  /** MongoDB connection URI (mongodb:// or mongodb+srv://). Credentials are redacted in responses; a masked value is never saved as a credential, so a real credential equal to [REDACTED] cannot be set. To change the connection, send the full new URI together with the credentials field; if the stored URI embeds a username and password, the new URI must embed them too. Omit this field or resend the redacted value to leave it unchanged. */
+  uri: Redacted.Redacted<string> | null;
   /** MongoDB read preference for replica set reads. */
   readPreference: ClickPipePatchMongoDBSourceReadPreference | (string & {}) | null;
+  /** Switch the authentication method. IAM_ROLE is supported for Amazon DocumentDB only and needs iamRole; switching to basic needs credentials with a password. Omit to leave it unchanged. */
+  authentication?: string | null | undefined;
+  /** IAM role ARN for IAM_ROLE authentication. Send it to change the role, or with authentication set to IAM_ROLE to switch. Register the role as a DocumentDB user in the $external database. */
+  iamRole?: string | null | undefined;
   /** TLS/SSL host for secure connections. */
   tlsHost?: string | null | undefined;
   /** Disable TLS for the MongoDB connection. Defaults to false (TLS enabled). */
@@ -1948,7 +1973,7 @@ export const createClickPipe: API.OperationMethod<
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(18, __c0, 18) as any as S.Schema<CreateClickPipeRequest>,
-  output: __S(167, __c5, 7) as any as S.Schema<ClickPipe>,
+  output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -2020,7 +2045,7 @@ export const getClickPipe: API.OperationMethod<
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c17, 0) as any as S.Schema<GetClickPipeRequest>,
-  output: __S(167, __c5, 7) as any as S.Schema<ClickPipe>,
+  output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -2131,7 +2156,7 @@ export const listClickPipes: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateClickPipeError = ClickHouseCloudOpError;
-/** Update ClickPipe Update the specified ClickPipe. Source fields not present in the per-source update schemas are immutable after creation. For Kafka sources, values submitted for immutable fields (type, format, brokers, topics, consumerGroup, offset, schemaRegistry, exactlyOnce, tombstoneMode) are not applied, except schema registry credentials, which are rejected. */
+/** Update ClickPipe Update the specified ClickPipe. Source fields not present in the per-source update schemas are immutable after creation. For Kafka sources, values submitted for immutable fields (type, format, brokers, topics, consumerGroup, offset, schemaRegistry, exactlyOnce, tombstoneMode) are not applied, except schema registry credentials, which are rejected. Changing how a Postgres, MySQL or MongoDB pipe connects requires credentials with a password in the same request. This covers host, port, uri, tlsHost, caCertificate, turning off TLS or certificate checks, and switching to basic authentication. Pipes using IAM_ROLE or SERVICE_ACCOUNT_WORKLOAD_IDENTITY don't need a password. */
 export const updateClickPipe: API.OperationMethod<
   UpdateClickPipeRequest,
   ClickPipe,
@@ -2139,7 +2164,7 @@ export const updateClickPipe: API.OperationMethod<
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(276, __c8, 20) as any as S.Schema<UpdateClickPipeRequest>,
-  output: __S(167, __c5, 7) as any as S.Schema<ClickPipe>,
+  output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -2167,7 +2192,7 @@ export const updateClickPipeCdcScaling: API.OperationMethod<
 }));
 
 export type UpdateClickPipeReversePrivateEndpointError = ClickHouseCloudOpError;
-/** Update reverse private endpoint Update mutable fields for an existing reverse private endpoint. customPrivateDnsMappings is a full replacement list. Use an empty array to clear mappings. */
+/** Update reverse private endpoint Update mutable fields for an existing reverse private endpoint. customPrivateDnsMappings is a full replacement list. Use an empty array to clear mappings. Non-empty customPrivateDnsMappings are rejected for MSK multi-VPC endpoints. */
 export const updateClickPipeReversePrivateEndpoint: API.OperationMethod<
   UpdateClickPipeReversePrivateEndpointRequest,
   ReversePrivateEndpoint,
@@ -2193,7 +2218,7 @@ export const updateClickPipeScaling: API.OperationMethod<
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c11, 0) as any as S.Schema<UpdateClickPipeScalingRequest>,
-  output: __S(167, __c5, 7) as any as S.Schema<ClickPipe>,
+  output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -2229,7 +2254,7 @@ export const updateClickPipeState: API.OperationMethod<
   ClickHouseCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<UpdateClickPipeStateRequest>,
-  output: __S(167, __c5, 7) as any as S.Schema<ClickPipe>,
+  output: __S(168, __c5, 8) as any as S.Schema<ClickPipe>,
   errors: [],
   serviceErrors: ClickHouseCloudServiceErrors,
   protocol: ClickHouseCloudProtocol,
@@ -2307,10 +2332,10 @@ function __c0(j: number): any {
           startAfter: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
-          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           path: S.optional(S.NullOr(S.String)),
           azureContainerName: S.optional(S.NullOr(S.String)),
           accessKey: S.optional(S.NullOr(__S(65, __c2, 1))),
+          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           serviceAccountKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ClickPipePostObjectStorageSource" });
@@ -2361,6 +2386,7 @@ function __c0(j: number): any {
           iamRole: S.optional(S.String),
           tlsHost: S.optional(S.String),
           caCertificate: S.optional(S.String),
+          mutualTls: S.optional(__S(70, __c2, 6)),
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
           tableMappings: S.optional(__S(134, __c4, 6)),
@@ -2381,6 +2407,7 @@ function __c0(j: number): any {
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
           serverId: S.optional(S.Number),
+          skipBinlogRetentionCheck: S.optional(S.Boolean),
           tableMappings: __S(137, __c4, 9),
         }),
       ).annotate({ identifier: "ClickPipeMutateMySQLSource" });
@@ -2411,8 +2438,11 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           credentials: S.optional(__S(64, __c2, 0)),
+          type: S.optional(S.String),
           uri: S.String.pipe(T.SensitiveValue({})),
           readPreference: S.String,
+          authentication: S.optional(S.String),
+          iamRole: S.optional(S.String),
           tlsHost: S.optional(S.String),
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
@@ -2456,7 +2486,7 @@ function __c0(j: number): any {
           destination: __S(17, __c0, 17),
           fieldMappings: S.optional(__S(153, __c4, 25)),
           scaling: S.optional(__S(154, __c4, 26)),
-          settings: S.optional(__S(70, __c2, 6)),
+          settings: S.optional(__S(71, __c2, 7)),
           startPaused: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -2512,6 +2542,13 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "ServiceAccount" });
     case 6:
+      return S.suspend(() =>
+        S.Struct({
+          certificate: S.String,
+          privateKey: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "ClickPipePostgresMutualTLS" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           streaming_max_insert_wait_ms: S.optional(S.Number),
@@ -2837,7 +2874,6 @@ function __c4(j: number): any {
           startAfter: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
-          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           path: S.optional(S.NullOr(S.String)),
           azureContainerName: S.optional(S.NullOr(S.String)),
         }),
@@ -2863,6 +2899,12 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          configured: S.Boolean,
+        }),
+      ).annotate({ identifier: "ClickPipePostgresMutualTLSStatus" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           type: S.optional(S.NullOr(S.String)),
           host: S.optional(S.String),
           port: S.optional(S.Number),
@@ -2873,11 +2915,12 @@ function __c5(j: number): any {
           caCertificate: S.optional(S.String),
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
+          mutualTls: S.optional(__S(160, __c5, 0)),
           settings: S.optional(__S(132, __c4, 4)),
           tableMappings: S.optional(__S(134, __c4, 6)),
         }),
       ).annotate({ identifier: "ClickPipePostgresSource" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
@@ -2890,11 +2933,12 @@ function __c5(j: number): any {
           disableTls: S.optional(S.Boolean),
           skipCertVerification: S.optional(S.Boolean),
           serverId: S.optional(S.Number),
+          skipBinlogRetentionCheck: S.optional(S.Boolean),
           settings: __S(135, __c4, 7),
           tableMappings: __S(137, __c4, 9),
         }),
       ).annotate({ identifier: "ClickPipeMySQLSource" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           snapshotStagingPath: S.String,
@@ -2904,12 +2948,15 @@ function __c5(j: number): any {
           projectId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ClickPipeBigQueryServiceAccountSource" });
-    case 3:
-      return S.Union([__S(162, __c5, 2), __S(162, __c5, 2)]);
     case 4:
+      return S.Union([__S(163, __c5, 3), __S(163, __c5, 3)]);
+    case 5:
       return S.suspend(() =>
         S.Struct({
+          type: S.optional(S.String),
           uri: S.String,
+          authentication: S.optional(S.String),
+          iamRole: S.optional(S.String),
           readPreference: S.String,
           tlsHost: S.optional(S.String),
           disableTls: S.optional(S.Boolean),
@@ -2919,20 +2966,20 @@ function __c5(j: number): any {
           tableMappings: S.optional(__S(147, __c4, 19)),
         }),
       ).annotate({ identifier: "ClickPipeMongoDBSource" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
           kafka: S.optional(S.NullOr(__S(157, __c4, 29))),
           objectStorage: S.optional(S.NullOr(__S(158, __c4, 30))),
           kinesis: S.optional(S.NullOr(__S(159, __c4, 31))),
           pubsub: S.optional(S.NullOr(__S(131, __c4, 3))),
-          postgres: S.optional(S.NullOr(__S(160, __c5, 0))),
-          mysql: S.optional(S.NullOr(__S(161, __c5, 1))),
-          bigquery: S.optional(S.NullOr(__S(163, __c5, 3))),
-          mongodb: S.optional(S.NullOr(__S(164, __c5, 4))),
+          postgres: S.optional(S.NullOr(__S(161, __c5, 1))),
+          mysql: S.optional(S.NullOr(__S(162, __c5, 2))),
+          bigquery: S.optional(S.NullOr(__S(164, __c5, 4))),
+          mongodb: S.optional(S.NullOr(__S(165, __c5, 5))),
         }),
       ).annotate({ identifier: "ClickPipeSource" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           database: S.optional(S.String),
@@ -2942,7 +2989,7 @@ function __c5(j: number): any {
           columns: S.optional(__S(151, __c4, 23)),
         }),
       ).annotate({ identifier: "ClickPipeDestination" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -2950,8 +2997,8 @@ function __c5(j: number): any {
           name: S.optional(S.String),
           state: S.optional(S.String),
           scaling: S.optional(__S(154, __c4, 26)),
-          source: S.optional(__S(165, __c5, 5)),
-          destination: S.optional(__S(166, __c5, 6)),
+          source: S.optional(__S(166, __c5, 6)),
+          destination: S.optional(__S(167, __c5, 7)),
           fieldMappings: S.optional(__S(153, __c4, 25)),
           settings: S.optional(__S(96, __c3, 0)),
           createdAt: S.optional(S.String),
@@ -3055,14 +3102,10 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          skipInitialLoad: S.optional(S.NullOr(S.Boolean)),
-          startAfter: S.optional(S.NullOr(S.String)),
           authentication: S.optional(S.NullOr(S.String)),
           iamRole: S.optional(S.NullOr(S.String)),
-          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          path: S.optional(S.NullOr(S.String)),
-          azureContainerName: S.optional(S.NullOr(S.String)),
           accessKey: S.optional(S.NullOr(__S(65, __c2, 1))),
+          connectionString: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           serviceAccountKey: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ClickPipePatchObjectStorageSource" });
@@ -3113,6 +3156,7 @@ function __c8(j: number): any {
           iamRole: S.optional(S.NullOr(S.String)),
           tlsHost: S.optional(S.NullOr(S.String)),
           caCertificate: S.optional(S.NullOr(S.String)),
+          mutualTls: S.optional(S.NullOr(__S(70, __c2, 6))),
           disableTls: S.optional(S.NullOr(S.Boolean)),
           skipCertVerification: S.optional(S.NullOr(S.Boolean)),
           settings: S.optional(__S(260, __c8, 4)),
@@ -3155,6 +3199,7 @@ function __c8(j: number): any {
           disableTls: S.optional(S.NullOr(S.Boolean)),
           skipCertVerification: S.optional(S.NullOr(S.Boolean)),
           serverId: S.optional(S.NullOr(S.Number)),
+          skipBinlogRetentionCheck: S.optional(S.NullOr(S.Boolean)),
           settings: S.optional(__S(264, __c8, 8)),
           tableMappingsToAdd: S.optional(__S(137, __c4, 9)),
           tableMappingsToRemove: S.optional(__S(266, __c8, 10)),
@@ -3203,6 +3248,8 @@ function __c8(j: number): any {
           credentials: S.optional(__S(64, __c2, 0)),
           uri: S.NullOr(S.String).pipe(T.SensitiveValue({})),
           readPreference: S.NullOr(S.String),
+          authentication: S.optional(S.NullOr(S.String)),
+          iamRole: S.optional(S.NullOr(S.String)),
           tlsHost: S.optional(S.NullOr(S.String)),
           disableTls: S.optional(S.NullOr(S.Boolean)),
           skipCertVerification: S.optional(S.NullOr(S.Boolean)),
@@ -3242,7 +3289,7 @@ function __c8(j: number): any {
           source: S.optional(__S(274, __c8, 18)),
           destination: S.optional(__S(275, __c8, 19)),
           fieldMappings: S.optional(__S(153, __c4, 25)),
-          settings: S.optional(__S(70, __c2, 6)),
+          settings: S.optional(__S(71, __c2, 7)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -3533,7 +3580,7 @@ function __c23(j: number): any {
         ),
       ).annotate({ identifier: "ListClickPipesRequest" });
     case 1:
-      return S.Array(__S(167, __c5, 7));
+      return S.Array(__S(168, __c5, 8));
     case 2:
       return S.suspend(() =>
         S.Struct({

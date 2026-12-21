@@ -5,7 +5,7 @@ import {
   type InvalidInput,
   InvalidInput as InvalidInputError,
   invalidHostLabel,
-  invalidLabel,
+  checkLabel,
 } from "@distilled.cloud/core/protocol-http";
 import type { SdkError } from "@distilled.cloud/core/sdk-error";
 import * as Clock from "effect/Clock";
@@ -157,25 +157,27 @@ const objectUrl = (
         Option.getOrElse(() => Effect.undefined),
       ),
     ),
-    (customEndpoint): Effect.Effect<URL, InvalidInput | SigV4.InvalidSigningUrl> => {
-      const invalid =
-        invalidRegion(region) ??
-        invalidLabel("bucket", bucket, false) ??
-        invalidLabel("key", key, true) ??
+    (customEndpoint): Effect.Effect<URL, InvalidInput | SigV4.InvalidSigningUrl> =>
+      Effect.gen(function* () {
+        const badRegion = invalidRegion(region);
+        if (badRegion !== undefined) return yield* badRegion;
+        yield* checkLabel("bucket", bucket, false);
+        yield* checkLabel("key", key, true);
         // A bucket that needs percent-encoding always fails the host check;
         // the guard keeps unencoded legacy names (`my_bucket`) as before.
-        (!customEndpoint && encodeLabel(bucket) !== bucket
-          ? invalidHostLabel("bucket", bucket, true)
-          : undefined);
-      if (invalid !== undefined) return Effect.fail(invalid);
-      // Encoded after the checks: they refuse a key that cannot be encoded.
-      const path = withKey ? encodeGreedyLabel(key) : "";
-      return parseUrl(
-        customEndpoint
-          ? `${customEndpoint.replace(/\/+$/, "")}/${encodeLabel(bucket)}/${path}`
-          : `https://${bucket}.s3.${region}.${dnsSuffix(region)}/${path}`,
-      );
-    },
+        const badHost =
+          !customEndpoint && encodeLabel(bucket) !== bucket
+            ? invalidHostLabel("bucket", bucket, true)
+            : undefined;
+        if (badHost !== undefined) return yield* badHost;
+        // Encoded after the checks: they refuse a key that cannot be encoded.
+        const path = withKey ? encodeGreedyLabel(key) : "";
+        return yield* parseUrl(
+          customEndpoint
+            ? `${customEndpoint.replace(/\/+$/, "")}/${encodeLabel(bucket)}/${path}`
+            : `https://${bucket}.s3.${region}.${dnsSuffix(region)}/${path}`,
+        );
+      }),
   );
 
 /**
@@ -370,6 +372,43 @@ export const presignRequest = <I, O, E, R>(
       headers: { ...request.headers },
     })),
   );
+
+/**
+ * The input a binding takes to presign an operation: the operation's input
+ * without `Body` (a URL cannot carry one), plus `expiresIn`.
+ */
+export type PresignInput<I> = Omit<I, "Body"> & {
+  /**
+   * Number of seconds the URL remains valid.
+   * @default 900
+   */
+  readonly expiresIn?: number;
+};
+
+/**
+ * `operation` presigned instead of sent: a function of the same shape as the
+ * operation, taking {@link PresignInput} and returning the
+ * {@link PresignedRequest}. A drop-in for the operation wherever a client
+ * provides credentials and an endpoint for it, so an S3-compatible store
+ * presigns through the same wiring its other calls use.
+ *
+ * @example
+ * ```ts
+ * const presignPutObject = Presign.presignOperation(S3.putObject);
+ * const upload = yield* presignPutObject({ Bucket: "uploads", Key: "a.png", ContentLength: 1024, expiresIn: 300 });
+ * ```
+ */
+export const presignOperation =
+  <I, O, E, R>(operation: API.OperationMethod<I, O, E, R>) =>
+  ({
+    expiresIn,
+    ...input
+  }: PresignInput<I>): Effect.Effect<
+    PresignedRequest,
+    PresignRequestError,
+    Exclude<R, HttpClient.HttpClient>
+  > =>
+    presignRequest(operation, input as unknown as Omit<I, "Body">, { expiresIn });
 
 // `x-amz-*` headers S3 reads only as headers, so a presigned request keeps
 // them as signed headers (the AWS SDK's S3 presigner does the same for SSE).

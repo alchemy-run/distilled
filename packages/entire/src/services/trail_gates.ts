@@ -53,6 +53,30 @@ export interface GateDefinitionCreateOutputBody {
   _schema?: string | undefined;
   gate: GateDefinition;
 }
+/** Initial changed-file globs relative to the repository root. An empty array covers every change. */
+export type DeclareChangeFindingContributionRequestInitialPathsList = Array<string>;
+export interface DeclareChangeFindingContributionRequest {
+  /** Public repository id (repo_<group ULID>) */
+  repo_id: string;
+  /** Initial changed-file globs relative to the repository root. An empty array covers every change. */
+  initial_paths: DeclareChangeFindingContributionRequestInitialPathsList | null;
+}
+/** Omitted when the repository default applies. */
+export type DeclareFindingContributionOutputBodyMinSeverity = "low" | "medium" | "high";
+/** Saved changed-file globs. An empty array covers every change. */
+export type DeclareFindingContributionOutputBodyPathsList = Array<string>;
+export interface DeclareFindingContributionOutputBody {
+  /** A URL to the JSON Schema for this object. */
+  _schema?: string | undefined;
+  /** Calling plugin installation's contributor ID. */
+  id: string;
+  /** Omitted when the repository default applies. */
+  min_severity?: DeclareFindingContributionOutputBodyMinSeverity | undefined;
+  /** When true, the gate counts open findings without waiting for review completion. */
+  optional: boolean;
+  /** Saved changed-file globs. An empty array covers every change. */
+  paths: DeclareFindingContributionOutputBodyPathsList | null;
+}
 export interface DeleteChangeGateRequest {
   /** Repo id: placement ULID or public repo_<group ULID> */
   repo_id: string;
@@ -214,13 +238,31 @@ export const createChangeGate: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CreateChangeGateRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<GateDefinitionCreateOutputBody>,
+  output: __S(8, __c2, 0) as any as S.Schema<GateDefinitionCreateOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateChangeGate",
+}));
+
+export type DeclareChangeFindingContributionError = EntireOpError;
+/** Change: Register the calling installation with the Findings gate **Accepted credentials:** Plugin installation token. Declare once per covered repository in its primary API region, before starting reviews. Undeclared plugin findings are informational. Registration does not enable a disabled gate. The first declaration uses initial_paths and inherits the gate's minimum severity. Repository owners can edit both settings or make review completion optional. Every call returns the saved entry; repeating the call does not overwrite owner edits. By default, each matching head needs a completed review, even with no findings. Patterns are case-sensitive and relative to the repository root. \* and ? match within a segment; \*\* as a whole segment matches zero or more segments. An empty list covers every change. An incomplete diff counts as a match. Paths limit required reviews, not open findings. Open plugin findings at or above the minimum severity, or without severity, block until resolved or dismissed, even across commits and retries. Use a Core-issued plugin installation bearer token with an automation subject, plugin_id and installation_id. Own-account tokens are not accepted. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires findings:write or contents:write. */
+export const declareChangeFindingContribution: API.OperationMethod<
+  DeclareChangeFindingContributionRequest,
+  DeclareFindingContributionOutputBody,
+  DeclareChangeFindingContributionError,
+  EntireOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(12, __c3, 0) as any as S.Schema<DeclareChangeFindingContributionRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<DeclareFindingContributionOutputBody>,
+  errors: [],
+  serviceErrors: EntireServiceErrors,
+  protocol: EntireCellProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "DeclareChangeFindingContribution",
 }));
 
 export type DeleteChangeGateError = EntireOpError;
@@ -231,8 +273,8 @@ export const deleteChangeGate: API.OperationMethod<
   DeleteChangeGateError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c3, 0) as any as S.Schema<DeleteChangeGateRequest>,
-  output: __S(25, __c3, 1) as any as S.Schema<DeleteChangeGateResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<DeleteChangeGateRequest>,
+  output: __S(21, __c5, 1) as any as S.Schema<DeleteChangeGateResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -249,8 +291,8 @@ export const getChangeGateConfig: API.OperationMethod<
   GetChangeGateConfigError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<GetChangeGateConfigRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<TrailGateConfigResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetChangeGateConfigRequest>,
+  output: __S(29, __c7, 1) as any as S.Schema<TrailGateConfigResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -267,8 +309,8 @@ export const getChangeGateSettings: API.OperationMethod<
   GetChangeGateSettingsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c6, 0) as any as S.Schema<GetChangeGateSettingsRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<GateSettingsResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<GetChangeGateSettingsRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<GateSettingsResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -285,8 +327,8 @@ export const getTrailGateConfigBySlug: API.OperationMethod<
   GetTrailGateConfigBySlugError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c8, 0) as any as S.Schema<GetTrailGateConfigBySlugRequest>,
-  output: __S(41, __c5, 1) as any as S.Schema<TrailGateConfigResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetTrailGateConfigBySlugRequest>,
+  output: __S(29, __c7, 1) as any as S.Schema<TrailGateConfigResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -296,15 +338,15 @@ export const getTrailGateConfigBySlug: API.OperationMethod<
 }));
 
 export type ListChangeGatesError = EntireOpError;
-/** Get the configurable gate evaluation for a change (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Evaluates configured gates using persisted checks results. mergeable indicates whether these gates allow merging; it does not include merge conflicts or guarantee fresh CI evidence. Use /mergeability for current merge readiness. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read when the repository is public and anonymous signing is configured; nothing in the response is actionable for that caller. This exception is outside the user/plugin credential labels. */
+/** Get the configurable gate evaluation for a change (repo_id addressing) **Accepted credentials:** User token, Plugin installation token. Evaluates configured gates using persisted checks results. mergeable indicates whether these gates allow merging; it does not include merge conflicts or guarantee fresh CI evidence. Use /mergeability for current merge readiness. Use an own-account bearer token (including supported service accounts) or a Core-issued plugin installation bearer token, subject to the permissions and restrictions below. Plugin assertion JWTs and plugin OAuth user-delegation tokens are not accepted here. Requires live repository pull permission (contents:read for plugin installations). Other authorized automation principals can also use this operation. Trails must be enabled. Send requests to the repository's primary API region. Separate anonymous exception: with no bearer, X-Anon-Repo naming this repository authorizes the read on the isolated anonymous deployment when the repository is public; nothing in the response is actionable for that caller. This exception is outside the user/plugin credential labels. */
 export const listChangeGates: API.OperationMethod<
   ListChangeGatesRequest,
   TrailGatesResponse,
   ListChangeGatesError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<ListChangeGatesRequest>,
-  output: __S(73, __c9, 1) as any as S.Schema<TrailGatesResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<ListChangeGatesRequest>,
+  output: __S(45, __c11, 1) as any as S.Schema<TrailGatesResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -321,8 +363,8 @@ export const recomputeChangeGates: API.OperationMethod<
   RecomputeChangeGatesError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c11, 0) as any as S.Schema<RecomputeChangeGatesRequest>,
-  output: __S(89, __c11, 1) as any as S.Schema<TrailsGateRecomputeResponseBody>,
+  input: __S(52, __c13, 0) as any as S.Schema<RecomputeChangeGatesRequest>,
+  output: __S(53, __c13, 1) as any as S.Schema<TrailsGateRecomputeResponseBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -339,8 +381,8 @@ export const updateChangeGate: API.OperationMethod<
   UpdateChangeGateError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c12, 0) as any as S.Schema<UpdateChangeGateRequest>,
-  output: __S(16, __c2, 0) as any as S.Schema<GateDefinitionOutputBody>,
+  input: __S(56, __c14, 0) as any as S.Schema<UpdateChangeGateRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<GateDefinitionOutputBody>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -357,8 +399,8 @@ export const updateChangeGateSettings: API.OperationMethod<
   UpdateChangeGateSettingsError,
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<UpdateChangeGateSettingsRequest>,
-  output: __S(56, __c7, 0) as any as S.Schema<GateSettingsResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<UpdateChangeGateSettingsRequest>,
+  output: __S(36, __c9, 0) as any as S.Schema<GateSettingsResponse>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -413,12 +455,45 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          gate: __S(8, __c1, 0),
+          gate: __S(4, __c1, 0),
         }),
       ).annotate({ identifier: "GateDefinitionCreateOutputBody" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          repo_id: S.String.pipe(T.Label()),
+          initial_paths: S.NullOr(__S(16, __c4, 0)),
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/api/v1/repos/{repo_id}/changes/gates/findings/contribution",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "DeclareChangeFindingContributionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          _schema: S.optional(S.String.pipe(T.Body("$schema"))),
+          id: S.String,
+          min_severity: S.optional(S.String),
+          optional: S.Boolean,
+          paths: S.NullOr(__S(16, __c4, 0)),
+        }),
+      ).annotate({ identifier: "DeclareFindingContributionOutputBody" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -438,7 +513,7 @@ function __c3(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteChangeGateResponse" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -448,21 +523,21 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetChangeGateConfigRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8, __c1, 0));
+      return S.Array(__S(4, __c1, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          gates: S.NullOr(__S(40, __c5, 0)),
+          gates: S.NullOr(__S(28, __c7, 0)),
           gatesEnabled: S.Boolean,
         }),
       ).annotate({ identifier: "TrailGateConfigResponse" });
   }
 }
-function __c6(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -478,7 +553,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "GetChangeGateSettingsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -493,7 +568,7 @@ function __c7(j: number): any {
       ).annotate({ identifier: "GateSettingsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -507,7 +582,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetTrailGateConfigBySlugRequest" });
   }
 }
-function __c9(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -526,9 +601,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          blocking_failures: S.NullOr(__S(84, __c10, 4)),
+          blocking_failures: S.NullOr(__S(51, __c12, 3)),
           evaluated_at: S.NullOr(S.String),
-          gates: S.NullOr(__S(84, __c10, 4)),
+          gates: S.NullOr(__S(51, __c12, 3)),
           gates_enabled: S.Boolean,
           head_sha: S.NullOr(S.String),
           mergeable: S.Boolean,
@@ -536,7 +611,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "TrailGatesResponse" });
   }
 }
-function __c10(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -549,10 +624,8 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "ApprovalReviewer" });
     case 1:
-      return S.Array(__S(80, __c10, 0));
+      return S.Array(__S(48, __c12, 0));
     case 2:
-      return S.Array(S.String);
-    case 3:
       return S.suspend(() =>
         S.Struct({
           blocking: S.Boolean,
@@ -568,19 +641,19 @@ function __c10(j: number): any {
           not_applicable_reason: S.optional(S.String),
           outcome: S.NullOr(S.String),
           rationale: S.NullOr(S.String),
-          reviewers: __S(81, __c10, 1),
-          runner_ids: __S(82, __c10, 2),
+          reviewers: __S(49, __c12, 1),
+          runner_ids: __S(16, __c4, 0),
           stale_reason: S.NullOr(S.String),
           state: S.optional(S.String),
           status: S.String,
           value: S.Unknown,
         }),
       ).annotate({ identifier: "GateResult" });
-    case 4:
-      return S.Array(__S(83, __c10, 3));
+    case 3:
+      return S.Array(__S(50, __c12, 2));
   }
 }
-function __c11(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -599,10 +672,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
-          blocking_failures: S.NullOr(__S(84, __c10, 4)),
+          blocking_failures: S.NullOr(__S(51, __c12, 3)),
           changed: S.Boolean,
           evaluated_at: S.NullOr(S.String),
-          gates: S.NullOr(__S(84, __c10, 4)),
+          gates: S.NullOr(__S(51, __c12, 3)),
           gates_enabled: S.Boolean,
           head_sha: S.NullOr(S.String),
           mergeable: S.Boolean,
@@ -610,7 +683,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "TrailsGateRecomputeResponseBody" });
   }
 }
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -631,7 +704,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "UpdateChangeGateRequest" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

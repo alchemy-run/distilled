@@ -192,10 +192,9 @@ export type TriggerObjectStorageEventType =
   | "OBJECT_STORAGE_EVENT_TYPE_UNSPECIFIED"
   | "OBJECT_STORAGE_EVENT_TYPE_CREATE_OBJECT"
   | "OBJECT_STORAGE_EVENT_TYPE_UPDATE_OBJECT"
-  | "OBJECT_STORAGE_EVENT_TYPE_DELETE_OBJECT";
-export type TriggerObjectStorageEventTypeList = Array<
-  TriggerObjectStorageEventType | (string & {})
->;
+  | "OBJECT_STORAGE_EVENT_TYPE_DELETE_OBJECT"
+  | (string & {});
+export type TriggerObjectStorageEventTypeList = Array<TriggerObjectStorageEventType>;
 export interface TriggerObjectStorage {
   /** Type (name) of events, at least one value is required. */
   eventType?: TriggerObjectStorageEventTypeList | undefined;
@@ -221,10 +220,9 @@ export type TriggerContainerRegistryEventType =
   | "CONTAINER_REGISTRY_EVENT_TYPE_CREATE_IMAGE"
   | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE"
   | "CONTAINER_REGISTRY_EVENT_TYPE_CREATE_IMAGE_TAG"
-  | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE_TAG";
-export type TriggerContainerRegistryEventTypeList = Array<
-  TriggerContainerRegistryEventType | (string & {})
->;
+  | "CONTAINER_REGISTRY_EVENT_TYPE_DELETE_IMAGE_TAG"
+  | (string & {});
+export type TriggerContainerRegistryEventTypeList = Array<TriggerContainerRegistryEventType>;
 export interface TriggerContainerRegistry {
   /** Type (name) of events, at least one value is required. */
   eventType?: TriggerContainerRegistryEventTypeList | undefined;
@@ -271,8 +269,9 @@ export type LogLevelLevel =
   | "INFO"
   | "WARN"
   | "ERROR"
-  | "FATAL";
-export type LogLevelLevelList = Array<LogLevelLevel | (string & {})>;
+  | "FATAL"
+  | (string & {});
+export type LogLevelLevelList = Array<LogLevelLevel>;
 export interface LoggingBatchSettings {
   /** Batch size. Trigger will send the batch of messages to the associated function when the number of log events reaches this value, or the [cutoff] time has passed. */
   size?: string | undefined;
@@ -458,7 +457,7 @@ export interface GetTriggerRequest {
   /** ID of the trigger to return. To get a trigger ID make a [TriggerService.List] request. */
   triggerId: string;
 }
-export type TriggerStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "PAUSED";
+export type TriggerStatus = "STATUS_UNSPECIFIED" | "ACTIVE" | "PAUSED" | (string & {});
 export interface GetTriggerResponse {
   /** ID of the trigger. Generated at creation time. */
   id: string;

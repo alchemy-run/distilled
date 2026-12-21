@@ -147,7 +147,8 @@ export type InstanceStatus =
   | "STOPPED"
   | "BACKGROUND_MIGRATIONS"
   | "OBJECT_STORAGE_MIGRATIONS"
-  | "SNAPSHOT_RESTORING";
+  | "SNAPSHOT_RESTORING"
+  | (string & {});
 export interface MaintenanceOperation {
   /** The description of the operation. */
   info: string;
@@ -208,8 +209,17 @@ export interface ListBackupsRequest {
   /** Page token returned by a previous ListBackups request for the same instance. */
   pageToken?: string | undefined;
 }
-export type BackupStatus = "STATUS_UNSPECIFIED" | "COMPLETED" | "FAILED" | "CREATING";
-export type BackupCreationType = "CREATION_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
+export type BackupStatus =
+  | "STATUS_UNSPECIFIED"
+  | "COMPLETED"
+  | "FAILED"
+  | "CREATING"
+  | (string & {});
+export type BackupCreationType =
+  | "CREATION_TYPE_UNSPECIFIED"
+  | "AUTOMATED"
+  | "MANUAL"
+  | (string & {});
 /** A backup of a GitLab instance. */
 export interface Backup {
   /** ID of the backup. */
@@ -364,7 +374,7 @@ export interface UpdateInstanceRequest {
   /** ID of approval rules for the instance. */
   approvalRulesId?: string | undefined;
   /** Token of approval rules for the instance. */
-  approvalRulesToken?: string | Redacted.Redacted<string> | undefined;
+  approvalRulesToken?: Redacted.Redacted<string> | undefined;
   /** Disk size in bytes. */
   diskSize?: string | undefined;
   /** Field mask that specifies which attributes of the trail are going to be updated. */

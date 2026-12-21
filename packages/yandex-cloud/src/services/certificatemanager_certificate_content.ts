@@ -29,14 +29,14 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type PrivateKeyFormat = "PRIVATE_KEY_FORMAT_UNSPECIFIED" | "PKCS1" | "PKCS8";
+export type PrivateKeyFormat = "PRIVATE_KEY_FORMAT_UNSPECIFIED" | "PKCS1" | "PKCS8" | (string & {});
 export interface GetCertificateContentRequest {
   /** ID of the certificate to download content. */
   certificateId: string;
   /** Optional ID of the version. */
   versionId?: string | undefined;
   /** Desired format of private key */
-  privateKeyFormat?: PrivateKeyFormat | (string & {}) | undefined;
+  privateKeyFormat?: PrivateKeyFormat | undefined;
 }
 export type StringList = Array<string>;
 export interface GetCertificateContentResponse {
@@ -45,7 +45,7 @@ export interface GetCertificateContentResponse {
   /** PEM-encoded certificate chain content of the certificate. */
   certificateChain: StringList;
   /** PEM-encoded private key content of the certificate. */
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
 }
 export interface FolderAndName {
   folderId?: string | undefined;
@@ -55,13 +55,13 @@ export interface GetExRequest {
   certificateId?: string | undefined;
   folderAndName?: FolderAndName | undefined;
   versionId?: string | undefined;
-  privateKeyFormat?: PrivateKeyFormat | (string & {}) | undefined;
+  privateKeyFormat?: PrivateKeyFormat | undefined;
 }
 export interface GetExResponse {
   certificateId: string;
   versionId: string;
   certificateChain: StringList;
-  privateKey: string | Redacted.Redacted<string>;
+  privateKey: Redacted.Redacted<string>;
 }
 export type GetCertificateContentError = YandexCloudOpError;
 /** Returns chain and private key of the specified certificate. */

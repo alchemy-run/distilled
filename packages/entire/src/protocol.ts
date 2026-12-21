@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * Entire protocols -- the shared bearer-REST protocol instantiated once per
  * Entire API.
@@ -20,10 +14,19 @@ import {
  * {@link errorEnvelope} reads either, and the HTTP status picks the error
  * class.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials, type Config } from "./credentials.ts";
+import { type BaseUrls, Credentials, PublicBaseUrls } from "./credentials.ts";
 import { EntireParseError, UnknownEntireError, type EntireServiceError } from "./errors.ts";
 
 /**
@@ -35,10 +38,18 @@ import { EntireParseError, UnknownEntireError, type EntireServiceError } from ".
  */
 export type EntireOpError =
   | EntireServiceError
-  | ErrorOf<typeof EntireCoreProtocol | typeof EntireCellProtocol>;
+  | ErrorOf<
+      | typeof EntireCoreProtocol
+      | typeof EntireCellProtocol
+      | typeof EntireCorePublicProtocol
+      | typeof EntireCellPublicProtocol
+    >;
 
-/** Context (requirements) shared by every generated Entire operation. */
+/** Context (requirements) of every Entire operation that sends credentials. */
 export type EntireOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations the spec marks public, which send no credentials. */
+export type EntirePublicOpContext = HttpClient.HttpClient;
 
 /**
  * `{ code?, message? }` from a failed response. Entire answers in two shapes:
@@ -72,7 +83,13 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
 // A failed status becomes the class the service declares for it
 // (`EntireServiceErrors`: core's status classes, and Entire's own for 410,
 // 412, 413, 421 and 428).
-const make = (baseUrl: (creds: Config) => string) =>
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownEntireError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new EntireParseError({ body, cause }),
+};
+
+const make = (baseUrl: (urls: BaseUrls) => string) =>
   restProtocol({
     // Resolved on the CALLING fiber per request; the Credentials service holds
     // an effect, so a token refreshed between calls is picked up.
@@ -81,9 +98,15 @@ const make = (baseUrl: (creds: Config) => string) =>
     headers: (creds) => ({
       Authorization: `Bearer ${Redacted.value(creds.token)}`,
     }),
-    errorEnvelope,
-    unknownError: (info) => new UnknownEntireError(unknownErrorProps(info)),
-    parseError: ({ body, cause }) => new EntireParseError({ body, cause }),
+    ...failures,
+  });
+
+const makePublic = (baseUrl: (urls: BaseUrls) => string) =>
+  restProtocol({
+    credentials: /*@__PURE__*/ Effect.flatten(PublicBaseUrls),
+    baseUrl,
+    headers: () => ({}),
+    ...failures,
   });
 
 /** The Core control-plane protocol (`coreBaseUrl`). */
@@ -91,3 +114,7 @@ export const EntireCoreProtocol = /*@__PURE__*/ make((creds) => creds.coreBaseUr
 
 /** The regional cell protocol (`apiBaseUrl`). */
 export const EntireCellProtocol = /*@__PURE__*/ make((creds) => creds.apiBaseUrl);
+
+export const EntireCorePublicProtocol = /*@__PURE__*/ makePublic((urls) => urls.coreBaseUrl);
+
+export const EntireCellPublicProtocol = /*@__PURE__*/ makePublic((urls) => urls.apiBaseUrl);

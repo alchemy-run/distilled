@@ -840,9 +840,9 @@ export type InstanceArn = string;
 export type ClientIdForOIDC = string;
 export type ClientIdsForOIDC = string[];
 export type Description = string;
-export type KmsKeyId = string | redacted.Redacted<string>;
+export type KmsKeyId = redacted.Redacted<string>;
 export interface EncryptionConfiguration {
-  kmsKeyId?: string | redacted.Redacted<string> | undefined;
+  kmsKeyId?: redacted.Redacted<string> | undefined;
 }
 export type TagKey = string;
 export type TagValue = string;
@@ -928,7 +928,7 @@ export interface ActionConfiguration {
   filterConfiguration?: ActionFilterConfiguration | undefined;
 }
 export type ActionConfigurationList = ActionConfiguration[];
-export type DataAccessorName = string | redacted.Redacted<string>;
+export type DataAccessorName = redacted.Redacted<string>;
 export type DataAccessorAuthenticationType =
   | "AWS_IAM_IDC_TTI"
   | "AWS_IAM_IDC_AUTH_CODE"
@@ -952,7 +952,7 @@ export interface CreateDataAccessorRequest {
   principal: string;
   actionConfigurations: ActionConfiguration[];
   clientToken?: string | undefined;
-  displayName: string | redacted.Redacted<string>;
+  displayName: redacted.Redacted<string>;
   authenticationDetail?: DataAccessorAuthenticationDetail | undefined;
   tags?: Tag[] | undefined;
 }
@@ -1058,9 +1058,9 @@ export type PluginAuthConfiguration =
     };
 export type PluginDescription = string;
 export type APISchemaType = "OPEN_API_V3" | (string & {});
-export type Payload = string | redacted.Redacted<string>;
+export type Payload = redacted.Redacted<string>;
 export type APISchema =
-  | { payload: string | redacted.Redacted<string>; s3?: undefined }
+  | { payload: redacted.Redacted<string>; s3?: undefined }
   | { payload?: undefined; s3: S3 };
 export interface CustomPluginConfiguration {
   description: string;
@@ -1500,7 +1500,7 @@ export interface GetDataAccessorRequest {
   dataAccessorId: string;
 }
 export interface GetDataAccessorResponse {
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
   dataAccessorId?: string | undefined;
   dataAccessorArn?: string | undefined;
   applicationId?: string | undefined;
@@ -1811,7 +1811,7 @@ export interface ListDataAccessorsRequest {
   maxResults?: number | undefined;
 }
 export interface DataAccessor {
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
   dataAccessorId?: string | undefined;
   dataAccessorArn?: string | undefined;
   idcApplicationArn?: string | undefined;
@@ -2278,7 +2278,7 @@ export interface UpdateDataAccessorRequest {
   dataAccessorId: string;
   actionConfigurations: ActionConfiguration[];
   authenticationDetail?: DataAccessorAuthenticationDetail | undefined;
-  displayName?: string | redacted.Redacted<string> | undefined;
+  displayName?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateDataAccessorResponse {}
 export interface UpdateDataSourceRequest {

@@ -49,6 +49,17 @@ export interface CodeScanningAutofixCommitsResponse {
   /** SHA of commit with autofix. */
   sha?: string | undefined;
 }
+/** The numbers of the code scanning alerts to fix in a single agentic autofix session. */
+export type CreateAgenticAutofixRequestAlertNumbersList = Array<number>;
+export interface CreateAgenticAutofixRequest {
+  /** The account owner of the repository. The name is not case sensitive. */
+  owner: string;
+  /** The name of the repository without the `.git` extension. The name is not case sensitive. */
+  repo: string;
+  /** The numbers of the code scanning alerts to fix in a single agentic autofix session. */
+  alert_numbers: CreateAgenticAutofixRequestAlertNumbersList;
+}
+export interface CreateAgenticAutofixResponse {}
 export interface CreateAutofixRequest {
   /** The account owner of the repository. The name is not case sensitive. */
   owner: string;
@@ -344,12 +355,16 @@ export interface GetAiScanEnablementRequest {
 export type CodeScanningAiScanEnablementPrScan = "enabled" | "disabled";
 /** Whether the full repository AI Scan is enabled for the repository. */
 export type CodeScanningAiScanEnablementRepositoryScan = "enabled" | "disabled";
+/** Whether the default branch is rescanned with AI Scan on a weekly schedule. Each scan uses AI credits. */
+export type CodeScanningAiScanEnablementScheduledRepositoryScan = "enabled" | "disabled";
 /** AI Scan enablement for a repository. */
 export interface CodeScanningAiScanEnablement {
   /** Whether AI Scan on pull requests is enabled for the repository. */
   pr_scan: CodeScanningAiScanEnablementPrScan;
   /** Whether the full repository AI Scan is enabled for the repository. */
   repository_scan?: CodeScanningAiScanEnablementRepositoryScan | undefined;
+  /** Whether the default branch is rescanned with AI Scan on a weekly schedule. Each scan uses AI credits. */
+  scheduled_repository_scan?: CodeScanningAiScanEnablementScheduledRepositoryScan | undefined;
 }
 export interface GetAiScanEnablementForOrgRequest {
   /** The organization name. The name is not case sensitive. */
@@ -685,7 +700,7 @@ export interface Repository {
   /** Whether to allow rebase merges for pull requests. */
   allow_rebase_merge?: boolean | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   /** Whether to allow squash merges for pull requests. */
   allow_squash_merge?: boolean | undefined;
   /** Whether to allow Auto-merge to be used on pull requests. */
@@ -1322,6 +1337,8 @@ export type ListRecentAnalysesResponse = ListRecentAnalysesResponseBodyList;
 export type UpdateAiScanEnablementRequestPrScan = "enabled" | "disabled";
 /** Whether to enable or disable the full repository AI Scan for the repository. */
 export type UpdateAiScanEnablementRequestRepositoryScan = "enabled" | "disabled";
+/** Whether to enable or disable rescanning the default branch with AI Scan on a weekly schedule. Each scan uses AI credits. To enable scheduled scans, AI Scan for repositories (`repository_scan`) must already be enabled, or be enabled in the same request. */
+export type UpdateAiScanEnablementRequestScheduledRepositoryScan = "enabled" | "disabled";
 export interface UpdateAiScanEnablementRequest {
   /** The account owner of the repository. The name is not case sensitive. */
   owner: string;
@@ -1331,6 +1348,11 @@ export interface UpdateAiScanEnablementRequest {
   pr_scan?: UpdateAiScanEnablementRequestPrScan | (string & {}) | undefined;
   /** Whether to enable or disable the full repository AI Scan for the repository. */
   repository_scan?: UpdateAiScanEnablementRequestRepositoryScan | (string & {}) | undefined;
+  /** Whether to enable or disable rescanning the default branch with AI Scan on a weekly schedule. Each scan uses AI credits. To enable scheduled scans, AI Scan for repositories (`repository_scan`) must already be enabled, or be enabled in the same request. */
+  scheduled_repository_scan?:
+    | UpdateAiScanEnablementRequestScheduledRepositoryScan
+    | (string & {})
+    | undefined;
 }
 /** Whether AI Scan on pull requests is enabled for the organization. Organization respects enterprise policy. Disabled organizations prevent repositories from enabling AI Scan. Enabled organizations enable AI Scan for their repositories, but individual repositories can opt out. */
 export type UpdateAiScanEnablementForOrgRequestPrScan = "enabled" | "disabled";
@@ -1438,6 +1460,24 @@ export const commitAutofix: API.OperationMethod<
   span: "CommitAutofix",
 }));
 
+export type CreateAgenticAutofixError = GithubOpError;
+/** Send code scanning alerts to agentic autofix Starts a single agentic autofix session that attempts to fix all of the given code scanning alerts together, in the same way as selecting multiple alerts and assigning them to Copilot from the alert list. You can send up to 25 alerts in a single request. The session runs asynchronously. A successful response means that the session was queued, not that the alerts have been fixed. Users must have write access to the repository and permission to manage code scanning alerts. GitHub App tokens and fine-grained personal access tokens require write access to both the "Contents" and "Code scanning alerts" repository permissions. OAuth app tokens and personal access tokens (classic) need the `repo` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories. */
+export const createAgenticAutofix: API.OperationMethod<
+  CreateAgenticAutofixRequest,
+  CreateAgenticAutofixResponse,
+  CreateAgenticAutofixError,
+  GithubOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(33, __c1, 1) as any as S.Schema<CreateAgenticAutofixRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<CreateAgenticAutofixResponse>,
+  errors: [],
+  serviceErrors: GithubServiceErrors,
+  protocol: GithubProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateAgenticAutofix",
+}));
+
 export type CreateAutofixError = GithubOpError;
 /** Create an autofix for a code scanning alert Creates an autofix for a code scanning alert from the repository's default branch. If a new autofix is to be created as a result of this request or is currently being generated, then this endpoint will return a 202 Accepted response. If an autofix already exists for a given alert, then this endpoint will return a 200 OK response. OAuth app tokens and personal access tokens (classic) need the `security_events` scope to use this endpoint with private or public repositories, or the `public_repo` scope to use this endpoint with only public repositories. */
 export const createAutofix: API.OperationMethod<
@@ -1446,8 +1486,8 @@ export const createAutofix: API.OperationMethod<
   CreateAutofixError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c1, 0) as any as S.Schema<CreateAutofixRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<CodeScanningAutofix>,
+  input: __S(480, __c15, 0) as any as S.Schema<CreateAutofixRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<CodeScanningAutofix>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1464,8 +1504,8 @@ export const createVariantAnalysis: API.OperationMethod<
   CreateVariantAnalysisError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c15, 0) as any as S.Schema<CreateVariantAnalysisRequest>,
-  output: __S(519, __c16, 7) as any as S.Schema<CodeScanningVariantAnalysis>,
+  input: __S(736, __c23, 0) as any as S.Schema<CreateVariantAnalysisRequest>,
+  output: __S(775, __c24, 7) as any as S.Schema<CodeScanningVariantAnalysis>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1482,8 +1522,8 @@ export const deleteAnalysis: API.OperationMethod<
   DeleteAnalysisError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeleteAnalysisRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<CodeScanningAnalysisDeletion>,
+  input: __S(896, __c28, 0) as any as S.Schema<DeleteAnalysisRequest>,
+  output: __S(897, __c28, 1) as any as S.Schema<CodeScanningAnalysisDeletion>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1500,8 +1540,8 @@ export const deleteCodeqlDatabase: API.OperationMethod<
   DeleteCodeqlDatabaseError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<DeleteCodeqlDatabaseRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<DeleteCodeqlDatabaseResponse>,
+  input: __S(928, __c29, 0) as any as S.Schema<DeleteCodeqlDatabaseRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<DeleteCodeqlDatabaseResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1518,8 +1558,8 @@ export const getAiScanEnablement: API.OperationMethod<
   GetAiScanEnablementError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c28, 0) as any as S.Schema<GetAiScanEnablementRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<CodeScanningAiScanEnablement>,
+  input: __S(960, __c30, 0) as any as S.Schema<GetAiScanEnablementRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<CodeScanningAiScanEnablement>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1536,8 +1576,8 @@ export const getAiScanEnablementForOrg: API.OperationMethod<
   GetAiScanEnablementForOrgError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c30, 0) as any as S.Schema<GetAiScanEnablementForOrgRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<CodeScanningAiScanOrgSettings>,
+  input: __S(1024, __c32, 0) as any as S.Schema<GetAiScanEnablementForOrgRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<CodeScanningAiScanOrgSettings>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1554,8 +1594,8 @@ export const getAlert: API.OperationMethod<
   GetAlertError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(992, __c31, 0) as any as S.Schema<GetAlertRequest>,
-  output: __S(1139, __c35, 19) as any as S.Schema<CodeScanningAlert>,
+  input: __S(1088, __c34, 0) as any as S.Schema<GetAlertRequest>,
+  output: __S(1235, __c38, 19) as any as S.Schema<CodeScanningAlert>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1572,8 +1612,8 @@ export const getAnalysis: API.OperationMethod<
   GetAnalysisError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1184, __c37, 0) as any as S.Schema<GetAnalysisRequest>,
-  output: __S(1216, __c38, 0) as any as S.Schema<CodeScanningAnalysis>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetAnalysisRequest>,
+  output: __S(1312, __c41, 0) as any as S.Schema<CodeScanningAnalysis>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1590,8 +1630,8 @@ export const getAutofix: API.OperationMethod<
   GetAutofixError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetAutofixRequest>,
-  output: __S(64, __c2, 0) as any as S.Schema<CodeScanningAutofix>,
+  input: __S(96, __c3, 0) as any as S.Schema<GetAutofixRequest>,
+  output: __S(512, __c16, 0) as any as S.Schema<CodeScanningAutofix>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1608,8 +1648,8 @@ export const getCodeqlDatabase: API.OperationMethod<
   GetCodeqlDatabaseError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<GetCodeqlDatabaseRequest>,
-  output: __S(128, __c4, 0) as any as S.Schema<CodeScanningCodeqlDatabase>,
+  input: __S(128, __c4, 0) as any as S.Schema<GetCodeqlDatabaseRequest>,
+  output: __S(160, __c5, 0) as any as S.Schema<CodeScanningCodeqlDatabase>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1626,8 +1666,8 @@ export const getDefaultSetup: API.OperationMethod<
   GetDefaultSetupError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c5, 0) as any as S.Schema<GetDefaultSetupRequest>,
-  output: __S(161, __c5, 1) as any as S.Schema<CodeScanningDefaultSetup>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetDefaultSetupRequest>,
+  output: __S(193, __c6, 1) as any as S.Schema<CodeScanningDefaultSetup>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1644,8 +1684,8 @@ export const getSarif: API.OperationMethod<
   GetSarifError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetSarifRequest>,
-  output: __S(225, __c7, 1) as any as S.Schema<CodeScanningSarifsStatus>,
+  input: __S(256, __c8, 0) as any as S.Schema<GetSarifRequest>,
+  output: __S(257, __c8, 1) as any as S.Schema<CodeScanningSarifsStatus>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1662,8 +1702,8 @@ export const getVariantAnalysis: API.OperationMethod<
   GetVariantAnalysisError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<GetVariantAnalysisRequest>,
-  output: __S(519, __c16, 7) as any as S.Schema<CodeScanningVariantAnalysis>,
+  input: __S(288, __c9, 0) as any as S.Schema<GetVariantAnalysisRequest>,
+  output: __S(775, __c24, 7) as any as S.Schema<CodeScanningVariantAnalysis>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1680,8 +1720,8 @@ export const getVariantAnalysisRepoTask: API.OperationMethod<
   GetVariantAnalysisRepoTaskError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c9, 0) as any as S.Schema<GetVariantAnalysisRepoTaskRequest>,
-  output: __S(289, __c9, 1) as any as S.Schema<CodeScanningVariantAnalysisRepoTask>,
+  input: __S(320, __c10, 0) as any as S.Schema<GetVariantAnalysisRepoTaskRequest>,
+  output: __S(321, __c10, 1) as any as S.Schema<CodeScanningVariantAnalysisRepoTask>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1700,8 +1740,8 @@ export const listAlertInstances: API.PaginatedOperationMethod<
   CodeScanningAlertInstanceList
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c10, 0) as any as S.Schema<ListAlertInstancesRequest>,
-    output: __S(324, __c10, 4) as any as S.Schema<ListAlertInstancesResponse>,
+    input: __S(352, __c11, 0) as any as S.Schema<ListAlertInstancesRequest>,
+    output: __S(356, __c11, 4) as any as S.Schema<ListAlertInstancesResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1723,8 +1763,8 @@ export const listAlertsForOrg: API.PaginatedOperationMethod<
   CodeScanningOrganizationAlertItems
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(352, __c11, 0) as any as S.Schema<ListAlertsForOrgRequest>,
-    output: __S(355, __c11, 3) as any as S.Schema<ListAlertsForOrgResponse>,
+    input: __S(384, __c12, 0) as any as S.Schema<ListAlertsForOrgRequest>,
+    output: __S(387, __c12, 3) as any as S.Schema<ListAlertsForOrgResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1746,8 +1786,8 @@ export const listAlertsForRepo: API.PaginatedOperationMethod<
   CodeScanningAlertItems
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(384, __c12, 0) as any as S.Schema<ListAlertsForRepoRequest>,
-    output: __S(389, __c12, 5) as any as S.Schema<ListAlertsForRepoResponse>,
+    input: __S(416, __c13, 0) as any as S.Schema<ListAlertsForRepoRequest>,
+    output: __S(421, __c13, 5) as any as S.Schema<ListAlertsForRepoResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1767,8 +1807,8 @@ export const listCodeqlDatabases: API.OperationMethod<
   ListCodeqlDatabasesError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c13, 0) as any as S.Schema<ListCodeqlDatabasesRequest>,
-  output: __S(418, __c13, 2) as any as S.Schema<ListCodeqlDatabasesResponse>,
+  input: __S(448, __c14, 0) as any as S.Schema<ListCodeqlDatabasesRequest>,
+  output: __S(450, __c14, 2) as any as S.Schema<ListCodeqlDatabasesResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1787,8 +1827,8 @@ export const listRecentAnalyses: API.PaginatedOperationMethod<
   CodeScanningAnalysis
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(448, __c14, 0) as any as S.Schema<ListRecentAnalysesRequest>,
-    output: __S(450, __c14, 2) as any as S.Schema<ListRecentAnalysesResponse>,
+    input: __S(544, __c17, 0) as any as S.Schema<ListRecentAnalysesRequest>,
+    output: __S(546, __c17, 2) as any as S.Schema<ListRecentAnalysesResponse>,
     errors: [],
     serviceErrors: GithubServiceErrors,
     protocol: GithubProtocol,
@@ -1808,8 +1848,8 @@ export const updateAiScanEnablement: API.OperationMethod<
   UpdateAiScanEnablementError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c20, 0) as any as S.Schema<UpdateAiScanEnablementRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<CodeScanningAiScanEnablement>,
+  input: __S(576, __c18, 0) as any as S.Schema<UpdateAiScanEnablementRequest>,
+  output: __S(992, __c31, 0) as any as S.Schema<CodeScanningAiScanEnablement>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1826,8 +1866,8 @@ export const updateAiScanEnablementForOrg: API.OperationMethod<
   UpdateAiScanEnablementForOrgError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c21, 0) as any as S.Schema<UpdateAiScanEnablementForOrgRequest>,
-  output: __S(928, __c29, 0) as any as S.Schema<CodeScanningAiScanOrgSettings>,
+  input: __S(608, __c19, 0) as any as S.Schema<UpdateAiScanEnablementForOrgRequest>,
+  output: __S(1056, __c33, 0) as any as S.Schema<CodeScanningAiScanOrgSettings>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1844,8 +1884,8 @@ export const updateAlert: API.OperationMethod<
   UpdateAlertError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<UpdateAlertRequest>,
-  output: __S(1139, __c35, 19) as any as S.Schema<CodeScanningAlert>,
+  input: __S(640, __c20, 0) as any as S.Schema<UpdateAlertRequest>,
+  output: __S(1235, __c38, 19) as any as S.Schema<CodeScanningAlert>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1862,8 +1902,8 @@ export const updateDefaultSetup: API.OperationMethod<
   UpdateDefaultSetupError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c23, 0) as any as S.Schema<UpdateDefaultSetupRequest>,
-  output: __S(737, __c23, 1) as any as S.Schema<UpdateDefaultSetupResponse>,
+  input: __S(672, __c21, 0) as any as S.Schema<UpdateDefaultSetupRequest>,
+  output: __S(673, __c21, 1) as any as S.Schema<UpdateDefaultSetupResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1880,8 +1920,8 @@ export const uploadSarif: API.OperationMethod<
   UploadSarifError,
   GithubOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<UploadSarifRequest>,
-  output: __S(864, __c27, 0) as any as S.Schema<UploadSarifResponse>,
+  input: __S(704, __c22, 0) as any as S.Schema<UploadSarifRequest>,
+  output: __S(64, __c2, 0) as any as S.Schema<UploadSarifResponse>,
   errors: [],
   serviceErrors: GithubServiceErrors,
   protocol: GithubProtocol,
@@ -1921,6 +1961,32 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(S.Number);
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          alert_numbers: __S(32, __c1, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/repos/{owner}/{repo}/code-scanning/agentic-autofixes",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateAgenticAutofixRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "CreateAgenticAutofixResponse" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           owner: S.String.pipe(T.Label()),
@@ -1928,27 +1994,15 @@ function __c1(j: number): any {
           alert_number: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
-            method: "POST",
+            method: "GET",
             uri: "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix",
             code: 200,
           }),
         ),
-      ).annotate({ identifier: "CreateAutofixRequest" });
+      ).annotate({ identifier: "GetAutofixRequest" });
   }
 }
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.String,
-          description: S.NullOr(S.String),
-          started_at: S.String,
-        }),
-      ).annotate({ identifier: "CodeScanningAutofix" });
-  }
-}
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1966,7 +2020,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "GetCodeqlDatabaseRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1974,7 +2028,7 @@ function __c4(j: number): any {
           id: S.Number,
           name: S.String,
           language: S.String,
-          uploader: __S(544, __c17, 0),
+          uploader: __S(800, __c25, 0),
           content_type: S.String,
           size: S.Number,
           created_at: S.String,
@@ -1985,7 +2039,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "CodeScanningCodeqlDatabase" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2004,7 +2058,7 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           state: S.optional(S.String),
-          languages: S.optional(__S(192, __c6, 0)),
+          languages: S.optional(__S(224, __c7, 0)),
           runner_type: S.optional(S.NullOr(S.String)),
           runner_label: S.optional(S.NullOr(S.String)),
           query_suite: S.optional(S.String),
@@ -2015,13 +2069,13 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CodeScanningDefaultSetup" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2042,12 +2096,12 @@ function __c7(j: number): any {
         S.Struct({
           processing_status: S.optional(S.String),
           analyses_url: S.optional(S.NullOr(S.String)),
-          errors: S.optional(S.NullOr(__S(576, __c18, 0))),
+          errors: S.optional(S.NullOr(__S(832, __c26, 0))),
         }),
       ).annotate({ identifier: "CodeScanningSarifsStatus" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2065,7 +2119,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "GetVariantAnalysisRequest" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2086,7 +2140,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repository: __S(608, __c19, 0),
+          repository: __S(864, __c27, 0),
           analysis_status: S.String,
           artifact_size_in_bytes: S.optional(S.Number),
           result_count: S.optional(S.Number),
@@ -2098,7 +2152,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CodeScanningVariantAnalysisRepoTask" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2133,21 +2187,21 @@ function __c10(j: number): any {
           category: S.optional(S.String),
           state: S.optional(S.NullOr(S.String)),
           commit_sha: S.optional(S.String),
-          message: S.optional(__S(321, __c10, 1)),
-          location: S.optional(__S(1024, __c32, 0)),
+          message: S.optional(__S(353, __c11, 1)),
+          location: S.optional(__S(1120, __c35, 0)),
           html_url: S.optional(S.String),
-          classifications: S.optional(__S(1025, __c32, 1)),
+          classifications: S.optional(__S(1121, __c35, 1)),
         }),
       ).annotate({ identifier: "CodeScanningAlertInstanceList" });
     case 3:
-      return S.Array(__S(322, __c10, 2));
+      return S.Array(__S(354, __c11, 2));
     case 4:
-      return S.suspend(() => __S(323, __c10, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(355, __c11, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAlertInstancesResponse",
       });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2177,27 +2231,27 @@ function __c11(j: number): any {
           instances_url: S.String,
           state: S.NullOr(S.String),
           fixed_at: S.optional(S.NullOr(S.String)),
-          dismissed_by: S.NullOr(__S(544, __c17, 0)),
+          dismissed_by: S.NullOr(__S(800, __c25, 0)),
           dismissed_at: S.NullOr(S.String),
           dismissed_reason: S.NullOr(S.String),
           dismissed_comment: S.optional(S.NullOr(S.String)),
-          rule: __S(1056, __c33, 0),
-          tool: __S(1152, __c36, 0),
-          most_recent_instance: __S(1058, __c33, 2),
-          repository: __S(608, __c19, 0),
-          dismissal_approved_by: S.optional(S.NullOr(__S(544, __c17, 0))),
-          assignees: S.optional(__S(1059, __c33, 3)),
+          rule: __S(1152, __c36, 0),
+          tool: __S(1248, __c39, 0),
+          most_recent_instance: __S(1154, __c36, 2),
+          repository: __S(864, __c27, 0),
+          dismissal_approved_by: S.optional(S.NullOr(__S(800, __c25, 0))),
+          assignees: S.optional(__S(1155, __c36, 3)),
         }),
       ).annotate({ identifier: "CodeScanningOrganizationAlertItems" });
     case 2:
-      return S.Array(__S(353, __c11, 1));
+      return S.Array(__S(385, __c12, 1));
     case 3:
-      return S.suspend(() => __S(354, __c11, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(386, __c12, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAlertsForOrgResponse",
       });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2226,7 +2280,7 @@ function __c12(j: number): any {
         S.Struct({
           number: S.Number,
           id: S.Number,
-          repository: __S(608, __c19, 0),
+          repository: __S(864, __c27, 0),
           title: S.String,
           state: S.String,
           merged_at: S.NullOr(S.String),
@@ -2236,7 +2290,7 @@ function __c12(j: number): any {
         }),
       ).annotate({ identifier: "PullRequestsOnAlerts" });
     case 2:
-      return S.Array(__S(385, __c12, 1));
+      return S.Array(__S(417, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2248,28 +2302,28 @@ function __c12(j: number): any {
           instances_url: S.String,
           state: S.NullOr(S.String),
           fixed_at: S.optional(S.NullOr(S.String)),
-          dismissed_by: S.NullOr(__S(544, __c17, 0)),
+          dismissed_by: S.NullOr(__S(800, __c25, 0)),
           dismissed_at: S.NullOr(S.String),
           dismissed_reason: S.NullOr(S.String),
           dismissed_comment: S.optional(S.NullOr(S.String)),
-          rule: __S(1056, __c33, 0),
-          tool: __S(1152, __c36, 0),
-          most_recent_instance: __S(1058, __c33, 2),
-          dismissal_approved_by: S.optional(S.NullOr(__S(544, __c17, 0))),
-          assignees: S.optional(__S(1059, __c33, 3)),
-          linked_pull_requests: S.optional(__S(386, __c12, 2)),
-          linked_issues: S.optional(__S(1090, __c34, 2)),
+          rule: __S(1152, __c36, 0),
+          tool: __S(1248, __c39, 0),
+          most_recent_instance: __S(1154, __c36, 2),
+          dismissal_approved_by: S.optional(S.NullOr(__S(800, __c25, 0))),
+          assignees: S.optional(__S(1155, __c36, 3)),
+          linked_pull_requests: S.optional(__S(418, __c13, 2)),
+          linked_issues: S.optional(__S(1186, __c37, 2)),
         }),
       ).annotate({ identifier: "CodeScanningAlertItems" });
     case 4:
-      return S.Array(__S(387, __c12, 3));
+      return S.Array(__S(419, __c13, 3));
     case 5:
-      return S.suspend(() => __S(388, __c12, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(420, __c13, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAlertsForRepoResponse",
       });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2285,14 +2339,44 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListCodeqlDatabasesRequest" });
     case 1:
-      return S.Array(__S(128, __c4, 0));
+      return S.Array(__S(160, __c5, 0));
     case 2:
-      return S.suspend(() => __S(417, __c13, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(449, __c14, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCodeqlDatabasesResponse",
       });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          alert_number: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateAutofixRequest" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          status: S.String,
+          description: S.NullOr(S.String),
+          started_at: S.String,
+        }),
+      ).annotate({ identifier: "CodeScanningAutofix" });
+  }
+}
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2313,14 +2397,116 @@ function __c14(j: number): any {
         ),
       ).annotate({ identifier: "ListRecentAnalysesRequest" });
     case 1:
-      return S.Array(__S(1216, __c38, 0));
+      return S.Array(__S(1312, __c41, 0));
     case 2:
-      return S.suspend(() => __S(449, __c14, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(545, __c17, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListRecentAnalysesResponse",
       });
   }
 }
-function __c15(j: number): any {
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          pr_scan: S.optional(S.String),
+          repository_scan: S.optional(S.String),
+          scheduled_repository_scan: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/repos/{owner}/{repo}/code-scanning/ai-scan",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAiScanEnablementRequest" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          org: S.String.pipe(T.Label()),
+          pr_scan: S.optional(S.String),
+          repository_scan: S.optional(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/orgs/{org}/code-scanning/ai-scan", code: 200 })),
+      ).annotate({ identifier: "UpdateAiScanEnablementForOrgRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          alert_number: S.Number.pipe(T.Label()),
+          state: S.optional(S.String),
+          dismissed_reason: S.optional(S.NullOr(S.String)),
+          dismissed_comment: S.optional(S.NullOr(S.String)),
+          create_request: S.optional(S.Boolean),
+          assignees: S.optional(__S(832, __c26, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateAlertRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          state: S.optional(S.String),
+          runner_type: S.optional(S.String),
+          runner_label: S.optional(S.NullOr(S.String)),
+          query_suite: S.optional(S.String),
+          threat_model: S.optional(S.String),
+          languages: S.optional(__S(224, __c7, 0)),
+        }).pipe(
+          T.Http({
+            method: "PATCH",
+            uri: "/repos/{owner}/{repo}/code-scanning/default-setup",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "UpdateDefaultSetupRequest" });
+    case 1:
+      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
+        identifier: "UpdateDefaultSetupResponse",
+      });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          owner: S.String.pipe(T.Label()),
+          repo: S.String.pipe(T.Label()),
+          commit_sha: S.String,
+          ref: S.String,
+          sarif: S.String,
+          checkout_uri: S.optional(S.String),
+          started_at: S.optional(S.String),
+          tool_name: S.optional(S.String),
+          validate: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/repos/{owner}/{repo}/code-scanning/sarifs", code: 200 }),
+        ),
+      ).annotate({ identifier: "UploadSarifRequest" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2329,9 +2515,9 @@ function __c15(j: number): any {
           repo: S.String.pipe(T.Label()),
           language: S.String,
           query_pack: S.String,
-          repositories: S.optional(__S(576, __c18, 0)),
-          repository_lists: S.optional(__S(576, __c18, 0)),
-          repository_owners: S.optional(__S(576, __c18, 0)),
+          repositories: S.optional(__S(832, __c26, 0)),
+          repository_lists: S.optional(__S(832, __c26, 0)),
+          repository_owners: S.optional(__S(832, __c26, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2342,7 +2528,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateVariantAnalysisRequest" });
   }
 }
-function __c16(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2358,7 +2544,7 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repository: __S(512, __c16, 0),
+          repository: __S(768, __c24, 0),
           analysis_status: S.String,
           result_count: S.optional(S.Number),
           artifact_size_in_bytes: S.optional(S.Number),
@@ -2366,38 +2552,38 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "CodeScanningVariantAnalysisScannedRepositoriesItem" });
     case 2:
-      return S.Array(__S(513, __c16, 1));
+      return S.Array(__S(769, __c24, 1));
     case 3:
-      return S.Array(__S(512, __c16, 0));
+      return S.Array(__S(768, __c24, 0));
     case 4:
       return S.suspend(() =>
         S.Struct({
           repository_count: S.Number,
-          repositories: __S(515, __c16, 3),
+          repositories: __S(771, __c24, 3),
         }),
       ).annotate({ identifier: "CodeScanningVariantAnalysisSkippedRepoGroup" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           repository_count: S.Number,
-          repository_full_names: __S(576, __c18, 0),
+          repository_full_names: __S(832, __c26, 0),
         }),
       ).annotate({ identifier: "CodeScanningVariantAnalysisSkippedRepositoriesNotFoundRepos" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          access_mismatch_repos: __S(516, __c16, 4),
-          not_found_repos: __S(517, __c16, 5),
-          no_codeql_db_repos: __S(516, __c16, 4),
-          over_limit_repos: __S(516, __c16, 4),
+          access_mismatch_repos: __S(772, __c24, 4),
+          not_found_repos: __S(773, __c24, 5),
+          no_codeql_db_repos: __S(772, __c24, 4),
+          over_limit_repos: __S(772, __c24, 4),
         }),
       ).annotate({ identifier: "CodeScanningVariantAnalysisSkippedRepositories" });
     case 7:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
-          controller_repo: __S(608, __c19, 0),
-          actor: __S(544, __c17, 0),
+          controller_repo: __S(864, __c27, 0),
+          actor: __S(800, __c25, 0),
           query_language: S.String,
           query_pack_url: S.String,
           created_at: S.optional(S.String),
@@ -2406,13 +2592,13 @@ function __c16(j: number): any {
           status: S.String,
           actions_workflow_run_id: S.optional(S.Number),
           failure_reason: S.optional(S.String),
-          scanned_repositories: S.optional(__S(514, __c16, 2)),
-          skipped_repositories: S.optional(__S(518, __c16, 6)),
+          scanned_repositories: S.optional(__S(770, __c24, 2)),
+          skipped_repositories: S.optional(__S(774, __c24, 6)),
         }),
       ).annotate({ identifier: "CodeScanningVariantAnalysis" });
   }
 }
-function __c17(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2443,13 +2629,13 @@ function __c17(j: number): any {
       ).annotate({ identifier: "SimpleUser" });
   }
 }
-function __c18(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c19(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2458,7 +2644,7 @@ function __c19(j: number): any {
           node_id: S.String,
           name: S.String,
           full_name: S.String,
-          owner: __S(544, __c17, 0),
+          owner: __S(800, __c25, 0),
           private: S.Boolean,
           html_url: S.String,
           description: S.NullOr(S.String),
@@ -2504,108 +2690,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "SimpleRepository" });
   }
 }
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          pr_scan: S.optional(S.String),
-          repository_scan: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/repos/{owner}/{repo}/code-scanning/ai-scan",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateAiScanEnablementRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          org: S.String.pipe(T.Label()),
-          pr_scan: S.optional(S.String),
-          repository_scan: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/orgs/{org}/code-scanning/ai-scan", code: 200 })),
-      ).annotate({ identifier: "UpdateAiScanEnablementForOrgRequest" });
-  }
-}
-function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          alert_number: S.Number.pipe(T.Label()),
-          state: S.optional(S.String),
-          dismissed_reason: S.optional(S.NullOr(S.String)),
-          dismissed_comment: S.optional(S.NullOr(S.String)),
-          create_request: S.optional(S.Boolean),
-          assignees: S.optional(__S(576, __c18, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateAlertRequest" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          state: S.optional(S.String),
-          runner_type: S.optional(S.String),
-          runner_label: S.optional(S.NullOr(S.String)),
-          query_suite: S.optional(S.String),
-          threat_model: S.optional(S.String),
-          languages: S.optional(__S(192, __c6, 0)),
-        }).pipe(
-          T.Http({
-            method: "PATCH",
-            uri: "/repos/{owner}/{repo}/code-scanning/default-setup",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "UpdateDefaultSetupRequest" });
-    case 1:
-      return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
-        identifier: "UpdateDefaultSetupResponse",
-      });
-  }
-}
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          commit_sha: S.String,
-          ref: S.String,
-          sarif: S.String,
-          checkout_uri: S.optional(S.String),
-          started_at: S.optional(S.String),
-          tool_name: S.optional(S.String),
-          validate: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({ method: "POST", uri: "/repos/{owner}/{repo}/code-scanning/sarifs", code: 200 }),
-        ),
-      ).annotate({ identifier: "UploadSarifRequest" });
-  }
-}
-function __c25(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2631,7 +2716,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "CodeScanningAnalysisDeletion" });
   }
 }
-function __c26(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2649,13 +2734,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteCodeqlDatabaseRequest" });
   }
 }
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteCodeqlDatabaseResponse" });
-  }
-}
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2668,18 +2747,19 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetAiScanEnablementRequest" });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pr_scan: S.String,
           repository_scan: S.optional(S.String),
+          scheduled_repository_scan: S.optional(S.String),
         }),
       ).annotate({ identifier: "CodeScanningAiScanEnablement" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2689,7 +2769,18 @@ function __c30(j: number): any {
       ).annotate({ identifier: "GetAiScanEnablementForOrgRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pr_scan: S.String,
+          repository_scan: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CodeScanningAiScanOrgSettings" });
+  }
+}
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2707,7 +2798,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "GetAlertRequest" });
   }
 }
-function __c32(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2723,7 +2814,7 @@ function __c32(j: number): any {
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
   }
 }
-function __c33(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2734,7 +2825,7 @@ function __c33(j: number): any {
           security_severity_level: S.optional(S.NullOr(S.String)),
           description: S.optional(S.String),
           full_description: S.optional(S.String),
-          tags: S.optional(S.NullOr(__S(576, __c18, 0))),
+          tags: S.optional(S.NullOr(__S(832, __c26, 0))),
           help: S.optional(S.NullOr(S.String)),
           help_uri: S.optional(S.NullOr(S.String)),
         }),
@@ -2755,17 +2846,17 @@ function __c33(j: number): any {
           category: S.optional(S.String),
           state: S.optional(S.NullOr(S.String)),
           commit_sha: S.optional(S.String),
-          message: S.optional(__S(1057, __c33, 1)),
-          location: S.optional(__S(1024, __c32, 0)),
+          message: S.optional(__S(1153, __c36, 1)),
+          location: S.optional(__S(1120, __c35, 0)),
           html_url: S.optional(S.String),
-          classifications: S.optional(__S(1025, __c32, 1)),
+          classifications: S.optional(__S(1121, __c35, 1)),
         }),
       ).annotate({ identifier: "CodeScanningAlertInstance" });
     case 3:
-      return S.Array(__S(544, __c17, 0));
+      return S.Array(__S(800, __c25, 0));
   }
 }
-function __c34(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2788,15 +2879,15 @@ function __c34(j: number): any {
           state: S.String,
           url: S.String,
           html_url: S.String,
-          repository: __S(608, __c19, 0),
-          issue_type: S.NullOr(__S(1088, __c34, 0)),
+          repository: __S(864, __c27, 0),
+          issue_type: S.NullOr(__S(1184, __c37, 0)),
         }),
       ).annotate({ identifier: "CodeScanningAlertLinkedIssue" });
     case 2:
-      return S.Array(__S(1089, __c34, 1));
+      return S.Array(__S(1185, __c37, 1));
   }
 }
-function __c35(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2808,11 +2899,11 @@ function __c35(j: number): any {
           description: S.String,
           color: S.String,
           default: S.Boolean,
-          archived_by: S.NullOr(__S(544, __c17, 0)),
+          archived_by: S.NullOr(__S(800, __c25, 0)),
         }),
       ).annotate({ identifier: "PullRequestSimpleLabelsItem" });
     case 1:
-      return S.Array(__S(1120, __c35, 0));
+      return S.Array(__S(1216, __c38, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2825,7 +2916,7 @@ function __c35(j: number): any {
           state: S.String,
           title: S.String,
           description: S.NullOr(S.String),
-          creator: S.NullOr(__S(544, __c17, 0)),
+          creator: S.NullOr(__S(800, __c25, 0)),
           open_issues: S.Number,
           closed_issues: S.Number,
           created_at: S.String,
@@ -2876,7 +2967,7 @@ function __c35(j: number): any {
           privacy: S.optional(S.String),
           notification_setting: S.optional(S.String),
           permission: S.String,
-          permissions: S.optional(__S(1123, __c35, 3)),
+          permissions: S.optional(__S(1219, __c38, 3)),
           url: S.String,
           html_url: S.String,
           members_url: S.String,
@@ -2885,11 +2976,11 @@ function __c35(j: number): any {
           access_source: S.optional(S.String),
           organization_id: S.optional(S.Number),
           enterprise_id: S.optional(S.Number),
-          parent: S.NullOr(__S(1124, __c35, 4)),
+          parent: S.NullOr(__S(1220, __c38, 4)),
         }),
       ).annotate({ identifier: "Team" });
     case 6:
-      return S.Array(__S(1125, __c35, 5));
+      return S.Array(__S(1221, __c38, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -2925,10 +3016,10 @@ function __c35(j: number): any {
           node_id: S.String,
           name: S.String,
           full_name: S.String,
-          license: S.NullOr(__S(1127, __c35, 7)),
+          license: S.NullOr(__S(1223, __c38, 7)),
           forks: S.Number,
-          permissions: S.optional(__S(1128, __c35, 8)),
-          owner: __S(544, __c17, 0),
+          permissions: S.optional(__S(1224, __c38, 8)),
+          owner: __S(800, __c25, 0),
           private: S.Boolean,
           html_url: S.String,
           description: S.NullOr(S.String),
@@ -2984,7 +3075,7 @@ function __c35(j: number): any {
           default_branch: S.String,
           open_issues_count: S.Number,
           is_template: S.optional(S.Boolean),
-          topics: S.optional(__S(576, __c18, 0)),
+          topics: S.optional(__S(832, __c26, 0)),
           has_issues: S.Boolean,
           has_projects: S.Boolean,
           has_wiki: S.Boolean,
@@ -3018,7 +3109,7 @@ function __c35(j: number): any {
           master_branch: S.optional(S.String),
           starred_at: S.optional(S.String),
           anonymous_access_enabled: S.optional(S.Boolean),
-          code_search_index_status: S.optional(__S(1129, __c35, 9)),
+          code_search_index_status: S.optional(__S(1225, __c38, 9)),
         }),
       ).annotate({ identifier: "Repository" });
     case 11:
@@ -3026,9 +3117,9 @@ function __c35(j: number): any {
         S.Struct({
           label: S.String,
           ref: S.String,
-          repo: __S(1130, __c35, 10),
+          repo: __S(1226, __c38, 10),
           sha: S.String,
-          user: S.NullOr(__S(544, __c17, 0)),
+          user: S.NullOr(__S(800, __c25, 0)),
         }),
       ).annotate({ identifier: "PullRequestSimpleHead" });
     case 12:
@@ -3040,20 +3131,20 @@ function __c35(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          comments: __S(1132, __c35, 12),
-          commits: __S(1132, __c35, 12),
-          statuses: __S(1132, __c35, 12),
-          html: __S(1132, __c35, 12),
-          issue: __S(1132, __c35, 12),
-          review_comments: __S(1132, __c35, 12),
-          review_comment: __S(1132, __c35, 12),
-          self: __S(1132, __c35, 12),
+          comments: __S(1228, __c38, 12),
+          commits: __S(1228, __c38, 12),
+          statuses: __S(1228, __c38, 12),
+          html: __S(1228, __c38, 12),
+          issue: __S(1228, __c38, 12),
+          review_comments: __S(1228, __c38, 12),
+          review_comment: __S(1228, __c38, 12),
+          self: __S(1228, __c38, 12),
         }),
       ).annotate({ identifier: "PullRequestSimpleLinks" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          enabled_by: __S(544, __c17, 0),
+          enabled_by: __S(800, __c25, 0),
           merge_method: S.String,
           commit_title: S.String,
           commit_message: S.String,
@@ -3069,7 +3160,7 @@ function __c35(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          base: __S(1135, __c35, 15),
+          base: __S(1231, __c38, 15),
           size: S.optional(S.Number),
           position: S.optional(S.Number),
           id: S.optional(S.Number),
@@ -3095,31 +3186,31 @@ function __c35(j: number): any {
           state: S.String,
           locked: S.Boolean,
           title: S.String,
-          user: S.NullOr(__S(544, __c17, 0)),
+          user: S.NullOr(__S(800, __c25, 0)),
           body: S.NullOr(S.String),
-          labels: __S(1121, __c35, 1),
-          milestone: S.NullOr(__S(1122, __c35, 2)),
+          labels: __S(1217, __c38, 1),
+          milestone: S.NullOr(__S(1218, __c38, 2)),
           active_lock_reason: S.optional(S.NullOr(S.String)),
           created_at: S.String,
           updated_at: S.String,
           closed_at: S.NullOr(S.String),
           merged_at: S.NullOr(S.String),
           merge_commit_sha: S.NullOr(S.String),
-          assignee: S.NullOr(__S(544, __c17, 0)),
-          assignees: S.optional(__S(1059, __c33, 3)),
-          requested_reviewers: S.optional(__S(1059, __c33, 3)),
-          requested_teams: S.optional(__S(1126, __c35, 6)),
-          head: __S(1131, __c35, 11),
-          base: __S(1131, __c35, 11),
-          _links: __S(1133, __c35, 13),
+          assignee: S.NullOr(__S(800, __c25, 0)),
+          assignees: S.optional(__S(1155, __c36, 3)),
+          requested_reviewers: S.optional(__S(1155, __c36, 3)),
+          requested_teams: S.optional(__S(1222, __c38, 6)),
+          head: __S(1227, __c38, 11),
+          base: __S(1227, __c38, 11),
+          _links: __S(1229, __c38, 13),
           author_association: S.String,
-          auto_merge: S.NullOr(__S(1134, __c35, 14)),
-          stack: S.optional(S.NullOr(__S(1136, __c35, 16))),
+          auto_merge: S.NullOr(__S(1230, __c38, 14)),
+          stack: S.optional(S.NullOr(__S(1232, __c38, 16))),
           draft: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "PullRequestSimple" });
     case 18:
-      return S.Array(__S(1137, __c35, 17));
+      return S.Array(__S(1233, __c38, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -3131,22 +3222,22 @@ function __c35(j: number): any {
           instances_url: S.String,
           state: S.NullOr(S.String),
           fixed_at: S.optional(S.NullOr(S.String)),
-          dismissed_by: S.NullOr(__S(544, __c17, 0)),
+          dismissed_by: S.NullOr(__S(800, __c25, 0)),
           dismissed_at: S.NullOr(S.String),
           dismissed_reason: S.NullOr(S.String),
           dismissed_comment: S.optional(S.NullOr(S.String)),
-          rule: __S(1056, __c33, 0),
-          tool: __S(1152, __c36, 0),
-          most_recent_instance: __S(1058, __c33, 2),
-          dismissal_approved_by: S.optional(S.NullOr(__S(544, __c17, 0))),
-          assignees: S.optional(__S(1059, __c33, 3)),
-          linked_pull_requests: S.optional(__S(1138, __c35, 18)),
-          linked_issues: S.optional(__S(1090, __c34, 2)),
+          rule: __S(1152, __c36, 0),
+          tool: __S(1248, __c39, 0),
+          most_recent_instance: __S(1154, __c36, 2),
+          dismissal_approved_by: S.optional(S.NullOr(__S(800, __c25, 0))),
+          assignees: S.optional(__S(1155, __c36, 3)),
+          linked_pull_requests: S.optional(__S(1234, __c38, 18)),
+          linked_issues: S.optional(__S(1186, __c37, 2)),
         }),
       ).annotate({ identifier: "CodeScanningAlert" });
   }
 }
-function __c36(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3158,7 +3249,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "CodeScanningAnalysisTool" });
   }
 }
-function __c37(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3176,7 +3267,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetAnalysisRequest" });
   }
 }
-function __c38(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3193,29 +3284,11 @@ function __c38(j: number): any {
           id: S.Number,
           url: S.String,
           sarif_id: S.String,
-          tool: __S(1152, __c36, 0),
+          tool: __S(1248, __c39, 0),
           deletable: S.Boolean,
           warning: S.String,
         }),
       ).annotate({ identifier: "CodeScanningAnalysis" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          owner: S.String.pipe(T.Label()),
-          repo: S.String.pipe(T.Label()),
-          alert_number: S.Number.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetAutofixRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

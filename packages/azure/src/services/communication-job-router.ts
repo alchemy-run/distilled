@@ -43,7 +43,13 @@ export class RouterEntityNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/communicationError/code": "NotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AcceptJobRouterOperationJobOfferRequest {
   /** Uri of your Communication resource */
@@ -190,7 +196,7 @@ export interface OAuth2WebhookClientCredential {
   /** ClientId for Contoso Authorization server. */
   clientId?: string | undefined;
   /** Client secret for Contoso Authorization server. */
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
 }
 /** A rule providing a binding to an external web server. */
 export interface WebhookRouterRule {

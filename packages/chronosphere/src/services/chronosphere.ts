@@ -44,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ApiError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -60,7 +63,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ApiError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -76,7 +82,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ApiError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Optional labels marking the bucket. */
@@ -753,7 +762,7 @@ export interface LogScaleActionEmailAction {
 }
 export interface LogScaleActionHumioRepoAction {
   /** Ingest token for the repository that the action should ingest into. */
-  ingest_token?: string | Redacted.Redacted<string> | undefined;
+  ingest_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LogScaleActionOpsGenieAction {
   /** OpsGenie webhook URL to send the request to. */
@@ -787,7 +796,7 @@ export type LogScaleActionSlackPostMessageActionChannelsList = Array<string>;
 export type LogScaleActionSlackPostMessageActionFieldsMap = { [key: string]: string | undefined };
 export interface LogScaleActionSlackPostMessageAction {
   /** API token to authenticate with Slack. */
-  api_token?: string | Redacted.Redacted<string> | undefined;
+  api_token?: Redacted.Redacted<string> | undefined;
   /** List of Slack channels to message. */
   channels?: LogScaleActionSlackPostMessageActionChannelsList | undefined;
   /** Fields to include within the Slack message. Can be templated with values from the query result. */
@@ -1321,7 +1330,7 @@ export interface Configv1CreateNotificationPolicyResponse {
 }
 export interface HTTPConfigBasicAuth {
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface HTTPConfigTLSConfig {
   /** Disables validation of the server certificate. */
@@ -1330,7 +1339,7 @@ export interface HTTPConfigTLSConfig {
 export interface NotifierHTTPConfig {
   basic_auth?: HTTPConfigBasicAuth | undefined;
   /** Bearer token authentication. Cannot be set if basic_auth is set. */
-  bearer_token?: string | Redacted.Redacted<string> | undefined;
+  bearer_token?: Redacted.Redacted<string> | undefined;
   /** Optional proxy URL. DEPRECATED: Custom proxies are unsupported. */
   proxy_url?: string | undefined;
   tls_config?: HTTPConfigTLSConfig | undefined;
@@ -1458,7 +1467,7 @@ export type NotifierOpsGenieConfigRespondersList = Array<OpsGenieConfigResponder
 export interface NotifierOpsGenieConfig {
   http_config?: NotifierHTTPConfig | undefined;
   /** Required OpsGenie API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Required OpsGenie API URL to send requests to, e.g. "https://api.opsgenie.com/". */
   api_url?: string | undefined;
   /** Alert text. */
@@ -1482,7 +1491,7 @@ export type NotifierVictorOpsConfigCustomFieldsMap = { [key: string]: string | u
 export interface NotifierVictorOpsConfig {
   http_config?: NotifierHTTPConfig | undefined;
   /** Required VictorOps API key. */
-  api_key?: string | Redacted.Redacted<string> | undefined;
+  api_key?: Redacted.Redacted<string> | undefined;
   /** Required VictorOps API URL. */
   api_url?: string | undefined;
   /** Required VictorOps routing key. */
@@ -1850,7 +1859,7 @@ export interface Configv1ServiceAccount {
   /** Timestamp of when the ServiceAccount was last updated. Cannot be set by clients. */
   updated_at?: string | undefined;
   /** token is the generated API token of the service account. Cannot be set by clients. token is only set once by the server in the CreateServiceAccount response. ReadServiceAccount will always return an empty token. Therefore, when creating a service account, clients are responsible for securely storing the response token on their end, as they will not be able to read it again. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** email is the generated email address of the service account. Cannot be set by clients. */
   email?: string | undefined;
   /** If set, grants the service account access to all Cortex XCOR APIs (including resource configuration and metric data) within the access controls defined by the service account's team membership. Exactly one of unrestricted or metrics_restriction must be set. */

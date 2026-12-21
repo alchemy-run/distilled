@@ -1639,7 +1639,7 @@ export interface NetworkProperties {
   /** The username of an Active Directory account (user or service account) that has permissions to create computer objects in Active Directory. Required format: admin@contoso.com. */
   domainUsername?: string | undefined;
   /** The password for the account used to join domain */
-  domainPassword?: string | Redacted.Redacted<string> | undefined;
+  domainPassword?: Redacted.Redacted<string> | undefined;
   /** Provisioning state of the resource. */
   provisioningState?: NetworkPropertiesProvisioningState | undefined;
   /** Health check status values */
@@ -3673,7 +3673,7 @@ export interface NetworkPropertiesInput {
   /** The username of an Active Directory account (user or service account) that has permissions to create computer objects in Active Directory. Required format: admin@contoso.com. */
   domainUsername?: string | undefined;
   /** The password for the account used to join domain */
-  domainPassword?: string | Redacted.Redacted<string> | undefined;
+  domainPassword?: Redacted.Redacted<string> | undefined;
   /** Health check status values */
   healthCheckStatus?: NetworkPropertiesInputHealthCheckStatus | (string & {}) | undefined;
   /** The name for resource group where NICs will be placed. */
@@ -4310,7 +4310,7 @@ export interface NetworkConnectionUpdateProperties {
   /** The username of an Active Directory account (user or service account) that has permissions to create computer objects in Active Directory. Required format: admin@contoso.com. */
   domainUsername?: string | undefined;
   /** The password for the account used to join domain */
-  domainPassword?: string | Redacted.Redacted<string> | undefined;
+  domainPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface UpdateNetworkConnectionRequest {
   /** The ID of the target subscription. */

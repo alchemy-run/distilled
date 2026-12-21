@@ -1,6 +1,3 @@
-import { toBase64Url } from "@distilled.cloud/core/base64";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 /**
  * Toolbox calls the REST protocol can't make -- hand-written.
  *
@@ -22,6 +19,10 @@ import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
  * (`Socket.layerWebSocketConstructorGlobal` on any runtime with a global
  * `WebSocket`).
  */
+
+import { toBase64Url } from "@distilled.cloud/core/base64";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import type * as Cause from "effect/Cause";
@@ -412,11 +413,13 @@ export const followSessionCommandLogs = (request: {
   readonly sessionId: string;
   readonly commandId: string;
 }): Stream.Stream<LogOutput, ToolboxSocketOpenError | InvalidInput, ToolboxSocketContext> => {
-  const sessionId = encodeLabel("sessionId", request.sessionId);
-  if (sessionId instanceof InvalidInput) return Stream.fail(sessionId);
-  const commandId = encodeLabel("commandId", request.commandId);
-  if (commandId instanceof InvalidInput) return Stream.fail(commandId);
-  return followLogs(`/process/session/${sessionId}/command/${commandId}/logs`);
+  return Stream.unwrap(
+    Effect.gen(function* () {
+      const sessionId = yield* encodeLabel("sessionId", request.sessionId);
+      const commandId = yield* encodeLabel("commandId", request.commandId);
+      return followLogs(`/process/session/${sessionId}/command/${commandId}/logs`);
+    }),
+  );
 };
 
 /**
@@ -604,10 +607,9 @@ export const createPty = (
 export const connectPty = (request: {
   readonly sessionId: string;
 }): Effect.Effect<PtyConnection, PtyError | InvalidInput, ToolboxSocketContext | Scope.Scope> => {
-  const sessionId = encodeLabel("sessionId", request.sessionId);
-  return sessionId instanceof InvalidInput
-    ? Effect.fail(sessionId)
-    : attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {});
+  return Effect.flatMap(encodeLabel("sessionId", request.sessionId), (sessionId) =>
+    attachPty(request.sessionId, `/process/pty/${sessionId}/connect`, {}),
+  );
 };
 
 // ---------------------------------------------------------------------------

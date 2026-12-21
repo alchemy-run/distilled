@@ -263,7 +263,7 @@ export interface TelephonyConferenceRoom {
   /** The conference sounds language */
   language?: TelephonyConferenceLanguageEnum | undefined;
   /** The conference pin number */
-  pin?: string | Redacted.Redacted<string> | undefined;
+  pin?: Redacted.Redacted<string> | undefined;
   /** Whether conference is recorded */
   recordStatus?: boolean | undefined;
   /** The email address to send conference report to */
@@ -871,7 +871,7 @@ export interface CreateTelephonyFaxSettingsChangePasswordRequest {
   billingAccount: string;
   serviceName: string;
   /** The password, if not specified, a random password will be generated */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type CreateTelephonyFaxSettingsChangePasswordResponse = string;
 export interface CreateTelephonyHistoryRepaymentConsumptionRequest {
@@ -1008,7 +1008,7 @@ export interface CreateTelephonyLineChangePasswordRequest {
   billingAccount: string;
   serviceName: string;
   /** The password */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateTelephonyLineChangePasswordResponse {}
 export interface CreateTelephonyLineClick2CallRequest {
@@ -1028,7 +1028,7 @@ export interface CreateTelephonyLineClick2CallUserRequest {
   /** Name of the contact */
   login: string;
   /** The user password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export type CreateTelephonyLineClick2CallUserResponse = number;
 export interface CreateTelephonyLineClick2CallUserChangePasswordRequest {
@@ -1038,7 +1038,7 @@ export interface CreateTelephonyLineClick2CallUserChangePasswordRequest {
   /** Id of the object */
   id: number;
   /** The password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateTelephonyLineClick2CallUserChangePasswordResponse {}
 export interface CreateTelephonyLineClick2CallUserClick2CallRequest {
@@ -1155,7 +1155,7 @@ export interface CreateTelephonyLineSoftphoneTokenRequest {
 /** Softphone provisioning token */
 export interface TelephonySoftphoneToken {
   /** Provisioning token used to register device */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Tones type */
 export type TelephonyTonesTypeEnum = "callWaiting" | "endCall" | "onHold" | "ringback";
@@ -2017,7 +2017,7 @@ export interface CreateTelephonyVoicemailSettingsChangePasswordRequest {
   billingAccount: string;
   serviceName: string;
   /** The password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateTelephonyVoicemailSettingsChangePasswordResponse {}
 /** All existing type of routing for a voicemail */
@@ -2956,7 +2956,7 @@ export interface TelephonyConferenceProperties {
   /** The conference sounds language */
   language?: TelephonyConferenceLanguageEnum | undefined;
   /** The conference pin number */
-  pin?: string | Redacted.Redacted<string> | undefined;
+  pin?: Redacted.Redacted<string> | undefined;
   /** Whether conference is recorded */
   recordStatus?: boolean | undefined;
   /** The email address to send conference report to */
@@ -3095,7 +3095,7 @@ export interface GetTelephonyEasyHuntingHuntingAgentEventTokenRequest {
 }
 /** Token associated to the service for live event */
 export interface TelephonyEventToken {
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface GetTelephonyEasyHuntingHuntingAgentLiveStatusRequest {
   /** The name of your billingAccount */
@@ -3732,7 +3732,7 @@ export interface TelephonyLineOptions {
   /** Disallow outgoing calls */
   lockOutCall?: boolean | undefined;
   /** Disallow outgoing calls password */
-  lockOutCallPassword?: string | Redacted.Redacted<string> | null | undefined;
+  lockOutCallPassword?: Redacted.Redacted<string> | null | undefined;
   /** The outbound proxy to configure in your SIP client. */
   proxy?: string | undefined;
   /** Enable or disable record of outgoing calls */
@@ -3816,7 +3816,7 @@ export interface TelephonyPhone {
   /** Phone protocol */
   protocol?: TelephonyProtocolEnum | undefined;
   /** The phone user password */
-  userPassword?: string | Redacted.Redacted<string> | null | undefined;
+  userPassword?: Redacted.Redacted<string> | null | undefined;
 }
 export interface GetTelephonyLinePhoneAdminCredentialsRequest {
   /** The name of your billingAccount */
@@ -3828,7 +3828,7 @@ export interface TelephonyPhoneCredentials {
   /** Username to access the web interface of the phone */
   login?: string | null | undefined;
   /** Password to access the web interface of the phone */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface GetTelephonyLinePhoneFunctionKeyRequest {
   /** The name of your billingAccount */
@@ -7000,7 +7000,7 @@ export interface PutTelephonyConferenceRoomRequest {
   /** The conference sounds language */
   language?: TelephonyConferenceLanguageEnum | (string & {}) | undefined;
   /** The conference pin number */
-  pin?: string | Redacted.Redacted<string> | undefined;
+  pin?: Redacted.Redacted<string> | undefined;
   /** Whether conference is recorded */
   recordStatus?: boolean | undefined;
   /** The email address to send conference report to */
@@ -7026,7 +7026,7 @@ export interface PutTelephonyConferenceSettingsRequest {
   /** The conference sounds language */
   language?: TelephonyConferenceLanguageEnum | (string & {}) | undefined;
   /** The conference pin number */
-  pin?: string | Redacted.Redacted<string> | undefined;
+  pin?: Redacted.Redacted<string> | undefined;
   /** Whether conference is recorded */
   recordStatus?: boolean | undefined;
   /** The email address to send conference report to */
@@ -7360,7 +7360,7 @@ export interface PutTelephonyLineOptionsRequest {
   /** Disallow outgoing calls */
   lockOutCall?: boolean | undefined;
   /** Disallow outgoing calls password */
-  lockOutCallPassword?: string | Redacted.Redacted<string> | null | undefined;
+  lockOutCallPassword?: Redacted.Redacted<string> | null | undefined;
   /** Enable or disable record of outgoing calls */
   recordOutgoingCallsBeta?: boolean | undefined;
   /** Sound ID of on-call-waiting tone */
@@ -26041,7 +26041,7 @@ function __c338(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(2721, __c340, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(2721, __c340, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/telephony", code: 200 })),
       ).annotate({ identifier: "ListTelephonyRequest" });
   }
@@ -26113,7 +26113,7 @@ function __c344(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(2721, __c340, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(2721, __c340, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/telephony/aliases", code: 200 })),
       ).annotate({ identifier: "ListTelephonyAliasesRequest" });
   }
@@ -27401,7 +27401,7 @@ function __c417(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(2721, __c340, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(2721, __c340, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/telephony/lines", code: 200 })),
       ).annotate({ identifier: "ListTelephonyLinesRequest" });
   }
@@ -28580,7 +28580,7 @@ function __c481(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(2721, __c340, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(2721, __c340, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/telephony/spare", code: 200 })),
       ).annotate({ identifier: "ListTelephonySpareRequest" });
   }
@@ -28754,7 +28754,7 @@ function __c492(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(2721, __c340, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(2721, __c340, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/telephony/trunks", code: 200 })),
       ).annotate({ identifier: "ListTelephonyTrunksRequest" });
   }

@@ -184,10 +184,10 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export type SourceNetworkID = string;
-export type CfnStackName = string | redacted.Redacted<string>;
+export type CfnStackName = redacted.Redacted<string>;
 export interface AssociateSourceNetworkStackRequest {
   sourceNetworkID: string;
-  cfnStackName: string | redacted.Redacted<string>;
+  cfnStackName: redacted.Redacted<string>;
 }
 export type JobID = string;
 export type ARN = string;
@@ -888,7 +888,7 @@ export interface DescribeSourceNetworksRequest {
   nextToken?: string | undefined;
 }
 export type ReplicationStatus = string;
-export type SensitiveBoundedString = string | redacted.Redacted<string>;
+export type SensitiveBoundedString = redacted.Redacted<string>;
 export type RecoveryResult = string;
 export interface RecoveryLifeCycle {
   apiCallDateTime?: Date | undefined;
@@ -901,8 +901,8 @@ export interface SourceNetwork {
   arn?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
   replicationStatus?: string | undefined;
-  replicationStatusDetails?: string | redacted.Redacted<string> | undefined;
-  cfnStackName?: string | redacted.Redacted<string> | undefined;
+  replicationStatusDetails?: redacted.Redacted<string> | undefined;
+  cfnStackName?: redacted.Redacted<string> | undefined;
   sourceRegion?: string | undefined;
   sourceAccountID?: string | undefined;
   lastRecovery?: RecoveryLifeCycle | undefined;
@@ -1269,7 +1269,7 @@ export interface StartReplicationResponse {
 }
 export interface StartSourceNetworkRecoveryRequestNetworkEntry {
   sourceNetworkID: string;
-  cfnStackName?: string | redacted.Redacted<string> | undefined;
+  cfnStackName?: redacted.Redacted<string> | undefined;
 }
 export type StartSourceNetworkRecoveryRequestNetworkEntries =
   StartSourceNetworkRecoveryRequestNetworkEntry[];

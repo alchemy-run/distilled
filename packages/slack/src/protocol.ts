@@ -1,3 +1,34 @@
+/**
+ * SlackProtocol -- hand-written.
+ *
+ * Speaks the Slack Web API convention. The generic request/response machinery
+ * (trait-driven request building, recursive wire-name mapping, typed-error
+ * matcher evaluation) lives in `@distilled.cloud/core/protocol-http`; this
+ * module supplies what is Slack's own:
+ *
+ *   request:  credentials -> `Authorization: Bearer <token>`, and
+ *             array-valued query args joined with commas
+ *             (`channel_ids=C1,C2` -- Slack reads comma-separated lists, not
+ *             repeated params). The OAuth exchange methods authenticate with
+ *             `client_id`/`client_secret` args instead, so they go through
+ *             {@link SlackPublicProtocol}, which sends no credentials.
+ *
+ *   response: `{ "ok": true, ...payload }` -- the payload shares the envelope's
+ *             level, so a successful body maps onto the output schema
+ *             directly (`ok` is a modeled member).
+ *             `{ "ok": false, "error": "<slug>" }` -- usually WITH HTTP 200 --
+ *             becomes a typed error: per-op matcher classes first, then the
+ *             infrastructure slugs (auth -> Unauthorized, throttling ->
+ *             SlackRateLimited, server hiccups -> retryable 5xx classes),
+ *             then {@link SlackError} carrying the slug. Those classes
+ *             and core's status classes are the service's errors
+ *             (`SlackServiceErrors`): the protocol builds one only from the
+ *             classes the operation lists.
+ *             A successful NON-JSON body is returned as raw bytes -- the one
+ *             method that answers this way (`admin.analytics.getFile`) sends
+ *             a gzipped NDJSON file.
+ */
+
 import {
   GatewayTimeout,
   InternalServerError,
@@ -28,40 +59,12 @@ import {
 } from "@distilled.cloud/core/protocol-rest";
 import { parseRetryAfterForStatus, parseServerRetryHint } from "@distilled.cloud/core/retry-after";
 import { httpSymbol, querySymbol, type HttpTrait } from "@distilled.cloud/core/trait";
-/**
- * SlackProtocol -- hand-written.
- *
- * Speaks the Slack Web API convention. The generic request/response machinery
- * (trait-driven request building, recursive wire-name mapping, typed-error
- * matcher evaluation) lives in `@distilled.cloud/core/protocol-http`; this
- * module supplies what is Slack's own:
- *
- *   request:  credentials -> `Authorization: Bearer <token>` (omitted for an
- *             empty token -- the OAuth exchange methods authenticate with
- *             `client_id`/`client_secret` args instead), and array-valued
- *             query args joined with commas (`channel_ids=C1,C2` -- Slack
- *             reads comma-separated lists, not repeated params)
- *
- *   response: `{ "ok": true, ...payload }` -- the payload shares the envelope's
- *             level, so a successful body maps onto the output schema
- *             directly (`ok` is a modeled member).
- *             `{ "ok": false, "error": "<slug>" }` -- usually WITH HTTP 200 --
- *             becomes a typed error: per-op matcher classes first, then the
- *             infrastructure slugs (auth -> Unauthorized, throttling ->
- *             SlackRateLimited, server hiccups -> retryable 5xx classes),
- *             then {@link SlackError} carrying the slug. Those classes
- *             and core's status classes are the service's errors
- *             (`SlackServiceErrors`): the protocol builds one only from the
- *             classes the operation lists.
- *             A successful NON-JSON body is returned as raw bytes -- the one
- *             method that answers this way (`admin.analytics.getFile`) sends
- *             a gzipped NDJSON file.
- */
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
-import { Credentials } from "./credentials.ts";
+import { Credentials, DEFAULT_API_BASE_URL } from "./credentials.ts";
 import {
   SlackError,
   SlackHttpError,
@@ -77,10 +80,15 @@ import {
  * `API.OperationMethod<I, O, SlackOpError, SlackOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
-export type SlackOpError = SlackServiceError | ErrorOf<typeof SlackProtocol>;
+export type SlackOpError =
+  | SlackServiceError
+  | ErrorOf<typeof SlackProtocol | typeof SlackPublicProtocol>;
 
-/** Context (requirements) shared by every generated Slack operation. */
+/** Context (requirements) of every authenticated Slack operation. */
 export type SlackOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the OAuth exchange methods, which send no credentials. */
+export type SlackPublicOpContext = HttpClient.HttpClient;
 
 /**
  * An instance of `cls`, a class of the service's errors, built from the
@@ -171,22 +179,39 @@ const serializeForWire = (input: unknown, inputAst: AST.AST): unknown => {
   return out ?? input;
 };
 
+const request = (
+  { input, inputAst }: EncodeArgs,
+  baseUrl: string,
+  headers: Record<string, string>,
+) =>
+  buildRequest({
+    input: serializeForWire(unwrapRedactedDeep(input), inputAst),
+    inputAst,
+    baseUrl,
+    headers,
+  });
+
 // The protocol is one module-level value shared by every operation, so it
 // must not capture credentials -- `encode` resolves Credentials from the
 // calling fiber's context on every request instead.
-const encode = ({ input, inputAst }: EncodeArgs) =>
+const encode = (args: EncodeArgs) =>
   Effect.gen(function* () {
     const resolveCredentials = yield* Credentials;
     const creds = yield* resolveCredentials;
-    const token = Redacted.value(creds.token);
-    return yield* buildRequest({
-      input: serializeForWire(unwrapRedactedDeep(input), inputAst),
-      inputAst,
-      baseUrl: creds.apiBaseUrl,
-      // An empty token means a credential-less call (the OAuth exchange
-      // methods) -- no Authorization header at all.
-      headers: token === "" ? {} : { authorization: `Bearer ${token}` },
+    return yield* request(args, creds.apiBaseUrl, {
+      authorization: `Bearer ${Redacted.value(creds.token)}`,
     });
+  });
+
+/**
+ * A call that sends no credentials goes to the credentials' `apiBaseUrl`
+ * when a layer provides them, else to the default base URL.
+ */
+const encodePublic = (args: EncodeArgs) =>
+  Effect.gen(function* () {
+    const creds = yield* Effect.serviceOption(Credentials);
+    const baseUrl = Option.isSome(creds) ? (yield* creds.value).apiBaseUrl : DEFAULT_API_BASE_URL;
+    return yield* request(args, baseUrl, {});
   });
 
 const decode = ({ response, outputAst, errors: errorClasses }: DecodeArgs) =>
@@ -323,3 +348,11 @@ const slackProtocolMethods = {
 } satisfies Protocol<unknown, unknown>;
 
 export const SlackProtocol: ProtocolOf<typeof slackProtocolMethods> = slackProtocolMethods;
+
+const slackPublicProtocolMethods = {
+  encode: encodePublic,
+  decode,
+} satisfies Protocol<unknown, unknown>;
+
+export const SlackPublicProtocol: ProtocolOf<typeof slackPublicProtocolMethods> =
+  slackPublicProtocolMethods;

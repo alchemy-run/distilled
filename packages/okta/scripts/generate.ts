@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Okta
  * Effect SDK.
@@ -13,6 +12,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * Okta keeps the wire's camelCase member names on the TS surface, so no
  * member renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -37,15 +38,11 @@ const oktaSpec: SdkSpec = {
   ],
 
   // Sensitive strings (API tokens, client secrets, passwords): the schema
-  // member carries T.SensitiveValue; the REST protocol delivers Redacted
-  // values and accepts string | Redacted on input.
+  // member carries T.SensitiveValue; the protocol wraps decoded values in
+  // Redacted and unwraps the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -71,6 +68,7 @@ const oktaSpec: SdkSpec = {
     serviceErrors: "OktaServiceErrors",
     protocol: "OktaProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "OktaPublicProtocol", contextType: "OktaPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-okta/specs/management.json)",

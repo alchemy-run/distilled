@@ -156,12 +156,12 @@ export class ValidationException
     /*@__PURE__*/ T.HttpError(400),
   ).pipe(C.withBadRequestError) {}
 export interface WhatsAppSignupCallback {
-  accessToken: string | redacted.Redacted<string>;
+  accessToken: redacted.Redacted<string>;
   callbackUrl?: string | undefined;
 }
-export type AssociateInProgressToken = string | redacted.Redacted<string>;
+export type AssociateInProgressToken = redacted.Redacted<string>;
 export type WhatsAppPhoneNumber = string;
-export type TwoFactorPin = string | redacted.Redacted<string>;
+export type TwoFactorPin = redacted.Redacted<string>;
 export type IsoCountryCode = string;
 export interface Tag {
   key: string;
@@ -170,7 +170,7 @@ export interface Tag {
 export type TagList = Tag[];
 export interface WabaPhoneNumberSetupFinalization {
   id: string;
-  twoFactorPin: string | redacted.Redacted<string>;
+  twoFactorPin: redacted.Redacted<string>;
   dataLocalizationRegion?: string | undefined;
   tags?: Tag[] | undefined;
 }
@@ -190,7 +190,7 @@ export interface WabaSetupFinalization {
   tags?: Tag[] | undefined;
 }
 export interface WhatsAppSetupFinalization {
-  associateInProgressToken: string | redacted.Redacted<string>;
+  associateInProgressToken: redacted.Redacted<string>;
   phoneNumbers: WabaPhoneNumberSetupFinalization[];
   phoneNumberParent?: string | undefined;
   waba?: WabaSetupFinalization | undefined;
@@ -207,6 +207,8 @@ export type WhatsAppPhoneNumberId = string;
 export type WhatsAppPhoneNumberName = string;
 export type WhatsAppDisplayPhoneNumber = string;
 export type WhatsAppPhoneNumberQualityRating = string;
+export type MetaWhatsAppUsernameValue = string;
+export type MetaWhatsAppUsernameStatus = string;
 export interface WhatsAppPhoneNumberDetail {
   arn: string;
   phoneNumber: string;
@@ -216,6 +218,8 @@ export interface WhatsAppPhoneNumberDetail {
   displayPhoneNumber: string;
   qualityRating: string;
   dataLocalizationRegion?: string | undefined;
+  username?: string | undefined;
+  usernameStatus?: string | undefined;
 }
 export type WhatsAppPhoneNumberDetailList = WhatsAppPhoneNumberDetail[];
 export interface LinkedWhatsAppBusinessAccountIdMetaData {
@@ -228,7 +232,7 @@ export type LinkedAccountWithIncompleteSetup = {
   [key: string]: LinkedWhatsAppBusinessAccountIdMetaData | undefined;
 };
 export interface WhatsAppSignupCallbackResult {
-  associateInProgressToken?: string | redacted.Redacted<string> | undefined;
+  associateInProgressToken?: redacted.Redacted<string> | undefined;
   linkedAccountsWithIncompleteSetup?:
     | { [key: string]: LinkedWhatsAppBusinessAccountIdMetaData | undefined }
     | undefined;
@@ -366,6 +370,10 @@ export interface DeleteWhatsAppMessageTemplateInput {
   templateName: string;
 }
 export interface DeleteWhatsAppMessageTemplateOutput {}
+export interface DeleteWhatsAppUsernameInput {
+  originationPhoneNumberId: string;
+}
+export interface DeleteWhatsAppUsernameOutput {}
 export interface DeprecateWhatsAppFlowInput {
   id: string;
   flowId: string;
@@ -469,12 +477,12 @@ export interface GetWhatsAppBusinessPublicKeyOutput {
   businessPublicKey?: string | undefined;
   businessPublicKeySignatureStatus?: string | undefined;
 }
-export type WhatsAppDestinationPhoneNumber = string | redacted.Redacted<string>;
-export type WhatsAppBusinessScopedUserId = string | redacted.Redacted<string>;
+export type WhatsAppDestinationPhoneNumber = redacted.Redacted<string>;
+export type WhatsAppBusinessScopedUserId = redacted.Redacted<string>;
 export interface GetWhatsAppCallPermissionInput {
   originationPhoneNumberId: string;
-  destinationPhoneNumber?: string | redacted.Redacted<string> | undefined;
-  endUserBsuid?: string | redacted.Redacted<string> | undefined;
+  destinationPhoneNumber?: redacted.Redacted<string> | undefined;
+  endUserBsuid?: redacted.Redacted<string> | undefined;
 }
 export type WhatsAppCallPermissionStatus = string;
 export interface WhatsAppCallPermission {
@@ -727,6 +735,13 @@ export interface ListWhatsAppTemplateLibraryOutput {
   metaLibraryTemplates?: MetaLibraryTemplateDefinition[] | undefined;
   nextToken?: string | undefined;
 }
+export interface ListWhatsAppUsernameSuggestionsInput {
+  originationPhoneNumberId: string;
+}
+export type MetaWhatsAppUsernameSuggestionList = string[];
+export interface ListWhatsAppUsernameSuggestionsOutput {
+  metaUsernameSuggestions: string[];
+}
 export interface PostWhatsAppMessageMediaInput {
   originationPhoneNumberId: string;
   sourceS3PresignedUrl?: S3PresignedUrl | undefined;
@@ -752,28 +767,28 @@ export interface PutWhatsAppBusinessPublicKeyInput {
   kmsKeyArn?: string | undefined;
 }
 export interface PutWhatsAppBusinessPublicKeyOutput {}
-export type WhatsAppCallEventBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type WhatsAppCallEventBlob = redacted.Redacted<Uint8Array>;
 export interface SendWhatsAppCallEventInput {
   originationPhoneNumberId: string;
   metaApiVersion: string;
-  callEvent: Uint8Array | redacted.Redacted<Uint8Array>;
+  callEvent: redacted.Redacted<Uint8Array>;
 }
 export interface SendWhatsAppCallEventOutput {
   callId: string;
 }
-export type WhatsAppConversionEventBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type WhatsAppConversionEventBlob = redacted.Redacted<Uint8Array>;
 export interface SendWhatsAppConversionEventInput {
   id: string;
   datasetId: string;
-  eventData: Uint8Array | redacted.Redacted<Uint8Array>;
+  eventData: redacted.Redacted<Uint8Array>;
 }
 export interface SendWhatsAppConversionEventOutput {
   requestId: string;
 }
-export type WhatsAppMessageBlob = Uint8Array | redacted.Redacted<Uint8Array>;
+export type WhatsAppMessageBlob = redacted.Redacted<Uint8Array>;
 export interface SendWhatsAppMessageInput {
   originationPhoneNumberId: string;
-  message: Uint8Array | redacted.Redacted<Uint8Array>;
+  message: redacted.Redacted<Uint8Array>;
   metaApiVersion: string;
 }
 export interface SendWhatsAppMessageOutput {
@@ -832,6 +847,16 @@ export interface UpdateWhatsAppMessageTemplateInput {
   ctaUrlLinkTrackingOptedOut?: boolean | undefined;
 }
 export interface UpdateWhatsAppMessageTemplateOutput {}
+export type MetaWhatsAppUsername = redacted.Redacted<string>;
+export type MetaWhatsAppUsernameTransferAction = string;
+export interface UpdateWhatsAppUsernameInput {
+  originationPhoneNumberId: string;
+  username: redacted.Redacted<string>;
+  transferAction?: string | undefined;
+}
+export interface UpdateWhatsAppUsernameOutput {
+  status?: string | undefined;
+}
 export type ErrorMessage = string;
 export type AssociateWhatsAppBusinessAccountError =
   | DependencyException
@@ -851,7 +876,7 @@ export const associateWhatsAppBusinessAccount: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5, __c0, 5) as any as S.Schema<AssociateWhatsAppBusinessAccountInput>,
-  output: __S(9, __c0, 9) as any as S.Schema<AssociateWhatsAppBusinessAccountOutput>,
+  output: __S(10, __c0, 10) as any as S.Schema<AssociateWhatsAppBusinessAccountOutput>,
   errors: [
     DependencyException,
     InvalidParametersException,
@@ -885,8 +910,8 @@ export const createWhatsAppDataset: API.OperationMethod<
   CreateWhatsAppDatasetError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateWhatsAppDatasetInput>,
-  output: __S(81, __c5, 1) as any as S.Schema<CreateWhatsAppDatasetOutput>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateWhatsAppDatasetInput>,
+  output: __S(65, __c4, 1) as any as S.Schema<CreateWhatsAppDatasetOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -924,8 +949,8 @@ export const createWhatsAppFlow: API.OperationMethod<
   CreateWhatsAppFlowError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<CreateWhatsAppFlowInput>,
-  output: __S(97, __c6, 1) as any as S.Schema<CreateWhatsAppFlowOutput>,
+  input: __S(80, __c5, 0) as any as S.Schema<CreateWhatsAppFlowInput>,
+  output: __S(81, __c5, 1) as any as S.Schema<CreateWhatsAppFlowOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -963,8 +988,8 @@ export const createWhatsAppMessageTemplate: API.OperationMethod<
   CreateWhatsAppMessageTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<CreateWhatsAppMessageTemplateInput>,
-  output: __S(160, __c10, 0) as any as S.Schema<CreateWhatsAppMessageTemplateOutput>,
+  input: __S(128, __c8, 0) as any as S.Schema<CreateWhatsAppMessageTemplateInput>,
+  output: __S(144, __c9, 0) as any as S.Schema<CreateWhatsAppMessageTemplateOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -1000,8 +1025,8 @@ export const createWhatsAppMessageTemplateFromLibrary: API.OperationMethod<
   CreateWhatsAppMessageTemplateFromLibraryError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(180, __c11, 4) as any as S.Schema<CreateWhatsAppMessageTemplateFromLibraryInput>,
-  output: __S(160, __c10, 0) as any as S.Schema<CreateWhatsAppMessageTemplateFromLibraryOutput>,
+  input: __S(164, __c10, 4) as any as S.Schema<CreateWhatsAppMessageTemplateFromLibraryInput>,
+  output: __S(144, __c9, 0) as any as S.Schema<CreateWhatsAppMessageTemplateFromLibraryOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -1037,8 +1062,8 @@ export const createWhatsAppMessageTemplateMedia: API.OperationMethod<
   CreateWhatsAppMessageTemplateMediaError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<CreateWhatsAppMessageTemplateMediaInput>,
-  output: __S(225, __c14, 1) as any as S.Schema<CreateWhatsAppMessageTemplateMediaOutput>,
+  input: __S(208, __c13, 0) as any as S.Schema<CreateWhatsAppMessageTemplateMediaInput>,
+  output: __S(209, __c13, 1) as any as S.Schema<CreateWhatsAppMessageTemplateMediaOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -1074,8 +1099,8 @@ export const deleteWhatsAppFlow: API.OperationMethod<
   DeleteWhatsAppFlowError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<DeleteWhatsAppFlowInput>,
-  output: __S(272, __c17, 0) as any as S.Schema<DeleteWhatsAppFlowOutput>,
+  input: __S(240, __c15, 0) as any as S.Schema<DeleteWhatsAppFlowInput>,
+  output: __S(256, __c16, 0) as any as S.Schema<DeleteWhatsAppFlowOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -1111,8 +1136,8 @@ export const deleteWhatsAppMessageMedia: API.OperationMethod<
   DeleteWhatsAppMessageMediaError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<DeleteWhatsAppMessageMediaInput>,
-  output: __S(289, __c18, 1) as any as S.Schema<DeleteWhatsAppMessageMediaOutput>,
+  input: __S(272, __c17, 0) as any as S.Schema<DeleteWhatsAppMessageMediaInput>,
+  output: __S(273, __c17, 1) as any as S.Schema<DeleteWhatsAppMessageMediaOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -1148,8 +1173,8 @@ export const deleteWhatsAppMessageTemplate: API.OperationMethod<
   DeleteWhatsAppMessageTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<DeleteWhatsAppMessageTemplateInput>,
-  output: __S(272, __c17, 0) as any as S.Schema<DeleteWhatsAppMessageTemplateOutput>,
+  input: __S(288, __c18, 0) as any as S.Schema<DeleteWhatsAppMessageTemplateInput>,
+  output: __S(256, __c16, 0) as any as S.Schema<DeleteWhatsAppMessageTemplateOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -1164,6 +1189,43 @@ export const deleteWhatsAppMessageTemplate: API.OperationMethod<
   operationName: "DeleteWhatsAppMessageTemplate",
   telemetry: TELEMETRY,
   span: "DeleteWhatsAppMessageTemplate",
+}));
+
+export type DeleteWhatsAppUsernameError =
+  | AccessDeniedException
+  | DependencyException
+  | InternalServiceException
+  | InvalidParametersException
+  | ResourceNotFoundException
+  | ThrottledRequestException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Deletes the business username of a WhatsApp business phone number. Other businesses can then claim the username.
+ *
+ * If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns `AccessDeniedException`. Accept the agreement, and then retry the request.
+ */
+export const deleteWhatsAppUsername: API.OperationMethod<
+  DeleteWhatsAppUsernameInput & RegionInput,
+  DeleteWhatsAppUsernameOutput,
+  DeleteWhatsAppUsernameError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(304, __c19, 0) as any as S.Schema<DeleteWhatsAppUsernameInput>,
+  output: __S(256, __c16, 0) as any as S.Schema<DeleteWhatsAppUsernameOutput>,
+  errors: [
+    DependencyException,
+    InternalServiceException,
+    InvalidParametersException,
+    ResourceNotFoundException,
+    ThrottledRequestException,
+  ],
+  serviceErrors: awsServiceErrorsWith(AccessDeniedException, ValidationException),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "DeleteWhatsAppUsername",
+  telemetry: TELEMETRY,
+  span: "DeleteWhatsAppUsername",
 }));
 
 export type DeprecateWhatsAppFlowError =
@@ -1186,7 +1248,7 @@ export const deprecateWhatsAppFlow: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<DeprecateWhatsAppFlowInput>,
-  output: __S(272, __c17, 0) as any as S.Schema<DeprecateWhatsAppFlowOutput>,
+  output: __S(256, __c16, 0) as any as S.Schema<DeprecateWhatsAppFlowOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -1221,7 +1283,7 @@ export const disassociateWhatsAppBusinessAccount: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(336, __c21, 0) as any as S.Schema<DisassociateWhatsAppBusinessAccountInput>,
-  output: __S(272, __c17, 0) as any as S.Schema<DisassociateWhatsAppBusinessAccountOutput>,
+  output: __S(256, __c16, 0) as any as S.Schema<DisassociateWhatsAppBusinessAccountOutput>,
   errors: [
     DependencyException,
     InvalidParametersException,
@@ -1255,7 +1317,7 @@ export const getLinkedWhatsAppBusinessAccount: API.OperationMethod<
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<GetLinkedWhatsAppBusinessAccountInput>,
-  output: __S(354, __c22, 2) as any as S.Schema<GetLinkedWhatsAppBusinessAccountOutput>,
+  output: __S(356, __c22, 4) as any as S.Schema<GetLinkedWhatsAppBusinessAccountOutput>,
   errors: [
     DependencyException,
     InternalServiceException,
@@ -1775,6 +1837,43 @@ export const listWhatsAppTemplateLibrary: API.PaginatedOperationMethod<
   span: "ListWhatsAppTemplateLibrary",
 })) as any;
 
+export type ListWhatsAppUsernameSuggestionsError =
+  | AccessDeniedException
+  | DependencyException
+  | InternalServiceException
+  | InvalidParametersException
+  | ResourceNotFoundException
+  | ThrottledRequestException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call `UpdateWhatsAppUsername`. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first.
+ *
+ * If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns `AccessDeniedException`. Accept the agreement, and then retry the request.
+ */
+export const listWhatsAppUsernameSuggestions: API.OperationMethod<
+  ListWhatsAppUsernameSuggestionsInput & RegionInput,
+  ListWhatsAppUsernameSuggestionsOutput,
+  ListWhatsAppUsernameSuggestionsError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(624, __c39, 0) as any as S.Schema<ListWhatsAppUsernameSuggestionsInput>,
+  output: __S(625, __c39, 1) as any as S.Schema<ListWhatsAppUsernameSuggestionsOutput>,
+  errors: [
+    DependencyException,
+    InternalServiceException,
+    InvalidParametersException,
+    ResourceNotFoundException,
+    ThrottledRequestException,
+  ],
+  serviceErrors: awsServiceErrorsWith(AccessDeniedException, ValidationException),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "ListWhatsAppUsernameSuggestions",
+  telemetry: TELEMETRY,
+  span: "ListWhatsAppUsernameSuggestions",
+}));
+
 export type PostWhatsAppMessageMediaError =
   | AccessDeniedByMetaException
   | DependencyException
@@ -1798,8 +1897,8 @@ export const postWhatsAppMessageMedia: API.OperationMethod<
   PostWhatsAppMessageMediaError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<PostWhatsAppMessageMediaInput>,
-  output: __S(625, __c39, 1) as any as S.Schema<PostWhatsAppMessageMediaOutput>,
+  input: __S(640, __c40, 0) as any as S.Schema<PostWhatsAppMessageMediaInput>,
+  output: __S(641, __c40, 1) as any as S.Schema<PostWhatsAppMessageMediaOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -1835,8 +1934,8 @@ export const publishWhatsAppFlow: API.OperationMethod<
   PublishWhatsAppFlowError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<PublishWhatsAppFlowInput>,
-  output: __S(272, __c17, 0) as any as S.Schema<PublishWhatsAppFlowOutput>,
+  input: __S(656, __c41, 0) as any as S.Schema<PublishWhatsAppFlowInput>,
+  output: __S(256, __c16, 0) as any as S.Schema<PublishWhatsAppFlowOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -1869,8 +1968,8 @@ export const putWhatsAppBusinessAccountEventDestinations: API.OperationMethod<
   PutWhatsAppBusinessAccountEventDestinationsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c41, 0) as any as S.Schema<PutWhatsAppBusinessAccountEventDestinationsInput>,
-  output: __S(272, __c17, 0) as any as S.Schema<PutWhatsAppBusinessAccountEventDestinationsOutput>,
+  input: __S(672, __c42, 0) as any as S.Schema<PutWhatsAppBusinessAccountEventDestinationsInput>,
+  output: __S(256, __c16, 0) as any as S.Schema<PutWhatsAppBusinessAccountEventDestinationsOutput>,
   errors: [InternalServiceException, InvalidParametersException, ThrottledRequestException],
   serviceErrors: awsServiceErrorsWith(AccessDeniedException, ValidationException),
   protocol: AwsProtocol,
@@ -1899,8 +1998,8 @@ export const putWhatsAppBusinessPublicKey: API.OperationMethod<
   PutWhatsAppBusinessPublicKeyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<PutWhatsAppBusinessPublicKeyInput>,
-  output: __S(272, __c17, 0) as any as S.Schema<PutWhatsAppBusinessPublicKeyOutput>,
+  input: __S(688, __c43, 0) as any as S.Schema<PutWhatsAppBusinessPublicKeyInput>,
+  output: __S(256, __c16, 0) as any as S.Schema<PutWhatsAppBusinessPublicKeyOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -1937,8 +2036,8 @@ export const sendWhatsAppCallEvent: API.OperationMethod<
   SendWhatsAppCallEventError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<SendWhatsAppCallEventInput>,
-  output: __S(689, __c43, 1) as any as S.Schema<SendWhatsAppCallEventOutput>,
+  input: __S(704, __c44, 0) as any as S.Schema<SendWhatsAppCallEventInput>,
+  output: __S(705, __c44, 1) as any as S.Schema<SendWhatsAppCallEventOutput>,
   errors: [
     AccessDeniedByMetaException,
     ConflictException,
@@ -1975,8 +2074,8 @@ export const sendWhatsAppConversionEvent: API.OperationMethod<
   SendWhatsAppConversionEventError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<SendWhatsAppConversionEventInput>,
-  output: __S(705, __c44, 1) as any as S.Schema<SendWhatsAppConversionEventOutput>,
+  input: __S(720, __c45, 0) as any as S.Schema<SendWhatsAppConversionEventInput>,
+  output: __S(721, __c45, 1) as any as S.Schema<SendWhatsAppConversionEventOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -2016,8 +2115,8 @@ export const sendWhatsAppMessage: API.OperationMethod<
   SendWhatsAppMessageError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<SendWhatsAppMessageInput>,
-  output: __S(721, __c45, 1) as any as S.Schema<SendWhatsAppMessageOutput>,
+  input: __S(736, __c46, 0) as any as S.Schema<SendWhatsAppMessageInput>,
+  output: __S(737, __c46, 1) as any as S.Schema<SendWhatsAppMessageOutput>,
   errors: [
     DependencyException,
     InternalServiceException,
@@ -2051,8 +2150,8 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<TagResourceInput>,
-  output: __S(752, __c47, 0) as any as S.Schema<TagResourceOutput>,
+  input: __S(752, __c47, 0) as any as S.Schema<TagResourceInput>,
+  output: __S(768, __c48, 0) as any as S.Schema<TagResourceOutput>,
   errors: [InternalServiceException, InvalidParametersException, ThrottledRequestException],
   serviceErrors: awsServiceErrorsWith(AccessDeniedException, ValidationException),
   protocol: AwsProtocol,
@@ -2078,8 +2177,8 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<UntagResourceInput>,
-  output: __S(752, __c47, 0) as any as S.Schema<UntagResourceOutput>,
+  input: __S(784, __c49, 0) as any as S.Schema<UntagResourceInput>,
+  output: __S(768, __c48, 0) as any as S.Schema<UntagResourceOutput>,
   errors: [InternalServiceException, InvalidParametersException, ThrottledRequestException],
   serviceErrors: awsServiceErrorsWith(AccessDeniedException, ValidationException),
   protocol: AwsProtocol,
@@ -2108,10 +2207,10 @@ export const updateLinkedWhatsAppBusinessAccountPhoneNumber: API.OperationMethod
   UpdateLinkedWhatsAppBusinessAccountPhoneNumberError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput>,
+  input: __S(800, __c50, 0) as any as S.Schema<UpdateLinkedWhatsAppBusinessAccountPhoneNumberInput>,
   output: __S(
-    785,
-    __c49,
+    801,
+    __c50,
     1,
   ) as any as S.Schema<UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput>,
   errors: [
@@ -2149,8 +2248,8 @@ export const updateWhatsAppFlow: API.OperationMethod<
   UpdateWhatsAppFlowError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<UpdateWhatsAppFlowInput>,
-  output: __S(272, __c17, 0) as any as S.Schema<UpdateWhatsAppFlowOutput>,
+  input: __S(816, __c51, 0) as any as S.Schema<UpdateWhatsAppFlowInput>,
+  output: __S(256, __c16, 0) as any as S.Schema<UpdateWhatsAppFlowOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -2186,8 +2285,8 @@ export const updateWhatsAppFlowAssets: API.OperationMethod<
   UpdateWhatsAppFlowAssetsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<UpdateWhatsAppFlowAssetsInput>,
-  output: __S(817, __c51, 1) as any as S.Schema<UpdateWhatsAppFlowAssetsOutput>,
+  input: __S(832, __c52, 0) as any as S.Schema<UpdateWhatsAppFlowAssetsInput>,
+  output: __S(833, __c52, 1) as any as S.Schema<UpdateWhatsAppFlowAssetsOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -2223,8 +2322,8 @@ export const updateWhatsAppMessageTemplate: API.OperationMethod<
   UpdateWhatsAppMessageTemplateError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<UpdateWhatsAppMessageTemplateInput>,
-  output: __S(272, __c17, 0) as any as S.Schema<UpdateWhatsAppMessageTemplateOutput>,
+  input: __S(848, __c53, 0) as any as S.Schema<UpdateWhatsAppMessageTemplateInput>,
+  output: __S(256, __c16, 0) as any as S.Schema<UpdateWhatsAppMessageTemplateOutput>,
   errors: [
     AccessDeniedByMetaException,
     DependencyException,
@@ -2241,6 +2340,43 @@ export const updateWhatsAppMessageTemplate: API.OperationMethod<
   span: "UpdateWhatsAppMessageTemplate",
 }));
 
+export type UpdateWhatsAppUsernameError =
+  | AccessDeniedException
+  | DependencyException
+  | InternalServiceException
+  | InvalidParametersException
+  | ResourceNotFoundException
+  | ThrottledRequestException
+  | ValidationException
+  | CommonErrors;
+/**
+ * Adopts or changes the business username of a WhatsApp business phone number. A phone number can have only one username, and usernames are unique across WhatsApp.
+ *
+ * If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns `AccessDeniedException`. Accept the agreement, and then retry the request.
+ */
+export const updateWhatsAppUsername: API.OperationMethod<
+  UpdateWhatsAppUsernameInput & RegionInput,
+  UpdateWhatsAppUsernameOutput,
+  UpdateWhatsAppUsernameError,
+  Credentials | HttpClient.HttpClient
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(864, __c54, 0) as any as S.Schema<UpdateWhatsAppUsernameInput>,
+  output: __S(865, __c54, 1) as any as S.Schema<UpdateWhatsAppUsernameOutput>,
+  errors: [
+    DependencyException,
+    InternalServiceException,
+    InvalidParametersException,
+    ResourceNotFoundException,
+    ThrottledRequestException,
+  ],
+  serviceErrors: awsServiceErrorsWith(AccessDeniedException, ValidationException),
+  protocol: AwsProtocol,
+  retry: Retry,
+  operationName: "UpdateWhatsAppUsername",
+  telemetry: TELEMETRY,
+  span: "UpdateWhatsAppUsername",
+}));
+
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
   switch (j) {
@@ -2254,7 +2390,7 @@ function __c0(j: number): any {
           id: S.String,
           twoFactorPin: SensitiveString,
           dataLocalizationRegion: S.optional(S.String),
-          tags: S.optional(__S(65, __c4, 1)),
+          tags: S.optional(__S(49, __c3, 1)),
         }),
       ).annotate({ identifier: "WabaPhoneNumberSetupFinalization" });
     case 2:
@@ -2263,8 +2399,8 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          eventDestinations: S.optional(__S(49, __c3, 1)),
-          tags: S.optional(__S(65, __c4, 1)),
+          eventDestinations: S.optional(__S(17, __c1, 1)),
+          tags: S.optional(__S(49, __c3, 1)),
         }),
       ).annotate({ identifier: "WabaSetupFinalization" });
     case 4:
@@ -2293,27 +2429,29 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "AssociateWhatsAppBusinessAccountInput" });
     case 6:
+      return S.Array(__S(32, __c2, 0));
+    case 7:
       return S.suspend(() =>
         S.Struct({
           accountName: S.optional(S.String),
           registrationStatus: S.optional(S.String),
-          unregisteredWhatsAppPhoneNumbers: S.optional(__S(16, __c1, 0)),
+          unregisteredWhatsAppPhoneNumbers: S.optional(__S(6, __c0, 6)),
           wabaId: S.optional(S.String),
         }),
       ).annotate({ identifier: "LinkedWhatsAppBusinessAccountIdMetaData" });
-    case 7:
-      return S.Record(S.String, /*@__PURE__*/ __S(6, __c0, 6).pipe(S.optional));
     case 8:
-      return S.suspend(() =>
-        S.Struct({
-          associateInProgressToken: S.optional(SensitiveString),
-          linkedAccountsWithIncompleteSetup: S.optional(__S(7, __c0, 7)),
-        }),
-      ).annotate({ identifier: "WhatsAppSignupCallbackResult" });
+      return S.Record(S.String, /*@__PURE__*/ __S(7, __c0, 7).pipe(S.optional));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          signupCallbackResult: S.optional(__S(8, __c0, 8)),
+          associateInProgressToken: S.optional(SensitiveString),
+          linkedAccountsWithIncompleteSetup: S.optional(__S(8, __c0, 8)),
+        }),
+      ).annotate({ identifier: "WhatsAppSignupCallbackResult" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          signupCallbackResult: S.optional(__S(9, __c0, 9)),
           statusCode: S.optional(S.Number),
           linkedWhatsAppBusinessAccountId: S.optional(S.String),
         }),
@@ -2323,7 +2461,11 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(32, __c2, 0));
+      return S.suspend(() =>
+        S.Struct({ eventDestinationArn: S.String, roleArn: S.optional(S.String) }),
+      ).annotate({ identifier: "WhatsAppBusinessAccountEventDestination" });
+    case 1:
+      return S.Array(__S(16, __c1, 0));
   }
 }
 function __c2(j: number): any {
@@ -2339,6 +2481,8 @@ function __c2(j: number): any {
           displayPhoneNumber: S.String,
           qualityRating: S.String,
           dataLocalizationRegion: S.optional(S.String),
+          username: S.optional(S.String),
+          usernameStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "WhatsAppPhoneNumberDetail" });
   }
@@ -2346,24 +2490,14 @@ function __c2(j: number): any {
 function __c3(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() =>
-        S.Struct({ eventDestinationArn: S.String, roleArn: S.optional(S.String) }),
-      ).annotate({ identifier: "WhatsAppBusinessAccountEventDestination" });
+      return S.suspend(() => S.Struct({ key: S.String, value: S.optional(S.String) })).annotate({
+        identifier: "Tag",
+      });
     case 1:
       return S.Array(__S(48, __c3, 0));
   }
 }
 function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({ key: S.String, value: S.optional(S.String) })).annotate({
-        identifier: "Tag",
-      });
-    case 1:
-      return S.Array(__S(64, __c4, 0));
-  }
-}
-function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2384,14 +2518,14 @@ function __c5(j: number): any {
       });
   }
 }
-function __c6(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           flowName: S.String,
-          categories: __S(128, __c8, 0),
+          categories: __S(112, __c7, 0),
           flowJson: S.optional(T.Blob),
           publish: S.optional(S.Boolean),
           cloneFlowId: S.optional(S.String),
@@ -2409,8 +2543,14 @@ function __c6(j: number): any {
       ).annotate({ identifier: "CreateWhatsAppFlowInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ flowId: S.optional(S.String), validationErrors: S.optional(__S(112, __c7, 0)) }),
+        S.Struct({ flowId: S.optional(S.String), validationErrors: S.optional(__S(96, __c6, 0)) }),
       ).annotate({ identifier: "CreateWhatsAppFlowOutput" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
   }
 }
 function __c7(j: number): any {
@@ -2420,12 +2560,6 @@ function __c7(j: number): any {
   }
 }
 function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2442,7 +2576,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "CreateWhatsAppMessageTemplateInput" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2454,21 +2588,21 @@ function __c10(j: number): any {
       ).annotate({ identifier: "CreateWhatsAppMessageTemplateOutput" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           phoneNumber: S.optional(S.String),
-          url: S.optional(__S(192, __c12, 0)),
+          url: S.optional(__S(176, __c11, 0)),
           otpType: S.optional(S.String),
           zeroTapTermsAccepted: S.optional(S.Boolean),
-          supportedApps: S.optional(__S(208, __c13, 0)),
+          supportedApps: S.optional(__S(192, __c12, 0)),
         }),
       ).annotate({ identifier: "LibraryTemplateButtonInput" });
     case 1:
-      return S.Array(__S(176, __c11, 0));
+      return S.Array(__S(160, __c10, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2486,13 +2620,13 @@ function __c11(j: number): any {
           libraryTemplateName: S.String,
           templateCategory: S.String,
           templateLanguage: S.String,
-          libraryTemplateButtonInputs: S.optional(__S(177, __c11, 1)),
-          libraryTemplateBodyInputs: S.optional(__S(178, __c11, 2)),
+          libraryTemplateButtonInputs: S.optional(__S(161, __c10, 1)),
+          libraryTemplateBodyInputs: S.optional(__S(162, __c10, 2)),
         }),
       ).annotate({ identifier: "MetaLibraryTemplate" });
     case 4:
       return S.suspend(() =>
-        S.Struct({ metaLibraryTemplate: __S(179, __c11, 3), id: S.String }).pipe(
+        S.Struct({ metaLibraryTemplate: __S(163, __c10, 3), id: S.String }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/whatsapp/template/create" }),
             svc,
@@ -2505,23 +2639,23 @@ function __c11(j: number): any {
       ).annotate({ identifier: "CreateWhatsAppMessageTemplateFromLibraryInput" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(S.optional));
   }
 }
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(176, __c11, 0));
+  }
+}
 function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(192, __c12, 0));
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
-        S.Struct({ id: S.String, sourceS3File: S.optional(__S(240, __c15, 0)) }).pipe(
+        S.Struct({ id: S.String, sourceS3File: S.optional(__S(224, __c14, 0)) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/whatsapp/template/media" }),
             svc,
@@ -2538,7 +2672,7 @@ function __c14(j: number): any {
       });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ bucketName: S.String, key: S.String })).annotate({
@@ -2546,7 +2680,7 @@ function __c15(j: number): any {
       });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2566,13 +2700,13 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteWhatsAppFlowInput" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteWhatsAppFlowOutput" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2596,7 +2730,7 @@ function __c18(j: number): any {
       });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2616,6 +2750,25 @@ function __c19(j: number): any {
           ),
         ),
       ).annotate({ identifier: "DeleteWhatsAppMessageTemplateInput" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          originationPhoneNumberId: S.String.pipe(T.HttpQuery("originationPhoneNumberId")),
+        }).pipe(
+          T.all(
+            T.Http({ method: "DELETE", uri: "/v1/whatsapp/username" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "DeleteWhatsAppUsernameInput" });
   }
 }
 function __c20(j: number): any {
@@ -2671,23 +2824,38 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           arn: S.String,
+          phoneNumber: S.String,
+          phoneNumberId: S.String,
+          metaPhoneNumberId: S.String,
+          displayPhoneNumberName: S.String,
+          displayPhoneNumber: S.String,
+          qualityRating: S.String,
+          dataLocalizationRegion: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WhatsAppPhoneNumberSummary" });
+    case 2:
+      return S.Array(__S(353, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          arn: S.String,
           id: S.String,
           wabaId: S.String,
           registrationStatus: S.String,
           linkDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           wabaName: S.String,
-          eventDestinations: __S(49, __c3, 1),
+          eventDestinations: __S(17, __c1, 1),
           marketingMessagesOnboardingStatus: S.optional(S.String),
           directSendEnforcementStatus: S.optional(S.String),
           directSendEnforcementStatusExpiresAt: S.optional(
             S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           ),
           datasetId: S.optional(S.String),
-          phoneNumbers: __S(16, __c1, 0),
+          phoneNumbers: __S(354, __c22, 2),
         }),
       ).annotate({ identifier: "LinkedWhatsAppBusinessAccount" });
-    case 2:
-      return S.suspend(() => S.Struct({ account: S.optional(__S(353, __c22, 1)) })).annotate({
+    case 4:
+      return S.suspend(() => S.Struct({ account: S.optional(__S(355, __c22, 3)) })).annotate({
         identifier: "GetLinkedWhatsAppBusinessAccountOutput",
       });
   }
@@ -2875,8 +3043,8 @@ function __c27(j: number): any {
           flowId: S.String,
           flowName: S.String,
           flowStatus: S.String,
-          categories: S.optional(__S(128, __c8, 0)),
-          validationErrors: S.optional(__S(112, __c7, 0)),
+          categories: S.optional(__S(112, __c7, 0)),
+          validationErrors: S.optional(__S(96, __c6, 0)),
           jsonVersion: S.optional(S.String),
           dataApiVersion: S.optional(S.String),
           endpointUri: S.optional(S.String),
@@ -2930,7 +3098,7 @@ function __c30(j: number): any {
           originationPhoneNumberId: S.String,
           metadataOnly: S.optional(S.Boolean),
           destinationS3PresignedUrl: S.optional(__S(496, __c31, 0)),
-          destinationS3File: S.optional(__S(240, __c15, 0)),
+          destinationS3File: S.optional(__S(224, __c14, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/whatsapp/media/get" }),
@@ -2951,7 +3119,7 @@ function __c30(j: number): any {
 function __c31(j: number): any {
   switch (j) {
     case 0:
-      return S.suspend(() => S.Struct({ url: S.String, headers: __S(192, __c12, 0) })).annotate({
+      return S.suspend(() => S.Struct({ url: S.String, headers: __S(176, __c11, 0) })).annotate({
         identifier: "S3PresignedUrl",
       });
   }
@@ -3009,7 +3177,7 @@ function __c33(j: number): any {
           registrationStatus: S.String,
           linkDate: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           wabaName: S.String,
-          eventDestinations: __S(49, __c3, 1),
+          eventDestinations: __S(17, __c1, 1),
           marketingMessagesOnboardingStatus: S.optional(S.String),
           directSendEnforcementStatus: S.optional(S.String),
           directSendEnforcementStatusExpiresAt: S.optional(
@@ -3039,7 +3207,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ListTagsForResourceInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ statusCode: S.optional(S.Number), tags: S.optional(__S(65, __c4, 1)) }),
+        S.Struct({ statusCode: S.optional(S.Number), tags: S.optional(__S(49, __c3, 1)) }),
       ).annotate({ identifier: "ListTagsForResourceOutput" });
   }
 }
@@ -3100,8 +3268,8 @@ function __c36(j: number): any {
           flowId: S.String,
           flowName: S.String,
           flowStatus: S.String,
-          flowCategories: __S(128, __c8, 0),
-          validationErrors: __S(112, __c7, 0),
+          flowCategories: __S(112, __c7, 0),
+          validationErrors: __S(96, __c6, 0),
         }),
       ).annotate({ identifier: "MetaFlowSummary" });
     case 2:
@@ -3160,7 +3328,7 @@ function __c38(j: number): any {
           nextToken: S.optional(S.String),
           maxResults: S.optional(S.Number),
           id: S.String.pipe(T.HttpQuery("id")),
-          filters: S.optional(__S(192, __c12, 0)),
+          filters: S.optional(__S(176, __c11, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/whatsapp/template/library" }),
@@ -3181,7 +3349,7 @@ function __c38(j: number): any {
           url: S.optional(S.String),
           otpType: S.optional(S.String),
           zeroTapTermsAccepted: S.optional(S.Boolean),
-          supportedApps: S.optional(__S(208, __c13, 0)),
+          supportedApps: S.optional(__S(192, __c12, 0)),
         }),
       ).annotate({ identifier: "LibraryTemplateButtonList" });
     case 2:
@@ -3194,12 +3362,12 @@ function __c38(j: number): any {
           templateCategory: S.optional(S.String),
           templateTopic: S.optional(S.String),
           templateUseCase: S.optional(S.String),
-          templateIndustry: S.optional(__S(112, __c7, 0)),
+          templateIndustry: S.optional(__S(96, __c6, 0)),
           templateHeader: S.optional(S.String),
           templateBody: S.optional(S.String),
           templateButtons: S.optional(__S(610, __c38, 2)),
           templateId: S.optional(S.String),
-          templateBodyExampleParams: S.optional(__S(112, __c7, 0)),
+          templateBodyExampleParams: S.optional(__S(96, __c6, 0)),
         }),
       ).annotate({ identifier: "MetaLibraryTemplateDefinition" });
     case 4:
@@ -3218,9 +3386,32 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          originationPhoneNumberId: S.String.pipe(T.HttpQuery("originationPhoneNumberId")),
+        }).pipe(
+          T.all(
+            T.Http({ method: "GET", uri: "/v1/whatsapp/username/suggestions" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "ListWhatsAppUsernameSuggestionsInput" });
+    case 1:
+      return S.suspend(() => S.Struct({ metaUsernameSuggestions: __S(96, __c6, 0) })).annotate({
+        identifier: "ListWhatsAppUsernameSuggestionsOutput",
+      });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           originationPhoneNumberId: S.String,
           sourceS3PresignedUrl: S.optional(__S(496, __c31, 0)),
-          sourceS3File: S.optional(__S(240, __c15, 0)),
+          sourceS3File: S.optional(__S(224, __c14, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/whatsapp/media" }),
@@ -3238,7 +3429,7 @@ function __c39(j: number): any {
       });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3255,11 +3446,11 @@ function __c40(j: number): any {
       ).annotate({ identifier: "PublishWhatsAppFlowInput" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ id: S.String, eventDestinations: __S(49, __c3, 1) }).pipe(
+        S.Struct({ id: S.String, eventDestinations: __S(17, __c1, 1) }).pipe(
           T.all(
             T.Http({ method: "PUT", uri: "/v1/whatsapp/waba/eventdestinations" }),
             svc,
@@ -3272,7 +3463,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "PutWhatsAppBusinessAccountEventDestinationsInput" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3293,7 +3484,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "PutWhatsAppBusinessPublicKeyInput" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3318,7 +3509,7 @@ function __c43(j: number): any {
       });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3339,7 +3530,7 @@ function __c44(j: number): any {
       });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3357,11 +3548,11 @@ function __c45(j: number): any {
       });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ resourceArn: S.String, tags: __S(65, __c4, 1) }).pipe(
+        S.Struct({ resourceArn: S.String, tags: __S(49, __c3, 1) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/tags/tag-resource" }),
             svc,
@@ -3374,7 +3565,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "TagResourceInput" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ statusCode: S.optional(S.Number) })).annotate({
@@ -3382,11 +3573,11 @@ function __c47(j: number): any {
       });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ resourceArn: S.String, tagKeys: __S(112, __c7, 0) }).pipe(
+        S.Struct({ resourceArn: S.String, tagKeys: __S(96, __c6, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/v1/tags/untag-resource" }),
             svc,
@@ -3399,7 +3590,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UntagResourceInput" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3420,7 +3611,7 @@ function __c49(j: number): any {
       });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3428,7 +3619,7 @@ function __c50(j: number): any {
           id: S.String,
           flowId: S.String,
           flowName: S.optional(S.String),
-          categories: S.optional(__S(128, __c8, 0)),
+          categories: S.optional(__S(112, __c7, 0)),
           endpointUri: S.optional(S.String),
           metaAppId: S.optional(S.String),
         }).pipe(
@@ -3444,7 +3635,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "UpdateWhatsAppFlowInput" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3460,12 +3651,12 @@ function __c51(j: number): any {
         ),
       ).annotate({ identifier: "UpdateWhatsAppFlowAssetsInput" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({ validationErrors: S.optional(__S(112, __c7, 0)) }),
-      ).annotate({ identifier: "UpdateWhatsAppFlowAssetsOutput" });
+      return S.suspend(() => S.Struct({ validationErrors: S.optional(__S(96, __c6, 0)) })).annotate(
+        { identifier: "UpdateWhatsAppFlowAssetsOutput" },
+      );
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3489,6 +3680,31 @@ function __c52(j: number): any {
           ),
         ),
       ).annotate({ identifier: "UpdateWhatsAppMessageTemplateInput" });
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          originationPhoneNumberId: S.String,
+          username: SensitiveString,
+          transferAction: S.optional(S.String),
+        }).pipe(
+          T.all(
+            T.Http({ method: "POST", uri: "/v1/whatsapp/username" }),
+            svc,
+            auth,
+            proto,
+            ver,
+            rules,
+          ),
+        ),
+      ).annotate({ identifier: "UpdateWhatsAppUsernameInput" });
+    case 1:
+      return S.suspend(() => S.Struct({ status: S.optional(S.String) })).annotate({
+        identifier: "UpdateWhatsAppUsernameOutput",
+      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

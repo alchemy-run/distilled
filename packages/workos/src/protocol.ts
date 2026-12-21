@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * WorkosProtocol -- the shared bearer-REST protocol instantiated for WorkOS.
  *
@@ -15,10 +9,19 @@ import {
  * on retryable statuses), then {@link UnknownWorkosError} for anything with
  * no mapped status.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { UnknownWorkosError, WorkosParseError, type WorkosServiceError } from "./errors.ts";
 
 /**
@@ -28,10 +31,15 @@ import { UnknownWorkosError, WorkosParseError, type WorkosServiceError } from ".
  * `API.OperationMethod<I, O, WorkosOpError, WorkosOpContext>` explicitly so
  * the compiler never infers these back out of the schema generics.
  */
-export type WorkosOpError = WorkosServiceError | ErrorOf<typeof WorkosProtocol>;
+export type WorkosOpError =
+  | WorkosServiceError
+  | ErrorOf<typeof WorkosProtocol | typeof WorkosPublicProtocol>;
 
 /** Context (requirements) shared by every generated WorkOS operation. */
 export type WorkosOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the SSO and AuthKit browser and token endpoints, which send no credentials. */
+export type WorkosPublicOpContext = HttpClient.HttpClient;
 
 /**
  * The WorkOS API returns errors with a human-readable `message` field; some
@@ -53,6 +61,12 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   return { code, message };
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownWorkosError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new WorkosParseError({ body, cause }),
+};
+
 export const WorkosProtocol = /*@__PURE__*/ restProtocol({
   // Resolved on the CALLING fiber per request; the Credentials service holds
   // an effect so rotating keys Just Work.
@@ -61,7 +75,12 @@ export const WorkosProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownWorkosError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new WorkosParseError({ body, cause }),
+  ...failures,
+});
+
+export const WorkosPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

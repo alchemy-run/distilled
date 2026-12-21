@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * DigitalOcean credentials -- hand-written.
  *
@@ -7,6 +6,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * on the calling fiber). A Personal Access Token is sent as
  * `Authorization: Bearer <apiKey>`.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -36,6 +38,31 @@ export class Credentials
     "DigitalOceanCredentials",
   ) {}
 
+export type BaseUrls = Pick<Config, "apiBaseUrl" | "inferenceBaseUrl" | "actionsBaseUrl">;
+
+/**
+ * The hosts of the operations that send no credentials. Default
+ * {@link DEFAULT_API_BASE_URL}; `fromApiKey` and `CredentialsFromEnv` set it
+ * to their own base URLs.
+ */
+export const ApiBaseUrls = /*@__PURE__*/ Context.Reference<Effect.Effect<BaseUrls>>(
+  "DigitalOceanApiBaseUrls",
+  { defaultValue: () => Effect.succeed({ apiBaseUrl: DEFAULT_API_BASE_URL }) },
+);
+
+const configLayer = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(
+      ApiBaseUrls,
+      Effect.succeed({
+        apiBaseUrl: config.apiBaseUrl,
+        inferenceBaseUrl: config.inferenceBaseUrl,
+        actionsBaseUrl: config.actionsBaseUrl,
+      }),
+    ),
+  );
+
 /** Layer from a redacted API token + optional base URLs. */
 export const fromApiKey = (config: {
   readonly apiKey: Redacted.Redacted<string>;
@@ -45,17 +72,14 @@ export const fromApiKey = (config: {
   readonly inferenceBaseUrl?: string;
   readonly actionsBaseUrl?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      spacesAccessKeyId: config.spacesAccessKeyId,
-      spacesSecretAccessKey: config.spacesSecretAccessKey,
-      inferenceBaseUrl: config.inferenceBaseUrl,
-      actionsBaseUrl: config.actionsBaseUrl,
-    }),
-  );
+  configLayer({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+    spacesAccessKeyId: config.spacesAccessKeyId,
+    spacesSecretAccessKey: config.spacesSecretAccessKey,
+    inferenceBaseUrl: config.inferenceBaseUrl,
+    actionsBaseUrl: config.actionsBaseUrl,
+  });
 
 /**
  * Reads the API token from DIGITALOCEAN_TOKEN, DIGITALOCEAN_ACCESS_TOKEN or
@@ -67,14 +91,13 @@ export const fromApiKey = (config: {
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
       const apiKey =
-        process.env.DIGITALOCEAN_TOKEN ??
-        process.env.DIGITALOCEAN_ACCESS_TOKEN ??
-        process.env.DIGITALOCEAN_API_KEY;
+        (yield* EffectConfig.get("DIGITALOCEAN_TOKEN")) ??
+        (yield* EffectConfig.get("DIGITALOCEAN_ACCESS_TOKEN")) ??
+        (yield* EffectConfig.get("DIGITALOCEAN_API_KEY"));
 
       if (!apiKey) {
         return yield* new ConfigError({
@@ -83,18 +106,18 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
         });
       }
 
-      const spacesAccessKeyId = process.env.SPACES_ACCESS_KEY_ID;
-      const spacesSecretAccessKey = process.env.SPACES_SECRET_ACCESS_KEY;
+      const spacesAccessKeyId = yield* EffectConfig.get("SPACES_ACCESS_KEY_ID");
+      const spacesSecretAccessKey = yield* EffectConfig.get("SPACES_SECRET_ACCESS_KEY");
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.DIGITALOCEAN_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: (yield* EffectConfig.get("DIGITALOCEAN_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
         spacesAccessKeyId: spacesAccessKeyId ? Redacted.make(spacesAccessKeyId) : undefined,
         spacesSecretAccessKey: spacesSecretAccessKey
           ? Redacted.make(spacesSecretAccessKey)
           : undefined,
       };
     }),
-    (config) => Effect.succeed(config),
+    configLayer,
   ),
 );
 

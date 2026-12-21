@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The region in which the resource is located. */
@@ -348,7 +360,7 @@ export interface TunnelConfiguration {
   phase1: TunnelConfigurationPhase1;
   phase2: TunnelConfigurationPhase2;
   /** A Pre-Shared Key for authentication. Required in create-requests, optional in update-requests and omitted in every response. */
-  preSharedKey?: string | Redacted.Redacted<string> | undefined;
+  preSharedKey?: Redacted.Redacted<string> | undefined;
   remoteAddress: string;
 }
 export interface CreateGatewayConnectionRequest {
@@ -1745,7 +1757,7 @@ function __c12(j: number): any {
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
           gatewayId: S.String.pipe(T.Label()),
-          label_selector: S.optional(__S(368, __c23, 0).pipe(T.Query())),
+          label_selector: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1772,7 +1784,7 @@ function __c13(j: number): any {
         S.Struct({
           projectId: S.String.pipe(T.Label()),
           region: S.String.pipe(T.Label()),
-          label_selector: S.optional(__S(368, __c23, 0).pipe(T.Query())),
+          label_selector: S.optional(__S(368, __c23, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(
           T.Http({
             method: "GET",

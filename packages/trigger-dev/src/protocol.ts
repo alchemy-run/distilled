@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * TriggerDevProtocol -- hand-written.
  *
@@ -16,10 +14,13 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             operation's typed error classes by status, then the shared
  *             HTTP-status classes, then {@link UnknownTriggerDevError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import {
   UnknownTriggerDevError,
   TriggerDevParseError,
@@ -34,10 +35,15 @@ import {
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
-export type TriggerDevOpError = TriggerDevServiceError | ErrorOf<typeof TriggerDevProtocol>;
+export type TriggerDevOpError =
+  | TriggerDevServiceError
+  | ErrorOf<typeof TriggerDevProtocol | typeof TriggerDevPublicProtocol>;
 
 /** Context (requirements) shared by every generated Trigger.dev operation. */
 export type TriggerDevOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials (`TriggerDevPublicProtocol`). */
+export type TriggerDevPublicOpContext = HttpClient.HttpClient;
 
 export const TriggerDevProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
@@ -47,6 +53,14 @@ export const TriggerDevProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
+  unknownError: (info) => new UnknownTriggerDevError(unknownErrorProps(info)),
+  parseError: ({ body, cause }) => new TriggerDevParseError({ body, cause }),
+});
+
+export const TriggerDevPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (baseUrl) => baseUrl,
+  headers: () => ({}),
   unknownError: (info) => new UnknownTriggerDevError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new TriggerDevParseError({ body, cause }),
 });

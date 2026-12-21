@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +51,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +68,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type ListActivityLogRequestOrdering = "-created_at" | "created_at";
 export type ListActivityLogRequestScope =
@@ -94,6 +112,13 @@ export type ListActivityLogRequestScope =
   | "Team"
   | "Project"
   | "ErrorTrackingIssue"
+  | "ErrorTrackingAssignmentRule"
+  | "ErrorTrackingGroupingRule"
+  | "ErrorTrackingSuppressionRule"
+  | "ErrorTrackingBypassRule"
+  | "ErrorTrackingSeverityRule"
+  | "ErrorTrackingAlert"
+  | "ErrorTrackingSettings"
   | "DataWarehouseExpression"
   | "DataWarehouseSavedQuery"
   | "LegalDocument"
@@ -152,6 +177,7 @@ export type ListActivityLogRequestScope =
   | "SignalReport"
   | "SignalScoutConfig"
   | "SignalSourceConfig"
+  | "SignalSourceSpendLimit"
   | "SignalTeamConfig"
   | "StreamlitApp"
   | "Metric"
@@ -171,8 +197,10 @@ export type ListActivityLogRequestScope =
   | "ReviewRepository"
   | "ReviewProjectSettings"
   | "ReviewInstallationClaim"
-  | "RecommendationResolution";
-/** * `Cohort` - Cohort * `CrossProjectDashboard` - CrossProjectDashboard * `DevGatewayToken` - DevGatewayToken * `FeatureFlag` - FeatureFlag * `Person` - Person * `Group` - Group * `Insight` - Insight * `Plugin` - Plugin * `PluginConfig` - PluginConfig * `HogFunction` - HogFunction * `HogFlow` - HogFlow * `DataManagement` - DataManagement * `EventDefinition` - EventDefinition * `PropertyDefinition` - PropertyDefinition * `Notebook` - Notebook * `GeneratedWidget` - GeneratedWidget * `Canvas` - Canvas * `Endpoint` - Endpoint * `EndpointVersion` - EndpointVersion * `Dashboard` - Dashboard * `Replay` - Replay * `Experiment` - Experiment * `ExperimentHoldout` - ExperimentHoldout * `ExperimentSavedMetric` - ExperimentSavedMetric * `Survey` - Survey * `EarlyAccessFeature` - EarlyAccessFeature * `SessionRecordingPlaylist` - SessionRecordingPlaylist * `ReplayScanner` - ReplayScanner * `ReplayObservation` - ReplayObservation * `VisionAlertConfiguration` - VisionAlertConfiguration * `Comment` - Comment * `Team` - Team * `Project` - Project * `ErrorTrackingIssue` - ErrorTrackingIssue * `DataWarehouseExpression` - DataWarehouseExpression * `DataWarehouseSavedQuery` - DataWarehouseSavedQuery * `LegalDocument` - LegalDocument * `Organization` - Organization * `OrganizationDomain` - OrganizationDomain * `OrganizationIPRestrictions` - OrganizationIPRestrictions * `IdentityProviderConfig` - IdentityProviderConfig * `OrganizationMembership` - OrganizationMembership * `Role` - Role * `UserGroup` - UserGroup * `BatchExport` - BatchExport * `BatchImport` - BatchImport * `ExportedAsset` - ExportedAsset * `Integration` - Integration * `Annotation` - Annotation * `Tag` - Tag * `TaggedItem` - TaggedItem * `Subscription` - Subscription * `PersonalAPIKey` - PersonalAPIKey * `ProjectSecretAPIKey` - ProjectSecretAPIKey * `OAuthApplication` - OAuthApplication * `WorkloadTrustPolicy` - WorkloadTrustPolicy * `WorkloadTrustPolicyRequest` - WorkloadTrustPolicyRequest * `User` - User * `Action` - Action * `AccountView` - AccountView * `AlertConfiguration` - AlertConfiguration * `Threshold` - Threshold * `AlertSubscription` - AlertSubscription * `ExternalDataSource` - ExternalDataSource * `ExternalDataSchema` - ExternalDataSchema * `Evaluation` - Evaluation * `EvaluationDirectory` - EvaluationDirectory * `LLMPrompt` - LLMPrompt * `LLMPromptLabel` - LLMPromptLabel * `LLMSkill` - LLMSkill * `LLMTrace` - LLMTrace * `TraceReview` - TraceReview * `ScoreDefinition` - ScoreDefinition * `AIGatewayCredit` - AIGatewayCredit * `WebAnalyticsFilterPreset` - WebAnalyticsFilterPreset * `CustomerProfileConfig` - CustomerProfileConfig * `Log` - Log * `LogsAlertConfiguration` - LogsAlertConfiguration * `PlatformAlertConfiguration` - PlatformAlertConfiguration * `LogsExclusionRule` - LogsExclusionRule * `LogsRetentionRule` - LogsRetentionRule * `TracesRetentionRule` - TracesRetentionRule * `DashboardWidget` - DashboardWidget * `ProductTour` - ProductTour * `Ticket` - Ticket * `TicketMacro` - TicketMacro * `KnowledgeSource` - KnowledgeSource * `KnowledgeLibrary` - KnowledgeLibrary * `InstanceSetting` - InstanceSetting * `SignalReport` - SignalReport * `SignalScoutConfig` - SignalScoutConfig * `SignalSourceConfig` - SignalSourceConfig * `SignalTeamConfig` - SignalTeamConfig * `StreamlitApp` - StreamlitApp * `Metric` - Metric * `TableCertification` - TableCertification * `DataQualityCheck` - DataQualityCheck * `DataQualityCheckSchedule` - DataQualityCheckSchedule * `WarehouseSuggestion` - WarehouseSuggestion * `AccessControl` - AccessControl * `DataWarehouseTable` - DataWarehouseTable * `DataWarehouseJoin` - DataWarehouseJoin * `Billing` - Billing * `Loop` - Loop * `SandboxEnvironment` - SandboxEnvironment * `SandboxCustomImage` - SandboxCustomImage * `StamphogRepoConfig` - StamphogRepoConfig * `StamphogProjectSettings` - StamphogProjectSettings * `ReviewRepository` - ReviewRepository * `ReviewProjectSettings` - ReviewProjectSettings * `ReviewInstallationClaim` - ReviewInstallationClaim * `RecommendationResolution` - RecommendationResolution */
+  | "RecommendationResolution"
+  | "AutoresearchProjectSettings"
+  | "SharedArtifact";
+/** * `Cohort` - Cohort * `CrossProjectDashboard` - CrossProjectDashboard * `DevGatewayToken` - DevGatewayToken * `FeatureFlag` - FeatureFlag * `Person` - Person * `Group` - Group * `Insight` - Insight * `Plugin` - Plugin * `PluginConfig` - PluginConfig * `HogFunction` - HogFunction * `HogFlow` - HogFlow * `DataManagement` - DataManagement * `EventDefinition` - EventDefinition * `PropertyDefinition` - PropertyDefinition * `Notebook` - Notebook * `GeneratedWidget` - GeneratedWidget * `Canvas` - Canvas * `Endpoint` - Endpoint * `EndpointVersion` - EndpointVersion * `Dashboard` - Dashboard * `Replay` - Replay * `Experiment` - Experiment * `ExperimentHoldout` - ExperimentHoldout * `ExperimentSavedMetric` - ExperimentSavedMetric * `Survey` - Survey * `EarlyAccessFeature` - EarlyAccessFeature * `SessionRecordingPlaylist` - SessionRecordingPlaylist * `ReplayScanner` - ReplayScanner * `ReplayObservation` - ReplayObservation * `VisionAlertConfiguration` - VisionAlertConfiguration * `Comment` - Comment * `Team` - Team * `Project` - Project * `ErrorTrackingIssue` - ErrorTrackingIssue * `ErrorTrackingAssignmentRule` - ErrorTrackingAssignmentRule * `ErrorTrackingGroupingRule` - ErrorTrackingGroupingRule * `ErrorTrackingSuppressionRule` - ErrorTrackingSuppressionRule * `ErrorTrackingBypassRule` - ErrorTrackingBypassRule * `ErrorTrackingSeverityRule` - ErrorTrackingSeverityRule * `ErrorTrackingAlert` - ErrorTrackingAlert * `ErrorTrackingSettings` - ErrorTrackingSettings * `DataWarehouseExpression` - DataWarehouseExpression * `DataWarehouseSavedQuery` - DataWarehouseSavedQuery * `LegalDocument` - LegalDocument * `Organization` - Organization * `OrganizationDomain` - OrganizationDomain * `OrganizationIPRestrictions` - OrganizationIPRestrictions * `IdentityProviderConfig` - IdentityProviderConfig * `OrganizationMembership` - OrganizationMembership * `Role` - Role * `UserGroup` - UserGroup * `BatchExport` - BatchExport * `BatchImport` - BatchImport * `ExportedAsset` - ExportedAsset * `Integration` - Integration * `Annotation` - Annotation * `Tag` - Tag * `TaggedItem` - TaggedItem * `Subscription` - Subscription * `PersonalAPIKey` - PersonalAPIKey * `ProjectSecretAPIKey` - ProjectSecretAPIKey * `OAuthApplication` - OAuthApplication * `WorkloadTrustPolicy` - WorkloadTrustPolicy * `WorkloadTrustPolicyRequest` - WorkloadTrustPolicyRequest * `User` - User * `Action` - Action * `AccountView` - AccountView * `AlertConfiguration` - AlertConfiguration * `Threshold` - Threshold * `AlertSubscription` - AlertSubscription * `ExternalDataSource` - ExternalDataSource * `ExternalDataSchema` - ExternalDataSchema * `Evaluation` - Evaluation * `EvaluationDirectory` - EvaluationDirectory * `LLMPrompt` - LLMPrompt * `LLMPromptLabel` - LLMPromptLabel * `LLMSkill` - LLMSkill * `LLMTrace` - LLMTrace * `TraceReview` - TraceReview * `ScoreDefinition` - ScoreDefinition * `AIGatewayCredit` - AIGatewayCredit * `WebAnalyticsFilterPreset` - WebAnalyticsFilterPreset * `CustomerProfileConfig` - CustomerProfileConfig * `Log` - Log * `LogsAlertConfiguration` - LogsAlertConfiguration * `PlatformAlertConfiguration` - PlatformAlertConfiguration * `LogsExclusionRule` - LogsExclusionRule * `LogsRetentionRule` - LogsRetentionRule * `TracesRetentionRule` - TracesRetentionRule * `DashboardWidget` - DashboardWidget * `ProductTour` - ProductTour * `Ticket` - Ticket * `TicketMacro` - TicketMacro * `KnowledgeSource` - KnowledgeSource * `KnowledgeLibrary` - KnowledgeLibrary * `InstanceSetting` - InstanceSetting * `SignalReport` - SignalReport * `SignalScoutConfig` - SignalScoutConfig * `SignalSourceConfig` - SignalSourceConfig * `SignalSourceSpendLimit` - SignalSourceSpendLimit * `SignalTeamConfig` - SignalTeamConfig * `StreamlitApp` - StreamlitApp * `Metric` - Metric * `TableCertification` - TableCertification * `DataQualityCheck` - DataQualityCheck * `DataQualityCheckSchedule` - DataQualityCheckSchedule * `WarehouseSuggestion` - WarehouseSuggestion * `AccessControl` - AccessControl * `DataWarehouseTable` - DataWarehouseTable * `DataWarehouseJoin` - DataWarehouseJoin * `Billing` - Billing * `Loop` - Loop * `SandboxEnvironment` - SandboxEnvironment * `SandboxCustomImage` - SandboxCustomImage * `StamphogRepoConfig` - StamphogRepoConfig * `StamphogProjectSettings` - StamphogProjectSettings * `ReviewRepository` - ReviewRepository * `ReviewProjectSettings` - ReviewProjectSettings * `ReviewInstallationClaim` - ReviewInstallationClaim * `RecommendationResolution` - RecommendationResolution * `AutoresearchProjectSettings` - AutoresearchProjectSettings * `SharedArtifact` - SharedArtifact */
 export type ListActivityLogRequestScopesItem =
   | "Cohort"
   | "CrossProjectDashboard"
@@ -208,6 +236,13 @@ export type ListActivityLogRequestScopesItem =
   | "Team"
   | "Project"
   | "ErrorTrackingIssue"
+  | "ErrorTrackingAssignmentRule"
+  | "ErrorTrackingGroupingRule"
+  | "ErrorTrackingSuppressionRule"
+  | "ErrorTrackingBypassRule"
+  | "ErrorTrackingSeverityRule"
+  | "ErrorTrackingAlert"
+  | "ErrorTrackingSettings"
   | "DataWarehouseExpression"
   | "DataWarehouseSavedQuery"
   | "LegalDocument"
@@ -266,6 +301,7 @@ export type ListActivityLogRequestScopesItem =
   | "SignalReport"
   | "SignalScoutConfig"
   | "SignalSourceConfig"
+  | "SignalSourceSpendLimit"
   | "SignalTeamConfig"
   | "StreamlitApp"
   | "Metric"
@@ -285,7 +321,9 @@ export type ListActivityLogRequestScopesItem =
   | "ReviewRepository"
   | "ReviewProjectSettings"
   | "ReviewInstallationClaim"
-  | "RecommendationResolution";
+  | "RecommendationResolution"
+  | "AutoresearchProjectSettings"
+  | "SharedArtifact";
 export type ListActivityLogRequestScopesList = Array<
   ListActivityLogRequestScopesItem | (string & {})
 >;
@@ -302,7 +340,7 @@ export interface ListActivityLogRequest {
   page?: number | undefined;
   /** Number of results per page (default: 100, max: 1000). */
   page_size?: number | undefined;
-  /** Filter by a single activity scope, e.g. "FeatureFlag", "Insight", "Dashboard", "Experiment". * `Cohort` - Cohort * `CrossProjectDashboard` - CrossProjectDashboard * `DevGatewayToken` - DevGatewayToken * `FeatureFlag` - FeatureFlag * `Person` - Person * `Group` - Group * `Insight` - Insight * `Plugin` - Plugin * `PluginConfig` - PluginConfig * `HogFunction` - HogFunction * `HogFlow` - HogFlow * `DataManagement` - DataManagement * `EventDefinition` - EventDefinition * `PropertyDefinition` - PropertyDefinition * `Notebook` - Notebook * `GeneratedWidget` - GeneratedWidget * `Canvas` - Canvas * `Endpoint` - Endpoint * `EndpointVersion` - EndpointVersion * `Dashboard` - Dashboard * `Replay` - Replay * `Experiment` - Experiment * `ExperimentHoldout` - ExperimentHoldout * `ExperimentSavedMetric` - ExperimentSavedMetric * `Survey` - Survey * `EarlyAccessFeature` - EarlyAccessFeature * `SessionRecordingPlaylist` - SessionRecordingPlaylist * `ReplayScanner` - ReplayScanner * `ReplayObservation` - ReplayObservation * `VisionAlertConfiguration` - VisionAlertConfiguration * `Comment` - Comment * `Team` - Team * `Project` - Project * `ErrorTrackingIssue` - ErrorTrackingIssue * `DataWarehouseExpression` - DataWarehouseExpression * `DataWarehouseSavedQuery` - DataWarehouseSavedQuery * `LegalDocument` - LegalDocument * `Organization` - Organization * `OrganizationDomain` - OrganizationDomain * `OrganizationIPRestrictions` - OrganizationIPRestrictions * `IdentityProviderConfig` - IdentityProviderConfig * `OrganizationMembership` - OrganizationMembership * `Role` - Role * `UserGroup` - UserGroup * `BatchExport` - BatchExport * `BatchImport` - BatchImport * `ExportedAsset` - ExportedAsset * `Integration` - Integration * `Annotation` - Annotation * `Tag` - Tag * `TaggedItem` - TaggedItem * `Subscription` - Subscription * `PersonalAPIKey` - PersonalAPIKey * `ProjectSecretAPIKey` - ProjectSecretAPIKey * `OAuthApplication` - OAuthApplication * `WorkloadTrustPolicy` - WorkloadTrustPolicy * `WorkloadTrustPolicyRequest` - WorkloadTrustPolicyRequest * `User` - User * `Action` - Action * `AccountView` - AccountView * `AlertConfiguration` - AlertConfiguration * `Threshold` - Threshold * `AlertSubscription` - AlertSubscription * `ExternalDataSource` - ExternalDataSource * `ExternalDataSchema` - ExternalDataSchema * `Evaluation` - Evaluation * `EvaluationDirectory` - EvaluationDirectory * `LLMPrompt` - LLMPrompt * `LLMPromptLabel` - LLMPromptLabel * `LLMSkill` - LLMSkill * `LLMTrace` - LLMTrace * `TraceReview` - TraceReview * `ScoreDefinition` - ScoreDefinition * `AIGatewayCredit` - AIGatewayCredit * `WebAnalyticsFilterPreset` - WebAnalyticsFilterPreset * `CustomerProfileConfig` - CustomerProfileConfig * `Log` - Log * `LogsAlertConfiguration` - LogsAlertConfiguration * `PlatformAlertConfiguration` - PlatformAlertConfiguration * `LogsExclusionRule` - LogsExclusionRule * `LogsRetentionRule` - LogsRetentionRule * `TracesRetentionRule` - TracesRetentionRule * `DashboardWidget` - DashboardWidget * `ProductTour` - ProductTour * `Ticket` - Ticket * `TicketMacro` - TicketMacro * `KnowledgeSource` - KnowledgeSource * `KnowledgeLibrary` - KnowledgeLibrary * `InstanceSetting` - InstanceSetting * `SignalReport` - SignalReport * `SignalScoutConfig` - SignalScoutConfig * `SignalSourceConfig` - SignalSourceConfig * `SignalTeamConfig` - SignalTeamConfig * `StreamlitApp` - StreamlitApp * `Metric` - Metric * `TableCertification` - TableCertification * `DataQualityCheck` - DataQualityCheck * `DataQualityCheckSchedule` - DataQualityCheckSchedule * `WarehouseSuggestion` - WarehouseSuggestion * `AccessControl` - AccessControl * `DataWarehouseTable` - DataWarehouseTable * `DataWarehouseJoin` - DataWarehouseJoin * `Billing` - Billing * `Loop` - Loop * `SandboxEnvironment` - SandboxEnvironment * `SandboxCustomImage` - SandboxCustomImage * `StamphogRepoConfig` - StamphogRepoConfig * `StamphogProjectSettings` - StamphogProjectSettings * `ReviewRepository` - ReviewRepository * `ReviewProjectSettings` - ReviewProjectSettings * `ReviewInstallationClaim` - ReviewInstallationClaim * `RecommendationResolution` - RecommendationResolution */
+  /** Filter by a single activity scope, e.g. "FeatureFlag", "Insight", "Dashboard", "Experiment". * `Cohort` - Cohort * `CrossProjectDashboard` - CrossProjectDashboard * `DevGatewayToken` - DevGatewayToken * `FeatureFlag` - FeatureFlag * `Person` - Person * `Group` - Group * `Insight` - Insight * `Plugin` - Plugin * `PluginConfig` - PluginConfig * `HogFunction` - HogFunction * `HogFlow` - HogFlow * `DataManagement` - DataManagement * `EventDefinition` - EventDefinition * `PropertyDefinition` - PropertyDefinition * `Notebook` - Notebook * `GeneratedWidget` - GeneratedWidget * `Canvas` - Canvas * `Endpoint` - Endpoint * `EndpointVersion` - EndpointVersion * `Dashboard` - Dashboard * `Replay` - Replay * `Experiment` - Experiment * `ExperimentHoldout` - ExperimentHoldout * `ExperimentSavedMetric` - ExperimentSavedMetric * `Survey` - Survey * `EarlyAccessFeature` - EarlyAccessFeature * `SessionRecordingPlaylist` - SessionRecordingPlaylist * `ReplayScanner` - ReplayScanner * `ReplayObservation` - ReplayObservation * `VisionAlertConfiguration` - VisionAlertConfiguration * `Comment` - Comment * `Team` - Team * `Project` - Project * `ErrorTrackingIssue` - ErrorTrackingIssue * `ErrorTrackingAssignmentRule` - ErrorTrackingAssignmentRule * `ErrorTrackingGroupingRule` - ErrorTrackingGroupingRule * `ErrorTrackingSuppressionRule` - ErrorTrackingSuppressionRule * `ErrorTrackingBypassRule` - ErrorTrackingBypassRule * `ErrorTrackingSeverityRule` - ErrorTrackingSeverityRule * `ErrorTrackingAlert` - ErrorTrackingAlert * `ErrorTrackingSettings` - ErrorTrackingSettings * `DataWarehouseExpression` - DataWarehouseExpression * `DataWarehouseSavedQuery` - DataWarehouseSavedQuery * `LegalDocument` - LegalDocument * `Organization` - Organization * `OrganizationDomain` - OrganizationDomain * `OrganizationIPRestrictions` - OrganizationIPRestrictions * `IdentityProviderConfig` - IdentityProviderConfig * `OrganizationMembership` - OrganizationMembership * `Role` - Role * `UserGroup` - UserGroup * `BatchExport` - BatchExport * `BatchImport` - BatchImport * `ExportedAsset` - ExportedAsset * `Integration` - Integration * `Annotation` - Annotation * `Tag` - Tag * `TaggedItem` - TaggedItem * `Subscription` - Subscription * `PersonalAPIKey` - PersonalAPIKey * `ProjectSecretAPIKey` - ProjectSecretAPIKey * `OAuthApplication` - OAuthApplication * `WorkloadTrustPolicy` - WorkloadTrustPolicy * `WorkloadTrustPolicyRequest` - WorkloadTrustPolicyRequest * `User` - User * `Action` - Action * `AccountView` - AccountView * `AlertConfiguration` - AlertConfiguration * `Threshold` - Threshold * `AlertSubscription` - AlertSubscription * `ExternalDataSource` - ExternalDataSource * `ExternalDataSchema` - ExternalDataSchema * `Evaluation` - Evaluation * `EvaluationDirectory` - EvaluationDirectory * `LLMPrompt` - LLMPrompt * `LLMPromptLabel` - LLMPromptLabel * `LLMSkill` - LLMSkill * `LLMTrace` - LLMTrace * `TraceReview` - TraceReview * `ScoreDefinition` - ScoreDefinition * `AIGatewayCredit` - AIGatewayCredit * `WebAnalyticsFilterPreset` - WebAnalyticsFilterPreset * `CustomerProfileConfig` - CustomerProfileConfig * `Log` - Log * `LogsAlertConfiguration` - LogsAlertConfiguration * `PlatformAlertConfiguration` - PlatformAlertConfiguration * `LogsExclusionRule` - LogsExclusionRule * `LogsRetentionRule` - LogsRetentionRule * `TracesRetentionRule` - TracesRetentionRule * `DashboardWidget` - DashboardWidget * `ProductTour` - ProductTour * `Ticket` - Ticket * `TicketMacro` - TicketMacro * `KnowledgeSource` - KnowledgeSource * `KnowledgeLibrary` - KnowledgeLibrary * `InstanceSetting` - InstanceSetting * `SignalReport` - SignalReport * `SignalScoutConfig` - SignalScoutConfig * `SignalSourceConfig` - SignalSourceConfig * `SignalSourceSpendLimit` - SignalSourceSpendLimit * `SignalTeamConfig` - SignalTeamConfig * `StreamlitApp` - StreamlitApp * `Metric` - Metric * `TableCertification` - TableCertification * `DataQualityCheck` - DataQualityCheck * `DataQualityCheckSchedule` - DataQualityCheckSchedule * `WarehouseSuggestion` - WarehouseSuggestion * `AccessControl` - AccessControl * `DataWarehouseTable` - DataWarehouseTable * `DataWarehouseJoin` - DataWarehouseJoin * `Billing` - Billing * `Loop` - Loop * `SandboxEnvironment` - SandboxEnvironment * `SandboxCustomImage` - SandboxCustomImage * `StamphogRepoConfig` - StamphogRepoConfig * `StamphogProjectSettings` - StamphogProjectSettings * `ReviewRepository` - ReviewRepository * `ReviewProjectSettings` - ReviewProjectSettings * `ReviewInstallationClaim` - ReviewInstallationClaim * `RecommendationResolution` - RecommendationResolution * `AutoresearchProjectSettings` - AutoresearchProjectSettings * `SharedArtifact` - SharedArtifact */
   scope?: ListActivityLogRequestScope | (string & {}) | undefined;
   /** Filter by multiple activity scopes, comma-separated. Values must be valid ActivityScope enum values. E.g. "FeatureFlag,Insight". */
   scopes?: ListActivityLogRequestScopesList | undefined;

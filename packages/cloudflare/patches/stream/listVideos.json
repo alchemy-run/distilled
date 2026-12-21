@@ -1,0 +1,13 @@
+{
+  "description": "Align stream#List with distilled cloudflare/stream listStreams",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.stream#ListVideos/traits/smithy.api#paginated",
+      "value": {
+        "mode": "single",
+        "items": "result"
+      }
+    }
+  ]
+}

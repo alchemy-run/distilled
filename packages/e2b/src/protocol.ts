@@ -1,9 +1,3 @@
-import type { ErrorOf, Protocol } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorInfo,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * E2B protocols -- the shared REST protocol instantiated once per E2B host.
  *
@@ -15,6 +9,8 @@ import {
  *
  *   * {@link E2BProtocol} -- the control plane, with the team API key and,
  *     when configured, the access token and team id.
+ *   * {@link E2BPublicProtocol} -- the control-plane operations the spec
+ *     marks public, with no credentials.
  *   * {@link EnvdProtocol} -- envd inside one sandbox, addressed and
  *     authenticated by the {@link SandboxConnection} on the calling fiber.
  *     The Connect services (`process`, `filesystem`) are unary Connect-JSON
@@ -24,6 +20,13 @@ import {
  *
  * Neither data-plane protocol sends the team API key.
  */
+
+import type { ErrorOf, Protocol } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Fiber from "effect/Fiber";
@@ -32,6 +35,7 @@ import * as Redacted from "effect/Redacted";
 import type * as AST from "effect/SchemaAST";
 import * as Stream from "effect/Stream";
 import {
+  ApiBaseUrl,
   apiBaseUrlFor,
   Credentials,
   DEFAULT_DOMAIN,
@@ -55,10 +59,18 @@ import { basicAuthorization, RunAsUser, withRunAsUser } from "./run-as-user.ts";
  */
 export type E2BOpError =
   | E2BServiceError
-  | ErrorOf<typeof E2BProtocol | typeof EnvdProtocol | typeof VolumeContentProtocol>;
+  | ErrorOf<
+      | typeof E2BProtocol
+      | typeof E2BPublicProtocol
+      | typeof EnvdProtocol
+      | typeof VolumeContentProtocol
+    >;
 
 /** Context (requirements) of a control-plane operation. */
 export type E2BOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of a control-plane operation the spec marks public, which sends no credentials. */
+export type E2BPublicOpContext = HttpClient.HttpClient;
 
 /** Context (requirements) of an envd operation: the sandbox, not the team key. */
 export type EnvdOpContext = SandboxConnection | HttpClient.HttpClient;
@@ -85,6 +97,14 @@ export const E2BProtocol = /*@__PURE__*/ restProtocol({
     if (creds.teamId !== undefined && creds.teamId !== "") headers["X-Team-ID"] = creds.teamId;
     return headers;
   },
+  unknownError,
+  parseError,
+});
+
+export const E2BPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
   unknownError,
   parseError,
 });

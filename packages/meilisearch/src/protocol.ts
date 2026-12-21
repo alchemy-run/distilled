@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * MeilisearchProtocol -- hand-written.
  *
@@ -16,10 +14,13 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             operation's typed error classes by status, then the shared
  *             HTTP-status classes, then {@link UnknownMeilisearchError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import {
   UnknownMeilisearchError,
   MeilisearchParseError,
@@ -34,10 +35,15 @@ import {
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
-export type MeilisearchOpError = MeilisearchServiceError | ErrorOf<typeof MeilisearchProtocol>;
+export type MeilisearchOpError =
+  | MeilisearchServiceError
+  | ErrorOf<typeof MeilisearchProtocol | typeof MeilisearchPublicProtocol>;
 
 /** Context (requirements) shared by every generated Meilisearch operation. */
 export type MeilisearchOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials (`MeilisearchPublicProtocol`). */
+export type MeilisearchPublicOpContext = HttpClient.HttpClient;
 
 export const MeilisearchProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
@@ -49,6 +55,14 @@ export const MeilisearchProtocol = /*@__PURE__*/ restProtocol({
   }),
   // Meilisearch's error body is `{ message, code, type, link }` -- the
   // factory's default lenient envelope covers `code`/`message`.
+  unknownError: (info) => new UnknownMeilisearchError(unknownErrorProps(info)),
+  parseError: ({ body, cause }) => new MeilisearchParseError({ body, cause }),
+});
+
+export const MeilisearchPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (baseUrl) => baseUrl,
+  headers: () => ({}),
   unknownError: (info) => new UnknownMeilisearchError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new MeilisearchParseError({ body, cause }),
 });

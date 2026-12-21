@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  unknownErrorProps,
-  type RestErrorEnvelope,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * DopplerProtocol -- hand-written.
  *
@@ -21,6 +15,13 @@ import {
  *             then the shared HTTP-status classes, then
  *             {@link UnknownDopplerError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  unknownErrorProps,
+  type RestErrorEnvelope,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Arr from "effect/Array";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
@@ -66,9 +67,6 @@ export const DopplerProtocol = /*@__PURE__*/ restProtocol({
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
-    // Download negotiates its default format from Accept; without it the
-    // API returns 415 unless the caller explicitly supplies format=json.
-    Accept: "application/json",
   }),
   errorEnvelope,
   unknownError: (info) => new UnknownDopplerError(unknownErrorProps(info)),
@@ -80,7 +78,7 @@ export type DopplerPublicOpContext = HttpClient.HttpClient;
 export const DopplerPublicProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.succeed(undefined),
   baseUrl: () => DEFAULT_API_BASE_URL,
-  headers: () => ({ Accept: "application/json" }),
+  headers: () => ({}),
   errorEnvelope,
   unknownError: (info) => new UnknownDopplerError({ ...unknownErrorProps(info), body: undefined }),
   parseError: ({ body, cause }) => new DopplerParseError({ body, cause }),

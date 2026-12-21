@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Porkbun credentials -- hand-written.
  *
@@ -8,6 +7,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * current credentials on every request (the protocol resolves it per
  * request on the calling fiber).
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -58,8 +60,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.PORKBUN_API_KEY;
-      const secretApiKey = process.env.PORKBUN_SECRET_API_KEY;
+      const apiKey = yield* EffectConfig.get("PORKBUN_API_KEY");
+      const secretApiKey = yield* EffectConfig.get("PORKBUN_SECRET_API_KEY");
 
       if (!apiKey || !secretApiKey) {
         return yield* new ConfigError({
@@ -70,7 +72,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
       return {
         apiKey: Redacted.make(apiKey),
         secretApiKey: Redacted.make(secretApiKey),
-        apiBaseUrl: process.env.PORKBUN_API_BASE_URL ?? DEFAULT_API_BASE_URL,
+        apiBaseUrl: (yield* EffectConfig.get("PORKBUN_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
       };
     }),
     (config) => Effect.succeed(config),

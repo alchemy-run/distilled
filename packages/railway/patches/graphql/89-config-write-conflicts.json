@@ -1,0 +1,43 @@
+{
+  "description": "Type the two ways Railway refuses an environment config write that conflicts with another writer, both of which decoded as catch-alls. An IaC address another config partial owns: observed live on Mutation.environmentApplyChangeSet (2026-10-23) with BAD_USER_INPUT 'Cannot manage service \"svc-a\": already managed by partial \"probe-a\".', matched by message since Railway moves its codes without notice. A write whose baseConfigEtag no longer matches the environment: the extensions code STALE_ENVIRONMENT_BASE, named by the Railway TS SDK at 97fdb4f (src/core/errors.ts:53-57); the Railway CLI 5.71.0 sends baseConfigEtag on environmentApplyChangeSet (src/iac/engine.rs:728-745) and on environmentIacPartialTransfer and environmentIacPartialRelease (src/iac/ownership.rs:155-172). Observed live on 2026-10-30: a ChangeSet sent with a superseded etag decoded as UnknownGraphQLError before this patch and as RailwayStaleEnvironmentBase with it. Marked nonretryable because resending the same mutation with the same stale etag always fails again; callers must re-read the environment and rebuild the write with the new etag. The message is not published, so that matcher is code-only.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/errors/RailwayIacPartialConflict",
+      "value": {
+        "description": "Another Railway config partial owns this IaC address, so the change is refused. Release or transfer the address first.",
+        "category": "conflict",
+        "matchers": [{ "messageIncludes": "already managed by partial" }]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/environmentApplyChangeSet/errors/-",
+      "value": "RailwayIacPartialConflict"
+    },
+    {
+      "op": "add",
+      "path": "/errors/RailwayStaleEnvironmentBase",
+      "value": {
+        "description": "The environment changed after the caller read its configEtag, so Railway refused a write sent with that etag as baseConfigEtag. Read the environment again and decide again before retrying with the new etag.",
+        "category": "conflict",
+        "matchers": [{ "code": "STALE_ENVIRONMENT_BASE" }]
+      }
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/environmentApplyChangeSet/errors/-",
+      "value": "RailwayStaleEnvironmentBase"
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/environmentIacPartialTransfer/errors/-",
+      "value": "RailwayStaleEnvironmentBase"
+    },
+    {
+      "op": "add",
+      "path": "/types/Mutation/fields/environmentIacPartialRelease/errors/-",
+      "value": "RailwayStaleEnvironmentBase"
+    }
+  ]
+}

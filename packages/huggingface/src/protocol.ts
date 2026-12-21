@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * HuggingFaceProtocol -- the shared bearer-REST protocol instantiated for the
  * Hugging Face Hub.
@@ -19,10 +13,17 @@ import {
  * https://huggingface.co/.well-known/openapi.json is the moving target the
  * SDK regenerates against.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import {
   UnknownHuggingFaceError,
   HuggingFaceParseError,
@@ -37,10 +38,15 @@ import {
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
-export type HuggingFaceOpError = HuggingFaceServiceError | ErrorOf<typeof HuggingFaceProtocol>;
+export type HuggingFaceOpError =
+  | HuggingFaceServiceError
+  | ErrorOf<typeof HuggingFaceProtocol | typeof HuggingFacePublicProtocol>;
 
 /** Context (requirements) shared by every generated Hugging Face operation. */
 export type HuggingFaceOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials (`HuggingFacePublicProtocol`). */
+export type HuggingFacePublicOpContext = HttpClient.HttpClient;
 
 /**
  * Hub error bodies: `{ error: "<message>" }` in the common case,
@@ -68,6 +74,15 @@ export const HuggingFaceProtocol = /*@__PURE__*/ restProtocol({
   headers: (creds) => ({
     Authorization: `Bearer ${Redacted.value(creds.token)}`,
   }),
+  errorEnvelope,
+  unknownError: (info) => new UnknownHuggingFaceError(unknownErrorProps(info)),
+  parseError: ({ body, cause }) => new HuggingFaceParseError({ body, cause }),
+});
+
+export const HuggingFacePublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (baseUrl) => baseUrl,
+  headers: () => ({}),
   errorEnvelope,
   unknownError: (info) => new UnknownHuggingFaceError(unknownErrorProps(info)),
   parseError: ({ body, cause }) => new HuggingFaceParseError({ body, cause }),

@@ -1,12 +1,13 @@
-import { toBase64 } from "@distilled.cloud/core/base64";
-import { Crypto } from "@distilled.cloud/core/crypto";
-import type { Request } from "@distilled.cloud/s3/client/request";
-import { CryptoError, InvalidSigningUrl } from "@distilled.cloud/s3/SigV4";
 /**
  * Legacy Signature Version 2 request signing, used by SimpleDB only. It is
  * reached through the `AwsAuthSigv2` trait, so programs that do not use
  * SimpleDB do not bundle it.
  */
+
+import { toBase64 } from "@distilled.cloud/core/base64";
+import { Crypto } from "@distilled.cloud/core/crypto";
+import type { Request } from "@distilled.cloud/s3/client/request";
+import { CryptoError, InvalidSigningUrl } from "@distilled.cloud/s3/SigV4";
 import * as Effect from "effect/Effect";
 import { pipe } from "effect/Function";
 import * as HttpBody from "effect/http/HttpBody";

@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** How to review the ad again. `website` reviews it against its website as it is now. */
@@ -191,6 +203,14 @@ export interface AdCreative {
   url: string | null;
 }
 export type AdCreativesList = Array<AdCreative>;
+/** Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`. */
+export type AdDeclineReason =
+  | "off_brand"
+  | "wrong_offer"
+  | "misleading"
+  | "low_quality"
+  | "other"
+  | "expired";
 /** Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned. */
 export type AdDeliveryStatus =
   | "rejected"
@@ -201,9 +221,12 @@ export type AdDeliveryStatus =
   | "revise_content"
   | "issues"
   | "scheduled"
+  | "completed"
   | "off_schedule"
   | "learning"
-  | "active";
+  | "active"
+  | "pending_approval"
+  | "declined";
 export interface AdText {
   /** Always `null`. Translations are no longer available. */
   language: string | null;
@@ -232,6 +255,61 @@ export interface AdPlatformIssue {
 }
 export type AdIssuesList = Array<AdPlatformIssue>;
 export type AdPrimaryTextsList = Array<AdText>;
+export interface FileMultipartUrl {
+  /** The 1-based index of this part within the multipart upload. */
+  part_number: number;
+  /** The presigned URL to PUT this part's bytes to. */
+  url: string;
+}
+export type FileMultipartUploadUrlsList = Array<FileMultipartUrl>;
+/** Where the file is in its upload lifecycle. */
+export type FileUploadStatus = "pending" | "processing" | "ready" | "failed";
+/** `public` files are served from an unsigned CDN URL. `private` files are served from a signed URL that expires. */
+export type FileVisibility = "public" | "private";
+export interface File {
+  /** BlurHash placeholder for an image or video. Null when unavailable or removed by moderation. */
+  blurhash: string | null;
+  /** The original file's MIME type, for example `application/pdf`. It is kept when moderation removes the file. */
+  content_type: string | null;
+  /** When the file was created, as an ISO 8601 timestamp. */
+  created_at: string;
+  /** Audio or video duration in seconds. Null when unavailable or removed by moderation. */
+  duration_seconds: number | null;
+  /** The original filename, including its extension. */
+  filename: string | null;
+  /** Image or video height in pixels. Null when unavailable or removed by moderation. */
+  height: number | null;
+  /** The file's ID, prefixed `file_`. */
+  id: string;
+  /** The byte size each part (except the last) must be. Present only on create, and only for multipart uploads. */
+  multipart_chunk_size?: number | null | undefined;
+  /** The ID of the multipart upload, passed back to `complete`. Present only on create, and only for multipart uploads. */
+  multipart_upload_id?: string | null | undefined;
+  multipart_upload_urls?: FileMultipartUploadUrlsList | null | undefined;
+  /** The type of this object, always `file`. */
+  object: string;
+  /** URL to the optimized file. `null` when no optimized version is available. */
+  optimized_url: string | null;
+  /** Whether moderation removed the file. When `true`, `url` serves a replacement image. `filename`, `size` and `content_type` still describe the original file. */
+  removed_by_moderation: boolean;
+  /** The file size in bytes. `null` until the upload has finished. */
+  size: number | null;
+  /** Headers to send with the upload PUT. Present only on create. */
+  upload_headers?: unknown | undefined;
+  /** Where the file is in its upload lifecycle. */
+  upload_status: FileUploadStatus;
+  /** Presigned URL to PUT the file's bytes to. Present only on create, and only for single-part uploads. */
+  upload_url?: string | null | undefined;
+  /** A URL to download the file. Public files get a permanent CDN URL, and private files get a signed URL that expires. `null` until the upload has finished. When moderation removes the file, a replacement image URL. */
+  url: string | null;
+  /** `public` files are served from an unsigned CDN URL. `private` files are served from a signed URL that expires. */
+  visibility: FileVisibility;
+  /** Audio waveform URL. Null when unavailable or removed by moderation. */
+  waveform_url: string | null;
+  /** Image or video width in pixels. Null when unavailable or removed by moderation. */
+  width: number | null;
+}
+export type AdReferenceFilesList = Array<File>;
 /** The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event. */
 export type AdResultEvent =
   | "purchase"
@@ -245,8 +323,14 @@ export type AdResultEvent =
   | "custom"
   | "messaging_conversation"
   | "impressions";
-/** Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review. */
-export type AdStatus = "active" | "paused" | "in_review" | "rejected";
+/** Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it. */
+export type AdStatus =
+  | "active"
+  | "paused"
+  | "in_review"
+  | "rejected"
+  | "pending_approval"
+  | "declined";
 export interface Ad {
   /** The ad campaign this ad belongs to. */
   ad_campaign: AdEntityReference;
@@ -307,6 +391,10 @@ export interface Ad {
   custom_event_counts: unknown;
   /** Conversion value attributed to each custom event, keyed by event name like custom_event_counts. Sums the value passed to whop.track, normalized to USD; events fired without a value contribute 0. */
   custom_event_values: unknown;
+  /** The business's note on why it declined the ad. `null` unless `status` is `declined`, and when `decline_reason` is `expired`. */
+  decline_note: string | null;
+  /** Why the business declined the ad. `expired` means the business did not decide within 7 days. `null` unless `status` is `declined`. */
+  decline_reason: AdDeclineReason | null;
   /** Whether the ad is delivering right now, and if not, why. When several states apply at once, the highest-precedence one is returned. */
   delivery_status: AdDeliveryStatus;
   descriptions: AdDescriptionsList;
@@ -331,6 +419,7 @@ export interface Ad {
   purchases: number;
   /** The number of unique people who saw this. */
   reach: number;
+  reference_files: AdReferenceFilesList;
   /** The Whop pixel event whose attributed count represents results. It's the optimization goal, or the highest-volume attributed event for a campaign that budgets per ad group. `impressions` counts reported impressions. `null` when the goal isn't a Whop-attributed event. */
   result_event: AdResultEvent | null;
   /** The merchant-defined event name when result_event is custom; null for the standard events. */
@@ -347,7 +436,7 @@ export interface Ad {
   spend: number;
   /** The ISO 4217 currency code of all monetary metrics. */
   spend_currency: string | null;
-  /** Whether the ad is enabled. `active` and `paused` are set by you; `in_review` and `rejected` come from ad review. */
+  /** Whether the ad is enabled. `active` and `paused` are set by you. `in_review` and `rejected` come from ad review. An ad that another user adds to the campaign starts as `pending_approval`. It becomes `active` when the business approves it. It becomes `declined` when the business declines it. */
   status: AdStatus;
   /** USD value attributed to submit-application events. Sums the value sent with each event, normalized to USD; events without a value contribute 0. */
   submitted_application_value: number;
@@ -369,6 +458,12 @@ export interface Ad {
   viewed_content_value: number;
   /** Whop pixel-attributed view-content events, last-click. */
   viewed_contents: number;
+}
+export interface ApproveAdRequest {
+  /** The ad ID. */
+  id: string;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
 }
 /** The call-to-action button shown on the ad. */
 export type CreateAdRequestCallToAction =
@@ -428,6 +523,12 @@ export type CreateAdRequestHeadlinesList = Array<CreateAdRequestDescriptionsItem
 export type CreateAdRequestPrimaryTextsItem = CreateAdRequestDescriptionsItem;
 /** The primary text shown in the ad body. Several entries make text variations. */
 export type CreateAdRequestPrimaryTextsList = Array<CreateAdRequestDescriptionsItem>;
+export interface CreateAdRequestReferenceFilesItem {
+  /** Uploaded file ID, prefixed `file_`. */
+  id: string;
+}
+/** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad. */
+export type CreateAdRequestReferenceFilesList = Array<CreateAdRequestReferenceFilesItem>;
 export interface CreateAdRequest {
   /** The account to create an inline `ad_group.ad_campaign` under. Defaults to the account-scoped key's own account. */
   account_id?: string | undefined;
@@ -445,6 +546,8 @@ export interface CreateAdRequest {
   headlines?: CreateAdRequestHeadlinesList | undefined;
   /** The primary text shown in the ad body. Several entries make text variations. */
   primary_texts?: CreateAdRequestPrimaryTextsList | undefined;
+  /** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. They are never shown in the ad. */
+  reference_files?: CreateAdRequestReferenceFilesList | undefined;
   /** The display name of the ad. */
   title?: string | undefined;
   /** The URL the ad links to. Query parameters are merged into url_parameters, so the stored URL is always bare. */
@@ -454,9 +557,35 @@ export interface CreateAdRequest {
   /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
   idempotency_key?: string | undefined;
 }
+/** What the entry is broken down by. */
+export type CreateAdStatsRequestBreakdownsItemDimension =
+  | "age"
+  | "gender"
+  | "country"
+  | "device"
+  | "operating_system"
+  | "placement";
+export interface CreateAdStatsRequestBreakdownsItem {
+  /** What the entry is broken down by. */
+  dimension: CreateAdStatsRequestBreakdownsItemDimension | (string & {});
+  /** This value's impressions in the hour so far. Zero when left out. */
+  impressions?: unknown | undefined;
+  /** The USD to be paid for this value in the hour so far, to the cent, like the hour's own `spend`. */
+  spend: unknown;
+  /** One of Whop's values for the dimension, such as `female` or `25-34`. Send a country as its ISO 3166-1 alpha-2 code. A value outside the list is refused, and the error names the values the dimension takes. */
+  value: string;
+}
+/** The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more. */
+export type CreateAdStatsRequestBreakdownsList = Array<CreateAdStatsRequestBreakdownsItem>;
 export interface CreateAdStatsRequest {
   /** The ad's ID, prefixed `ad_`: the campaign's ad or the runner's copy of it. */
   ad_id: string;
+  /** The bid cap the ad runs under on your network now, in USD to the cent. It's the most the ad bids for a result. Omit or send `null` when it runs without one. */
+  bid_cap?: unknown | null | undefined;
+  /** The ad's hour split by audience or placement, such as by gender or age. Each entry is one value of one dimension, with its spend and impressions so far. A dimension sent replaces what the hour held for it, and a value left out of it drops to zero. A dimension not sent keeps what it held. A dimension's values can add up to less than the hour's totals, but not more. */
+  breakdowns?: CreateAdStatsRequestBreakdownsList | undefined;
+  /** The cost cap the ad runs under on your network now, in USD to the cent. It's the average cost per result the network keeps the ad to. Omit or send `null` when it runs without one. */
+  cost_cap?: unknown | null | undefined;
   /** Start of the hour, on the hour, for an hour that has already started. */
   hour_started_at: string;
   /** The ad's impressions in the hour so far. Zero when left out. */
@@ -476,6 +605,25 @@ export interface Money {
   /** How many decimal places to SHOW. Usually equal to `decimals`, and deliberately not always: COP is charged in centavos but written in whole pesos, so it is `2` and `0`. Format the number in your own locale using this. */
   display_decimals: number;
 }
+/** What the hour is broken down by. */
+export type AdStatBreakdownDimension =
+  | "age"
+  | "gender"
+  | "country"
+  | "device"
+  | "operating_system"
+  | "placement";
+export interface AdStatBreakdown {
+  /** What the hour is broken down by. */
+  dimension: AdStatBreakdownDimension;
+  /** The impressions recorded for this value in the hour. */
+  impressions: number;
+  /** The spend recorded for this value in the hour, exactly as reported. */
+  spend: Money;
+  /** The dimension's value, from Whop's list for that dimension. A country is its ISO 3166-1 alpha-2 code. */
+  value: string;
+}
+export type AdStatBreakdownsList = Array<AdStatBreakdown>;
 export interface AdStat {
   /** The ID of the ad's campaign, prefixed `adcamp_`. */
   ad_campaign_id: string;
@@ -483,14 +631,36 @@ export interface AdStat {
   ad_group_id: string;
   /** The ad's ID, prefixed `ad_`, as sent. */
   ad_id: string;
+  /** The bid cap the runner last reported for the ad. `null` when it reported none. */
+  bid_cap: Money | null;
+  breakdowns: AdStatBreakdownsList;
   /** Always 0. Whop stores no clicks for a runner's hour: an ad's clicks are its Whop pixel page views, counted when its stats are shown. */
   clicks: number;
+  /** The cost cap the runner last reported for the ad. `null` when it reported none. */
+  cost_cap: Money | null;
   /** Start of the hour, as an ISO 8601 timestamp. */
   hour_started_at: string;
   /** The ad's impressions in the hour. */
   impressions: number;
   /** The spend recorded for the ad in the hour, exactly as reported. */
   spend: Money;
+}
+/** Why you decline the ad. */
+export type DeclineAdRequestReason =
+  | "off_brand"
+  | "wrong_offer"
+  | "misleading"
+  | "low_quality"
+  | "other";
+export interface DeclineAdRequest {
+  /** The ad ID. */
+  id: string;
+  /** What to change in the ad. The user who added the ad sees this note. */
+  note: string;
+  /** Why you decline the ad. */
+  reason: DeclineAdRequestReason | (string & {});
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
 }
 export interface DeleteAdRequest {
   /** The ad ID. */
@@ -531,7 +701,13 @@ export interface GetAdRequest {
 }
 export type ListAdsRequestAdCampaignIdsList = Array<string>;
 export type ListAdsRequestAdGroupIdsList = Array<string>;
-export type ListAdsRequestStatus = "active" | "paused" | "in_review" | "rejected";
+export type ListAdsRequestStatus =
+  | "active"
+  | "paused"
+  | "in_review"
+  | "rejected"
+  | "pending_approval"
+  | "declined";
 export type ListAdsRequestOrder =
   | "created_at"
   | "updated_at"
@@ -589,6 +765,8 @@ export interface ListAdsRequest {
   last?: number | undefined;
   /** Return results before this cursor. Use `page_info.start_cursor` from the previous response to fetch the previous page. */
   before?: string | undefined;
+  /** Set to `true` to return the number of matching results in `page_info.total_count`. Send `first=0` as well to return the count without any results. */
+  include_total_count?: boolean | undefined;
 }
 export type ListAdsResponseDataList = Array<Ad>;
 export interface ListAdsResponsePageInfo {
@@ -596,6 +774,10 @@ export interface ListAdsResponsePageInfo {
   has_next_page: boolean;
   has_previous_page: boolean;
   start_cursor: string | null;
+  /** Number of results matching the filters, across every page. Counting stops at 10,000. `null` when `include_total_count` isn't `true`, or when the count ran out of time. */
+  total_count: number | null;
+  /** Whether counting stopped at the limit. `true` means `total_count` is 10,000 or more. */
+  total_count_capped: boolean;
 }
 export interface ListAdsResponse {
   data: ListAdsResponseDataList;
@@ -730,7 +912,7 @@ export interface UpdateAdRequestCreativesItem {
   /** The uploaded file to cut this format out of, prefixed `file_`. Whop cuts the `crop` window out of it, in that file's pixels, and makes the slot's file. Omit it to use `id` as uploaded. */
   source_id?: string | undefined;
 }
-/** The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. */
+/** The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative. */
 export type UpdateAdRequestCreativesList = Array<UpdateAdRequestCreativesItem>;
 export type UpdateAdRequestDescriptionsItem = CreateAdRequestDescriptionsItem;
 /** The description shown on the ad. */
@@ -741,12 +923,15 @@ export type UpdateAdRequestHeadlinesList = Array<CreateAdRequestDescriptionsItem
 export type UpdateAdRequestPrimaryTextsItem = CreateAdRequestDescriptionsItem;
 /** The primary text shown in the ad body. Several entries make text variations. */
 export type UpdateAdRequestPrimaryTextsList = Array<CreateAdRequestDescriptionsItem>;
+export type UpdateAdRequestReferenceFilesItem = CreateAdRequestReferenceFilesItem;
+/** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them. */
+export type UpdateAdRequestReferenceFilesList = Array<CreateAdRequestReferenceFilesItem>;
 export interface UpdateAdRequest {
   /** The ad ID. */
   id: string;
   /** The call-to-action button shown on the ad. */
   call_to_action?: UpdateAdRequestCallToAction | (string & {}) | undefined;
-  /** The ad's creative assets. Each entry is an uploaded file id with an optional format; omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. */
+  /** The ad's creative assets. Each entry is an uploaded file id with an optional format. Omit format for the original asset. Replaces a live ad's creative. Entries with no format replace it with a carousel's ordered cards. Send an empty list to remove the creative. */
   creatives?: UpdateAdRequestCreativesList | undefined;
   /** The description shown on the ad. */
   descriptions?: UpdateAdRequestDescriptionsList | undefined;
@@ -754,6 +939,8 @@ export interface UpdateAdRequest {
   headlines?: UpdateAdRequestHeadlinesList | undefined;
   /** The primary text shown in the ad body. Several entries make text variations. */
   primary_texts?: UpdateAdRequestPrimaryTextsList | undefined;
+  /** Files that give context for the ad, such as product photos, brand guidelines, or example ads. Each file is at most 10 MB. Send PNG, JPEG, WebP, or GIF images, MP4 or MOV videos, PDFs, or plain text or markdown files. Replaces the ad's reference files. Send an empty list to remove them. */
+  reference_files?: UpdateAdRequestReferenceFilesList | undefined;
   /** The display name of the ad. */
   title?: string | undefined;
   /** The URL the ad links to. Query parameters are merged into url_parameters, so the stored URL is always bare. */
@@ -776,8 +963,8 @@ export type AppealAdError = BadRequest | Forbidden | Conflict | WhopOpError;
 /** Appeal an Ad Asks Whop to review the ad again. A `website` appeal reviews the ad against its website as it is now. It only applies to an ad held back for something found on its website. An ad can be appealed once an hour. */
 export const appealAd: API.OperationMethod<AppealAdRequest, Ad, AppealAdError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(96, __c6, 0) as any as S.Schema<AppealAdRequest>,
-    output: __S(124, __c7, 12) as any as S.Schema<Ad>,
+    input: __S(288, __c9, 0) as any as S.Schema<AppealAdRequest>,
+    output: __S(336, __c10, 16) as any as S.Schema<Ad>,
     errors: [BadRequest, Forbidden, Conflict],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -786,12 +973,26 @@ export const appealAd: API.OperationMethod<AppealAdRequest, Ad, AppealAdError, W
     span: "AppealAd",
   }));
 
+export type ApproveAdError = Forbidden | Conflict | WhopOpError;
+/** Approve an Ad Approves an ad that another user added to your campaign. The ad becomes `active` and starts to run. Only an ad with the `status` `pending_approval` can be approved. */
+export const approveAd: API.OperationMethod<ApproveAdRequest, Ad, ApproveAdError, WhopOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(352, __c11, 0) as any as S.Schema<ApproveAdRequest>,
+    output: __S(336, __c10, 16) as any as S.Schema<Ad>,
+    errors: [Forbidden, Conflict],
+    serviceErrors: WhopServiceErrors,
+    protocol: WhopProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ApproveAd",
+  }));
+
 export type CreateAdError = BadRequest | NotFound | Conflict | WhopOpError;
 /** Create an Ad Creates an ad in an ad group. Any campaign status other than `draft` launches the campaign, which requires an ads payment method on the account. */
 export const createAd: API.OperationMethod<CreateAdRequest, Ad, CreateAdError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(128, __c8, 0) as any as S.Schema<CreateAdRequest>,
-    output: __S(124, __c7, 12) as any as S.Schema<Ad>,
+    input: __S(384, __c12, 0) as any as S.Schema<CreateAdRequest>,
+    output: __S(336, __c10, 16) as any as S.Schema<Ad>,
     errors: [BadRequest, NotFound, Conflict],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -801,15 +1002,15 @@ export const createAd: API.OperationMethod<CreateAdRequest, Ad, CreateAdError, W
   }));
 
 export type CreateAdStatsError = Forbidden | NotFound | Conflict | WhopOpError;
-/** Create ad stats Records a runner's stats for one of their ads in one hour, and pays them for the spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the runner's first report on the campaign can be reported too. The spend is recorded and paid as sent, with no markup added. Send it with the runner's markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets the budget. A report that would go past it is refused, and the error names the most the ad's hour can hold. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the ad's campaign gets a 404. */
+/** Create ad stats Records hourly stats for a claimed ad and credits the caller for the reported spend. Send the ad's totals so far for an hour that has started. They replace what the ad held for that hour. Its ad group's and campaign's hours are rebuilt from their ads. The spend can go up but never down. Hours before the caller's first report on the campaign can be reported too. Only an ad with its own image or video can be reported, except on a search campaign. An ad the caller added can be reported once the business approves it. `breakdowns` can split the hour by audience or placement. They show how the hour spent and are never credited on their own. The spend is recorded and credited as sent, with no markup added. Send it with any markup already applied. A day's spend can reach its budget plus 25%. That budget is the ad group's daily budget, or the campaign's when the campaign sets it. On a split campaign, it is the caller's held daily share. A report that would go past it is refused, and the error names the most the ad's hour can hold. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the ad's campaign gets a 404. */
 export const createAdStats: API.OperationMethod<
   CreateAdStatsRequest,
   AdStat,
   CreateAdStatsError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<CreateAdStatsRequest>,
-  output: __S(162, __c10, 2) as any as S.Schema<AdStat>,
+  input: __S(450, __c14, 2) as any as S.Schema<CreateAdStatsRequest>,
+  output: __S(454, __c14, 6) as any as S.Schema<AdStat>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -817,6 +1018,20 @@ export const createAdStats: API.OperationMethod<
   telemetry: TELEMETRY,
   span: "CreateAdStats",
 }));
+
+export type DeclineAdError = BadRequest | Forbidden | Conflict | WhopOpError;
+/** Decline an Ad Declines an ad that another user added to your campaign. The ad becomes `declined` and never runs. Only an ad with the `status` `pending_approval` can be declined. */
+export const declineAd: API.OperationMethod<DeclineAdRequest, Ad, DeclineAdError, WhopOpContext> =
+  /*@__PURE__*/ API.make(() => ({
+    input: __S(480, __c15, 0) as any as S.Schema<DeclineAdRequest>,
+    output: __S(336, __c10, 16) as any as S.Schema<Ad>,
+    errors: [BadRequest, Forbidden, Conflict],
+    serviceErrors: WhopServiceErrors,
+    protocol: WhopProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "DeclineAd",
+  }));
 
 export type DeleteAdError = NotFound | WhopOpError;
 /** Delete an Ad Deletes an ad. */
@@ -826,8 +1041,8 @@ export const deleteAd: API.OperationMethod<
   DeleteAdError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<DeleteAdRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<DeleteAdResponse>,
+  input: __S(512, __c16, 0) as any as S.Schema<DeleteAdRequest>,
+  output: __S(513, __c16, 1) as any as S.Schema<DeleteAdResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -844,8 +1059,8 @@ export const duplicateAd: API.OperationMethod<
   DuplicateAdError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<DuplicateAdRequest>,
-  output: __S(193, __c12, 1) as any as S.Schema<DuplicateAdResponse>,
+  input: __S(32, __c1, 0) as any as S.Schema<DuplicateAdRequest>,
+  output: __S(33, __c1, 1) as any as S.Schema<DuplicateAdResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -858,8 +1073,8 @@ export type GetAdError = NotFound | WhopOpError;
 /** Retrieve an Ad Retrieves a single ad with stats over the requested window. */
 export const getAd: API.OperationMethod<GetAdRequest, Ad, GetAdError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(224, __c14, 0) as any as S.Schema<GetAdRequest>,
-    output: __S(124, __c7, 12) as any as S.Schema<Ad>,
+    input: __S(96, __c3, 0) as any as S.Schema<GetAdRequest>,
+    output: __S(336, __c10, 16) as any as S.Schema<Ad>,
     errors: [NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -878,8 +1093,8 @@ export const listAds: API.PaginatedOperationMethod<
   Ad
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(17, __c1, 1) as any as S.Schema<ListAdsRequest>,
-    output: __S(19, __c1, 3) as any as S.Schema<ListAdsResponse>,
+    input: __S(129, __c4, 1) as any as S.Schema<ListAdsRequest>,
+    output: __S(131, __c4, 3) as any as S.Schema<ListAdsResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -902,8 +1117,8 @@ export type PauseAdError = Conflict | WhopOpError;
 /** Pause an Ad Pauses an active ad. Also pauses its ad group when every other ad in the ad group is paused. */
 export const pauseAd: API.OperationMethod<PauseAdRequest, Ad, PauseAdError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(32, __c2, 0) as any as S.Schema<PauseAdRequest>,
-    output: __S(124, __c7, 12) as any as S.Schema<Ad>,
+    input: __S(160, __c5, 0) as any as S.Schema<PauseAdRequest>,
+    output: __S(336, __c10, 16) as any as S.Schema<Ad>,
     errors: [Conflict],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -913,15 +1128,15 @@ export const pauseAd: API.OperationMethod<PauseAdRequest, Ad, PauseAdError, Whop
   }));
 
 export type ReportAdIssuesError = BadRequest | Forbidden | NotFound | Conflict | WhopOpError;
-/** Report ad issues Reports why one of a runner's ads or ad groups can't deliver yet, and replaces what the runner reported for it before. The account running the campaign sees each issue, with what to change when it can fix it. An empty `issues` list clears the object's issues, and they also clear when the runner stops holding the campaign. Takes the runner's Whop session, a user API key, or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403, and anyone not holding the whole campaign gets a 404. */
+/** Report ad issues Reports why a claimed ad or ad group cannot deliver yet, and replaces what the caller reported for it before. The account running the campaign sees each issue, with what to change when it can fix it. An empty `issues` list clears the caller's issues on that object. Issues also clear when the caller's claim ends. Requires a user API key or a user OAuth token with `ad_campaign:update`. A token without that scope gets a 403. Anyone not holding the campaign or a share of it gets a 404. */
 export const reportAdIssues: API.OperationMethod<
   ReportAdIssuesRequest,
   ReportAdIssuesResponse,
   ReportAdIssuesError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(50, __c3, 2) as any as S.Schema<ReportAdIssuesRequest>,
-  output: __S(53, __c3, 5) as any as S.Schema<ReportAdIssuesResponse>,
+  input: __S(194, __c6, 2) as any as S.Schema<ReportAdIssuesRequest>,
+  output: __S(197, __c6, 5) as any as S.Schema<ReportAdIssuesResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -934,8 +1149,8 @@ export type UnpauseAdError = Conflict | WhopOpError;
 /** Unpause an Ad Resumes a paused ad. If its ad group is paused, resumes the ad group and pauses every other ad in it. If its ad campaign is paused, resumes the campaign too. */
 export const unpauseAd: API.OperationMethod<UnpauseAdRequest, Ad, UnpauseAdError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(64, __c4, 0) as any as S.Schema<UnpauseAdRequest>,
-    output: __S(124, __c7, 12) as any as S.Schema<Ad>,
+    input: __S(224, __c7, 0) as any as S.Schema<UnpauseAdRequest>,
+    output: __S(336, __c10, 16) as any as S.Schema<Ad>,
     errors: [Conflict],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -948,8 +1163,8 @@ export type UpdateAdError = WhopOpError;
 /** Update an Ad Updates an ad's editable fields. */
 export const updateAd: API.OperationMethod<UpdateAdRequest, Ad, UpdateAdError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(80, __c5, 0) as any as S.Schema<UpdateAdRequest>,
-    output: __S(124, __c7, 12) as any as S.Schema<Ad>,
+    input: __S(256, __c8, 0) as any as S.Schema<UpdateAdRequest>,
+    output: __S(336, __c10, 16) as any as S.Schema<Ad>,
     errors: [],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -980,15 +1195,56 @@ function __c0(j: number): any {
 function __c1(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          count: S.optional(S.Number),
+          target_ad_group_id: S.optional(S.String),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/ads/{id}/duplicate", code: 200 })),
+      ).annotate({ identifier: "DuplicateAdRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(64, __c2, 0),
+        }),
+      ).annotate({ identifier: "DuplicateAdResponse" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(336, __c10, 16));
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          stats_from: S.optional(S.String.pipe(T.Query())),
+          stats_to: S.optional(S.String.pipe(T.Query())),
+          time_zone: S.optional(S.String.pipe(T.Query())),
+          attribution_model: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/ads/{id}", code: 200 })),
+      ).annotate({ identifier: "GetAdRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
           ad_campaign_id: S.optional(S.String.pipe(T.Query())),
-          ad_campaign_ids: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          ad_campaign_ids: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           ad_group_id: S.optional(S.String.pipe(T.Query())),
-          ad_group_ids: S.optional(__S(16, __c1, 0).pipe(T.Query())),
+          ad_group_ids: S.optional(__S(128, __c4, 0).pipe(T.Query())),
           status: S.optional(S.String.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           order: S.optional(S.String.pipe(T.Query())),
@@ -1003,6 +1259,7 @@ function __c1(j: number): any {
           after: S.optional(S.String.pipe(T.Query())),
           last: S.optional(S.Number.pipe(T.Query())),
           before: S.optional(S.String.pipe(T.Query())),
+          include_total_count: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/ads", code: 200 })),
       ).annotate({ identifier: "ListAdsRequest" });
     case 2:
@@ -1012,18 +1269,20 @@ function __c1(j: number): any {
           has_next_page: S.Boolean,
           has_previous_page: S.Boolean,
           start_cursor: S.NullOr(S.String),
+          total_count: S.NullOr(S.Number),
+          total_count_capped: S.Boolean,
         }),
       ).annotate({ identifier: "ListAdsResponsePageInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(208, __c13, 0),
-          page_info: __S(18, __c1, 2),
+          data: __S(64, __c2, 0),
+          page_info: __S(130, __c4, 2),
         }),
       ).annotate({ identifier: "ListAdsResponse" });
   }
 }
-function __c2(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1036,7 +1295,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "PauseAdRequest" });
   }
 }
-function __c3(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1046,13 +1305,13 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "ReportAdIssuesRequestIssuesItem" });
     case 1:
-      return S.Array(__S(48, __c3, 0));
+      return S.Array(__S(192, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           ad_group_id: S.optional(S.String),
           ad_id: S.optional(S.String),
-          issues: __S(49, __c3, 1),
+          issues: __S(193, __c6, 1),
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -1072,16 +1331,16 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "AdIssue" });
     case 4:
-      return S.Array(__S(51, __c3, 3));
+      return S.Array(__S(195, __c6, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: __S(52, __c3, 4),
+          data: __S(196, __c6, 4),
         }),
       ).annotate({ identifier: "ReportAdIssuesResponse" });
   }
 }
-function __c4(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1094,17 +1353,18 @@ function __c4(j: number): any {
       ).annotate({ identifier: "UnpauseAdRequest" });
   }
 }
-function __c5(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           call_to_action: S.optional(S.String),
-          creatives: S.optional(__S(146, __c9, 2)),
-          descriptions: S.optional(__S(148, __c9, 4)),
-          headlines: S.optional(__S(148, __c9, 4)),
-          primary_texts: S.optional(__S(148, __c9, 4)),
+          creatives: S.optional(__S(418, __c13, 2)),
+          descriptions: S.optional(__S(420, __c13, 4)),
+          headlines: S.optional(__S(420, __c13, 4)),
+          primary_texts: S.optional(__S(420, __c13, 4)),
+          reference_files: S.optional(__S(421, __c13, 5)),
           title: S.optional(S.String),
           url: S.optional(S.String),
           url_parameters: S.optional(S.Unknown),
@@ -1112,7 +1372,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "UpdateAdRequest" });
   }
 }
-function __c6(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1126,7 +1386,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "AppealAdRequest" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1140,19 +1400,19 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           blocking: S.Boolean,
-          locations: __S(113, __c7, 1),
+          locations: __S(321, __c10, 1),
           message: S.String,
           title: S.String,
         }),
       ).annotate({ identifier: "AdContentReviewTag" });
     case 3:
-      return S.Array(__S(114, __c7, 2));
+      return S.Array(__S(322, __c10, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           blocked_by_website: S.Boolean,
           status: S.String,
-          tags: __S(115, __c7, 3),
+          tags: __S(323, __c10, 3),
         }),
       ).annotate({ identifier: "AdContentReview" });
     case 5:
@@ -1167,7 +1427,7 @@ function __c7(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          crop: S.NullOr(__S(117, __c7, 5)),
+          crop: S.NullOr(__S(325, __c10, 5)),
           format: S.NullOr(S.String),
           id: S.String,
           language: S.NullOr(S.String),
@@ -1177,7 +1437,7 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "AdCreative" });
     case 7:
-      return S.Array(__S(118, __c7, 6));
+      return S.Array(__S(326, __c10, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -1186,7 +1446,7 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "AdText" });
     case 9:
-      return S.Array(__S(120, __c7, 8));
+      return S.Array(__S(328, __c10, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
@@ -1199,12 +1459,49 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "AdPlatformIssue" });
     case 11:
-      return S.Array(__S(122, __c7, 10));
+      return S.Array(__S(330, __c10, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          ad_campaign: __S(112, __c7, 0),
-          ad_group: __S(112, __c7, 0),
+          part_number: S.Number,
+          url: S.String,
+        }),
+      ).annotate({ identifier: "FileMultipartUrl" });
+    case 13:
+      return S.Array(__S(332, __c10, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          blurhash: S.NullOr(S.String),
+          content_type: S.NullOr(S.String),
+          created_at: S.String,
+          duration_seconds: S.NullOr(S.Number),
+          filename: S.NullOr(S.String),
+          height: S.NullOr(S.Number),
+          id: S.String,
+          multipart_chunk_size: S.optional(S.NullOr(S.Number)),
+          multipart_upload_id: S.optional(S.NullOr(S.String)),
+          multipart_upload_urls: S.optional(S.NullOr(__S(333, __c10, 13))),
+          object: S.String,
+          optimized_url: S.NullOr(S.String),
+          removed_by_moderation: S.Boolean,
+          size: S.NullOr(S.Number),
+          upload_headers: S.optional(S.Unknown),
+          upload_status: S.String,
+          upload_url: S.optional(S.NullOr(S.String)),
+          url: S.NullOr(S.String),
+          visibility: S.String,
+          waveform_url: S.NullOr(S.String),
+          width: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "File" });
+    case 15:
+      return S.Array(__S(334, __c10, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          ad_campaign: __S(320, __c10, 0),
+          ad_group: __S(320, __c10, 0),
           added_to_cart_value: S.Number,
           added_to_carts: S.Number,
           appeal_available_at: S.NullOr(S.String),
@@ -1215,7 +1512,7 @@ function __c7(j: number): any {
           completed_registrations: S.Number,
           contact_value: S.Number,
           contacts: S.Number,
-          content_review: __S(116, __c7, 4),
+          content_review: __S(324, __c10, 4),
           cost_per_added_to_cart: S.NullOr(S.Number),
           cost_per_click: S.Number,
           cost_per_completed_registration: S.NullOr(S.Number),
@@ -1229,24 +1526,27 @@ function __c7(j: number): any {
           cost_per_unique_click: S.NullOr(S.Number),
           cost_per_viewed_content: S.NullOr(S.Number),
           created_at: S.String,
-          creatives: __S(119, __c7, 7),
+          creatives: __S(327, __c10, 7),
           custom_conversions: S.Number,
           custom_event_counts: S.Unknown,
           custom_event_values: S.Unknown,
+          decline_note: S.NullOr(S.String),
+          decline_reason: S.NullOr(S.String),
           delivery_status: S.String,
-          descriptions: __S(121, __c7, 9),
+          descriptions: __S(329, __c10, 9),
           frequency: S.NullOr(S.Number),
-          headlines: __S(121, __c7, 9),
+          headlines: __S(329, __c10, 9),
           id: S.String,
           impressions: S.Number,
-          issues: __S(123, __c7, 11),
+          issues: __S(331, __c10, 11),
           lead_value: S.Number,
           leads: S.Number,
           link_clicks: S.Number,
-          primary_texts: __S(121, __c7, 9),
+          primary_texts: __S(329, __c10, 9),
           purchase_value: S.Number,
           purchases: S.Number,
           reach: S.Number,
+          reference_files: __S(335, __c10, 15),
           result_event: S.NullOr(S.String),
           result_event_name: S.NullOr(S.String),
           results: S.NullOr(S.Number),
@@ -1270,7 +1570,20 @@ function __c7(j: number): any {
       ).annotate({ identifier: "Ad" });
   }
 }
-function __c8(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/ads/{id}/approve", code: 200 })),
+      ).annotate({ identifier: "ApproveAdRequest" });
+  }
+}
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1279,10 +1592,11 @@ function __c8(j: number): any {
           ad_group: S.optional(S.Unknown),
           ad_group_id: S.optional(S.String),
           call_to_action: S.optional(S.String),
-          creatives: S.optional(__S(146, __c9, 2)),
-          descriptions: S.optional(__S(148, __c9, 4)),
-          headlines: S.optional(__S(148, __c9, 4)),
-          primary_texts: S.optional(__S(148, __c9, 4)),
+          creatives: S.optional(__S(418, __c13, 2)),
+          descriptions: S.optional(__S(420, __c13, 4)),
+          headlines: S.optional(__S(420, __c13, 4)),
+          primary_texts: S.optional(__S(420, __c13, 4)),
+          reference_files: S.optional(__S(421, __c13, 5)),
           title: S.optional(S.String),
           url: S.optional(S.String),
           url_parameters: S.optional(S.Unknown),
@@ -1293,7 +1607,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "CreateAdRequest" });
   }
 }
-function __c9(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1307,14 +1621,14 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          crop: S.optional(__S(144, __c9, 0)),
+          crop: S.optional(__S(416, __c13, 0)),
           format: S.optional(S.String),
           id: S.optional(S.String),
           source_id: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateAdRequestCreativesItem" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(417, __c13, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -1322,15 +1636,31 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "CreateAdRequestDescriptionsItem" });
     case 4:
-      return S.Array(__S(147, __c9, 3));
+      return S.Array(__S(419, __c13, 3));
+    case 5:
+      return S.Array(__S(320, __c10, 0));
   }
 }
-function __c10(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          dimension: S.String,
+          impressions: S.optional(S.Unknown),
+          spend: S.Unknown,
+          value: S.String,
+        }),
+      ).annotate({ identifier: "CreateAdStatsRequestBreakdownsItem" });
+    case 1:
+      return S.Array(__S(448, __c14, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           ad_id: S.String,
+          bid_cap: S.optional(S.NullOr(S.Unknown)),
+          breakdowns: S.optional(__S(449, __c14, 1)),
+          cost_cap: S.optional(S.NullOr(S.Unknown)),
           hour_started_at: S.String,
           impressions: S.optional(S.Unknown),
           spend: S.Unknown,
@@ -1339,7 +1669,7 @@ function __c10(j: number): any {
           ),
         }).pipe(T.Http({ method: "POST", uri: "/ad_stats", code: 200 })),
       ).annotate({ identifier: "CreateAdStatsRequest" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           amount: S.String,
@@ -1348,21 +1678,50 @@ function __c10(j: number): any {
           display_decimals: S.Number,
         }),
       ).annotate({ identifier: "Money" });
-    case 2:
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          dimension: S.String,
+          impressions: S.Number,
+          spend: __S(451, __c14, 3),
+          value: S.String,
+        }),
+      ).annotate({ identifier: "AdStatBreakdown" });
+    case 5:
+      return S.Array(__S(452, __c14, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           ad_campaign_id: S.String,
           ad_group_id: S.String,
           ad_id: S.String,
+          bid_cap: S.NullOr(__S(451, __c14, 3)),
+          breakdowns: __S(453, __c14, 5),
           clicks: S.Number,
+          cost_cap: S.NullOr(__S(451, __c14, 3)),
           hour_started_at: S.String,
           impressions: S.Number,
-          spend: __S(161, __c10, 1),
+          spend: __S(451, __c14, 3),
         }),
       ).annotate({ identifier: "AdStat" });
   }
 }
-function __c11(j: number): any {
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          note: S.String,
+          reason: S.String,
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/ads/{id}/decline", code: 200 })),
+      ).annotate({ identifier: "DeclineAdRequest" });
+  }
+}
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1377,47 +1736,6 @@ function __c11(j: number): any {
           id: S.String,
         }),
       ).annotate({ identifier: "DeleteAdResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          count: S.optional(S.Number),
-          target_ad_group_id: S.optional(S.String),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/ads/{id}/duplicate", code: 200 })),
-      ).annotate({ identifier: "DuplicateAdRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          data: __S(208, __c13, 0),
-        }),
-      ).annotate({ identifier: "DuplicateAdResponse" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(124, __c7, 12));
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          stats_from: S.optional(S.String.pipe(T.Query())),
-          stats_to: S.optional(S.String.pipe(T.Query())),
-          time_zone: S.optional(S.String.pipe(T.Query())),
-          attribution_model: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/ads/{id}", code: 200 })),
-      ).annotate({ identifier: "GetAdRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

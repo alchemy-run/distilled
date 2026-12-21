@@ -39,7 +39,7 @@ export interface ApiKeyHashData {
   /** Last 4 digits of the key ID. Algorithm: echo -n "yourpassword" | sha256sum | tr -d '-' | xxd -r -p | base64 */
   keyIdSuffix?: string | undefined;
   /** Hash of the key secret. Algorithm: echo -n "yourpassword" | sha256sum | tr -d '-' | xxd -r -p | base64 */
-  keySecretHash?: string | Redacted.Redacted<string> | undefined;
+  keySecretHash?: Redacted.Redacted<string> | undefined;
 }
 export type CreateApiKeyRequestRolesItem = "admin" | "developer" | "query_endpoints";
 /** DEPRECATED. Use `assignedRoleIds` instead. List of roles assigned to the key. Contains at least 1 element. */
@@ -117,7 +117,7 @@ export interface ApiKeyPostResponse {
   /** Generated key ID. Provided only if there was no 'hashData' in the request. */
   keyId?: string | undefined;
   /** Generated key secret. Provided only if there was no 'hashData' in the request. */
-  keySecret?: string | Redacted.Redacted<string> | undefined;
+  keySecret?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteApiKeyRequest {
   /** ID of the organization that owns the key. */

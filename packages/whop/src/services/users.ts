@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CheckUserAccessRequest {
@@ -513,7 +525,7 @@ export interface UserEarnings {
   first_earned_at: string | null;
   /** Gross income from accounts the user owns or is owner-authorized on. */
   owned_accounts: UserEarningsAmount;
-  /** Partner commissions posted to the user's wallet. Pending Partner payouts are excluded until they post; later reversals do not reduce gross income. */
+  /** Partner commissions posted to the user's wallet or to accounts they own. Also counts team member payouts from partner organizations they don't own. Pending Partner payouts are excluded until they post. Later reversals do not reduce gross income. */
   partners: UserEarningsAmount;
   /** Gross income from the user's personal wallet. */
   personal: UserEarningsAmount;
@@ -567,6 +579,23 @@ export interface UserSocialLink {
   website: UserSocialLinkWebsite;
 }
 export type UserSocialLinksList = Array<UserSocialLink>;
+/** Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code. */
+export type UserSuspensionCode =
+  | "fraudulent_activity"
+  | "unauthorized_payments"
+  | "previous_fraud_suspension"
+  | "prohibited_business_category"
+  | "unverifiable_business"
+  | "unverifiable_fulfillment"
+  | "sanctions"
+  | "unsupported_jurisdiction"
+  | "prohibited_content"
+  | "intellectual_property_infringement"
+  | "scamming_or_deceptive_practices"
+  | "excessive_dispute_rate"
+  | "tax_authority_order"
+  | "platform_request"
+  | "former_employee";
 export interface Money {
   /** The amount in major units, as an exact decimal string. For example, `"10.00"` is ten dollars. It is a string so that no float rounds it in transit. */
   amount: string;
@@ -737,6 +766,10 @@ export interface User {
   social_links: UserSocialLinksList;
   /** The user's state or region, derived from their IP address. `null` when unknown or the user turned off location sharing. */
   state: string | null;
+  /** Whether Whop suspended the user's account. The API refuses most writes from a suspended user. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise. */
+  suspended: boolean | null;
+  /** Why Whop suspended the user's account. Populated only on the self view (retrieved with the reserved id `me`) for callers with the `user:email:read` scope. `null` otherwise, when the account is not suspended, or when the suspension has no current code. */
+  suspension_code: UserSuspensionCode | null;
   /** Total USD value of the user's personal holdings in `balances`, across those with known exchange rates. Computed only on the self view (retrieved with the reserved id `me`) for callers with balance-read scope; `null` otherwise, when `include_balance=false`, or when the balance source is unavailable. */
   total_usd: string | null;
   /** The trading account address, a snapshot of its margin and open positions, and its WebSocket subscriptions. Opt in with `include_trading=true` when retrieving `me`. `null` otherwise, without trading permission, or without an Ethereum wallet. */
@@ -787,7 +820,7 @@ export interface AccountFeeRate {
   /** The percentage of the transaction, where `2` means 2%. `null` when unavailable. */
   percentage: number | null;
 }
-/** The acquirer region `percentage` and `fixed` describe, for a fee that varies by where the money is processed. `null` for a fee that does not vary by region. */
+/** The region `percentage` and `fixed` describe: where a payment is processed, or where a payout is sent. `null` when they apply in every region. */
 export type AccountFeeRegion =
   | "usa"
   | "eu"
@@ -811,21 +844,40 @@ export type AccountFeeRegion =
   | "sv"
   | "hn"
   | "ec"
-  | "py";
+  | "py"
+  | "bo"
+  | "za"
+  | "in"
+  | "id"
+  | "pk"
+  | "ae"
+  | "hk"
+  | "np"
+  | "tr"
+  | "bd"
+  | "vn"
+  | "gh"
+  | "ug"
+  | "rw"
+  | "th"
+  | "jp"
+  | "sg"
+  | "il"
+  | "lk";
 /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
 export type AccountFeeRegionalRateSource = "default" | "custom" | "inherited";
 export interface AccountFeeRegionalRate {
-  /** The platform rate for this region before custom or inherited pricing is applied. */
+  /** The platform rate for this region before custom or inherited pricing applies. Components that depend on the payout destination are `null`. */
   default: AccountFeeRate;
-  /** The amount charged per event in effect. `null` when the fee has no fixed component. */
+  /** The amount charged per event in effect. `null` when unavailable or when the payout destination sets the amount. */
   fixed: Money | null;
   /** The highest regional rate the caller may set. `null` when the fee is not adjustable or the caller is not capped. */
   maximum: AccountFeeRate | null;
   /** The lowest regional rate the caller may set, present only when the fee is adjustable. */
   minimum: AccountFeeRate | null;
-  /** The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component. */
+  /** The percentage of the transaction in effect, where `2` means 2%. `null` when unavailable or when the payout destination sets the rate. */
   percentage: number | null;
-  /** The regional rate that takes effect when this account's custom rate is cleared, including inherited pricing. */
+  /** The regional rate that takes effect after you clear the custom rate. Components that depend on the payout destination are `null`. */
   reset: AccountFeeRate;
   /** Where the regional rate in effect comes from: `default` is the platform rate, `custom` a rate negotiated for this account, and `inherited` a rate negotiated by the platform this account is connected to. */
   source: AccountFeeRegionalRateSource | null;
@@ -853,7 +905,7 @@ export interface AccountFee {
   minimum: AccountFeeRate | null;
   /** The percentage of the transaction in effect, where `2` means 2%. `null` when the fee has no percentage component. */
   percentage: number | null;
-  /** The acquirer region `percentage` and `fixed` describe, for a fee that varies by where the money is processed. `null` for a fee that does not vary by region. */
+  /** The region `percentage` and `fixed` describe: where a payment is processed, or where a payout is sent. `null` when they apply in every region. */
   region: AccountFeeRegion | null;
   /** The rate, source, default, reset rate, and editable limits in every other region this fee varies by, keyed by region. Empty for a fee that does not vary by region. */
   regions: AccountFeeRegionsMap;
@@ -1113,6 +1165,12 @@ export interface ListUsersResponse {
   data: ListUsersResponseDataList;
   page_info: ListOauthGrantsResponsePageInfo;
 }
+export interface RevokeOauthGrantRequest {
+  /** The ID of the grant to revoke, prefixed `oag_`. */
+  id: string;
+  /** A unique key that makes this request safe to retry. See [Idempotent requests](https://docs.whop.com/developer/api/idempotency). */
+  idempotency_key?: string | undefined;
+}
 /** What the user is notified about in this scope. `mentions` is only valid for an experience level; a topic override is `all` or `nothing`. `null` clears the preference, so the scope inherits its default again rather than being switched off. */
 export type SetUserNotificationPreferencesRequestPreferencesItemLevel =
   | "all"
@@ -1239,8 +1297,8 @@ export const checkUserAccess: API.OperationMethod<
   CheckUserAccessError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c18, 0) as any as S.Schema<CheckUserAccessRequest>,
-  output: __S(577, __c18, 1) as any as S.Schema<CheckUserAccessResponse>,
+  input: __S(608, __c19, 0) as any as S.Schema<CheckUserAccessRequest>,
+  output: __S(609, __c19, 1) as any as S.Schema<CheckUserAccessResponse>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1257,8 +1315,8 @@ export const createOauthGrant: API.OperationMethod<
   CreateOauthGrantError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(609, __c19, 1) as any as S.Schema<CreateOauthGrantRequest>,
-  output: __S(640, __c20, 0) as any as S.Schema<OauthGrant>,
+  input: __S(641, __c20, 1) as any as S.Schema<CreateOauthGrantRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<OauthGrant>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1275,8 +1333,8 @@ export const createPasskey: API.OperationMethod<
   CreatePasskeyError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c22, 0) as any as S.Schema<CreatePasskeyRequest>,
-  output: __S(736, __c23, 0) as any as S.Schema<Passkey>,
+  input: __S(736, __c23, 0) as any as S.Schema<CreatePasskeyRequest>,
+  output: __S(768, __c24, 0) as any as S.Schema<Passkey>,
   errors: [BadRequest, Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1298,8 +1356,8 @@ export const createPasskeyChallenge: API.OperationMethod<
   CreatePasskeyChallengeError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c24, 0) as any as S.Schema<CreatePasskeyChallengeRequest>,
-  output: __S(780, __c24, 12) as any as S.Schema<PasskeyChallenge>,
+  input: __S(800, __c25, 0) as any as S.Schema<CreatePasskeyChallengeRequest>,
+  output: __S(812, __c25, 12) as any as S.Schema<PasskeyChallenge>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1316,8 +1374,8 @@ export const deletePasskey: API.OperationMethod<
   DeletePasskeyError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c25, 0) as any as S.Schema<DeletePasskeyRequest>,
-  output: __S(801, __c25, 1) as any as S.Schema<DeletePasskeyResponse>,
+  input: __S(832, __c26, 0) as any as S.Schema<DeletePasskeyRequest>,
+  output: __S(833, __c26, 1) as any as S.Schema<DeletePasskeyResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1334,8 +1392,8 @@ export const getCurrentUser: API.OperationMethod<
   GetCurrentUserError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c26, 0) as any as S.Schema<GetCurrentUserRequest>,
-  output: __S(934, __c29, 6) as any as S.Schema<User>,
+  input: __S(864, __c27, 0) as any as S.Schema<GetCurrentUserRequest>,
+  output: __S(966, __c30, 6) as any as S.Schema<User>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1349,7 +1407,7 @@ export type GetUserError = NotFound | WhopOpError;
 export const getUser: API.OperationMethod<GetUserRequest, User, GetUserError, WhopOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(32, __c1, 0) as any as S.Schema<GetUserRequest>,
-    output: __S(934, __c29, 6) as any as S.Schema<User>,
+    output: __S(966, __c30, 6) as any as S.Schema<User>,
     errors: [NotFound],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -1562,6 +1620,24 @@ export const listUsers: API.PaginatedOperationMethod<
   paginateRelay,
 ) as any;
 
+export type RevokeOauthGrantError = Forbidden | NotFound | Conflict | WhopOpError;
+/** Revoke an OAuth Grant Revokes one of the authenticated user's own OAuth grants. The app's refresh tokens stop working immediately. An access token the app already has stays valid until it expires, at most one hour later. The grant stays in the list with `revoked_at` set and no `scopes`. The app must ask the user to authorize it again to get access back. Revoking a grant that is already revoked changes nothing. A grant that belongs to another user returns 404. Requires a user session. An API key or an OAuth token is refused. */
+export const revokeOauthGrant: API.OperationMethod<
+  RevokeOauthGrantRequest,
+  OauthGrant,
+  RevokeOauthGrantError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(416, __c13, 0) as any as S.Schema<RevokeOauthGrantRequest>,
+  output: __S(672, __c21, 0) as any as S.Schema<OauthGrant>,
+  errors: [Forbidden, NotFound, Conflict],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeOauthGrant",
+}));
+
 export type SetUserNotificationPreferencesError = BadRequest | NotFound | WhopOpError;
 /** Set Sets the authenticated user's notification preferences, each addressed by `scope` rather than by ID. The batch is applied in one transaction: if any entry is rejected, none are written. Experience levels are applied before topic overrides, because setting a level replaces every topic preference for that experience, so an override sent alongside a level wins. The response reports what each scope now resolves to, in the order the entries were sent. */
 export const setUserNotificationPreferences: API.OperationMethod<
@@ -1570,8 +1646,8 @@ export const setUserNotificationPreferences: API.OperationMethod<
   SetUserNotificationPreferencesError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(419, __c13, 3) as any as S.Schema<SetUserNotificationPreferencesRequest>,
-  output: __S(422, __c13, 6) as any as S.Schema<SetUserNotificationPreferencesResponse>,
+  input: __S(451, __c14, 3) as any as S.Schema<SetUserNotificationPreferencesRequest>,
+  output: __S(454, __c14, 6) as any as S.Schema<SetUserNotificationPreferencesResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1588,8 +1664,8 @@ export const updateCurrentUser: API.OperationMethod<
   UpdateCurrentUserError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c14, 0) as any as S.Schema<UpdateCurrentUserRequest>,
-  output: __S(934, __c29, 6) as any as S.Schema<User>,
+  input: __S(480, __c15, 0) as any as S.Schema<UpdateCurrentUserRequest>,
+  output: __S(966, __c30, 6) as any as S.Schema<User>,
   errors: [BadRequest],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1606,8 +1682,8 @@ export const updateUser: API.OperationMethod<
   UpdateUserError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c16, 0) as any as S.Schema<UpdateUserRequest>,
-  output: __S(934, __c29, 6) as any as S.Schema<User>,
+  input: __S(544, __c17, 0) as any as S.Schema<UpdateUserRequest>,
+  output: __S(966, __c30, 6) as any as S.Schema<User>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -1624,7 +1700,7 @@ export const updateUserPreferences: API.OperationMethod<
   UpdateUserPreferencesError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c17, 0) as any as S.Schema<UpdateUserPreferencesRequest>,
+  input: __S(576, __c18, 0) as any as S.Schema<UpdateUserPreferencesRequest>,
   output: __S(128, __c4, 0) as any as S.Schema<UserPreferences>,
   errors: [BadRequest],
   serviceErrors: WhopServiceErrors,
@@ -1682,7 +1758,7 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fixed: S.NullOr(__S(864, __c27, 0)),
+          fixed: S.NullOr(__S(896, __c28, 0)),
           percentage: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "AccountFeeRate" });
@@ -1690,7 +1766,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           default: __S(65, __c2, 1),
-          fixed: S.NullOr(__S(864, __c27, 0)),
+          fixed: S.NullOr(__S(896, __c28, 0)),
           maximum: S.NullOr(__S(65, __c2, 1)),
           minimum: S.NullOr(__S(65, __c2, 1)),
           percentage: S.NullOr(S.Number),
@@ -1707,7 +1783,7 @@ function __c2(j: number): any {
           category: S.String,
           default: __S(65, __c2, 1),
           ends_at: S.NullOr(S.String),
-          fixed: S.NullOr(__S(864, __c27, 0)),
+          fixed: S.NullOr(__S(896, __c28, 0)),
           maximum: S.NullOr(__S(65, __c2, 1)),
           minimum: S.NullOr(__S(65, __c2, 1)),
           percentage: S.NullOr(S.Number),
@@ -1773,7 +1849,7 @@ function __c5(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/users/me/oauth_grants", code: 200 })),
       ).annotate({ identifier: "ListOauthGrantsRequest" });
     case 1:
-      return S.Array(__S(640, __c20, 0));
+      return S.Array(__S(672, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1810,7 +1886,7 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/users/me/passkeys", code: 200 })),
       ).annotate({ identifier: "ListPasskeysRequest" });
     case 1:
-      return S.Array(__S(736, __c23, 0));
+      return S.Array(__S(768, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1920,7 +1996,7 @@ function __c11(j: number): any {
           account_id: S.NullOr(S.String),
           account_name: S.NullOr(S.String),
           action: S.String,
-          blocked_capabilities: __S(672, __c21, 0),
+          blocked_capabilities: __S(704, __c22, 0),
           cta: S.String,
           cta_label: S.String,
           description: S.String,
@@ -1955,7 +2031,7 @@ function __c12(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/users", code: 200 })),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(934, __c29, 6));
+      return S.Array(__S(966, __c30, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -1966,6 +2042,19 @@ function __c12(j: number): any {
   }
 }
 function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
+        }).pipe(T.Http({ method: "POST", uri: "/users/me/oauth_grants/{id}/revoke", code: 200 })),
+      ).annotate({ identifier: "RevokeOauthGrantRequest" });
+  }
+}
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1981,15 +2070,15 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           level: S.NullOr(S.String),
-          scope: __S(416, __c13, 0),
+          scope: __S(448, __c14, 0),
         }),
       ).annotate({ identifier: "SetUserNotificationPreferencesRequestPreferencesItem" });
     case 2:
-      return S.Array(__S(417, __c13, 1));
+      return S.Array(__S(449, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          preferences: __S(418, __c13, 2),
+          preferences: __S(450, __c14, 2),
         }).pipe(T.Http({ method: "PATCH", uri: "/users/me/preferences/notifications", code: 200 })),
       ).annotate({ identifier: "SetUserNotificationPreferencesRequest" });
     case 4:
@@ -2001,32 +2090,32 @@ function __c13(j: number): any {
         }),
       ).annotate({ identifier: "NotificationPreferenceState" });
     case 5:
-      return S.Array(__S(420, __c13, 4));
+      return S.Array(__S(452, __c14, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          data: __S(421, __c13, 5),
+          data: __S(453, __c14, 5),
         }),
       ).annotate({ identifier: "SetUserNotificationPreferencesResponse" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           account_id: S.optional(S.String.pipe(T.Query())),
-          banner: S.optional(S.NullOr(__S(480, __c15, 0))),
+          banner: S.optional(S.NullOr(__S(512, __c16, 0))),
           bio: S.optional(S.String),
           date_of_birth: S.optional(S.String),
           name: S.optional(S.String),
-          profile_picture: S.optional(__S(480, __c15, 0)),
+          profile_picture: S.optional(__S(512, __c16, 0)),
           username: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/users/me", code: 200 })),
       ).annotate({ identifier: "UpdateCurrentUserRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2037,24 +2126,24 @@ function __c15(j: number): any {
       ).annotate({ identifier: "UpdateCurrentUserRequestBanner" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
           account_id: S.optional(S.String.pipe(T.Query())),
-          banner: S.optional(S.NullOr(__S(480, __c15, 0))),
+          banner: S.optional(S.NullOr(__S(512, __c16, 0))),
           bio: S.optional(S.String),
           date_of_birth: S.optional(S.String),
           name: S.optional(S.String),
-          profile_picture: S.optional(__S(480, __c15, 0)),
+          profile_picture: S.optional(__S(512, __c16, 0)),
           username: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/users/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateUserRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2071,7 +2160,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "UpdateUserPreferencesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2089,7 +2178,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "CheckUserAccessResponse" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2107,10 +2196,10 @@ function __c19(j: number): any {
           code_challenge: S.optional(S.String),
           code_challenge_method: S.optional(S.String),
           consent_shown: S.optional(S.Boolean),
-          mcp_client: S.optional(__S(608, __c19, 0)),
+          mcp_client: S.optional(__S(640, __c20, 0)),
           nonce: S.optional(S.String),
           redirect_uri: S.String,
-          requested_scopes: __S(672, __c21, 0),
+          requested_scopes: __S(704, __c22, 0),
           response_type: S.optional(S.String),
           state: S.optional(S.String),
           idempotency_key: S.optional(
@@ -2120,7 +2209,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateOauthGrantRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2132,18 +2221,18 @@ function __c20(j: number): any {
           id: S.String,
           redirect_url: S.optional(S.String),
           revoked_at: S.NullOr(S.String),
-          scopes: __S(672, __c21, 0),
+          scopes: __S(704, __c22, 0),
         }),
       ).annotate({ identifier: "OauthGrant" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2152,7 +2241,7 @@ function __c22(j: number): any {
           client_data_json: S.String,
           credential_id: S.String,
           nickname: S.String,
-          transports: S.optional(__S(672, __c21, 0)),
+          transports: S.optional(__S(704, __c22, 0)),
           user_handle: S.String,
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
@@ -2161,7 +2250,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreatePasskeyRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2175,7 +2264,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "Passkey" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2201,12 +2290,12 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          transports: __S(770, __c24, 2),
+          transports: __S(802, __c25, 2),
           type: S.String,
         }),
       ).annotate({ identifier: "PasskeyCredentialDescriptor" });
     case 4:
-      return S.Array(__S(771, __c24, 3));
+      return S.Array(__S(803, __c25, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2221,7 +2310,7 @@ function __c24(j: number): any {
         }),
       ).annotate({ identifier: "PasskeyCredentialParameter" });
     case 7:
-      return S.Array(__S(774, __c24, 6));
+      return S.Array(__S(806, __c25, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -2241,20 +2330,20 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           attestation: S.String,
-          authenticator_selection: __S(769, __c24, 1),
+          authenticator_selection: __S(801, __c25, 1),
           challenge: S.String,
-          exclude_credentials: __S(772, __c24, 4),
-          extensions: __S(773, __c24, 5),
-          pub_key_cred_params: __S(775, __c24, 7),
-          rp: __S(776, __c24, 8),
+          exclude_credentials: __S(804, __c25, 4),
+          extensions: __S(805, __c25, 5),
+          pub_key_cred_params: __S(807, __c25, 7),
+          rp: __S(808, __c25, 8),
           timeout: S.Number,
-          user: __S(777, __c24, 9),
+          user: __S(809, __c25, 9),
         }),
       ).annotate({ identifier: "PasskeyCreationOptions" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          allow_credentials: __S(772, __c24, 4),
+          allow_credentials: __S(804, __c25, 4),
           challenge: S.String,
           rp_id: S.String,
           timeout: S.Number,
@@ -2265,13 +2354,13 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           challenge: S.String,
-          creation_options: S.NullOr(__S(778, __c24, 10)),
-          request_options: S.NullOr(__S(779, __c24, 11)),
+          creation_options: S.NullOr(__S(810, __c25, 10)),
+          request_options: S.NullOr(__S(811, __c25, 11)),
         }),
       ).annotate({ identifier: "PasskeyChallenge" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2291,7 +2380,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeletePasskeyResponse" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2308,7 +2397,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetCurrentUserRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2321,7 +2410,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "Money" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2330,7 +2419,7 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "UserBadge" });
     case 1:
-      return S.Array(__S(896, __c28, 0));
+      return S.Array(__S(928, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2341,7 +2430,7 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "UserBalanceBusiness" });
     case 3:
-      return S.Array(__S(898, __c28, 2));
+      return S.Array(__S(930, __c29, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2356,7 +2445,7 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "UserBalanceCash" });
     case 5:
-      return S.Array(__S(900, __c28, 4));
+      return S.Array(__S(932, __c29, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -2365,7 +2454,7 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "AccountBalanceSettlement" });
     case 7:
-      return S.Array(__S(902, __c28, 6));
+      return S.Array(__S(934, __c29, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -2373,7 +2462,7 @@ function __c28(j: number): any {
           finishing_settlement: S.String,
           in_transit: S.String,
           pending: S.String,
-          pending_settlements: __S(903, __c28, 7),
+          pending_settlements: __S(935, __c29, 7),
           perps: S.String,
           reserve: S.String,
         }),
@@ -2382,7 +2471,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           balance: S.String,
-          breakdown: __S(904, __c28, 8),
+          breakdown: __S(936, __c29, 8),
           icon_url: S.NullOr(S.String),
           name: S.NullOr(S.String),
           price_usd: S.NullOr(S.Number),
@@ -2391,15 +2480,15 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "UserBalanceToken" });
     case 10:
-      return S.Array(__S(905, __c28, 9));
+      return S.Array(__S(937, __c29, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          businesses: __S(899, __c28, 3),
+          businesses: __S(931, __c29, 3),
           businesses_total_usd: S.String,
-          cash: __S(901, __c28, 5),
+          cash: __S(933, __c29, 5),
           cash_usd: S.String,
-          crypto: __S(906, __c28, 10),
+          crypto: __S(938, __c29, 10),
           crypto_usd: S.String,
           pending_usd: S.String,
           total_usd: S.String,
@@ -2414,11 +2503,11 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "UserBalanceHistoryPoint" });
     case 13:
-      return S.Array(__S(908, __c28, 12));
+      return S.Array(__S(940, __c29, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
-          data: __S(909, __c28, 13),
+          data: __S(941, __c29, 13),
           last: S.Number,
           max: S.Number,
           min: S.Number,
@@ -2428,7 +2517,7 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           balance: S.String,
-          breakdown: __S(904, __c28, 8),
+          breakdown: __S(936, __c29, 8),
           icon_url: S.NullOr(S.String),
           name: S.String,
           price_usd: S.NullOr(S.Number),
@@ -2437,7 +2526,7 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "AccountBalanceToken" });
     case 16:
-      return S.Array(__S(911, __c28, 15));
+      return S.Array(__S(943, __c29, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
@@ -2465,10 +2554,10 @@ function __c28(j: number): any {
       return S.suspend(() =>
         S.Struct({
           first_earned_at: S.NullOr(S.String),
-          owned_accounts: __S(915, __c28, 19),
-          partners: __S(915, __c28, 19),
-          personal: __S(915, __c28, 19),
-          total: __S(915, __c28, 19),
+          owned_accounts: __S(947, __c29, 19),
+          partners: __S(947, __c29, 19),
+          personal: __S(947, __c29, 19),
+          total: __S(947, __c29, 19),
         }),
       ).annotate({ identifier: "UserEarnings" });
     case 21:
@@ -2486,7 +2575,7 @@ function __c28(j: number): any {
         S.Struct({
           current: S.Number,
           points: S.NullOr(S.Number),
-          points_by_source: S.NullOr(__S(917, __c28, 21)),
+          points_by_source: S.NullOr(__S(949, __c29, 21)),
           resets_at: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "UserLevel" });
@@ -2500,22 +2589,22 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "UserSocialLink" });
     case 24:
-      return S.Array(__S(919, __c28, 23));
+      return S.Array(__S(951, __c29, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          account_value: __S(864, __c27, 0),
-          total_margin_used: __S(864, __c27, 0),
-          total_position_notional: __S(864, __c27, 0),
-          withdrawable: __S(864, __c27, 0),
+          account_value: __S(896, __c28, 0),
+          total_margin_used: __S(896, __c28, 0),
+          total_position_notional: __S(896, __c28, 0),
+          withdrawable: __S(896, __c28, 0),
         }),
       ).annotate({ identifier: "TradingMarginSummary" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          all_time: S.NullOr(__S(864, __c27, 0)),
-          since_change: S.NullOr(__S(864, __c27, 0)),
-          since_open: S.NullOr(__S(864, __c27, 0)),
+          all_time: S.NullOr(__S(896, __c28, 0)),
+          since_change: S.NullOr(__S(896, __c28, 0)),
+          since_open: S.NullOr(__S(896, __c28, 0)),
         }),
       ).annotate({ identifier: "TradingCumulativeFunding" });
     case 27:
@@ -2528,29 +2617,29 @@ function __c28(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          cumulative_funding: __S(922, __c28, 26),
-          leverage: __S(923, __c28, 27),
-          liquidation_price: S.NullOr(__S(864, __c27, 0)),
-          margin_used: __S(864, __c27, 0),
+          cumulative_funding: __S(954, __c29, 26),
+          leverage: __S(955, __c29, 27),
+          liquidation_price: S.NullOr(__S(896, __c28, 0)),
+          margin_used: __S(896, __c28, 0),
           return_on_equity: S.String,
         }),
       ).annotate({ identifier: "TradingHyperliquidPosition" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          entry_price: S.NullOr(__S(864, __c27, 0)),
-          hyperliquid: S.NullOr(__S(924, __c28, 28)),
+          entry_price: S.NullOr(__S(896, __c28, 0)),
+          hyperliquid: S.NullOr(__S(956, __c29, 28)),
           id: S.String,
           market: S.String,
           object: S.String,
-          position_value: __S(864, __c27, 0),
+          position_value: __S(896, __c28, 0),
           side: S.String,
           size: S.String,
-          unrealized_pnl: __S(864, __c27, 0),
+          unrealized_pnl: __S(896, __c28, 0),
         }),
       ).annotate({ identifier: "TradingPosition" });
     case 30:
-      return S.Array(__S(925, __c28, 29));
+      return S.Array(__S(957, __c29, 29));
     case 31:
       return S.suspend(() =>
         S.Struct({
@@ -2560,77 +2649,79 @@ function __c28(j: number): any {
       ).annotate({ identifier: "TradingWebsocketSubscription" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(927, __c28, 31));
+      return S.Array(__S(959, __c29, 31));
     case 1:
       return S.suspend(() =>
         S.Struct({
           address: S.String,
           depositable: S.NullOr(S.String),
-          margin_summary: S.NullOr(__S(921, __c28, 25)),
-          positions: S.NullOr(__S(926, __c28, 30)),
-          websocket_subscriptions: __S(928, __c29, 0),
+          margin_summary: S.NullOr(__S(953, __c29, 25)),
+          positions: S.NullOr(__S(958, __c29, 30)),
+          websocket_subscriptions: __S(960, __c30, 0),
           websocket_url: S.String,
         }),
       ).annotate({ identifier: "TradingHyperliquidAccount" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          average_entry_price: S.NullOr(__S(864, __c27, 0)),
-          cost_basis: __S(864, __c27, 0),
+          average_entry_price: S.NullOr(__S(896, __c28, 0)),
+          cost_basis: __S(896, __c28, 0),
           market: S.String,
-          realized_pnl: __S(864, __c27, 0),
-          unrealized_pnl: __S(864, __c27, 0),
+          realized_pnl: __S(896, __c28, 0),
+          unrealized_pnl: __S(896, __c28, 0),
           unrealized_pnl_percentage: S.NullOr(S.Number),
         }),
       ).annotate({ identifier: "TradingSpotHolding" });
     case 3:
-      return S.Array(__S(930, __c29, 2));
+      return S.Array(__S(962, __c30, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          holdings: __S(931, __c29, 3),
+          holdings: __S(963, __c30, 3),
         }),
       ).annotate({ identifier: "TradingSpotAccount" });
     case 5:
       return S.suspend(() =>
         S.Struct({
           account_id: S.NullOr(S.String),
-          hyperliquid: S.NullOr(__S(929, __c29, 1)),
+          hyperliquid: S.NullOr(__S(961, __c30, 1)),
           id: S.String,
           object: S.String,
           provider: S.String,
-          spot: S.NullOr(__S(932, __c29, 4)),
+          spot: S.NullOr(__S(964, __c30, 4)),
           user_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "TradingAccount" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(897, __c28, 1),
-          balance: S.NullOr(__S(907, __c28, 11)),
-          balance_history: S.NullOr(__S(910, __c28, 14)),
-          balances: __S(912, __c28, 16),
-          banner: S.NullOr(__S(913, __c28, 17)),
+          badges: __S(929, __c29, 1),
+          balance: S.NullOr(__S(939, __c29, 11)),
+          balance_history: S.NullOr(__S(942, __c29, 14)),
+          balances: __S(944, __c29, 16),
+          banner: S.NullOr(__S(945, __c29, 17)),
           bio: S.NullOr(S.String),
-          cards: S.NullOr(__S(914, __c28, 18)),
+          cards: S.NullOr(__S(946, __c29, 18)),
           city: S.NullOr(S.String),
           country: S.NullOr(S.String),
           created_at: S.String,
           date_of_birth: S.NullOr(S.String),
-          earnings_usd: S.NullOr(__S(916, __c28, 20)),
+          earnings_usd: S.NullOr(__S(948, __c29, 20)),
           email: S.NullOr(S.String),
           followers_count: S.Number,
           id: S.String,
-          level: S.NullOr(__S(918, __c28, 22)),
+          level: S.NullOr(__S(950, __c29, 22)),
           name: S.NullOr(S.String),
-          profile_picture: __S(913, __c28, 17),
-          social_links: __S(920, __c28, 24),
+          profile_picture: __S(945, __c29, 17),
+          social_links: __S(952, __c29, 24),
           state: S.NullOr(S.String),
+          suspended: S.NullOr(S.Boolean),
+          suspension_code: S.NullOr(S.String),
           total_usd: S.NullOr(S.String),
-          trading: S.NullOr(__S(933, __c29, 5)),
+          trading: S.NullOr(__S(965, __c30, 5)),
           username: S.String,
           verification: S.Unknown,
           verified_at: S.NullOr(S.String),

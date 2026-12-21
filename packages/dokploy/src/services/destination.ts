@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,22 +76,25 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CreateDestinationRequestAdditionalFlagsList = Array<string>;
 export interface CreateDestinationRequest {
   name: string;
   provider: string | null;
-  accessKey: string;
   bucket: string;
   region: string;
   endpoint: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
   additionalFlags: CreateDestinationRequestAdditionalFlagsList | null;
+  accessKey?: string | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   serverId?: string | undefined;
   encryptionEnabled?: boolean | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
 }
 export type CreateDestinationResponse = unknown;
 export interface DeleteDestinationRequest {
@@ -96,37 +105,41 @@ export interface GetDestinationRequest {
   destinationId: string;
 }
 export type GetDestinationResponse = unknown;
+export interface GetDestinationBackupOptionsRequest {}
+export type GetDestinationBackupOptionsResponse = unknown;
+export interface GetDestinationVolumeBackupOptionsRequest {}
+export type GetDestinationVolumeBackupOptionsResponse = unknown;
 export interface ListDestinationsRequest {}
 export type ListDestinationsResponse = unknown;
 export type TestDestinationConnectionRequestAdditionalFlagsList = Array<string>;
 export interface TestDestinationConnectionRequest {
   name: string;
   provider: string | null;
-  accessKey: string;
   bucket: string;
   region: string;
   endpoint: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
   additionalFlags: TestDestinationConnectionRequestAdditionalFlagsList | null;
+  accessKey?: string | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   serverId?: string | undefined;
   encryptionEnabled?: boolean | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
 }
 export type TestDestinationConnectionResponse = unknown;
 export type UpdateDestinationRequestAdditionalFlagsList = Array<string>;
 export interface UpdateDestinationRequest {
   name: string;
-  accessKey: string;
   bucket: string;
   region: string;
   endpoint: string;
-  secretAccessKey: string | Redacted.Redacted<string>;
   destinationId: string;
   provider: string | null;
   additionalFlags: UpdateDestinationRequestAdditionalFlagsList | null;
+  accessKey?: string | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
   serverId?: string | undefined;
   encryptionEnabled?: boolean | undefined;
-  encryptionKey?: string | Redacted.Redacted<string> | undefined;
+  encryptionKey?: Redacted.Redacted<string> | undefined;
 }
 export type UpdateDestinationResponse = unknown;
 export interface ErrorBADREQUESTIssuesItem {
@@ -174,8 +187,8 @@ export const createDestination: API.OperationMethod<
   CreateDestinationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<CreateDestinationRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<CreateDestinationResponse>,
+  input: __S(8, __c2, 0) as any as S.Schema<CreateDestinationRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<CreateDestinationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -191,8 +204,8 @@ export const deleteDestination: API.OperationMethod<
   DeleteDestinationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<DeleteDestinationRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<DeleteDestinationResponse>,
+  input: __S(20, __c5, 0) as any as S.Schema<DeleteDestinationRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<DeleteDestinationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -208,14 +221,52 @@ export const getDestination: API.OperationMethod<
   GetDestinationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetDestinationRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<GetDestinationResponse>,
+  input: __S(24, __c6, 0) as any as S.Schema<GetDestinationRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<GetDestinationResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDestination",
+}));
+
+export type GetDestinationBackupOptionsError = BadRequest | Forbidden | NotFound | DokployOpError;
+export const getDestinationBackupOptions: API.OperationMethod<
+  GetDestinationBackupOptionsRequest,
+  GetDestinationBackupOptionsResponse,
+  GetDestinationBackupOptionsError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(28, __c7, 0) as any as S.Schema<GetDestinationBackupOptionsRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<GetDestinationBackupOptionsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDestinationBackupOptions",
+}));
+
+export type GetDestinationVolumeBackupOptionsError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | DokployOpError;
+export const getDestinationVolumeBackupOptions: API.OperationMethod<
+  GetDestinationVolumeBackupOptionsRequest,
+  GetDestinationVolumeBackupOptionsResponse,
+  GetDestinationVolumeBackupOptionsError,
+  DokployOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c8, 0) as any as S.Schema<GetDestinationVolumeBackupOptionsRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<GetDestinationVolumeBackupOptionsResponse>,
+  errors: [BadRequest, Forbidden, NotFound],
+  serviceErrors: DokployServiceErrors,
+  protocol: DokployProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetDestinationVolumeBackupOptions",
 }));
 
 export type ListDestinationsError = BadRequest | Forbidden | NotFound | DokployOpError;
@@ -225,8 +276,8 @@ export const listDestinations: API.OperationMethod<
   ListDestinationsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<ListDestinationsRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<ListDestinationsResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<ListDestinationsRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<ListDestinationsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -242,8 +293,8 @@ export const testDestinationConnection: API.OperationMethod<
   TestDestinationConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<TestDestinationConnectionRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<TestDestinationConnectionResponse>,
+  input: __S(40, __c10, 0) as any as S.Schema<TestDestinationConnectionRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<TestDestinationConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -259,8 +310,8 @@ export const updateDestination: API.OperationMethod<
   UpdateDestinationError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<UpdateDestinationRequest>,
-  output: __S(8, __c2, 0) as any as S.Schema<UpdateDestinationResponse>,
+  input: __S(4, __c1, 0) as any as S.Schema<UpdateDestinationRequest>,
+  output: __S(12, __c3, 0) as any as S.Schema<UpdateDestinationResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
   protocol: DokployProtocol,
@@ -296,13 +347,34 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          provider: S.NullOr(S.String),
-          accessKey: S.String,
           bucket: S.String,
           region: S.String,
           endpoint: S.String,
-          secretAccessKey: S.String.pipe(T.SensitiveValue({})),
-          additionalFlags: S.NullOr(__S(12, __c3, 0)),
+          destinationId: S.String,
+          provider: S.NullOr(S.String),
+          additionalFlags: S.NullOr(__S(16, __c4, 0)),
+          accessKey: S.optional(S.String),
+          secretAccessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          serverId: S.optional(S.String),
+          encryptionEnabled: S.optional(S.Boolean),
+          encryptionKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(T.Http({ method: "POST", uri: "/destination.update", code: 200 })),
+      ).annotate({ identifier: "UpdateDestinationRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          provider: S.NullOr(S.String),
+          bucket: S.String,
+          region: S.String,
+          endpoint: S.String,
+          additionalFlags: S.NullOr(__S(16, __c4, 0)),
+          accessKey: S.optional(S.String),
+          secretAccessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           serverId: S.optional(S.String),
           encryptionEnabled: S.optional(S.Boolean),
           encryptionKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -310,7 +382,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "CreateDestinationRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Unknown.pipe(T.RawResponseRoot())).annotate({
@@ -318,13 +390,13 @@ function __c2(j: number): any {
       });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -334,7 +406,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "DeleteDestinationRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -344,7 +416,25 @@ function __c5(j: number): any {
       ).annotate({ identifier: "GetDestinationRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/destination.backupOptions", code: 200 })),
+      ).annotate({ identifier: "GetDestinationBackupOptionsRequest" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(
+          T.Http({ method: "GET", uri: "/destination.volumeBackupOptions", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetDestinationVolumeBackupOptionsRequest" });
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -352,45 +442,24 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ListDestinationsRequest" });
   }
 }
-function __c7(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           provider: S.NullOr(S.String),
-          accessKey: S.String,
           bucket: S.String,
           region: S.String,
           endpoint: S.String,
-          secretAccessKey: S.String.pipe(T.SensitiveValue({})),
-          additionalFlags: S.NullOr(__S(12, __c3, 0)),
+          additionalFlags: S.NullOr(__S(16, __c4, 0)),
+          accessKey: S.optional(S.String),
+          secretAccessKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
           serverId: S.optional(S.String),
           encryptionEnabled: S.optional(S.Boolean),
           encryptionKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(T.Http({ method: "POST", uri: "/destination.testConnection", code: 200 })),
       ).annotate({ identifier: "TestDestinationConnectionRequest" });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          accessKey: S.String,
-          bucket: S.String,
-          region: S.String,
-          endpoint: S.String,
-          secretAccessKey: S.String.pipe(T.SensitiveValue({})),
-          destinationId: S.String,
-          provider: S.NullOr(S.String),
-          additionalFlags: S.NullOr(__S(12, __c3, 0)),
-          serverId: S.optional(S.String),
-          encryptionEnabled: S.optional(S.Boolean),
-          encryptionKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-        }).pipe(T.Http({ method: "POST", uri: "/destination.update", code: 200 })),
-      ).annotate({ identifier: "UpdateDestinationRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

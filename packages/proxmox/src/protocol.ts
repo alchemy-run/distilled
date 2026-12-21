@@ -9,6 +9,7 @@
  * - A failed call answers `{ "data": null, "message": ..., "errors"?: ... }`.
  *   `errors` names each rejected parameter and is folded into the message.
  */
+
 import type { ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
 import { restProtocol, type RestErrorEnvelope } from "@distilled.cloud/core/protocol-rest";
 import type * as HttpClient from "effect/http/HttpClient";
@@ -55,7 +56,6 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
 
 const authHeaders = (config: Config) => ({
   Authorization: `PVEAPIToken=${Redacted.value(config.tokenId)}=${Redacted.value(config.tokenSecret)}`,
-  Accept: "application/json",
 });
 
 const RestProtocol = /*@__PURE__*/ restProtocol({

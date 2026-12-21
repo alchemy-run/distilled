@@ -12,6 +12,7 @@
  * stamps `T.RestliMethod(...)` on its input, and the protocol sends it as
  * `X-RestLi-Method`.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -42,15 +43,11 @@ const spec: SdkSpec = {
     },
   ],
 
-  // Sensitive strings: Redacted on the way out, `string | Redacted`
-  // accepted on the way in (the REST protocol unwraps).
+  // Sensitive strings: Redacted both ways: decoded values arrive Redacted, and
+  // a caller sends Redacted (the REST protocol unwraps).
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // The request line, and the Rest.li method where it is not the plain one.
   structPipes: ({ httpTrait, opTraits }) => [
@@ -73,6 +70,7 @@ const spec: SdkSpec = {
     serviceErrors: "LinkedInServiceErrors",
     protocol: "LinkedInProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "LinkedInPublicProtocol", contextType: "LinkedInPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/spec-mirror-linkedin/specs)",

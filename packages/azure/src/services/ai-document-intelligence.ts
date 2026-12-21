@@ -46,7 +46,7 @@ export interface CopyDocumentClassifierClassifierToRequest {
   /** URL of the copied document classifier in the target account. */
   targetClassifierLocation: string;
   /** Token used to authorize the request. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Date/time when the access token expires. */
   expirationDateTime: string;
 }
@@ -70,7 +70,7 @@ export interface CopyDocumentModelModelToRequest {
   /** URL of the copied document model in the target account. */
   targetModelLocation: string;
   /** Token used to authorize the request. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Date/time when the access token expires. */
   expirationDateTime: string;
 }
@@ -141,7 +141,7 @@ export interface ClassifierCopyAuthorization {
   /** URL of the copied document classifier in the target account. */
   targetClassifierLocation: string;
   /** Token used to authorize the request. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Date/time when the access token expires. */
   expirationDateTime: string;
 }
@@ -445,7 +445,7 @@ export interface ModelCopyAuthorization {
   /** URL of the copied document model in the target account. */
   targetModelLocation: string;
   /** Token used to authorize the request. */
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   /** Date/time when the access token expires. */
   expirationDateTime: string;
 }
@@ -2533,10 +2533,10 @@ function __c3(j: number): any {
           pages: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           stringIndexType: S.optional(S.String.pipe(T.Query())),
-          features: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          queryFields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          features: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          queryFields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           outputContentFormat: S.optional(S.String.pipe(T.Query())),
-          output: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          output: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           azureBlobSource: S.optional(__S(1568, __c49, 0)),
           azureBlobFileListSource: S.optional(__S(1569, __c49, 1)),
           resultContainerUrl: S.String,
@@ -2578,10 +2578,10 @@ function __c6(j: number): any {
           pages: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           stringIndexType: S.optional(S.String.pipe(T.Query())),
-          features: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          queryFields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          features: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          queryFields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           outputContentFormat: S.optional(S.String.pipe(T.Query())),
-          output: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          output: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           urlSource: S.optional(S.String),
           base64Source: S.optional(S.String),
         }).pipe(
@@ -2608,10 +2608,10 @@ function __c7(j: number): any {
           pages: S.optional(S.String.pipe(T.Query())),
           locale: S.optional(S.String.pipe(T.Query())),
           stringIndexType: S.optional(S.String.pipe(T.Query())),
-          features: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
-          queryFields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          features: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
+          queryFields: S.optional(__S(128, __c4, 0).pipe(T.Query(), T.CommaDelimited())),
           outputContentFormat: S.optional(S.String.pipe(T.Query())),
-          output: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          output: S.optional(__S(160, __c5, 0).pipe(T.Query(), T.CommaDelimited())),
           body: S.String.pipe(T.HttpBody()),
         }).pipe(
           T.Http({

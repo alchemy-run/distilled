@@ -26,7 +26,8 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type AnthropicBetaCase1 =
+/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
+export type AnthropicBeta =
   | "computer-use-2024-10-22"
   | "computer-use-2025-01-24"
   | "output-128k-2025-02-19"
@@ -73,22 +74,16 @@ export type AnthropicBetaCase1 =
   | "message-threads-2026-08-12"
   | "analytics-usage-cost-2026-08-24"
   | "experimental-claude-tag-2026-10-21"
-  | "message-batches-2024-09-24"
-  | "prompt-caching-2024-07-31"
-  | "pdfs-2024-09-25"
-  | "token-counting-2024-11-01"
-  | "token-efficient-tools-2025-02-19"
-  | "files-api-2025-04-14"
-  | "extended-cache-ttl-2025-04-11"
-  | "skills-2025-10-02"
-  | "cache-diagnosis-2026-04-07"
-  | "ce-user-management-2026-07-13"
+  | "admin-ip-allowlist-2026-10-22"
   | "ce-claude-code-managed-settings-2026-10-06"
+  | "ce-connectors-2026-09-16"
+  | "ce-project-tags-2026-10-09"
   | "efs-2026-10-01"
   | "google-managed-data-controls-2026-09-01"
-  | "user-profiles-billing-2026-10-01";
-/** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers) for how to send them and where to find the name a feature needs. */
-export type AnthropicBeta = string | AnthropicBetaCase1;
+  | "mcp-client-2026-11-21"
+  | "platform-efs-attestation-2026-11-05"
+  | "user-profiles-billing-2026-10-01"
+  | (string & {});
 /** Optional header to specify the beta version(s) you want to use. */
 export type CreateSkillRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Files to upload for the skill. All files must be in the same top-level directory and must include a SKILL.md file at the root of that directory. */
@@ -172,6 +167,8 @@ export interface DeleteSkillRequest {
 export interface BetaDeletedSkill {
   /** Unique identifier for the skill. The format and length of IDs may change over time. */
   id: string;
+  /** ID of the deleted Skill. */
+  skill_id: string;
   /** Deleted object type. For Skills, this is always `"skill_deleted"`. */
   type: string;
 }
@@ -192,6 +189,8 @@ export interface DeleteSkillVersionRequest {
 export interface BetaDeletedSkillVersion {
   /** Unique identifier for this Skill Version. The id addresses the version in paths and pins it in references. */
   id: string;
+  /** ID of the deleted Skill Version. */
+  skill_version_id: string;
   /** Deleted object type. For Skill Versions, this is always `"skill_version_deleted"`. */
   type: string;
 }
@@ -333,7 +332,7 @@ export const deleteSkill: API.OperationMethod<
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(24, __c6, 0) as any as S.Schema<DeleteSkillRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<BetaDeletedSkill>,
+  output: __S(25, __c6, 1) as any as S.Schema<BetaDeletedSkill>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -350,8 +349,8 @@ export const deleteSkillVersion: API.OperationMethod<
   DeleteSkillVersionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<DeleteSkillVersionRequest>,
-  output: __S(28, __c7, 0) as any as S.Schema<BetaDeletedSkillVersion>,
+  input: __S(28, __c7, 0) as any as S.Schema<DeleteSkillVersionRequest>,
+  output: __S(29, __c7, 1) as any as S.Schema<BetaDeletedSkillVersion>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -368,8 +367,8 @@ export const downloadSkillVersionContent: API.OperationMethod<
   DownloadSkillVersionContentError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c9, 0) as any as S.Schema<DownloadSkillVersionContentRequest>,
-  output: __S(37, __c9, 1) as any as S.Schema<DownloadSkillVersionContentResponse>,
+  input: __S(32, __c8, 0) as any as S.Schema<DownloadSkillVersionContentRequest>,
+  output: __S(33, __c8, 1) as any as S.Schema<DownloadSkillVersionContentResponse>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
   protocol: AnthropicProtocol,
@@ -386,7 +385,7 @@ export const getSkill: API.OperationMethod<
   GetSkillError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<GetSkillRequest>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetSkillRequest>,
   output: __S(13, __c3, 1) as any as S.Schema<BetaSkill>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -404,7 +403,7 @@ export const getSkillVersion: API.OperationMethod<
   GetSkillVersionError,
   AnthropicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<GetSkillVersionRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<GetSkillVersionRequest>,
   output: __S(20, __c5, 0) as any as S.Schema<BetaSkillVersion>,
   errors: [],
   serviceErrors: AnthropicServiceErrors,
@@ -424,8 +423,8 @@ export const listSkills: API.PaginatedOperationMethod<
   BetaSkill
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(48, __c12, 0) as any as S.Schema<ListSkillsRequest>,
-    output: __S(50, __c12, 2) as any as S.Schema<BetaListSkillsResponse>,
+    input: __S(44, __c11, 0) as any as S.Schema<ListSkillsRequest>,
+    output: __S(46, __c11, 2) as any as S.Schema<BetaListSkillsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -453,8 +452,8 @@ export const listSkillVersions: API.PaginatedOperationMethod<
   BetaSkillVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(52, __c13, 0) as any as S.Schema<ListSkillVersionsRequest>,
-    output: __S(54, __c13, 2) as any as S.Schema<BetaListSkillVersionsResponse>,
+    input: __S(48, __c12, 0) as any as S.Schema<ListSkillVersionsRequest>,
+    output: __S(50, __c12, 2) as any as S.Schema<BetaListSkillVersionsResponse>,
     errors: [],
     serviceErrors: AnthropicServiceErrors,
     protocol: AnthropicProtocol,
@@ -502,7 +501,7 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Unknown);
+      return S.Array(S.String);
   }
 }
 function __c3(j: number): any {
@@ -574,20 +573,17 @@ function __c6(j: number): any {
           anthropicWorkspaceId: S.optional(S.String.pipe(T.Header("anthropic-workspace-id"))),
         }).pipe(T.Http({ method: "DELETE", uri: "/v1/skills/{skill_id}", code: 200 })),
       ).annotate({ identifier: "DeleteSkillRequest" });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          skill_id: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "BetaDeletedSkill" });
   }
 }
-function __c8(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -601,9 +597,17 @@ function __c8(j: number): any {
           T.Http({ method: "DELETE", uri: "/v1/skills/{skill_id}/versions/{version}", code: 200 }),
         ),
       ).annotate({ identifier: "DeleteSkillVersionRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          skill_version_id: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "BetaDeletedSkillVersion" });
   }
 }
-function __c9(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -630,7 +634,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "DownloadSkillVersionContentResponse" });
   }
 }
-function __c10(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -643,7 +647,7 @@ function __c10(j: number): any {
       ).annotate({ identifier: "GetSkillRequest" });
   }
 }
-function __c11(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -659,7 +663,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "GetSkillVersionRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -677,13 +681,13 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(49, __c12, 1),
+          data: __S(45, __c11, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaListSkillsResponse" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -701,7 +705,7 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(53, __c13, 1),
+          data: __S(49, __c12, 1),
           next_page: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BetaListSkillVersionsResponse" });

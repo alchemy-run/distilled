@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * ChronosphereProtocol -- hand-written.
  *
@@ -17,6 +15,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             operation's typed error classes by status, then the shared
  *             HTTP-status classes, then {@link UnknownChronosphereError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
@@ -50,7 +51,6 @@ export const ChronosphereProtocol = /*@__PURE__*/ restProtocol({
     const headers: Record<string, string> = {
       "API-Token": token,
       Authorization: `Bearer ${token}`,
-      Accept: "application/json",
     };
     if (creds.actor) headers["Chronosphere-Actor"] = creds.actor;
     return headers;

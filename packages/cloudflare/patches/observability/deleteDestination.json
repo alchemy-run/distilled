@@ -1,0 +1,17 @@
+{
+  "description": "Align workers#ObservabilityDestinationsDelete with distilled cloudflare/workers deleteObservabilityDestination",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.observability#DeleteDestination/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.observability#ObservabilityDestinationNotFound"
+        },
+        {
+          "target": "com.cloudflare.observability#Forbidden"
+        }
+      ]
+    }
+  ]
+}

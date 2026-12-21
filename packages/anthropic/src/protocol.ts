@@ -1,17 +1,10 @@
-import { ServiceUnavailable } from "@distilled.cloud/core/errors";
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { responseErrorFields } from "@distilled.cloud/core/protocol-http";
-import {
-  restProtocol,
-  unknownErrorProps,
-  type RestErrorInfo,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * AnthropicProtocol -- the shared REST protocol instantiated for the Claude
  * Platform (Anthropic) API.
  *
- * Requests carry `x-api-key: <key>` and the required `anthropic-version`
- * header; an operation's `anthropic-version`, `anthropic-beta` or
+ * Requests carry `x-api-key: <key>`, or `Authorization: Bearer <token>`
+ * when the credentials hold an `authToken`, and the required
+ * `anthropic-version` header; an operation's `anthropic-version`, `anthropic-beta` or
  * `anthropic-workspace-id` member is sent as that header for one call.
  * Responses are plain JSON with no success envelope.
  *
@@ -21,6 +14,15 @@ import {
  * and anything unmapped reports `error.type` as the code of an
  * `UnknownAnthropicError`.
  */
+
+import { ServiceUnavailable } from "@distilled.cloud/core/errors";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { responseErrorFields } from "@distilled.cloud/core/protocol-http";
+import {
+  restProtocol,
+  unknownErrorProps,
+  type RestErrorInfo,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
@@ -74,7 +76,12 @@ export const AnthropicProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
-    "x-api-key": Redacted.value(creds.apiKey),
+    // A bearer token replaces the API key: the endpoints that take one
+    // (a self-hosted environment's worker endpoints, the OAuth-only
+    // organization endpoints) answer 401 when an API key comes with it.
+    ...(creds.authToken === undefined
+      ? { "x-api-key": Redacted.value(creds.apiKey) }
+      : { authorization: `Bearer ${Redacted.value(creds.authToken)}` }),
     "anthropic-version": creds.version,
   }),
   classifyError: overloaded,

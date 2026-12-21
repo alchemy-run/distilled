@@ -46,7 +46,13 @@ export class KeyVaultSecretDeletedButRecoverable
       },
     ).pipe(C.withConflictError),
     [{ status: 409, body: { "/error/innererror/code": "ObjectIsDeletedButRecoverable" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The secret, the secret version, or the deleted secret does not exist (HTTP 404 `SecretNotFound`). */
 export class KeyVaultSecretNotFound
@@ -58,7 +64,13 @@ export class KeyVaultSecretNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "SecretNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface BackupSecretRequest {
   vaultBaseUrl: string;
@@ -68,7 +80,7 @@ export interface BackupSecretRequest {
 /** The backup secret result, containing the backup blob. */
 export interface BackupSecretResult {
   /** The backup blob containing the backed up secret. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteSecretRequest {
   vaultBaseUrl: string;
@@ -106,7 +118,7 @@ export type DeletedSecretBundleTagsMap = { [key: string]: string | undefined };
 /** A Deleted Secret consisting of its previous id, attributes and its tags, as well as information on when it will be purged. */
 export interface DeletedSecretBundle {
   /** The secret value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The secret id. */
   id?: string | undefined;
   /** The content type of the secret. */
@@ -185,7 +197,7 @@ export type SecretBundleTagsMap = { [key: string]: string | undefined };
 /** A secret consisting of a value, id and its attributes. */
 export interface SecretBundle {
   /** The secret value. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
   /** The secret id. */
   id?: string | undefined;
   /** The content type of the secret. */
@@ -255,7 +267,7 @@ export interface RecoverDeletedSecretRequest {
 export interface RestoreSecretRequest {
   vaultBaseUrl: string;
   /** The backup blob associated with a secret bundle. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 /** Application specific metadata in the form of key-value pairs. */
 export type SetSecretRequestTagsMap = { [key: string]: string | undefined };
@@ -273,7 +285,7 @@ export interface SetSecretRequest {
   /** The name of the secret. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information. */
   secretName: string;
   /** The value of the secret. */
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
   /** Application specific metadata in the form of key-value pairs. */
   tags?: SetSecretRequestTagsMap | undefined;
   /** Type of the secret value such as a password. */

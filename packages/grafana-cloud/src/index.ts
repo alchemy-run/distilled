@@ -30,8 +30,10 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   GrafanaCloudProtocol,
+  GrafanaCloudPublicProtocol,
   type GrafanaCloudOpError,
   type GrafanaCloudOpContext,
+  type GrafanaCloudPublicOpContext,
 } from "./protocol.ts";
 export { paginateCursor, paginatePageNumber } from "./pagination.ts";
 export * as Retry from "./retry.ts";

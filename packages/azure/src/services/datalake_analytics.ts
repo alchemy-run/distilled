@@ -330,7 +330,7 @@ export interface HiveMetastoreProperties {
   /** The userName for the Hive MetaStore */
   userName?: string | undefined;
   /** The password for the Hive MetaStore */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** The current state of the NestedResource */
   nestedResourceProvisioningState?: NestedResourceProvisioningState | undefined;
 }
@@ -1020,7 +1020,7 @@ export interface ListStorageAccountSasTokensRequest {
 /** SAS token information. */
 export interface SasTokenInformation {
   /** The access token for the associated Azure Storage Container. */
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
 }
 /** The results of the list operation. */
 export type SasTokenInformationListResultValueList = Array<SasTokenInformation>;

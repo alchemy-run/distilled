@@ -42,7 +42,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type AddItemRequestItemType =
@@ -225,6 +228,10 @@ export interface AddItemResponseItemsItemCase0DatasetsServerInfo {
 export type AddItemResponseItemsItemCase0GatedCase1 = "auto" | "manual";
 export type AddItemResponseItemsItemCase0Gated = boolean | AddItemResponseItemsItemCase0GatedCase1;
 export type AddItemResponseItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export interface AddItemResponseItemsItemCase0Agent {
+  name: string;
+}
 export interface AddItemResponseItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -241,6 +248,8 @@ export interface AddItemResponseItemsItemCase0 {
   gated: AddItemResponseItemsItemCase0Gated;
   lastModified: string;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
@@ -271,6 +280,7 @@ export type AddItemResponseItemsItemCase1AvailableInferenceProvidersItemProvider
 export type AddItemResponseItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -380,6 +390,8 @@ export type AddItemResponseItemsItemCase1AvailableInferenceProvidersList =
 export type AddItemResponseItemsItemCase1GatedCase1 = "auto" | "manual";
 export type AddItemResponseItemsItemCase1Gated = boolean | AddItemResponseItemsItemCase1GatedCase1;
 export type AddItemResponseItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type AddItemResponseItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
 export type AddItemResponseItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -459,6 +471,8 @@ export interface AddItemResponseItemsItemCase1 {
   repoType: string;
   gated: AddItemResponseItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   numParameters?: number | undefined;
   authorData?: AddItemResponseItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: AddItemResponseItemsItemCase1WidgetOutputUrlsList | undefined;
@@ -649,6 +663,8 @@ export interface AddItemResponseItemsItemCase2OriginRepo {
   name: string;
 }
 export type AddItemResponseItemsItemCase2ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type AddItemResponseItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type AddItemResponseItemsItemCase2TagsList = Array<string>;
 export type AddItemResponseItemsItemCase2AuthorDataCase0Plan =
   | "team"
@@ -738,6 +754,8 @@ export interface AddItemResponseItemsItemCase2 {
   ai_category?: string | undefined;
   trendingScore?: number | undefined;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   tags: AddItemResponseItemsItemCase2TagsList;
   authorData?: AddItemResponseItemsItemCase2AuthorData | undefined;
   shortDescription?: string | undefined;
@@ -1091,6 +1109,8 @@ export type AddItemBySlugResponseItemsItemCase0Gated =
   | boolean
   | AddItemBySlugResponseItemsItemCase0GatedCase1;
 export type AddItemBySlugResponseItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type AddItemBySlugResponseItemsItemCase0Agent = AddItemResponseItemsItemCase0Agent;
 export interface AddItemBySlugResponseItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -1107,6 +1127,8 @@ export interface AddItemBySlugResponseItemsItemCase0 {
   gated: AddItemBySlugResponseItemsItemCase0Gated;
   lastModified: string;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
@@ -1137,6 +1159,7 @@ export type AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItemPr
 export type AddItemBySlugResponseItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -1247,6 +1270,8 @@ export type AddItemBySlugResponseItemsItemCase1Gated =
   | boolean
   | AddItemBySlugResponseItemsItemCase1GatedCase1;
 export type AddItemBySlugResponseItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type AddItemBySlugResponseItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
 export type AddItemBySlugResponseItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -1326,6 +1351,8 @@ export interface AddItemBySlugResponseItemsItemCase1 {
   repoType: string;
   gated: AddItemBySlugResponseItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   numParameters?: number | undefined;
   authorData?: AddItemBySlugResponseItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: AddItemBySlugResponseItemsItemCase1WidgetOutputUrlsList | undefined;
@@ -1516,6 +1543,8 @@ export interface AddItemBySlugResponseItemsItemCase2OriginRepo {
   name: string;
 }
 export type AddItemBySlugResponseItemsItemCase2ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type AddItemBySlugResponseItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type AddItemBySlugResponseItemsItemCase2TagsList = Array<string>;
 export type AddItemBySlugResponseItemsItemCase2AuthorDataCase0Plan =
   | "team"
@@ -1605,6 +1634,8 @@ export interface AddItemBySlugResponseItemsItemCase2 {
   ai_category?: string | undefined;
   trendingScore?: number | undefined;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   tags: AddItemBySlugResponseItemsItemCase2TagsList;
   authorData?: AddItemBySlugResponseItemsItemCase2AuthorData | undefined;
   shortDescription?: string | undefined;
@@ -2004,6 +2035,8 @@ export type CreateCollectionResponseItemsItemCase0Gated =
   | boolean
   | CreateCollectionResponseItemsItemCase0GatedCase1;
 export type CreateCollectionResponseItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type CreateCollectionResponseItemsItemCase0Agent = AddItemResponseItemsItemCase0Agent;
 export interface CreateCollectionResponseItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -2020,6 +2053,8 @@ export interface CreateCollectionResponseItemsItemCase0 {
   gated: CreateCollectionResponseItemsItemCase0Gated;
   lastModified: string;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
@@ -2050,6 +2085,7 @@ export type CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersIte
 export type CreateCollectionResponseItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -2160,6 +2196,8 @@ export type CreateCollectionResponseItemsItemCase1Gated =
   | boolean
   | CreateCollectionResponseItemsItemCase1GatedCase1;
 export type CreateCollectionResponseItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type CreateCollectionResponseItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
 export type CreateCollectionResponseItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -2239,6 +2277,8 @@ export interface CreateCollectionResponseItemsItemCase1 {
   repoType: string;
   gated: CreateCollectionResponseItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   numParameters?: number | undefined;
   authorData?: CreateCollectionResponseItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: CreateCollectionResponseItemsItemCase1WidgetOutputUrlsList | undefined;
@@ -2435,6 +2475,8 @@ export interface CreateCollectionResponseItemsItemCase2OriginRepo {
   name: string;
 }
 export type CreateCollectionResponseItemsItemCase2ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type CreateCollectionResponseItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type CreateCollectionResponseItemsItemCase2TagsList = Array<string>;
 export type CreateCollectionResponseItemsItemCase2AuthorDataCase0Plan =
   | "team"
@@ -2524,6 +2566,8 @@ export interface CreateCollectionResponseItemsItemCase2 {
   ai_category?: string | undefined;
   trendingScore?: number | undefined;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   tags: CreateCollectionResponseItemsItemCase2TagsList;
   authorData?: CreateCollectionResponseItemsItemCase2AuthorData | undefined;
   shortDescription?: string | undefined;
@@ -2885,6 +2929,8 @@ export type GetCollectionResponseItemsItemCase0Gated =
   | boolean
   | GetCollectionResponseItemsItemCase0GatedCase1;
 export type GetCollectionResponseItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetCollectionResponseItemsItemCase0Agent = AddItemResponseItemsItemCase0Agent;
 export interface GetCollectionResponseItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -2901,6 +2947,8 @@ export interface GetCollectionResponseItemsItemCase0 {
   gated: GetCollectionResponseItemsItemCase0Gated;
   lastModified: string;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
@@ -2931,6 +2979,7 @@ export type GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItemPr
 export type GetCollectionResponseItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -3041,6 +3090,8 @@ export type GetCollectionResponseItemsItemCase1Gated =
   | boolean
   | GetCollectionResponseItemsItemCase1GatedCase1;
 export type GetCollectionResponseItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetCollectionResponseItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
 export type GetCollectionResponseItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -3120,6 +3171,8 @@ export interface GetCollectionResponseItemsItemCase1 {
   repoType: string;
   gated: GetCollectionResponseItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   numParameters?: number | undefined;
   authorData?: GetCollectionResponseItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: GetCollectionResponseItemsItemCase1WidgetOutputUrlsList | undefined;
@@ -3310,6 +3363,8 @@ export interface GetCollectionResponseItemsItemCase2OriginRepo {
   name: string;
 }
 export type GetCollectionResponseItemsItemCase2ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetCollectionResponseItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type GetCollectionResponseItemsItemCase2TagsList = Array<string>;
 export type GetCollectionResponseItemsItemCase2AuthorDataCase0Plan =
   | "team"
@@ -3399,6 +3454,8 @@ export interface GetCollectionResponseItemsItemCase2 {
   ai_category?: string | undefined;
   trendingScore?: number | undefined;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   tags: GetCollectionResponseItemsItemCase2TagsList;
   authorData?: GetCollectionResponseItemsItemCase2AuthorData | undefined;
   shortDescription?: string | undefined;
@@ -3742,6 +3799,8 @@ export type GetCollectionBySlugResponseItemsItemCase0Gated =
   | boolean
   | GetCollectionBySlugResponseItemsItemCase0GatedCase1;
 export type GetCollectionBySlugResponseItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetCollectionBySlugResponseItemsItemCase0Agent = AddItemResponseItemsItemCase0Agent;
 export interface GetCollectionBySlugResponseItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -3758,6 +3817,8 @@ export interface GetCollectionBySlugResponseItemsItemCase0 {
   gated: GetCollectionBySlugResponseItemsItemCase0Gated;
   lastModified: string;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
@@ -3788,6 +3849,7 @@ export type GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProviders
 export type GetCollectionBySlugResponseItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -3898,6 +3960,8 @@ export type GetCollectionBySlugResponseItemsItemCase1Gated =
   | boolean
   | GetCollectionBySlugResponseItemsItemCase1GatedCase1;
 export type GetCollectionBySlugResponseItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetCollectionBySlugResponseItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
 export type GetCollectionBySlugResponseItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -3977,6 +4041,8 @@ export interface GetCollectionBySlugResponseItemsItemCase1 {
   repoType: string;
   gated: GetCollectionBySlugResponseItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   numParameters?: number | undefined;
   authorData?: GetCollectionBySlugResponseItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: GetCollectionBySlugResponseItemsItemCase1WidgetOutputUrlsList | undefined;
@@ -4173,6 +4239,8 @@ export interface GetCollectionBySlugResponseItemsItemCase2OriginRepo {
   name: string;
 }
 export type GetCollectionBySlugResponseItemsItemCase2ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetCollectionBySlugResponseItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type GetCollectionBySlugResponseItemsItemCase2TagsList = Array<string>;
 export type GetCollectionBySlugResponseItemsItemCase2AuthorDataCase0Plan =
   | "team"
@@ -4265,6 +4333,8 @@ export interface GetCollectionBySlugResponseItemsItemCase2 {
   ai_category?: string | undefined;
   trendingScore?: number | undefined;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   tags: GetCollectionBySlugResponseItemsItemCase2TagsList;
   authorData?: GetCollectionBySlugResponseItemsItemCase2AuthorData | undefined;
   shortDescription?: string | undefined;
@@ -4654,6 +4724,9 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase0Gated =
   | GetCollectionsResponseBodyCase0ItemItemsItemCase0GatedCase1;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase0ResourceGroup =
   AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase0Agent =
+  AddItemResponseItemsItemCase0Agent;
 export interface GetCollectionsResponseBodyCase0ItemItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -4672,6 +4745,8 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase0 {
   gated: GetCollectionsResponseBodyCase0ItemItemsItemCase0Gated;
   lastModified: string;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
@@ -4703,6 +4778,7 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceP
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -4814,6 +4890,9 @@ export type GetCollectionsResponseBodyCase0ItemItemsItemCase1Gated =
   | GetCollectionsResponseBodyCase0ItemItemsItemCase1GatedCase1;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1ResourceGroup =
   AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase1Agent =
+  AddItemResponseItemsItemCase0Agent;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -4897,6 +4976,8 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase1 {
   repoType: string;
   gated: GetCollectionsResponseBodyCase0ItemItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   numParameters?: number | undefined;
   authorData?: GetCollectionsResponseBodyCase0ItemItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?:
@@ -5103,6 +5184,9 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2OriginRepo {
 }
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2ResourceGroup =
   AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type GetCollectionsResponseBodyCase0ItemItemsItemCase2Agent =
+  AddItemResponseItemsItemCase0Agent;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2TagsList = Array<string>;
 export type GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorDataCase0Plan =
   | "team"
@@ -5199,6 +5283,8 @@ export interface GetCollectionsResponseBodyCase0ItemItemsItemCase2 {
   ai_category?: string | undefined;
   trendingScore?: number | undefined;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   tags: GetCollectionsResponseBodyCase0ItemItemsItemCase2TagsList;
   authorData?: GetCollectionsResponseBodyCase0ItemItemsItemCase2AuthorData | undefined;
   shortDescription?: string | undefined;
@@ -5643,6 +5729,8 @@ export type UpdateCollectionResponseDataItemsItemCase0Gated =
   | boolean
   | UpdateCollectionResponseDataItemsItemCase0GatedCase1;
 export type UpdateCollectionResponseDataItemsItemCase0ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type UpdateCollectionResponseDataItemsItemCase0Agent = AddItemResponseItemsItemCase0Agent;
 export interface UpdateCollectionResponseDataItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -5659,6 +5747,8 @@ export interface UpdateCollectionResponseDataItemsItemCase0 {
   gated: UpdateCollectionResponseDataItemsItemCase0Gated;
   lastModified: string;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
@@ -5689,6 +5779,7 @@ export type UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvider
 export type UpdateCollectionResponseDataItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -5799,6 +5890,8 @@ export type UpdateCollectionResponseDataItemsItemCase1Gated =
   | boolean
   | UpdateCollectionResponseDataItemsItemCase1GatedCase1;
 export type UpdateCollectionResponseDataItemsItemCase1ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type UpdateCollectionResponseDataItemsItemCase1Agent = AddItemResponseItemsItemCase0Agent;
 export type UpdateCollectionResponseDataItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -5880,6 +5973,8 @@ export interface UpdateCollectionResponseDataItemsItemCase1 {
   repoType: string;
   gated: UpdateCollectionResponseDataItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   numParameters?: number | undefined;
   authorData?: UpdateCollectionResponseDataItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?: UpdateCollectionResponseDataItemsItemCase1WidgetOutputUrlsList | undefined;
@@ -6078,6 +6173,8 @@ export interface UpdateCollectionResponseDataItemsItemCase2OriginRepo {
   name: string;
 }
 export type UpdateCollectionResponseDataItemsItemCase2ResourceGroup = AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type UpdateCollectionResponseDataItemsItemCase2Agent = AddItemResponseItemsItemCase0Agent;
 export type UpdateCollectionResponseDataItemsItemCase2TagsList = Array<string>;
 export type UpdateCollectionResponseDataItemsItemCase2AuthorDataCase0Plan =
   | "team"
@@ -6172,6 +6269,8 @@ export interface UpdateCollectionResponseDataItemsItemCase2 {
   ai_category?: string | undefined;
   trendingScore?: number | undefined;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   tags: UpdateCollectionResponseDataItemsItemCase2TagsList;
   authorData?: UpdateCollectionResponseDataItemsItemCase2AuthorData | undefined;
   shortDescription?: string | undefined;
@@ -6578,6 +6677,9 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase0Gated =
   | UpdateCollectionBySlugResponseDataItemsItemCase0GatedCase1;
 export type UpdateCollectionBySlugResponseDataItemsItemCase0ResourceGroup =
   AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type UpdateCollectionBySlugResponseDataItemsItemCase0Agent =
+  AddItemResponseItemsItemCase0Agent;
 export interface UpdateCollectionBySlugResponseDataItemsItemCase0 {
   _id: string;
   note?: AddItemResponseItemsItemCase0Note | undefined;
@@ -6596,6 +6698,8 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase0 {
   gated: UpdateCollectionBySlugResponseDataItemsItemCase0Gated;
   lastModified: string;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   isBenchmark?: boolean | undefined;
   isTraces?: boolean | undefined;
   isEnvironment?: boolean | undefined;
@@ -6627,6 +6731,7 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferencePr
 export type UpdateCollectionBySlugResponseDataItemsItemCase1AvailableInferenceProvidersItemProviderCase1 =
   | "baseten"
   | "cerebras"
+  | "cloudflare"
   | "cohere"
   | "deepinfra"
   | "featherless"
@@ -6738,6 +6843,9 @@ export type UpdateCollectionBySlugResponseDataItemsItemCase1Gated =
   | UpdateCollectionBySlugResponseDataItemsItemCase1GatedCase1;
 export type UpdateCollectionBySlugResponseDataItemsItemCase1ResourceGroup =
   AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type UpdateCollectionBySlugResponseDataItemsItemCase1Agent =
+  AddItemResponseItemsItemCase0Agent;
 export type UpdateCollectionBySlugResponseDataItemsItemCase1AuthorDataCase0Plan =
   | "team"
   | "enterprise"
@@ -6821,6 +6929,8 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase1 {
   repoType: string;
   gated: UpdateCollectionBySlugResponseDataItemsItemCase1Gated;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   numParameters?: number | undefined;
   authorData?: UpdateCollectionBySlugResponseDataItemsItemCase1AuthorData | undefined;
   widgetOutputUrls?:
@@ -7027,6 +7137,9 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2OriginRepo {
 }
 export type UpdateCollectionBySlugResponseDataItemsItemCase2ResourceGroup =
   AddItemResponseResourceGroup;
+/** The agent that created the repository, while the repository remains under the agent's owner */
+export type UpdateCollectionBySlugResponseDataItemsItemCase2Agent =
+  AddItemResponseItemsItemCase0Agent;
 export type UpdateCollectionBySlugResponseDataItemsItemCase2TagsList = Array<string>;
 export type UpdateCollectionBySlugResponseDataItemsItemCase2AuthorDataCase0Plan =
   | "team"
@@ -7123,6 +7236,8 @@ export interface UpdateCollectionBySlugResponseDataItemsItemCase2 {
   ai_category?: string | undefined;
   trendingScore?: number | undefined;
   resourceGroup?: AddItemResponseResourceGroup | undefined;
+  /** The agent that created the repository, while the repository remains under the agent's owner */
+  agent?: AddItemResponseItemsItemCase0Agent | undefined;
   tags: UpdateCollectionBySlugResponseDataItemsItemCase2TagsList;
   authorData?: UpdateCollectionBySlugResponseDataItemsItemCase2AuthorData | undefined;
   shortDescription?: string | undefined;

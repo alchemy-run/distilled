@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * Archil credentials -- hand-written.
  *
@@ -14,6 +13,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * Archil runs one control plane per region, each with its own S3-compatible
  * data plane; disks, sandboxes and images live in exactly one region.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -106,19 +108,23 @@ export const fromApiKey = (config: {
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ layer(
   /*@__PURE__*/ Effect.gen(function* () {
-    const apiKey = process.env.ARCHIL_API_KEY;
+    const apiKey = yield* EffectConfig.get("ARCHIL_API_KEY");
 
     if (!apiKey) {
       return yield* new ConfigError({
         message: "ARCHIL_API_KEY environment variable is required",
       });
     }
-    const region = process.env.ARCHIL_REGION;
-    const apiBaseUrl = yield* resolveBaseUrl(region, process.env.ARCHIL_API_BASE_URL);
+    const region = yield* EffectConfig.get("ARCHIL_REGION");
+    const apiBaseUrl = yield* resolveBaseUrl(
+      region,
+      yield* EffectConfig.get("ARCHIL_API_BASE_URL"),
+    );
     return {
       apiKey: Redacted.make(apiKey),
       apiBaseUrl,
-      region: region ?? (process.env.ARCHIL_API_BASE_URL ? undefined : DEFAULT_REGION),
+      region:
+        region ?? ((yield* EffectConfig.get("ARCHIL_API_BASE_URL")) ? undefined : DEFAULT_REGION),
     };
   }),
 );

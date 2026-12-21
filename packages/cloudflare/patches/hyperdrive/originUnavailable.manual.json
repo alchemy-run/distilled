@@ -47,21 +47,21 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.hyperdrive#CreateConfig/errors/-",
+      "path": "/shapes/com.cloudflare.hyperdrive#CreateHyperdrive/errors/-",
       "value": {
         "target": "com.cloudflare.hyperdrive#HyperdriveOriginUnavailable"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.hyperdrive#UpdateConfig/errors/-",
+      "path": "/shapes/com.cloudflare.hyperdrive#ReplaceHyperdrive/errors/-",
       "value": {
         "target": "com.cloudflare.hyperdrive#HyperdriveOriginUnavailable"
       }
     },
     {
       "op": "add",
-      "path": "/shapes/com.cloudflare.hyperdrive#PatchConfig/errors/-",
+      "path": "/shapes/com.cloudflare.hyperdrive#EditHyperdrive/errors/-",
       "value": {
         "target": "com.cloudflare.hyperdrive#HyperdriveOriginUnavailable"
       }

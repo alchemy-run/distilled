@@ -12,25 +12,41 @@
  *             non-2xx JSON error bodies map to the operation's typed errors,
  *             then core's HTTP status classes, then {@link UnknownDevToError}.
  */
+
 import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiBaseUrl, Credentials } from "./credentials.ts";
 import { DevToParseError, UnknownDevToError, type DevToServiceError } from "./errors.ts";
 
 /**
  * What every generated DEV operation fails with besides its own errors:
  * the service's errors and the protocol's.
  */
-export type DevToOpError = DevToServiceError | ErrorOf<typeof DevToProtocol>;
+export type DevToOpError =
+  | DevToServiceError
+  | ErrorOf<typeof DevToProtocol | typeof DevToPublicProtocol>;
 
 /** Context (requirements) shared by every generated DEV operation. */
 export type DevToOpContext = Credentials | HttpClient.HttpClient;
 
+/** Context of the operations that send no credentials. */
+export type DevToPublicOpContext = HttpClient.HttpClient;
+
 /** The media type Forem routes to its API v1. */
 export const FOREM_API_V1_ACCEPT = "application/vnd.forem.api-v1+json";
+
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownDevToError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new DevToParseError({ body, cause }),
+};
 
 export const DevToProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
@@ -42,6 +58,12 @@ export const DevToProtocol = /*@__PURE__*/ restProtocol({
       ? { Authorization: `Bearer ${Redacted.value(creds.bearerToken)}` }
       : {}),
   }),
-  unknownError: (info) => new UnknownDevToError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new DevToParseError({ body, cause }),
+  ...failures,
+});
+
+export const DevToPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({ Accept: FOREM_API_V1_ACCEPT }),
+  ...failures,
 });

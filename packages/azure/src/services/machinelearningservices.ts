@@ -361,9 +361,9 @@ export type EndpointAuthMode = "AMLToken" | "Key" | "AADToken";
 /** Keys for endpoint authentication. */
 export interface EndpointAuthKeys {
   /** The primary key. */
-  primaryKey?: string | Redacted.Redacted<string> | null | undefined;
+  primaryKey?: Redacted.Redacted<string> | null | undefined;
   /** The secondary key. */
-  secondaryKey?: string | Redacted.Redacted<string> | null | undefined;
+  secondaryKey?: Redacted.Redacted<string> | null | undefined;
 }
 /** Property dictionary. Properties can be added, but not removed or altered. */
 export type BatchEndpointPropertiesInputPropertiesMap = {
@@ -726,7 +726,7 @@ export interface SASCredentialDto {
   /** [Required] Credential type used to authentication with storage. */
   credentialType: SASCredentialDtoCredentialType;
   /** Full SAS Uri, including the storage, container/blob path and SAS token */
-  sasUri?: string | Redacted.Redacted<string> | null | undefined;
+  sasUri?: Redacted.Redacted<string> | null | undefined;
 }
 export interface BlobReferenceForConsumptionDto {
   /** Blob URI path for client to upload data. Example: https://blob.windows.core.net/Container/Path */
@@ -955,9 +955,9 @@ export interface SslConfiguration {
   /** Enable or disable ssl for scoring */
   status?: SslConfigStatus | (string & {}) | undefined;
   /** Cert data */
-  cert?: string | Redacted.Redacted<string> | null | undefined;
+  cert?: Redacted.Redacted<string> | null | undefined;
   /** Key data */
-  key?: string | Redacted.Redacted<string> | null | undefined;
+  key?: Redacted.Redacted<string> | null | undefined;
   /** CNAME of the cert */
   cname?: string | null | undefined;
   /** Leaf domain label of public endpoint */
@@ -1037,9 +1037,9 @@ export interface UserAccountCredentials {
   /** Name of the administrator user account which can be used to SSH to nodes. */
   adminUserName: string;
   /** SSH public key of the administrator user account. */
-  adminUserSshPublicKey?: string | Redacted.Redacted<string> | undefined;
+  adminUserSshPublicKey?: Redacted.Redacted<string> | undefined;
   /** Password of the administrator user account. */
-  adminUserPassword?: string | Redacted.Redacted<string> | undefined;
+  adminUserPassword?: Redacted.Redacted<string> | undefined;
 }
 /** Represents a resource ID. For example, for a subnet, it is the resource URL for the subnet. */
 export interface ResourceId {
@@ -1435,7 +1435,7 @@ export type DatabricksInputComputeType = "Databricks";
 /** Properties of Databricks */
 export interface DatabricksProperties {
   /** Databricks access token */
-  databricksAccessToken?: string | Redacted.Redacted<string> | undefined;
+  databricksAccessToken?: Redacted.Redacted<string> | undefined;
   /** Workspace Url */
   workspaceUrl?: string | undefined;
 }
@@ -1460,11 +1460,11 @@ export interface VirtualMachineSshCredentials {
   /** Username of admin account */
   username?: string | undefined;
   /** Password of admin account */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Public key data */
-  publicKeyData?: string | Redacted.Redacted<string> | undefined;
+  publicKeyData?: Redacted.Redacted<string> | undefined;
   /** Private key data */
-  privateKeyData?: string | Redacted.Redacted<string> | undefined;
+  privateKeyData?: Redacted.Redacted<string> | undefined;
 }
 /** HDInsight compute properties */
 export interface HDInsightProperties {
@@ -1518,9 +1518,9 @@ export type KubernetesPropertiesInstanceTypesMap = {
 /** Kubernetes properties */
 export interface KubernetesProperties {
   /** Relay connection string. */
-  relayConnectionString?: string | Redacted.Redacted<string> | null | undefined;
+  relayConnectionString?: Redacted.Redacted<string> | null | undefined;
   /** ServiceBus connection string. */
-  serviceBusConnectionString?: string | Redacted.Redacted<string> | null | undefined;
+  serviceBusConnectionString?: Redacted.Redacted<string> | null | undefined;
   /** Extension principal-id. */
   extensionPrincipalId?: string | null | undefined;
   /** Extension instance release train. */
@@ -2608,8 +2608,8 @@ export type AccessKeyAuthTypeWorkspaceConnectionPropertiesInputMetadataMap = {
 };
 export type AccessKeyAuthTypeWorkspaceConnectionPropertiesInputSharedUserListList = Array<string>;
 export interface WorkspaceConnectionAccessKey {
-  accessKeyId?: string | Redacted.Redacted<string> | undefined;
-  secretAccessKey?: string | Redacted.Redacted<string> | undefined;
+  accessKeyId?: Redacted.Redacted<string> | undefined;
+  secretAccessKey?: Redacted.Redacted<string> | undefined;
 }
 export interface AccessKeyAuthTypeWorkspaceConnectionPropertiesInput {
   /** Authentication type of the connection target */
@@ -2639,7 +2639,7 @@ export type AccountKeyAuthTypeWorkspaceConnectionPropertiesInputMetadataMap = {
 export type AccountKeyAuthTypeWorkspaceConnectionPropertiesInputSharedUserListList = Array<string>;
 /** Account key object for workspace connection credential. */
 export interface WorkspaceConnectionAccountKey {
-  key?: string | Redacted.Redacted<string> | undefined;
+  key?: Redacted.Redacted<string> | undefined;
 }
 /** This connection type covers the account key connection for Azure storage */
 export interface AccountKeyAuthTypeWorkspaceConnectionPropertiesInput {
@@ -2696,7 +2696,7 @@ export type CustomKeysWorkspaceConnectionPropertiesInputMetadataMap = {
   [key: string]: string | undefined;
 };
 export type CustomKeysWorkspaceConnectionPropertiesInputSharedUserListList = Array<string>;
-export type CustomKeysKeysMap = { [key: string]: string | Redacted.Redacted<string> | undefined };
+export type CustomKeysKeysMap = { [key: string]: Redacted.Redacted<string> | undefined };
 /** Custom Keys credential object */
 export interface CustomKeys {
   keys?: CustomKeysKeysMap | undefined;
@@ -2787,12 +2787,12 @@ export interface WorkspaceConnectionOAuth2 {
   authUrl?: string | undefined;
   /** Client id in the format of UUID */
   clientId?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   /** Required by GoogleAdWords connection category */
-  developerToken?: string | Redacted.Redacted<string> | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  developerToken?: Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Required by GoogleBigQuery, GoogleAdWords, Hubspot, QuickBooks, Square, Xero, Zoho where user needs to get RefreshToken offline */
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   /** Required by QuickBooks and Xero connection categories */
   tenantId?: string | undefined;
   /** Concur, ServiceNow auth server AccessToken grant type is 'Password' which requires UsernamePassword */
@@ -2823,7 +2823,7 @@ export type PATAuthTypeWorkspaceConnectionPropertiesInputMetadataMap = {
 };
 export type PATAuthTypeWorkspaceConnectionPropertiesInputSharedUserListList = Array<string>;
 export interface WorkspaceConnectionPersonalAccessToken {
-  pat?: string | Redacted.Redacted<string> | undefined;
+  pat?: Redacted.Redacted<string> | undefined;
 }
 export interface PATAuthTypeWorkspaceConnectionPropertiesInput {
   /** Authentication type of the connection target */
@@ -2850,7 +2850,7 @@ export type SASAuthTypeWorkspaceConnectionPropertiesInputMetadataMap = {
 };
 export type SASAuthTypeWorkspaceConnectionPropertiesInputSharedUserListList = Array<string>;
 export interface WorkspaceConnectionSharedAccessSignature {
-  sas?: string | Redacted.Redacted<string> | undefined;
+  sas?: Redacted.Redacted<string> | undefined;
 }
 export interface SASAuthTypeWorkspaceConnectionPropertiesInput {
   /** Authentication type of the connection target */
@@ -2879,7 +2879,7 @@ export type ServicePrincipalAuthTypeWorkspaceConnectionPropertiesInputSharedUser
   Array<string>;
 export interface WorkspaceConnectionServicePrincipal {
   clientId?: string | undefined;
-  clientSecret?: string | Redacted.Redacted<string> | undefined;
+  clientSecret?: Redacted.Redacted<string> | undefined;
   tenantId?: string | undefined;
 }
 export interface ServicePrincipalAuthTypeWorkspaceConnectionPropertiesInput {
@@ -2910,9 +2910,9 @@ export type UsernamePasswordAuthTypeWorkspaceConnectionPropertiesInputMetadataMa
 export type UsernamePasswordAuthTypeWorkspaceConnectionPropertiesInputSharedUserListList =
   Array<string>;
 export interface WorkspaceConnectionUsernamePassword {
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Optional, required by connections like SalesForce for extra security in addition to UsernamePassword */
-  securityToken?: string | Redacted.Redacted<string> | undefined;
+  securityToken?: Redacted.Redacted<string> | undefined;
   username?: string | undefined;
 }
 export interface UsernamePasswordAuthTypeWorkspaceConnectionPropertiesInput {
@@ -3468,7 +3468,7 @@ export interface SasDatastoreSecrets {
   /** [Required] Credential type used to authentication with storage. */
   secretsType: SasDatastoreSecretsSecretsType;
   /** Storage container SAS token. */
-  sasToken?: string | Redacted.Redacted<string> | null | undefined;
+  sasToken?: Redacted.Redacted<string> | null | undefined;
 }
 /** SAS datastore credentials configuration. */
 export interface SasDatastoreCredentials {
@@ -3486,7 +3486,7 @@ export interface ServicePrincipalDatastoreSecrets {
   /** [Required] Credential type used to authentication with storage. */
   secretsType: ServicePrincipalDatastoreSecretsSecretsType;
   /** Service principal secret. */
-  clientSecret?: string | Redacted.Redacted<string> | null | undefined;
+  clientSecret?: Redacted.Redacted<string> | null | undefined;
 }
 /** Service Principal datastore credentials configuration. */
 export interface ServicePrincipalDatastoreCredentials {
@@ -8440,7 +8440,7 @@ export interface GetOnlineEndpointTokenRequest {
 /** Service Token */
 export interface EndpointAuthToken {
   /** Access token for endpoint authentication. */
-  accessToken?: string | Redacted.Redacted<string> | null | undefined;
+  accessToken?: Redacted.Redacted<string> | null | undefined;
   /** Access token expiry time (UTC). */
   expiryTimeUtc?: number | undefined;
   /** Refresh access token after time (UTC). */
@@ -8829,7 +8829,7 @@ export interface DockerCredential {
   /** [Required] Credential type used to authentication with storage. */
   credentialType: DockerCredentialCredentialType;
   /** DockerCredential user password */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** DockerCredential user name */
   userName?: string | null | undefined;
 }
@@ -10652,7 +10652,7 @@ export interface DatabricksComputeSecrets {
   /** The type of compute */
   computeType: DatabricksComputeSecretsComputeType;
   /** access token for databricks account. */
-  databricksAccessToken?: string | Redacted.Redacted<string> | undefined;
+  databricksAccessToken?: Redacted.Redacted<string> | undefined;
 }
 /** The type of compute */
 export type VirtualMachineSecretsComputeType = "VirtualMachine";
@@ -12336,8 +12336,8 @@ export interface ListWorkspaceKeysRequest {
   workspaceName: string;
 }
 export interface Password {
-  name?: string | Redacted.Redacted<string> | undefined;
-  value?: string | Redacted.Redacted<string> | undefined;
+  name?: Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 export type RegistryListCredentialsResultPasswordsList = Array<Password>;
 export interface RegistryListCredentialsResult {
@@ -12349,19 +12349,19 @@ export interface RegistryListCredentialsResult {
 }
 export interface ListNotebookKeysResult {
   /** The primary access key of the Notebook */
-  primaryAccessKey?: string | Redacted.Redacted<string> | undefined;
+  primaryAccessKey?: Redacted.Redacted<string> | undefined;
   /** The secondary access key of the Notebook */
-  secondaryAccessKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryAccessKey?: Redacted.Redacted<string> | undefined;
 }
 export interface ListWorkspaceKeysResult {
   /** The access key of the workspace app insights */
-  appInsightsInstrumentationKey?: string | Redacted.Redacted<string> | undefined;
+  appInsightsInstrumentationKey?: Redacted.Redacted<string> | undefined;
   containerRegistryCredentials?: RegistryListCredentialsResult | undefined;
   notebookAccessKeys?: ListNotebookKeysResult | undefined;
   /** The arm Id key of the workspace storage */
   userStorageArmId?: string | undefined;
   /** The access key of the workspace storage */
-  userStorageKey?: string | Redacted.Redacted<string> | undefined;
+  userStorageKey?: Redacted.Redacted<string> | undefined;
 }
 export interface ListWorkspaceNotebookAccessTokenRequest {
   /** The ID of the target subscription. */
@@ -12372,12 +12372,12 @@ export interface ListWorkspaceNotebookAccessTokenRequest {
   workspaceName: string;
 }
 export interface NotebookAccessTokenResult {
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   expiresIn?: number | undefined;
   hostName?: string | undefined;
   notebookResourceId?: string | undefined;
   publicDns?: string | undefined;
-  refreshToken?: string | Redacted.Redacted<string> | undefined;
+  refreshToken?: Redacted.Redacted<string> | undefined;
   scope?: string | undefined;
   tokenType?: string | undefined;
 }
@@ -12428,7 +12428,7 @@ export interface ListWorkspaceStorageAccountKeysRequest {
 }
 export interface ListStorageAccountKeysResult {
   /** The access key of the storage */
-  userStorageKey?: string | Redacted.Redacted<string> | undefined;
+  userStorageKey?: Redacted.Redacted<string> | undefined;
 }
 /** Type of a managed network Outbound Rule of a machine learning workspace. */
 export type FqdnOutboundRuleInputType = "FQDN";
@@ -13133,9 +13133,9 @@ export interface RegenerateServerlessEndpointKeysRequest {
 /** Keys for endpoint authentication. */
 export interface RegenerateServerlessEndpointKeysResponse {
   /** The primary key. */
-  primaryKey?: string | Redacted.Redacted<string> | null | undefined;
+  primaryKey?: Redacted.Redacted<string> | null | undefined;
   /** The secondary key. */
-  secondaryKey?: string | Redacted.Redacted<string> | null | undefined;
+  secondaryKey?: Redacted.Redacted<string> | null | undefined;
   /** The Location header contains the URL where the status of the long running operation can be checked. */
   location?: string | undefined;
   /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
@@ -21130,7 +21130,7 @@ function __c54(j: number): any {
           _skip: S.optional(S.String.pipe(T.Query("$skip"))),
           count: S.optional(S.Number.pipe(T.Query())),
           isDefault: S.optional(S.Boolean.pipe(T.Query())),
-          names: S.optional(__S(6176, __c193, 0).pipe(T.Query(), T.CommaDelimited({}))),
+          names: S.optional(__S(6176, __c193, 0).pipe(T.Query(), T.CommaDelimited())),
           searchText: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           orderByAsc: S.optional(S.Boolean.pipe(T.Query())),

@@ -32,7 +32,7 @@ const TELEMETRY = {
 export interface ApplyEmbedIntervalRequest {
   ProjectId?: number | undefined;
   PageId?: number | undefined;
-  BIToken?: string | Redacted.Redacted<string> | undefined;
+  BIToken?: Redacted.Redacted<string> | undefined;
   ExtraParam?: string | undefined;
   Intention?: string | undefined;
   Scope?: string | undefined;
@@ -80,7 +80,7 @@ export interface CreateAuthApiKeyRequest {
 export interface ApiKeyAuthApplyVO {
   Id?: number | null | undefined;
   CorpId?: string | null | undefined;
-  ApiKey?: string | Redacted.Redacted<string> | null | undefined;
+  ApiKey?: Redacted.Redacted<string> | null | undefined;
   DefaultUser?: string | null | undefined;
   CreatedUser?: string | null | undefined;
   CreatedAt?: string | null | undefined;
@@ -264,14 +264,14 @@ export interface ApiDatasourceConfig {
   RequestParams?: string | null | undefined;
   RequestBody?: string | null | undefined;
   UserName?: string | null | undefined;
-  Password?: string | Redacted.Redacted<string> | null | undefined;
+  Password?: Redacted.Redacted<string> | null | undefined;
   AuthorizationType?: number | null | undefined;
   TableId?: number | null | undefined;
   JsonPathDbNameMap?: string | null | undefined;
   AuthApi?: string | null | undefined;
   AppKey?: string | null | undefined;
-  AppSecret?: string | Redacted.Redacted<string> | null | undefined;
-  SecretKey?: string | Redacted.Redacted<string> | null | undefined;
+  AppSecret?: Redacted.Redacted<string> | null | undefined;
+  SecretKey?: Redacted.Redacted<string> | null | undefined;
   SecretIv?: string | null | undefined;
 }
 export interface ParamCreateDTO {
@@ -340,7 +340,7 @@ export interface CreateEmbedTokenRequest {
 }
 export interface EmbedTokenInfo {
   Id?: number | null | undefined;
-  BIToken?: string | Redacted.Redacted<string> | null | undefined;
+  BIToken?: Redacted.Redacted<string> | null | undefined;
   ProjectId?: string | null | undefined;
   CreatedUser?: string | null | undefined;
   CreatedAt?: string | null | undefined;
@@ -522,7 +522,7 @@ export interface CreateUserRoleProjectResponse {
   RequestId?: string | undefined;
 }
 export interface DeleteAuthApiKeyRequest {
-  ApiKey: string | Redacted.Redacted<string>;
+  ApiKey: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -530,7 +530,7 @@ export interface DeleteAuthApiKeyResponse {
   ErrorInfo?: ErrorInfo | null | undefined;
   Extra?: string | null | undefined;
   Msg?: string | null | undefined;
-  Data?: string | Redacted.Redacted<string> | null | undefined;
+  Data?: Redacted.Redacted<string> | null | undefined;
   RequestId?: string | undefined;
 }
 export interface DeleteDatasourceRequest {
@@ -611,7 +611,7 @@ export interface DeleteUserRoleProjectResponse {
   RequestId?: string | undefined;
 }
 export interface DescribeAuthApiKeyInfoRequest {
-  ApiKey: string | Redacted.Redacted<string>;
+  ApiKey: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1291,7 +1291,7 @@ export interface ExportScreenPageResponse {
   RequestId?: string | undefined;
 }
 export interface ModifyAuthApiKeyRequest {
-  ApiKey: string | Redacted.Redacted<string>;
+  ApiKey: Redacted.Redacted<string>;
   DefaultUser?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;

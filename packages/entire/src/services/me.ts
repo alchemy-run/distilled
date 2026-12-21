@@ -556,6 +556,8 @@ export interface MeTrailPerson {
 export type MeProjectTrailAssigneeProfilesList = Array<MeTrailPerson>;
 export type MeProjectTrailAssigneesList = Array<string>;
 export interface MeProjectTrailCapabilities {
+  /** Whether the caller may open or close this Trail by setting status: can_edit and no linked Changes, including Changes the caller cannot see. */
+  can_change_status: boolean;
   can_edit: boolean;
   can_manage_scope: boolean;
 }
@@ -616,9 +618,10 @@ export interface MeProjectTrailChange {
   title: string;
   updated_at: string;
 }
-/** Readable, enabled, processing-local Changes: readiness for building Trails; stored merged or closed summaries for complete Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
+/** Readable, enabled, processing-local Changes: readiness for building Trails; stored summaries for complete and closed Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
 export type MeProjectTrailChangesList = Array<MeProjectTrailChange>;
 export type MeProjectTrailMetadataMap = { [key: string]: unknown | undefined };
+/** Derived lifecycle, as on project Trail responses: from visible Changes, otherwise closed for a dismissed plan and planning for an open one. */
 export type MeProjectTrailPhase = "planning" | "building" | "complete" | "closed";
 export type MeProjectTrailPriority = "urgent" | "high" | "medium" | "low" | "none";
 export type MeTrailProjectProvider = "github" | "entire";
@@ -647,7 +650,7 @@ export interface MeProjectTrail {
   /** Legacy alias for intent */
   body: string;
   capabilities: MeProjectTrailCapabilities;
-  /** Readable, enabled, processing-local Changes: readiness for building Trails; stored merged or closed summaries for complete Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
+  /** Readable, enabled, processing-local Changes: readiness for building Trails; stored summaries for complete and closed Trails. Empty otherwise or if meta.partial includes change_readiness_unavailable. */
   changes: MeProjectTrailChangesList | null;
   closed_at: string | null;
   created_at: string;
@@ -661,10 +664,12 @@ export interface MeProjectTrail {
   metadata: MeProjectTrailMetadataMap;
   metadata_updated_at: string;
   number: number;
+  /** Derived lifecycle, as on project Trail responses: from visible Changes, otherwise closed for a dismissed plan and planning for an open one. */
   phase: MeProjectTrailPhase;
   priority: MeProjectTrailPriority;
   project: MeTrailProject;
   repository_ids: MeProjectTrailRepositoryIdsList | null;
+  /** Stored plan status; only decides phase while the Trail has no Changes, where closed means the plan was dismissed. */
   status: string;
   title: string;
   type: MeProjectTrailType;
@@ -727,6 +732,8 @@ export interface MeUserSession {
   is_private: boolean;
   kind: string | null;
   lastActivityAt: string;
+  linkClaimedByUsername?: string | undefined;
+  linkUnverified?: boolean | undefined;
   model: string | null;
   outputTokens: number | null;
   prompt: string | null;
@@ -1200,6 +1207,7 @@ function __c4(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          can_change_status: S.Boolean,
           can_edit: S.Boolean,
           can_manage_scope: S.Boolean,
         }),
@@ -1364,6 +1372,8 @@ function __c6(j: number): any {
           is_private: S.Boolean,
           kind: S.NullOr(S.String),
           lastActivityAt: S.String,
+          linkClaimedByUsername: S.optional(S.String),
+          linkUnverified: S.optional(S.Boolean),
           model: S.NullOr(S.String),
           outputTokens: S.NullOr(S.Number),
           prompt: S.NullOr(S.String),

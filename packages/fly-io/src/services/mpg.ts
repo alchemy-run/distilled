@@ -148,9 +148,10 @@ export interface GetClusterRequest {
 export interface ClusterCredentials {
   status?: string | undefined;
   user?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   dbname?: string | undefined;
-  pgbouncer_uri?: string | Redacted.Redacted<string> | undefined;
+  pgbouncer_uri?: Redacted.Redacted<string> | undefined;
+  database_url?: Redacted.Redacted<string> | undefined;
 }
 export interface GetClusterResponse {
   data?: ManagedCluster | undefined;
@@ -166,7 +167,7 @@ export interface GetUserCredentialsRequest {
 export interface GetUserCredentialsResponseData {
   username?: string | undefined;
   user?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export interface GetUserCredentialsResponse {
   data?: GetUserCredentialsResponseData | undefined;
@@ -705,6 +706,7 @@ function __c4(j: number): any {
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           dbname: S.optional(S.String),
           pgbouncer_uri: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          database_url: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ClusterCredentials" });
     case 1:

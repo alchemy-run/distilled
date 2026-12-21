@@ -4,7 +4,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { PolymarketServiceErrors } from "../errors.ts";
-import { PerpsProtocol, type PolymarketOpError, type PolymarketOpContext } from "../protocol.ts";
+import {
+  PerpsProtocol,
+  PerpsPublicProtocol,
+  type PolymarketPublicOpContext,
+  type PolymarketOpError,
+  type PolymarketOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -250,7 +256,7 @@ export interface CreateProxyRequest {
 export type ProxyResponseStatus = "ok";
 export interface ProxyResponse {
   status: ProxyResponseStatus;
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export type OpDeleteProxyType = "deleteProxy";
 export interface OpDeleteProxyArgs {
@@ -1726,13 +1732,13 @@ export const approveBuilder: API.OperationMethod<
   ApproveBuilderRequest,
   BuilderApproval,
   ApproveBuilderError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(34, __c2, 2) as any as S.Schema<ApproveBuilderRequest>,
   output: __S(48, __c3, 0) as any as S.Schema<BuilderApproval>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ApproveBuilder",
@@ -1744,13 +1750,13 @@ export const cancelAllOrders: API.OperationMethod<
   CancelAllOrdersRequest,
   GenericAccepted,
   CancelAllOrdersError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(226, __c14, 2) as any as S.Schema<CancelAllOrdersRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<GenericAccepted>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CancelAllOrders",
@@ -1762,13 +1768,13 @@ export const cancelOrders: API.OperationMethod<
   CancelOrdersRequest,
   CancelOrdersResponse,
   CancelOrdersError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(433, __c27, 1) as any as S.Schema<CancelOrdersRequest>,
   output: __S(449, __c28, 1) as any as S.Schema<CancelOrdersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CancelOrders",
@@ -1780,13 +1786,13 @@ export const cancelOrdersByCoid: API.OperationMethod<
   CancelOrdersByCoidRequest,
   CancelOrdersByCoidResponse,
   CancelOrdersByCoidError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(641, __c40, 1) as any as S.Schema<CancelOrdersByCoidRequest>,
   output: __S(449, __c28, 1) as any as S.Schema<CancelOrdersByCoidResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CancelOrdersByCoid",
@@ -1798,13 +1804,13 @@ export const cancelSetAuto: API.OperationMethod<
   CancelSetAutoRequest,
   AutoCancelResponse,
   CancelSetAutoError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(881, __c55, 1) as any as S.Schema<CancelSetAutoRequest>,
   output: __S(882, __c55, 2) as any as S.Schema<AutoCancelResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CancelSetAuto",
@@ -1816,13 +1822,13 @@ export const checkInviteCode: API.OperationMethod<
   CheckInviteCodeRequest,
   InviteCheckResponse,
   CheckInviteCodeError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c68, 0) as any as S.Schema<CheckInviteCodeRequest>,
   output: __S(1089, __c68, 1) as any as S.Schema<InviteCheckResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CheckInviteCode",
@@ -1870,13 +1876,13 @@ export const createOrders: API.OperationMethod<
   CreateOrdersRequest,
   CreateOrdersResponse,
   CreateOrdersError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1460, __c91, 4) as any as S.Schema<CreateOrdersRequest>,
   output: __S(1462, __c91, 6) as any as S.Schema<CreateOrdersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateOrders",
@@ -1888,13 +1894,13 @@ export const createProxy: API.OperationMethod<
   CreateProxyRequest,
   ProxyResponse,
   CreateProxyError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(66, __c4, 2) as any as S.Schema<CreateProxyRequest>,
   output: __S(67, __c4, 3) as any as S.Schema<ProxyResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateProxy",
@@ -1906,13 +1912,13 @@ export const deleteProxy: API.OperationMethod<
   DeleteProxyRequest,
   GenericAccepted,
   DeleteProxyError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(82, __c5, 2) as any as S.Schema<DeleteProxyRequest>,
   output: __S(16, __c1, 0) as any as S.Schema<GenericAccepted>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "DeleteProxy",
@@ -2050,13 +2056,13 @@ export const getAssets: API.OperationMethod<
   GetAssetsRequest,
   GetAssetsResponse,
   GetAssetsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(208, __c13, 0) as any as S.Schema<GetAssetsRequest>,
   output: __S(211, __c13, 3) as any as S.Schema<GetAssetsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetAssets",
@@ -2104,13 +2110,13 @@ export const getBBO: API.OperationMethod<
   GetBBORequest,
   GetBBOResponse,
   GetBBOError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(272, __c17, 0) as any as S.Schema<GetBBORequest>,
   output: __S(275, __c17, 3) as any as S.Schema<GetBBOResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBBO",
@@ -2154,17 +2160,21 @@ export const getBlpLiquidations: API.OperationMethod<
 
 export type GetBookError = PolymarketOpError;
 /** Get Book Get book for an instrument. */
-export const getBook: API.OperationMethod<GetBookRequest, Book, GetBookError, PolymarketOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(320, __c20, 0) as any as S.Schema<GetBookRequest>,
-    output: __S(321, __c20, 1) as any as S.Schema<Book>,
-    errors: [],
-    serviceErrors: PolymarketServiceErrors,
-    protocol: PerpsProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetBook",
-  }));
+export const getBook: API.OperationMethod<
+  GetBookRequest,
+  Book,
+  GetBookError,
+  PolymarketPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(320, __c20, 0) as any as S.Schema<GetBookRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<Book>,
+  errors: [],
+  serviceErrors: PolymarketServiceErrors,
+  protocol: PerpsPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetBook",
+}));
 
 export type GetBookDepthError = PolymarketOpError;
 /** Get Book Depth History Get a time series of order book liquidity for an instrument: mid price, spread, and resting notional within 5, 10, 20, 50 and 100 bps of mid on each side. Built from the same 30-second snapshots as `/v1/info/book-history`. At the `30s` interval each row is one snapshot; at coarser intervals each value is the mean over the snapshots in the bucket, and `samples` says how many there were. Snapshots where either side of the book is empty have no mid, so they count toward `samples` but not toward `mid`, `spread_bps` or the depth bands. A bucket with no two-sided snapshot returns those fields as null. `timestamp` is the bucket open time. Buckets with no snapshot are omitted. Only closed 30-second windows are included: the window the current time falls in never contributes, even when `end_timestamp` is later. If no end time is provided, the current time will be used. Maximum of 1000 entries returned per request. History starts 2026-05-05. Timestamps are inclusive Unix milliseconds. After a stock split, `mid` values recorded before it are returned in current share units (divided by the split ratio). Notional and bps values do not change with a split. */
@@ -2172,13 +2182,13 @@ export const getBookDepth: API.OperationMethod<
   GetBookDepthRequest,
   BookDepthResponse,
   GetBookDepthError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<GetBookDepthRequest>,
   output: __S(356, __c22, 4) as any as S.Schema<BookDepthResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBookDepth",
@@ -2190,13 +2200,13 @@ export const getBookHistory: API.OperationMethod<
   GetBookHistoryRequest,
   BookHistoryResponse,
   GetBookHistoryError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(368, __c23, 0) as any as S.Schema<GetBookHistoryRequest>,
   output: __S(371, __c23, 3) as any as S.Schema<BookHistoryResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBookHistory",
@@ -2208,13 +2218,13 @@ export const getBuilder: API.OperationMethod<
   GetBuilderRequest,
   GetBuilderResponse,
   GetBuilderError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c24, 0) as any as S.Schema<GetBuilderRequest>,
   output: __S(400, __c25, 0) as any as S.Schema<GetBuilderResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBuilder",
@@ -2280,13 +2290,13 @@ export const getCompetition: API.OperationMethod<
   GetCompetitionRequest,
   CompetitionDetail,
   GetCompetitionError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(512, __c32, 0) as any as S.Schema<GetCompetitionRequest>,
   output: __S(517, __c32, 5) as any as S.Schema<CompetitionDetail>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCompetition",
@@ -2298,13 +2308,13 @@ export const getCompetitionAccount: API.OperationMethod<
   GetCompetitionAccountRequest,
   CompetitionAccount,
   GetCompetitionAccountError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(528, __c33, 0) as any as S.Schema<GetCompetitionAccountRequest>,
   output: __S(531, __c33, 3) as any as S.Schema<CompetitionAccount>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCompetitionAccount",
@@ -2316,13 +2326,13 @@ export const getCompetitionLeaderboard: API.OperationMethod<
   GetCompetitionLeaderboardRequest,
   CompetitionLeaderboard,
   GetCompetitionLeaderboardError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(544, __c34, 0) as any as S.Schema<GetCompetitionLeaderboardRequest>,
   output: __S(547, __c34, 3) as any as S.Schema<CompetitionLeaderboard>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCompetitionLeaderboard",
@@ -2334,13 +2344,13 @@ export const getCompetitions: API.OperationMethod<
   GetCompetitionsRequest,
   CompetitionList,
   GetCompetitionsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(560, __c35, 0) as any as S.Schema<GetCompetitionsRequest>,
   output: __S(563, __c35, 3) as any as S.Schema<CompetitionList>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCompetitions",
@@ -2352,13 +2362,13 @@ export const getCompetitionWidget: API.OperationMethod<
   GetCompetitionWidgetRequest,
   CompetitionWidget,
   GetCompetitionWidgetError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c36, 0) as any as S.Schema<GetCompetitionWidgetRequest>,
   output: __S(577, __c36, 1) as any as S.Schema<CompetitionWidget>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetCompetitionWidget",
@@ -2442,13 +2452,13 @@ export const getExchange: API.OperationMethod<
   GetExchangeRequest,
   Exchange,
   GetExchangeError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(720, __c45, 0) as any as S.Schema<GetExchangeRequest>,
   output: __S(721, __c45, 1) as any as S.Schema<Exchange>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetExchange",
@@ -2460,13 +2470,13 @@ export const getExchangeStatistics: API.OperationMethod<
   GetExchangeStatisticsRequest,
   ExchangeStatistics,
   GetExchangeStatisticsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c46, 0) as any as S.Schema<GetExchangeStatisticsRequest>,
   output: __S(737, __c46, 1) as any as S.Schema<ExchangeStatistics>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetExchangeStatistics",
@@ -2496,13 +2506,13 @@ export const getFundingHistory: API.OperationMethod<
   GetFundingHistoryRequest,
   FundingHistory,
   GetFundingHistoryError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(784, __c49, 0) as any as S.Schema<GetFundingHistoryRequest>,
   output: __S(787, __c49, 3) as any as S.Schema<FundingHistory>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFundingHistory",
@@ -2514,13 +2524,13 @@ export const getIndex: API.OperationMethod<
   GetIndexRequest,
   Index,
   GetIndexError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c50, 0) as any as S.Schema<GetIndexRequest>,
   output: __S(803, __c50, 3) as any as S.Schema<Index>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetIndex",
@@ -2532,13 +2542,13 @@ export const getInfoFees: API.OperationMethod<
   GetInfoFeesRequest,
   FeesInfo,
   GetInfoFeesError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(816, __c51, 0) as any as S.Schema<GetInfoFeesRequest>,
   output: __S(821, __c51, 5) as any as S.Schema<FeesInfo>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInfoFees",
@@ -2550,13 +2560,13 @@ export const getInstruments: API.OperationMethod<
   GetInstrumentsRequest,
   GetInstrumentsResponse,
   GetInstrumentsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c52, 0) as any as S.Schema<GetInstrumentsRequest>,
   output: __S(838, __c52, 6) as any as S.Schema<GetInstrumentsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInstruments",
@@ -2586,13 +2596,13 @@ export const getKlines: API.OperationMethod<
   GetKlinesRequest,
   KlinesResponse,
   GetKlinesError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c54, 0) as any as S.Schema<GetKlinesRequest>,
   output: __S(688, __c43, 0) as any as S.Schema<KlinesResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetKlines",
@@ -2604,13 +2614,13 @@ export const getLeaderboard: API.OperationMethod<
   GetLeaderboardRequest,
   Leaderboard,
   GetLeaderboardError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(912, __c57, 0) as any as S.Schema<GetLeaderboardRequest>,
   output: __S(916, __c57, 4) as any as S.Schema<Leaderboard>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLeaderboard",
@@ -2622,13 +2632,13 @@ export const getLimitTiers: API.OperationMethod<
   GetLimitTiersRequest,
   GetLimitTiersResponse,
   GetLimitTiersError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c58, 0) as any as S.Schema<GetLimitTiersRequest>,
   output: __S(931, __c58, 3) as any as S.Schema<GetLimitTiersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetLimitTiers",
@@ -2640,13 +2650,13 @@ export const getMarkHistory: API.OperationMethod<
   GetMarkHistoryRequest,
   MarkHistoryResponse,
   GetMarkHistoryError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(944, __c59, 0) as any as S.Schema<GetMarkHistoryRequest>,
   output: __S(688, __c43, 0) as any as S.Schema<MarkHistoryResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetMarkHistory",
@@ -2694,13 +2704,13 @@ export const getPing: API.OperationMethod<
   GetPingRequest,
   GetPingResponse,
   GetPingError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1008, __c63, 0) as any as S.Schema<GetPingRequest>,
   output: __S(1009, __c63, 1) as any as S.Schema<GetPingResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPing",
@@ -2748,13 +2758,13 @@ export const getPublicFills: API.OperationMethod<
   GetPublicFillsRequest,
   AccountTrades,
   GetPublicFillsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1056, __c66, 0) as any as S.Schema<GetPublicFillsRequest>,
   output: __S(771, __c48, 3) as any as S.Schema<AccountTrades>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPublicFills",
@@ -2766,13 +2776,13 @@ export const getPublicPortfolio: API.OperationMethod<
   GetPublicPortfolioRequest,
   PublicPortfolio,
   GetPublicPortfolioError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1072, __c67, 0) as any as S.Schema<GetPublicPortfolioRequest>,
   output: __S(1075, __c67, 3) as any as S.Schema<PublicPortfolio>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPublicPortfolio",
@@ -2784,13 +2794,13 @@ export const getPublicPositionFills: API.OperationMethod<
   GetPublicPositionFillsRequest,
   AccountTrades,
   GetPublicPositionFillsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1104, __c69, 0) as any as S.Schema<GetPublicPositionFillsRequest>,
   output: __S(771, __c48, 3) as any as S.Schema<AccountTrades>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetPublicPositionFills",
@@ -2820,13 +2830,13 @@ export const getRegistered: API.OperationMethod<
   GetRegisteredRequest,
   RegisteredResponse,
   GetRegisteredError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1136, __c71, 0) as any as S.Schema<GetRegisteredRequest>,
   output: __S(1137, __c71, 1) as any as S.Schema<RegisteredResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetRegistered",
@@ -2838,13 +2848,13 @@ export const getStatistics: API.OperationMethod<
   GetStatisticsRequest,
   GetStatisticsResponse,
   GetStatisticsError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1152, __c72, 0) as any as S.Schema<GetStatisticsRequest>,
   output: __S(1155, __c72, 3) as any as S.Schema<GetStatisticsResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetStatistics",
@@ -2856,13 +2866,13 @@ export const getTickers: API.OperationMethod<
   GetTickersRequest,
   GetTickersResponse,
   GetTickersError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1168, __c73, 0) as any as S.Schema<GetTickersRequest>,
   output: __S(1171, __c73, 3) as any as S.Schema<GetTickersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTickers",
@@ -2870,17 +2880,21 @@ export const getTickers: API.OperationMethod<
 
 export type GetTimeError = PolymarketOpError;
 /** Get Server Time Get server time. */
-export const getTime: API.OperationMethod<GetTimeRequest, Time, GetTimeError, PolymarketOpContext> =
-  /*@__PURE__*/ API.make(() => ({
-    input: __S(1184, __c74, 0) as any as S.Schema<GetTimeRequest>,
-    output: __S(896, __c56, 0) as any as S.Schema<Time>,
-    errors: [],
-    serviceErrors: PolymarketServiceErrors,
-    protocol: PerpsProtocol,
-    retry: Retry.Retry,
-    telemetry: TELEMETRY,
-    span: "GetTime",
-  }));
+export const getTime: API.OperationMethod<
+  GetTimeRequest,
+  Time,
+  GetTimeError,
+  PolymarketPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1184, __c74, 0) as any as S.Schema<GetTimeRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<Time>,
+  errors: [],
+  serviceErrors: PolymarketServiceErrors,
+  protocol: PerpsPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetTime",
+}));
 
 export type GetTradesError = PolymarketOpError;
 /** Get Recent Trades Get public trades for an instrument. Maximum of 100 entries returned per request. */
@@ -2888,13 +2902,13 @@ export const getTrades: API.OperationMethod<
   GetTradesRequest,
   Trades,
   GetTradesError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1200, __c75, 0) as any as S.Schema<GetTradesRequest>,
   output: __S(1203, __c75, 3) as any as S.Schema<Trades>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTrades",
@@ -2924,13 +2938,13 @@ export const modifyOrders: API.OperationMethod<
   ModifyOrdersRequest,
   ModifyOrdersResponse,
   ModifyOrdersError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1235, __c77, 3) as any as S.Schema<ModifyOrdersRequest>,
   output: __S(1249, __c78, 1) as any as S.Schema<ModifyOrdersResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ModifyOrders",
@@ -2942,13 +2956,13 @@ export const modifyOrdersByCoid: API.OperationMethod<
   ModifyOrdersByCoidRequest,
   ModifyOrdersByCoidResponse,
   ModifyOrdersByCoidError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1267, __c79, 3) as any as S.Schema<ModifyOrdersByCoidRequest>,
   output: __S(1249, __c78, 1) as any as S.Schema<ModifyOrdersByCoidResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ModifyOrdersByCoid",
@@ -2978,13 +2992,13 @@ export const transferInternal: API.OperationMethod<
   TransferInternalRequest,
   InternalTransferAccepted,
   TransferInternalError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1312, __c82, 0) as any as S.Schema<TransferInternalRequest>,
   output: __S(1313, __c82, 1) as any as S.Schema<InternalTransferAccepted>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "TransferInternal",
@@ -2996,13 +3010,13 @@ export const updateBuilder: API.OperationMethod<
   UpdateBuilderRequest,
   UpdateBuilderResponse,
   UpdateBuilderError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1346, __c84, 2) as any as S.Schema<UpdateBuilderRequest>,
   output: __S(400, __c25, 0) as any as S.Schema<UpdateBuilderResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateBuilder",
@@ -3014,13 +3028,13 @@ export const updateLeverage: API.OperationMethod<
   UpdateLeverageRequest,
   LeverageResponse,
   UpdateLeverageError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1361, __c85, 1) as any as S.Schema<UpdateLeverageRequest>,
   output: __S(1362, __c85, 2) as any as S.Schema<LeverageResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateLeverage",
@@ -3032,13 +3046,13 @@ export const updateLeverages: API.OperationMethod<
   UpdateLeveragesRequest,
   UpdateLeveragesResponse,
   UpdateLeveragesError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1394, __c87, 2) as any as S.Schema<UpdateLeveragesRequest>,
   output: __S(1396, __c87, 4) as any as S.Schema<UpdateLeveragesResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateLeverages",
@@ -3050,13 +3064,13 @@ export const updateMargin: API.OperationMethod<
   UpdateMarginRequest,
   UpdateMarginResponse,
   UpdateMarginError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1410, __c88, 2) as any as S.Schema<UpdateMarginRequest>,
   output: __S(1411, __c88, 3) as any as S.Schema<UpdateMarginResponse>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "UpdateMargin",
@@ -3068,13 +3082,13 @@ export const withdraw: API.OperationMethod<
   WithdrawRequest,
   WithdrawAccepted,
   WithdrawError,
-  PolymarketOpContext
+  PolymarketPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1424, __c89, 0) as any as S.Schema<WithdrawRequest>,
   output: __S(1425, __c89, 1) as any as S.Schema<WithdrawAccepted>,
   errors: [],
   serviceErrors: PolymarketServiceErrors,
-  protocol: PerpsProtocol,
+  protocol: PerpsPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "Withdraw",

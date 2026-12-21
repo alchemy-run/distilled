@@ -1,0 +1,75 @@
+{
+  "description": "The organization ruleset operations leave out the 403 \"Upgrade to GitHub Team to enable this feature.\" that GitHub returns for every /orgs/{org}/rulesets request (list, get, create, update, delete) on an organization on the Free plan (observed live on 2026-12-10 against a Free-plan organization with an admin:org token). It is told apart from a scope or permission 403 by its message.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.github.repos#OrgRulesetsRequireTeamPlan",
+      "value": {
+        "type": "structure",
+        "members": {
+          "message": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {
+          "smithy.api#error": "client",
+          "smithy.api#httpError": 403,
+          "smithy.api#documentation": "The organization's plan does not include organization rulesets (GitHub Free). Upgrade the organization to GitHub Team or Enterprise to manage organization rulesets.",
+          "com.distilled.openapi#errorMatchers": [
+            {
+              "status": 403,
+              "message": {
+                "includes": "Upgrade to GitHub Team"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.repos#CreateOrgRuleset/errors",
+      "value": [
+        {
+          "target": "com.github.repos#OrgRulesetsRequireTeamPlan"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.repos#GetOrgRuleset/errors",
+      "value": [
+        {
+          "target": "com.github.repos#OrgRulesetsRequireTeamPlan"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.repos#GetOrgRulesets/errors",
+      "value": [
+        {
+          "target": "com.github.repos#OrgRulesetsRequireTeamPlan"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.repos#UpdateOrgRuleset/errors",
+      "value": [
+        {
+          "target": "com.github.repos#OrgRulesetsRequireTeamPlan"
+        }
+      ]
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.github.repos#DeleteOrgRuleset/errors",
+      "value": [
+        {
+          "target": "com.github.repos#OrgRulesetsRequireTeamPlan"
+        }
+      ]
+    }
+  ]
+}

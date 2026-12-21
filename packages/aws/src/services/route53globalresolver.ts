@@ -364,7 +364,7 @@ export interface CreateAccessTokenInput {
   tags?: { [key: string]: string | undefined } | undefined;
 }
 export type TokenStatus = "CREATING" | "OPERATIONAL" | "DELETING" | (string & {});
-export type AccessTokenValue = string | redacted.Redacted<string>;
+export type AccessTokenValue = redacted.Redacted<string>;
 export interface CreateAccessTokenOutput {
   id: string;
   arn: string;
@@ -374,7 +374,7 @@ export interface CreateAccessTokenOutput {
   expiresAt: Date;
   name?: string | undefined;
   status: TokenStatus;
-  value: string | redacted.Redacted<string>;
+  value: redacted.Redacted<string>;
 }
 export type IPv4Address = string;
 export type IPv6Address = string;
@@ -731,7 +731,7 @@ export interface GetAccessTokenOutput {
   name?: string | undefined;
   status: TokenStatus;
   updatedAt: Date;
-  value: string | redacted.Redacted<string>;
+  value: redacted.Redacted<string>;
 }
 export interface GetCoreNetworkEndpointInput {
   coreNetworkEndpointId: string;

@@ -1,0 +1,14 @@
+{
+  "description": "Align dns#SettingsAccountViewsDelete with distilled cloudflare/dns deleteSettingAccountView",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.dns#DeleteView/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.dns#ViewNotFound"
+        }
+      ]
+    }
+  ]
+}

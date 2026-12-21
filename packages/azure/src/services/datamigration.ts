@@ -340,11 +340,11 @@ export interface MongoConnectionInformation {
   /** User name to connect to Mongo. */
   userName?: string | undefined;
   /** Password to connect to Mongo. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Whether to UseSsl or UseTls to connect to Mongo. Default is true. */
   useSsl?: boolean | undefined;
   /** ConnectionString to connect to Mongo. */
-  connectionString?: string | Redacted.Redacted<string> | undefined;
+  connectionString?: Redacted.Redacted<string> | undefined;
 }
 /** Mongo source and target database and collection details. */
 export interface MongoMigrationCollectionInput {
@@ -511,7 +511,7 @@ export interface SqlConnectionInformation {
   /** User name to connect to source SQL. */
   userName?: string | undefined;
   /** Password to connect to source SQL. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Whether to encrypt connection or not. */
   encryptConnection?: boolean | undefined;
   /** Whether to trust server certificate or not. */
@@ -654,7 +654,7 @@ export interface SqlFileShare {
   /** Username to access the file share location for backups. */
   username?: string | undefined;
   /** Password for username to access file share location. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Authentication type used for accessing Azure Blob Storage. */
 export type AzureBlobInputAuthType = "AccountKey" | "ManagedIdentity";
@@ -685,7 +685,7 @@ export interface AzureBlobInput {
   /** Resource Id of the storage account where backups are stored. */
   storageAccountResourceId?: string | undefined;
   /** Storage Account Key. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
   /** Blob container name where backups are stored. */
   blobContainerName?: string | undefined;
 }
@@ -701,7 +701,7 @@ export interface TargetLocation {
   /** Resource Id of the storage account copying backups. */
   storageAccountResourceId?: string | undefined;
   /** Storage Account Key. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
 }
 /** Backup Configuration */
 export interface BackupConfigurationInput {
@@ -865,7 +865,7 @@ export interface AzureBlob {
   /** Resource Id of the storage account where backups are stored. */
   storageAccountResourceId?: string | undefined;
   /** Storage Account Key. */
-  accountKey?: string | Redacted.Redacted<string> | undefined;
+  accountKey?: Redacted.Redacted<string> | undefined;
   /** Blob container name where backups are stored. */
   blobContainerName?: string | undefined;
 }
@@ -1537,7 +1537,7 @@ export interface ProjectPropertiesSourceConnectionInfo {
   /** User name */
   userName?: string | undefined;
   /** Password credential. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Defines the connection properties of a server */
 export type ProjectPropertiesTargetConnectionInfo = ProjectPropertiesSourceConnectionInfo;
@@ -2164,9 +2164,9 @@ export interface ListSqlMigrationServiceAuthKeysRequest {
 /** An authentication key. */
 export interface AuthenticationKeys {
   /** The first authentication key. */
-  authKey1?: string | Redacted.Redacted<string> | undefined;
+  authKey1?: Redacted.Redacted<string> | undefined;
   /** The second authentication key. */
-  authKey2?: string | Redacted.Redacted<string> | undefined;
+  authKey2?: Redacted.Redacted<string> | undefined;
 }
 export interface ListSqlMigrationServiceByResourceGroupRequest {
   /** Subscription ID that identifies an Azure subscription. */
@@ -2480,18 +2480,18 @@ export interface RegenerateSqlMigrationServiceAuthKeysRequest {
   /** The name of authentication key to generate. */
   keyName?: string | undefined;
   /** The first authentication key. */
-  authKey1?: string | Redacted.Redacted<string> | undefined;
+  authKey1?: Redacted.Redacted<string> | undefined;
   /** The second authentication key. */
-  authKey2?: string | Redacted.Redacted<string> | undefined;
+  authKey2?: Redacted.Redacted<string> | undefined;
 }
 /** An authentication key to regenerate. */
 export interface RegenAuthKeys {
   /** The name of authentication key to generate. */
   keyName?: string | undefined;
   /** The first authentication key. */
-  authKey1?: string | Redacted.Redacted<string> | undefined;
+  authKey1?: Redacted.Redacted<string> | undefined;
   /** The second authentication key. */
-  authKey2?: string | Redacted.Redacted<string> | undefined;
+  authKey2?: Redacted.Redacted<string> | undefined;
 }
 export interface RetryDatabaseMigrationsSqlDbRequest {
   /** Subscription ID that identifies an Azure subscription. */

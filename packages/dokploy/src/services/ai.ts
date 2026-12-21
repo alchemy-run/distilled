@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type AnalyzeAiLogsRequestContext = "build" | "runtime";
@@ -83,7 +92,7 @@ export type AnalyzeAiLogsResponse = unknown;
 export interface CreateAiRequest {
   name: string;
   apiUrl: string;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   model: string;
   isEnabled: boolean;
 }
@@ -125,7 +134,7 @@ export interface GetAiEnabledProvidersRequest {}
 export type GetAiEnabledProvidersResponse = unknown;
 export interface GetAiModelsRequest {
   apiUrl: string;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   aiId?: string | undefined;
 }
 export type GetAiModelsResponse = unknown;
@@ -149,7 +158,7 @@ export interface SuggestAiRequest {
 export type SuggestAiResponse = unknown;
 export interface TestAiConnectionRequest {
   apiUrl: string;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   model: string;
   aiId?: string | undefined;
 }
@@ -158,7 +167,7 @@ export interface UpdateAiRequest {
   aiId: string;
   name?: string | undefined;
   apiUrl?: string | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   model?: string | undefined;
   isEnabled?: boolean | undefined;
   createdAt?: string | undefined;

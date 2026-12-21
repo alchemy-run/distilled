@@ -1,0 +1,17 @@
+{
+  "description": "Align realtime_kit#PresetsDelete with distilled cloudflare/realtime-kit deletePreset",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.realtime#DeleteKitPreset/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.realtime#RealtimeKitPresetNotFound"
+        },
+        {
+          "target": "com.cloudflare.realtime#Forbidden"
+        }
+      ]
+    }
+  ]
+}

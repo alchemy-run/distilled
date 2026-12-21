@@ -263,11 +263,11 @@ export interface NetworkAcls {
 /** Description of a NotificationHub AdmCredential. */
 export interface AdmCredentialProperties {
   /** Gets or sets the client identifier. */
-  clientId: string | Redacted.Redacted<string>;
+  clientId: Redacted.Redacted<string>;
   /** Gets or sets the credential secret access key. */
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   /** Gets or sets the URL of the authorization token. */
-  authTokenUrl: string | Redacted.Redacted<string>;
+  authTokenUrl: Redacted.Redacted<string>;
 }
 /** Description of a NotificationHub AdmCredential. */
 export interface AdmCredential {
@@ -276,21 +276,21 @@ export interface AdmCredential {
 /** Description of a NotificationHub ApnsCredential. */
 export interface ApnsCredentialProperties {
   /** Gets or sets the APNS certificate. */
-  apnsCertificate?: string | Redacted.Redacted<string> | undefined;
+  apnsCertificate?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the certificate key. */
-  certificateKey?: string | Redacted.Redacted<string> | undefined;
+  certificateKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the endpoint of this credential. */
-  endpoint: string | Redacted.Redacted<string>;
+  endpoint: Redacted.Redacted<string>;
   /** Gets or sets the APNS certificate Thumbprint */
-  thumbprint?: string | Redacted.Redacted<string> | undefined;
+  thumbprint?: Redacted.Redacted<string> | undefined;
   /** Gets or sets a 10-character key identifier (kid) key, obtained from your developer account */
-  keyId?: string | Redacted.Redacted<string> | undefined;
+  keyId?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the name of the application */
-  appName?: string | Redacted.Redacted<string> | undefined;
+  appName?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the issuer (iss) registered claim key, whose value is your 10-character Team ID, obtained from your developer account */
-  appId?: string | Redacted.Redacted<string> | undefined;
+  appId?: Redacted.Redacted<string> | undefined;
   /** Gets or sets provider Authentication Token, obtained through your developer account */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** Description of a NotificationHub ApnsCredential. */
 export interface ApnsCredential {
@@ -299,11 +299,11 @@ export interface ApnsCredential {
 /** Description of a NotificationHub BaiduCredential. */
 export interface BaiduCredentialProperties {
   /** Gets or sets baidu Api Key. */
-  baiduApiKey: string | Redacted.Redacted<string>;
+  baiduApiKey: Redacted.Redacted<string>;
   /** Gets or sets baidu Endpoint. */
-  baiduEndPoint: string | Redacted.Redacted<string>;
+  baiduEndPoint: Redacted.Redacted<string>;
   /** Gets or sets baidu Secret Key */
-  baiduSecretKey: string | Redacted.Redacted<string>;
+  baiduSecretKey: Redacted.Redacted<string>;
 }
 /** Description of a NotificationHub BaiduCredential. */
 export interface BaiduCredential {
@@ -312,11 +312,11 @@ export interface BaiduCredential {
 /** Description of a NotificationHub BrowserCredential. */
 export interface BrowserCredentialProperties {
   /** Gets or sets web push subject. */
-  subject: string | Redacted.Redacted<string>;
+  subject: Redacted.Redacted<string>;
   /** Gets or sets VAPID private key. */
-  vapidPrivateKey: string | Redacted.Redacted<string>;
+  vapidPrivateKey: Redacted.Redacted<string>;
   /** Gets or sets VAPID public key. */
-  vapidPublicKey: string | Redacted.Redacted<string>;
+  vapidPublicKey: Redacted.Redacted<string>;
 }
 /** Description of a NotificationHub BrowserCredential. */
 export interface BrowserCredential {
@@ -325,9 +325,9 @@ export interface BrowserCredential {
 /** Description of a NotificationHub GcmCredential. */
 export interface GcmCredentialProperties {
   /** Gets or sets the GCM endpoint. */
-  gcmEndpoint?: string | Redacted.Redacted<string> | undefined;
+  gcmEndpoint?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the Google API key. */
-  googleApiKey: string | Redacted.Redacted<string>;
+  googleApiKey: Redacted.Redacted<string>;
 }
 /** Description of a NotificationHub GcmCredential. */
 export interface GcmCredential {
@@ -336,11 +336,11 @@ export interface GcmCredential {
 /** Description of a NotificationHub MpnsCredential. */
 export interface MpnsCredentialProperties {
   /** Gets or sets the MPNS certificate. */
-  mpnsCertificate: string | Redacted.Redacted<string>;
+  mpnsCertificate: Redacted.Redacted<string>;
   /** Gets or sets the certificate key for this credential. */
-  certificateKey: string | Redacted.Redacted<string>;
+  certificateKey: Redacted.Redacted<string>;
   /** Gets or sets the MPNS certificate Thumbprint */
-  thumbprint: string | Redacted.Redacted<string>;
+  thumbprint: Redacted.Redacted<string>;
 }
 /** Description of a NotificationHub MpnsCredential. */
 export interface MpnsCredential {
@@ -349,15 +349,15 @@ export interface MpnsCredential {
 /** Description of a NotificationHub WnsCredential. */
 export interface WnsCredentialProperties {
   /** Gets or sets the package ID for this credential. */
-  packageSid?: string | Redacted.Redacted<string> | undefined;
+  packageSid?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the secret key. */
-  secretKey?: string | Redacted.Redacted<string> | undefined;
+  secretKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the Windows Live endpoint. */
-  windowsLiveEndpoint?: string | Redacted.Redacted<string> | undefined;
+  windowsLiveEndpoint?: Redacted.Redacted<string> | undefined;
   /** Ges or sets the WNS Certificate Key. */
-  certificateKey?: string | Redacted.Redacted<string> | undefined;
+  certificateKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the WNS Certificate. */
-  wnsCertificate?: string | Redacted.Redacted<string> | undefined;
+  wnsCertificate?: Redacted.Redacted<string> | undefined;
 }
 /** Description of a NotificationHub WnsCredential. */
 export interface WnsCredential {
@@ -366,9 +366,9 @@ export interface WnsCredential {
 /** Description of a NotificationHub XiaomiCredentialProperties. */
 export interface XiaomiCredentialProperties {
   /** Gets or sets app secret. */
-  appSecret?: string | Redacted.Redacted<string> | undefined;
+  appSecret?: Redacted.Redacted<string> | undefined;
   /** Gets or sets xiaomi service endpoint. */
-  endpoint?: string | Redacted.Redacted<string> | undefined;
+  endpoint?: Redacted.Redacted<string> | undefined;
 }
 /** Description of a NotificationHub XiaomiCredential. */
 export interface XiaomiCredential {
@@ -505,9 +505,9 @@ export interface SharedAccessAuthorizationRuleProperties {
   /** Gets or sets the rights associated with the rule. */
   rights: SharedAccessAuthorizationRulePropertiesRightsList;
   /** Gets a base64-encoded 256-bit primary key for signing and validating the SAS token. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Gets a base64-encoded 256-bit primary key for signing and validating the SAS token. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Gets a string that describes the authorization rule. */
   keyName?: string | undefined;
   /** Gets the last modified time for this rule */
@@ -814,13 +814,13 @@ export interface ListNamespaceKeysRequest {
 /** Response for the POST request that returns Namespace or NotificationHub access keys (connection strings). */
 export interface ResourceListKeys {
   /** Gets or sets primaryConnectionString of the AuthorizationRule. */
-  primaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  primaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** Gets or sets secondaryConnectionString of the created AuthorizationRule */
-  secondaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  secondaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** Gets or sets primaryKey of the created AuthorizationRule. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets secondaryKey of the created AuthorizationRule */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets keyName of the created AuthorizationRule */
   keyName?: string | undefined;
 }
@@ -1092,9 +1092,9 @@ export interface SharedAccessAuthorizationRulePropertiesInput {
   /** Gets or sets the rights associated with the rule. */
   rights: SharedAccessAuthorizationRulePropertiesInputRightsList;
   /** Gets a base64-encoded 256-bit primary key for signing and validating the SAS token. */
-  primaryKey?: string | Redacted.Redacted<string> | undefined;
+  primaryKey?: Redacted.Redacted<string> | undefined;
   /** Gets a base64-encoded 256-bit primary key for signing and validating the SAS token. */
-  secondaryKey?: string | Redacted.Redacted<string> | undefined;
+  secondaryKey?: Redacted.Redacted<string> | undefined;
 }
 /** Deprecated - only for compatibility. */
 export type NamespacesCreateOrUpdateAuthorizationRuleRequestTagsMap = {

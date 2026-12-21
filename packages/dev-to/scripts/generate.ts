@@ -9,6 +9,7 @@
  * The RFC-6902 patches in patches/*.json apply to the Smithy model via
  * finalizeConvert in scripts/convert.ts -- never here.
  */
+
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 import {
@@ -44,10 +45,6 @@ const devToSpec: SdkSpec = {
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits
-      ? `string | Redacted.Redacted<string>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   union: ({ name, caseTargets, tsRef }) => [
     `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
@@ -68,6 +65,7 @@ const devToSpec: SdkSpec = {
     commonErrorType: "DevToOpError",
     serviceErrors: "DevToServiceErrors",
     protocol: "DevToProtocol",
+    noAuth: { protocol: "DevToPublicProtocol", contextType: "DevToPublicOpContext" },
     retry: "Retry.Retry",
   },
 

@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The supplied If-Match config version does not match the current version (Clerk config_version_conflict, HTTP 409). Re-fetch the config and retry with its current version. */
@@ -60,7 +63,10 @@ export class ConfigVersionConflict
     [{ status: 409, body: { "/errors/0/code": "config_version_conflict" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -76,7 +82,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -92,7 +101,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -108,7 +120,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The requested resource was not found (Clerk resource_not_found, HTTP 404). */
@@ -125,7 +140,10 @@ export class ResourceNotFound
     [{ status: 404, body: { "/errors/0/code": "resource_not_found" } }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -141,7 +159,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ClerkErrors | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface BanUserRequest {
@@ -284,7 +305,7 @@ export type UserEmailAddressesList = Array<EmailAddress>;
 export type PhoneNumberObject = "phone_number";
 export type PhoneNumberVerification = VerificationOtp | VerificationAdmin;
 export type PhoneNumberLinkedToList = Array<IdentificationLink>;
-export type PhoneNumberBackupCodesList = Array<string | Redacted.Redacted<string>>;
+export type PhoneNumberBackupCodesList = Array<Redacted.Redacted<string>>;
 export interface PhoneNumber {
   id?: string | undefined;
   /** String representing the object's type. Objects of the same type share the same value. */
@@ -671,7 +692,7 @@ export interface PlatformApplicationTransferResponse {
   /** The unique identifier for the application transfer. */
   id: string;
   /** A unique code for the transfer that can be shared with the recipient to claim the application through the clerk dashboard: https://dashboard.clerk.com/apps/transfer?code=<CODE> */
-  code: string | Redacted.Redacted<string>;
+  code: Redacted.Redacted<string>;
   /** The ID of the application being transferred. */
   application_id: string;
   /** The current status of the transfer. */
@@ -724,7 +745,7 @@ export interface PlatformDomainIntentResponse {
 }
 export interface ClaimAccountlessApplicationRequest {
   /** The single-use claim token for the accountless application. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   /** The name to assign to the claimed application. */
   name: string;
 }
@@ -737,8 +758,8 @@ export interface PlatformApplicationInstance {
   /** The environment type of the instance. Determines whether this instance is used for development/testing or production workloads. */
   environment_type: PlatformApplicationInstanceEnvironmentType;
   /** The secret key for authenticating server-side API requests to this instance. Keep this value secure and never expose it in client-side code. Omitted from `POST /platform/applications` responses when the `Clerk-Recipient-Public-Key` header is set; `encrypted_secret_key` is returned instead. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
-  encrypted_secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
+  encrypted_secret_key?: Redacted.Redacted<string> | undefined;
   /** The publishable key for this instance. Safe to include in client-side code and used to initialize Clerk SDKs in the browser. */
   publishable_key?: string | undefined;
 }
@@ -911,8 +932,8 @@ export interface CreateInstanceResponse {
   environment_type: CreateInstanceResponseEnvironmentType;
   active_domain: PlatformDomainResponse;
   /** The secret key for this instance. Omitted when the `Clerk-Recipient-Public-Key` header is set; `encrypted_secret_key` is returned instead. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
-  encrypted_secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
+  encrypted_secret_key?: Redacted.Redacted<string> | undefined;
   publishable_key: string;
   /** Unix timestamp in milliseconds. */
   created_at: number;
@@ -936,7 +957,7 @@ export type CreateInstanceUserRequestPhoneNumberIdentificationStatusList = Array
 /** Web3 wallets to add to the user. Must be unique across your instance. The first wallet will be set as the user's primary wallet. */
 export type CreateInstanceUserRequestWeb3WalletList = Array<string>;
 /** Backup codes for the user. Provide plaintext codes or their corresponding bcrypt digests. */
-export type CreateInstanceUserRequestBackupCodesList = Array<string | Redacted.Redacted<string>>;
+export type CreateInstanceUserRequestBackupCodesList = Array<Redacted.Redacted<string>>;
 /** Metadata saved on the user that is visible to both the Frontend and Backend APIs. */
 export type CreateInstanceUserRequestPublicMetadataMap = { [key: string]: unknown | undefined };
 /** Metadata saved on the user that is only visible to the Backend API. */
@@ -973,16 +994,16 @@ export interface CreateInstanceUserRequest {
   /** The username to give to the user. It must be unique across your instance. */
   username?: string | null | undefined;
   /** The plaintext password to give the user. Must be at least 8 characters long, and cannot be in any list of hacked passwords. */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
   /** In case you already have the password digests and not the passwords, you can use them for the newly created user via this property. The digests should be generated with one of the supported algorithms. The hashing algorithm can be specified using the `password_hasher` property. */
-  password_digest?: string | Redacted.Redacted<string> | null | undefined;
-  password_hasher?: string | Redacted.Redacted<string> | undefined;
+  password_digest?: Redacted.Redacted<string> | null | undefined;
+  password_hasher?: Redacted.Redacted<string> | undefined;
   /** When set to `true` all password checks are skipped. It is recommended to use this method only when migrating plaintext passwords to Clerk. Upon migration the user base should be prompted to pick a stronger password. */
   skip_password_checks?: boolean | null | undefined;
   /** When set to `true`, `password` is not required anymore when creating the user and can be omitted. This is useful when you need to create a user without a password in an instance that is using passwords. You cannot use this flag if password is the only way to sign in to your instance. */
   skip_password_requirement?: boolean | null | undefined;
   /** If TOTP is configured on the instance, provides the secret to enable it for the newly created user. Supported options are a 30-second period, 6-digit codes, and SHA1. */
-  totp_secret?: string | Redacted.Redacted<string> | null | undefined;
+  totp_secret?: Redacted.Redacted<string> | null | undefined;
   /** Backup codes for the user. Provide plaintext codes or their corresponding bcrypt digests. */
   backup_codes?: CreateInstanceUserRequestBackupCodesList | undefined;
   /** Metadata saved on the user that is visible to both the Frontend and Backend APIs. */
@@ -1061,7 +1082,7 @@ export interface CreateJWTTemplateRequest {
   /** The custom signing algorithm to use when minting JWTs. Required if `custom_signing_key` is `true`. */
   signing_algorithm?: string | null | undefined;
   /** The custom signing private key to use when minting JWTs. Required if `custom_signing_key` is `true`. */
-  signing_key?: string | Redacted.Redacted<string> | null | undefined;
+  signing_key?: Redacted.Redacted<string> | null | undefined;
 }
 export type JWTTemplateObject = "jwt_template";
 export interface JWTTemplate {
@@ -1379,6 +1400,216 @@ export interface GetDomainIntentRequest {
   /** Domain intent ID. */
   domainIntentID: string;
 }
+export type GetInstanceAgentActivityRequestInterval = "day" | "week" | "month";
+export interface GetInstanceAgentActivityRequest {
+  /** Application ID. */
+  applicationID: string;
+  /** Environment type (e.g., "development", "production") or instance ID. */
+  envOrInsID: string;
+  /** First day of the range (UTC), in YYYY-MM-DD format. Must not be after `end` or more than 366 days before it. When omitted, it is 89 days before `end`, which makes a 90-day range. */
+  start?: string | undefined;
+  /** Last day of the range (UTC), inclusive, in YYYY-MM-DD format. Must not be after the current UTC date. When omitted, it is the current UTC date. */
+  end?: string | undefined;
+  /** Length of each interval of `active_agents`, `growth` and `active_users`. `top_clients` covers the latest one. A week starts on Monday. */
+  interval?: GetInstanceAgentActivityRequestInterval | (string & {}) | undefined;
+}
+export type PlatformAgentActivityResponseObject = "agent_activity";
+/** The interval the range is divided into. */
+export type PlatformAgentActivityResponseInterval = "day" | "week" | "month";
+/** The agents active in one interval. */
+export interface PlatformActiveAgentsInterval {
+  /** First day of the interval, at 00:00:00 UTC. It is a Monday for `week` and the first day of the month for `month`, so it can be before `start`. */
+  start_date: string;
+  /** Last day of the interval, at 00:00:00 UTC. It equals `start_date` for `day`, and it can be after `end` for `week` and `month`. */
+  end_date: string;
+  /** Distinct agents active in the interval, without the agents acting for test users. */
+  count: number;
+  /** Distinct agents acting for test users that were active in the interval. Not part of `count`. */
+  test_count: number;
+}
+/** Active agents per interval, oldest first, ending with the interval that contains `end`. The first entry is the interval that contains `start`; when the instance's first agent activity is inside the range, it is the interval of that activity instead. An interval that `start` or `end` falls inside is counted whole. An agent active in several intervals is counted in each of them. The counts of the current and the previous interval are recomputed every hour. */
+export type PlatformAgentActivityResponseActiveAgentsList = Array<PlatformActiveAgentsInterval>;
+/** `client` is one OAuth application, one Client ID Metadata Document client, or the agent of agent tasks. `dynamic` is all dynamically registered OAuth clients in a single row: each registration gets its own client ID and chooses its own name, so neither identifies a client. Registrations with the same name acting for the same user are one agent, in this row and in `active_agents`; a registration without a name is an agent of its own. */
+export type PlatformAgentTopClientKind = "client" | "dynamic";
+/** The distinct active agents of one client in the period and in the previous period. */
+export interface PlatformAgentTopClient {
+  /** `client` is one OAuth application, one Client ID Metadata Document client, or the agent of agent tasks. `dynamic` is all dynamically registered OAuth clients in a single row: each registration gets its own client ID and chooses its own name, so neither identifies a client. Registrations with the same name acting for the same user are one agent, in this row and in `active_agents`; a registration without a name is an agent of its own. */
+  kind: PlatformAgentTopClientKind;
+  /** The OAuth client ID, which is a URL for a Client ID Metadata Document client, or the `agent_id` of the agent tasks. Empty for `dynamic`. */
+  client_id: string;
+  /** The latest non-empty display name of the client or agent within the range or the previous period. Empty when it has none, and always empty for `dynamic`. */
+  client_name: string;
+  /** Distinct agents of the client active in the period, without the agents acting for test users. */
+  agents: number;
+  /** Distinct agents of the client acting for test users, active in the period. Not part of `agents`. */
+  test_agents: number;
+  /** The same count as `agents`, for the previous period. */
+  previous_agents: number;
+  /** The same count as `test_agents`, for the previous period. */
+  previous_test_agents: number;
+  /** The earliest day, at 00:00:00 UTC, on which the client had an active agent within the range or the previous period. It is not the client's first day overall. When it is on or after `period_start`, the client had no active agent earlier in the range or in the previous period. */
+  first_seen: string;
+}
+/** One row per client, ordered by `agents` plus `test_agents`, largest first. At most 100 rows. */
+export type PlatformAgentTopClientsDataList = Array<PlatformAgentTopClient>;
+/** The clients with active agents in the period, which is the latest interval of the range, and each client's agents in the previous period, which is the interval before it. For `day` the period is the `end` day alone. The four period bounds are days at 00:00:00 UTC, and each period includes both its first and its last day. The period stops at `end`, so it can be shorter than the previous period. Counts are distinct agents, exact for small numbers and approximate for large ones. They need not add up to the latest `active_agents` entry, which counts its whole interval and can be up to an hour behind. */
+export interface PlatformAgentTopClients {
+  /** First day of the period: the first day of the interval that contains `end`, or `start` when `start` is later. */
+  period_start: string;
+  /** Last day of the period. It is the `end` day. */
+  period_end: string;
+  /** First day of the previous period, the whole interval before the one that contains `end`. */
+  previous_period_start: string;
+  /** Last day of the previous period. */
+  previous_period_end: string;
+  /** Number of rows with at least one active agent in the period, agents acting for test users included, counted before `data` is cut to 100 rows. The `dynamic` row counts as one. */
+  total_clients: number;
+  /** Whether `data` has fewer rows than `total_clients`. */
+  truncated: boolean;
+  /** One row per client, ordered by `agents` plus `test_agents`, largest first. At most 100 rows. */
+  data: PlatformAgentTopClientsDataList;
+}
+/** The counts of one interval. Each counted entity in an interval is new, retained or reactivated. The churned fields count, as negative numbers, the entities that were new, retained or reactivated in the previous interval and are not active in this one. When the series counts test users separately, the `test_` fields count the test users it has identified, or what acts for them, and those are not part of the fields without the prefix. Otherwise every `test_` count is 0 and every `test_` change is null. A `_change` field is the change of its count from the previous interval, as a fraction of the previous count (0.5 is 50% more), and is null on the first row of `data` and when the previous count is 0. */
+export interface PlatformActivityGrowthInterval {
+  /** First day of the interval, at 00:00:00 UTC. It is a Monday for `week` and the first day of the month for `month`, so the first row can start before `start`. */
+  start: string;
+  /** Active in the interval. It is the sum of `first_active`, `retained` and `reactivated`. */
+  active: number;
+  active_change: number | null;
+  /** New in the interval, which is the first interval they were active in. */
+  first_active: number;
+  first_active_change: number | null;
+  /** Minus the number that were new in the previous interval and are not active in this one. */
+  first_active_churned: number;
+  /** Active in the interval and in the previous one. */
+  retained: number;
+  retained_change: number | null;
+  /** Minus the number that were retained in the previous interval and are not active in this one. */
+  retained_churned: number;
+  /** Active in the interval, not active in the previous one, and active in an earlier one. */
+  reactivated: number;
+  reactivated_change: number | null;
+  /** Minus the number that were reactivated in the previous interval and are not active in this one. */
+  reactivated_churned: number;
+  /** The same count as `active`, for the test users the series has identified, or 0 when the series has no test split. */
+  test_active: number;
+  test_active_change: number | null;
+  /** The same count as `first_active`, for the test users the series has identified, or 0 when the series has no test split. */
+  test_first_active: number;
+  test_first_active_change: number | null;
+  /** The same count as `first_active_churned`, for the test users the series has identified, or 0 when the series has no test split. */
+  test_first_active_churned: number;
+  /** The same count as `retained`, for the test users the series has identified, or 0 when the series has no test split. */
+  test_retained: number;
+  test_retained_change: number | null;
+  /** The same count as `retained_churned`, for the test users the series has identified, or 0 when the series has no test split. */
+  test_retained_churned: number;
+  /** The same count as `reactivated`, for the test users the series has identified, or 0 when the series has no test split. */
+  test_reactivated: number;
+  test_reactivated_change: number | null;
+  /** The same count as `reactivated_churned`, for the test users the series has identified, or 0 when the series has no test split. */
+  test_reactivated_churned: number;
+  /** An estimate of `active` for the whole interval. Present only on the row of the interval in progress, and only when the analytics service can estimate it. */
+  projected_active?: number | undefined;
+}
+/** One row per interval, oldest first, from the interval that contains `start` to the one that contains `end`. An interval in which nothing was active or churned has zero counts and null `_change` fields. The rows of the current and the previous interval are recomputed every hour; older rows do not change. */
+export type PlatformActivityGrowthDataList = Array<PlatformActivityGrowthInterval>;
+/** The display label of one field of the growth rows. */
+export interface PlatformActivityMetric {
+  /** The field of the growth rows that the label is for. */
+  key: string;
+  /** The field's display name. */
+  name: string;
+  /** The field's display description. */
+  description?: string | undefined;
+  /** The period a change is compared with, as display text. */
+  trend_period?: string | undefined;
+}
+/** Display labels for the fields of the rows, one item per field. Fields with the `test_` prefix have none. */
+export type PlatformActivityGrowthMetaList = Array<PlatformActivityMetric>;
+/** Active, new, retained, reactivated and churned counts for each interval of the range, with display labels for the fields. */
+export interface PlatformActivityGrowth {
+  /** One row per interval, oldest first, from the interval that contains `start` to the one that contains `end`. An interval in which nothing was active or churned has zero counts and null `_change` fields. The rows of the current and the previous interval are recomputed every hour; older rows do not change. */
+  data: PlatformActivityGrowthDataList;
+  /** Display labels for the fields of the rows, one item per field. Fields with the `test_` prefix have none. */
+  meta: PlatformActivityGrowthMetaList;
+}
+/** The users active in one interval of `growth`. */
+export interface PlatformActiveUsersInterval {
+  /** First day of the interval, at 00:00:00 UTC, the same value as the `start` of the `growth` row for the interval. It is a Monday for `week` and the first day of the month for `month`, so the first entry can start before the range's `start`. */
+  start: string;
+  /** Users active in the interval, as `active` in the `growth` of the `user_activity` route. */
+  active: number;
+  /** Test users active in the interval, as `test_active` in the `growth` of the `user_activity` route. */
+  test_active: number;
+}
+/** The active users of each interval of `growth`, one entry per row of `growth.data`, in the same order and with the same `start`. They are counted as the `growth` of the `user_activity` route counts them. */
+export type PlatformAgentActivityResponseActiveUsersList = Array<PlatformActiveUsersInterval>;
+/** Agent activity for an application instance over a date range. Agents acting for test users (users who signed in or signed up with an email address containing `+clerk_test` or the phone number `+15555550100`) are reported in `test_count`, `test_agents`, `previous_test_agents` and the `test_` fields of `growth`, and are not part of `count`, `agents`, `previous_agents` or the `growth` fields without the prefix. Test users are identified as the `user_activity` route describes, and an agent's activity recorded before its user was identified as a test user can count with other agents. `active_users` counts test users as the `growth` of the `user_activity` route does. */
+export interface PlatformAgentActivityResponse {
+  object: PlatformAgentActivityResponseObject;
+  /** First day of the range (UTC), after the default is applied. */
+  start: string;
+  /** Last day of the range (UTC), inclusive, after the default is applied. */
+  end: string;
+  /** The interval the range is divided into. */
+  interval: PlatformAgentActivityResponseInterval;
+  /** Active agents per interval, oldest first, ending with the interval that contains `end`. The first entry is the interval that contains `start`; when the instance's first agent activity is inside the range, it is the interval of that activity instead. An interval that `start` or `end` falls inside is counted whole. An agent active in several intervals is counted in each of them. The counts of the current and the previous interval are recomputed every hour. */
+  active_agents: PlatformAgentActivityResponseActiveAgentsList;
+  top_clients: PlatformAgentTopClients;
+  growth: PlatformActivityGrowth;
+  /** The active users of each interval of `growth`, one entry per row of `growth.data`, in the same order and with the same `start`. They are counted as the `growth` of the `user_activity` route counts them. */
+  active_users: PlatformAgentActivityResponseActiveUsersList;
+}
+export type GetInstanceOrganizationActivityRequestInterval = "day" | "week" | "month";
+export interface GetInstanceOrganizationActivityRequest {
+  /** Application ID. */
+  applicationID: string;
+  /** Environment type (e.g., "development", "production") or instance ID. */
+  envOrInsID: string;
+  /** First day of the range (UTC), in YYYY-MM-DD format. Must not be after `end` or more than 366 days before it. When omitted, it is 89 days before `end`, which makes a 90-day range. */
+  start?: string | undefined;
+  /** Last day of the range (UTC), inclusive, in YYYY-MM-DD format. Must not be after the current UTC date. When omitted, it is the current UTC date. */
+  end?: string | undefined;
+  /** Length of each interval of `growth`, `signups` and `cumulative_signups`. A week starts on Monday. */
+  interval?: GetInstanceOrganizationActivityRequestInterval | (string & {}) | undefined;
+}
+export type PlatformOrganizationActivityResponseObject = "organization_activity";
+/** The interval the range is divided into. */
+export type PlatformOrganizationActivityResponseInterval = "day" | "week" | "month";
+/** A count for one interval. */
+export interface PlatformActivityCountInterval {
+  /** First day of the interval, at 00:00:00 UTC. It is a Monday for `week` and the first day of the month for `month`, so it can be before `start`. */
+  start_date: string;
+  /** Last day of the interval, at 00:00:00 UTC. It equals `start_date` for `day`, and it can be after `end` for `week` and `month`. */
+  end_date: string;
+  /** The count for the interval. When the series counts test users separately, the test users it has identified are in `test_count` instead. */
+  count: number;
+  /** The count for the test users the series has identified, when it counts test users separately, and 0 otherwise. Not part of `count`. */
+  test_count: number;
+  /** An estimate of `count` for the whole interval. Present only on the interval in progress, and only when the analytics service can estimate it. */
+  projected_count?: number | undefined;
+}
+/** Organizations created in each interval, oldest first, ending with the interval that contains `end`. Each entry counts its whole interval, so the first entry also counts the organizations created in its interval before `start`, and the last entry those created in its interval after `end`. The first entry is the interval that contains `start`, or the interval of the instance's first organization when that is later, so the array can be shorter than `growth.data`, and it is empty when that organization was created in an interval after the one that contains `end`. Counts are exact for small numbers and approximate for large ones. */
+export type PlatformOrganizationActivityResponseSignupsList = Array<PlatformActivityCountInterval>;
+/** The cumulative number of organization creations the analytics service has recorded for the instance, through the end of each interval. Each `count` includes the recorded creations before the range, not only those in it. The entries cover the same intervals as `signups`, and intervals before and after them are left out. The last entry counts creations through the end of the interval that contains `end`, which can be after `end`. While that interval is in progress, it counts the creations recorded so far, so when `end` is today its `count` is the current recorded total. `test_count` is always 0. Counts are exact. */
+export type PlatformOrganizationActivityResponseCumulativeSignupsList =
+  Array<PlatformActivityCountInterval>;
+/** Organization activity for an application instance over a date range. Organization series do not count test users separately, so every `test_` count is 0 and every `test_` change is null. */
+export interface PlatformOrganizationActivityResponse {
+  object: PlatformOrganizationActivityResponseObject;
+  /** First day of the range (UTC), after the default is applied. */
+  start: string;
+  /** Last day of the range (UTC), inclusive, after the default is applied. */
+  end: string;
+  /** The interval the range is divided into. */
+  interval: PlatformOrganizationActivityResponseInterval;
+  growth: PlatformActivityGrowth;
+  /** Organizations created in each interval, oldest first, ending with the interval that contains `end`. Each entry counts its whole interval, so the first entry also counts the organizations created in its interval before `start`, and the last entry those created in its interval after `end`. The first entry is the interval that contains `start`, or the interval of the instance's first organization when that is later, so the array can be shorter than `growth.data`, and it is empty when that organization was created in an interval after the one that contains `end`. Counts are exact for small numbers and approximate for large ones. */
+  signups: PlatformOrganizationActivityResponseSignupsList;
+  /** The cumulative number of organization creations the analytics service has recorded for the instance, through the end of each interval. Each `count` includes the recorded creations before the range, not only those in it. The entries cover the same intervals as `signups`, and intervals before and after them are left out. The last entry counts creations through the end of the interval that contains `end`, which can be after `end`. While that interval is in progress, it counts the creations recorded so far, so when `end` is today its `count` is the current recorded total. `test_count` is always 0. Counts are exact. */
+  cumulative_signups: PlatformOrganizationActivityResponseCumulativeSignupsList;
+}
 export interface GetInstanceUsageRequest {
   /** Application ID. */
   applicationID: string;
@@ -1427,6 +1658,46 @@ export interface PlatformInstanceUsageResponse {
   custom_domains: InstanceUsageMeter;
   sms_messages: InstanceSMSUsage;
   enterprise_connections: InstanceUsageMeter;
+}
+export type GetInstanceUserActivityRequestInterval = "day" | "week" | "month";
+export interface GetInstanceUserActivityRequest {
+  /** Application ID. */
+  applicationID: string;
+  /** Environment type (e.g., "development", "production") or instance ID. */
+  envOrInsID: string;
+  /** First day of the range (UTC), in YYYY-MM-DD format. Must not be after `end` or more than 366 days before it. When omitted, it is 89 days before `end`, which makes a 90-day range. */
+  start?: string | undefined;
+  /** Last day of the range (UTC), inclusive, in YYYY-MM-DD format. Must not be after the current UTC date. When omitted, it is the current UTC date. */
+  end?: string | undefined;
+  /** Length of each interval of `growth`, `signups`, `signins` and `cumulative_signups`. A week starts on Monday. */
+  interval?: GetInstanceUserActivityRequestInterval | (string & {}) | undefined;
+}
+export type PlatformUserActivityResponseObject = "user_activity";
+/** The interval the range is divided into. */
+export type PlatformUserActivityResponseInterval = "day" | "week" | "month";
+/** Distinct users who completed a sign-up in each interval, oldest first, ending with the interval that contains `end`. The first and the last entry count only the days inside the range. The first entry is the interval that contains `start`, or the interval of the instance's first sign-up when that is later, so the array can be shorter than `growth.data`, and it is empty when that sign-up is in an interval after the one that contains `end`. Counts are exact for small numbers and approximate for large ones. */
+export type PlatformUserActivityResponseSignupsList = Array<PlatformActivityCountInterval>;
+/** Distinct users who completed a sign-in in each interval, with the same rules as `signups`, where the instance's first sign-in takes the place of its first sign-up. */
+export type PlatformUserActivityResponseSigninsList = Array<PlatformActivityCountInterval>;
+/** The cumulative number of sign-ups the analytics service has recorded for the instance, through the end of each interval. Each `count` includes the recorded sign-ups before the range, not only those in it. The entries cover the same intervals as `signups`, and intervals before and after them are left out. The last entry counts sign-ups through the end of the interval that contains `end`, which can be after `end`. While that interval is in progress, it counts the sign-ups recorded so far, so when `end` is today its `count` is the current recorded total. `test_count` counts, in the same cumulative way, the sign-ups that used an email address containing `+clerk_test` or the phone number `+15555550100`, which are not in `count`. Each sign-up is classified by its own email address or phone number, and sign-ups recorded before the analytics service began identifying test users, in 2026, can be in `count`. Counts are exact. */
+export type PlatformUserActivityResponseCumulativeSignupsList =
+  Array<PlatformActivityCountInterval>;
+/** User activity for an application instance over a date range. Test users are users who signed in or signed up with an email address containing `+clerk_test` or the phone number `+15555550100`, and the fields with the `test_` prefix count them apart from other users. The analytics service identifies a test user from a sign-in or sign-up it records for them, and it began doing so in 2026. `signups` and `signins` apply the current identification to every interval, so only a test user not yet identified is in their fields without the prefix. `growth` keeps each past interval as it was last computed, so a test user is also in its fields without the prefix for every interval last computed before they were identified. */
+export interface PlatformUserActivityResponse {
+  object: PlatformUserActivityResponseObject;
+  /** First day of the range (UTC), after the default is applied. */
+  start: string;
+  /** Last day of the range (UTC), inclusive, after the default is applied. */
+  end: string;
+  /** The interval the range is divided into. */
+  interval: PlatformUserActivityResponseInterval;
+  growth: PlatformActivityGrowth;
+  /** Distinct users who completed a sign-up in each interval, oldest first, ending with the interval that contains `end`. The first and the last entry count only the days inside the range. The first entry is the interval that contains `start`, or the interval of the instance's first sign-up when that is later, so the array can be shorter than `growth.data`, and it is empty when that sign-up is in an interval after the one that contains `end`. Counts are exact for small numbers and approximate for large ones. */
+  signups: PlatformUserActivityResponseSignupsList;
+  /** Distinct users who completed a sign-in in each interval, with the same rules as `signups`, where the instance's first sign-in takes the place of its first sign-up. */
+  signins: PlatformUserActivityResponseSigninsList;
+  /** The cumulative number of sign-ups the analytics service has recorded for the instance, through the end of each interval. Each `count` includes the recorded sign-ups before the range, not only those in it. The entries cover the same intervals as `signups`, and intervals before and after them are left out. The last entry counts sign-ups through the end of the interval that contains `end`, which can be after `end`. While that interval is in progress, it counts the sign-ups recorded so far, so when `end` is today its `count` is the current recorded total. `test_count` counts, in the same cumulative way, the sign-ups that used an email address containing `+clerk_test` or the phone number `+15555550100`, which are not in `count`. Each sign-up is classified by its own email address or phone number, and sign-ups recorded before the analytics service began identifying test users, in 2026, can be in `count`. Counts are exact. */
+  cumulative_signups: PlatformUserActivityResponseCumulativeSignupsList;
 }
 export interface GetJWTTemplateRequest {
   /** Application ID. */
@@ -1510,6 +1781,8 @@ export interface PlatformOAuthApplicationSettings {
   client_id_metadata_documents_only_allow_pre_registered_clients: boolean;
   /** When true, recorded implicitly allowed CIMD clients are rejected on future client lookups. */
   client_id_metadata_documents_block_implicitly_allowed_clients: boolean;
+  /** Key of the custom OAuth provider that `/oauth/authorize` signs users in with when they have no session, without a Clerk sign-in page. Omitted when federated sign-in is off. Set it with this endpoint's update operation or the `federated_sign_in` key of the instance config. */
+  federated_sign_in_provider?: string | undefined;
 }
 export interface GetOAuthResourceRequest {
   /** Application ID. */
@@ -2036,7 +2309,7 @@ export interface ListInstanceUsersRequest {
   starting_after?: string | undefined;
   /** With `pagination=cursor`, the `cursor.ending_before` of a previous response. Returns the page before it, in the same order. Cannot be combined with `starting_after`, and a cursor from a different `order_by` is rejected with a 422. A previous page can hold fewer than `limit` users even when more precede it. */
   ending_before?: string | undefined;
-  /** With `pagination=cursor`, also counts the users from the start of this page onward, this page included. On the first page that is every user the request matches. A number counts up to that many. The response's `cursor` then carries one of two fields: `remaining_count_exact` when there are fewer users than the number given, and otherwise `remaining_count_at_least`, set to that number. Larger numbers make the request slower. `exact` counts them all, with no ceiling, and the `cursor` carries `remaining_count_exact`. The count takes longer the more users match, and a request whose count does not finish in time is rejected with a 422 `users_exact_count_timed_out`; retry it with a number, or without this parameter. The count is computed separately from the page and is subject to the same delay. Treat it as a close estimate: it can differ slightly from the number of users that paging through the results returns. */
+  /** With `pagination=cursor`, also counts the users from the start of this page onward, this page included. On the first page that is every user the request matches. A number counts up to that many. The response's `cursor` then carries one of two fields: `remaining_count_exact` when there are fewer users than the number given, and otherwise `remaining_count_at_least`, a lower bound. May return a lower count than requested. Larger numbers make the request slower. `exact` counts them all, with no ceiling, and the `cursor` carries `remaining_count_exact`. The count takes longer the more users match, and a request whose count does not finish in time is rejected with a 422 `users_exact_count_timed_out`; retry it with a number, or without this parameter. The count is computed separately from the page and is subject to the same delay. Treat it as a close estimate: it can differ slightly from the number of users that paging through the results returns. */
   remaining_count?: ListInstanceUsersRequestRemainingCount | (string & {}) | undefined;
 }
 /** The list of users. */
@@ -2060,7 +2333,7 @@ export interface PlatformListInstanceUsersCursorResponseCursor {
   has_next_page: boolean;
   /** The number of users from the start of this page onward, this page included. Present when `remaining_count` was `exact`, or was a number and there are fewer users than it. */
   remaining_count_exact?: number | undefined;
-  /** A lower bound on the number of users from the start of this page onward, this page included. Present when `remaining_count` was a number and the count stopped at it. */
+  /** A lower bound on the number of users from the start of this page onward, this page included. Present when `remaining_count` was a number and the count stopped at it or before it. */
   remaining_count_at_least?: number | undefined;
 }
 /** A page of users for an application instance, returned with `pagination=cursor`. */
@@ -2225,8 +2498,8 @@ export interface PlatformRotateSecretKeysInstance {
   /** The environment type of the instance. */
   environment_type: PlatformRotateSecretKeysInstanceEnvironmentType;
   /** The new secret key for authenticating server-side API requests to this instance. Keep this value secure and never expose it in client-side code. Omitted when the `Clerk-Recipient-Public-Key` header is set; `encrypted_secret_key` is returned instead. */
-  secret_key?: string | Redacted.Redacted<string> | undefined;
-  encrypted_secret_key?: string | Redacted.Redacted<string> | undefined;
+  secret_key?: Redacted.Redacted<string> | undefined;
+  encrypted_secret_key?: Redacted.Redacted<string> | undefined;
 }
 /** List of instances with their newly rotated secret keys. */
 export type PlatformRotateSecretKeysResponseInstancesList = Array<PlatformRotateSecretKeysInstance>;
@@ -2357,7 +2630,7 @@ export interface UpdateJWTTemplateRequest {
   /** The custom signing algorithm to use when minting JWTs. Required if `custom_signing_key` is `true`. */
   signing_algorithm?: string | null | undefined;
   /** The custom signing private key to use when minting JWTs. Required if `custom_signing_key` is `true`. */
-  signing_key?: string | Redacted.Redacted<string> | null | undefined;
+  signing_key?: Redacted.Redacted<string> | null | undefined;
 }
 export interface UpdateNativeSettingsRequest {
   /** Application ID. */
@@ -2407,6 +2680,8 @@ export interface UpdateOAuthApplicationSettingsRequest {
   client_id_metadata_documents_only_allow_pre_registered_clients?: boolean | null | undefined;
   /** When true, recorded implicitly allowed CIMD clients are rejected on future client lookups. Requires only pre-registered clients to be allowed. */
   client_id_metadata_documents_block_implicitly_allowed_clients?: boolean | null | undefined;
+  /** Key of the custom OAuth provider (`oauth_custom_<slug>`) that `/oauth/authorize` signs users in with when they have no session, without a Clerk sign-in page. The provider must be enabled, allow sign-in, and use its own credentials. Requires the new OAuth provider. Null or an empty string turns federated sign-in off. */
+  federated_sign_in_provider?: string | null | undefined;
 }
 /** Replaces the resource's custom scopes. */
 export type UpdateOAuthResourceRequestScopesList = Array<string>;
@@ -2471,8 +2746,8 @@ export const banUser: API.OperationMethod<
   BanUserError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<BanUserRequest>,
-  output: __S(2710, __c84, 22) as any as S.Schema<User>,
+  input: __S(2624, __c82, 0) as any as S.Schema<BanUserRequest>,
+  output: __S(2774, __c86, 22) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -2494,8 +2769,8 @@ export const cancelApplicationTransfer: API.OperationMethod<
   CancelApplicationTransferError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<CancelApplicationTransferRequest>,
-  output: __S(3072, __c96, 0) as any as S.Schema<PlatformApplicationTransferResponse>,
+  input: __S(3104, __c97, 0) as any as S.Schema<CancelApplicationTransferRequest>,
+  output: __S(3136, __c98, 0) as any as S.Schema<PlatformApplicationTransferResponse>,
   errors: [Forbidden, NotFound, Conflict, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -2517,8 +2792,8 @@ export const cancelDomainIntent: API.OperationMethod<
   CancelDomainIntentError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3104, __c97, 0) as any as S.Schema<CancelDomainIntentRequest>,
-  output: __S(3168, __c99, 0) as any as S.Schema<PlatformDomainIntentResponse>,
+  input: __S(3264, __c102, 0) as any as S.Schema<CancelDomainIntentRequest>,
+  output: __S(3328, __c104, 0) as any as S.Schema<PlatformDomainIntentResponse>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -2627,7 +2902,7 @@ export const createApplicationTransfer: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<CreateApplicationTransferRequest>,
-  output: __S(3072, __c96, 0) as any as S.Schema<PlatformApplicationTransferResponse>,
+  output: __S(3136, __c98, 0) as any as S.Schema<PlatformApplicationTransferResponse>,
   errors: [Forbidden, Conflict],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -2645,7 +2920,7 @@ export const createDomainIntent: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<CreateDomainIntentRequest>,
-  output: __S(3168, __c99, 0) as any as S.Schema<PlatformDomainIntentResponse>,
+  output: __S(3328, __c104, 0) as any as S.Schema<PlatformDomainIntentResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -2693,7 +2968,7 @@ export const createInstanceUser: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(384, __c12, 0) as any as S.Schema<CreateInstanceUserRequest>,
-  output: __S(2710, __c84, 22) as any as S.Schema<User>,
+  output: __S(2774, __c86, 22) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -2993,7 +3268,7 @@ export const deleteUserProfileImage: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1024, __c32, 0) as any as S.Schema<DeleteUserProfileImageRequest>,
-  output: __S(2710, __c84, 22) as any as S.Schema<User>,
+  output: __S(2774, __c86, 22) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3080,7 +3355,7 @@ export const getApplicationTransfer: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c37, 0) as any as S.Schema<GetApplicationTransferRequest>,
-  output: __S(3072, __c96, 0) as any as S.Schema<PlatformApplicationTransferResponse>,
+  output: __S(3136, __c98, 0) as any as S.Schema<PlatformApplicationTransferResponse>,
   errors: [Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3157,13 +3432,57 @@ export const getDomainIntent: API.OperationMethod<
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1344, __c42, 0) as any as S.Schema<GetDomainIntentRequest>,
-  output: __S(3168, __c99, 0) as any as S.Schema<PlatformDomainIntentResponse>,
+  output: __S(3328, __c104, 0) as any as S.Schema<PlatformDomainIntentResponse>,
   errors: [Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDomainIntent",
+}));
+
+export type GetInstanceAgentActivityError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | ClerkOpError;
+/** Get instance agent activity Get the agent activity of an application instance over a date range: - `active_agents`: the number of active agents in each interval. - `growth`: the same agents in each interval, split into new, retained and reactivated agents, with the agents that churned. - `top_clients`: the clients those agents used in the latest interval of the range. - `active_users`: the number of active users in each interval. An agent is one client acting for one user, where the client is an OAuth client or the agent of an agent task. It is active on a UTC day when the instance issues it an OAuth token, a refreshed one included, whose requested resource (or else its audience) contains `mcp` or whose client ID is a Client ID Metadata Document URL, or when a session created by one of its agent tasks is activated. Token exchanges and JWT bearer grants are not counted. In each interval of `growth`: - `first_active` counts new agents, whose first active day is in the interval. - `retained` counts agents active in the interval and in the previous one. - `reactivated` counts agents active in the interval, not in the previous one, and in an earlier one. - `active` is the sum of the three. - `first_active_churned`, `retained_churned` and `reactivated_churned` count, as negative numbers, the agents that were new, retained or reactivated in the previous interval and are not active in this one. `growth` rows have no `projected_active`, because the analytics service does not estimate agent counts for the interval in progress. `active` and `test_active` in `growth.data` count the same agents as `count` and `test_count` in `active_agents`, from the same hourly rollups, so they agree, except that `active_agents` starts at the interval of the instance's first agent activity when that is inside the range, while `growth.data` has a row for every interval of the range. `active_users` counts the active users of each interval of `growth`, as the `user_activity` route counts them. The `envOrInsID` parameter can be either an environment type (e.g., "development", "production") or an instance ID. Requires the `applications:read` scope. */
+export const getInstanceAgentActivity: API.OperationMethod<
+  GetInstanceAgentActivityRequest,
+  PlatformAgentActivityResponse,
+  GetInstanceAgentActivityError,
+  ClerkPlatformOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1376, __c43, 0) as any as S.Schema<GetInstanceAgentActivityRequest>,
+  output: __S(1384, __c43, 8) as any as S.Schema<PlatformAgentActivityResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: ClerkServiceErrors,
+  protocol: ClerkPlatformProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInstanceAgentActivity",
+}));
+
+export type GetInstanceOrganizationActivityError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | ClerkOpError;
+/** Get instance organization activity Get the active organizations of an application instance for each interval of a date range, split into new, retained and reactivated organizations, with the organizations that churned, the organizations created, and the cumulative number of organizations created. An organization is active on a UTC day when it has at least two members and is used that day, such as when a session token is issued with it as the active organization or a member joins it. Use by a user in the 24 hours after their account was created, or by someone impersonating a user, does not count. Uses of an organization count at most once in 24 hours, so a `day` series can leave out a day on which the organization was used. In each interval of `growth`: - `first_active` counts new organizations, whose first active day is in the interval. - `retained` counts organizations active in the interval and in the previous one. - `reactivated` counts organizations active in the interval, not in the previous one, and in an earlier one. - `active` is the sum of the three. - `first_active_churned`, `retained_churned` and `reactivated_churned` count, as negative numbers, the organizations that were new, retained or reactivated in the previous interval and are not active in this one. Organization series do not count test users separately, so in `growth` every `test_` count is 0 and every `test_` change is null, and in `signups` every `test_count` is 0. `signups` counts the organizations created in each interval. Each entry counts its whole interval, as each `growth` row does, so the first entry also counts the organizations created in its interval before `start`, and the last entry those created in its interval after `end`. `cumulative_signups` holds, for each interval of `signups`, the number of organization creations the analytics service has recorded for the instance through the end of the interval, so when `end` is today its last entry is the current recorded total. The `envOrInsID` parameter can be either an environment type (e.g., "development", "production") or an instance ID. Requires the `applications:read` scope. */
+export const getInstanceOrganizationActivity: API.OperationMethod<
+  GetInstanceOrganizationActivityRequest,
+  PlatformOrganizationActivityResponse,
+  GetInstanceOrganizationActivityError,
+  ClerkPlatformOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1440, __c45, 0) as any as S.Schema<GetInstanceOrganizationActivityRequest>,
+  output: __S(1441, __c45, 1) as any as S.Schema<PlatformOrganizationActivityResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: ClerkServiceErrors,
+  protocol: ClerkPlatformProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInstanceOrganizationActivity",
 }));
 
 export type GetInstanceUsageError =
@@ -3179,14 +3498,36 @@ export const getInstanceUsage: API.OperationMethod<
   GetInstanceUsageError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<GetInstanceUsageRequest>,
-  output: __S(1380, __c43, 4) as any as S.Schema<PlatformInstanceUsageResponse>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetInstanceUsageRequest>,
+  output: __S(1508, __c47, 4) as any as S.Schema<PlatformInstanceUsageResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetInstanceUsage",
+}));
+
+export type GetInstanceUserActivityError =
+  | Forbidden
+  | NotFound
+  | UnprocessableEntity
+  | ClerkOpError;
+/** Get instance user activity Get the active users of an application instance for each interval of a date range, split into new, retained and reactivated users, with the users who churned, the users who signed up and signed in, and the cumulative number of sign-ups. A user is active on a UTC day when a session of theirs is created or touched, or a token is issued for them, that day. Activity by someone impersonating the user does not count. A new session by the user always counts, but session touches and issued tokens count at most once in 24 hours, so a `day` series can leave out a day on which the user only used an existing session. In each interval of `growth`: - `first_active` counts new users, whose first active day is in the interval. - `retained` counts users active in the interval and in the previous one. - `reactivated` counts users active in the interval, not in the previous one, and in an earlier one. - `active` is the sum of the three. - `first_active_churned`, `retained_churned` and `reactivated_churned` count, as negative numbers, the users who were new, retained or reactivated in the previous interval and are not active in this one. Test users are users who signed in or signed up with an email address containing `+clerk_test` or the phone number `+15555550100`, and the fields with the `test_` prefix count them apart from other users. The analytics service identifies a test user from a sign-in or sign-up it records for them, and it began doing so in 2026. `signups` and `signins` apply the current identification to every interval, so only a test user not yet identified is in their fields without the prefix. `growth` keeps each past interval as it was last computed, so a test user is also in its fields without the prefix for every interval last computed before they were identified. `signups` and `signins` count the distinct users who completed a sign-up or a sign-in in each interval. The first and the last `growth` row count their whole interval, while the first and the last entry of `signups` and `signins` count only the days inside the range. `cumulative_signups` holds, for each interval of `signups`, the number of sign-ups the analytics service has recorded for the instance through the end of the interval, so when `end` is today its last entry is the current recorded total. The `envOrInsID` parameter can be either an environment type (e.g., "development", "production") or an instance ID. Requires the `applications:read` scope. */
+export const getInstanceUserActivity: API.OperationMethod<
+  GetInstanceUserActivityRequest,
+  PlatformUserActivityResponse,
+  GetInstanceUserActivityError,
+  ClerkPlatformOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(1536, __c48, 0) as any as S.Schema<GetInstanceUserActivityRequest>,
+  output: __S(1537, __c48, 1) as any as S.Schema<PlatformUserActivityResponse>,
+  errors: [Forbidden, NotFound, UnprocessableEntity],
+  serviceErrors: ClerkServiceErrors,
+  protocol: ClerkPlatformProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetInstanceUserActivity",
 }));
 
 export type GetJWTTemplateError =
@@ -3202,7 +3543,7 @@ export const getJWTTemplate: API.OperationMethod<
   GetJWTTemplateError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetJWTTemplateRequest>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetJWTTemplateRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<JWTTemplate>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
@@ -3220,8 +3561,8 @@ export const getMe: API.OperationMethod<
   GetMeError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetMeRequest>,
-  output: __S(1441, __c45, 1) as any as S.Schema<PlatformPrincipalResponse>,
+  input: __S(1600, __c50, 0) as any as S.Schema<GetMeRequest>,
+  output: __S(1601, __c50, 1) as any as S.Schema<PlatformPrincipalResponse>,
   errors: [Forbidden],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3243,8 +3584,8 @@ export const getNativeSettings: API.OperationMethod<
   GetNativeSettingsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetNativeSettingsRequest>,
-  output: __S(1504, __c47, 0) as any as S.Schema<PlatformNativeSettings>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetNativeSettingsRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<PlatformNativeSettings>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3266,8 +3607,8 @@ export const getOAuthApplicationSettings: API.OperationMethod<
   GetOAuthApplicationSettingsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetOAuthApplicationSettingsRequest>,
-  output: __S(1568, __c49, 0) as any as S.Schema<PlatformOAuthApplicationSettings>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetOAuthApplicationSettingsRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<PlatformOAuthApplicationSettings>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3289,7 +3630,7 @@ export const getOAuthResource: API.OperationMethod<
   GetOAuthResourceError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetOAuthResourceRequest>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetOAuthResourceRequest>,
   output: __S(608, __c19, 0) as any as S.Schema<PlatformOAuthResource>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
@@ -3312,7 +3653,7 @@ export const getRedirectURL: API.OperationMethod<
   GetRedirectURLError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1632, __c51, 0) as any as S.Schema<GetRedirectURLRequest>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetRedirectURLRequest>,
   output: __S(672, __c21, 0) as any as S.Schema<RedirectURL>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
@@ -3335,8 +3676,8 @@ export const listAndroidApplications: API.OperationMethod<
   ListAndroidApplicationsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<ListAndroidApplicationsRequest>,
-  output: __S(1666, __c52, 2) as any as S.Schema<ListAndroidApplicationsResponse>,
+  input: __S(1824, __c57, 0) as any as S.Schema<ListAndroidApplicationsRequest>,
+  output: __S(1826, __c57, 2) as any as S.Schema<ListAndroidApplicationsResponse>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3353,8 +3694,8 @@ export const listApplicationDomains: API.OperationMethod<
   ListApplicationDomainsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1696, __c53, 0) as any as S.Schema<ListApplicationDomainsRequest>,
-  output: __S(1698, __c53, 2) as any as S.Schema<PlatformListApplicationDomainsResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<ListApplicationDomainsRequest>,
+  output: __S(1858, __c58, 2) as any as S.Schema<PlatformListApplicationDomainsResponse>,
   errors: [Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3371,8 +3712,8 @@ export const listApplications: API.OperationMethod<
   ListApplicationsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<ListApplicationsRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<ListApplicationsResponse>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ListApplicationsRequest>,
+  output: __S(1889, __c59, 1) as any as S.Schema<ListApplicationsResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3389,8 +3730,8 @@ export const listApplicationTransfers: API.OperationMethod<
   ListApplicationTransfersError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<ListApplicationTransfersRequest>,
-  output: __S(1762, __c55, 2) as any as S.Schema<PlatformListApplicationTransfersResponse>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ListApplicationTransfersRequest>,
+  output: __S(1922, __c60, 2) as any as S.Schema<PlatformListApplicationTransfersResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3407,8 +3748,8 @@ export const listDomainIntents: API.OperationMethod<
   ListDomainIntentsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<ListDomainIntentsRequest>,
-  output: __S(1794, __c56, 2) as any as S.Schema<PlatformListDomainIntentsResponse>,
+  input: __S(1952, __c61, 0) as any as S.Schema<ListDomainIntentsRequest>,
+  output: __S(1954, __c61, 2) as any as S.Schema<PlatformListDomainIntentsResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3425,8 +3766,8 @@ export const listDomains: API.OperationMethod<
   ListDomainsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<ListDomainsRequest>,
-  output: __S(1826, __c57, 2) as any as S.Schema<PlatformListDomainsResponse>,
+  input: __S(1984, __c62, 0) as any as S.Schema<ListDomainsRequest>,
+  output: __S(1986, __c62, 2) as any as S.Schema<PlatformListDomainsResponse>,
   errors: [Forbidden, UnprocessableEntity],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3449,8 +3790,8 @@ export const listInstanceLogGroupEvents: API.OperationMethod<
   ListInstanceLogGroupEventsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ListInstanceLogGroupEventsRequest>,
-  output: __S(1866, __c58, 10) as any as S.Schema<GroupEventList>,
+  input: __S(2016, __c63, 0) as any as S.Schema<ListInstanceLogGroupEventsRequest>,
+  output: __S(2026, __c63, 10) as any as S.Schema<GroupEventList>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3473,8 +3814,8 @@ export const listInstanceLogs: API.OperationMethod<
   ListInstanceLogsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1920, __c60, 0) as any as S.Schema<ListInstanceLogsRequest>,
-  output: __S(1922, __c60, 2) as any as S.Schema<GroupedLogList>,
+  input: __S(2080, __c65, 0) as any as S.Schema<ListInstanceLogsRequest>,
+  output: __S(2082, __c65, 2) as any as S.Schema<GroupedLogList>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3497,8 +3838,8 @@ export const listInstanceOrganizationMemberships: API.OperationMethod<
   ListInstanceOrganizationMembershipsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<ListInstanceOrganizationMembershipsRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<OrganizationMemberships>,
+  input: __S(2112, __c66, 0) as any as S.Schema<ListInstanceOrganizationMembershipsRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<OrganizationMemberships>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3521,8 +3862,8 @@ export const listInstanceOrganizations: API.OperationMethod<
   ListInstanceOrganizationsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<ListInstanceOrganizationsRequest>,
-  output: __S(2018, __c63, 2) as any as S.Schema<Organizations>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ListInstanceOrganizationsRequest>,
+  output: __S(2178, __c68, 2) as any as S.Schema<Organizations>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3545,8 +3886,8 @@ export const listInstanceUsers: API.OperationMethod<
   ListInstanceUsersError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<ListInstanceUsersRequest>,
-  output: __S(2049, __c64, 1) as any as S.Schema<ListInstanceUsersResponse>,
+  input: __S(2208, __c69, 0) as any as S.Schema<ListInstanceUsersRequest>,
+  output: __S(2209, __c69, 1) as any as S.Schema<ListInstanceUsersResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3568,8 +3909,8 @@ export const listIOSApplications: API.OperationMethod<
   ListIOSApplicationsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<ListIOSApplicationsRequest>,
-  output: __S(2082, __c65, 2) as any as S.Schema<ListIOSApplicationsResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ListIOSApplicationsRequest>,
+  output: __S(2242, __c70, 2) as any as S.Schema<ListIOSApplicationsResponse>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3591,8 +3932,8 @@ export const listJWTTemplates: API.OperationMethod<
   ListJWTTemplatesError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<ListJWTTemplatesRequest>,
-  output: __S(2114, __c66, 2) as any as S.Schema<ListJWTTemplatesResponse>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ListJWTTemplatesRequest>,
+  output: __S(2274, __c71, 2) as any as S.Schema<ListJWTTemplatesResponse>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3615,8 +3956,8 @@ export const listOAuthResources: API.OperationMethod<
   ListOAuthResourcesError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<ListOAuthResourcesRequest>,
-  output: __S(2146, __c67, 2) as any as S.Schema<PlatformListOAuthResourcesResponse>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ListOAuthResourcesRequest>,
+  output: __S(2306, __c72, 2) as any as S.Schema<PlatformListOAuthResourcesResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3639,8 +3980,8 @@ export const listRedirectURLs: API.OperationMethod<
   ListRedirectURLsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ListRedirectURLsRequest>,
-  output: __S(2178, __c68, 2) as any as S.Schema<PlatformListRedirectURLsResponse>,
+  input: __S(2336, __c73, 0) as any as S.Schema<ListRedirectURLsRequest>,
+  output: __S(2338, __c73, 2) as any as S.Schema<PlatformListRedirectURLsResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3663,8 +4004,8 @@ export const listUserOrganizationMemberships: API.OperationMethod<
   ListUserOrganizationMembershipsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ListUserOrganizationMembershipsRequest>,
-  output: __S(1984, __c62, 0) as any as S.Schema<OrganizationMemberships>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ListUserOrganizationMembershipsRequest>,
+  output: __S(2144, __c67, 0) as any as S.Schema<OrganizationMemberships>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3689,8 +4030,8 @@ export const patchConfig: API.OperationMethod<
   PatchConfigError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<PatchConfigRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<PlatformConfigPatchResponse>,
+  input: __S(2400, __c75, 0) as any as S.Schema<PatchConfigRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<PlatformConfigPatchResponse>,
   errors: [
     BadRequest,
     Forbidden,
@@ -3723,8 +4064,8 @@ export const putConfig: API.OperationMethod<
   PutConfigError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2304, __c72, 0) as any as S.Schema<PutConfigRequest>,
-  output: __S(2272, __c71, 0) as any as S.Schema<PlatformConfigPatchResponse>,
+  input: __S(2464, __c77, 0) as any as S.Schema<PutConfigRequest>,
+  output: __S(2432, __c76, 0) as any as S.Schema<PlatformConfigPatchResponse>,
   errors: [
     BadRequest,
     Forbidden,
@@ -3749,8 +4090,8 @@ export const revokeInstanceClient: API.OperationMethod<
   RevokeInstanceClientError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<RevokeInstanceClientRequest>,
-  output: __S(2337, __c73, 1) as any as S.Schema<RevokeInstanceClientResponse>,
+  input: __S(2496, __c78, 0) as any as S.Schema<RevokeInstanceClientRequest>,
+  output: __S(2497, __c78, 1) as any as S.Schema<RevokeInstanceClientResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3772,8 +4113,8 @@ export const rotateInstanceSecretKeys: API.OperationMethod<
   RotateInstanceSecretKeysError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<RotateInstanceSecretKeysRequest>,
-  output: __S(2402, __c75, 2) as any as S.Schema<PlatformRotateSecretKeysResponse>,
+  input: __S(2528, __c79, 0) as any as S.Schema<RotateInstanceSecretKeysRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<PlatformRotateSecretKeysResponse>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3795,8 +4136,8 @@ export const rotateSecretKeys: API.OperationMethod<
   RotateSecretKeysError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<RotateSecretKeysRequest>,
-  output: __S(2402, __c75, 2) as any as S.Schema<PlatformRotateSecretKeysResponse>,
+  input: __S(2592, __c81, 0) as any as S.Schema<RotateSecretKeysRequest>,
+  output: __S(2562, __c80, 2) as any as S.Schema<PlatformRotateSecretKeysResponse>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3818,8 +4159,8 @@ export const setUserProfileImage: API.OperationMethod<
   SetUserProfileImageError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<SetUserProfileImageRequest>,
-  output: __S(2710, __c84, 22) as any as S.Schema<User>,
+  input: __S(2784, __c87, 0) as any as S.Schema<SetUserProfileImageRequest>,
+  output: __S(2774, __c86, 22) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3842,8 +4183,8 @@ export const triggerDNSCheck: API.OperationMethod<
   TriggerDNSCheckError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<TriggerDNSCheckRequest>,
-  output: __S(2497, __c78, 1) as any as S.Schema<TriggerDNSCheckResponse>,
+  input: __S(2816, __c88, 0) as any as S.Schema<TriggerDNSCheckRequest>,
+  output: __S(2817, __c88, 1) as any as S.Schema<TriggerDNSCheckResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3860,8 +4201,8 @@ export const unbanUser: API.OperationMethod<
   UnbanUserError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<UnbanUserRequest>,
-  output: __S(2710, __c84, 22) as any as S.Schema<User>,
+  input: __S(2848, __c89, 0) as any as S.Schema<UnbanUserRequest>,
+  output: __S(2774, __c86, 22) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3884,7 +4225,7 @@ export const updateApplication: API.OperationMethod<
   UpdateApplicationError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2720, __c85, 0) as any as S.Schema<UpdateApplicationRequest>,
+  input: __S(2880, __c90, 0) as any as S.Schema<UpdateApplicationRequest>,
   output: __S(66, __c2, 2) as any as S.Schema<PlatformApplicationResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
@@ -3908,7 +4249,7 @@ export const updateApplicationDomain: API.OperationMethod<
   UpdateApplicationDomainError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<UpdateApplicationDomainRequest>,
+  input: __S(2912, __c91, 0) as any as S.Schema<UpdateApplicationDomainRequest>,
   output: __S(256, __c8, 0) as any as S.Schema<PlatformDomainResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
@@ -3932,8 +4273,8 @@ export const updateInstanceUser: API.OperationMethod<
   UpdateInstanceUserError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<UpdateInstanceUserRequest>,
-  output: __S(2710, __c84, 22) as any as S.Schema<User>,
+  input: __S(2944, __c92, 0) as any as S.Schema<UpdateInstanceUserRequest>,
+  output: __S(2774, __c86, 22) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -3956,7 +4297,7 @@ export const updateJWTTemplate: API.OperationMethod<
   UpdateJWTTemplateError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<UpdateJWTTemplateRequest>,
+  input: __S(2976, __c93, 0) as any as S.Schema<UpdateJWTTemplateRequest>,
   output: __S(544, __c17, 0) as any as S.Schema<JWTTemplate>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
@@ -3980,8 +4321,8 @@ export const updateNativeSettings: API.OperationMethod<
   UpdateNativeSettingsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<UpdateNativeSettingsRequest>,
-  output: __S(1504, __c47, 0) as any as S.Schema<PlatformNativeSettings>,
+  input: __S(3008, __c94, 0) as any as S.Schema<UpdateNativeSettingsRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<PlatformNativeSettings>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -4004,8 +4345,8 @@ export const updateOAuthApplicationSettings: API.OperationMethod<
   UpdateOAuthApplicationSettingsError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<UpdateOAuthApplicationSettingsRequest>,
-  output: __S(1568, __c49, 0) as any as S.Schema<PlatformOAuthApplicationSettings>,
+  input: __S(3040, __c95, 0) as any as S.Schema<UpdateOAuthApplicationSettingsRequest>,
+  output: __S(1728, __c54, 0) as any as S.Schema<PlatformOAuthApplicationSettings>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -4028,7 +4369,7 @@ export const updateOAuthResource: API.OperationMethod<
   UpdateOAuthResourceError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<UpdateOAuthResourceRequest>,
+  input: __S(3072, __c96, 0) as any as S.Schema<UpdateOAuthResourceRequest>,
   output: __S(608, __c19, 0) as any as S.Schema<PlatformOAuthResource>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
@@ -4052,8 +4393,8 @@ export const updateUserMetadata: API.OperationMethod<
   UpdateUserMetadataError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<UpdateUserMetadataRequest>,
-  output: __S(2710, __c84, 22) as any as S.Schema<User>,
+  input: __S(3168, __c99, 0) as any as S.Schema<UpdateUserMetadataRequest>,
+  output: __S(2774, __c86, 22) as any as S.Schema<User>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
   protocol: ClerkPlatformProtocol,
@@ -4076,7 +4417,7 @@ export const uploadApplicationFavicon: API.OperationMethod<
   UploadApplicationFaviconError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<UploadApplicationFaviconRequest>,
+  input: __S(3200, __c100, 0) as any as S.Schema<UploadApplicationFaviconRequest>,
   output: __S(66, __c2, 2) as any as S.Schema<PlatformApplicationResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
@@ -4100,7 +4441,7 @@ export const uploadApplicationLogo: API.OperationMethod<
   UploadApplicationLogoError,
   ClerkPlatformOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<UploadApplicationLogoRequest>,
+  input: __S(3232, __c101, 0) as any as S.Schema<UploadApplicationLogoRequest>,
   output: __S(66, __c2, 2) as any as S.Schema<PlatformApplicationResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity, ResourceNotFound],
   serviceErrors: ClerkServiceErrors,
@@ -4185,7 +4526,7 @@ function __c3(j: number): any {
           ),
           namespace: S.String,
           package_name: S.String,
-          fingerprints: S.optional(__S(2592, __c81, 0)),
+          fingerprints: S.optional(__S(2656, __c83, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4205,7 +4546,7 @@ function __c4(j: number): any {
           id: S.String,
           namespace: S.String,
           package_name: S.String,
-          fingerprints: __S(2592, __c81, 0),
+          fingerprints: __S(2656, __c83, 0),
           created_at: S.Number,
           updated_at: S.Number,
         }),
@@ -4223,7 +4564,7 @@ function __c5(j: number): any {
           name: S.String,
           domain: S.optional(S.String),
           proxy_path: S.optional(S.String),
-          environment_types: S.optional(__S(2592, __c81, 0)),
+          environment_types: S.optional(__S(2656, __c83, 0)),
           template: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/platform/applications", code: 200 })),
       ).annotate({ identifier: "CreateApplicationRequest" });
@@ -4296,7 +4637,7 @@ function __c8(j: number): any {
           accounts_portal_url: S.optional(S.String),
           proxy_url: S.optional(S.String),
           cname_targets: S.optional(__S(225, __c7, 1)),
-          dns_targets: S.optional(__S(3137, __c98, 1)),
+          dns_targets: S.optional(__S(3297, __c103, 1)),
           created_at: S.String,
           updated_at: S.String,
           application: S.optional(__S(226, __c7, 2)),
@@ -4381,11 +4722,11 @@ function __c12(j: number): any {
           first_name: S.optional(S.NullOr(S.String)),
           last_name: S.optional(S.NullOr(S.String)),
           locale: S.optional(S.NullOr(S.String)),
-          email_address: S.optional(__S(2592, __c81, 0)),
+          email_address: S.optional(__S(2656, __c83, 0)),
           email_address_identification_status: S.optional(__S(416, __c13, 0)),
-          phone_number: S.optional(__S(2592, __c81, 0)),
+          phone_number: S.optional(__S(2656, __c83, 0)),
           phone_number_identification_status: S.optional(__S(416, __c13, 0)),
-          web3_wallet: S.optional(__S(2592, __c81, 0)),
+          web3_wallet: S.optional(__S(2656, __c83, 0)),
           username: S.optional(S.NullOr(S.String)),
           password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           password_digest: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
@@ -4393,7 +4734,7 @@ function __c12(j: number): any {
           skip_password_checks: S.optional(S.NullOr(S.Boolean)),
           skip_password_requirement: S.optional(S.NullOr(S.Boolean)),
           totp_secret: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
-          backup_codes: S.optional(__S(2692, __c84, 4)),
+          backup_codes: S.optional(__S(2756, __c86, 4)),
           public_metadata: S.optional(__S(0, __c0, 0)),
           private_metadata: S.optional(__S(0, __c0, 0)),
           unsafe_metadata: S.optional(__S(0, __c0, 0)),
@@ -4513,7 +4854,7 @@ function __c18(j: number): any {
           envOrInsID: S.String.pipe(T.Label()),
           uri: S.String,
           name: S.String,
-          scopes: S.optional(__S(2592, __c81, 0)),
+          scopes: S.optional(__S(2656, __c83, 0)),
           mcp_server: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -4534,7 +4875,7 @@ function __c19(j: number): any {
           id: S.String,
           uri: S.String,
           name: S.String,
-          scopes: __S(2592, __c81, 0),
+          scopes: __S(2656, __c83, 0),
           oauth_application_id: S.NullOr(S.String),
           reserved_oauth_application_id: S.NullOr(S.String),
           mcp_server: S.Boolean,
@@ -4825,7 +5166,7 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          actual: S.optional(__S(2592, __c81, 0)),
+          actual: S.optional(__S(2656, __c83, 0)),
           clerk_subdomain: S.String,
           from: S.String,
           to: S.String,
@@ -4904,7 +5245,7 @@ function __c38(j: number): any {
         S.Struct({
           applicationID: S.String.pipe(T.Label()),
           envOrInsID: S.String.pipe(T.Label()),
-          keys: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
+          keys: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4931,7 +5272,7 @@ function __c39(j: number): any {
         S.Struct({
           applicationID: S.String.pipe(T.Label()),
           envOrInsID: S.String.pipe(T.Label()),
-          keys: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
+          keys: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4979,7 +5320,7 @@ function __c41(j: number): any {
           accounts_portal_url: S.optional(S.String),
           proxy_url: S.optional(S.String),
           cname_targets: S.optional(__S(225, __c7, 1)),
-          dns_targets: S.optional(__S(3137, __c98, 1)),
+          dns_targets: S.optional(__S(3297, __c103, 1)),
           created_at: S.String,
           updated_at: S.String,
           application: __S(226, __c7, 2),
@@ -5001,6 +5342,188 @@ function __c42(j: number): any {
   }
 }
 function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationID: S.String.pipe(T.Label()),
+          envOrInsID: S.String.pipe(T.Label()),
+          start: S.optional(S.String.pipe(T.Query())),
+          end: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/platform/applications/{applicationID}/instances/{envOrInsID}/analytics/agent_activity",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetInstanceAgentActivityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          start_date: S.String,
+          end_date: S.String,
+          count: S.Number,
+          test_count: S.Number,
+        }),
+      ).annotate({ identifier: "PlatformActiveAgentsInterval" });
+    case 2:
+      return S.Array(__S(1377, __c43, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          kind: S.String,
+          client_id: S.String,
+          client_name: S.String,
+          agents: S.Number,
+          test_agents: S.Number,
+          previous_agents: S.Number,
+          previous_test_agents: S.Number,
+          first_seen: S.String,
+        }),
+      ).annotate({ identifier: "PlatformAgentTopClient" });
+    case 4:
+      return S.Array(__S(1379, __c43, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          period_start: S.String,
+          period_end: S.String,
+          previous_period_start: S.String,
+          previous_period_end: S.String,
+          total_clients: S.Number,
+          truncated: S.Boolean,
+          data: __S(1380, __c43, 4),
+        }),
+      ).annotate({ identifier: "PlatformAgentTopClients" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          start: S.String,
+          active: S.Number,
+          test_active: S.Number,
+        }),
+      ).annotate({ identifier: "PlatformActiveUsersInterval" });
+    case 7:
+      return S.Array(__S(1382, __c43, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          start: S.String,
+          end: S.String,
+          interval: S.String,
+          active_agents: __S(1378, __c43, 2),
+          top_clients: __S(1381, __c43, 5),
+          growth: __S(1412, __c44, 4),
+          active_users: __S(1383, __c43, 7),
+        }),
+      ).annotate({ identifier: "PlatformAgentActivityResponse" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          start: S.String,
+          active: S.Number,
+          active_change: S.NullOr(S.Number),
+          first_active: S.Number,
+          first_active_change: S.NullOr(S.Number),
+          first_active_churned: S.Number,
+          retained: S.Number,
+          retained_change: S.NullOr(S.Number),
+          retained_churned: S.Number,
+          reactivated: S.Number,
+          reactivated_change: S.NullOr(S.Number),
+          reactivated_churned: S.Number,
+          test_active: S.Number,
+          test_active_change: S.NullOr(S.Number),
+          test_first_active: S.Number,
+          test_first_active_change: S.NullOr(S.Number),
+          test_first_active_churned: S.Number,
+          test_retained: S.Number,
+          test_retained_change: S.NullOr(S.Number),
+          test_retained_churned: S.Number,
+          test_reactivated: S.Number,
+          test_reactivated_change: S.NullOr(S.Number),
+          test_reactivated_churned: S.Number,
+          projected_active: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "PlatformActivityGrowthInterval" });
+    case 1:
+      return S.Array(__S(1408, __c44, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          name: S.String,
+          description: S.optional(S.String),
+          trend_period: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PlatformActivityMetric" });
+    case 3:
+      return S.Array(__S(1410, __c44, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(1409, __c44, 1),
+          meta: __S(1411, __c44, 3),
+        }),
+      ).annotate({ identifier: "PlatformActivityGrowth" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationID: S.String.pipe(T.Label()),
+          envOrInsID: S.String.pipe(T.Label()),
+          start: S.optional(S.String.pipe(T.Query())),
+          end: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/platform/applications/{applicationID}/instances/{envOrInsID}/analytics/organization_activity",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetInstanceOrganizationActivityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          start: S.String,
+          end: S.String,
+          interval: S.String,
+          growth: __S(1412, __c44, 4),
+          signups: __S(1473, __c46, 1),
+          cumulative_signups: __S(1473, __c46, 1),
+        }),
+      ).annotate({ identifier: "PlatformOrganizationActivityResponse" });
+  }
+}
+function __c46(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          start_date: S.String,
+          end_date: S.String,
+          count: S.Number,
+          test_count: S.Number,
+          projected_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "PlatformActivityCountInterval" });
+    case 1:
+      return S.Array(__S(1472, __c46, 0));
+  }
+}
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5034,12 +5557,12 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           total_usage: S.Number,
-          tier_a: __S(1378, __c43, 2),
-          tier_b: __S(1378, __c43, 2),
-          tier_c: __S(1378, __c43, 2),
-          tier_d: __S(1378, __c43, 2),
-          tier_e: __S(1378, __c43, 2),
-          tier_f: __S(1378, __c43, 2),
+          tier_a: __S(1506, __c47, 2),
+          tier_b: __S(1506, __c47, 2),
+          tier_c: __S(1506, __c47, 2),
+          tier_d: __S(1506, __c47, 2),
+          tier_e: __S(1506, __c47, 2),
+          tier_f: __S(1506, __c47, 2),
         }),
       ).annotate({ identifier: "InstanceSMSUsage" });
     case 4:
@@ -5049,16 +5572,49 @@ function __c43(j: number): any {
           instance_id: S.String,
           period_start: S.String,
           period_end: S.String,
-          mau: __S(1377, __c43, 1),
-          mao: __S(1377, __c43, 1),
-          custom_domains: __S(1378, __c43, 2),
-          sms_messages: __S(1379, __c43, 3),
-          enterprise_connections: __S(1378, __c43, 2),
+          mau: __S(1505, __c47, 1),
+          mao: __S(1505, __c47, 1),
+          custom_domains: __S(1506, __c47, 2),
+          sms_messages: __S(1507, __c47, 3),
+          enterprise_connections: __S(1506, __c47, 2),
         }),
       ).annotate({ identifier: "PlatformInstanceUsageResponse" });
   }
 }
-function __c44(j: number): any {
+function __c48(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationID: S.String.pipe(T.Label()),
+          envOrInsID: S.String.pipe(T.Label()),
+          start: S.optional(S.String.pipe(T.Query())),
+          end: S.optional(S.String.pipe(T.Query())),
+          interval: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/platform/applications/{applicationID}/instances/{envOrInsID}/analytics/user_activity",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetInstanceUserActivityRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          start: S.String,
+          end: S.String,
+          interval: S.String,
+          growth: __S(1412, __c44, 4),
+          signups: __S(1473, __c46, 1),
+          signins: __S(1473, __c46, 1),
+          cumulative_signups: __S(1473, __c46, 1),
+        }),
+      ).annotate({ identifier: "PlatformUserActivityResponse" });
+  }
+}
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5076,7 +5632,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetJWTTemplateRequest" });
   }
 }
-function __c45(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5089,12 +5645,12 @@ function __c45(j: number): any {
           auth_strategy: S.String,
           subject: S.String,
           actor: S.NullOr(S.String),
-          scopes: __S(2592, __c81, 0),
+          scopes: __S(2656, __c83, 0),
         }),
       ).annotate({ identifier: "PlatformPrincipalResponse" });
   }
 }
-function __c46(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5111,7 +5667,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetNativeSettingsRequest" });
   }
 }
-function __c47(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5122,7 +5678,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "PlatformNativeSettings" });
   }
 }
-function __c48(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5139,15 +5695,15 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetOAuthApplicationSettingsRequest" });
   }
 }
-function __c49(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           object: S.String,
           dynamic_oauth_client_registration: S.Boolean,
-          dynamic_client_allowed_scopes: S.NullOr(__S(2592, __c81, 0)),
-          default_scopes: S.NullOr(__S(2592, __c81, 0)),
+          dynamic_client_allowed_scopes: S.NullOr(__S(2656, __c83, 0)),
+          default_scopes: S.NullOr(__S(2656, __c83, 0)),
           oauth_jwt_access_tokens: S.Boolean,
           oidc_sign_out_enabled: S.Boolean,
           aud_claim_enabled: S.Boolean,
@@ -5159,11 +5715,12 @@ function __c49(j: number): any {
           client_id_metadata_documents_advertised: S.Boolean,
           client_id_metadata_documents_only_allow_pre_registered_clients: S.Boolean,
           client_id_metadata_documents_block_implicitly_allowed_clients: S.Boolean,
+          federated_sign_in_provider: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlatformOAuthApplicationSettings" });
   }
 }
-function __c50(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5181,7 +5738,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetOAuthResourceRequest" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5199,7 +5756,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetRedirectURLRequest" });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5217,12 +5774,12 @@ function __c52(j: number): any {
     case 1:
       return S.Array(__S(128, __c4, 0));
     case 2:
-      return S.suspend(() => __S(1665, __c52, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(1825, __c57, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListAndroidApplicationsResponse",
       });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5241,13 +5798,13 @@ function __c53(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1697, __c53, 1),
+          data: __S(1857, __c58, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "PlatformListApplicationDomainsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5265,7 +5822,7 @@ function __c54(j: number): any {
       });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5277,17 +5834,17 @@ function __c55(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/platform/application_transfers", code: 200 })),
       ).annotate({ identifier: "ListApplicationTransfersRequest" });
     case 1:
-      return S.Array(__S(3072, __c96, 0));
+      return S.Array(__S(3136, __c98, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1761, __c55, 1),
+          data: __S(1921, __c60, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "PlatformListApplicationTransfersResponse" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5300,17 +5857,17 @@ function __c56(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/platform/domain_intents", code: 200 })),
       ).annotate({ identifier: "ListDomainIntentsRequest" });
     case 1:
-      return S.Array(__S(3168, __c99, 0));
+      return S.Array(__S(3328, __c104, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1793, __c56, 1),
+          data: __S(1953, __c61, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "PlatformListDomainIntentsResponse" });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5327,13 +5884,13 @@ function __c57(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1825, __c57, 1),
+          data: __S(1985, __c62, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "PlatformListDomainsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5382,9 +5939,9 @@ function __c58(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.NullOr(S.String)),
-          application: S.optional(__S(1858, __c58, 2)),
-          domain: S.optional(__S(1858, __c58, 2)),
-          primary_domain: S.optional(__S(1858, __c58, 2)),
+          application: S.optional(__S(2018, __c63, 2)),
+          domain: S.optional(__S(2018, __c63, 2)),
+          primary_domain: S.optional(__S(2018, __c63, 2)),
         }),
       ).annotate({ identifier: "LogEnvironmentContext" });
     case 4:
@@ -5407,10 +5964,10 @@ function __c58(j: number): any {
         S.Struct({
           ip_address: S.optional(S.NullOr(S.String)),
           user_agent: S.optional(S.NullOr(S.String)),
-          browser: S.optional(__S(1860, __c58, 4)),
+          browser: S.optional(__S(2020, __c63, 4)),
           device_type: S.optional(S.NullOr(S.String)),
           is_mobile: S.optional(S.NullOr(S.Boolean)),
-          location: S.optional(__S(1861, __c58, 5)),
+          location: S.optional(__S(2021, __c63, 5)),
           clerk_js_version: S.optional(S.NullOr(S.String)),
           is_native: S.optional(S.NullOr(S.Boolean)),
         }),
@@ -5418,8 +5975,8 @@ function __c58(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          environment: S.optional(__S(1859, __c58, 3)),
-          device: S.optional(S.NullOr(__S(1862, __c58, 6))),
+          environment: S.optional(__S(2019, __c63, 3)),
+          device: S.optional(S.NullOr(__S(2022, __c63, 6))),
         }),
       ).annotate({ identifier: "LogContext" });
     case 8:
@@ -5430,7 +5987,7 @@ function __c58(j: number): any {
           event_time: S.Number,
           actor: S.String,
           actor_type: S.optional(S.String),
-          impersonator: S.optional(S.NullOr(__S(1857, __c58, 1))),
+          impersonator: S.optional(S.NullOr(__S(2017, __c63, 1))),
           subject: S.String,
           type: S.String,
           client_id: S.optional(S.NullOr(S.String)),
@@ -5439,24 +5996,24 @@ function __c58(j: number): any {
           trace_id: S.String,
           span_id: S.String,
           parent_span_id: S.optional(S.NullOr(S.String)),
-          event_context: __S(1863, __c58, 7),
+          event_context: __S(2023, __c63, 7),
           group_id: S.optional(S.NullOr(S.String)),
           group_type: S.optional(S.NullOr(S.String)),
           group_started_at: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "Log" });
     case 9:
-      return S.Array(__S(1864, __c58, 8));
+      return S.Array(__S(2024, __c63, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1865, __c58, 9),
-          cursor: __S(1888, __c59, 0),
+          data: __S(2025, __c63, 9),
+          cursor: __S(2048, __c64, 0),
         }),
       ).annotate({ identifier: "GroupEventList" });
   }
 }
-function __c59(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5474,7 +6031,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "LogCursor" });
   }
 }
-function __c60(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5511,13 +6068,13 @@ function __c60(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(1921, __c60, 1),
-          cursor: __S(1888, __c59, 0),
+          data: __S(2081, __c65, 1),
+          cursor: __S(2048, __c64, 0),
         }),
       ).annotate({ identifier: "GroupedLogList" });
   }
 }
-function __c61(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5526,12 +6083,12 @@ function __c61(j: number): any {
           envOrInsID: S.String.pipe(T.Label()),
           organizationID: S.String.pipe(T.Label()),
           order_by: S.optional(S.String.pipe(T.Query())),
-          user_id: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
-          email_address: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
-          phone_number: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
-          username: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
-          web3_wallet: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
-          role: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
+          user_id: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
+          email_address: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
+          phone_number: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
+          username: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
+          web3_wallet: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
+          role: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
           email_address_query: S.optional(S.String.pipe(T.Query())),
           phone_number_query: S.optional(S.String.pipe(T.Query())),
@@ -5553,18 +6110,18 @@ function __c61(j: number): any {
       ).annotate({ identifier: "ListInstanceOrganizationMembershipsRequest" });
   }
 }
-function __c62(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2658, __c83, 2),
+          data: __S(2722, __c85, 2),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "OrganizationMemberships" });
   }
 }
-function __c63(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5574,8 +6131,8 @@ function __c63(j: number): any {
           include_members_count: S.optional(S.Boolean.pipe(T.Query())),
           include_missing_member_with_elevated_permissions: S.optional(S.Boolean.pipe(T.Query())),
           query: S.optional(S.String.pipe(T.Query())),
-          user_id: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
-          organization_id: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
+          user_id: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
+          organization_id: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
@@ -5583,7 +6140,7 @@ function __c63(j: number): any {
           slug: S.optional(S.String.pipe(T.Query())),
           created_at_before: S.optional(S.String.pipe(T.Query())),
           created_at_after: S.optional(S.String.pipe(T.Query())),
-          filter_by: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
+          filter_by: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5593,17 +6150,17 @@ function __c63(j: number): any {
         ),
       ).annotate({ identifier: "ListInstanceOrganizationsRequest" });
     case 1:
-      return S.Array(__S(2624, __c82, 0));
+      return S.Array(__S(2688, __c84, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2017, __c63, 1),
+          data: __S(2177, __c68, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "Organizations" });
   }
 }
-function __c64(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5611,7 +6168,7 @@ function __c64(j: number): any {
           applicationID: S.String.pipe(T.Label()),
           envOrInsID: S.String.pipe(T.Label()),
           query: S.optional(S.String.pipe(T.Query())),
-          metadata: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
+          metadata: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
           order_by: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
           offset: S.optional(S.Number.pipe(T.Query())),
@@ -5633,7 +6190,7 @@ function __c64(j: number): any {
       });
   }
 }
-function __c65(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5651,12 +6208,12 @@ function __c65(j: number): any {
     case 1:
       return S.Array(__S(480, __c15, 0));
     case 2:
-      return S.suspend(() => __S(2081, __c65, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2241, __c70, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListIOSApplicationsResponse",
       });
   }
 }
-function __c66(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5674,12 +6231,12 @@ function __c66(j: number): any {
     case 1:
       return S.Array(__S(544, __c17, 0));
     case 2:
-      return S.suspend(() => __S(2113, __c66, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(2273, __c71, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListJWTTemplatesResponse",
       });
   }
 }
-function __c67(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5703,13 +6260,13 @@ function __c67(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2145, __c67, 1),
+          data: __S(2305, __c72, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "PlatformListOAuthResourcesResponse" });
   }
 }
-function __c68(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5731,13 +6288,13 @@ function __c68(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(2177, __c68, 1),
+          data: __S(2337, __c73, 1),
           total_count: S.Number,
         }),
       ).annotate({ identifier: "PlatformListRedirectURLsResponse" });
   }
 }
-function __c69(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5757,7 +6314,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ListUserOrganizationMembershipsRequest" });
   }
 }
-function __c70(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5766,7 +6323,7 @@ function __c70(j: number): any {
           envOrInsID: S.String.pipe(T.Label()),
           dry_run: S.optional(S.Boolean.pipe(T.Query())),
           destructive: S.optional(S.Boolean.pipe(T.Query())),
-          keys: S.optional(__S(2592, __c81, 0).pipe(T.Query())),
+          keys: S.optional(__S(2656, __c83, 0).pipe(T.Query())),
           ifMatch: S.optional(S.String.pipe(T.Header("If-Match"))),
           body: __S(0, __c0, 0).pipe(T.HttpBody()),
         }).pipe(
@@ -5779,7 +6336,7 @@ function __c70(j: number): any {
       ).annotate({ identifier: "PatchConfigRequest" });
   }
 }
-function __c71(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5795,7 +6352,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "PlatformConfigPatchResponse" });
   }
 }
-function __c72(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5816,7 +6373,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "PutConfigRequest" });
   }
 }
-function __c73(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5842,7 +6399,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "RevokeInstanceClientResponse" });
   }
 }
-function __c74(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5864,7 +6421,7 @@ function __c74(j: number): any {
       ).annotate({ identifier: "RotateInstanceSecretKeysRequest" });
   }
 }
-function __c75(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5876,18 +6433,18 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "PlatformRotateSecretKeysInstance" });
     case 1:
-      return S.Array(__S(2400, __c75, 0));
+      return S.Array(__S(2560, __c80, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           application_id: S.String,
           name: S.String,
-          instances: __S(2401, __c75, 1),
+          instances: __S(2561, __c80, 1),
         }),
       ).annotate({ identifier: "PlatformRotateSecretKeysResponse" });
   }
 }
-function __c76(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5908,7 +6465,332 @@ function __c76(j: number): any {
       ).annotate({ identifier: "RotateSecretKeysRequest" });
   }
 }
-function __c77(j: number): any {
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationID: S.String.pipe(T.Label()),
+          envOrInsID: S.String.pipe(T.Label()),
+          userID: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/platform/applications/{applicationID}/instances/{envOrInsID}/users/{userID}/ban",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "BanUserRequest" });
+  }
+}
+function __c83(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c84(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          name: S.String,
+          slug: S.String,
+          image_url: S.optional(S.String),
+          has_image: S.Boolean,
+          members_count: S.optional(S.Number),
+          missing_member_with_elevated_permissions: S.optional(S.Boolean),
+          pending_invitations_count: S.optional(S.Number),
+          max_allowed_memberships: S.Number,
+          admin_delete_enabled: S.Boolean,
+          self_serve_sso_enabled: S.optional(S.Boolean),
+          self_serve_directory_sync_enabled: S.optional(S.Boolean),
+          public_metadata: __S(0, __c0, 0),
+          private_metadata: S.optional(__S(0, __c0, 0)),
+          created_by: S.optional(S.String),
+          created_at: S.Number,
+          updated_at: S.Number,
+          last_active_at: S.optional(S.Number),
+          role_set_key: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "Organization" });
+  }
+}
+function __c85(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          user_id: S.String,
+          first_name: S.NullOr(S.String),
+          last_name: S.NullOr(S.String),
+          profile_image_url: S.NullOr(S.String),
+          image_url: S.String,
+          has_image: S.Boolean,
+          identifier: S.optional(S.NullOr(S.String)),
+          username: S.optional(S.NullOr(S.String)),
+          banned: S.optional(S.Boolean),
+          deprovisioned: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "OrganizationMembershipPublicUserData" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          object: S.String,
+          role: S.String,
+          role_name: S.optional(S.String),
+          permissions: __S(2656, __c83, 0),
+          public_metadata: __S(0, __c0, 0),
+          private_metadata: S.optional(__S(0, __c0, 0)),
+          organization: __S(2688, __c84, 0),
+          public_user_data: S.optional(__S(2720, __c85, 0)),
+          created_at: S.Number,
+          updated_at: S.Number,
+        }),
+      ).annotate({ identifier: "OrganizationMembership" });
+    case 2:
+      return S.Array(__S(2721, __c85, 1));
+  }
+}
+function __c86(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.String,
+          id: S.String,
+        }),
+      ).annotate({ identifier: "IdentificationLink" });
+    case 1:
+      return S.Array(__S(2752, __c86, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          object: S.String,
+          email_address: S.String,
+          reserved: S.Boolean,
+          verification: S.NullOr(S.Unknown),
+          linked_to: __S(2753, __c86, 1),
+          matches_sso_connection: S.optional(S.Boolean),
+          created_at: S.Number,
+          updated_at: S.Number,
+        }),
+      ).annotate({ identifier: "EmailAddress" });
+    case 3:
+      return S.Array(__S(2754, __c86, 2));
+    case 4:
+      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          object: S.String,
+          phone_number: S.String,
+          reserved_for_second_factor: S.optional(S.Boolean),
+          default_second_factor: S.optional(S.Boolean),
+          reserved: S.Boolean,
+          verification: S.NullOr(S.Unknown),
+          linked_to: __S(2753, __c86, 1),
+          backup_codes: S.optional(S.NullOr(__S(2756, __c86, 4))),
+          created_at: S.Number,
+          updated_at: S.Number,
+        }),
+      ).annotate({ identifier: "PhoneNumber" });
+    case 6:
+      return S.Array(__S(2757, __c86, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          object: S.String,
+          web3_wallet: S.String,
+          verification: S.NullOr(S.Unknown),
+          created_at: S.Number,
+          updated_at: S.Number,
+        }),
+      ).annotate({ identifier: "Web3Wallet" });
+    case 8:
+      return S.Array(__S(2759, __c86, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.optional(S.String),
+          status: S.String,
+          strategy: S.String,
+          nonce: S.optional(S.String),
+          message: S.optional(S.NullOr(S.String)),
+          attempts: S.NullOr(S.Number),
+          expire_at: S.NullOr(S.Number),
+          verified_at_client: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "VerificationPasskey" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          object: S.String,
+          name: S.String,
+          last_used_at: S.Number,
+          verification: S.NullOr(__S(2761, __c86, 9)),
+        }),
+      ).annotate({ identifier: "Passkey" });
+    case 11:
+      return S.Array(__S(2762, __c86, 10));
+    case 12:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            object: S.String,
+            id: S.String,
+            provider: S.String,
+            identification_id: S.String,
+            provider_user_id: S.String,
+            approved_scopes: S.String,
+            email_address: S.String,
+            email_address_verified: S.optional(S.NullOr(S.Boolean)),
+            first_name: S.String,
+            last_name: S.String,
+            avatar_url: S.optional(S.String),
+            image_url: S.optional(S.NullOr(S.String)),
+            username: S.optional(S.NullOr(S.String)),
+            phone_number: S.optional(S.NullOr(S.String)),
+            public_metadata: __S(0, __c0, 0),
+            label: S.optional(S.NullOr(S.String)),
+            created_at: S.Number,
+            updated_at: S.Number,
+            verification: S.NullOr(S.Unknown),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "ExternalAccountWithVerification" });
+    case 13:
+      return S.Array(__S(2764, __c86, 12));
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          object: S.String,
+          provider: S.String,
+          active: S.Boolean,
+          email_address: S.String,
+          first_name: S.optional(S.NullOr(S.String)),
+          last_name: S.optional(S.NullOr(S.String)),
+          provider_user_id: S.optional(S.NullOr(S.String)),
+          last_authenticated_at: S.optional(S.NullOr(S.Number)),
+          public_metadata: S.optional(__S(0, __c0, 0)),
+          verification: S.NullOr(S.Unknown),
+          saml_connection: S.optional(S.NullOr(S.Unknown)),
+        }),
+      ).annotate({ identifier: "SAMLAccount" });
+    case 15:
+      return S.Array(__S(2766, __c86, 14));
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          object: S.String,
+          protocol: S.optional(S.String),
+          provider: S.String,
+          active: S.Boolean,
+          email_address: S.String,
+          first_name: S.optional(S.NullOr(S.String)),
+          last_name: S.optional(S.NullOr(S.String)),
+          provider_user_id: S.optional(S.NullOr(S.String)),
+          enterprise_connection_id: S.optional(S.NullOr(S.String)),
+          public_metadata: S.optional(__S(0, __c0, 0)),
+          verification: S.NullOr(S.Unknown),
+          enterprise_connection: S.optional(S.NullOr(S.Unknown)),
+          last_authenticated_at: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "EnterpriseAccount" });
+    case 17:
+      return S.Array(__S(2768, __c86, 16));
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          display_name: S.String,
+        }),
+      ).annotate({ identifier: "SCIMUserMetadataGroupsItem" });
+    case 19:
+      return S.Array(__S(2770, __c86, 18));
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          directory_name: S.String,
+          provider: S.String,
+          enterprise_connection_id: S.NullOr(S.String),
+          groups: S.optional(__S(2771, __c86, 19)),
+          directory_id: S.String,
+          directory_enabled: S.Boolean,
+          external_id: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "SCIMUserMetadata" });
+    case 21:
+      return S.Array(__S(2772, __c86, 20));
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          object: S.String,
+          external_id: S.NullOr(S.String),
+          primary_email_address_id: S.NullOr(S.String),
+          primary_phone_number_id: S.NullOr(S.String),
+          primary_web3_wallet_id: S.NullOr(S.String),
+          username: S.NullOr(S.String),
+          first_name: S.NullOr(S.String),
+          last_name: S.NullOr(S.String),
+          locale: S.optional(S.NullOr(S.String)),
+          timezone: S.optional(S.NullOr(S.String)),
+          profile_image_url: S.optional(S.String),
+          image_url: S.optional(S.String),
+          has_image: S.Boolean,
+          public_metadata: __S(0, __c0, 0),
+          private_metadata: S.optional(S.NullOr(__S(0, __c0, 0))),
+          unsafe_metadata: S.optional(__S(0, __c0, 0)),
+          email_addresses: __S(2755, __c86, 3),
+          phone_numbers: __S(2758, __c86, 6),
+          web3_wallets: __S(2760, __c86, 8),
+          passkeys: __S(2763, __c86, 11),
+          password_enabled: S.Boolean,
+          two_factor_enabled: S.Boolean,
+          totp_enabled: S.Boolean,
+          backup_code_enabled: S.Boolean,
+          mfa_enabled_at: S.NullOr(S.Number),
+          mfa_disabled_at: S.NullOr(S.Number),
+          password_last_updated_at: S.optional(S.NullOr(S.Number)),
+          external_accounts: __S(2765, __c86, 13),
+          saml_accounts: __S(2767, __c86, 15),
+          enterprise_accounts: __S(2769, __c86, 17),
+          organization_memberships: S.optional(__S(2722, __c85, 2)),
+          last_sign_in_at: S.NullOr(S.Number),
+          banned: S.Boolean,
+          locked: S.Boolean,
+          deprovisioned: S.optional(S.Boolean),
+          lockout_expires_in_seconds: S.NullOr(S.Number),
+          verification_attempts_remaining: S.NullOr(S.Number),
+          updated_at: S.Number,
+          created_at: S.Number,
+          delete_self_enabled: S.Boolean,
+          create_organization_enabled: S.Boolean,
+          create_organizations_limit: S.optional(S.NullOr(S.Number)),
+          last_active_at: S.NullOr(S.Number),
+          legal_accepted_at: S.NullOr(S.Number),
+          bypass_client_trust: S.optional(S.Boolean),
+          app_review_account: S.optional(S.Boolean),
+          directories: S.optional(__S(2773, __c86, 21)),
+          directory: S.optional(__S(2772, __c86, 20)),
+          scim: S.optional(S.NullOr(__S(2772, __c86, 20))),
+        }),
+      ).annotate({ identifier: "User" });
+  }
+}
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5928,7 +6810,7 @@ function __c77(j: number): any {
       ).annotate({ identifier: "SetUserProfileImageRequest" });
   }
 }
-function __c78(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5958,7 +6840,7 @@ function __c78(j: number): any {
       ).annotate({ identifier: "TriggerDNSCheckResponse" });
   }
 }
-function __c79(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5976,332 +6858,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "UnbanUserRequest" });
   }
 }
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          applicationID: S.String.pipe(T.Label()),
-          envOrInsID: S.String.pipe(T.Label()),
-          userID: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/platform/applications/{applicationID}/instances/{envOrInsID}/users/{userID}/ban",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "BanUserRequest" });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c82(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          name: S.String,
-          slug: S.String,
-          image_url: S.optional(S.String),
-          has_image: S.Boolean,
-          members_count: S.optional(S.Number),
-          missing_member_with_elevated_permissions: S.optional(S.Boolean),
-          pending_invitations_count: S.optional(S.Number),
-          max_allowed_memberships: S.Number,
-          admin_delete_enabled: S.Boolean,
-          self_serve_sso_enabled: S.optional(S.Boolean),
-          self_serve_directory_sync_enabled: S.optional(S.Boolean),
-          public_metadata: __S(0, __c0, 0),
-          private_metadata: S.optional(__S(0, __c0, 0)),
-          created_by: S.optional(S.String),
-          created_at: S.Number,
-          updated_at: S.Number,
-          last_active_at: S.optional(S.Number),
-          role_set_key: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "Organization" });
-  }
-}
-function __c83(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          user_id: S.String,
-          first_name: S.NullOr(S.String),
-          last_name: S.NullOr(S.String),
-          profile_image_url: S.NullOr(S.String),
-          image_url: S.String,
-          has_image: S.Boolean,
-          identifier: S.optional(S.NullOr(S.String)),
-          username: S.optional(S.NullOr(S.String)),
-          banned: S.optional(S.Boolean),
-          deprovisioned: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "OrganizationMembershipPublicUserData" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          object: S.String,
-          role: S.String,
-          role_name: S.optional(S.String),
-          permissions: __S(2592, __c81, 0),
-          public_metadata: __S(0, __c0, 0),
-          private_metadata: S.optional(__S(0, __c0, 0)),
-          organization: __S(2624, __c82, 0),
-          public_user_data: S.optional(__S(2656, __c83, 0)),
-          created_at: S.Number,
-          updated_at: S.Number,
-        }),
-      ).annotate({ identifier: "OrganizationMembership" });
-    case 2:
-      return S.Array(__S(2657, __c83, 1));
-  }
-}
-function __c84(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.String,
-          id: S.String,
-        }),
-      ).annotate({ identifier: "IdentificationLink" });
-    case 1:
-      return S.Array(__S(2688, __c84, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          object: S.String,
-          email_address: S.String,
-          reserved: S.Boolean,
-          verification: S.NullOr(S.Unknown),
-          linked_to: __S(2689, __c84, 1),
-          matches_sso_connection: S.optional(S.Boolean),
-          created_at: S.Number,
-          updated_at: S.Number,
-        }),
-      ).annotate({ identifier: "EmailAddress" });
-    case 3:
-      return S.Array(__S(2690, __c84, 2));
-    case 4:
-      return S.Array(/*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          object: S.String,
-          phone_number: S.String,
-          reserved_for_second_factor: S.optional(S.Boolean),
-          default_second_factor: S.optional(S.Boolean),
-          reserved: S.Boolean,
-          verification: S.NullOr(S.Unknown),
-          linked_to: __S(2689, __c84, 1),
-          backup_codes: S.optional(S.NullOr(__S(2692, __c84, 4))),
-          created_at: S.Number,
-          updated_at: S.Number,
-        }),
-      ).annotate({ identifier: "PhoneNumber" });
-    case 6:
-      return S.Array(__S(2693, __c84, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          object: S.String,
-          web3_wallet: S.String,
-          verification: S.NullOr(S.Unknown),
-          created_at: S.Number,
-          updated_at: S.Number,
-        }),
-      ).annotate({ identifier: "Web3Wallet" });
-    case 8:
-      return S.Array(__S(2695, __c84, 7));
-    case 9:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.optional(S.String),
-          status: S.String,
-          strategy: S.String,
-          nonce: S.optional(S.String),
-          message: S.optional(S.NullOr(S.String)),
-          attempts: S.NullOr(S.Number),
-          expire_at: S.NullOr(S.Number),
-          verified_at_client: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "VerificationPasskey" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          object: S.String,
-          name: S.String,
-          last_used_at: S.Number,
-          verification: S.NullOr(__S(2697, __c84, 9)),
-        }),
-      ).annotate({ identifier: "Passkey" });
-    case 11:
-      return S.Array(__S(2698, __c84, 10));
-    case 12:
-      return S.suspend(() =>
-        S.StructWithRest(
-          S.Struct({
-            object: S.String,
-            id: S.String,
-            provider: S.String,
-            identification_id: S.String,
-            provider_user_id: S.String,
-            approved_scopes: S.String,
-            email_address: S.String,
-            email_address_verified: S.optional(S.NullOr(S.Boolean)),
-            first_name: S.String,
-            last_name: S.String,
-            avatar_url: S.optional(S.String),
-            image_url: S.optional(S.NullOr(S.String)),
-            username: S.optional(S.NullOr(S.String)),
-            phone_number: S.optional(S.NullOr(S.String)),
-            public_metadata: __S(0, __c0, 0),
-            label: S.optional(S.NullOr(S.String)),
-            created_at: S.Number,
-            updated_at: S.Number,
-            verification: S.NullOr(S.Unknown),
-          }),
-          [S.Record(S.String, S.Unknown)],
-        ),
-      ).annotate({ identifier: "ExternalAccountWithVerification" });
-    case 13:
-      return S.Array(__S(2700, __c84, 12));
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          object: S.String,
-          provider: S.String,
-          active: S.Boolean,
-          email_address: S.String,
-          first_name: S.optional(S.NullOr(S.String)),
-          last_name: S.optional(S.NullOr(S.String)),
-          provider_user_id: S.optional(S.NullOr(S.String)),
-          last_authenticated_at: S.optional(S.NullOr(S.Number)),
-          public_metadata: S.optional(__S(0, __c0, 0)),
-          verification: S.NullOr(S.Unknown),
-          saml_connection: S.optional(S.NullOr(S.Unknown)),
-        }),
-      ).annotate({ identifier: "SAMLAccount" });
-    case 15:
-      return S.Array(__S(2702, __c84, 14));
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          object: S.String,
-          protocol: S.optional(S.String),
-          provider: S.String,
-          active: S.Boolean,
-          email_address: S.String,
-          first_name: S.optional(S.NullOr(S.String)),
-          last_name: S.optional(S.NullOr(S.String)),
-          provider_user_id: S.optional(S.NullOr(S.String)),
-          enterprise_connection_id: S.optional(S.NullOr(S.String)),
-          public_metadata: S.optional(__S(0, __c0, 0)),
-          verification: S.NullOr(S.Unknown),
-          enterprise_connection: S.optional(S.NullOr(S.Unknown)),
-          last_authenticated_at: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "EnterpriseAccount" });
-    case 17:
-      return S.Array(__S(2704, __c84, 16));
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          display_name: S.String,
-        }),
-      ).annotate({ identifier: "SCIMUserMetadataGroupsItem" });
-    case 19:
-      return S.Array(__S(2706, __c84, 18));
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          directory_name: S.String,
-          provider: S.String,
-          enterprise_connection_id: S.NullOr(S.String),
-          groups: S.optional(__S(2707, __c84, 19)),
-          directory_id: S.String,
-          directory_enabled: S.Boolean,
-          external_id: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "SCIMUserMetadata" });
-    case 21:
-      return S.Array(__S(2708, __c84, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          object: S.String,
-          external_id: S.NullOr(S.String),
-          primary_email_address_id: S.NullOr(S.String),
-          primary_phone_number_id: S.NullOr(S.String),
-          primary_web3_wallet_id: S.NullOr(S.String),
-          username: S.NullOr(S.String),
-          first_name: S.NullOr(S.String),
-          last_name: S.NullOr(S.String),
-          locale: S.optional(S.NullOr(S.String)),
-          timezone: S.optional(S.NullOr(S.String)),
-          profile_image_url: S.optional(S.String),
-          image_url: S.optional(S.String),
-          has_image: S.Boolean,
-          public_metadata: __S(0, __c0, 0),
-          private_metadata: S.optional(S.NullOr(__S(0, __c0, 0))),
-          unsafe_metadata: S.optional(__S(0, __c0, 0)),
-          email_addresses: __S(2691, __c84, 3),
-          phone_numbers: __S(2694, __c84, 6),
-          web3_wallets: __S(2696, __c84, 8),
-          passkeys: __S(2699, __c84, 11),
-          password_enabled: S.Boolean,
-          two_factor_enabled: S.Boolean,
-          totp_enabled: S.Boolean,
-          backup_code_enabled: S.Boolean,
-          mfa_enabled_at: S.NullOr(S.Number),
-          mfa_disabled_at: S.NullOr(S.Number),
-          password_last_updated_at: S.optional(S.NullOr(S.Number)),
-          external_accounts: __S(2701, __c84, 13),
-          saml_accounts: __S(2703, __c84, 15),
-          enterprise_accounts: __S(2705, __c84, 17),
-          organization_memberships: S.optional(__S(2658, __c83, 2)),
-          last_sign_in_at: S.NullOr(S.Number),
-          banned: S.Boolean,
-          locked: S.Boolean,
-          deprovisioned: S.optional(S.Boolean),
-          lockout_expires_in_seconds: S.NullOr(S.Number),
-          verification_attempts_remaining: S.NullOr(S.Number),
-          updated_at: S.Number,
-          created_at: S.Number,
-          delete_self_enabled: S.Boolean,
-          create_organization_enabled: S.Boolean,
-          create_organizations_limit: S.optional(S.NullOr(S.Number)),
-          last_active_at: S.NullOr(S.Number),
-          legal_accepted_at: S.NullOr(S.Number),
-          bypass_client_trust: S.optional(S.Boolean),
-          app_review_account: S.optional(S.Boolean),
-          directories: S.optional(__S(2709, __c84, 21)),
-          directory: S.optional(__S(2708, __c84, 20)),
-          scim: S.optional(S.NullOr(__S(2708, __c84, 20))),
-        }),
-      ).annotate({ identifier: "User" });
-  }
-}
-function __c85(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6314,7 +6871,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "UpdateApplicationRequest" });
   }
 }
-function __c86(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6332,7 +6889,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "UpdateApplicationDomainRequest" });
   }
 }
-function __c87(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6358,7 +6915,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "UpdateInstanceUserRequest" });
   }
 }
-function __c88(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6383,7 +6940,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "UpdateJWTTemplateRequest" });
   }
 }
-function __c89(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6401,7 +6958,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "UpdateNativeSettingsRequest" });
   }
 }
-function __c90(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6409,8 +6966,8 @@ function __c90(j: number): any {
           applicationID: S.String.pipe(T.Label()),
           envOrInsID: S.String.pipe(T.Label()),
           dynamic_oauth_client_registration: S.optional(S.NullOr(S.Boolean)),
-          dynamic_client_allowed_scopes: S.optional(S.NullOr(__S(2592, __c81, 0))),
-          default_scopes: S.optional(S.NullOr(__S(2592, __c81, 0))),
+          dynamic_client_allowed_scopes: S.optional(S.NullOr(__S(2656, __c83, 0))),
+          default_scopes: S.optional(S.NullOr(__S(2656, __c83, 0))),
           oauth_jwt_access_tokens: S.optional(S.NullOr(S.Boolean)),
           oidc_sign_out_enabled: S.optional(S.NullOr(S.Boolean)),
           aud_claim_enabled: S.optional(S.NullOr(S.Boolean)),
@@ -6426,6 +6983,7 @@ function __c90(j: number): any {
           client_id_metadata_documents_block_implicitly_allowed_clients: S.optional(
             S.NullOr(S.Boolean),
           ),
+          federated_sign_in_provider: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -6436,7 +6994,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "UpdateOAuthApplicationSettingsRequest" });
   }
 }
-function __c91(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6445,7 +7003,7 @@ function __c91(j: number): any {
           envOrInsID: S.String.pipe(T.Label()),
           oauthResourceID: S.String.pipe(T.Label()),
           name: S.optional(S.String),
-          scopes: S.optional(__S(2592, __c81, 0)),
+          scopes: S.optional(__S(2656, __c83, 0)),
           mcp_server: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -6457,7 +7015,42 @@ function __c91(j: number): any {
       ).annotate({ identifier: "UpdateOAuthResourceRequest" });
   }
 }
-function __c92(j: number): any {
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          applicationID: S.String.pipe(T.Label()),
+          transferID: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/platform/applications/{applicationID}/transfers/{transferID}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CancelApplicationTransferRequest" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          object: S.String,
+          id: S.String,
+          code: S.String.pipe(T.SensitiveValue({})),
+          application_id: S.String,
+          status: S.String,
+          expires_at: S.String,
+          created_at: S.String,
+          canceled_at: S.NullOr(S.String),
+          completed_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "PlatformApplicationTransferResponse" });
+  }
+}
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6481,7 +7074,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "UpdateUserMetadataRequest" });
   }
 }
-function __c93(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6499,7 +7092,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "UploadApplicationFaviconRequest" });
   }
 }
-function __c94(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6517,42 +7110,7 @@ function __c94(j: number): any {
       ).annotate({ identifier: "UploadApplicationLogoRequest" });
   }
 }
-function __c95(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          applicationID: S.String.pipe(T.Label()),
-          transferID: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/platform/applications/{applicationID}/transfers/{transferID}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CancelApplicationTransferRequest" });
-  }
-}
-function __c96(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          object: S.String,
-          id: S.String,
-          code: S.String.pipe(T.SensitiveValue({})),
-          application_id: S.String,
-          status: S.String,
-          expires_at: S.String,
-          created_at: S.String,
-          canceled_at: S.NullOr(S.String),
-          completed_at: S.NullOr(S.String),
-        }),
-      ).annotate({ identifier: "PlatformApplicationTransferResponse" });
-  }
-}
-function __c97(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6564,7 +7122,7 @@ function __c97(j: number): any {
       ).annotate({ identifier: "CancelDomainIntentRequest" });
   }
 }
-function __c98(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6577,10 +7135,10 @@ function __c98(j: number): any {
         }),
       ).annotate({ identifier: "PlatformDNSTarget" });
     case 1:
-      return S.Array(__S(3136, __c98, 0));
+      return S.Array(__S(3296, __c103, 0));
   }
 }
-function __c99(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6590,7 +7148,7 @@ function __c99(j: number): any {
           status: S.String,
           domain_id: S.optional(S.String),
           domain_name: S.optional(S.String),
-          records: __S(3137, __c98, 1),
+          records: __S(3297, __c103, 1),
         }),
       ).annotate({ identifier: "PlatformDomainIntentResponse" });
   }

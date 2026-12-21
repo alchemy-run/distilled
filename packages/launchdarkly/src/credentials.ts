@@ -1,4 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * LaunchDarkly credentials -- hand-written.
  *
@@ -14,6 +13,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * `https://app.eu.launchdarkly.com`). Dated API versions are selected with
  * the `LD-API-Version` header.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -60,7 +62,9 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
   Credentials,
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ Effect.gen(function* () {
-      const apiKey = process.env.LAUNCHDARKLY_ACCESS_TOKEN ?? process.env.LAUNCHDARKLY_API_KEY;
+      const apiKey =
+        (yield* EffectConfig.get("LAUNCHDARKLY_ACCESS_TOKEN")) ??
+        (yield* EffectConfig.get("LAUNCHDARKLY_API_KEY"));
 
       if (!apiKey) {
         return yield* new ConfigError({
@@ -71,8 +75,8 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
 
       return {
         apiKey: Redacted.make(apiKey),
-        apiBaseUrl: process.env.LAUNCHDARKLY_API_BASE_URL ?? DEFAULT_API_BASE_URL,
-        apiVersion: process.env.LAUNCHDARKLY_API_VERSION ?? DEFAULT_API_VERSION,
+        apiBaseUrl: (yield* EffectConfig.get("LAUNCHDARKLY_API_BASE_URL")) ?? DEFAULT_API_BASE_URL,
+        apiVersion: (yield* EffectConfig.get("LAUNCHDARKLY_API_VERSION")) ?? DEFAULT_API_VERSION,
       };
     }),
     (config) => Effect.succeed(config),

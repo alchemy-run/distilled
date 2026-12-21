@@ -1,7 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import type { Checked } from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * LinkedIn credentials -- hand-written.
  *
@@ -15,7 +11,8 @@ import { originFromConfig } from "@distilled.cloud/core/protocol-http";
  *
  * The OAuth 2.0 token endpoint (`createAccessToken`, on
  * `https://www.linkedin.com`) takes the app's client id and secret in its
- * form instead: a layer for it alone needs no access token.
+ * form instead and needs no layer; with one, it goes to
+ * {@link Config.oauthBaseUrl}.
  *
  * Following the core convention the `Credentials` service holds an *effect*
  * resolving the current config, which the protocol runs per request on
@@ -25,6 +22,11 @@ import { originFromConfig } from "@distilled.cloud/core/protocol-http";
  * ({@link check}): a version that is not `YYYYMM` or a base URL that is not
  * an origin is a `ConfigError` at setup, and no call fails for it.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import type { Checked } from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

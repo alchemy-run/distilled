@@ -191,9 +191,9 @@ export type CredentialProviderArn = string;
 export interface GetApiKeyRequest {
   credentialProviderArn: string;
 }
-export type ApiKey = string | redacted.Redacted<string>;
+export type ApiKey = redacted.Redacted<string>;
 export interface GetApiKeyResponse {
-  apiKey: string | redacted.Redacted<string>;
+  apiKey: redacted.Redacted<string>;
 }
 export type GrantType =
   | "CLIENT_CREDENTIALS"
@@ -208,42 +208,42 @@ export type Resources = string[];
 export type AudienceValue = string;
 export type Audiences = string[];
 export type CustomParameterKey = string;
-export type CustomParameterValue = string | redacted.Redacted<string>;
-export type CustomParameters = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type CustomParameterValue = redacted.Redacted<string>;
+export type CustomParameters = { [key: string]: redacted.Redacted<string> | undefined };
 export interface GetOAuthTokenRequest {
   credentialProviderArn: string;
   grantType: GrantType;
   scopes?: string[] | undefined;
   resources?: string[] | undefined;
   audiences?: string[] | undefined;
-  customParameters?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  customParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   forceAuthentication?: boolean | undefined;
   sessionUri?: string | undefined;
 }
-export type AccessToken = string | redacted.Redacted<string>;
+export type AccessToken = redacted.Redacted<string>;
 export type SessionStatus = "IN_PROGRESS" | "COMPLETED" | "FAILED" | (string & {});
 export interface GetOAuthTokenResponse {
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
   expiresAt?: Date | undefined;
   sessionStatus?: SessionStatus | undefined;
 }
 export type SessionBindingUrl = string;
-export type CustomState = string | redacted.Redacted<string>;
+export type CustomState = redacted.Redacted<string>;
 export interface StartOAuthSessionRequest {
   credentialProviderArn: string;
   scopes?: string[] | undefined;
   sessionBindingUrl: string;
   resources?: string[] | undefined;
   audiences?: string[] | undefined;
-  customParameters?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
-  customState?: string | redacted.Redacted<string> | undefined;
+  customParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  customState?: redacted.Redacted<string> | undefined;
 }
 export type AuthorizationUrl = string;
 export interface StartOAuthSessionResponse {
   authorizationUrl?: string | undefined;
   sessionUri?: string | undefined;
   sessionStatus?: SessionStatus | undefined;
-  accessToken?: string | redacted.Redacted<string> | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
   expiresAt?: Date | undefined;
 }
 export type AccessDeniedReason =

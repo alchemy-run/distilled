@@ -18,6 +18,7 @@
  * An operation tagged `beta` is marked `smithy.api#unstable`, so generate
  * writes it to the model's module under `unstable/`.
  */
+
 import { runOpenApiConvert } from "@distilled.cloud/dev/codegen/openapi-cli";
 
 /** Convex's `beta` tag on an operation. */
@@ -61,6 +62,8 @@ await runOpenApiConvert({
           "GET /deployment_info": "getDeploymentInfo",
           "POST /data/sync": "startDataSync",
           "GET /data/sync/{sync_id}": "getActiveSync",
+          "PATCH /environment_variables": "patchEnvironmentVariables",
+          "POST /imports/{id}/confirm": "confirmImportJob",
         },
       },
     },

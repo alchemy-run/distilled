@@ -342,7 +342,7 @@ export interface NetworkConfiguration {
   networkMode: NetworkMode;
   networkModeConfig?: VpcConfig | undefined;
 }
-export type Description = string | redacted.Redacted<string>;
+export type Description = redacted.Redacted<string>;
 export type DiscoveryUrl = string;
 export type AllowedAudience = string;
 export type AllowedAudienceList = string[];
@@ -567,7 +567,7 @@ export interface CreateAgentRuntimeRequest {
   roleArn: string;
   networkConfiguration?: NetworkConfiguration | undefined;
   clientToken?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   authorizerConfiguration?: AuthorizerConfiguration | undefined;
   requestHeaderConfiguration?: RequestHeaderConfiguration | undefined;
   protocolConfiguration?: ProtocolConfiguration | undefined;
@@ -608,11 +608,11 @@ export interface CreateAgentRuntimeResponse {
   createdAt: Date;
   status: AgentRuntimeStatus;
 }
-export type EndpointName = string | redacted.Redacted<string>;
+export type EndpointName = redacted.Redacted<string>;
 export type AgentEndpointDescription = string;
 export interface CreateAgentRuntimeEndpointRequest {
   agentRuntimeId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   agentRuntimeVersion?: string | undefined;
   description?: string | undefined;
   clientToken?: string | undefined;
@@ -633,12 +633,12 @@ export interface CreateAgentRuntimeEndpointResponse {
   agentRuntimeEndpointArn: string;
   agentRuntimeArn: string;
   agentRuntimeId?: string | undefined;
-  endpointName?: string | redacted.Redacted<string> | undefined;
+  endpointName?: redacted.Redacted<string> | undefined;
   status: AgentRuntimeEndpointStatus;
   createdAt: Date;
 }
 export type CredentialProviderName = string;
-export type DefaultApiKeyType = string | redacted.Redacted<string>;
+export type DefaultApiKeyType = redacted.Redacted<string>;
 export type SecretIdType = string;
 export type SecretJsonKeyType = string;
 export interface SecretReference {
@@ -648,7 +648,7 @@ export interface SecretReference {
 export type SecretSourceType = "MANAGED" | "EXTERNAL" | (string & {});
 export interface CreateApiKeyCredentialProviderRequest {
   name: string;
-  apiKey?: string | redacted.Redacted<string> | undefined;
+  apiKey?: redacted.Redacted<string> | undefined;
   apiKeySecretConfig?: SecretReference | undefined;
   apiKeySecretSource?: SecretSourceType | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -712,7 +712,7 @@ export type ToolsFileSystemConfiguration =
 export type ToolsFileSystemConfigurations = ToolsFileSystemConfiguration[];
 export interface CreateBrowserRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   executionRoleArn?: string | undefined;
   networkConfiguration: BrowserNetworkConfiguration;
   recording?: RecordingConfig | undefined;
@@ -742,7 +742,7 @@ export interface CreateBrowserResponse {
 export type BrowserProfileName = string;
 export interface CreateBrowserProfileRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
 }
@@ -881,7 +881,7 @@ export interface Ec2Configuration {
 export type ComputeConfiguration = { ec2Configuration: Ec2Configuration };
 export interface CreateCapacityProviderInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   permissionsConfiguration: PermissionsConfiguration;
   clientToken?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -910,7 +910,7 @@ export interface CodeInterpreterNetworkConfiguration {
 }
 export interface CreateCodeInterpreterRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   executionRoleArn?: string | undefined;
   networkConfiguration: CodeInterpreterNetworkConfiguration;
   certificates?: Certificate[] | undefined;
@@ -935,7 +935,7 @@ export interface CreateCodeInterpreterResponse {
   status: CodeInterpreterStatus;
 }
 export type ConfigurationBundleName = string;
-export type ConfigurationBundleDescription = string | redacted.Redacted<string>;
+export type ConfigurationBundleDescription = redacted.Redacted<string>;
 export type ComponentIdentifier = string;
 export interface ComponentConfiguration {
   configuration: any;
@@ -950,7 +950,7 @@ export type KmsKeyArn = string;
 export interface CreateConfigurationBundleRequest {
   clientToken?: string | undefined;
   bundleName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   components: { [key: string]: ComponentConfiguration | undefined };
   branchName?: string | undefined;
   commitMessage?: string | undefined;
@@ -1052,8 +1052,8 @@ export interface CreateDatasetVersionResponse {
   createdAt: Date;
 }
 export type CustomEvaluatorName = string;
-export type EvaluatorDescription = string | redacted.Redacted<string>;
-export type EvaluatorInstructions = string | redacted.Redacted<string>;
+export type EvaluatorDescription = redacted.Redacted<string>;
+export type EvaluatorInstructions = redacted.Redacted<string>;
 export interface NumericalScaleDefinition {
   definition: string;
   value: number;
@@ -1066,13 +1066,13 @@ export interface CategoricalScaleDefinition {
 }
 export type CategoricalScaleDefinitions = CategoricalScaleDefinition[];
 export type EvaluationDimensionName = string;
-export type EvaluationDimensionInstruction = string | redacted.Redacted<string>;
+export type EvaluationDimensionInstruction = redacted.Redacted<string>;
 export type DimensionRatingScale =
   | { numerical: NumericalScaleDefinition[]; categorical?: undefined }
   | { numerical?: undefined; categorical: CategoricalScaleDefinition[] };
 export interface EvaluationDimension {
   dimensionName: string;
-  dimensionInstruction: string | redacted.Redacted<string>;
+  dimensionInstruction: redacted.Redacted<string>;
   dimensionRatingScale: DimensionRatingScale;
 }
 export type EvaluationDimensions = EvaluationDimension[];
@@ -1119,7 +1119,7 @@ export type EvaluatorModelConfig =
       responsesEvaluatorModelConfig: OpenResponsesEvaluatorModelConfig;
     };
 export interface LlmAsAJudgeEvaluatorConfig {
-  instructions: string | redacted.Redacted<string>;
+  instructions: redacted.Redacted<string>;
   ratingScale: RatingScale;
   modelConfig: EvaluatorModelConfig;
 }
@@ -1142,7 +1142,7 @@ export type EvaluatorLevel = "TOOL_CALL" | "TRACE" | "SESSION" | (string & {});
 export interface CreateEvaluatorRequest {
   clientToken?: string | undefined;
   evaluatorName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   evaluatorConfig: EvaluatorConfig;
   level: EvaluatorLevel;
   kmsKeyArn?: string | undefined;
@@ -1164,11 +1164,11 @@ export interface CreateEvaluatorResponse {
   status: EvaluatorStatus;
 }
 export type GatewayName = string;
-export type GatewayDescription = string | redacted.Redacted<string>;
+export type GatewayDescription = redacted.Redacted<string>;
 export type GatewayProtocolType = "MCP" | (string & {});
 export type McpVersion = string;
 export type McpSupportedVersions = string[];
-export type McpInstructions = string | redacted.Redacted<string>;
+export type McpInstructions = redacted.Redacted<string>;
 export type SearchType = "SEMANTIC" | (string & {});
 export interface SessionConfiguration {
   sessionTimeoutInSeconds?: number | undefined;
@@ -1176,13 +1176,15 @@ export interface SessionConfiguration {
 export interface StreamingConfiguration {
   enableResponseStreaming?: boolean | undefined;
 }
+export type ListingFailureMode = "FAIL_FAST" | "SKIP_FAILED" | (string & {});
 export interface MCPGatewayConfiguration {
   supportedVersions?: string[] | undefined;
-  instructions?: string | redacted.Redacted<string> | undefined;
+  instructions?: redacted.Redacted<string> | undefined;
   searchType?: SearchType | undefined;
   sessionConfiguration?: SessionConfiguration | undefined;
   streamingConfiguration?: StreamingConfiguration | undefined;
   disableMcpListToolsPagination?: boolean | undefined;
+  listingFailureMode?: ListingFailureMode | undefined;
 }
 export type GatewayProtocolConfiguration = { mcp: MCPGatewayConfiguration };
 export type AuthorizerType =
@@ -1236,7 +1238,7 @@ export interface DomainOverride {
 }
 export interface CreateGatewayRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   roleArn: string;
   protocolType?: GatewayProtocolType | undefined;
@@ -1284,7 +1286,7 @@ export interface CreateGatewayResponse {
   status: GatewayStatus;
   statusReasons?: string[] | undefined;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   roleArn?: string | undefined;
   protocolType?: GatewayProtocolType | undefined;
   protocolConfiguration?: GatewayProtocolConfiguration | undefined;
@@ -1377,7 +1379,7 @@ export interface WeightedOverride {
 export type ConfigurationBundleAction =
   | { staticOverride: StaticOverride; weightedOverride?: undefined }
   | { staticOverride?: undefined; weightedOverride: WeightedOverride };
-export type TargetName = string | redacted.Redacted<string>;
+export type TargetName = redacted.Redacted<string>;
 export type ConcreteModelId = string;
 export type ErrorStatusCodePattern = string;
 export type ErrorStatusCodePatterns = string[];
@@ -1396,7 +1398,7 @@ export interface CircuitBreakerConfiguration {
   mode?: CircuitBreakerMode | undefined;
 }
 export interface FallbackTarget {
-  targetName: string | redacted.Redacted<string>;
+  targetName: redacted.Redacted<string>;
   model?: string | undefined;
   triggerOn?: FallbackTriggers | undefined;
   firstByteTimeoutMilliseconds?: number | undefined;
@@ -1409,12 +1411,12 @@ export interface Fallback {
   targetFallback: FallbackTarget[];
 }
 export interface StaticRoute {
-  targetName: string | redacted.Redacted<string>;
+  targetName: redacted.Redacted<string>;
   model?: string | undefined;
   fallback?: Fallback | undefined;
 }
 export interface TargetTrafficSplitEntry {
-  targetName: string | redacted.Redacted<string>;
+  targetName: redacted.Redacted<string>;
   model?: string | undefined;
   fallback?: Fallback | undefined;
   name: string;
@@ -1458,17 +1460,17 @@ export interface CreateGatewayRuleResponse {
   status: GatewayRuleStatus;
   system?: SystemManagedBlock | undefined;
 }
-export type TargetDescription = string | redacted.Redacted<string>;
+export type TargetDescription = redacted.Redacted<string>;
 export type S3BucketUri = string;
 export type AwsAccountId = string;
 export interface S3Configuration {
   uri?: string | undefined;
   bucketOwnerAccountId?: string | undefined;
 }
-export type InlinePayload = string | redacted.Redacted<string>;
+export type InlinePayload = redacted.Redacted<string>;
 export type ApiSchemaConfiguration =
   | { s3: S3Configuration; inlinePayload?: undefined }
-  | { s3?: undefined; inlinePayload: string | redacted.Redacted<string> };
+  | { s3?: undefined; inlinePayload: redacted.Redacted<string> };
 export type SchemaType =
   | "string"
   | "number"
@@ -1502,7 +1504,7 @@ export interface McpLambdaTargetConfiguration {
 }
 export type McpToolSchemaConfiguration =
   | { s3: S3Configuration; inlinePayload?: undefined }
-  | { s3?: undefined; inlinePayload: string | redacted.Redacted<string> };
+  | { s3?: undefined; inlinePayload: redacted.Redacted<string> };
 export type ListingMode = "DEFAULT" | "DYNAMIC" | (string & {});
 export type TargetResourcePriority = number;
 export interface McpServerTargetConfiguration {
@@ -1637,10 +1639,8 @@ export interface StickinessConfiguration {
   compositeIdentifier?: string[] | undefined;
 }
 export type StaticQueryParameterName = string;
-export type StaticQueryParameterValue = string | redacted.Redacted<string>;
-export type StaticQueryParameters = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type StaticQueryParameterValue = redacted.Redacted<string>;
+export type StaticQueryParameters = { [key: string]: redacted.Redacted<string> | undefined };
 export type StaticQueryParameterConflictResolution =
   | "CLIENT_OVERRIDE"
   | "STATIC_OVERRIDE"
@@ -1650,9 +1650,7 @@ export interface PassthroughTargetConfiguration {
   protocolType: PassthroughProtocolType;
   schema?: HttpApiSchemaConfiguration | undefined;
   stickinessConfiguration?: StickinessConfiguration | undefined;
-  staticQueryParameters?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  staticQueryParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   staticQueryParameterConflictResolution?: StaticQueryParameterConflictResolution | undefined;
 }
 export interface HttpConnectorSource {
@@ -1726,22 +1724,22 @@ export type OAuthCredentialProviderArn = string;
 export type OAuthScope = string;
 export type OAuthScopes = string[];
 export type OAuthCustomParametersKey = string;
-export type OAuthCustomParametersValue = string | redacted.Redacted<string>;
-export type OAuthCustomParameters = {
-  [key: string]: string | redacted.Redacted<string> | undefined;
-};
+export type OAuthCustomParametersValue = redacted.Redacted<string>;
+export type OAuthCustomParameters = { [key: string]: redacted.Redacted<string> | undefined };
 export type OAuthGrantType =
   | "CLIENT_CREDENTIALS"
   | "AUTHORIZATION_CODE"
   | "TOKEN_EXCHANGE"
   | (string & {});
 export type OAuthDefaultReturnUrl = string;
+export type OAuthEnableScopeDiscovery = boolean;
 export interface OAuthCredentialProvider {
   providerArn: string;
   scopes: string[];
-  customParameters?: { [key: string]: string | redacted.Redacted<string> | undefined } | undefined;
+  customParameters?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
   grantType?: OAuthGrantType | undefined;
   defaultReturnUrl?: string | undefined;
+  enableScopeDiscovery?: boolean | undefined;
 }
 export type ApiKeyCredentialProviderArn = string;
 export type ApiKeyCredentialParameterName = string;
@@ -1806,8 +1804,8 @@ export interface MetadataConfiguration {
 }
 export interface CreateGatewayTargetRequest {
   gatewayIdentifier: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations?: CredentialProviderConfiguration[] | undefined;
@@ -1851,8 +1849,8 @@ export interface CreateGatewayTargetResponse {
   updatedAt: Date;
   status: TargetStatus;
   statusReasons?: string[] | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations: CredentialProviderConfiguration[];
   lastSynchronizedAt?: Date | undefined;
@@ -1890,12 +1888,12 @@ export interface HarnessBedrockModelConfig {
   additionalParams?: any | undefined;
 }
 export type ApiKeyArn = string;
-export type HarnessOpenAiApiBase = string | redacted.Redacted<string>;
+export type HarnessOpenAiApiBase = redacted.Redacted<string>;
 export type HarnessOpenAiApiFormat = "chat_completions" | "responses" | (string & {});
 export interface HarnessOpenAiModelConfig {
   modelId: string;
   apiKeyArn: string;
-  apiBase?: string | redacted.Redacted<string> | undefined;
+  apiBase?: redacted.Redacted<string> | undefined;
   maxTokens?: number | undefined;
   temperature?: number | undefined;
   topP?: number | undefined;
@@ -1912,11 +1910,11 @@ export interface HarnessGeminiModelConfig {
   topK?: number | undefined;
   additionalParams?: any | undefined;
 }
-export type HarnessLiteLlmApiBase = string | redacted.Redacted<string>;
+export type HarnessLiteLlmApiBase = redacted.Redacted<string>;
 export interface HarnessLiteLlmModelConfig {
   modelId: string;
   apiKeyArn?: string | undefined;
-  apiBase?: string | redacted.Redacted<string> | undefined;
+  apiBase?: redacted.Redacted<string> | undefined;
   maxTokens?: number | undefined;
   temperature?: number | undefined;
   topP?: number | undefined;
@@ -1947,8 +1945,8 @@ export type HarnessModelConfiguration =
       geminiModelConfig?: undefined;
       liteLlmModelConfig: HarnessLiteLlmModelConfig;
     };
-export type SensitiveText = string | redacted.Redacted<string>;
-export type HarnessSystemContentBlock = { text: string | redacted.Redacted<string> };
+export type SensitiveText = redacted.Redacted<string>;
+export type HarnessSystemContentBlock = { text: redacted.Redacted<string> };
 export type HarnessSystemPrompt = HarnessSystemContentBlock[];
 export type HarnessToolType =
   | "remote_mcp"
@@ -1958,7 +1956,7 @@ export type HarnessToolType =
   | "agentcore_code_interpreter"
   | (string & {});
 export type HarnessToolName = string;
-export type HarnessRemoteMcpUrl = string | redacted.Redacted<string>;
+export type HarnessRemoteMcpUrl = redacted.Redacted<string>;
 export type HttpHeaderKey = string;
 export type HttpHeaderValue = string;
 export type HttpHeadersMap = { [key: string]: string | undefined };
@@ -1966,7 +1964,7 @@ export type HarnessRemoteMcpOutboundAuth =
   | { awsIam: IamCredentialProvider; none?: undefined }
   | { awsIam?: undefined; none: Record<string, never> };
 export interface HarnessRemoteMcpConfig {
-  url: string | redacted.Redacted<string>;
+  url: redacted.Redacted<string>;
   headers?: { [key: string]: string | undefined } | undefined;
   outboundAuth?: HarnessRemoteMcpOutboundAuth | undefined;
 }
@@ -1982,9 +1980,9 @@ export interface HarnessAgentCoreGatewayConfig {
   gatewayArn: string;
   outboundAuth?: HarnessGatewayOutboundAuth | undefined;
 }
-export type HarnessInlineFunctionDescription = string | redacted.Redacted<string>;
+export type HarnessInlineFunctionDescription = redacted.Redacted<string>;
 export interface HarnessInlineFunctionConfig {
-  description: string | redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   inputSchema: any;
 }
 export type HarnessCodeInterpreterArn = string;
@@ -2302,8 +2300,8 @@ export type NamespacesList = string[];
 export type MetadataKey = string;
 export type MetadataValueType = "STRING" | "STRINGLIST" | "NUMBER" | (string & {});
 export type ExtractionType = "LLM_INFERRED" | "STRICTLY_CONSISTENT" | (string & {});
-export type LlmExtractionInstruction = string | redacted.Redacted<string>;
-export type Definition = string | redacted.Redacted<string>;
+export type LlmExtractionInstruction = redacted.Redacted<string>;
+export type Definition = redacted.Redacted<string>;
 export type AllowedStringValue = string;
 export type AllowedStringValuesList = string[];
 export interface StringValidation {
@@ -2336,8 +2334,8 @@ export type Validation =
       numberValidation: NumberValidation;
     };
 export interface LlmExtractionConfig {
-  llmExtractionInstruction?: string | redacted.Redacted<string> | undefined;
-  definition: string | redacted.Redacted<string>;
+  llmExtractionInstruction?: redacted.Redacted<string> | undefined;
+  definition: redacted.Redacted<string>;
   validation?: Validation | undefined;
 }
 export type ExtractionConfig = { llmExtractionConfig: LlmExtractionConfig };
@@ -2358,7 +2356,7 @@ export type RecordExpirySpecification =
   | { recordExpiryDurationDays?: undefined; action: RecordExpiryAction };
 export interface SemanticMemoryStrategyInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   namespaces?: string[] | undefined;
   namespaceTemplates?: string[] | undefined;
   memoryRecordSchema?: MemoryRecordSchema | undefined;
@@ -2366,7 +2364,7 @@ export interface SemanticMemoryStrategyInput {
 }
 export interface SummaryMemoryStrategyInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   namespaces?: string[] | undefined;
   namespaceTemplates?: string[] | undefined;
   memoryRecordSchema?: MemoryRecordSchema | undefined;
@@ -2374,19 +2372,19 @@ export interface SummaryMemoryStrategyInput {
 }
 export interface UserPreferenceMemoryStrategyInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   namespaces?: string[] | undefined;
   namespaceTemplates?: string[] | undefined;
   memoryRecordSchema?: MemoryRecordSchema | undefined;
   recordExpirySpecification?: RecordExpirySpecification | undefined;
 }
-export type Prompt = string | redacted.Redacted<string>;
+export type Prompt = redacted.Redacted<string>;
 export interface SemanticOverrideExtractionConfigurationInput {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface SemanticOverrideConsolidationConfigurationInput {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface SemanticOverrideConfigurationInput {
@@ -2394,18 +2392,18 @@ export interface SemanticOverrideConfigurationInput {
   consolidation?: SemanticOverrideConsolidationConfigurationInput | undefined;
 }
 export interface SummaryOverrideConsolidationConfigurationInput {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface SummaryOverrideConfigurationInput {
   consolidation?: SummaryOverrideConsolidationConfigurationInput | undefined;
 }
 export interface UserPreferenceOverrideExtractionConfigurationInput {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface UserPreferenceOverrideConsolidationConfigurationInput {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface UserPreferenceOverrideConfigurationInput {
@@ -2413,15 +2411,15 @@ export interface UserPreferenceOverrideConfigurationInput {
   consolidation?: UserPreferenceOverrideConsolidationConfigurationInput | undefined;
 }
 export interface EpisodicOverrideExtractionConfigurationInput {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface EpisodicOverrideConsolidationConfigurationInput {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface EpisodicOverrideReflectionConfigurationInput {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
   namespaces?: string[] | undefined;
   namespaceTemplates?: string[] | undefined;
@@ -2505,7 +2503,7 @@ export type CustomConfigurationInput =
     };
 export interface CustomMemoryStrategyInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   namespaces?: string[] | undefined;
   namespaceTemplates?: string[] | undefined;
   configuration?: CustomConfigurationInput | undefined;
@@ -2519,7 +2517,7 @@ export interface EpisodicReflectionConfigurationInput {
 }
 export interface EpisodicMemoryStrategyInput {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   namespaces?: string[] | undefined;
   namespaceTemplates?: string[] | undefined;
   reflectionConfiguration?: EpisodicReflectionConfigurationInput | undefined;
@@ -2600,7 +2598,7 @@ export interface StreamDeliveryResources {
 export interface CreateMemoryInput {
   clientToken?: string | undefined;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   encryptionKeyArn?: string | undefined;
   memoryExecutionRoleArn?: string | undefined;
   eventExpiryDuration: number;
@@ -2627,15 +2625,15 @@ export type OverrideType =
   | "EPISODIC_OVERRIDE"
   | (string & {});
 export interface SemanticExtractionOverride {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface UserPreferenceExtractionOverride {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface EpisodicExtractionOverride {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export type CustomExtractionConfiguration =
@@ -2658,19 +2656,19 @@ export type ExtractionConfiguration = {
   customExtractionConfiguration: CustomExtractionConfiguration;
 };
 export interface SemanticConsolidationOverride {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface SummaryConsolidationOverride {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface UserPreferenceConsolidationOverride {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export interface EpisodicConsolidationOverride {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
 }
 export type CustomConsolidationConfiguration =
@@ -2702,7 +2700,7 @@ export type ConsolidationConfiguration = {
   customConsolidationConfiguration: CustomConsolidationConfiguration;
 };
 export interface EpisodicReflectionOverride {
-  appendToPrompt: string | redacted.Redacted<string>;
+  appendToPrompt: redacted.Redacted<string>;
   modelId: string;
   namespaces?: string[] | undefined;
   namespaceTemplates?: string[] | undefined;
@@ -2778,7 +2776,7 @@ export type MemoryStrategyStatus = "CREATING" | "ACTIVE" | "DELETING" | "FAILED"
 export interface MemoryStrategy {
   strategyId: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   configuration?: StrategyConfiguration | undefined;
   type: MemoryStrategyType;
   namespaces: string[];
@@ -2794,7 +2792,7 @@ export interface Memory {
   arn: string;
   id: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   encryptionKeyArn?: string | undefined;
   memoryExecutionRoleArn?: string | undefined;
   eventExpiryDuration: number;
@@ -2857,7 +2855,7 @@ export type Oauth2Discovery =
   | { discoveryUrl: string; authorizationServerMetadata?: undefined }
   | { discoveryUrl?: undefined; authorizationServerMetadata: Oauth2AuthorizationServerMetadata };
 export type DefaultClientIdType = string;
-export type DefaultClientSecretType = string | redacted.Redacted<string>;
+export type DefaultClientSecretType = redacted.Redacted<string>;
 export type OnBehalfOfTokenExchangeGrantTypeType =
   | "TOKEN_EXCHANGE"
   | "JWT_AUTHORIZATION_GRANT"
@@ -2878,6 +2876,10 @@ export interface OnBehalfOfTokenExchangeConfigType {
   tokenExchangeGrantTypeConfig?: TokenExchangeGrantTypeConfigType | undefined;
   onBehalfOfAuthenticationConfig?: OnBehalfOfAuthenticationConfig | undefined;
 }
+export type RefreshBeforeExpirySeconds = number;
+export interface TokenRefreshConfigType {
+  refreshBeforeExpirySeconds: number;
+}
 export type ClientAuthenticationMethodType =
   | "CLIENT_SECRET_BASIC"
   | "CLIENT_SECRET_POST"
@@ -2890,25 +2892,22 @@ export interface KmsKeySourceType {
 export type PrivateKeySource = { kmsKeySource: KmsKeySourceType };
 export type SigningAlgorithm = "RS256" | "PS256" | "ES256" | (string & {});
 export type AdditionalClaimName = string;
-export type AdditionalClaimValue = string | redacted.Redacted<string>;
-export type AdditionalClaims = { [key: string]: string | redacted.Redacted<string> | undefined };
+export type AdditionalClaimValue = redacted.Redacted<string>;
+export type AdditionalClaims = { [key: string]: redacted.Redacted<string> | undefined };
 export interface PrivateKeyJwtConfig {
   privateKeySource?: PrivateKeySource | undefined;
   signingAlgorithm?: SigningAlgorithm | undefined;
-  additionalHeaderClaims?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
-  additionalPayloadClaims?:
-    | { [key: string]: string | redacted.Redacted<string> | undefined }
-    | undefined;
+  additionalHeaderClaims?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
+  additionalPayloadClaims?: { [key: string]: redacted.Redacted<string> | undefined } | undefined;
 }
 export interface CustomOauth2ProviderConfigInput {
   oauthDiscovery: Oauth2Discovery;
   clientId?: string | undefined;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientSecretConfig?: SecretReference | undefined;
   clientSecretSource?: SecretSourceType | undefined;
   onBehalfOfTokenExchangeConfig?: OnBehalfOfTokenExchangeConfigType | undefined;
+  tokenRefreshConfig?: TokenRefreshConfigType | undefined;
   clientAuthenticationMethod?: ClientAuthenticationMethodType | undefined;
   privateKeyJwtConfig?: PrivateKeyJwtConfig | undefined;
   privateEndpoint?: PrivateEndpoint | undefined;
@@ -2918,51 +2917,51 @@ export interface CustomOauth2ProviderConfigInput {
 export type ClientIdType = string;
 export interface GoogleOauth2ProviderConfigInput {
   clientId: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientSecretConfig?: SecretReference | undefined;
   clientSecretSource?: SecretSourceType | undefined;
 }
 export interface GithubOauth2ProviderConfigInput {
   clientId: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientSecretConfig?: SecretReference | undefined;
   clientSecretSource?: SecretSourceType | undefined;
 }
 export interface SlackOauth2ProviderConfigInput {
   clientId: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientSecretConfig?: SecretReference | undefined;
   clientSecretSource?: SecretSourceType | undefined;
 }
 export interface SalesforceOauth2ProviderConfigInput {
   clientId: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientSecretConfig?: SecretReference | undefined;
   clientSecretSource?: SecretSourceType | undefined;
 }
 export type TenantIdType = string;
 export interface MicrosoftOauth2ProviderConfigInput {
   clientId: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientSecretConfig?: SecretReference | undefined;
   clientSecretSource?: SecretSourceType | undefined;
   tenantId?: string | undefined;
 }
 export interface AtlassianOauth2ProviderConfigInput {
   clientId: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientSecretConfig?: SecretReference | undefined;
   clientSecretSource?: SecretSourceType | undefined;
 }
 export interface LinkedinOauth2ProviderConfigInput {
   clientId: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientSecretConfig?: SecretReference | undefined;
   clientSecretSource?: SecretSourceType | undefined;
 }
 export interface IncludedOauth2ProviderConfigInput {
   clientId: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientSecretConfig?: SecretReference | undefined;
   clientSecretSource?: SecretSourceType | undefined;
   issuer?: string | undefined;
@@ -3080,6 +3079,7 @@ export interface CustomOauth2ProviderConfigOutput {
   oauthDiscovery: Oauth2Discovery;
   clientId?: string | undefined;
   onBehalfOfTokenExchangeConfig?: OnBehalfOfTokenExchangeConfigType | undefined;
+  tokenRefreshConfig?: TokenRefreshConfigType | undefined;
   clientAuthenticationMethod?: ClientAuthenticationMethodType | undefined;
   privateEndpoint?: PrivateEndpoint | undefined;
   privateEndpointOverrides?: PrivateEndpointOverride[] | undefined;
@@ -3238,7 +3238,7 @@ export interface CreateOauth2CredentialProviderResponse {
   status?: Status | undefined;
 }
 export type EvaluationConfigName = string;
-export type EvaluationConfigDescription = string | redacted.Redacted<string>;
+export type EvaluationConfigDescription = redacted.Redacted<string>;
 export type SamplingPercentage = number;
 export interface SamplingConfig {
   samplingPercentage: number;
@@ -3309,7 +3309,7 @@ export interface OutputConfig {
 export interface CreateOnlineEvaluationConfigRequest {
   clientToken?: string | undefined;
   onlineEvaluationConfigName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   rule: Rule;
   dataSourceConfig: DataSourceConfig;
   evaluators?: EvaluatorReference[] | undefined;
@@ -3453,58 +3453,58 @@ export type PaymentCredentialProviderVendorType =
   | "AmazonPay"
   | (string & {});
 export type CoinbaseCdpApiKeyIdType = string;
-export type DefaultCoinbaseCdpApiKeySecretType = string | redacted.Redacted<string>;
-export type DefaultCoinbaseCdpWalletSecretType = string | redacted.Redacted<string>;
+export type DefaultCoinbaseCdpApiKeySecretType = redacted.Redacted<string>;
+export type DefaultCoinbaseCdpWalletSecretType = redacted.Redacted<string>;
 export interface CoinbaseCdpConfigurationInput {
   apiKeyId: string;
-  apiKeySecret?: string | redacted.Redacted<string> | undefined;
+  apiKeySecret?: redacted.Redacted<string> | undefined;
   apiKeySecretSource?: SecretSourceType | undefined;
   apiKeySecretConfig?: SecretReference | undefined;
-  walletSecret?: string | redacted.Redacted<string> | undefined;
+  walletSecret?: redacted.Redacted<string> | undefined;
   walletSecretSource?: SecretSourceType | undefined;
   walletSecretConfig?: SecretReference | undefined;
 }
 export type StripePrivyAppIdType = string;
-export type DefaultStripePrivyAppSecretType = string | redacted.Redacted<string>;
-export type DefaultStripePrivyAuthorizationPrivateKeyType = string | redacted.Redacted<string>;
+export type DefaultStripePrivyAppSecretType = redacted.Redacted<string>;
+export type DefaultStripePrivyAuthorizationPrivateKeyType = redacted.Redacted<string>;
 export type StripePrivyAuthorizationIdType = string;
 export interface StripePrivyConfigurationInput {
   appId: string;
-  appSecret?: string | redacted.Redacted<string> | undefined;
+  appSecret?: redacted.Redacted<string> | undefined;
   appSecretSource?: SecretSourceType | undefined;
   appSecretConfig?: SecretReference | undefined;
-  authorizationPrivateKey?: string | redacted.Redacted<string> | undefined;
+  authorizationPrivateKey?: redacted.Redacted<string> | undefined;
   authorizationPrivateKeySource?: SecretSourceType | undefined;
   authorizationPrivateKeyConfig?: SecretReference | undefined;
   authorizationId: string;
 }
-export type DefaultStripeRestrictedKeyType = string | redacted.Redacted<string>;
+export type DefaultStripeRestrictedKeyType = redacted.Redacted<string>;
 export type StripePublishableKeyType = string;
 export interface StripeConfigurationInput {
-  restrictedKey?: string | redacted.Redacted<string> | undefined;
+  restrictedKey?: redacted.Redacted<string> | undefined;
   restrictedKeySource?: SecretSourceType | undefined;
   restrictedKeyConfig?: SecretReference | undefined;
   publishableKey?: string | undefined;
 }
 export type PayPalClientIdType = string;
-export type DefaultPayPalClientSecretType = string | redacted.Redacted<string>;
+export type DefaultPayPalClientSecretType = redacted.Redacted<string>;
 export type PayPalEnvironmentType = "LIVE" | "SANDBOX" | (string & {});
 export interface PayPalConfigurationInput {
   clientId: string;
-  clientSecret?: string | redacted.Redacted<string> | undefined;
+  clientSecret?: redacted.Redacted<string> | undefined;
   clientSecretSource?: SecretSourceType | undefined;
   clientSecretConfig?: SecretReference | undefined;
   environment: PayPalEnvironmentType;
 }
 export type AmazonPayMerchantIdType = string;
 export type AmazonPayStoreIdType = string;
-export type DefaultAmazonPayAuthorizationTokenType = string | redacted.Redacted<string>;
+export type DefaultAmazonPayAuthorizationTokenType = redacted.Redacted<string>;
 export type AmazonPayEnvironmentType = "LIVE" | "SANDBOX" | (string & {});
 export type AmazonPayRegionType = "NA" | "EU" | (string & {});
 export interface AmazonPayConfigurationInput {
   merchantId: string;
   storeId: string;
-  authorizationToken?: string | redacted.Redacted<string> | undefined;
+  authorizationToken?: redacted.Redacted<string> | undefined;
   authorizationTokenSource?: SecretSourceType | undefined;
   authorizationTokenConfig?: SecretReference | undefined;
   environment: AmazonPayEnvironmentType;
@@ -3695,7 +3695,7 @@ export type EnforcementMode = "ACTIVE" | "LOG_ONLY" | (string & {});
 export interface CreatePolicyRequest {
   name: string;
   definition: PolicyDefinition;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   validationMode?: PolicyValidationMode | undefined;
   enforcementMode?: EnforcementMode | undefined;
   policyEngineId: string;
@@ -3722,7 +3722,7 @@ export interface CreatePolicyResponse {
   status: PolicyStatus;
   enforcementMode?: EnforcementMode | undefined;
   definition: PolicyDefinition;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusReasons: string[];
 }
 export type PolicyEngineName = string;
@@ -3744,7 +3744,7 @@ export type CreatePolicyInformationProviderConfigurations = {
 };
 export interface CreatePolicyEngineRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   clientToken?: string | undefined;
   encryptionKeyArn?: string | undefined;
   tags?: { [key: string]: string | undefined } | undefined;
@@ -3819,7 +3819,7 @@ export interface CreatePolicyEngineResponse {
   policyEngineArn: string;
   status: PolicyEngineStatus;
   encryptionKeyArn?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusReasons: string[];
   policyInformationProviderConfiguration?:
     | { [key: string]: PolicyInformationProviderConfiguration | undefined }
@@ -3832,7 +3832,7 @@ export interface ApprovalConfiguration {
 }
 export interface CreateRegistryRequest {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   authorizerType?: RegistryAuthorizerType | undefined;
   authorizerConfiguration?: AuthorizerConfiguration | undefined;
   clientToken?: string | undefined;
@@ -3933,7 +3933,7 @@ export interface SynchronizationConfiguration {
 export interface CreateRegistryRecordRequest {
   registryId: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   descriptorType: DescriptorType;
   descriptors?: Descriptors | undefined;
   recordVersion?: string | undefined;
@@ -3982,13 +3982,13 @@ export interface DeleteAgentRuntimeResponse {
 }
 export interface DeleteAgentRuntimeEndpointRequest {
   agentRuntimeId: string;
-  endpointName: string | redacted.Redacted<string>;
+  endpointName: redacted.Redacted<string>;
   clientToken?: string | undefined;
 }
 export interface DeleteAgentRuntimeEndpointResponse {
   status: AgentRuntimeEndpointStatus;
   agentRuntimeId?: string | undefined;
-  endpointName?: string | redacted.Redacted<string> | undefined;
+  endpointName?: redacted.Redacted<string> | undefined;
 }
 export interface DeleteApiKeyCredentialProviderRequest {
   name: string;
@@ -4190,7 +4190,7 @@ export interface DeletePolicyResponse {
   status: PolicyStatus;
   enforcementMode?: EnforcementMode | undefined;
   definition: PolicyDefinition;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusReasons: string[];
 }
 export interface DeletePolicyEngineRequest {
@@ -4204,7 +4204,7 @@ export interface DeletePolicyEngineResponse {
   policyEngineArn: string;
   status: PolicyEngineStatus;
   encryptionKeyArn?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusReasons: string[];
   policyInformationProviderConfiguration?:
     | { [key: string]: PolicyInformationProviderConfiguration | undefined }
@@ -4254,7 +4254,7 @@ export interface AgentInsightStoreEncryptionConfiguration {
   mode: AgentInsightStoreEncryptionMode;
   kmsKeyArn?: string | undefined;
 }
-export type AgentInsightStoreFailureReason = string | redacted.Redacted<string>;
+export type AgentInsightStoreFailureReason = redacted.Redacted<string>;
 export interface GetAgentInsightStoreResponse {
   agentInsightStoreArn: string;
   agentInsightStoreId: string;
@@ -4263,7 +4263,7 @@ export interface GetAgentInsightStoreResponse {
   encryptionConfiguration: AgentInsightStoreEncryptionConfiguration;
   createdAt: Date;
   updatedAt: Date;
-  failureReason?: string | redacted.Redacted<string> | undefined;
+  failureReason?: redacted.Redacted<string> | undefined;
 }
 export interface GetAgentRuntimeRequest {
   agentRuntimeId: string;
@@ -4290,7 +4290,7 @@ export interface GetAgentRuntimeResponse {
   lifecycleConfiguration: LifecycleConfiguration;
   hooksConfiguration?: RuntimeHooksConfiguration | undefined;
   failureReason?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
   workloadIdentityTemplateArn?: string | undefined;
   agentRuntimeArtifact?: AgentRuntimeArtifact | undefined;
@@ -4311,7 +4311,7 @@ export interface GetAgentRuntimeResponse {
 }
 export interface GetAgentRuntimeEndpointRequest {
   agentRuntimeId: string;
-  endpointName: string | redacted.Redacted<string>;
+  endpointName: redacted.Redacted<string>;
 }
 export type AgentRuntimeEndpointId = string;
 export interface GetAgentRuntimeEndpointResponse {
@@ -4324,7 +4324,7 @@ export interface GetAgentRuntimeEndpointResponse {
   createdAt: Date;
   lastUpdatedAt: Date;
   failureReason?: string | undefined;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   id: string;
   quarantineStatus?: AgentRuntimeQuarantineStatus | undefined;
 }
@@ -4350,7 +4350,7 @@ export interface GetBrowserResponse {
   browserId: string;
   browserArn: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   executionRoleArn?: string | undefined;
   networkConfiguration: BrowserNetworkConfiguration;
   recording?: RecordingConfig | undefined;
@@ -4371,7 +4371,7 @@ export interface GetBrowserProfileResponse {
   profileId: string;
   profileArn: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status: BrowserProfileStatus;
   createdAt: Date;
   lastUpdatedAt: Date;
@@ -4393,7 +4393,7 @@ export interface GetCapacityProviderOutput {
   capacityProviderArn: string;
   name: string;
   status: CapacityProviderStatus;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusCode?: CapacityProviderStatusCode | undefined;
   statusReason?: string | undefined;
   permissionsConfiguration: PermissionsConfiguration;
@@ -4408,7 +4408,7 @@ export interface GetCodeInterpreterResponse {
   codeInterpreterId: string;
   codeInterpreterArn: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   executionRoleArn?: string | undefined;
   networkConfiguration: CodeInterpreterNetworkConfiguration;
   status: CodeInterpreterStatus;
@@ -4433,7 +4433,7 @@ export interface GetConfigurationBundleResponse {
   bundleArn: string;
   bundleId: string;
   bundleName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   versionId: string;
   components: { [key: string]: ComponentConfiguration | undefined };
   lineageMetadata?: VersionLineageMetadata | undefined;
@@ -4449,7 +4449,7 @@ export interface GetConfigurationBundleVersionResponse {
   bundleArn: string;
   bundleId: string;
   bundleName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   versionId: string;
   components: { [key: string]: ComponentConfiguration | undefined };
   lineageMetadata?: VersionLineageMetadata | undefined;
@@ -4484,7 +4484,7 @@ export interface ExampleCountByField {
   input: number;
   actorProfile: number;
 }
-export type DownloadUrl = string | redacted.Redacted<string>;
+export type DownloadUrl = redacted.Redacted<string>;
 export interface GetDatasetResponse {
   datasetArn: string;
   datasetId: string;
@@ -4498,7 +4498,7 @@ export interface GetDatasetResponse {
   kmsKeyArn?: string | undefined;
   exampleCount: number;
   exampleCountByField?: ExampleCountByField | undefined;
-  downloadUrl?: string | redacted.Redacted<string> | undefined;
+  downloadUrl?: redacted.Redacted<string> | undefined;
   downloadUrlExpiresAt?: Date | undefined;
   createdAt: Date;
   updatedAt: Date;
@@ -4522,7 +4522,7 @@ export interface GetEvaluatorResponse {
   evaluatorArn: string;
   evaluatorId: string;
   evaluatorName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   evaluatorConfig: EvaluatorConfig;
   evaluatorType?: EvaluatorType | undefined;
   provider?: Provider | undefined;
@@ -4545,7 +4545,7 @@ export interface GetGatewayResponse {
   status: GatewayStatus;
   statusReasons?: string[] | undefined;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   roleArn?: string | undefined;
   protocolType?: GatewayProtocolType | undefined;
   protocolConfiguration?: GatewayProtocolConfiguration | undefined;
@@ -4603,8 +4603,8 @@ export interface GetGatewayTargetResponse {
   updatedAt: Date;
   status: TargetStatus;
   statusReasons?: string[] | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations: CredentialProviderConfiguration[];
   lastSynchronizedAt?: Date | undefined;
@@ -4661,7 +4661,7 @@ export interface GetOnlineEvaluationConfigResponse {
   onlineEvaluationConfigArn: string;
   onlineEvaluationConfigId: string;
   onlineEvaluationConfigName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   rule: Rule;
   dataSourceConfig: DataSourceConfig;
   evaluators?: EvaluatorReference[] | undefined;
@@ -4736,7 +4736,7 @@ export interface GetPolicyResponse {
   status: PolicyStatus;
   enforcementMode?: EnforcementMode | undefined;
   definition: PolicyDefinition;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusReasons: string[];
 }
 export interface GetPolicyEngineRequest {
@@ -4750,7 +4750,7 @@ export interface GetPolicyEngineResponse {
   policyEngineArn: string;
   status: PolicyEngineStatus;
   encryptionKeyArn?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusReasons: string[];
   policyInformationProviderConfiguration?:
     | { [key: string]: PolicyInformationProviderConfiguration | undefined }
@@ -4828,7 +4828,7 @@ export interface GetRegistryRequest {
 export type RegistryId = string;
 export interface GetRegistryResponse {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   registryId: string;
   registryArn: string;
   authorizerType?: RegistryAuthorizerType | undefined;
@@ -4849,7 +4849,7 @@ export interface GetRegistryRecordResponse {
   recordArn: string;
   recordId: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   descriptorType: DescriptorType;
   descriptors: Descriptors;
   recordVersion?: string | undefined;
@@ -4917,7 +4917,7 @@ export interface ListAgentRuntimeEndpointsRequest {
   nextToken?: string | undefined;
 }
 export interface AgentRuntimeEndpoint {
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   liveVersion?: string | undefined;
   targetVersion?: string | undefined;
   agentRuntimeEndpointArn: string;
@@ -4942,7 +4942,7 @@ export interface AgentRuntime {
   agentRuntimeId: string;
   agentRuntimeVersion: string;
   agentRuntimeName: string;
-  description: string | redacted.Redacted<string>;
+  description: redacted.Redacted<string>;
   lastUpdatedAt: Date;
   status: AgentRuntimeStatus;
 }
@@ -4999,7 +4999,7 @@ export interface BrowserProfileSummary {
   profileId: string;
   profileArn: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status: BrowserProfileStatus;
   createdAt: Date;
   lastUpdatedAt: Date;
@@ -5022,7 +5022,7 @@ export interface BrowserSummary {
   browserId: string;
   browserArn: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status: BrowserStatus;
   createdAt: Date;
   lastUpdatedAt?: Date | undefined;
@@ -5057,7 +5057,7 @@ export interface CodeInterpreterSummary {
   codeInterpreterId: string;
   codeInterpreterArn: string;
   name?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status: CodeInterpreterStatus;
   createdAt: Date;
   lastUpdatedAt?: Date | undefined;
@@ -5075,7 +5075,7 @@ export interface ConfigurationBundleSummary {
   bundleArn: string;
   bundleId: string;
   bundleName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt?: Date | undefined;
 }
 export type ConfigurationBundleSummaryList = ConfigurationBundleSummary[];
@@ -5212,7 +5212,7 @@ export interface EvaluatorSummary {
   evaluatorArn: string;
   evaluatorId: string;
   evaluatorName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   evaluatorType: EvaluatorType;
   provider?: Provider | undefined;
   level?: EvaluatorLevel | undefined;
@@ -5272,7 +5272,7 @@ export interface GatewaySummary {
   gatewayId: string;
   name: string;
   status: GatewayStatus;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   updatedAt: Date;
   authorizerType: AuthorizerType;
@@ -5305,9 +5305,9 @@ export type TargetType =
   | (string & {});
 export interface TargetSummary {
   targetId: string;
-  name: string | redacted.Redacted<string>;
+  name: redacted.Redacted<string>;
   status: TargetStatus;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   createdAt: Date;
   updatedAt: Date;
   resourcePriority?: number | undefined;
@@ -5410,7 +5410,7 @@ export interface OnlineEvaluationConfigSummary {
   onlineEvaluationConfigArn: string;
   onlineEvaluationConfigId: string;
   onlineEvaluationConfigName: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   status: OnlineEvaluationConfigStatus;
   executionStatus: OnlineEvaluationExecutionStatus;
   createdAt: Date;
@@ -5495,7 +5495,7 @@ export interface Policy {
   status: PolicyStatus;
   enforcementMode?: EnforcementMode | undefined;
   definition: PolicyDefinition;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusReasons: string[];
 }
 export type Policies = Policy[];
@@ -5515,7 +5515,7 @@ export interface PolicyEngine {
   policyEngineArn: string;
   status: PolicyEngineStatus;
   encryptionKeyArn?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusReasons: string[];
   policyInformationProviderConfiguration?:
     | { [key: string]: PolicyInformationProviderConfiguration | undefined }
@@ -5648,7 +5648,7 @@ export interface ListRegistriesRequest {
 }
 export interface RegistrySummary {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   registryId: string;
   registryArn: string;
   authorizerType?: RegistryAuthorizerType | undefined;
@@ -5675,7 +5675,7 @@ export interface RegistryRecordSummary {
   recordArn: string;
   recordId: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   descriptorType: DescriptorType;
   recordVersion: string;
   status: RegistryRecordStatus;
@@ -5792,8 +5792,8 @@ export interface GatewayTarget {
   updatedAt: Date;
   status: TargetStatus;
   statusReasons?: string[] | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations: CredentialProviderConfiguration[];
   lastSynchronizedAt?: Date | undefined;
@@ -5831,14 +5831,14 @@ export interface UpdateAgentInsightStoreResponse {
   status: AgentInsightStoreStatus;
   enablementStatus: AgentInsightStoreEnablementStatus;
   updatedAt: Date;
-  failureReason?: string | redacted.Redacted<string> | undefined;
+  failureReason?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateAgentRuntimeRequest {
   agentRuntimeId: string;
   agentRuntimeArtifact: AgentRuntimeArtifact;
   roleArn: string;
   networkConfiguration?: NetworkConfiguration | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   authorizerConfiguration?: AuthorizerConfiguration | undefined;
   requestHeaderConfiguration?: RequestHeaderConfiguration | undefined;
   protocolConfiguration?: ProtocolConfiguration | undefined;
@@ -5867,7 +5867,7 @@ export interface UpdateAgentRuntimeResponse {
 }
 export interface UpdateAgentRuntimeEndpointRequest {
   agentRuntimeId: string;
-  endpointName: string | redacted.Redacted<string>;
+  endpointName: redacted.Redacted<string>;
   agentRuntimeVersion?: string | undefined;
   description?: string | undefined;
   clientToken?: string | undefined;
@@ -5883,7 +5883,7 @@ export interface UpdateAgentRuntimeEndpointResponse {
 }
 export interface UpdateApiKeyCredentialProviderRequest {
   name: string;
-  apiKey?: string | redacted.Redacted<string> | undefined;
+  apiKey?: redacted.Redacted<string> | undefined;
   apiKeySecretConfig?: SecretReference | undefined;
   apiKeySecretSource?: SecretSourceType | undefined;
 }
@@ -5897,7 +5897,7 @@ export interface UpdateApiKeyCredentialProviderResponse {
   lastUpdatedTime: Date;
 }
 export interface UpdatedDescription {
-  optionalValue?: string | redacted.Redacted<string> | undefined;
+  optionalValue?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateCapacityProviderInput {
   capacityProviderId: string;
@@ -5916,7 +5916,7 @@ export interface UpdateConfigurationBundleRequest {
   clientToken?: string | undefined;
   bundleId: string;
   bundleName?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   components?: { [key: string]: ComponentConfiguration | undefined } | undefined;
   parentVersionIds: string[];
   branchName?: string | undefined;
@@ -5975,7 +5975,7 @@ export interface UpdateDatasetExamplesResponse {
 export interface UpdateEvaluatorRequest {
   clientToken?: string | undefined;
   evaluatorId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   evaluatorConfig?: EvaluatorConfig | undefined;
   level?: EvaluatorLevel | undefined;
   kmsKeyArn?: string | undefined;
@@ -5989,7 +5989,7 @@ export interface UpdateEvaluatorResponse {
 export interface UpdateGatewayRequest {
   gatewayIdentifier: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   roleArn: string;
   protocolType?: GatewayProtocolType | undefined;
   protocolConfiguration?: GatewayProtocolConfiguration | undefined;
@@ -6013,7 +6013,7 @@ export interface UpdateGatewayResponse {
   status: GatewayStatus;
   statusReasons?: string[] | undefined;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   roleArn?: string | undefined;
   protocolType?: GatewayProtocolType | undefined;
   protocolConfiguration?: GatewayProtocolConfiguration | undefined;
@@ -6069,8 +6069,8 @@ export interface UpdateGatewayRuleResponse {
 export interface UpdateGatewayTargetRequest {
   gatewayIdentifier: string;
   targetId: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations?: CredentialProviderConfiguration[] | undefined;
   metadataConfiguration?: MetadataConfiguration | undefined;
@@ -6084,8 +6084,8 @@ export interface UpdateGatewayTargetResponse {
   updatedAt: Date;
   status: TargetStatus;
   statusReasons?: string[] | undefined;
-  name: string | redacted.Redacted<string>;
-  description?: string | redacted.Redacted<string> | undefined;
+  name: redacted.Redacted<string>;
+  description?: redacted.Redacted<string> | undefined;
   targetConfiguration: TargetConfiguration;
   credentialProviderConfigurations: CredentialProviderConfiguration[];
   lastSynchronizedAt?: Date | undefined;
@@ -6214,7 +6214,7 @@ export interface ModifyStrategyConfiguration {
 }
 export interface ModifyMemoryStrategyInput {
   memoryStrategyId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   namespaces?: string[] | undefined;
   namespaceTemplates?: string[] | undefined;
   configuration?: ModifyStrategyConfiguration | undefined;
@@ -6234,7 +6234,7 @@ export interface ModifyMemoryStrategies {
 export interface UpdateMemoryInput {
   clientToken?: string | undefined;
   memoryId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   eventExpiryDuration?: number | undefined;
   memoryExecutionRoleArn?: string | undefined;
   memoryStrategies?: ModifyMemoryStrategies | undefined;
@@ -6266,7 +6266,7 @@ export interface UpdateOauth2CredentialProviderResponse {
 export interface UpdateOnlineEvaluationConfigRequest {
   clientToken?: string | undefined;
   onlineEvaluationConfigId: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   rule?: Rule | undefined;
   dataSourceConfig?: DataSourceConfig | undefined;
   evaluators?: EvaluatorReference[] | undefined;
@@ -6353,7 +6353,7 @@ export interface UpdatePolicyResponse {
   status: PolicyStatus;
   enforcementMode?: EnforcementMode | undefined;
   definition: PolicyDefinition;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusReasons: string[];
 }
 export interface UpdatedPolicyInformationProviderUrl {
@@ -6384,7 +6384,7 @@ export interface UpdatePolicyEngineResponse {
   policyEngineArn: string;
   status: PolicyEngineStatus;
   encryptionKeyArn?: string | undefined;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   statusReasons: string[];
   policyInformationProviderConfiguration?:
     | { [key: string]: PolicyInformationProviderConfiguration | undefined }
@@ -6402,7 +6402,7 @@ export interface UpdateRegistryRequest {
 }
 export interface UpdateRegistryResponse {
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   registryId: string;
   registryArn: string;
   authorizerType?: RegistryAuthorizerType | undefined;
@@ -6477,7 +6477,7 @@ export interface UpdateRegistryRecordResponse {
   recordArn: string;
   recordId: string;
   name: string;
-  description?: string | redacted.Redacted<string> | undefined;
+  description?: redacted.Redacted<string> | undefined;
   descriptorType: DescriptorType;
   descriptors: Descriptors;
   recordVersion?: string | undefined;
@@ -16084,7 +16084,7 @@ function __c114(j: number): any {
           credentialProviderVendor: S.String,
           credentialProviderArn: S.String,
           callbackUrl: S.optional(S.String),
-          oauth2ProviderConfigOutput: __S(5514, __c172, 10),
+          oauth2ProviderConfigOutput: __S(5515, __c172, 11),
           createdTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           lastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           status: S.optional(S.String),
@@ -17188,6 +17188,7 @@ function __c147(j: number): any {
           sessionConfiguration: S.optional(__S(4704, __c147, 0)),
           streamingConfiguration: S.optional(__S(4705, __c147, 1)),
           disableMcpListToolsPagination: S.optional(S.Boolean),
+          listingFailureMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "MCPGatewayConfiguration" });
     case 3:
@@ -17520,6 +17521,7 @@ function __c153(j: number): any {
           customParameters: S.optional(__S(4864, __c152, 0)),
           grantType: S.optional(S.String),
           defaultReturnUrl: S.optional(S.String),
+          enableScopeDiscovery: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "OAuthCredentialProvider" });
     case 1:
@@ -18601,7 +18603,7 @@ function __c170(j: number): any {
           name: S.String,
           credentialProviderArn: S.String,
           callbackUrl: S.optional(S.String),
-          oauth2ProviderConfigOutput: S.optional(__S(5514, __c172, 10)),
+          oauth2ProviderConfigOutput: S.optional(__S(5515, __c172, 11)),
           status: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateOauth2CredentialProviderResponse" });
@@ -18618,8 +18620,9 @@ function __c171(j: number): any {
           clientSecretConfig: S.optional(__S(4064, __c127, 0)),
           clientSecretSource: S.optional(S.String),
           onBehalfOfTokenExchangeConfig: S.optional(__S(5508, __c172, 4)),
+          tokenRefreshConfig: S.optional(__S(5509, __c172, 5)),
           clientAuthenticationMethod: S.optional(S.String),
-          privateKeyJwtConfig: S.optional(__S(5511, __c172, 7)),
+          privateKeyJwtConfig: S.optional(__S(5512, __c172, 8)),
           privateEndpoint: S.optional(__S(3426, __c107, 2)),
           privateEndpointOverrides: S.optional(__S(3457, __c108, 1)),
           certificateConfigurations: S.optional(__S(3429, __c107, 5)),
@@ -18707,48 +18710,53 @@ function __c172(j: number): any {
         }),
       ).annotate({ identifier: "OnBehalfOfTokenExchangeConfigType" });
     case 5:
+      return S.suspend(() => S.Struct({ refreshBeforeExpirySeconds: S.Number })).annotate({
+        identifier: "TokenRefreshConfigType",
+      });
+    case 6:
       return S.suspend(() => S.Struct({ kmsKeyArn: S.String })).annotate({
         identifier: "KmsKeySourceType",
       });
-    case 6:
-      return S.Union([/*@__PURE__*/ S.Struct({ kmsKeySource: __S(5509, __c172, 5) })]);
     case 7:
+      return S.Union([/*@__PURE__*/ S.Struct({ kmsKeySource: __S(5510, __c172, 6) })]);
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          privateKeySource: S.optional(__S(5510, __c172, 6)),
+          privateKeySource: S.optional(__S(5511, __c172, 7)),
           signingAlgorithm: S.optional(S.String),
           additionalHeaderClaims: S.optional(__S(4864, __c152, 0)),
           additionalPayloadClaims: S.optional(__S(4864, __c152, 0)),
         }),
       ).annotate({ identifier: "PrivateKeyJwtConfig" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           oauthDiscovery: __S(5505, __c172, 1),
           clientId: S.optional(S.String),
           onBehalfOfTokenExchangeConfig: S.optional(__S(5508, __c172, 4)),
+          tokenRefreshConfig: S.optional(__S(5509, __c172, 5)),
           clientAuthenticationMethod: S.optional(S.String),
           privateEndpoint: S.optional(__S(3426, __c107, 2)),
           privateEndpointOverrides: S.optional(__S(3457, __c108, 1)),
           certificateConfigurations: S.optional(__S(3429, __c107, 5)),
-          privateKeyJwtConfig: S.optional(__S(5511, __c172, 7)),
+          privateKeyJwtConfig: S.optional(__S(5512, __c172, 8)),
         }),
       ).annotate({ identifier: "CustomOauth2ProviderConfigOutput" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({ oauthDiscovery: __S(5505, __c172, 1), clientId: S.optional(S.String) }),
       ).annotate({ identifier: "GoogleOauth2ProviderConfigOutput" });
-    case 10:
+    case 11:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ customOauth2ProviderConfig: __S(5512, __c172, 8) }),
-        /*@__PURE__*/ S.Struct({ googleOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ githubOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ slackOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ salesforceOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ microsoftOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ atlassianOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ linkedinOauth2ProviderConfig: __S(5513, __c172, 9) }),
-        /*@__PURE__*/ S.Struct({ includedOauth2ProviderConfig: __S(5513, __c172, 9) }),
+        /*@__PURE__*/ S.Struct({ customOauth2ProviderConfig: __S(5513, __c172, 9) }),
+        /*@__PURE__*/ S.Struct({ googleOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ githubOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ slackOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ salesforceOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ microsoftOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ atlassianOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ linkedinOauth2ProviderConfig: __S(5514, __c172, 10) }),
+        /*@__PURE__*/ S.Struct({ includedOauth2ProviderConfig: __S(5514, __c172, 10) }),
       ]);
   }
 }
@@ -20886,7 +20894,7 @@ function __c249(j: number): any {
           credentialProviderArn: S.String,
           credentialProviderVendor: S.String,
           callbackUrl: S.optional(S.String),
-          oauth2ProviderConfigOutput: __S(5514, __c172, 10),
+          oauth2ProviderConfigOutput: __S(5515, __c172, 11),
           createdTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           lastUpdatedTime: S.Date.pipe(T.TimestampFormat("epoch-seconds")),
           status: S.optional(S.String),

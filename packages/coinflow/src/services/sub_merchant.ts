@@ -34,7 +34,12 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -44,7 +49,12 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -54,7 +64,12 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -64,100 +79,52 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-export type Industry =
-  | "cryptocurrency"
-  | "educationTraining"
-  | "foodBeverage"
-  | "gameOfSkillChance"
-  | "healthcareWellness"
-  | "nonProfit"
-  | "professionalServices"
-  | "remittance"
-  | "retailEcommerce"
-  | "Sports / Recreation"
-  | "supplements"
-  | "sweepstakes"
-  | "technologyDigitalServices"
-  | "tradingCardPlatform"
-  | "travelHospitality"
-  | "other";
-/** 1 to 5 live website URLs. Replaces any previously sent list. */
-export type CreateSubmerchantRequestWebsiteUrlsList = Array<string>;
-/** Up to 5 staging or development URLs. Replaces any previously sent list. */
-export type CreateSubmerchantRequestDevelopmentUrlsList = Array<string>;
+export type Blockchain =
+  | "solana"
+  | "eth"
+  | "polygon"
+  | "base"
+  | "user"
+  | "arbitrum"
+  | "stellar"
+  | "monad"
+  | "tempo";
+/** A settlement wallet your platform provides for the sub-merchant. Accepted only when Coinflow has enabled ISV-provided settlement wallets for your account, on the chains enabled for it. It can be set once and can't be changed through the API afterwards. */
+export interface IsvSettlementWallet {
+  blockchain: Blockchain | (string & {});
+  /** On Solana, a wallet address or a USDC token account. */
+  address: string;
+  /** Must be `true`: you confirm that you control this wallet. */
+  attested: boolean;
+}
 export interface CreateSubmerchantRequest {
-  /** Doing-business-as name, or the legal name if there is none. */
-  dba?: string | undefined;
-  industry?: Industry | (string & {}) | undefined;
-  businessEmail?: string | undefined;
-  /** Leave out when `billingEmailSameAsBusinessEmail` is true. */
-  billingEmail?: string | undefined;
-  /** Copies `businessEmail` into the billing email. Requires `businessEmail`. */
-  billingEmailSameAsBusinessEmail?: boolean | undefined;
-  /** At least 4 digits. */
-  businessPhoneNumber?: string | undefined;
-  /** For example `+1`. */
-  businessPhoneCountryCode?: string | undefined;
-  /** 1 to 5 live website URLs. Replaces any previously sent list. */
-  websiteUrls?: CreateSubmerchantRequestWebsiteUrlsList | undefined;
-  /** Up to 5 staging or development URLs. Replaces any previously sent list. */
-  developmentUrls?: CreateSubmerchantRequestDevelopmentUrlsList | undefined;
-  privacyPolicyUrl?: string | undefined;
-  termsOfServiceUrl?: string | undefined;
-  returnPolicyUrl?: string | undefined;
-  /** Comma-separated pay-in method keys, for example `card,applePay,ach`. */
-  payinMethods?: string | undefined;
-  /** Comma-separated payout method keys, for example `standard,card`. */
-  payoutMethods?: string | undefined;
-  /** Comma-separated regions the sub-merchant's customers are in, for example `US,EU,UK`. */
-  endUserJurisdictions?: string | undefined;
   /** Your identifier for the sub-merchant: 3 to 50 letters, numbers and hyphens, unique across Coinflow. Stored in lowercase: send the `merchantId` returned in the response as `x-coinflow-submerchant-id` on later calls. */
   merchantId: string;
   /** The sub-merchant account owner's email. Must not already be in use. */
   email: string;
+  settlementWallet?: IsvSettlementWallet | undefined;
 }
-export interface SubmerchantFieldWarning {
-  /** The request field the warning is about. */
-  field: string;
-  message: string;
+export interface IsvSettlementWalletResponse {
+  blockchain: Blockchain;
+  address: string;
 }
-/** Values that were accepted but not shown to the sub-merchant, for example a field that isn't part of its onboarding application or a pay-in method that isn't supported. Left out when there are none. */
-export type CreateSubmerchantResponseWarningsList = Array<SubmerchantFieldWarning>;
 export interface CreateSubmerchantResponse {
-  products?: string | undefined;
-  endUserJurisdictions?: string | undefined;
-  payoutMethods?: string | undefined;
-  payinMethods?: string | undefined;
-  returnPolicyUrl?: string | undefined;
-  termsOfServiceUrl?: string | undefined;
-  privacyPolicyUrl?: string | undefined;
-  developmentWebsiteDetails?: string | undefined;
-  developmentUrl5?: string | undefined;
-  developmentUrl4?: string | undefined;
-  developmentUrl3?: string | undefined;
-  developmentUrl2?: string | undefined;
-  developmentUrl?: string | undefined;
-  websiteUrl5?: string | undefined;
-  websiteUrl4?: string | undefined;
-  websiteUrl3?: string | undefined;
-  websiteUrl2?: string | undefined;
-  websiteUrl?: string | undefined;
-  businessPhoneCountryCode?: string | undefined;
-  businessPhoneNumber?: string | undefined;
-  billingEmail?: string | undefined;
-  businessEmail?: string | undefined;
-  industry?: Industry | undefined;
-  dba?: string | undefined;
-  /** Values that were accepted but not shown to the sub-merchant, for example a field that isn't part of its onboarding application or a pay-in method that isn't supported. Left out when there are none. */
-  warnings?: CreateSubmerchantResponseWarningsList | undefined;
+  settlementWallet?: IsvSettlementWalletResponse | undefined;
+  /** Whether the sub-merchant is on the global onboarding application. Only those sub-merchants have an onboarding profile. */
+  globalOnboarding: boolean;
   email: string;
   merchantId: string;
 }
 export interface GetOnboardingTokenRequest {}
 export interface SubMerchantGetOnboardingTokenResponse200 {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export interface GetSubmerchantRequest {
   submerchantId: string;
@@ -501,6 +468,10 @@ export interface ExternalMerchantResponseCustomPayInFeesItems {
 }
 export type ExternalMerchantResponseCustomPayInFeesList =
   Array<ExternalMerchantResponseCustomPayInFeesItems>;
+export interface ExternalMerchantResponseCustomPayInFeesBundling {
+  lineItemLabel: string;
+  isBundled: boolean;
+}
 /** Which monthly-minimum model bills the merchant, selectable in merchant settings. `Off` assesses no minimum; `Legacy` and `Tiered` read their numbers from the merchant's MonthlyMinimum MerchantFeeSchedule row. */
 export type MerchantScope =
   | "admin"
@@ -571,16 +542,6 @@ export interface ExternalMerchantResponseUbosItems {
   ownershipPct?: number | undefined;
 }
 export type ExternalMerchantResponseUbosList = Array<ExternalMerchantResponseUbosItems>;
-export type Blockchain =
-  | "solana"
-  | "eth"
-  | "polygon"
-  | "base"
-  | "user"
-  | "arbitrum"
-  | "stellar"
-  | "monad"
-  | "tempo";
 export type ProgramWhitelistStatus = "approved" | "pending" | "rejected";
 export interface ProgramWhitelistRequest {
   programId: string;
@@ -606,6 +567,7 @@ export interface MerchantGoLiveChecklist {
   corporateStructureSubmitted?: boolean | undefined;
   applicationSubmitted?: boolean | undefined;
   applicationSubmittedAt?: string | undefined;
+  applicationReopenedAt?: string | undefined;
   lockIndustry?: boolean | undefined;
 }
 export type WebhookEventType =
@@ -649,6 +611,7 @@ export type WebhookEventType =
   | "Sub-merchant RFI Sent"
   | "Sub-merchant RFI Submitted"
   | "Sub-merchant Bank Account Rejected"
+  | "Sub-merchant Requirements Changed"
   | "Withdraw Pending"
   | "Withdraw Success"
   | "Withdraw Failure"
@@ -694,7 +657,14 @@ export type WebhookEventType =
   | "Unknown Wire Payment Reconciled"
   | "Unknown Wire Payment Returned"
   | "Config Method Status Changed"
-  | "Config Fee Changed";
+  | "Config Fee Changed"
+  | "Invoice Issued"
+  | "Invoice Reopened"
+  | "Invoice Reissued"
+  | "Invoice Paid"
+  | "Invoice Payment Failed"
+  | "Invoice Voided"
+  | "Invoice Written Off";
 export type ExternalMerchantResponseWebhookSettingsSubscriptionsList = Array<WebhookEventType>;
 export type WebhookVersion = "Legacy" | "Version 1" | "Version 2" | "Version 3";
 export type ExternalMerchantResponseWebhookSettingsDisabledWebhookUrlsList = Array<string>;
@@ -715,6 +685,14 @@ export interface RefundFeeSettings {
 }
 export type CardType = "VISA" | "MSTR" | "AMEX" | "DISC";
 export type ExternalMerchantResponseCardSettingsAllowedCardNetworksList = Array<CardType>;
+/** Limits for charges that chain to a network transaction ID from another acquirer. Unset fields fall back to the enclosing block. Counts are per token across every external network transaction ID; expiration is per network transaction ID. */
+export interface ExternalNetworkTransactionIdSettings {
+  enabled?: boolean | undefined;
+  period?: number | undefined;
+  maxCount?: number | undefined;
+  expiration?: number | undefined;
+  maxAmount?: Cents | undefined;
+}
 export interface CardOnFileSettings {
   enabled: boolean;
   period: number;
@@ -724,6 +702,7 @@ export interface CardOnFileSettings {
   maxZeroAuthAmount?: Cents | undefined;
   maxAmountLookback?: number | undefined;
   amountLimitThreshold?: Cents | undefined;
+  externalNetworkTransactionId?: ExternalNetworkTransactionIdSettings | undefined;
 }
 export interface ExternalMerchantResponseCardSettingsL2L3 {
   enabled: boolean;
@@ -751,6 +730,7 @@ export interface ExternalMerchantResponseCardSettings {
   rebateFixed?: Cents | undefined;
   rebateBps?: number | undefined;
   refundFeeSettings?: RefundFeeSettings | undefined;
+  blockPrepaid?: boolean | undefined;
   debitOnly?: boolean | undefined;
   allowServerToServerTokenization?: boolean | undefined;
   allowedCardNetworks?: ExternalMerchantResponseCardSettingsAllowedCardNetworksList | undefined;
@@ -769,6 +749,7 @@ export interface ExternalMerchantResponseCardSettings {
   threeDsChallengePreference: ThreeDsChallengePreference;
   avsCheck: boolean;
   verificationSettings?: ExternalMerchantResponseCardSettingsVerificationSettings | undefined;
+  individualNameMatchThreshold?: number | undefined;
   nameMatchThreshold?: number | undefined;
   saveCardDefault?: boolean | undefined;
   supportsApplePay?: boolean | undefined;
@@ -1296,7 +1277,7 @@ export interface ExternalMerchantResponseVendorSettings {
   koard?: ExternalMerchantResponseVendorSettingsKoard | undefined;
 }
 export interface MerchantBankSettlementOptions {
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
   minRemainingBalance: Cents;
   useWire?: boolean | undefined;
 }
@@ -1355,6 +1336,7 @@ export interface ExternalMerchantResponse {
   withdrawFees: ExternalMerchantResponseWithdrawFees;
   customWithdrawFees?: CustomWithdrawFeesConfig | undefined;
   customPayInFees?: ExternalMerchantResponseCustomPayInFeesList | undefined;
+  customPayInFeesBundling?: ExternalMerchantResponseCustomPayInFeesBundling | undefined;
   apiKeys: ExternalMerchantResponseApiKeysList;
   kycType: KycType;
   settlementToken: StableCoin;
@@ -1403,7 +1385,6 @@ export interface ExternalMerchantResponse {
   isIsv?: boolean | undefined;
   globalOnboarding?: boolean | undefined;
   creditSeed: string;
-  enforceJwt: boolean;
   enforceCheckoutJwt?: boolean | undefined;
   externalVerificationLinks?: boolean | undefined;
   whitelistedAncestorUrls?: ExternalMerchantResponseWhitelistedAncestorUrlsList | undefined;
@@ -1425,6 +1406,192 @@ export interface ExternalMerchantResponse {
   customerDefaultExposureLimit?: Cents | undefined;
   createdAt?: string | undefined;
 }
+export interface GetSubmerchantOnboardingRequest {
+  /** The sub-merchant whose onboarding to return. */
+  submerchantId: string;
+}
+export type OnboardingStatus =
+  | "not_started"
+  | "in_progress"
+  | "submitted"
+  | "action_required"
+  | "approved"
+  | "declined";
+export type OnboardingRequirementsStatus = "pending" | "determined";
+export type OnboardingStepKey =
+  | "profile"
+  | "corporate_structure"
+  | "verification"
+  | "questions"
+  | "terms"
+  | "application"
+  | "wallet"
+  | "bank_account";
+export type OnboardingStepState = "blocked" | "action_required" | "in_review" | "complete";
+/** Applicable steps that must be complete before this one can be. */
+export type OnboardingStepDependsOnList = Array<OnboardingStepKey>;
+/** The subset of `dependsOn` that is not complete yet. */
+export type OnboardingStepBlockedByList = Array<OnboardingStepKey>;
+export type OnboardingCompletionMethod = "embed" | "api";
+export type OnboardingStepCompletionMethodsList = Array<OnboardingCompletionMethod>;
+export interface OnboardingStep {
+  key: OnboardingStepKey;
+  status: OnboardingStepState;
+  /** Applicable steps that must be complete before this one can be. */
+  dependsOn: OnboardingStepDependsOnList;
+  /** The subset of `dependsOn` that is not complete yet. */
+  blockedBy: OnboardingStepBlockedByList;
+  completionMethods: OnboardingStepCompletionMethodsList;
+}
+/** Only the steps that apply to this merchant, in order. */
+export type OnboardingSummaryStepsList = Array<OnboardingStep>;
+export type OnboardingQuestionsMode = "static" | "dynamic";
+export interface OnboardingQuestionsSummary {
+  mode: OnboardingQuestionsMode;
+  /** Set once a dynamic merchant's questions have been issued. */
+  initialOnboardingAssignmentId?: string | undefined;
+}
+export interface OnboardingSummary {
+  merchantId: string;
+  status: OnboardingStatus;
+  requirementsStatus: OnboardingRequirementsStatus;
+  /** Increments whenever the merchant's onboarding requirements are recalculated. */
+  requirementsRevision: number;
+  /** RFIs waiting on the merchant to answer. */
+  openRfiCount: number;
+  /** Only the steps that apply to this merchant, in order. */
+  steps: OnboardingSummaryStepsList;
+  questions: OnboardingQuestionsSummary;
+  /** ISO time, while staff have reopened the submitted application for edits. */
+  applicationReopenedAt?: string | undefined;
+}
+export interface GetSubmerchantProfileRequest {
+  submerchantId: string;
+}
+export type MerchantProfileFieldType =
+  | "text"
+  | "longText"
+  | "email"
+  | "phone"
+  | "phoneCountryCode"
+  | "url"
+  | "urlList"
+  | "singleSelect"
+  | "multiSelect"
+  | "country"
+  | "geoDistribution"
+  | "money"
+  | "boolean"
+  | "date";
+export type MerchantProfileSection =
+  | "basicBusinessInfo"
+  | "businessInfo"
+  | "productSelections"
+  | "paymentHistory";
+export interface MerchantProfileFieldOption {
+  value: string;
+  label: string;
+  retired?: boolean | undefined;
+}
+/** The options the sub-merchant can pick, after every policy's restrictions. */
+export type SubmerchantProfileFieldOptionsList = Array<MerchantProfileFieldOption>;
+export type MerchantProfileFieldValueCase4List = Array<string>;
+export type MoneyAmountResponseCurrency = "usd";
+export interface MoneyAmountResponse {
+  currency: MoneyAmountResponseCurrency;
+  amount: number;
+}
+export interface EndUserGeoDistributionEntryResponse {
+  region: string;
+  percentage: number;
+}
+export type MerchantProfileFieldValue6 = Array<EndUserGeoDistributionEntryResponse>;
+export type CurrentRunway =
+  | "< 6 months"
+  | "6 - 12 months"
+  | "13 - 18 months"
+  | ">18 months/profitable";
+export type HistoricalChargebackRate = "<0.25%" | " 0.25% - 0.5%" | "0.51% - 0.9%" | ">0.9%";
+export interface HistoricalPaymentBehaviorResponse {
+  acceptedPaymentsBefore: boolean;
+  currentRunway?: CurrentRunway | undefined;
+  historicalChargebackRate?: HistoricalChargebackRate | undefined;
+  averageDollarValueChargeback?: MoneyAmountResponse | undefined;
+  paymentProcessingAgreementTerminated?: boolean | undefined;
+  terminationDate?: string | undefined;
+}
+export type MerchantProfileFieldValue =
+  | string
+  | number
+  | boolean
+  | MerchantProfileFieldValueCase4List
+  | MoneyAmountResponse
+  | MerchantProfileFieldValue6
+  | HistoricalPaymentBehaviorResponse;
+export type MerchantProfileFieldConditionOperatorIncludes = "includes";
+export interface MerchantProfileFieldIncludesCondition {
+  field: string;
+  operator: MerchantProfileFieldConditionOperatorIncludes;
+  value: string;
+}
+export type MerchantProfileFieldConditionOperatorEquals = "equals";
+export interface MerchantProfileFieldEqualsCondition {
+  field: string;
+  operator: MerchantProfileFieldConditionOperatorEquals;
+  value: boolean;
+}
+export type MerchantProfileFieldConditionOperatorIncludesAny = "includes_any";
+export type MerchantProfileFieldIncludesAnyConditionValueList = Array<string>;
+export interface MerchantProfileFieldIncludesAnyCondition {
+  field: string;
+  operator: MerchantProfileFieldConditionOperatorIncludesAny;
+  value: MerchantProfileFieldIncludesAnyConditionValueList;
+}
+export type MerchantProfileFieldCondition =
+  | MerchantProfileFieldIncludesCondition
+  | MerchantProfileFieldEqualsCondition
+  | MerchantProfileFieldIncludesAnyCondition;
+export type OnboardingFieldPolicySetter = "admin" | "isv";
+export type OnboardingFieldPolicyLevel = "restricted" | "locked" | "concealed";
+/** Only with `restricted`: the options this party allows. */
+export type SubmerchantProfileFieldPolicyAllowedOptionsList = Array<string>;
+export interface SubmerchantProfileFieldPolicy {
+  setBy: OnboardingFieldPolicySetter;
+  level: OnboardingFieldPolicyLevel;
+  /** Only with `restricted`: the options this party allows. */
+  allowedOptions?: SubmerchantProfileFieldPolicyAllowedOptionsList | undefined;
+}
+/** The policies on this field, at most one set by Coinflow (`admin`) and one by you (`isv`). */
+export type SubmerchantProfileFieldPoliciesList = Array<SubmerchantProfileFieldPolicy>;
+export interface SubmerchantProfileField {
+  /** Stable public identifier. Never changes meaning, type or value shape. */
+  slug: string;
+  label: string;
+  description?: string | undefined;
+  type: MerchantProfileFieldType;
+  section: MerchantProfileSection;
+  /** The options the sub-merchant can pick, after every policy's restrictions. */
+  options?: SubmerchantProfileFieldOptionsList | undefined;
+  maxItems?: number | undefined;
+  value?: MerchantProfileFieldValue | undefined;
+  /** Whether an answer is required right now, given the saved answers. */
+  required: boolean;
+  requiredWhen?: MerchantProfileFieldCondition | undefined;
+  /** Whether the field is shown right now, given the saved answers. */
+  visible: boolean;
+  visibleWhen?: MerchantProfileFieldCondition | undefined;
+  /** Whether a policy, on this field or one it depends on, stops it from being changed. */
+  locked: boolean;
+  /** The policies on this field, at most one set by Coinflow (`admin`) and one by you (`isv`). */
+  policies: SubmerchantProfileFieldPoliciesList;
+}
+export type SubmerchantProfileResponseFieldsList = Array<SubmerchantProfileField>;
+export interface SubmerchantProfileResponse {
+  fields: SubmerchantProfileResponseFieldsList;
+  /** Whether the sub-merchant has submitted its onboarding profile. */
+  submitted: boolean;
+  submittedAt?: string | undefined;
+}
 export interface GetSubmerchantsRequest {
   page?: number | undefined;
   limit?: number | undefined;
@@ -1432,86 +1599,121 @@ export interface GetSubmerchantsRequest {
 }
 export type GetSubmerchantsResponseBodyList = Array<ExternalMerchantResponse>;
 export type GetSubmerchantsResponse = GetSubmerchantsResponseBodyList;
-/** 1 to 5 live website URLs. Replaces any previously sent list. */
-export type UpdateSubmerchantRequestWebsiteUrlsList = Array<string>;
-/** Up to 5 staging or development URLs. Replaces any previously sent list. */
-export type UpdateSubmerchantRequestDevelopmentUrlsList = Array<string>;
-export interface UpdateSubmerchantRequest {
+export interface SetSubmerchantSettlementWalletRequest {
   submerchantId: string;
-  /** Doing-business-as name, or the legal name if there is none. */
-  dba?: string | undefined;
-  industry?: Industry | (string & {}) | undefined;
-  businessEmail?: string | undefined;
-  /** Leave out when `billingEmailSameAsBusinessEmail` is true. */
-  billingEmail?: string | undefined;
-  /** Copies `businessEmail` into the billing email. Requires `businessEmail`. */
-  billingEmailSameAsBusinessEmail?: boolean | undefined;
-  /** At least 4 digits. */
-  businessPhoneNumber?: string | undefined;
-  /** For example `+1`. */
-  businessPhoneCountryCode?: string | undefined;
-  /** 1 to 5 live website URLs. Replaces any previously sent list. */
-  websiteUrls?: UpdateSubmerchantRequestWebsiteUrlsList | undefined;
-  /** Up to 5 staging or development URLs. Replaces any previously sent list. */
-  developmentUrls?: UpdateSubmerchantRequestDevelopmentUrlsList | undefined;
-  privacyPolicyUrl?: string | undefined;
-  termsOfServiceUrl?: string | undefined;
-  returnPolicyUrl?: string | undefined;
-  /** Comma-separated pay-in method keys, for example `card,applePay,ach`. */
-  payinMethods?: string | undefined;
-  /** Comma-separated payout method keys, for example `standard,card`. */
-  payoutMethods?: string | undefined;
-  /** Comma-separated regions the sub-merchant's customers are in, for example `US,EU,UK`. */
-  endUserJurisdictions?: string | undefined;
+  blockchain: Blockchain | (string & {});
+  /** On Solana, a wallet address or a USDC token account. */
+  address: string;
+  /** Must be `true`: you confirm that you control this wallet. */
+  attested: boolean;
 }
-/** Values that were accepted but not shown to the sub-merchant, for example a field that isn't part of its onboarding application or a pay-in method that isn't supported. Left out when there are none. */
-export type PatchSubmerchantResponseWarningsList = Array<SubmerchantFieldWarning>;
-export interface PatchSubmerchantResponse {
-  products?: string | undefined;
-  endUserJurisdictions?: string | undefined;
-  payoutMethods?: string | undefined;
-  payinMethods?: string | undefined;
-  returnPolicyUrl?: string | undefined;
-  termsOfServiceUrl?: string | undefined;
-  privacyPolicyUrl?: string | undefined;
-  developmentWebsiteDetails?: string | undefined;
-  developmentUrl5?: string | undefined;
-  developmentUrl4?: string | undefined;
-  developmentUrl3?: string | undefined;
-  developmentUrl2?: string | undefined;
-  developmentUrl?: string | undefined;
-  websiteUrl5?: string | undefined;
-  websiteUrl4?: string | undefined;
-  websiteUrl3?: string | undefined;
-  websiteUrl2?: string | undefined;
-  websiteUrl?: string | undefined;
-  businessPhoneCountryCode?: string | undefined;
-  businessPhoneNumber?: string | undefined;
-  billingEmail?: string | undefined;
-  businessEmail?: string | undefined;
-  industry?: Industry | undefined;
-  dba?: string | undefined;
-  /** Values that were accepted but not shown to the sub-merchant, for example a field that isn't part of its onboarding application or a pay-in method that isn't supported. Left out when there are none. */
-  warnings?: PatchSubmerchantResponseWarningsList | undefined;
+export interface SetSubmerchantSettlementWalletResponse {
   merchantId: string;
+  settlementWallet: IsvSettlementWalletResponse;
+}
+export interface SubmitSubmerchantProfileRequest {
+  submerchantId: string;
+}
+export type SubmerchantProfileSubmitResponseFieldsList = Array<SubmerchantProfileField>;
+export interface SubmerchantProfileSubmitResponse {
+  fields: SubmerchantProfileSubmitResponseFieldsList;
+  /** Whether the sub-merchant has submitted its onboarding profile. */
+  submitted: boolean;
+  submittedAt?: string | undefined;
+  onboarding: OnboardingSummary;
+}
+export interface UpdateSubmerchantProfileRequest {
+  submerchantId: string;
+  /** Answers keyed by field slug. Fields left out keep their saved answer; `null` clears one. `business_phone` takes an E.164 number, or only the number's digits to keep the saved country code. */
+  fields?: unknown | undefined;
+  /** Your own policies, keyed by field slug, on any active field. Fields left out keep your saved policy; `null` removes it. A policy can only be stricter than Coinflow's on the same field, and allowed options can only narrow Coinflow's. Locking or concealing a field needs it to have a value, saved or sent in `fields`. Your policies never stop your own changes. */
+  policies?: unknown | undefined;
+}
+export type SubmerchantProfileUpdateResponseFieldsList = Array<SubmerchantProfileField>;
+export interface SubmerchantFieldWarning {
+  /** The request field the warning is about. */
+  field: string;
+  message: string;
+}
+/** Slugs that were ignored because they're unknown or retired, and fields that were cleared because an answer or one of your policies hid them. */
+export type SubmerchantProfileUpdateResponseWarningsList = Array<SubmerchantFieldWarning>;
+export interface SubmerchantProfileUpdateResponse {
+  fields: SubmerchantProfileUpdateResponseFieldsList;
+  /** Whether the sub-merchant has submitted its onboarding profile. */
+  submitted: boolean;
+  submittedAt?: string | undefined;
+  /** Slugs that were ignored because they're unknown or retired, and fields that were cleared because an answer or one of your policies hid them. */
+  warnings?: SubmerchantProfileUpdateResponseWarningsList | undefined;
 }
 export interface CreateSubmerchantRequestBadRequestError {
   msg: string;
 }
-export type UpdateSubmerchantRequestBadRequestError = CreateSubmerchantRequestBadRequestError;
-export type UpdateSubmerchantRequestConflictError = CreateSubmerchantRequestBadRequestError;
-export type UpdateSubmerchantRequestForbiddenError = CreateSubmerchantRequestBadRequestError;
-export type UpdateSubmerchantRequestNotFoundError = CreateSubmerchantRequestBadRequestError;
+export type SetSubmerchantSettlementWalletRequestBadRequestError =
+  CreateSubmerchantRequestBadRequestError;
+export type SubmerchantProfileErrorCode =
+  | "invalid_value"
+  | "option_not_allowed"
+  | "field_locked"
+  | "invalid_policy"
+  | "policy_less_strict"
+  | "missing_required_field"
+  | "submerchant_profile_submitted"
+  | "submerchant_profile_unavailable";
+export interface SubmerchantProfileError {
+  /** The slug of the field the error is about. Left out when it isn't about one field. */
+  field?: string | undefined;
+  code: SubmerchantProfileErrorCode;
+  message: string;
+}
+/** Every error in the request, one per field where it's about a field. */
+export type SubmerchantProfileMissingFieldsErrorErrorsList = Array<SubmerchantProfileError>;
+/** Slugs of every required, visible field without a valid answer. */
+export type SubmerchantProfileMissingFieldsErrorMissingFieldsList = Array<string>;
+export interface SubmerchantProfileMissingFieldsError {
+  msg: string;
+  /** Every error in the request, one per field where it's about a field. */
+  errors: SubmerchantProfileMissingFieldsErrorErrorsList;
+  /** Slugs of every required, visible field without a valid answer. */
+  missingFields: SubmerchantProfileMissingFieldsErrorMissingFieldsList;
+}
+/** Every error in the request, one per field where it's about a field. */
+export type SubmerchantProfileErrorResponseErrorsList = Array<SubmerchantProfileError>;
+export interface SubmerchantProfileErrorResponse {
+  msg: string;
+  /** Every error in the request, one per field where it's about a field. */
+  errors: SubmerchantProfileErrorResponseErrorsList;
+}
+/** Every error in the request, one per field where it's about a field. */
+export type SubmerchantProfileConflictErrorErrorsList = Array<SubmerchantProfileError>;
+export type SubmerchantProfileErrorCodeUnavailable = "submerchant_profile_unavailable";
+export type SubmerchantProfileErrorCodeSubmitted = "submerchant_profile_submitted";
+export type SubmerchantProfileConflictErrorCode =
+  | SubmerchantProfileErrorCodeUnavailable
+  | SubmerchantProfileErrorCodeSubmitted;
+export interface SubmerchantProfileConflictError {
+  msg: string;
+  /** Every error in the request, one per field where it's about a field. */
+  errors: SubmerchantProfileConflictErrorErrorsList;
+  code: SubmerchantProfileConflictErrorCode;
+}
+export type SetSubmerchantSettlementWalletRequestConflictError =
+  CreateSubmerchantRequestBadRequestError;
+export type GetSubmerchantOnboardingRequestNotFoundError = CreateSubmerchantRequestBadRequestError;
+export type GetSubmerchantProfileRequestNotFoundError = CreateSubmerchantRequestBadRequestError;
+export type SetSubmerchantSettlementWalletRequestNotFoundError =
+  CreateSubmerchantRequestBadRequestError;
+export type SubmitSubmerchantProfileRequestNotFoundError = CreateSubmerchantRequestBadRequestError;
+export type UpdateSubmerchantProfileRequestNotFoundError = CreateSubmerchantRequestBadRequestError;
 export type CreateSubmerchantError = BadRequest | CoinflowOpError;
-/** Create Submerchant Create a sub-merchant under your account and pre-fill its onboarding application. `merchantId` and `email` become the sub-merchant's identity and account owner; every other field is optional and is shown to the sub-merchant pre-filled when it opens onboarding. Fields that don't apply to the sub-merchant are accepted and kept, but not shown. Unknown fields are rejected. Limited to 30 sub-merchants per hour per API key. */
+/** Create Submerchant Create a sub-merchant under your account. `merchantId` and `email` become the sub-merchant's identity and account owner. To pre-fill its onboarding answers, call Update Submerchant Profile after creating it. Limited to 30 sub-merchants per hour per API key. */
 export const createSubmerchant: API.OperationMethod<
   CreateSubmerchantRequest,
   CreateSubmerchantResponse,
   CreateSubmerchantError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateSubmerchantRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<CreateSubmerchantResponse>,
+  input: __S(97, __c3, 1) as any as S.Schema<CreateSubmerchantRequest>,
+  output: __S(98, __c3, 2) as any as S.Schema<CreateSubmerchantResponse>,
   errors: [BadRequest],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -1528,8 +1730,8 @@ export const getOnboardingToken: API.OperationMethod<
   GetOnboardingTokenError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c3, 0) as any as S.Schema<GetOnboardingTokenRequest>,
-  output: __S(97, __c3, 1) as any as S.Schema<SubMerchantGetOnboardingTokenResponse200>,
+  input: __S(160, __c5, 0) as any as S.Schema<GetOnboardingTokenRequest>,
+  output: __S(161, __c5, 1) as any as S.Schema<SubMerchantGetOnboardingTokenResponse200>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -1546,14 +1748,50 @@ export const getSubmerchant: API.OperationMethod<
   GetSubmerchantError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c4, 0) as any as S.Schema<GetSubmerchantRequest>,
-  output: __S(222, __c6, 30) as any as S.Schema<ExternalMerchantResponse>,
+  input: __S(192, __c6, 0) as any as S.Schema<GetSubmerchantRequest>,
+  output: __S(351, __c10, 31) as any as S.Schema<ExternalMerchantResponse>,
   errors: [NotFound],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSubmerchant",
+}));
+
+export type GetSubmerchantOnboardingError = NotFound | CoinflowOpError;
+/** Get Submerchant Onboarding One of your sub-merchant's overall onboarding status and the steps that apply to it. Don't send the `x-coinflow-submerchant-id` header on this call: name the sub-merchant in the path. New step keys, step statuses and onboarding statuses may be added at any time: ignore steps you don't recognize and treat unknown statuses as still in progress. */
+export const getSubmerchantOnboarding: API.OperationMethod<
+  GetSubmerchantOnboardingRequest,
+  OnboardingSummary,
+  GetSubmerchantOnboardingError,
+  CoinflowOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(352, __c11, 0) as any as S.Schema<GetSubmerchantOnboardingRequest>,
+  output: __S(387, __c12, 3) as any as S.Schema<OnboardingSummary>,
+  errors: [NotFound],
+  serviceErrors: CoinflowServiceErrors,
+  protocol: CoinflowProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSubmerchantOnboarding",
+}));
+
+export type GetSubmerchantProfileError = NotFound | Conflict | CoinflowOpError;
+/** Get Submerchant Profile Get one of your sub-merchant's onboarding profile as a list of fields. Each field has its stable `slug`, its definition, its saved value, whether it's currently visible and required (and the conditions that decide that), and the policies on it. Retired fields aren't included. Reading the profile never changes it. Only sub-merchants on the global onboarding application have a profile; for any other sub-merchant this returns a 409 with the code `submerchant_profile_unavailable`. */
+export const getSubmerchantProfile: API.OperationMethod<
+  GetSubmerchantProfileRequest,
+  SubmerchantProfileResponse,
+  GetSubmerchantProfileError,
+  CoinflowOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(416, __c13, 0) as any as S.Schema<GetSubmerchantProfileRequest>,
+  output: __S(417, __c13, 1) as any as S.Schema<SubmerchantProfileResponse>,
+  errors: [NotFound, Conflict],
+  serviceErrors: CoinflowServiceErrors,
+  protocol: CoinflowProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetSubmerchantProfile",
 }));
 
 export type GetSubmerchantsError = CoinflowOpError;
@@ -1564,8 +1802,8 @@ export const getSubmerchants: API.OperationMethod<
   GetSubmerchantsError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c7, 0) as any as S.Schema<GetSubmerchantsRequest>,
-  output: __S(226, __c7, 2) as any as S.Schema<GetSubmerchantsResponse>,
+  input: __S(480, __c15, 0) as any as S.Schema<GetSubmerchantsRequest>,
+  output: __S(482, __c15, 2) as any as S.Schema<GetSubmerchantsResponse>,
   errors: [],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
@@ -1574,22 +1812,67 @@ export const getSubmerchants: API.OperationMethod<
   span: "GetSubmerchants",
 }));
 
-export type UpdateSubmerchantError = BadRequest | Forbidden | NotFound | Conflict | CoinflowOpError;
-/** Update Submerchant Update a sub-merchant's pre-filled onboarding application. Only the fields in the body change; `websiteUrls` and `developmentUrls` replace the whole list. Fails with 409 once the sub-merchant has submitted its application. */
-export const updateSubmerchant: API.OperationMethod<
-  UpdateSubmerchantRequest,
-  PatchSubmerchantResponse,
-  UpdateSubmerchantError,
+export type SetSubmerchantSettlementWalletError =
+  | BadRequest
+  | NotFound
+  | Conflict
+  | CoinflowOpError;
+/** Set Submerchant Settlement Wallet Set the settlement wallet your platform provides for one of your sub-merchants. The sub-merchant then skips the onboarding wallet step. The wallet can be set once, and only before the sub-merchant is approved, even after it has submitted its application. It can't be changed through the API afterwards; contact Coinflow to change it. Sending the wallet that's already set succeeds without changing anything, so the request is safe to retry. Requires ISV-provided settlement wallets to be enabled for your account, on the chain you send. */
+export const setSubmerchantSettlementWallet: API.OperationMethod<
+  SetSubmerchantSettlementWalletRequest,
+  SetSubmerchantSettlementWalletResponse,
+  SetSubmerchantSettlementWalletError,
   CoinflowOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c8, 0) as any as S.Schema<UpdateSubmerchantRequest>,
-  output: __S(257, __c8, 1) as any as S.Schema<PatchSubmerchantResponse>,
+  input: __S(0, __c0, 0) as any as S.Schema<SetSubmerchantSettlementWalletRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<SetSubmerchantSettlementWalletResponse>,
+  errors: [BadRequest, NotFound, Conflict],
+  serviceErrors: CoinflowServiceErrors,
+  protocol: CoinflowProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SetSubmerchantSettlementWallet",
+}));
+
+export type SubmitSubmerchantProfileError = BadRequest | NotFound | Conflict | CoinflowOpError;
+/** Submit Submerchant Profile Submit one of your sub-merchant's onboarding profiles with the answers saved on it. This completes the Profile step exactly as if the sub-merchant had submitted it from onboarding: Coinflow works out what the sub-merchant needs next (question modules, corporate structure and verification) and returns its onboarding with the resulting steps. It doesn't submit the application for review. Every required field that's currently shown needs an answer. If any is missing, nothing is submitted, `missingFields` lists their slugs and `errors` has a `missing_required_field` error for each. Only sub-merchants on the global onboarding application have a profile; for any other sub-merchant this returns a 409 with the code `submerchant_profile_unavailable`. */
+export const submitSubmerchantProfile: API.OperationMethod<
+  SubmitSubmerchantProfileRequest,
+  SubmerchantProfileSubmitResponse,
+  SubmitSubmerchantProfileError,
+  CoinflowOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c1, 0) as any as S.Schema<SubmitSubmerchantProfileRequest>,
+  output: __S(33, __c1, 1) as any as S.Schema<SubmerchantProfileSubmitResponse>,
+  errors: [BadRequest, NotFound, Conflict],
+  serviceErrors: CoinflowServiceErrors,
+  protocol: CoinflowProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "SubmitSubmerchantProfile",
+}));
+
+export type UpdateSubmerchantProfileError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | CoinflowOpError;
+/** Update Submerchant Profile Save answers to one of your sub-merchant's onboarding profile, by field `slug`, without submitting it. Only the fields you send change. The sub-merchant sees your answers pre-filled and can still change them; the last write wins. Each value is checked against its field's type and options. Unknown and retired slugs are ignored and listed in `warnings`. When an answer hides another field, that field's value is cleared and listed in `warnings`. Fields that Coinflow has locked or concealed, and options it doesn't allow, can't be changed. Your own policies don't apply to you. Send `policies` to set, change or remove your own policy on any active field of this sub-merchant: restrict its options, lock it or conceal it. A policy can only be stricter than Coinflow's on the same field, and can only narrow the options Coinflow allows. Locking or concealing needs the field to have a value, saved or sent in `fields`. The sub-merchant's onboarding reflects the change the next time it loads. If the request fails, `errors` lists each problem with its field's slug and a stable `code`, and nothing is saved. Every invalid value and policy is reported in one response; Coinflow's locks are checked after they're all valid. Only sub-merchants on the global onboarding application have a profile; for any other sub-merchant this returns a 409 with the code `submerchant_profile_unavailable`. */
+export const updateSubmerchantProfile: API.OperationMethod<
+  UpdateSubmerchantProfileRequest,
+  SubmerchantProfileUpdateResponse,
+  UpdateSubmerchantProfileError,
+  CoinflowOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c2, 0) as any as S.Schema<UpdateSubmerchantProfileRequest>,
+  output: __S(67, __c2, 3) as any as S.Schema<SubmerchantProfileUpdateResponse>,
   errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: CoinflowServiceErrors,
   protocol: CoinflowProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "UpdateSubmerchant",
+  span: "UpdateSubmerchantProfile",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -1598,63 +1881,46 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dba: S.optional(S.String),
-          industry: S.optional(S.String),
-          businessEmail: S.optional(S.String),
-          billingEmail: S.optional(S.String),
-          billingEmailSameAsBusinessEmail: S.optional(S.Boolean),
-          businessPhoneNumber: S.optional(S.String),
-          businessPhoneCountryCode: S.optional(S.String),
-          websiteUrls: S.optional(__S(32, __c1, 0)),
-          developmentUrls: S.optional(__S(32, __c1, 0)),
-          privacyPolicyUrl: S.optional(S.String),
-          termsOfServiceUrl: S.optional(S.String),
-          returnPolicyUrl: S.optional(S.String),
-          payinMethods: S.optional(S.String),
-          payoutMethods: S.optional(S.String),
-          endUserJurisdictions: S.optional(S.String),
-          merchantId: S.String,
-          email: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/submerchant", code: 200 })),
-      ).annotate({ identifier: "CreateSubmerchantRequest" });
+          submerchantId: S.String.pipe(T.Label()),
+          blockchain: S.String,
+          address: S.String,
+          attested: S.Boolean,
+        }).pipe(
+          T.Http({
+            method: "PUT",
+            uri: "/submerchant/{submerchantId}/settlement-wallet",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "SetSubmerchantSettlementWalletRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          products: S.optional(S.String),
-          endUserJurisdictions: S.optional(S.String),
-          payoutMethods: S.optional(S.String),
-          payinMethods: S.optional(S.String),
-          returnPolicyUrl: S.optional(S.String),
-          termsOfServiceUrl: S.optional(S.String),
-          privacyPolicyUrl: S.optional(S.String),
-          developmentWebsiteDetails: S.optional(S.String),
-          developmentUrl5: S.optional(S.String),
-          developmentUrl4: S.optional(S.String),
-          developmentUrl3: S.optional(S.String),
-          developmentUrl2: S.optional(S.String),
-          developmentUrl: S.optional(S.String),
-          websiteUrl5: S.optional(S.String),
-          websiteUrl4: S.optional(S.String),
-          websiteUrl3: S.optional(S.String),
-          websiteUrl2: S.optional(S.String),
-          websiteUrl: S.optional(S.String),
-          businessPhoneCountryCode: S.optional(S.String),
-          businessPhoneNumber: S.optional(S.String),
-          billingEmail: S.optional(S.String),
-          businessEmail: S.optional(S.String),
-          industry: S.optional(S.String),
-          dba: S.optional(S.String),
-          warnings: S.optional(__S(65, __c2, 1)),
-          email: S.String,
           merchantId: S.String,
+          settlementWallet: __S(128, __c4, 0),
         }),
-      ).annotate({ identifier: "CreateSubmerchantResponse" });
+      ).annotate({ identifier: "SetSubmerchantSettlementWalletResponse" });
   }
 }
 function __c1(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          submerchantId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "POST", uri: "/submerchant/{submerchantId}/profile/submit", code: 200 }),
+        ),
+      ).annotate({ identifier: "SubmitSubmerchantProfileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fields: __S(453, __c14, 5),
+          submitted: S.Boolean,
+          submittedAt: S.optional(S.String),
+          onboarding: __S(387, __c12, 3),
+        }),
+      ).annotate({ identifier: "SubmerchantProfileSubmitResponse" });
   }
 }
 function __c2(j: number): any {
@@ -1662,15 +1928,74 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          submerchantId: S.String.pipe(T.Label()),
+          fields: S.optional(S.Unknown),
+          policies: S.optional(S.Unknown),
+        }).pipe(
+          T.Http({ method: "PATCH", uri: "/submerchant/{submerchantId}/profile", code: 200 }),
+        ),
+      ).annotate({ identifier: "UpdateSubmerchantProfileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           field: S.String,
           message: S.String,
         }),
       ).annotate({ identifier: "SubmerchantFieldWarning" });
-    case 1:
-      return S.Array(__S(64, __c2, 0));
+    case 2:
+      return S.Array(__S(65, __c2, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          fields: __S(453, __c14, 5),
+          submitted: S.Boolean,
+          submittedAt: S.optional(S.String),
+          warnings: S.optional(__S(66, __c2, 2)),
+        }),
+      ).annotate({ identifier: "SubmerchantProfileUpdateResponse" });
   }
 }
 function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          blockchain: S.String,
+          address: S.String,
+          attested: S.Boolean,
+        }),
+      ).annotate({ identifier: "IsvSettlementWallet" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          merchantId: S.String,
+          email: S.String,
+          settlementWallet: S.optional(__S(96, __c3, 0)),
+        }).pipe(T.Http({ method: "POST", uri: "/submerchant", code: 200 })),
+      ).annotate({ identifier: "CreateSubmerchantRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          settlementWallet: S.optional(__S(128, __c4, 0)),
+          globalOnboarding: S.Boolean,
+          email: S.String,
+          merchantId: S.String,
+        }),
+      ).annotate({ identifier: "CreateSubmerchantResponse" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          blockchain: S.String,
+          address: S.String,
+        }),
+      ).annotate({ identifier: "IsvSettlementWalletResponse" });
+  }
+}
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1686,7 +2011,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "SubMerchantGetOnboardingTokenResponse200" });
   }
 }
-function __c4(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1696,7 +2021,19 @@ function __c4(j: number): any {
       ).annotate({ identifier: "GetSubmerchantRequest" });
   }
 }
-function __c5(j: number): any {
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1737,80 +2074,78 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "ExternalMerchantResponseColors" });
     case 3:
-      return S.Array(S.String);
-    case 4:
       return S.suspend(() =>
         S.Struct({
           productImage: S.optional(S.String),
-          hiddenWallets: S.optional(__S(163, __c5, 3)),
-          featuredMethods: S.optional(__S(163, __c5, 3)),
-          methodOrder: S.optional(__S(163, __c5, 3)),
+          hiddenWallets: S.optional(__S(224, __c7, 0)),
+          featuredMethods: S.optional(__S(224, __c7, 0)),
+          methodOrder: S.optional(__S(224, __c7, 0)),
           defaultPaymentMethod: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseCheckoutSettings" });
-    case 5:
+    case 4:
       return S.suspend(() =>
         S.Struct({
           cents: S.Number,
         }),
       ).annotate({ identifier: "Cents" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          singleTxLimit: S.optional(__S(292, __c9, 4)),
+          dailyLimit: S.optional(__S(292, __c9, 4)),
+          monthlyLimit: S.optional(__S(292, __c9, 4)),
+        }),
+      ).annotate({ identifier: "PartialWithdrawLimit" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          singleTxLimit: S.optional(__S(165, __c5, 5)),
-          dailyLimit: S.optional(__S(165, __c5, 5)),
-          monthlyLimit: S.optional(__S(165, __c5, 5)),
+          fixed: __S(292, __c9, 4),
+          variableBps: S.Number,
+          minimum: __S(292, __c9, 4),
+          maximum: S.optional(__S(292, __c9, 4)),
         }),
-      ).annotate({ identifier: "PartialWithdrawLimit" });
+      ).annotate({ identifier: "PickWithdrawFeeConfigExcludeKeyofWithdrawFeeConfigLimitOrGlobal" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          fixed: __S(165, __c5, 5),
+          fixed: __S(292, __c9, 4),
           variableBps: S.Number,
-          minimum: __S(165, __c5, 5),
-          maximum: S.optional(__S(165, __c5, 5)),
+          minimum: __S(292, __c9, 4),
+          maximum: S.optional(__S(292, __c9, 4)),
+          limit: S.optional(__S(293, __c9, 5)),
+          global: S.optional(__S(294, __c9, 6)),
         }),
-      ).annotate({ identifier: "PickWithdrawFeeConfigExcludeKeyofWithdrawFeeConfigLimitOrGlobal" });
+      ).annotate({ identifier: "WithdrawFeeConfig" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          fixed: __S(165, __c5, 5),
-          variableBps: S.Number,
-          minimum: __S(165, __c5, 5),
-          maximum: S.optional(__S(165, __c5, 5)),
-          limit: S.optional(__S(166, __c5, 6)),
-          global: S.optional(__S(167, __c5, 7)),
+          asap: S.optional(__S(295, __c9, 7)),
+          same_day: S.optional(__S(295, __c9, 7)),
+          standard: S.optional(__S(295, __c9, 7)),
+          card: S.optional(__S(295, __c9, 7)),
+          iban: S.optional(__S(295, __c9, 7)),
+          pix: S.optional(__S(295, __c9, 7)),
+          eft: S.optional(__S(295, __c9, 7)),
+          venmo: S.optional(__S(295, __c9, 7)),
+          paypal: S.optional(__S(295, __c9, 7)),
+          wire: S.optional(__S(295, __c9, 7)),
+          interac: S.optional(__S(295, __c9, 7)),
+          swift: S.optional(__S(295, __c9, 7)),
+          npp: S.optional(__S(295, __c9, 7)),
+          crypto: S.optional(__S(295, __c9, 7)),
         }),
-      ).annotate({ identifier: "WithdrawFeeConfig" });
+      ).annotate({ identifier: "PartialRecordWithdrawSpeedWithdrawFeeConfig" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          asap: S.optional(__S(168, __c5, 8)),
-          same_day: S.optional(__S(168, __c5, 8)),
-          standard: S.optional(__S(168, __c5, 8)),
-          card: S.optional(__S(168, __c5, 8)),
-          iban: S.optional(__S(168, __c5, 8)),
-          pix: S.optional(__S(168, __c5, 8)),
-          eft: S.optional(__S(168, __c5, 8)),
-          venmo: S.optional(__S(168, __c5, 8)),
-          paypal: S.optional(__S(168, __c5, 8)),
-          wire: S.optional(__S(168, __c5, 8)),
-          interac: S.optional(__S(168, __c5, 8)),
-          swift: S.optional(__S(168, __c5, 8)),
-          npp: S.optional(__S(168, __c5, 8)),
-          crypto: S.optional(__S(168, __c5, 8)),
-        }),
-      ).annotate({ identifier: "PartialRecordWithdrawSpeedWithdrawFeeConfig" });
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          firstParty: __S(169, __c5, 9),
-          business: __S(169, __c5, 9),
-          user: __S(169, __c5, 9),
+          firstParty: __S(296, __c9, 8),
+          business: __S(296, __c9, 8),
+          user: __S(296, __c9, 8),
           swapBps: S.Number,
         }),
       ).annotate({ identifier: "ExternalMerchantResponseWithdrawFees" });
-    case 11:
+    case 10:
       return S.suspend(() =>
         S.Struct({
           asap: S.optional(S.Unknown),
@@ -1832,28 +2167,35 @@ function __c5(j: number): any {
           isBundled: S.Boolean,
         }),
       ).annotate({ identifier: "CustomWithdrawFeesConfig" });
-    case 12:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           fee: S.Unknown,
           lineItemLabel: S.String,
         }),
       ).annotate({ identifier: "ExternalMerchantResponseCustomPayInFeesItems" });
+    case 12:
+      return S.Array(__S(299, __c9, 11));
     case 13:
-      return S.Array(__S(172, __c5, 12));
+      return S.suspend(() =>
+        S.Struct({
+          lineItemLabel: S.String,
+          isBundled: S.Boolean,
+        }),
+      ).annotate({ identifier: "ExternalMerchantResponseCustomPayInFeesBundling" });
     case 14:
       return S.suspend(() =>
         S.Struct({
           createdAt: S.optional(S.String),
           name: S.optional(S.String),
           scope: S.optional(S.String),
-          ips: __S(32, __c1, 0),
+          ips: __S(256, __c8, 0),
           disabled: S.optional(S.Boolean),
           publicUuid: S.String,
         }),
       ).annotate({ identifier: "ExternalMerchantResponseApiKeysItems" });
     case 15:
-      return S.Array(__S(174, __c5, 14));
+      return S.Array(__S(302, __c9, 14));
     case 16:
       return S.suspend(() =>
         S.Struct({
@@ -1865,12 +2207,12 @@ function __c5(j: number): any {
         identifier: "ExternalMerchantResponseSettlementAddressesRecipientAddressesItems",
       });
     case 17:
-      return S.Array(__S(176, __c5, 16));
+      return S.Array(__S(304, __c9, 16));
     case 18:
       return S.suspend(() =>
         S.Struct({
           mpcWalletProvider: S.optional(S.String),
-          recipientAddresses: S.optional(__S(177, __c5, 17)),
+          recipientAddresses: S.optional(__S(305, __c9, 17)),
           tempo: S.optional(S.String),
           monad: S.optional(S.String),
           stellar: S.optional(S.String),
@@ -1893,11 +2235,11 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "ExternalMerchantResponseUsersItems" });
     case 20:
-      return S.Array(__S(179, __c5, 19));
+      return S.Array(__S(307, __c9, 19));
     case 21:
       return S.suspend(() =>
         S.Struct({
-          rejectionReasons: S.optional(__S(32, __c1, 0)),
+          rejectionReasons: S.optional(__S(256, __c8, 0)),
           shareTokenStatus: S.optional(S.String),
           attested: S.optional(S.Boolean),
           name: S.optional(S.String),
@@ -1908,7 +2250,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "ExternalMerchantResponseUbosItems" });
     case 22:
-      return S.Array(__S(181, __c5, 21));
+      return S.Array(__S(309, __c9, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
@@ -1918,7 +2260,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "ProgramWhitelistRequest" });
     case 24:
-      return S.Array(__S(183, __c5, 23));
+      return S.Array(__S(311, __c9, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
@@ -1929,19 +2271,20 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "MerchantRfiRef" });
     case 26:
-      return S.Array(__S(185, __c5, 25));
+      return S.Array(__S(313, __c9, 25));
     case 27:
       return S.suspend(() =>
         S.Struct({
           acceptedToS: S.optional(S.Boolean),
-          programWhitelistRequests: S.optional(__S(184, __c5, 24)),
-          rfis: S.optional(__S(186, __c5, 26)),
+          programWhitelistRequests: S.optional(__S(312, __c9, 24)),
+          rfis: S.optional(__S(314, __c9, 26)),
           onboardingFormSubmitted: S.optional(S.Boolean),
           onboardingProfileSubmitted: S.optional(S.Boolean),
           corporateStructureRequired: S.optional(S.Boolean),
           corporateStructureSubmitted: S.optional(S.Boolean),
           applicationSubmitted: S.optional(S.Boolean),
           applicationSubmittedAt: S.optional(S.String),
+          applicationReopenedAt: S.optional(S.String),
           lockIndustry: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MerchantGoLiveChecklist" });
@@ -1950,22 +2293,32 @@ function __c5(j: number): any {
         S.Struct({
           disableSubmerchantToParentWebhooks: S.optional(S.Boolean),
           disableAuthorizationHeader: S.optional(S.Boolean),
-          subscriptions: __S(163, __c5, 3),
+          subscriptions: __S(224, __c7, 0),
           version: S.String,
-          disabledWebhookUrls: S.optional(__S(32, __c1, 0)),
-          webhookUrls: __S(32, __c1, 0),
+          disabledWebhookUrls: S.optional(__S(256, __c8, 0)),
+          webhookUrls: __S(256, __c8, 0),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseWebhookSettings" });
     case 29:
       return S.suspend(() =>
         S.Struct({
           feeBps: S.optional(S.Number),
-          fixedFee: S.optional(__S(165, __c5, 5)),
-          minFee: S.optional(__S(165, __c5, 5)),
-          maxFee: S.optional(__S(165, __c5, 5)),
+          fixedFee: S.optional(__S(292, __c9, 4)),
+          minFee: S.optional(__S(292, __c9, 4)),
+          maxFee: S.optional(__S(292, __c9, 4)),
         }),
       ).annotate({ identifier: "RefundFeeSettings" });
     case 30:
+      return S.suspend(() =>
+        S.Struct({
+          enabled: S.optional(S.Boolean),
+          period: S.optional(S.Number),
+          maxCount: S.optional(S.Number),
+          expiration: S.optional(S.Number),
+          maxAmount: S.optional(__S(292, __c9, 4)),
+        }),
+      ).annotate({ identifier: "ExternalNetworkTransactionIdSettings" });
+    case 31:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
@@ -1973,75 +2326,78 @@ function __c5(j: number): any {
           maxCount: S.Number,
           maxMultiple: S.Number,
           expiration: S.Number,
-          maxZeroAuthAmount: S.optional(__S(165, __c5, 5)),
+          maxZeroAuthAmount: S.optional(__S(292, __c9, 4)),
           maxAmountLookback: S.optional(S.Number),
-          amountLimitThreshold: S.optional(__S(165, __c5, 5)),
+          amountLimitThreshold: S.optional(__S(292, __c9, 4)),
+          externalNetworkTransactionId: S.optional(__S(318, __c9, 30)),
         }),
       ).annotate({ identifier: "CardOnFileSettings" });
-    case 31:
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "ExternalMerchantResponseCardSettingsL2L3" });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           partnerMerchantValidationURI: S.String,
           partnerMerchantName: S.String,
-          domainNames: __S(32, __c1, 0),
+          domainNames: __S(256, __c8, 0),
         }),
       ).annotate({
         identifier: "ExternalMerchantResponseCardSettingsApplePayIntegratorRegistration",
       });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           scaOnly: S.optional(S.Boolean),
           allowAttempts: S.Boolean,
         }),
       ).annotate({ identifier: "ExternalMerchantResponseCardSettingsThreeDsArgs" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          threshold3DS: S.optional(__S(165, __c5, 5)),
-          verificationLimit: S.optional(__S(165, __c5, 5)),
-        }),
-      ).annotate({ identifier: "ExternalMerchantResponseCardSettingsVerificationSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rebateFixed: S.optional(__S(165, __c5, 5)),
+          threshold3DS: S.optional(__S(292, __c9, 4)),
+          verificationLimit: S.optional(__S(292, __c9, 4)),
+        }),
+      ).annotate({ identifier: "ExternalMerchantResponseCardSettingsVerificationSettings" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          rebateFixed: S.optional(__S(292, __c9, 4)),
           rebateBps: S.optional(S.Number),
-          refundFeeSettings: S.optional(__S(189, __c5, 29)),
+          refundFeeSettings: S.optional(__S(317, __c9, 29)),
+          blockPrepaid: S.optional(S.Boolean),
           debitOnly: S.optional(S.Boolean),
           allowServerToServerTokenization: S.optional(S.Boolean),
-          allowedCardNetworks: S.optional(__S(163, __c5, 3)),
+          allowedCardNetworks: S.optional(__S(224, __c7, 0)),
           blockCardReuseAcrossCustomers: S.optional(S.Boolean),
-          mitSettings: S.optional(__S(190, __c5, 30)),
-          cardOnFileSettings: S.optional(__S(190, __c5, 30)),
+          mitSettings: S.optional(__S(319, __c9, 31)),
+          cardOnFileSettings: S.optional(__S(319, __c9, 31)),
           customStatementDescriptor: S.optional(S.Boolean),
-          l2l3: S.optional(__S(191, __c5, 31)),
-          aftSettings: S.optional(__S(191, __c5, 31)),
-          applePayIntegratorRegistration: S.optional(__S(192, __c6, 0)),
+          l2l3: S.optional(__S(320, __c10, 0)),
+          aftSettings: S.optional(__S(320, __c10, 0)),
+          applePayIntegratorRegistration: S.optional(__S(321, __c10, 1)),
           statementDescriptor: S.optional(S.String),
-          threeDSArgs: __S(193, __c6, 1),
+          threeDSArgs: __S(322, __c10, 2),
           enforce3DSWhenProtectionExempt: S.Boolean,
           threeDsChallengePreference: S.String,
           avsCheck: S.Boolean,
-          verificationSettings: S.optional(__S(194, __c6, 2)),
+          verificationSettings: S.optional(__S(323, __c10, 3)),
+          individualNameMatchThreshold: S.optional(S.Number),
           nameMatchThreshold: S.optional(S.Number),
           saveCardDefault: S.optional(S.Boolean),
           supportsApplePay: S.optional(S.Boolean),
           supportsGooglePay: S.optional(S.Boolean),
-          networkFixedFee: S.optional(__S(165, __c5, 5)),
+          networkFixedFee: S.optional(__S(292, __c9, 4)),
           networkFeeBps: S.optional(S.Number),
           variableFeeBps: S.optional(S.Number),
-          fixedFee: S.optional(__S(165, __c5, 5)),
+          fixedFee: S.optional(__S(292, __c9, 4)),
           merchantEmailNotifications: S.Boolean,
           customerEmailNotifications: S.Boolean,
           networkFeeMode: S.optional(S.String),
@@ -2053,41 +2409,41 @@ function __c6(j: number): any {
           processor: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseCardSettings" });
-    case 4:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          rebateFixed: S.optional(__S(165, __c5, 5)),
+          rebateFixed: S.optional(__S(292, __c9, 4)),
           rebateBps: S.optional(S.Number),
           achReturnFeeCents: S.optional(S.Number),
-          allowedOrderTypes: S.optional(__S(163, __c5, 3)),
-          refundFeeSettings: S.optional(__S(189, __c5, 29)),
+          allowedOrderTypes: S.optional(__S(224, __c7, 0)),
+          refundFeeSettings: S.optional(__S(317, __c9, 29)),
           settlementDays: S.optional(S.Number),
-          fixedFee: S.optional(__S(165, __c5, 5)),
+          fixedFee: S.optional(__S(292, __c9, 4)),
           feeBps: S.optional(S.Number),
-          maxFee: S.optional(__S(165, __c5, 5)),
-          minFee: S.optional(__S(165, __c5, 5)),
+          maxFee: S.optional(__S(292, __c9, 4)),
+          minFee: S.optional(__S(292, __c9, 4)),
           instantSettle: S.Boolean,
           merchantEmailNotifications: S.Boolean,
           customerEmailNotifications: S.Boolean,
           withdrawNameMatchThreshold: S.optional(S.Number),
           requireKycBeforePurchase: S.optional(S.Boolean),
           nameMatchThreshold: S.optional(S.Number),
-          maxAmount: S.optional(__S(165, __c5, 5)),
+          maxAmount: S.optional(__S(292, __c9, 4)),
           feeMode: S.optional(S.String),
           processor: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseAchSettings" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          rebateFixed: S.optional(__S(165, __c5, 5)),
+          rebateFixed: S.optional(__S(292, __c9, 4)),
           rebateBps: S.optional(S.Number),
-          refundFeeSettings: S.optional(__S(189, __c5, 29)),
-          dailyLimit: S.optional(__S(165, __c5, 5)),
-          fixedFee: S.optional(__S(165, __c5, 5)),
+          refundFeeSettings: S.optional(__S(317, __c9, 29)),
+          dailyLimit: S.optional(__S(292, __c9, 4)),
+          fixedFee: S.optional(__S(292, __c9, 4)),
           feeBps: S.optional(S.Number),
-          maxFee: S.optional(__S(165, __c5, 5)),
-          minFee: S.optional(__S(165, __c5, 5)),
+          maxFee: S.optional(__S(292, __c9, 4)),
+          minFee: S.optional(__S(292, __c9, 4)),
           merchantEmailNotifications: S.Boolean,
           customerEmailNotifications: S.Boolean,
           fxFeeMode: S.optional(S.String),
@@ -2095,33 +2451,33 @@ function __c6(j: number): any {
           processor: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseWireSettings" });
-    case 6:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           feeBps: S.optional(S.Number),
-          fixedFee: S.optional(__S(165, __c5, 5)),
+          fixedFee: S.optional(__S(292, __c9, 4)),
           fxFeeMode: S.optional(S.String),
           feeMode: S.optional(S.String),
           processor: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExternalMerchantResponsePixSettings" });
-    case 7:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          rebateFixed: S.optional(__S(165, __c5, 5)),
+          rebateFixed: S.optional(__S(292, __c9, 4)),
           rebateBps: S.optional(S.Number),
-          refundFeeSettings: S.optional(__S(189, __c5, 29)),
+          refundFeeSettings: S.optional(__S(317, __c9, 29)),
           merchantEmailNotifications: S.Boolean,
           customerEmailNotifications: S.Boolean,
-          minFee: S.optional(__S(165, __c5, 5)),
+          minFee: S.optional(__S(292, __c9, 4)),
           feeBps: S.optional(S.Number),
-          fixedFee: S.optional(__S(165, __c5, 5)),
+          fixedFee: S.optional(__S(292, __c9, 4)),
           fxFeeMode: S.optional(S.String),
           feeMode: S.optional(S.String),
           processor: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseIbanSettings" });
-    case 8:
+    case 9:
       return S.suspend(() =>
         S.Struct({
           feeBps: S.Number,
@@ -2129,25 +2485,25 @@ function __c6(j: number): any {
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "TierSettings" });
-    case 9:
+    case 10:
       return S.suspend(() =>
         S.Struct({
-          rebateFixed: S.optional(__S(165, __c5, 5)),
+          rebateFixed: S.optional(__S(292, __c9, 4)),
           rebateBps: S.optional(S.Number),
-          volatile: __S(200, __c6, 8),
-          majors: __S(200, __c6, 8),
-          stables: __S(200, __c6, 8),
+          volatile: __S(329, __c10, 9),
+          majors: __S(329, __c10, 9),
+          stables: __S(329, __c10, 9),
           maxActivePassiveAddresses: S.optional(S.Number),
           enableStableDepositAddresses: S.optional(S.Boolean),
-          fixedFee: S.optional(__S(165, __c5, 5)),
+          fixedFee: S.optional(__S(292, __c9, 4)),
           merchantEmailNotifications: S.Boolean,
           customerEmailNotifications: S.Boolean,
-          maxGasFeePayment: __S(165, __c5, 5),
+          maxGasFeePayment: __S(292, __c9, 4),
           feeMode: S.optional(S.String),
           enabled: S.Boolean,
         }),
       ).annotate({ identifier: "ExternalMerchantResponseCryptoPayinSettings" });
-    case 10:
+    case 11:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
@@ -2155,74 +2511,74 @@ function __c6(j: number): any {
           feeFixedCents: S.Number,
         }),
       ).annotate({ identifier: "CryptoPayoutTierSettings" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          stables: __S(202, __c6, 10),
-          majors: __S(202, __c6, 10),
-          volatile: __S(202, __c6, 10),
-        }),
-      ).annotate({ identifier: "RecordCryptoTiersCryptoPayoutTierSettings" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          minFee: S.optional(__S(165, __c5, 5)),
+          stables: __S(331, __c10, 11),
+          majors: __S(331, __c10, 11),
+          volatile: __S(331, __c10, 11),
+        }),
+      ).annotate({ identifier: "RecordCryptoTiersCryptoPayoutTierSettings" });
+    case 13:
+      return S.suspend(() =>
+        S.Struct({
+          minFee: S.optional(__S(292, __c9, 4)),
           feeBps: S.optional(S.Number),
-          fixedFee: S.optional(__S(165, __c5, 5)),
+          fixedFee: S.optional(__S(292, __c9, 4)),
           fxFeeMode: S.optional(S.String),
           feeMode: S.optional(S.String),
           processor: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseCashAppSettings" });
-    case 13:
+    case 14:
       return S.suspend(() =>
         S.Struct({
           requireLogin: S.optional(S.Boolean),
-          minFee: __S(165, __c5, 5),
+          minFee: __S(292, __c9, 4),
           feeBps: S.Number,
-          fixedFee: __S(165, __c5, 5),
-          maxFee: S.optional(__S(165, __c5, 5)),
+          fixedFee: __S(292, __c9, 4),
+          maxFee: S.optional(__S(292, __c9, 4)),
           fxFeeMode: S.optional(S.String),
           feeMode: S.optional(S.String),
           processor: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExternalMerchantResponsePaypalSettings" });
-    case 14:
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          minFee: S.optional(__S(165, __c5, 5)),
+          minFee: S.optional(__S(292, __c9, 4)),
           feeBps: S.Number,
-          fixedFee: __S(165, __c5, 5),
-          maxFee: S.optional(__S(165, __c5, 5)),
+          fixedFee: __S(292, __c9, 4),
+          maxFee: S.optional(__S(292, __c9, 4)),
           fxFeeMode: S.optional(S.String),
           feeMode: S.optional(S.String),
           processor: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseVenmoSettings" });
-    case 15:
+    case 16:
       return S.suspend(() =>
         S.Struct({
           scope: S.String,
           method: S.String,
           listMode: S.optional(S.String),
-          states: __S(163, __c5, 3),
-          countries: S.optional(__S(163, __c5, 3)),
+          states: __S(224, __c7, 0),
+          countries: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "IBlockingRule" });
-    case 16:
-      return S.Array(__S(207, __c6, 15));
     case 17:
+      return S.Array(__S(336, __c10, 16));
+    case 18:
       return S.suspend(() =>
         S.Struct({
           maxDistinctTokensPer30Days: S.optional(S.Number),
           disableInvoiceWalletPayment: S.optional(S.Boolean),
-          blockedBins: S.optional(__S(32, __c1, 0)),
-          blockingRules: S.optional(__S(208, __c6, 16)),
-          bannedWithdrawalStates: S.optional(__S(163, __c5, 3)),
-          whitelistedBinLocations: S.optional(__S(163, __c5, 3)),
+          blockedBins: S.optional(__S(256, __c8, 0)),
+          blockingRules: S.optional(__S(337, __c10, 17)),
+          bannedWithdrawalStates: S.optional(__S(224, __c7, 0)),
+          whitelistedBinLocations: S.optional(__S(224, __c7, 0)),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseBlockConfig" });
-    case 18:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           backfilling: S.Boolean,
@@ -2230,33 +2586,33 @@ function __c6(j: number): any {
           sharing: S.Boolean,
         }),
       ).annotate({ identifier: "IMerchantFraudNetwork" });
-    case 19:
+    case 20:
       return S.suspend(() =>
         S.Struct({
           paysWithdrawFees: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseWithdrawFeePayment" });
-    case 20:
+    case 21:
       return S.suspend(() =>
         S.Struct({
           npp: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseLocalRailPayoutProviders" });
-    case 21:
+    case 22:
       return S.suspend(() =>
         S.Struct({
-          rebateFixed: S.optional(__S(165, __c5, 5)),
+          rebateFixed: S.optional(__S(292, __c9, 4)),
           rebateBps: S.optional(S.Number),
           merchantEmailNotifications: S.Boolean,
           customerEmailNotifications: S.Boolean,
-          minFee: S.optional(__S(165, __c5, 5)),
+          minFee: S.optional(__S(292, __c9, 4)),
           feeBps: S.optional(S.Number),
-          fixedFee: S.optional(__S(165, __c5, 5)),
+          fixedFee: S.optional(__S(292, __c9, 4)),
           fxFeeMode: S.optional(S.String),
           feeMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseInteracSettings" });
-    case 22:
+    case 23:
       return S.suspend(() =>
         S.Struct({
           blockedAt: S.String,
@@ -2265,7 +2621,7 @@ function __c6(j: number): any {
           level: S.String,
         }),
       ).annotate({ identifier: "ExternalMerchantResponseBlocked" });
-    case 23:
+    case 24:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
@@ -2273,7 +2629,7 @@ function __c6(j: number): any {
           clientId: S.String,
         }),
       ).annotate({ identifier: "ExternalMerchantResponseVendorSettingsPaze" });
-    case 24:
+    case 25:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
@@ -2281,22 +2637,22 @@ function __c6(j: number): any {
           accountId: S.String,
         }),
       ).annotate({ identifier: "ExternalMerchantResponseVendorSettingsKoard" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          paze: S.optional(__S(215, __c6, 23)),
-          koard: S.optional(__S(216, __c6, 24)),
-        }),
-      ).annotate({ identifier: "ExternalMerchantResponseVendorSettings" });
     case 26:
       return S.suspend(() =>
         S.Struct({
+          paze: S.optional(__S(344, __c10, 24)),
+          koard: S.optional(__S(345, __c10, 25)),
+        }),
+      ).annotate({ identifier: "ExternalMerchantResponseVendorSettings" });
+    case 27:
+      return S.suspend(() =>
+        S.Struct({
           token: S.String.pipe(T.SensitiveValue({})),
-          minRemainingBalance: __S(165, __c5, 5),
+          minRemainingBalance: __S(292, __c9, 4),
           useWire: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MerchantBankSettlementOptions" });
-    case 27:
+    case 28:
       return S.suspend(() =>
         S.Struct({
           useType: S.Boolean,
@@ -2306,62 +2662,63 @@ function __c6(j: number): any {
           useDurbin: S.Boolean,
         }),
       ).annotate({ identifier: "InterchangeSettings" });
-    case 28:
+    case 29:
       return S.suspend(() =>
         S.Struct({
-          settings: __S(219, __c6, 27),
+          settings: __S(348, __c10, 28),
         }),
       ).annotate({ identifier: "ExternalMerchantResponseInterchangeFees" });
-    case 29:
+    case 30:
       return S.suspend(() =>
         S.Struct({
           enabled: S.Boolean,
           maxOperatingPercentage: S.optional(S.Number),
-          minBalance: S.optional(__S(165, __c5, 5)),
+          minBalance: S.optional(__S(292, __c9, 4)),
           allowInternalTransfers: S.Boolean,
           allowInterEmbeddedTransfers: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "EmbeddedAccountSettings" });
-    case 30:
+    case 31:
       return S.suspend(() =>
         S.Struct({
           _id: S.String,
           merchantId: S.String,
-          verification: __S(160, __c5, 0),
-          brand: S.optional(__S(161, __c5, 1)),
-          colors: S.optional(__S(162, __c5, 2)),
-          checkoutSettings: S.optional(__S(164, __c5, 4)),
+          verification: __S(288, __c9, 0),
+          brand: S.optional(__S(289, __c9, 1)),
+          colors: S.optional(__S(290, __c9, 2)),
+          checkoutSettings: S.optional(__S(291, __c9, 3)),
           url: S.optional(S.String),
           supportEmail: S.optional(S.String),
-          withdrawFees: __S(170, __c5, 10),
-          customWithdrawFees: S.optional(__S(171, __c5, 11)),
-          customPayInFees: S.optional(__S(173, __c5, 13)),
-          apiKeys: __S(175, __c5, 15),
+          withdrawFees: __S(297, __c9, 9),
+          customWithdrawFees: S.optional(__S(298, __c9, 10)),
+          customPayInFees: S.optional(__S(300, __c9, 12)),
+          customPayInFeesBundling: S.optional(__S(301, __c9, 13)),
+          apiKeys: __S(303, __c9, 15),
           kycType: S.String,
           settlementToken: S.String,
-          settlementAddresses: S.optional(__S(178, __c5, 18)),
-          users: __S(180, __c5, 20),
-          ubos: __S(182, __c5, 22),
-          goLiveChecklist: __S(187, __c5, 27),
-          webhookSettings: S.optional(__S(188, __c5, 28)),
-          cardSettings: __S(195, __c6, 3),
-          achSettings: __S(196, __c6, 4),
-          wireSettings: __S(197, __c6, 5),
-          pixSettings: __S(198, __c6, 6),
-          ibanSettings: __S(199, __c6, 7),
-          cryptoPayinSettings: __S(201, __c6, 9),
-          cryptoPayoutSettings: S.optional(__S(203, __c6, 11)),
-          cashAppSettings: __S(204, __c6, 12),
-          paypalSettings: __S(205, __c6, 13),
-          venmoSettings: __S(206, __c6, 14),
-          apaSettings: __S(204, __c6, 12),
-          blockConfig: S.optional(__S(209, __c6, 17)),
+          settlementAddresses: S.optional(__S(306, __c9, 18)),
+          users: __S(308, __c9, 20),
+          ubos: __S(310, __c9, 22),
+          goLiveChecklist: __S(315, __c9, 27),
+          webhookSettings: S.optional(__S(316, __c9, 28)),
+          cardSettings: __S(324, __c10, 4),
+          achSettings: __S(325, __c10, 5),
+          wireSettings: __S(326, __c10, 6),
+          pixSettings: __S(327, __c10, 7),
+          ibanSettings: __S(328, __c10, 8),
+          cryptoPayinSettings: __S(330, __c10, 10),
+          cryptoPayoutSettings: S.optional(__S(332, __c10, 12)),
+          cashAppSettings: __S(333, __c10, 13),
+          paypalSettings: __S(334, __c10, 14),
+          venmoSettings: __S(335, __c10, 15),
+          apaSettings: __S(333, __c10, 13),
+          blockConfig: S.optional(__S(338, __c10, 18)),
           hideBranding: S.Boolean,
           onlyShowTotal: S.Boolean,
           riskInsights: S.Boolean,
-          fraudNetwork: S.optional(__S(210, __c6, 18)),
-          billingEmails: S.optional(__S(32, __c1, 0)),
-          withdrawFeePayment: S.optional(__S(211, __c6, 19)),
+          fraudNetwork: S.optional(__S(339, __c10, 19)),
+          billingEmails: S.optional(__S(256, __c8, 0)),
+          withdrawFeePayment: S.optional(__S(340, __c10, 20)),
           requireAniCheck: S.Boolean,
           bankPayoutProvider: S.optional(S.Boolean),
           ibanPayoutProviders: S.optional(S.Boolean),
@@ -2370,46 +2727,156 @@ function __c6(j: number): any {
           rtpDwolla: S.optional(S.Boolean),
           pixPayoutProviders: S.optional(S.Boolean),
           eftPayoutProviders: S.optional(S.Boolean),
-          localRailPayoutProviders: S.optional(__S(212, __c6, 20)),
+          localRailPayoutProviders: S.optional(__S(341, __c10, 21)),
           p2cPayoutProviders: S.optional(S.Boolean),
           venmoPayoutProviders: S.optional(S.Boolean),
           paypalPayoutProviders: S.optional(S.Boolean),
           wirePayoutProvider: S.optional(S.Boolean),
           cryptoPayoutProviders: S.optional(S.Boolean),
           interacPayoutProviders: S.optional(S.Boolean),
-          interacSettings: __S(213, __c6, 21),
-          maxTransactionAmount: S.optional(__S(165, __c5, 5)),
-          minTransactionAmount: S.optional(__S(165, __c5, 5)),
+          interacSettings: __S(342, __c10, 22),
+          maxTransactionAmount: S.optional(__S(292, __c9, 4)),
+          minTransactionAmount: S.optional(__S(292, __c9, 4)),
           parent: S.optional(S.String),
           isIsv: S.optional(S.Boolean),
           globalOnboarding: S.optional(S.Boolean),
           creditSeed: S.String,
-          enforceJwt: S.Boolean,
           enforceCheckoutJwt: S.optional(S.Boolean),
           externalVerificationLinks: S.optional(S.Boolean),
-          whitelistedAncestorUrls: S.optional(__S(32, __c1, 0)),
-          blocked: S.optional(__S(214, __c6, 22)),
-          vendorSettings: S.optional(__S(217, __c6, 25)),
-          bankSettlementOptions: S.optional(__S(218, __c6, 26)),
-          interchangeFees: __S(220, __c6, 28),
+          whitelistedAncestorUrls: S.optional(__S(256, __c8, 0)),
+          blocked: S.optional(__S(343, __c10, 23)),
+          vendorSettings: S.optional(__S(346, __c10, 26)),
+          bankSettlementOptions: S.optional(__S(347, __c10, 27)),
+          interchangeFees: __S(349, __c10, 29),
           enforceLivenessKyc: S.optional(S.Boolean),
           kycMinAge: S.optional(S.Number),
-          embeddedAccountSettings: S.optional(__S(221, __c6, 29)),
+          embeddedAccountSettings: S.optional(__S(350, __c10, 30)),
           acceptedToS: S.optional(S.Boolean),
           chargebackFeeCents: S.optional(S.Number),
           dailyStatementsEnabled: S.optional(S.Boolean),
           statementTimezone: S.optional(S.String),
-          chargebackEmails: S.optional(__S(32, __c1, 0)),
-          fraudEmails: S.optional(__S(32, __c1, 0)),
-          customerDefaultOverrideLimit: S.optional(__S(165, __c5, 5)),
-          customerOverrideLimitCeiling: S.optional(__S(165, __c5, 5)),
-          customerDefaultExposureLimit: S.optional(__S(165, __c5, 5)),
+          chargebackEmails: S.optional(__S(256, __c8, 0)),
+          fraudEmails: S.optional(__S(256, __c8, 0)),
+          customerDefaultOverrideLimit: S.optional(__S(292, __c9, 4)),
+          customerOverrideLimitCeiling: S.optional(__S(292, __c9, 4)),
+          customerDefaultExposureLimit: S.optional(__S(292, __c9, 4)),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalMerchantResponse" });
   }
 }
-function __c7(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          submerchantId: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/submerchant/{submerchantId}/onboarding", code: 200 }),
+        ),
+      ).annotate({ identifier: "GetSubmerchantOnboardingRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          status: S.String,
+          dependsOn: __S(224, __c7, 0),
+          blockedBy: __S(224, __c7, 0),
+          completionMethods: __S(224, __c7, 0),
+        }),
+      ).annotate({ identifier: "OnboardingStep" });
+    case 1:
+      return S.Array(__S(384, __c12, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          mode: S.String,
+          initialOnboardingAssignmentId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OnboardingQuestionsSummary" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          merchantId: S.String,
+          status: S.String,
+          requirementsStatus: S.String,
+          requirementsRevision: S.Number,
+          openRfiCount: S.Number,
+          steps: __S(385, __c12, 1),
+          questions: __S(386, __c12, 2),
+          applicationReopenedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OnboardingSummary" });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          submerchantId: S.String.pipe(T.Label()),
+        }).pipe(T.Http({ method: "GET", uri: "/submerchant/{submerchantId}/profile", code: 200 })),
+      ).annotate({ identifier: "GetSubmerchantProfileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          fields: __S(453, __c14, 5),
+          submitted: S.Boolean,
+          submittedAt: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SubmerchantProfileResponse" });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          label: S.String,
+          retired: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "MerchantProfileFieldOption" });
+    case 1:
+      return S.Array(__S(448, __c14, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          setBy: S.String,
+          level: S.String,
+          allowedOptions: S.optional(__S(256, __c8, 0)),
+        }),
+      ).annotate({ identifier: "SubmerchantProfileFieldPolicy" });
+    case 3:
+      return S.Array(__S(450, __c14, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          slug: S.String,
+          label: S.String,
+          description: S.optional(S.String),
+          type: S.String,
+          section: S.String,
+          options: S.optional(__S(449, __c14, 1)),
+          maxItems: S.optional(S.Number),
+          value: S.optional(S.Unknown),
+          required: S.Boolean,
+          requiredWhen: S.optional(S.Unknown),
+          visible: S.Boolean,
+          visibleWhen: S.optional(S.Unknown),
+          locked: S.Boolean,
+          policies: __S(451, __c14, 3),
+        }),
+      ).annotate({ identifier: "SubmerchantProfileField" });
+    case 5:
+      return S.Array(__S(452, __c14, 4));
+  }
+}
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2420,67 +2887,11 @@ function __c7(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/submerchant", code: 200 })),
       ).annotate({ identifier: "GetSubmerchantsRequest" });
     case 1:
-      return S.Array(__S(222, __c6, 30));
+      return S.Array(__S(351, __c10, 31));
     case 2:
-      return S.suspend(() => __S(225, __c7, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(481, __c15, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSubmerchantsResponse",
       });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          submerchantId: S.String.pipe(T.Label()),
-          dba: S.optional(S.String),
-          industry: S.optional(S.String),
-          businessEmail: S.optional(S.String),
-          billingEmail: S.optional(S.String),
-          billingEmailSameAsBusinessEmail: S.optional(S.Boolean),
-          businessPhoneNumber: S.optional(S.String),
-          businessPhoneCountryCode: S.optional(S.String),
-          websiteUrls: S.optional(__S(32, __c1, 0)),
-          developmentUrls: S.optional(__S(32, __c1, 0)),
-          privacyPolicyUrl: S.optional(S.String),
-          termsOfServiceUrl: S.optional(S.String),
-          returnPolicyUrl: S.optional(S.String),
-          payinMethods: S.optional(S.String),
-          payoutMethods: S.optional(S.String),
-          endUserJurisdictions: S.optional(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/submerchant/{submerchantId}", code: 200 })),
-      ).annotate({ identifier: "UpdateSubmerchantRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          products: S.optional(S.String),
-          endUserJurisdictions: S.optional(S.String),
-          payoutMethods: S.optional(S.String),
-          payinMethods: S.optional(S.String),
-          returnPolicyUrl: S.optional(S.String),
-          termsOfServiceUrl: S.optional(S.String),
-          privacyPolicyUrl: S.optional(S.String),
-          developmentWebsiteDetails: S.optional(S.String),
-          developmentUrl5: S.optional(S.String),
-          developmentUrl4: S.optional(S.String),
-          developmentUrl3: S.optional(S.String),
-          developmentUrl2: S.optional(S.String),
-          developmentUrl: S.optional(S.String),
-          websiteUrl5: S.optional(S.String),
-          websiteUrl4: S.optional(S.String),
-          websiteUrl3: S.optional(S.String),
-          websiteUrl2: S.optional(S.String),
-          websiteUrl: S.optional(S.String),
-          businessPhoneCountryCode: S.optional(S.String),
-          businessPhoneNumber: S.optional(S.String),
-          billingEmail: S.optional(S.String),
-          businessEmail: S.optional(S.String),
-          industry: S.optional(S.String),
-          dba: S.optional(S.String),
-          warnings: S.optional(__S(65, __c2, 1)),
-          merchantId: S.String,
-        }),
-      ).annotate({ identifier: "PatchSubmerchantResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

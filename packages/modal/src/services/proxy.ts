@@ -34,7 +34,13 @@ export class ProxyAlreadyExists
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 6 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The proxy or proxy IP doesn't exist (gRPC NOT_FOUND). */
 export class ProxyNotFound
@@ -46,7 +52,13 @@ export class ProxyNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateProxyRequest {
   name?: string | undefined;
@@ -58,7 +70,8 @@ export type ProxyIpStatus =
   | "PROXY_IP_STATUS_CREATING"
   | "PROXY_IP_STATUS_ONLINE"
   | "PROXY_IP_STATUS_TERMINATED"
-  | "PROXY_IP_STATUS_UNHEALTHY";
+  | "PROXY_IP_STATUS_UNHEALTHY"
+  | (string & {});
 export interface ProxyIp {
   proxyIp: string;
   status: ProxyIpStatus;

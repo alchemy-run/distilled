@@ -1,0 +1,165 @@
+{
+  "description": "Operation names the spec does not give: 32 operation(s) have no `x-fern-sdk-group-name` / `x-fern-sdk-method-name` and no dotted operationId. Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#ListAccountRulesets",
+      "path": "/shapes/com.cloudflare.rulesets#ListRulesetsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#CreateAccountRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#CreateRulesetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#DeleteAccountRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#DeleteRulesetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#GetAccountRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#GetRulesetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#UpdateAccountRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#UpdateRulesetForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#CreateAccountRulesetRule",
+      "path": "/shapes/com.cloudflare.rulesets#CreateRuleForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#DeleteAccountRulesetRule",
+      "path": "/shapes/com.cloudflare.rulesets#DeleteRuleForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#UpdateAccountRulesetRule",
+      "path": "/shapes/com.cloudflare.rulesets#EditRuleForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#ListAccountRulesetVersions",
+      "path": "/shapes/com.cloudflare.rulesets#ListVersionsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#DeleteAccountRulesetVersion",
+      "path": "/shapes/com.cloudflare.rulesets#DeleteVersionForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#GetAccountRulesetVersion",
+      "path": "/shapes/com.cloudflare.rulesets#GetVersionForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#ListAccountRulesetVersionRulesByTag",
+      "path": "/shapes/com.cloudflare.rulesets#ListVersionRulesByTagForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#GetAccountEntrypointRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#GetEntrypointForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#UpdateAccountEntrypointRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#UpdateEntrypointForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#ListAccountEntrypointRulesetVersions",
+      "path": "/shapes/com.cloudflare.rulesets#ListEntrypointVersionsForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#GetAccountEntrypointRulesetVersion",
+      "path": "/shapes/com.cloudflare.rulesets#GetEntrypointVersionForAccount"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#ListZoneRulesets",
+      "path": "/shapes/com.cloudflare.rulesets#ListRulesetsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#CreateZoneRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#CreateRulesetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#DeleteZoneRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#DeleteRulesetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#GetZoneRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#GetRulesetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#UpdateZoneRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#UpdateRulesetForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#CreateZoneRulesetRule",
+      "path": "/shapes/com.cloudflare.rulesets#CreateRuleForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#DeleteZoneRulesetRule",
+      "path": "/shapes/com.cloudflare.rulesets#DeleteRuleForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#UpdateZoneRulesetRule",
+      "path": "/shapes/com.cloudflare.rulesets#EditRuleForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#ListZoneRulesetVersions",
+      "path": "/shapes/com.cloudflare.rulesets#ListVersionsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#DeleteZoneRulesetVersion",
+      "path": "/shapes/com.cloudflare.rulesets#DeleteVersionForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#GetZoneRulesetVersion",
+      "path": "/shapes/com.cloudflare.rulesets#GetVersionForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#ListZoneRulesetVersionRulesByTag",
+      "path": "/shapes/com.cloudflare.rulesets#ListVersionRulesByTagForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#GetZoneEntrypointRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#GetEntrypointForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#UpdateZoneEntrypointRuleset",
+      "path": "/shapes/com.cloudflare.rulesets#UpdateEntrypointForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#ListZoneEntrypointRulesetVersions",
+      "path": "/shapes/com.cloudflare.rulesets#ListEntrypointVersionsForZone"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.rulesets#GetZoneEntrypointRulesetVersion",
+      "path": "/shapes/com.cloudflare.rulesets#GetEntrypointVersionForZone"
+    }
+  ]
+}

@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,7 +104,13 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface CreateTeamRequestAttributionUtm {
   /** UTM source */
@@ -295,7 +325,9 @@ export type TeamDefaultRolesTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -415,7 +447,10 @@ export type TeamDeploymentStorageRolloutCohort =
   | "high"
   | "low"
   | "medium"
+  | "medium_no_billing_history"
   | "medium_plus"
+  | "medium_under_50g"
+  | "medium_under_5_percent"
   | "metered_opt_in";
 export type TeamDeploymentStorageRolloutMeterReason =
   | "low_scheduled"
@@ -424,6 +459,10 @@ export type TeamDeploymentStorageRolloutMeterReason =
 /** Pro deployment-storage pricing rollout cohort and milestones. Absent when the team has not been placed in a rollout cohort yet. */
 export interface TeamDeploymentStorageRollout {
   cohort: TeamDeploymentStorageRolloutCohort;
+  /** When a temporary 100% storage discount was applied ahead of metering. */
+  discountAppliedAt?: number | undefined;
+  /** How many days that discount was granted for. */
+  discountDays?: number | undefined;
   /** When team-wide metering was recorded for this rollout. */
   meteredAt?: number | undefined;
   meterReason?: TeamDeploymentStorageRolloutMeterReason | undefined;
@@ -517,7 +556,9 @@ export type TeamMembershipTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -648,7 +689,9 @@ export type TeamSamlRolesValueCase1TeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -795,7 +838,7 @@ export interface Team {
   personalAccessTokensInvalidatedAt?: number | undefined;
   /** Whether the team is a platform team. */
   platform?: boolean | undefined;
-  /** The hostname that is current set as preview deployment suffix. */
+  /** The hostname that is currently set as the Custom Domain Suffix (formerly Preview Deployment Suffix). */
   previewDeploymentSuffix?: string | null | undefined;
   /** Is remote caching enabled for this team */
   remoteCaching?: TeamConnect | undefined;
@@ -946,7 +989,9 @@ export type GetTeamMembersResponseEmailInviteCodesItemTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -1190,7 +1235,9 @@ export type TeamLimitedMembershipTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -1369,7 +1416,9 @@ export type InvitedTeamMemberTeamPermissionsItem =
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
   | "AiGatewayUser"
+  | "AiTranscriptsFromTeamViewer"
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "CreateProject"
   | "EnvVariableManager"
   | "EnvironmentManager"
@@ -1582,7 +1631,7 @@ export interface UpdateTeamRequestDefaultDeploymentProtectionPasswordProtection 
     | UpdateTeamRequestDefaultDeploymentProtectionPasswordProtectionDeploymentType
     | (string & {});
   /** The password that will be used to protect Project Deployments */
-  password?: string | Redacted.Redacted<string> | null | undefined;
+  password?: Redacted.Redacted<string> | null | undefined;
 }
 /** Specify if the Vercel Authentication (SSO Protection) will apply to every Deployment Target or just Preview */
 export type UpdateTeamRequestDefaultDeploymentProtectionSsoProtectionDeploymentType =
@@ -1864,7 +1913,7 @@ export interface UpdateTeamRequest {
   emailDomain?: string | null | undefined;
   /** The name of the team. */
   name?: string | undefined;
-  /** Suffix that will be used for all preview deployments. */
+  /** Custom Domain Suffix (formerly Preview Deployment Suffix) that will be used for all preview deployments. */
   previewDeploymentSuffix?: string | null | undefined;
   /** Create a new invite code and replace the current one. */
   regenerateInviteCode?: boolean | undefined;
@@ -1912,6 +1961,7 @@ export interface UpdateTeamRequest {
 }
 export type UpdateTeamMemberRequestTeamPermissionsItem =
   | "ConnectorManager"
+  | "ConnectorProjectDeveloper"
   | "IntegrationManager"
   | "CreateProject"
   | "FullProductionDeployment"
@@ -1927,14 +1977,15 @@ export type UpdateTeamMemberRequestTeamPermissionsItem =
   | "AiGatewayBudgetManager"
   | "AiGatewayTranscriptsManager"
   | "AiGatewayTranscriptsViewer"
+  | "AiTranscriptsFromTeamViewer"
   | "V0Builder"
   | "V0Chatter"
   | "V0Viewer";
-/** The team permissions to set for the member. Permissions must be available to the team and compatible with the team roles assigned to the member. */
+/** The team permissions to set for the member. Permissions must be available to the team and compatible with the team roles assigned to the member. For confirmed Directory Sync members, omit this field or send the unchanged permission set. */
 export type UpdateTeamMemberRequestTeamPermissionsList = Array<
   UpdateTeamMemberRequestTeamPermissionsItem | (string & {})
 >;
-/** The project role of the member that will be added. \"null\" will remove this project level role. */
+/** The project role of the member that will be added. "null" will remove this project level role. */
 export type UpdateTeamMemberRequestProjectsItemRole =
   | "ADMIN"
   | "PROJECT_VIEWER"
@@ -1942,7 +1993,7 @@ export type UpdateTeamMemberRequestProjectsItemRole =
 export interface UpdateTeamMemberRequestProjectsItem {
   /** The ID of the project. */
   projectId: string;
-  /** The project role of the member that will be added. \"null\" will remove this project level role. */
+  /** The project role of the member that will be added. "null" will remove this project level role. */
   role: UpdateTeamMemberRequestProjectsItemRole | (string & {}) | null;
 }
 export type UpdateTeamMemberRequestProjectsList = Array<UpdateTeamMemberRequestProjectsItem>;
@@ -1957,7 +2008,7 @@ export interface UpdateTeamMemberRequest {
   confirmed?: boolean | undefined;
   /** The role in the team of the member. */
   role?: string | undefined;
-  /** The team permissions to set for the member. Permissions must be available to the team and compatible with the team roles assigned to the member. */
+  /** The team permissions to set for the member. Permissions must be available to the team and compatible with the team roles assigned to the member. For confirmed Directory Sync members, omit this field or send the unchanged permission set. */
   teamPermissions?: UpdateTeamMemberRequestTeamPermissionsList | undefined;
   projects?: UpdateTeamMemberRequestProjectsList | undefined;
   joinedFrom?: UpdateTeamMemberRequestJoinedFrom | undefined;
@@ -1966,8 +2017,8 @@ export interface UpdateTeamMemberResponse {
   /** ID of the team. */
   id: string;
 }
-export type CreateTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** Create a Team Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. */
+export type CreateTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
+/** Create a Team Create a new Team under your account. You need to send a POST request with the desired Team slug, and optionally the Team name. To create a team in an organization, use `POST /v1/organizations/{organizationId}/teams`. */
 export const createTeam: API.OperationMethod<
   CreateTeamRequest,
   CreateTeamResponse,
@@ -1976,7 +2027,7 @@ export const createTeam: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(514, __c16, 2) as any as S.Schema<CreateTeamRequest>,
   output: __S(515, __c16, 3) as any as S.Schema<CreateTeamResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -2130,7 +2181,7 @@ export const getTeams: API.OperationMethod<
   span: "GetTeams",
 }));
 
-export type InviteUserToTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type InviteUserToTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Invite a user Invite a user to join the team specified in the URL. The authenticated user needs to be an `OWNER` in order to successfully invoke this endpoint. The user to be invited must be specified by email. */
 export const inviteUserToTeam: API.OperationMethod<
   InviteUserToTeamRequest,
@@ -2140,7 +2191,7 @@ export const inviteUserToTeam: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(292, __c9, 4) as any as S.Schema<InviteUserToTeamRequest>,
   output: __S(293, __c9, 5) as any as S.Schema<InvitedTeamMember>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -2190,7 +2241,7 @@ export const removeTeamMember: API.OperationMethod<
   span: "RemoveTeamMember",
 }));
 
-export type RequestAccessToTeamError = BadRequest | Forbidden | NotFound | VercelOpError;
+export type RequestAccessToTeamError = BadRequest | Forbidden | NotFound | Conflict | VercelOpError;
 /** Request access to a team Request access to a team as a member. An owner has to approve the request. Only 100 users can request access to a team at the same time. Organization-directory access must be granted through the directory administrator. */
 export const requestAccessToTeam: API.OperationMethod<
   RequestAccessToTeamRequest,
@@ -2200,7 +2251,7 @@ export const requestAccessToTeam: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(385, __c12, 1) as any as S.Schema<RequestAccessToTeamRequest>,
   output: __S(387, __c12, 3) as any as S.Schema<RequestAccessToTeamResponse>,
-  errors: [BadRequest, Forbidden, NotFound],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
   retry: Retry.Retry,
@@ -2257,7 +2308,7 @@ export type UpdateTeamMemberError =
   | NotFound
   | Conflict
   | VercelOpError;
-/** Update a Team Member Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. Organization-directory-managed team access and roles must be changed through the organization's identity provider. Unsupported changes return `organization_directory_managed`; supported local assignments remain editable. A pending membership superseded by Directory Sync cannot receive direct v0 roles. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused. */
+/** Update a Team Member Update the membership of a Team Member on the Team specified by `teamId`, such as changing the _role_ of the member, or confirming a request to join the Team for an unconfirmed member. For members managed by team or organization Directory Sync, team roles and direct team permissions are read-only. Changes return `directory_sync_enabled` or `organization_directory_managed`, respectively. You can still update eligible project roles and local access groups, including groups that grant v0 access. The authenticated user must be an `OWNER` of the Team. An update that would leave the Team's organization without an organization admin is refused. Once an organization no longer reads organization roles from its billing Team, a change to `OrgAdmin` or `OrgViewer` there is refused with `organization_permissions_moved`. Organization admins are managed through `/v1/organizations/:id/admin` instead. */
 export const updateTeamMember: API.OperationMethod<
   UpdateTeamMemberRequest,
   UpdateTeamMemberResponse,
@@ -2404,6 +2455,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           cohort: S.String,
+          discountAppliedAt: S.optional(S.Number),
+          discountDays: S.optional(S.Number),
           meteredAt: S.optional(S.Number),
           meterReason: S.optional(S.String),
           retentionAppliedAt: S.optional(S.Number),

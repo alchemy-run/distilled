@@ -142,7 +142,7 @@ export interface ResolvedToolPolicy {
   input_schema: ResolvedToolPolicyInputSchemaMap;
   /** Whether the canonical gateway heuristic treats this tool as destructive. */
   is_destructive: boolean;
-  /** Whether the tool only reads data: the server marks it readOnlyHint and its name starts with a read verb and has no write or destructive verb. */
+  /** Whether the gateway classifies the tool as read-only. It requires readOnlyHint, a leading read verb, and no destructive verb or hint. A write verb disqualifies the tool unless the catalog lists an exception for the exact server URL and tool name. */
   is_read_only: boolean;
   /** Effective state for the scope. * `approved` - Approved * `needs_approval` - Needs approval * `do_not_use` - Do not use */
   policy_state: MCPToolApprovalStateEnum;
@@ -269,7 +269,10 @@ export type MCPGatewayServerRevokedUserIdsList = Array<number>;
 export interface MCPGatewayServer {
   id: string;
   name: string;
+  /** MCP server URL. Project admins and the member who registered the server get the full URL; other members get only its scheme and host. */
   url: string;
+  /** True when url holds only the server's origin because its full URL is hidden from the requester. A hidden URL can equal a catalog template's URL without being that server. */
+  url_hidden: boolean;
   description: string;
   category: MCPServerCategoryEnum;
   /** Fixed authentication type for catalog templates. Null for custom servers, where members choose. * `api_key` - API Key * `oauth` - OAuth */
@@ -343,7 +346,7 @@ export interface MCPServiceAccountServer {
   name: string;
   /** Server description. */
   description: string;
-  /** MCP server URL. Clients derive a brand icon from it when icon_domain is empty. */
+  /** MCP server URL. Clients derive a brand icon from it when icon_domain is empty. Project admins and the member who registered the server get the full URL; other members get only its scheme and host. */
   url: string;
   /** Deprecated brand icon key. Empty for custom servers. */
   icon_key: string;
@@ -1908,6 +1911,7 @@ function __c33(j: number): any {
           id: S.String,
           name: S.String,
           url: S.String,
+          url_hidden: S.Boolean,
           description: S.String,
           category: S.String,
           template_auth_type: S.NullOr(S.String),

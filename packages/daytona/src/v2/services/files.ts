@@ -45,7 +45,11 @@ export class AtomicUploadUnsupported
     [{ status: 409, body: { "/code": "ATOMIC_UPLOAD_UNSUPPORTED" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorEnvelope | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `FILE_ACCESS_DENIED` (HTTP 403, source `DAYTONA_DAEMON`). */
@@ -63,7 +67,11 @@ export class FileAccessDenied
     [{ status: 403, body: { "/code": "FILE_ACCESS_DENIED" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorEnvelope | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `FILE_NOT_FOUND` (HTTP 404, source `DAYTONA_DAEMON`). */
@@ -81,7 +89,11 @@ export class FileNotFound
     [{ status: 404, body: { "/code": "FILE_NOT_FOUND" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorEnvelope | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `INVALID_FILE_PATH` (HTTP 400, source `DAYTONA_DAEMON`). */
@@ -99,7 +111,11 @@ export class InvalidFilePath
     [{ status: 400, body: { "/code": "INVALID_FILE_PATH" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorEnvelope | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** Daytona error `UNSUPPORTED_OPERATION` (HTTP 400, source `DAYTONA_DAEMON`). */
@@ -117,7 +133,11 @@ export class UnsupportedOperation
     [{ status: 400, body: { "/code": "UNSUPPORTED_OPERATION" } }],
   )
 {
+  declare readonly message: string;
+  declare readonly source?: string | null;
+  declare readonly trace_id?: string | null;
   declare readonly body?: ErrorEnvelope | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateFolderRequest {

@@ -1,0 +1,17 @@
+{
+  "description": "Align security_txt#Update with distilled cloudflare/security-txt putSecurityTxt",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.security_txt#UpdateSecurityTxt/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.security_txt#Forbidden"
+        },
+        {
+          "target": "com.cloudflare.security_txt#SecurityTxtInvalid"
+        }
+      ]
+    }
+  ]
+}

@@ -35,7 +35,7 @@ export type GetNodesByNodeScanResponse = GetNodesByNodeScanResult;
 export interface GetNodesByNodeScanCifsRequest {
   domain?: string | undefined;
   node: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   server: string;
   username?: string | undefined;
 }
@@ -95,7 +95,7 @@ export type GetNodesByNodeScanNvmeofResponse = GetNodesByNodeScanNvmeofResult;
 export interface GetNodesByNodeScanPbsRequest {
   fingerprint?: string | undefined;
   node: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   port?: number | undefined;
   server: string;
   username: string;

@@ -35,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +52,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +69,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +86,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Filter by scope type */
 export type GetProjectBoxesRequestScopeType = "target" | "branch" | "customEnvironment";
@@ -88,6 +112,8 @@ export interface GetProjectBoxesRequest {
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
 }
+/** Target CPU architecture. Defaults to amd64. */
+export type GetProjectBoxesResponseDaemonsItemConfigArchitecture = "amd64" | "arm64";
 export type GetProjectBoxesResponseDaemonsItemConfigCommandList = Array<string>;
 /** Configured instances before the overrides. Present only when overrides exist. */
 export type GetProjectBoxesResponseDaemonsItemConfigConfiguredInstancesCase1Map = {
@@ -137,14 +163,20 @@ export interface GetProjectBoxesResponseDaemonsItemConfigResources {
   requests: GetProjectBoxesResponseDaemonsItemConfigResourcesRequests;
 }
 export interface GetProjectBoxesResponseDaemonsItemConfig {
+  /** Target CPU architecture. Defaults to amd64. */
+  architecture?: GetProjectBoxesResponseDaemonsItemConfigArchitecture | undefined;
   command?: GetProjectBoxesResponseDaemonsItemConfigCommandList | undefined;
   configuredInstances?: GetProjectBoxesResponseDaemonsItemConfigConfiguredInstances | undefined;
   image: GetProjectBoxesResponseDaemonsItemConfigImage;
   instances: GetProjectBoxesResponseDaemonsItemConfigInstances;
   livenessProbe?: GetProjectBoxesResponseDaemonsItemConfigLivenessProbe | undefined;
+  /** ID of the perimeter the daemon runs in. Absent when it runs in none. */
+  perimeter?: string | undefined;
   resources: GetProjectBoxesResponseDaemonsItemConfigResources;
   terminationGracePeriodSeconds?: number | undefined;
 }
+/** CPU architecture at launch. Defaults to amd64. */
+export type GetProjectBoxesResponseDaemonsItemInstancesItemsItemArchitecture = "amd64" | "arm64";
 /** Quick restarts of the user container in a row. Absent when there are none. */
 export interface GetProjectBoxesResponseDaemonsItemInstancesItemsItemProcess {
   lastExitCode?: number | undefined;
@@ -153,6 +185,8 @@ export interface GetProjectBoxesResponseDaemonsItemInstancesItemsItemProcess {
 }
 export interface GetProjectBoxesResponseDaemonsItemInstancesItemsItem {
   alive?: boolean | undefined;
+  /** CPU architecture at launch. Defaults to amd64. */
+  architecture?: GetProjectBoxesResponseDaemonsItemInstancesItemsItemArchitecture | undefined;
   id: string;
   image?: string | undefined;
   lastCheckedAt?: string | undefined;
@@ -221,7 +255,7 @@ export interface GetProjectBoxesResponse {
 }
 /** The deployment target for the daemon configuration. */
 export type PutProjectDaemonInstancesRequestTarget = "production" | "preview";
-/** Instance count overrides for the given regions, for example { \"iad1\": 1 }. Overrides of regions not in the map are kept. A `null` count removes the region's override. An empty map removes all overrides. */
+/** Instance count overrides for the given regions, for example { "iad1": 1 }. Overrides of regions not in the map are kept. A `null` count removes the region's override. An empty map removes all overrides. */
 export type PutProjectDaemonInstancesRequestBodyMap = { [key: string]: number | null | undefined };
 export interface PutProjectDaemonInstancesRequest {
   /** The unique project identifier or the project name */
@@ -393,11 +427,13 @@ function __c0(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
+          architecture: S.optional(S.String),
           command: S.optional(__S(1, __c0, 1)),
           configuredInstances: S.optional(S.Unknown),
           image: __S(2, __c0, 2),
           instances: S.Unknown,
           livenessProbe: S.optional(__S(6, __c0, 6)),
+          perimeter: S.optional(S.String),
           resources: __S(8, __c0, 8),
           terminationGracePeriodSeconds: S.optional(S.Number),
         }),
@@ -414,6 +450,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           alive: S.optional(S.Boolean),
+          architecture: S.optional(S.String),
           id: S.String,
           image: S.optional(S.String),
           lastCheckedAt: S.optional(S.String),

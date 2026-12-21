@@ -142,12 +142,12 @@ export interface ConfigureLogsRequest {
   Id: string;
   IngressAccessLogs?: IngressAccessLogs | undefined;
 }
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export interface IngestEndpoint {
   Id?: string | undefined;
-  Password?: string | redacted.Redacted<string> | undefined;
+  Password?: redacted.Redacted<string> | undefined;
   Url?: string | undefined;
-  Username?: string | redacted.Redacted<string> | undefined;
+  Username?: redacted.Redacted<string> | undefined;
 }
 export type __listOfIngestEndpoint = IngestEndpoint[];
 const __listOfIngestEndpoint = /*@__PURE__*/ __L.at(__c17, 2);

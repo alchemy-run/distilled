@@ -111,7 +111,8 @@ export type RedirectActionRedirectResponseCode =
   | "FOUND"
   | "SEE_OTHER"
   | "TEMPORARY_REDIRECT"
-  | "PERMANENT_REDIRECT";
+  | "PERMANENT_REDIRECT"
+  | (string & {});
 /** A redirect action resource. */
 export interface RedirectAction {
   /** URI scheme replacement. If `http` or `https` scheme is to be replaced and `80` or `443` port is specified in the original URI, the port is also removed. If not specified, the original scheme and port are used. */
@@ -127,7 +128,7 @@ export interface RedirectAction {
   /** Removes URI query. */
   removeQuery?: boolean | undefined;
   /** HTTP status code to use in redirect responses. */
-  responseCode?: RedirectActionRedirectResponseCode | (string & {}) | undefined;
+  responseCode?: RedirectActionRedirectResponseCode | undefined;
 }
 /** A health check payload resource. */
 export interface Payload {
@@ -181,11 +182,12 @@ export type GrpcStatusResponseActionStatus =
   | "UNAUTHENTICATED"
   | "UNIMPLEMENTED"
   | "INTERNAL"
-  | "UNAVAILABLE";
+  | "UNAVAILABLE"
+  | (string & {});
 /** A gRPC status response action resource. */
 export interface GrpcStatusResponseAction {
   /** gRPC [status code](https://grpc.github.io/grpc/core/md_doc_statuscodes.html) to use in responses. */
-  status?: GrpcStatusResponseActionStatus | (string & {}) | undefined;
+  status?: GrpcStatusResponseActionStatus | undefined;
 }
 /** A gRPC route configuration resource. */
 export interface GrpcRoute {
@@ -210,7 +212,7 @@ export interface HeaderModification {
   rename?: string | undefined;
 }
 export type HeaderModificationList = Array<HeaderModification>;
-export type RBACAction = "ACTION_UNSPECIFIED" | "ALLOW" | "DENY";
+export type RBACAction = "ACTION_UNSPECIFIED" | "ALLOW" | "DENY" | (string & {});
 export interface PrincipalHeaderMatcher {
   /** Specifies the name of the header in the request. */
   name?: string | undefined;
@@ -236,7 +238,7 @@ export type PrincipalsList = Array<Principals>;
 /** Role Based Access Control (RBAC) provides router, virtual host, and route access control for the ALB service. Requests are allowed or denied based on the `action` and whether a matching principal is found. For instance, if the action is ALLOW and a matching principal is found the request should be allowed. */
 export interface RBAC {
   /** The action to take if a principal matches. Every action either allows or denies a request. */
-  action?: RBACAction | (string & {}) | undefined;
+  action?: RBACAction | undefined;
   /** Required. A match occurs when at least one matches the request. */
   principals?: PrincipalsList | undefined;
 }

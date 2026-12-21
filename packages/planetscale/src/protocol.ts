@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * PlanetScaleProtocol -- hand-written.
  *
@@ -19,9 +17,17 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * map to the operation's typed error classes by status, then the shared
  * HTTP-status classes, then {@link UnknownPlanetScaleError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
-import { Credentials, formatHeaders } from "./credentials.ts";
+import { ApiBaseUrl, Credentials, formatHeaders } from "./credentials.ts";
 import {
   UnknownPlanetScaleError,
   PlanetScaleParseError,
@@ -36,10 +42,22 @@ import {
  * explicitly so the compiler never infers these back out of the schema
  * generics.
  */
-export type PlanetScaleOpError = PlanetScaleServiceError | ErrorOf<typeof PlanetScaleProtocol>;
+export type PlanetScaleOpError =
+  | PlanetScaleServiceError
+  | ErrorOf<typeof PlanetScaleProtocol | typeof PlanetScalePublicProtocol>;
 
 /** Context (requirements) shared by every generated PlanetScale operation. */
 export type PlanetScaleOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials (`PlanetScalePublicProtocol`). */
+export type PlanetScalePublicOpContext = HttpClient.HttpClient;
+
+// PlanetScale's error body is `{ code: string, message?: string }` -- the
+// factory's default lenient envelope covers it.
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownPlanetScaleError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new PlanetScaleParseError({ body, cause }),
+};
 
 export const PlanetScaleProtocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
@@ -47,8 +65,13 @@ export const PlanetScaleProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => formatHeaders(creds),
-  // PlanetScale's error body is `{ code: string, message?: string }` -- the
-  // factory's default lenient envelope covers it.
-  unknownError: (info) => new UnknownPlanetScaleError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new PlanetScaleParseError({ body, cause }),
+  ...failures,
+});
+
+/** The operations the spec marks public (`security: []`): no `Authorization` header. */
+export const PlanetScalePublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiBaseUrl),
+  baseUrl: (apiBaseUrl) => apiBaseUrl,
+  headers: () => ({}),
+  ...failures,
 });

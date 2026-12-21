@@ -34,7 +34,13 @@ export class MountNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }),
     [{ code: 5 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export type StringList = Array<string>;
 export interface MountBatchedCheckExistenceRequest {
@@ -48,14 +54,16 @@ export interface MountBatchedCheckExistenceResponse {
 export type DeploymentNamespace =
   | "DEPLOYMENT_NAMESPACE_UNSPECIFIED"
   | "DEPLOYMENT_NAMESPACE_WORKSPACE"
-  | "DEPLOYMENT_NAMESPACE_GLOBAL";
+  | "DEPLOYMENT_NAMESPACE_GLOBAL"
+  | (string & {});
 export type ObjectCreationType =
   | "OBJECT_CREATION_TYPE_UNSPECIFIED"
   | "OBJECT_CREATION_TYPE_CREATE_IF_MISSING"
   | "OBJECT_CREATION_TYPE_CREATE_FAIL_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_CREATE_OVERWRITE_IF_EXISTS"
   | "OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP"
-  | "OBJECT_CREATION_TYPE_EPHEMERAL";
+  | "OBJECT_CREATION_TYPE_EPHEMERAL"
+  | (string & {});
 export interface MountFile {
   filename?: string | undefined;
   /** SHA-256 checksum of the file. */
@@ -68,9 +76,9 @@ export interface MountFile {
 export type MountFileList = Array<MountFile>;
 export interface MountGetOrCreateRequest {
   deploymentName?: string | undefined;
-  namespace?: DeploymentNamespace | (string & {}) | undefined;
+  namespace?: DeploymentNamespace | undefined;
   environmentName?: string | undefined;
-  objectCreationType?: ObjectCreationType | (string & {}) | undefined;
+  objectCreationType?: ObjectCreationType | undefined;
   files?: MountFileList | undefined;
   /** only used with OBJECT_CREATION_TYPE_ANONYMOUS_OWNED_BY_APP */
   appId?: string | undefined;

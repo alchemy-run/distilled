@@ -1,0 +1,20 @@
+{
+  "description": "Align ai_search#InstancesStats with distilled cloudflare/aisearch statsInstance",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ai_search#AiSearchStats/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ai_search#ValidationError"
+        },
+        {
+          "target": "com.cloudflare.ai_search#NotFound"
+        },
+        {
+          "target": "com.cloudflare.ai_search#InvalidRoute"
+        }
+      ]
+    }
+  ]
+}

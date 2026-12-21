@@ -62,7 +62,7 @@ export interface AddonSrmPropertiesInput {
   /** Addon type */
   addonType: AddonSrmPropertiesInputAddonType;
   /** The Site Recovery Manager (SRM) license */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
 }
 /** Addon type */
 export type AddonVrPropertiesInputAddonType = "VR";
@@ -154,7 +154,7 @@ export interface AddonSrmProperties {
   /** The state of the addon provisioning */
   provisioningState?: AddonProvisioningState | undefined;
   /** The Site Recovery Manager (SRM) license */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
 }
 /** Addon type */
 export type AddonVrPropertiesAddonType = "VR";
@@ -1730,7 +1730,7 @@ export interface VmwareFirewallLicenseProperties {
   /** The state of the license provisioning */
   provisioningState?: LicenseProvisioningState | undefined;
   /** License key */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
   /** Number of cores included in the license, measured per hour */
   cores: number;
   /** UTC datetime when the license expires */
@@ -2279,7 +2279,7 @@ export interface IdentitySource {
   /** The ID of an Active Directory user with a minimum of read-only access to Base DN for users and group */
   username?: string | undefined;
   /** The password of the Active Directory user with a minimum of read-only access to Base DN for users and groups. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** vCenter Single Sign On Identity Sources */
 export type PrivateCloudPropertiesIdentitySourcesList = Array<IdentitySource>;
@@ -2377,7 +2377,7 @@ export interface Vcf5License {
   /** The state of the license provisioning */
   provisioningState?: LicenseProvisioningState | undefined;
   /** License key */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
   /** Number of cores included in the license */
   cores: number;
   /** UTC datetime when the license expires */
@@ -2418,9 +2418,9 @@ export interface PrivateCloudProperties {
   /** Used for live migration of virtual machines */
   vmotionNetwork?: string | undefined;
   /** Optionally, set the vCenter admin password when the private cloud is created */
-  vcenterPassword?: string | Redacted.Redacted<string> | undefined;
+  vcenterPassword?: Redacted.Redacted<string> | undefined;
   /** Optionally, set the NSX-T Manager password when the private cloud is created */
-  nsxtPassword?: string | Redacted.Redacted<string> | undefined;
+  nsxtPassword?: Redacted.Redacted<string> | undefined;
   /** Thumbprint of the vCenter Server SSL certificate */
   vcenterCertificateThumbprint?: string | undefined;
   /** Thumbprint of the NSX-T Manager SSL certificate */
@@ -2652,7 +2652,7 @@ export interface PSCredentialExecutionParameter {
   /** username for login */
   username?: string | undefined;
   /** password for login */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** script execution parameter type */
 export type ScriptSecureStringExecutionParameterType = "SecureValue";
@@ -2663,7 +2663,7 @@ export interface ScriptSecureStringExecutionParameter {
   /** The parameter name */
   name: string;
   /** A secure value for the passed parameter, not to be stored in logs */
-  secureValue?: string | Redacted.Redacted<string> | undefined;
+  secureValue?: Redacted.Redacted<string> | undefined;
 }
 /** script execution parameter type */
 export type ScriptStringExecutionParameterType = "Value";
@@ -3207,7 +3207,7 @@ export interface VmwareFirewallLicensePropertiesInput {
   /** License kind */
   kind: VmwareFirewallLicensePropertiesInputKind | (string & {});
   /** License key */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
   /** Number of cores included in the license, measured per hour */
   cores: number;
   /** UTC datetime when the license expires */
@@ -3744,11 +3744,11 @@ export interface AdminCredentials {
   /** NSX-T Manager username */
   nsxtUsername?: string | undefined;
   /** NSX-T Manager password */
-  nsxtPassword?: string | Redacted.Redacted<string> | undefined;
+  nsxtPassword?: Redacted.Redacted<string> | undefined;
   /** vCenter admin username */
   vcenterUsername?: string | undefined;
   /** vCenter admin password */
-  vcenterPassword?: string | Redacted.Redacted<string> | undefined;
+  vcenterPassword?: Redacted.Redacted<string> | undefined;
 }
 export interface ListPrivateCloudInSubscriptionRequest {
   /** The ID of the target subscription. The value must be an UUID. */
@@ -4619,7 +4619,7 @@ export interface Vcf5LicenseInput {
   /** License kind */
   kind: Vcf5LicenseInputKind | (string & {});
   /** License key */
-  licenseKey?: string | Redacted.Redacted<string> | undefined;
+  licenseKey?: Redacted.Redacted<string> | undefined;
   /** Number of cores included in the license */
   cores: number;
   /** UTC datetime when the license expires */
@@ -4650,9 +4650,9 @@ export interface PrivateCloudPropertiesInput {
   /** The block of addresses should be unique across VNet in your subscription as well as on-premise. Make sure the CIDR format is conformed to (A.B.C.D/X) where A,B,C,D are between 0 and 255, and X is between 0 and 22 */
   networkBlock: string;
   /** Optionally, set the vCenter admin password when the private cloud is created */
-  vcenterPassword?: string | Redacted.Redacted<string> | undefined;
+  vcenterPassword?: Redacted.Redacted<string> | undefined;
   /** Optionally, set the NSX-T Manager password when the private cloud is created */
-  nsxtPassword?: string | Redacted.Redacted<string> | undefined;
+  nsxtPassword?: Redacted.Redacted<string> | undefined;
   /** A secondary expressRoute circuit from a separate AZ. Only present in a stretched private cloud */
   secondaryCircuit?: HcxEnterpriseSitePropertiesInput | undefined;
   /** Azure resource ID of the virtual network */

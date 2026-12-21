@@ -42,7 +42,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ReviewTriggerError | CodeReviewSettingsError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -62,7 +65,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ReviewTriggerError | CodeReviewSettingsError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -78,7 +84,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ReviewTriggerError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -94,7 +103,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CodeReviewSettingsError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CodeReviewApprovalsRepositoriesAddRepositoryCreateRequest {
@@ -111,6 +123,10 @@ export type RoutingModeEnum = "off" | "always" | "fallback";
 export type CodeReviewApprovalRepositoryRoutingForkLabelsMap = {
   [key: string]: string | undefined;
 };
+/** * `off` - Off * `observe` - Observe * `enforce` - Enforce */
+export type OwnerApprovalModeEnum = "off" | "observe" | "enforce";
+/** * `kept_owners` - Every owner the model keeps * `required_only` - Only owners marked required */
+export type OwnerApprovalScopeEnum = "kept_owners" | "required_only";
 export interface CodeReviewApprovalRepository {
   id: string;
   /** SCM provider this config talks to. Defaults to 'github'. */
@@ -133,13 +149,19 @@ export interface CodeReviewApprovalRepository {
   routing_fork_labels: CodeReviewApprovalRepositoryRoutingForkLabelsMap;
   /** Whether a clean PostHog Review run on a pull request that opened or was marked ready starts a silent auto-approval review of that head, whatever review_mode says. A silent review posts only an approval: any other verdict is stored and nothing is written to the pull request. Only for review_mode 'label' in a repository where PostHog Review runs automatic reviews: 'all' refuses it, and setting review_mode to 'all' turns it off. With routing_mode 'fallback', a head waits for that silent review before routing. Defaults to false. */
   review_on_clean_external_review: boolean;
+  /** Whether auto-approval posts the 'Owner approval' check on every pull request that is ready for review. The check reads the owners of the changed code from owners.yaml on the default branch, judges which of them must approve the head with the same model step as routing_mode, and passes once each of them approved. With owner_approval_scope 'kept_owners', owners of a sensitive path always must. 'off' (the default) posts nothing; 'observe' posts a neutral check that never blocks and asks nobody; 'enforce' waits for the required owners and asks them to review. A ruleset that requires the check makes it block merges. With owner_approval_scope 'kept_owners', 'enforce' needs routing_mode 'off', because the check asks the owners it waits for. * `off` - Off * `observe` - Observe * `enforce` - Enforce */
+  owner_approval: OwnerApprovalModeEnum;
+  /** Whose approval the 'Owner approval' check waits for. Owners that owners.yaml marks `required` for a changed path count in both scopes, and the model never judges them. 'kept_owners' (the default) also waits for every other owner of the changed code that the model judges non-trivial. 'required_only' waits only for the required owners, asks no model, and works next to any routing_mode: routing keeps requesting the other owners. * `kept_owners` - Every owner the model keeps * `required_only` - Only owners marked required */
+  owner_approval_scope: OwnerApprovalScopeEnum;
+  /** Whether anyone in the project can override the 'Owner approval' check from Slack. When on, the Broadcast card for a pull request that auto-approval approved gets an Override button in its thread, and a press with a reason in the thread makes the check pass for the current head. Owners of a sensitive path can never be overridden. Turning it off also makes the check ignore overrides given before. It matters only with owner_approval 'enforce' and a Broadcast channel. Defaults to false. */
+  owner_override_enabled: boolean;
   /** Whether this repository's pull requests may go to a Slack channel for people to review, through `stamp --allow-broadcast`, review requests with allow_broadcast set to true, and pull request links posted in the channel. Null, the default, follows the project settings. True uses this repository's own broadcast_slack_channel_id instead and needs one. False keeps the repository out even when the project turns Broadcast on. */
   broadcast_enabled: boolean | null;
   /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. Used only while broadcast_enabled is true. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
   broadcast_slack_channel_id: string;
   /** Display name of the Slack channel in broadcast_slack_channel_id, without the '#'. Letters, digits, '-' and '_' only, up to 80 characters, like a Slack channel name. Shown in replies only, so a stale name does not change where requests go. */
   broadcast_slack_channel_name: string;
-  /** The caller's access level on the code review auto-approval resource, resolved for the team that owns this row. 'editor' can turn reviews on. 'manager' is required to turn them off or to change review_mode, trigger_label, routing_mode, routing_fork_labels, review_on_clean_external_review, broadcast_enabled, broadcast_slack_channel_id or broadcast_slack_channel_name. */
+  /** The caller's access level on the code review auto-approval resource, resolved for the team that owns this row. 'editor' can turn reviews on. 'manager' is required to turn them off or to change review_mode, trigger_label, routing_mode, routing_fork_labels, review_on_clean_external_review, owner_approval, owner_approval_scope, owner_override_enabled, broadcast_enabled, broadcast_slack_channel_id or broadcast_slack_channel_name. */
   user_access_level: string | null;
   created_at: string;
   updated_at: string;
@@ -164,14 +186,15 @@ export interface CodeReviewReviewsTriggerCreateRequest {
   project_id: string;
   /** GitHub pull request URL to review, e.g. 'https://github.com/PostHog/posthog.com/pull/123'. The repository must be accessible to the project's GitHub App installation. */
   pr_url: string;
-  /** What to run on the pull request. 'flash' (default) runs a Standard review: a lower-cost model for the review passes and validation, never resolves comments, and is refused once the PR has a published Deep review. 'review' runs a Deep review and, when the pull request owner's resolve_comments setting is on, chains the resolution stage; 'review_only' reviews without resolving regardless of that setting; 'resolve_only' skips the review and only runs the resolution stage on the PR's existing unresolved review threads, which needs the owner's opt-in. The owner is the PR's author, or the Inbox reviewer of a pull request the PostHog app opened. * `review` - Review * `review_only` - Review only * `resolve_only` - Resolve only * `flash` - Standard */
+  /** What to run on the pull request. 'flash' (default, also for re-reviews) runs a Standard review: a lower-cost model for the review passes and validation, which never resolves comments. 'review' runs a Deep review, a precise second opinion for large or risky pull requests, and, when the pull request owner's resolve_comments setting is on, chains the resolution stage; 'review_only' reviews without resolving regardless of that setting; 'resolve_only' skips the review and only runs the resolution stage on the PR's existing unresolved review threads, which needs the owner's opt-in. The owner is the PR's author, or the Inbox reviewer of a pull request the PostHog app opened. A pull request gets at most 2 Deep reviews, and a later Deep request runs as a Standard review without resolving. It gets at most 8 Standard reviews, and a later one is refused. * `review` - Review * `review_only` - Review only * `resolve_only` - Resolve only * `flash` - Standard */
   run_mode?: ReviewTriggerRequestRunModeEnum | (string & {}) | undefined;
 }
 /** * `full` - Deep * `flash` - Standard */
 export type ReviewTriggerReviewModeEnum = "full" | "flash";
-/** * `run_mode_excludes_resolve` - The run mode never resolves comments * `owner_not_opted_in` - The pull request owner has not opted in to resolution * `already_reviewed` - No run starts, because the head already has a review in this mode */
+/** * `run_mode_excludes_resolve` - The run mode never resolves comments * `deep_limit_reached` - The Deep limit made this a Standard review, which never resolves * `owner_not_opted_in` - The pull request owner has not opted in to resolution * `already_reviewed` - No run starts, because the head already has a review in this mode */
 export type ResolveSkipReasonEnum =
   | "run_mode_excludes_resolve"
+  | "deep_limit_reached"
   | "owner_not_opted_in"
   | "already_reviewed";
 export interface ReviewTriggerResponse {
@@ -185,15 +208,17 @@ export interface ReviewTriggerResponse {
   pr_number: number;
   /** The pull request's head commit when the request was accepted. */
   head_sha: string | null;
-  /** The review this request runs: 'full' (Deep) or 'flash' (Standard). Null for 'resolve_only', which runs no review. * `full` - Deep * `flash` - Standard */
+  /** The review this request runs: 'full' (Deep) or 'flash' (Standard). It is 'flash' for a Deep request past the Deep limit. A Deep request that reaches the limit while it waits in the queue also runs as Standard. Null for 'resolve_only', which runs no review. * `full` - Deep * `flash` - Standard */
   review_mode: ReviewTriggerReviewModeEnum | null;
+  /** How the run differs from the request, for example a Deep request that runs as a Standard review because the pull request had all its Deep reviews. Empty when the run is what was asked for. */
+  notice: string;
   /** Id of the pull request's existing review, for `code-review-reviews-get`. Null on the pull request's first run, which creates the review later. */
   report_id: string | null;
   /** Server time when the request was accepted. */
   requested_at: string;
   /** Whether this request plans to run the resolution stage, which can push fix commits to the pull request. It is the plan at request time: a request queued behind a running turn on the same head can be skipped as already published. `code-review-reviews-pr-status` reports what actually ran. */
   resolve_will_run: boolean;
-  /** Why the resolution stage does not run: 'run_mode_excludes_resolve' ('review_only' and 'flash' never resolve), 'owner_not_opted_in' (the pull request owner has not turned on resolving comments), 'already_reviewed' (no run starts). Null when it runs. * `run_mode_excludes_resolve` - The run mode never resolves comments * `owner_not_opted_in` - The pull request owner has not opted in to resolution * `already_reviewed` - No run starts, because the head already has a review in this mode */
+  /** Why the resolution stage does not run: 'run_mode_excludes_resolve' ('review_only' and 'flash' never resolve), 'owner_not_opted_in' (the pull request owner has not turned on resolving comments), 'already_reviewed' (no run starts), 'deep_limit_reached' (the request runs as a Standard review, which never resolves). Null when it runs. * `run_mode_excludes_resolve` - The run mode never resolves comments * `deep_limit_reached` - The Deep limit made this a Standard review, which never resolves * `owner_not_opted_in` - The pull request owner has not opted in to resolution * `already_reviewed` - No run starts, because the head already has a review in this mode */
   resolve_skip_reason: ResolveSkipReasonEnum | null;
 }
 export interface CreateCodeReviewApprovalsRepositoriesSyncInstallationRequest {
@@ -259,6 +284,12 @@ export interface CreateCodeReviewApprovalsRepositoryRequest {
   routing_fork_labels?: CreateCodeReviewApprovalsRepositoryRequestRoutingForkLabelsMap | undefined;
   /** Whether a clean PostHog Review run on a pull request that opened or was marked ready starts a silent auto-approval review of that head, whatever review_mode says. A silent review posts only an approval: any other verdict is stored and nothing is written to the pull request. Only for review_mode 'label' in a repository where PostHog Review runs automatic reviews: 'all' refuses it, and setting review_mode to 'all' turns it off. With routing_mode 'fallback', a head waits for that silent review before routing. Defaults to false. */
   review_on_clean_external_review?: boolean | undefined;
+  /** Whether auto-approval posts the 'Owner approval' check on every pull request that is ready for review. The check reads the owners of the changed code from owners.yaml on the default branch, judges which of them must approve the head with the same model step as routing_mode, and passes once each of them approved. With owner_approval_scope 'kept_owners', owners of a sensitive path always must. 'off' (the default) posts nothing; 'observe' posts a neutral check that never blocks and asks nobody; 'enforce' waits for the required owners and asks them to review. A ruleset that requires the check makes it block merges. With owner_approval_scope 'kept_owners', 'enforce' needs routing_mode 'off', because the check asks the owners it waits for. * `off` - Off * `observe` - Observe * `enforce` - Enforce */
+  owner_approval?: OwnerApprovalModeEnum | (string & {}) | undefined;
+  /** Whose approval the 'Owner approval' check waits for. Owners that owners.yaml marks `required` for a changed path count in both scopes, and the model never judges them. 'kept_owners' (the default) also waits for every other owner of the changed code that the model judges non-trivial. 'required_only' waits only for the required owners, asks no model, and works next to any routing_mode: routing keeps requesting the other owners. * `kept_owners` - Every owner the model keeps * `required_only` - Only owners marked required */
+  owner_approval_scope?: OwnerApprovalScopeEnum | (string & {}) | undefined;
+  /** Whether anyone in the project can override the 'Owner approval' check from Slack. When on, the Broadcast card for a pull request that auto-approval approved gets an Override button in its thread, and a press with a reason in the thread makes the check pass for the current head. Owners of a sensitive path can never be overridden. Turning it off also makes the check ignore overrides given before. It matters only with owner_approval 'enforce' and a Broadcast channel. Defaults to false. */
+  owner_override_enabled?: boolean | undefined;
   /** Whether this repository's pull requests may go to a Slack channel for people to review, through `stamp --allow-broadcast`, review requests with allow_broadcast set to true, and pull request links posted in the channel. Null, the default, follows the project settings. True uses this repository's own broadcast_slack_channel_id instead and needs one. False keeps the repository out even when the project turns Broadcast on. */
   broadcast_enabled?: boolean | null | undefined;
   /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. Used only while broadcast_enabled is true. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
@@ -748,14 +779,14 @@ export interface GetCodeReviewApprovalsPullRequestRequest {
 }
 /** * `waiting` - Waiting for auto-approval's verdict or an attestation check * `routing` - Routing * `requested` - Requested * `done` - Done */
 export type RoutingStatusEnum = "waiting" | "routing" | "requested" | "done";
-/** * `full` - Every owner * `pinned` - Pinned owners only * `attested` - Pinned owners only, every file attested */
-export type RoutingScopeEnum = "full" | "pinned" | "attested";
+/** * `full` - Every owner * `pinned` - Pinned owners only * `attested` - Pinned owners only, every file attested * `owner_approval` - Owners whose approval the head needs */
+export type RoutingScopeEnum = "full" | "pinned" | "attested" | "owner_approval";
 export interface CodeReviewApprovalPullRequestRouting {
   /** The phase of the latest routing record: 'waiting' (the head waits for the safety net and for auto-approval's verdict in fallback mode, or for a policy attestation check in always mode), 'routing' (a task holds the claim and requested nobody yet), 'requested' (the review requests went out, the routing comment is not finished) or 'done'. * `waiting` - Waiting for auto-approval's verdict or an attestation check * `routing` - Routing * `requested` - Requested * `done` - Done */
   status: RoutingStatusEnum;
   /** The repository's routing_mode when the record was written. Compare with the pull request's routing_mode. * `off` - Off * `always` - Always * `fallback` - When auto-approval does not approve */
   mode: RoutingModeEnum;
-  /** 'full', 'pinned' when an auto-approval asks only the owners of sensitive and new paths, or 'attested' when a verified policy attestation covers every changed file and the pull request already has a reviewer, so only the owners of sensitive and new paths are requested. Null while the record waits. * `full` - Every owner * `pinned` - Pinned owners only * `attested` - Pinned owners only, every file attested */
+  /** 'full', 'pinned' when an auto-approval asks only the owners of sensitive and new paths, or 'attested' when a verified policy attestation covers every changed file and the pull request already has a reviewer, so only the owners of sensitive and new paths are requested. Null while the record waits. * `full` - Every owner * `pinned` - Pinned owners only * `attested` - Pinned owners only, every file attested * `owner_approval` - Owners whose approval the head needs */
   scope: RoutingScopeEnum | null;
   /** The head commit the record is for. It can be older than the pull request head. */
   head_sha: string;
@@ -881,29 +912,34 @@ export type LlmSkipReasonEnum =
   | "stamphog_approved"
   | "files_truncated"
   | "attested";
-/** * `requested` - Requested * `labeled` - Labeled * `refused` - Refused by GitHub * `cut` - Cut * `not_requested` - Not requested * `already_requested` - Already requested */
+/** * `requested` - Requested * `labeled` - Labeled * `refused` - Refused by GitHub * `cut` - Cut * `not_requested` - Not requested * `already_requested` - Already requested * `required` - Must approve * `not_required` - Need not approve */
 export type RoutingOwnerOutcomeEnum =
   | "requested"
   | "labeled"
   | "refused"
   | "cut"
   | "not_requested"
-  | "already_requested";
-/** * `sensitive` - Owns a sensitive path * `new_path` - Owns a new path * `largest_owner` - Has the largest part * `diff_not_seen` - Diff not shown to the model * `cut_skipped` - Cut step skipped * `model_kept` - Kept by the model * `model_cut` - Cut by the model * `stamphog_approved` - Auto-approved * `attested` - Every file attested */
+  | "already_requested"
+  | "required"
+  | "not_required";
+/** * `sensitive` - Owns a sensitive path * `new_path` - Owns a new path * `required` - Marked required in owners.yaml * `required_rule_change` - Approval rules changed * `largest_owner` - Has the largest part * `diff_not_seen` - Diff not shown to the model * `cut_skipped` - Cut step skipped * `model_kept` - Kept by the model * `model_cut` - Cut by the model * `stamphog_approved` - Auto-approved * `attested` - Every file attested * `no_answer` - No answer from the model */
 export type RoutingOwnerReasonEnum =
   | "sensitive"
   | "new_path"
+  | "required"
+  | "required_rule_change"
   | "largest_owner"
   | "diff_not_seen"
   | "cut_skipped"
   | "model_kept"
   | "model_cut"
   | "stamphog_approved"
-  | "attested";
-/** * `sensitive` - Sensitive path * `new_path` - New path */
-export type PinReasonEnum = "sensitive" | "new_path";
+  | "attested"
+  | "no_answer";
+/** * `sensitive` - Sensitive path * `new_path` - New path * `required` - Required approver */
+export type PinReasonEnum = "sensitive" | "new_path" | "required";
 export interface CodeReviewApprovalRoutingPin {
-  /** Why the path pins its owner. * `sensitive` - Sensitive path * `new_path` - New path */
+  /** Why the path pins its owner. * `sensitive` - Sensitive path * `new_path` - New path * `required` - Required approver */
   reason: PinReasonEnum;
   /** The changed path, or the new directory, that pinned the owner. */
   path: string;
@@ -929,9 +965,9 @@ export interface CodeReviewApprovalRoutingFile {
 /** Every changed file this owner owns, which is what made them a candidate. Patches are not kept. */
 export type CodeReviewApprovalRoutingRunOwnerDetailFilesList = Array<CodeReviewApprovalRoutingFile>;
 export interface CodeReviewApprovalRoutingRunOwnerDetail {
-  /** What the run did with the owner: 'requested', 'labeled' (a fork label instead of a request), 'refused' (GitHub refused the request or the label), 'cut', 'not_requested' (auto-approval approved, and routing would have asked this owner without the approval; on an older run whose llm_skipped is 'stamphog_approved', or on an 'attested' run, it means only that the unpinned owner owns changed code) or 'already_requested' (an earlier run asked this pinned owner). * `requested` - Requested * `labeled` - Labeled * `refused` - Refused by GitHub * `cut` - Cut * `not_requested` - Not requested * `already_requested` - Already requested */
+  /** What the run did with the owner: 'requested', 'labeled' (a fork label instead of a request), 'refused' (GitHub refused the request or the label), 'cut', 'not_requested' (auto-approval approved, and routing would have asked this owner without the approval; on an older run whose llm_skipped is 'stamphog_approved', or on an 'attested' run, it means only that the unpinned owner owns changed code) or 'already_requested' (an earlier run asked this pinned owner). * `requested` - Requested * `labeled` - Labeled * `refused` - Refused by GitHub * `cut` - Cut * `not_requested` - Not requested * `already_requested` - Already requested * `required` - Must approve * `not_required` - Need not approve */
   outcome: RoutingOwnerOutcomeEnum;
-  /** Why: 'sensitive' or 'new_path' (pinned, never cut), 'largest_owner' (a pull request keeps at least one reviewer), 'diff_not_seen' (the model did not see all of the owner's diff), 'cut_skipped' (no model call, see llm_skipped on the run), 'model_kept', 'model_cut', 'attested' (a verified policy attestation covers every changed file, so this unpinned owner was not requested) or 'stamphog_approved' (older runs only). * `sensitive` - Owns a sensitive path * `new_path` - Owns a new path * `largest_owner` - Has the largest part * `diff_not_seen` - Diff not shown to the model * `cut_skipped` - Cut step skipped * `model_kept` - Kept by the model * `model_cut` - Cut by the model * `stamphog_approved` - Auto-approved * `attested` - Every file attested */
+  /** Why: 'sensitive' or 'new_path' (pinned, never cut), 'largest_owner' (a pull request keeps at least one reviewer), 'diff_not_seen' (the model did not see all of the owner's diff), 'cut_skipped' (no model call, see llm_skipped on the run), 'model_kept', 'model_cut', 'attested' (a verified policy attestation covers every changed file, so this unpinned owner was not requested) or 'stamphog_approved' (older runs only). * `sensitive` - Owns a sensitive path * `new_path` - Owns a new path * `required` - Marked required in owners.yaml * `required_rule_change` - Approval rules changed * `largest_owner` - Has the largest part * `diff_not_seen` - Diff not shown to the model * `cut_skipped` - Cut step skipped * `model_kept` - Kept by the model * `model_cut` - Cut by the model * `stamphog_approved` - Auto-approved * `attested` - Every file attested * `no_answer` - No answer from the model */
   reason: RoutingOwnerReasonEnum;
   /** The changed paths that pinned the owner, so no cut could remove them. */
   pins: CodeReviewApprovalRoutingRunOwnerDetailPinsList;
@@ -968,7 +1004,7 @@ export interface CodeReviewApprovalRoutingRunDetail {
   mode: RoutingModeEnum;
   /** What started the run: 'opened', 'ready_for_review', 'verdict:<outcome>', 'external_review', 'approval_retracted', 'attestation' (the attestation checks the head waited for reported) or 'safety_net'. */
   trigger: string;
-  /** 'full', 'pinned' when an auto-approval asked only the owners of sensitive and new paths, or 'attested' when a verified policy attestation covered every changed file and only the owners of sensitive and new paths were requested. * `full` - Every owner * `pinned` - Pinned owners only * `attested` - Pinned owners only, every file attested */
+  /** 'full', 'pinned' when an auto-approval asked only the owners of sensitive and new paths, or 'attested' when a verified policy attestation covered every changed file and only the owners of sensitive and new paths were requested. * `full` - Every owner * `pinned` - Pinned owners only * `attested` - Pinned owners only, every file attested * `owner_approval` - Owners whose approval the head needs */
   scope: RoutingScopeEnum;
   /** Whether the pull request came from a fork, which skips the model. */
   fork?: boolean | undefined;
@@ -1184,11 +1220,15 @@ export interface ReviewPerspectiveSelection {
   /** Per-chunk picks with reasons, in chunk order. */
   chunks: ReviewPerspectiveSelectionChunksList;
 }
+/** * `RIGHT` - Head * `LEFT` - Base */
+export type ReviewLineSideEnum = "RIGHT" | "LEFT";
 export interface ReviewFindingLineRange {
   /** First affected line. */
   start: number;
   /** Last affected line; null for a single line. */
   end: number | null;
+  /** Which file the line numbers belong to: 'RIGHT' for the head file, 'LEFT' for the base file, when the finding is about lines the pull request removes. * `RIGHT` - Head * `LEFT` - Base */
+  side: ReviewLineSideEnum;
 }
 /** Affected line ranges within the file. */
 export type ReviewFindingLinesList = Array<ReviewFindingLineRange>;
@@ -1339,7 +1379,7 @@ export interface ReviewDetail {
   review_design: ReviewTurnDesignEnum | null;
   /** Link to the review's status comment on the pull request; null when there is no status comment or no pull request URL. */
   status_comment_url: string | null;
-  /** Whether a Deep review of this pull request has been published. No Standard review runs after one. */
+  /** Whether a Deep review of this pull request has been published. Automatic reviews stop after one; a requested Standard review still runs. */
   full_review_published: boolean;
   /** Whether a run is on this report right now: a review turn or a resolution run (activity within the last 30 minutes). */
   in_progress: boolean;
@@ -1466,9 +1506,9 @@ export type ReviewRequestOutcomeStatusEnum =
   | "failed"
   | "unknown";
 export interface ReviewPRStatusRequestOutcome {
-  /** How the request ended: 'pending' while a run for it is queued or running, 'completed' when a turn of the requested mode or deeper finished after `requested_at` and either started after it or reviewed the given `head_sha` (Deep covers Standard), 'skipped' when the run ended without doing the work, 'failed' when the run died or no run answered the request, 'unknown' when the run state could not be read (retry later). * `pending` - Pending * `completed` - Completed * `skipped` - Skipped * `failed` - Failed * `unknown` - Unknown */
+  /** How the request ended: 'pending' while a run for it is queued or running, 'completed' when a turn of the requested mode finished after `requested_at` and either started after it or reviewed the given `head_sha` (a Standard turn answers a Deep request that ran as Standard past the Deep limit), 'skipped' when the run ended without doing the work, 'failed' when the run died or no run answered the request, 'unknown' when the run state could not be read (retry later). * `pending` - Pending * `completed` - Completed * `skipped` - Skipped * `failed` - Failed * `unknown` - Unknown */
   status: ReviewRequestOutcomeStatusEnum;
-  /** Why it was skipped or failed: 'flash_after_full' (Standard dropped after a Deep review), 'review_failed', 'stopped' (Resolve died partway), 'no_matching_run' (nothing ran for the request and nothing is queued, for example when the queue replaced it), or a Resolve skip reason such as 'pr_not_open', 'resolution_not_opted_in', 'no_unresolved_threads', 'pr_in_merge_queue'. Null otherwise. */
+  /** Why it was skipped or failed: 'standard_limit_reached' (the PR had all its Standard reviews when the turn started), 'flash_after_full' (only on older requests), 'review_failed', 'stopped' (Resolve died partway), 'no_matching_run' (nothing ran for the request and nothing is queued, for example when the queue replaced it), or a Resolve skip reason such as 'pr_not_open', 'resolution_not_opted_in', 'no_unresolved_threads', 'pr_in_merge_queue'. Null otherwise. */
   reason: string | null;
   /** The review to read with `code-review-reviews-get`; null before the PR has one. */
   review_id: string | null;
@@ -1547,7 +1587,7 @@ export interface ReviewRecentReview {
   review_design: ReviewTurnDesignEnum | null;
   /** Link to the review's status comment on the pull request; null when there is no status comment or no pull request URL. */
   status_comment_url: string | null;
-  /** Whether a Deep review of this pull request has been published. No Standard review runs after one. */
+  /** Whether a Deep review of this pull request has been published. Automatic reviews stop after one; a requested Standard review still runs. */
   full_review_published: boolean;
   /** Whether a run is on this report right now: a review turn or a resolution run (activity within the last 30 minutes). */
   in_progress: boolean;
@@ -1653,14 +1693,18 @@ export type ListCodeReviewApprovalsReviewerRoutingRequestOutcomeCase0 =
   | "refused"
   | "cut"
   | "not_requested"
-  | "already_requested";
+  | "already_requested"
+  | "required"
+  | "not_required";
 export type ListCodeReviewApprovalsReviewerRoutingRequestOutcomeCase1Item =
   | "requested"
   | "labeled"
   | "refused"
   | "cut"
   | "not_requested"
-  | "already_requested";
+  | "already_requested"
+  | "required"
+  | "not_required";
 export type ListCodeReviewApprovalsReviewerRoutingRequestOutcomeCase1List = Array<
   ListCodeReviewApprovalsReviewerRoutingRequestOutcomeCase1Item | (string & {})
 >;
@@ -1670,13 +1714,16 @@ export type ListCodeReviewApprovalsReviewerRoutingRequestOutcome =
 export type ListCodeReviewApprovalsReviewerRoutingRequestReason =
   | "sensitive"
   | "new_path"
+  | "required"
+  | "required_rule_change"
   | "largest_owner"
   | "diff_not_seen"
   | "cut_skipped"
   | "model_kept"
   | "model_cut"
   | "stamphog_approved"
-  | "attested";
+  | "attested"
+  | "no_answer";
 export interface ListCodeReviewApprovalsReviewerRoutingRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1706,7 +1753,7 @@ export interface ListCodeReviewApprovalsReviewerRoutingRequest {
   owner?: string | undefined;
   /** Filter by pull request number. */
   pr_number?: number | undefined;
-  /** Keep only runs where an owner was kept or cut for this reason. With `owner`, that owner must have it. * `sensitive` - Owns a sensitive path * `new_path` - Owns a new path * `largest_owner` - Has the largest part * `diff_not_seen` - Diff not shown to the model * `cut_skipped` - Cut step skipped * `model_kept` - Kept by the model * `model_cut` - Cut by the model * `stamphog_approved` - Auto-approved * `attested` - Every file attested */
+  /** Keep only runs where an owner was kept or cut for this reason. With `owner`, that owner must have it. * `sensitive` - Owns a sensitive path * `new_path` - Owns a new path * `required` - Marked required in owners.yaml * `required_rule_change` - Approval rules changed * `largest_owner` - Has the largest part * `diff_not_seen` - Diff not shown to the model * `cut_skipped` - Cut step skipped * `model_kept` - Kept by the model * `model_cut` - Cut by the model * `stamphog_approved` - Auto-approved * `attested` - Every file attested * `no_answer` - No answer from the model */
   reason?: ListCodeReviewApprovalsReviewerRoutingRequestReason | (string & {}) | undefined;
   /** Filter by repository full name, e.g. 'PostHog/posthog'. */
   repository?: string | undefined;
@@ -1714,9 +1761,9 @@ export interface ListCodeReviewApprovalsReviewerRoutingRequest {
 /** The changed paths that pinned the owner, so no cut could remove them. */
 export type CodeReviewApprovalRoutingRunOwnerPinsList = Array<CodeReviewApprovalRoutingPin>;
 export interface CodeReviewApprovalRoutingRunOwner {
-  /** What the run did with the owner: 'requested', 'labeled' (a fork label instead of a request), 'refused' (GitHub refused the request or the label), 'cut', 'not_requested' (auto-approval approved, and routing would have asked this owner without the approval; on an older run whose llm_skipped is 'stamphog_approved', or on an 'attested' run, it means only that the unpinned owner owns changed code) or 'already_requested' (an earlier run asked this pinned owner). * `requested` - Requested * `labeled` - Labeled * `refused` - Refused by GitHub * `cut` - Cut * `not_requested` - Not requested * `already_requested` - Already requested */
+  /** What the run did with the owner: 'requested', 'labeled' (a fork label instead of a request), 'refused' (GitHub refused the request or the label), 'cut', 'not_requested' (auto-approval approved, and routing would have asked this owner without the approval; on an older run whose llm_skipped is 'stamphog_approved', or on an 'attested' run, it means only that the unpinned owner owns changed code) or 'already_requested' (an earlier run asked this pinned owner). * `requested` - Requested * `labeled` - Labeled * `refused` - Refused by GitHub * `cut` - Cut * `not_requested` - Not requested * `already_requested` - Already requested * `required` - Must approve * `not_required` - Need not approve */
   outcome: RoutingOwnerOutcomeEnum;
-  /** Why: 'sensitive' or 'new_path' (pinned, never cut), 'largest_owner' (a pull request keeps at least one reviewer), 'diff_not_seen' (the model did not see all of the owner's diff), 'cut_skipped' (no model call, see llm_skipped on the run), 'model_kept', 'model_cut', 'attested' (a verified policy attestation covers every changed file, so this unpinned owner was not requested) or 'stamphog_approved' (older runs only). * `sensitive` - Owns a sensitive path * `new_path` - Owns a new path * `largest_owner` - Has the largest part * `diff_not_seen` - Diff not shown to the model * `cut_skipped` - Cut step skipped * `model_kept` - Kept by the model * `model_cut` - Cut by the model * `stamphog_approved` - Auto-approved * `attested` - Every file attested */
+  /** Why: 'sensitive' or 'new_path' (pinned, never cut), 'largest_owner' (a pull request keeps at least one reviewer), 'diff_not_seen' (the model did not see all of the owner's diff), 'cut_skipped' (no model call, see llm_skipped on the run), 'model_kept', 'model_cut', 'attested' (a verified policy attestation covers every changed file, so this unpinned owner was not requested) or 'stamphog_approved' (older runs only). * `sensitive` - Owns a sensitive path * `new_path` - Owns a new path * `required` - Marked required in owners.yaml * `required_rule_change` - Approval rules changed * `largest_owner` - Has the largest part * `diff_not_seen` - Diff not shown to the model * `cut_skipped` - Cut step skipped * `model_kept` - Kept by the model * `model_cut` - Cut by the model * `stamphog_approved` - Auto-approved * `attested` - Every file attested * `no_answer` - No answer from the model */
   reason: RoutingOwnerReasonEnum;
   /** The changed paths that pinned the owner, so no cut could remove them. */
   pins: CodeReviewApprovalRoutingRunOwnerPinsList;
@@ -1750,7 +1797,7 @@ export interface CodeReviewApprovalRoutingRun {
   mode: RoutingModeEnum;
   /** What started the run: 'opened', 'ready_for_review', 'verdict:<outcome>', 'external_review', 'approval_retracted', 'attestation' (the attestation checks the head waited for reported) or 'safety_net'. */
   trigger: string;
-  /** 'full', 'pinned' when an auto-approval asked only the owners of sensitive and new paths, or 'attested' when a verified policy attestation covered every changed file and only the owners of sensitive and new paths were requested. * `full` - Every owner * `pinned` - Pinned owners only * `attested` - Pinned owners only, every file attested */
+  /** 'full', 'pinned' when an auto-approval asked only the owners of sensitive and new paths, or 'attested' when a verified policy attestation covered every changed file and only the owners of sensitive and new paths were requested. * `full` - Every owner * `pinned` - Pinned owners only * `attested` - Pinned owners only, every file attested * `owner_approval` - Owners whose approval the head needs */
   scope: RoutingScopeEnum;
   /** Whether the pull request came from a fork, which skips the model. */
   fork?: boolean | undefined;
@@ -2004,6 +2051,12 @@ export interface UpdateCodeReviewApprovalsRepositoryRequest {
   routing_fork_labels?: UpdateCodeReviewApprovalsRepositoryRequestRoutingForkLabelsMap | undefined;
   /** Whether a clean PostHog Review run on a pull request that opened or was marked ready starts a silent auto-approval review of that head, whatever review_mode says. A silent review posts only an approval: any other verdict is stored and nothing is written to the pull request. Only for review_mode 'label' in a repository where PostHog Review runs automatic reviews: 'all' refuses it, and setting review_mode to 'all' turns it off. With routing_mode 'fallback', a head waits for that silent review before routing. Defaults to false. */
   review_on_clean_external_review?: boolean | undefined;
+  /** Whether auto-approval posts the 'Owner approval' check on every pull request that is ready for review. The check reads the owners of the changed code from owners.yaml on the default branch, judges which of them must approve the head with the same model step as routing_mode, and passes once each of them approved. With owner_approval_scope 'kept_owners', owners of a sensitive path always must. 'off' (the default) posts nothing; 'observe' posts a neutral check that never blocks and asks nobody; 'enforce' waits for the required owners and asks them to review. A ruleset that requires the check makes it block merges. With owner_approval_scope 'kept_owners', 'enforce' needs routing_mode 'off', because the check asks the owners it waits for. * `off` - Off * `observe` - Observe * `enforce` - Enforce */
+  owner_approval?: OwnerApprovalModeEnum | (string & {}) | undefined;
+  /** Whose approval the 'Owner approval' check waits for. Owners that owners.yaml marks `required` for a changed path count in both scopes, and the model never judges them. 'kept_owners' (the default) also waits for every other owner of the changed code that the model judges non-trivial. 'required_only' waits only for the required owners, asks no model, and works next to any routing_mode: routing keeps requesting the other owners. * `kept_owners` - Every owner the model keeps * `required_only` - Only owners marked required */
+  owner_approval_scope?: OwnerApprovalScopeEnum | (string & {}) | undefined;
+  /** Whether anyone in the project can override the 'Owner approval' check from Slack. When on, the Broadcast card for a pull request that auto-approval approved gets an Override button in its thread, and a press with a reason in the thread makes the check pass for the current head. Owners of a sensitive path can never be overridden. Turning it off also makes the check ignore overrides given before. It matters only with owner_approval 'enforce' and a Broadcast channel. Defaults to false. */
+  owner_override_enabled?: boolean | undefined;
   /** Whether this repository's pull requests may go to a Slack channel for people to review, through `stamp --allow-broadcast`, review requests with allow_broadcast set to true, and pull request links posted in the channel. Null, the default, follows the project settings. True uses this repository's own broadcast_slack_channel_id instead and needs one. False keeps the repository out even when the project turns Broadcast on. */
   broadcast_enabled?: boolean | null | undefined;
   /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. Used only while broadcast_enabled is true. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
@@ -2039,6 +2092,12 @@ export interface UpdateCodeReviewApprovalsRepositoryPartialRequest {
     | undefined;
   /** Whether a clean PostHog Review run on a pull request that opened or was marked ready starts a silent auto-approval review of that head, whatever review_mode says. A silent review posts only an approval: any other verdict is stored and nothing is written to the pull request. Only for review_mode 'label' in a repository where PostHog Review runs automatic reviews: 'all' refuses it, and setting review_mode to 'all' turns it off. With routing_mode 'fallback', a head waits for that silent review before routing. Defaults to false. */
   review_on_clean_external_review?: boolean | undefined;
+  /** Whether auto-approval posts the 'Owner approval' check on every pull request that is ready for review. The check reads the owners of the changed code from owners.yaml on the default branch, judges which of them must approve the head with the same model step as routing_mode, and passes once each of them approved. With owner_approval_scope 'kept_owners', owners of a sensitive path always must. 'off' (the default) posts nothing; 'observe' posts a neutral check that never blocks and asks nobody; 'enforce' waits for the required owners and asks them to review. A ruleset that requires the check makes it block merges. With owner_approval_scope 'kept_owners', 'enforce' needs routing_mode 'off', because the check asks the owners it waits for. * `off` - Off * `observe` - Observe * `enforce` - Enforce */
+  owner_approval?: OwnerApprovalModeEnum | (string & {}) | undefined;
+  /** Whose approval the 'Owner approval' check waits for. Owners that owners.yaml marks `required` for a changed path count in both scopes, and the model never judges them. 'kept_owners' (the default) also waits for every other owner of the changed code that the model judges non-trivial. 'required_only' waits only for the required owners, asks no model, and works next to any routing_mode: routing keeps requesting the other owners. * `kept_owners` - Every owner the model keeps * `required_only` - Only owners marked required */
+  owner_approval_scope?: OwnerApprovalScopeEnum | (string & {}) | undefined;
+  /** Whether anyone in the project can override the 'Owner approval' check from Slack. When on, the Broadcast card for a pull request that auto-approval approved gets an Override button in its thread, and a press with a reason in the thread makes the check pass for the current head. Owners of a sensitive path can never be overridden. Turning it off also makes the check ignore overrides given before. It matters only with owner_approval 'enforce' and a Broadcast channel. Defaults to false. */
+  owner_override_enabled?: boolean | undefined;
   /** Whether this repository's pull requests may go to a Slack channel for people to review, through `stamp --allow-broadcast`, review requests with allow_broadcast set to true, and pull request links posted in the channel. Null, the default, follows the project settings. True uses this repository's own broadcast_slack_channel_id instead and needs one. False keeps the repository out even when the project turns Broadcast on. */
   broadcast_enabled?: boolean | null | undefined;
   /** Slack channel ID, such as 'C0123456789', where auto-approval posts pull requests that need a person to review. Used only while broadcast_enabled is true. It uses the project's Slack integration, which must be able to post in the channel. Blank when no channel is set. */
@@ -2094,12 +2153,12 @@ export interface UpdateCodeReviewValidatorPartialRequest {
   /** Set true to make this the single validator that runs on the user's PR reviews. Only true is accepted -- validators are single-active, so you switch by selecting a different one, not by deactivating the current one. */
   active?: boolean | undefined;
 }
-/** * `flash_after_full` - Standard after a published Deep review * `resolution_not_opted_in` - The pull request owner has not opted in to resolution */
-export type ReviewRequestRefusalEnum = "flash_after_full" | "resolution_not_opted_in";
+/** * `standard_limit_reached` - The pull request had all its Standard reviews * `resolution_not_opted_in` - The pull request owner has not opted in to resolution */
+export type ReviewRequestRefusalEnum = "standard_limit_reached" | "resolution_not_opted_in";
 export interface ReviewTriggerError {
   /** Human-readable explanation of why the trigger was rejected. */
   error: string;
-  /** Why the request was refused, for a client that shows its own reason: 'flash_after_full' (the PR already has a published Deep review), 'resolution_not_opted_in' (the PR owner has not turned on resolving comments). Absent for other errors. * `flash_after_full` - Standard after a published Deep review * `resolution_not_opted_in` - The pull request owner has not opted in to resolution */
+  /** Why the request was refused, for a client that shows its own reason: 'standard_limit_reached' (the PR already had 8 Standard reviews, and 2 Deep ones if the request was Deep), 'resolution_not_opted_in' (the PR owner has not turned on resolving comments). Absent for other errors. * `standard_limit_reached` - The pull request had all its Standard reviews * `resolution_not_opted_in` - The pull request owner has not opted in to resolution */
   code?: ReviewRequestRefusalEnum | undefined;
 }
 export interface CodeReviewSettingsError {
@@ -2157,7 +2216,7 @@ export type CodeReviewReviewsTriggerCreateError =
   | Forbidden
   | Conflict
   | PosthogOpError;
-/** Start a review of a pull request Start a PostHog Review run on any pull request the project's GitHub App installation can access, and publish it back to the PR. The run appears under the requesting user's recent reviews. A Deep review uses the requester's enabled perspectives, blind-spot check, validator, and urgency threshold; a Standard review uses none of them. Resolution writes to the branch only when the pull request owner opted in, whoever asks. `run_mode` picks the variant: 'flash' (the default) is a lower-cost Standard review that never resolves comments and is refused after a published Deep review, 'review' is a Deep review that chains the resolution stage per the owner's resolve_comments setting, 'review_only' is a Deep review without resolving, and 'resolve_only' runs resolution only. Nonexistent, closed, and fork PRs are rejected synchronously. A PR whose current commit already has a published review in the requested mode returns 'already_reviewed' without starting a run (resolve_only skips that check, because settling threads on a reviewed head is its whole point). A request while a review runs is queued on that PR's run. Otherwise non-blocking: returns immediately with the PR's head, the review's id when one exists, and whether resolution will run, while the run executes in the worker. */
+/** Start a review of a pull request Start a PostHog Review run on any pull request the project's GitHub App installation can access, and publish it back to the PR. The run appears under the requesting user's recent reviews. A Deep review uses the requester's enabled perspectives, blind-spot check, validator, and urgency threshold; a Standard review uses none of them. Resolution writes to the branch only when the pull request owner opted in, whoever asks. `run_mode` picks the variant: 'flash' (the default) is a lower-cost Standard review that never resolves comments and is also the default for re-reviews, 'review' is a Deep review (a precise second opinion for large or risky pull requests) that chains the resolution stage per the owner's resolve_comments setting, 'review_only' is a Deep review without resolving, and 'resolve_only' runs resolution only. A pull request gets at most 2 Deep reviews, and a later Deep request runs as a Standard review: `review_mode` is then 'flash' and `notice` says so. It gets at most 8 Standard reviews, and a later one is refused. Nonexistent, closed, and fork PRs are rejected synchronously. A PR whose current commit already has a published review in the requested mode returns 'already_reviewed' without starting a run (resolve_only skips that check, because settling threads on a reviewed head is its whole point). A request while a review runs is queued on that PR's run. Otherwise non-blocking: returns immediately with the PR's head, the review's id when one exists, and whether resolution will run, while the run executes in the worker. */
 export const codeReviewReviewsTriggerCreate: API.OperationMethod<
   CodeReviewReviewsTriggerCreateRequest,
   ReviewTriggerResponse,
@@ -3829,6 +3888,7 @@ function __c29(j: number): any {
         S.Struct({
           start: S.Number,
           end: S.NullOr(S.Number),
+          side: S.String,
         }),
       ).annotate({ identifier: "ReviewFindingLineRange" });
     case 5:
@@ -4541,6 +4601,9 @@ function __c51(j: number): any {
           routing_mode: S.String,
           routing_fork_labels: __S(816, __c51, 0),
           review_on_clean_external_review: S.Boolean,
+          owner_approval: S.String,
+          owner_approval_scope: S.String,
+          owner_override_enabled: S.Boolean,
           broadcast_enabled: S.NullOr(S.Boolean),
           broadcast_slack_channel_id: S.String,
           broadcast_slack_channel_name: S.String,
@@ -4778,6 +4841,9 @@ function __c64(j: number): any {
           routing_mode: S.optional(S.String),
           routing_fork_labels: S.optional(__S(816, __c51, 0)),
           review_on_clean_external_review: S.optional(S.Boolean),
+          owner_approval: S.optional(S.String),
+          owner_approval_scope: S.optional(S.String),
+          owner_override_enabled: S.optional(S.Boolean),
           broadcast_enabled: S.optional(S.NullOr(S.Boolean)),
           broadcast_slack_channel_id: S.optional(S.String),
           broadcast_slack_channel_name: S.optional(S.String),
@@ -4807,6 +4873,9 @@ function __c65(j: number): any {
           routing_mode: S.optional(S.String),
           routing_fork_labels: S.optional(__S(816, __c51, 0)),
           review_on_clean_external_review: S.optional(S.Boolean),
+          owner_approval: S.optional(S.String),
+          owner_approval_scope: S.optional(S.String),
+          owner_override_enabled: S.optional(S.Boolean),
           broadcast_enabled: S.optional(S.NullOr(S.Boolean)),
           broadcast_slack_channel_id: S.optional(S.String),
           broadcast_slack_channel_name: S.optional(S.String),
@@ -4955,6 +5024,7 @@ function __c72(j: number): any {
           pr_number: S.Number,
           head_sha: S.NullOr(S.String),
           review_mode: S.NullOr(S.String),
+          notice: S.String,
           report_id: S.NullOr(S.String),
           requested_at: S.String,
           resolve_will_run: S.Boolean,
@@ -5028,6 +5098,9 @@ function __c76(j: number): any {
           routing_mode: S.optional(S.String),
           routing_fork_labels: S.optional(__S(816, __c51, 0)),
           review_on_clean_external_review: S.optional(S.Boolean),
+          owner_approval: S.optional(S.String),
+          owner_approval_scope: S.optional(S.String),
+          owner_override_enabled: S.optional(S.Boolean),
           broadcast_enabled: S.optional(S.NullOr(S.Boolean)),
           broadcast_slack_channel_id: S.optional(S.String),
           broadcast_slack_channel_name: S.optional(S.String),

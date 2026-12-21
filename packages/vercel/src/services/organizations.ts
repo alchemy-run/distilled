@@ -35,7 +35,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -46,7 +52,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -57,7 +69,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,14 +86,20 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Whether to create a new team under the organization ("create") or link an existing one ("link"). */
 export type AddOrganizationTeamRequestMode = "create" | "link";
 /** The billing plan for the child team. Required for `mode: "link"`. Optional for `mode: "create"` (defaults to `platform`). A `platform` child team runs on Pro, and its usage rolls up to the organization's billing team. An `enterprise` child team draws down the organization's Flex commit. The API cannot delete an `enterprise` child team. */
 export type AddOrganizationTeamRequestBillingPlan = "enterprise" | "platform";
 export interface AddOrganizationTeamRequest {
-  /** The ID of the organization to create or add a team under. */
+  /** The ID or slug of the organization. */
   organizationId: string;
   /** Whether to create a new team under the organization ("create") or link an existing one ("link"). */
   mode: AddOrganizationTeamRequestMode | (string & {});
@@ -128,6 +152,7 @@ export interface Organization {
   userRole?: string | undefined;
 }
 export interface DeleteOrganizationDsyncGroupRequest {
+  /** The ID or slug of the organization. */
   organizationId: string;
   groupId: string;
   /** Delete even if it would leave the root team without an owner or an Organization Admin. */
@@ -140,7 +165,7 @@ export interface DeleteOrganizationDsyncGroupRequest {
 }
 export interface DeleteOrganizationDsyncGroupResponse {}
 export interface GetOrganizationRequest {
-  /** The ID or slug of the organization to retrieve. */
+  /** The ID or slug of the organization. */
   organizationId: string;
   /** The Team identifier to perform the request on behalf of. */
   teamId?: string | undefined;
@@ -148,6 +173,7 @@ export interface GetOrganizationRequest {
   slug?: string | undefined;
 }
 export interface GetOrganizationDsyncGroupRequest {
+  /** The ID or slug of the organization. */
   organizationId: string;
   groupId: string;
   /** The Team identifier to perform the request on behalf of. */
@@ -215,7 +241,7 @@ export interface OrganizationDirectorySyncGroup {
   updatedAt: string | null;
 }
 export interface ListOrganizationDsyncGroupsRequest {
-  /** The ID of the organization. */
+  /** The ID or slug of the organization. */
   organizationId: string;
   /** Pagination cursor. */
   cursor?: string | undefined;
@@ -252,18 +278,51 @@ export type ListOrganizationsResponseOrganizationsList =
 export interface ListOrganizationsResponse {
   organizations: ListOrganizationsResponseOrganizationsList;
 }
+/** Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team. */
+export type ListOrganizationTeamsRequestBillingPlan = "enterprise" | "platform";
 export interface ListOrganizationTeamsRequest {
-  /** The ID of the organization. */
+  /** The ID or slug of the organization. */
   organizationId: string;
   /** Pagination cursor. */
   cursor?: string | undefined;
+  /** Filter by child-team billing plan. Enterprise includes the org billing team. Platform includes legacy child links with no billing plan and excludes the org billing team. */
+  billingPlan?: ListOrganizationTeamsRequestBillingPlan | (string & {}) | undefined;
   /** When true, includes each team's member count, including organization Directory Sync members. Counting Directory Sync members can add latency. */
   includeMemberCount?: boolean | undefined;
+  /** When true, includes the requesting OrgAdmin's authentication status for each child team where it can be determined. */
+  includeAuthenticationStatus?: boolean | undefined;
 }
 /** Billing profile of the organization link: how this team settles within the organization. This is not the team's billing.plan or planIteration. Links with `enterprise` billing participate in organization-level billing and usage rollups. This field is optional for legacy links that have no stored profile. */
 export type OrganizationTeamListItemBillingPlan = "enterprise" | "platform";
 /** Whether the organization's Directory Sync manages the team's memberships. */
 export type OrganizationTeamListItemDsyncMode = "organization" | "team";
+/** The team's own Single Sign-On connection, if it has one. */
+export interface OrganizationTeamListItemSamlConnection {
+  /** Current state of the connection, for example `active`. */
+  state: string;
+  /** The Identity Provider type, for example `OktaSAML`. */
+  type: string;
+}
+/** Whether Directory Sync events are processed. Absent for directories connected before this state existed, which behave as `ACTIVE`. */
+export type OrganizationTeamListItemSamlDirectorySyncState = "ACTIVE" | "SETUP";
+/** The team's own Directory Sync directory, if it has one. */
+export interface OrganizationTeamListItemSamlDirectory {
+  /** Current state of the directory, for example `active`. */
+  state: string;
+  /** Whether Directory Sync events are processed. Absent for directories connected before this state existed, which behave as `ACTIVE`. */
+  syncState?: OrganizationTeamListItemSamlDirectorySyncState | undefined;
+  /** The directory provider type, for example `okta scim v2.0`. */
+  type: string;
+}
+/** The team's own SAML Single Sign-On configuration. Absent when the team has none. A team can keep its own configuration while `ssoMode` or `dsyncMode` is `organization`. */
+export interface OrganizationTeamListItemSaml {
+  /** The team's own Single Sign-On connection, if it has one. */
+  connection?: OrganizationTeamListItemSamlConnection | undefined;
+  /** The team's own Directory Sync directory, if it has one. */
+  directory?: OrganizationTeamListItemSamlDirectory | undefined;
+  /** Whether the team's own configuration requires members to sign in with SAML. */
+  enforced: boolean;
+}
 export type OrganizationTeamListItemSsoMode = "organization" | "team";
 /** An org-team link enriched with the linked team's display fields, as returned by the list-teams endpoint. We project to an explicit flat interface instead of spreading the ElectroDB `OrganizationTeamItem` because its recursive generics break the OpenAPI generator (which would silently drop the route). */
 export interface OrganizationTeamListItem {
@@ -281,6 +340,10 @@ export interface OrganizationTeamListItem {
   name: string | null;
   /** The ID of the organization the team belongs to. */
   organizationId: string;
+  /** Whether the caller would need to authenticate again when opening this child team. Omitted unless requested by an OrgAdmin and the status is known. */
+  requiresAuthentication?: boolean | undefined;
+  /** The team's own SAML Single Sign-On configuration. Absent when the team has none. A team can keep its own configuration while `ssoMode` or `dsyncMode` is `organization`. */
+  saml?: OrganizationTeamListItemSaml | undefined;
   /** The Team's slug, unique across Vercel. */
   slug: string;
   ssoMode: OrganizationTeamListItemSsoMode;
@@ -337,6 +400,7 @@ export interface PutOrganizationDsyncGroupRequestAssignments {
   teams?: PutOrganizationDsyncGroupRequestAssignmentsTeamsMap | undefined;
 }
 export interface PutOrganizationDsyncGroupRequest {
+  /** The ID or slug of the organization. */
   organizationId: string;
   groupId: string;
   /** The Team identifier to perform the request on behalf of. */
@@ -353,6 +417,7 @@ export interface PutOrganizationDsyncGroupRequest {
 /** Whether the Organization's Directory Sync or the team's own directory governs the team's memberships. */
 export type PutOrganizationTeamDsyncRequestDsyncMode = "organization" | "team";
 export interface PutOrganizationTeamDsyncRequest {
+  /** The ID or slug of the organization. */
   organizationId: string;
   targetTeamId: string;
   slug?: string | undefined;
@@ -370,7 +435,7 @@ export interface PutOrganizationTeamDsyncResponse {
   teamId: string;
 }
 export interface RemoveOrganizationTeamRequest {
-  /** The ID of the organization. */
+  /** The ID or slug of the organization. */
   organizationId: string;
   /** The ID of the team to delete. */
   targetTeamId: string;
@@ -380,7 +445,7 @@ export interface RemoveOrganizationTeamResponse {
   teamId: string;
 }
 export interface UpdateOrganizationRequest {
-  /** The ID of the organization to update. */
+  /** The ID or slug of the organization. */
   organizationId: string;
   /** The hash value of an uploaded image, or `null` to clear the organization avatar. Omit to leave it unchanged. */
   avatar?: string | null | undefined;
@@ -521,7 +586,7 @@ export const listOrganizations: API.OperationMethod<
 }));
 
 export type ListOrganizationTeamsError = BadRequest | Forbidden | NotFound | VercelOpError;
-/** List Organization Teams List up to 100 teams in an organization, each enriched with the team's slug, name, and avatar. Set `includeMemberCount` to include counts that include pending memberships and organization Directory Sync grants, while excluding suppressed memberships and email invitations without a membership record. Teams whose underlying record no longer exists are omitted, so a page may contain fewer teams than the page size (or be empty) while still returning a `cursor`; paginate until `cursor` is absent. This endpoint is in private beta. Contact your Vercel account team for access. */
+/** List Organization Teams List up to 100 teams in an organization, each enriched with the team's slug, name, and avatar. Set `includeMemberCount` to include counts that include pending memberships and organization Directory Sync grants, while excluding suppressed memberships and email invitations without a membership record. Teams whose underlying record no longer exists are omitted, so a page may contain fewer teams than the page size (or be empty) while still returning a `cursor`; paginate until `cursor` is absent. With `billingPlan=enterprise`, `teams` contains the organization's billing team and Enterprise child teams. With `billingPlan=platform`, it contains Platform child teams, including legacy child links without a billing plan. This endpoint is in private beta. Contact your Vercel account team for access. */
 export const listOrganizationTeams: API.OperationMethod<
   ListOrganizationTeamsRequest,
   ListOrganizationTeamsResponse,
@@ -529,7 +594,7 @@ export const listOrganizationTeams: API.OperationMethod<
   VercelOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c1, 0) as any as S.Schema<ListOrganizationTeamsRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<ListOrganizationTeamsResponse>,
+  output: __S(14, __c1, 6) as any as S.Schema<ListOrganizationTeamsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
   protocol: VercelProtocol,
@@ -649,12 +714,37 @@ function __c1(j: number): any {
         S.Struct({
           organizationId: S.String.pipe(T.Label()),
           cursor: S.optional(S.String.pipe(T.Query())),
+          billingPlan: S.optional(S.String.pipe(T.Query())),
           includeMemberCount: S.optional(S.Boolean.pipe(T.Query())),
+          includeAuthenticationStatus: S.optional(S.Boolean.pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/v1/organizations/{organizationId}/teams", code: 200 }),
         ),
       ).annotate({ identifier: "ListOrganizationTeamsRequest" });
     case 1:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "OrganizationTeamListItemSamlConnection" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.String,
+          syncState: S.optional(S.String),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "OrganizationTeamListItemSamlDirectory" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          connection: S.optional(__S(9, __c1, 1)),
+          directory: S.optional(__S(10, __c1, 2)),
+          enforced: S.Boolean,
+        }),
+      ).annotate({ identifier: "OrganizationTeamListItemSaml" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           avatar: S.NullOr(S.String),
@@ -664,19 +754,21 @@ function __c1(j: number): any {
           memberCount: S.optional(S.Number),
           name: S.NullOr(S.String),
           organizationId: S.String,
+          requiresAuthentication: S.optional(S.Boolean),
+          saml: S.optional(__S(11, __c1, 3)),
           slug: S.String,
           ssoMode: S.String,
           teamId: S.String,
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "OrganizationTeamListItem" });
-    case 2:
-      return S.Array(__S(9, __c1, 1));
-    case 3:
+    case 5:
+      return S.Array(__S(12, __c1, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           cursor: S.optional(S.String),
-          teams: __S(10, __c1, 2),
+          teams: __S(13, __c1, 5),
         }),
       ).annotate({ identifier: "ListOrganizationTeamsResponse" });
   }

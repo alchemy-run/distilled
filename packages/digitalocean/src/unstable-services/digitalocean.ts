@@ -7,6 +7,8 @@ import { DigitalOceanServiceErrors } from "../errors.ts";
 import { paginatePageNumber } from "../pagination.ts";
 import {
   DigitalOceanProtocol,
+  DigitalOceanPublicProtocol,
+  type DigitalOceanPublicOpContext,
   type DigitalOceanOpError,
   type DigitalOceanOpContext,
 } from "../protocol.ts";
@@ -43,7 +45,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -59,7 +64,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -75,7 +83,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -91,7 +102,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -107,7 +121,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateHarnessWorkspaceRequest {
@@ -268,6 +285,196 @@ export interface GetVpcSubnetRequest {
 export interface GetVpcSubnetResponse {
   vpc_subnet?: VpcSubnet | undefined;
 }
+export type ListCatalogGroupSkusRequestFilterList = Array<string>;
+export type ListCatalogGroupSkusRequestSkusList = Array<string>;
+export interface ListCatalogGroupSkusRequest {
+  /** The `id` of a product group, as returned by the [List Product Groups](#operation/catalog_list_product_groups) endpoint. */
+  group_id: string;
+  /** Only return SKUs whose attribute matches. Written as name, operator and value, such as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`. `=` compares text without regard to case; the other operators need a number. Repeat the parameter to combine filters; a SKU must match all of them. Up to 20 filters are allowed. When searching a group, only attributes in the group's `searchable_attributes` can be used. When searching the whole catalog, any attribute that is searchable in at least one group can be used. */
+  filter?: ListCatalogGroupSkusRequestFilterList | undefined;
+  /** Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned. */
+  max_monthly_price?: string | undefined;
+  /** Only return these SKUs, formatted as `1-XX-XXXXX-XXXXX`. Repeat the parameter for each SKU, up to 100. */
+  skus?: ListCatalogGroupSkusRequestSkusList | undefined;
+  /** Number of SKUs to return per page. */
+  page_size?: number | undefined;
+  /** The `next_page_token` from the previous response. Leave it out to get the first page. */
+  page_token?: string | undefined;
+}
+/** Identifies a product group. */
+export interface ProductGroupRef {
+  /** The group's identifier, as returned by [List Product Groups](#operation/catalog_list_product_groups). Use it as `group_id` when searching SKUs. */
+  id: string;
+  /** Name of the group. */
+  name: string;
+}
+/** A property of a SKU, such as its vCPU count or memory. */
+export interface Attribute {
+  /** Name of the attribute. */
+  name: string;
+  /** Value of the attribute. */
+  value: string;
+  /** Unit of the value. Left out when the value has no unit. */
+  unit?: string | undefined;
+}
+/** Properties of the SKU, sorted by name. */
+export type CatalogSkuAttributesList = Array<Attribute>;
+/** One way a SKU is charged. */
+export interface CatalogPrice {
+  /** Currency of the amounts. */
+  currency: string;
+  /** What `rate` is charged per, such as `ITEM_PER_HOUR` or `GIB`. Every unit is listed in the Product Catalog overview. */
+  unit: string;
+  /** Price per `unit`. */
+  rate: string;
+  /** The most you are charged for this price in a month. Left out when there is no cap. */
+  monthly_cap?: string | undefined;
+}
+/** How the SKU is charged. */
+export type CatalogSkuPricesList = Array<CatalogPrice>;
+/** Free usage that comes with a SKU. */
+export interface CatalogAllowance {
+  /** How much free usage is included, in `unit`. */
+  quantity: string;
+  /** Unit of `quantity`. */
+  unit: string;
+}
+/** Free usage that comes with the SKU. */
+export type CatalogSkuAllowancesList = Array<CatalogAllowance>;
+/** A SKU with its attributes and current prices. */
+export interface CatalogSku {
+  /** The SKU's billing identifier. */
+  sku: string;
+  /** Name of the SKU. */
+  display_name: string;
+  /** The most specific product group the SKU belongs to. */
+  group: ProductGroupRef;
+  /** Properties of the SKU, sorted by name. */
+  attributes: CatalogSkuAttributesList;
+  /** How the SKU is charged. */
+  prices: CatalogSkuPricesList;
+  /** Free usage that comes with the SKU. */
+  allowances: CatalogSkuAllowancesList;
+}
+export type ListCatalogGroupSkusResponseSkusList = Array<CatalogSku>;
+export interface ListCatalogGroupSkusResponse {
+  /** The searched group. */
+  group: ProductGroupRef;
+  skus: ListCatalogGroupSkusResponseSkusList;
+  /** Number of matching SKUs across all pages. */
+  total_count: number;
+  /** Pass as `page_token` to get the next page. Left out on the last page. */
+  next_page_token?: string | undefined;
+  terms: string;
+}
+export interface ListCatalogProductGroupsRequest {}
+/** Attribute names that can be used in `filter` when searching this group. */
+export type ProductGroupSearchableAttributesList = Array<string>;
+/** A group of related SKUs, such as Droplets or GPU Droplets. */
+export interface ProductGroup {
+  /** The group's identifier. Use it as `group_id` when searching SKUs. */
+  id: string;
+  /** Name of the group. */
+  name: string;
+  /** The `id` of the group this group belongs to. Left out for top-level groups. */
+  parent_id?: string | undefined;
+  /** Attribute names that can be used in `filter` when searching this group. */
+  searchable_attributes: ProductGroupSearchableAttributesList;
+}
+export type ListCatalogProductGroupsResponseGroupsList = Array<ProductGroup>;
+export interface ListCatalogProductGroupsResponse {
+  groups: ListCatalogProductGroupsResponseGroupsList;
+  terms: string;
+}
+export interface ListCatalogProductsRequest {
+  /** The SKU to look up, formatted as `1-XX-XXXXX-XXXXX`. Pass exactly one. */
+  sku: string;
+}
+/** Properties that tell apart the prices of a product that has more than one. */
+export type PricePriceAttributesList = Array<Attribute>;
+/** One way a product is charged. */
+export interface Price {
+  /** What `rate` is charged per, such as `ITEM_PER_HOUR` or `GIB`. Every unit is listed in the Product Catalog overview. */
+  unit: string;
+  /** Price per `unit`. */
+  rate: string;
+  /** The least you are charged for this price in a month. */
+  min_amount?: string | undefined;
+  /** The most you are charged for this price in a month. */
+  max_amount?: string | undefined;
+  /** The least usage that is charged, in `unit`. */
+  min_usage?: string | undefined;
+  /** The most usage that is charged in a month, in `unit`. */
+  max_usage?: string | undefined;
+  /** Currency of the amounts. */
+  currency: string;
+  /** Properties that tell apart the prices of a product that has more than one. */
+  price_attributes: PricePriceAttributesList;
+  /** The rate charged now. Usually the same as `rate`. */
+  scaled_rate?: string | undefined;
+  /** The monthly maximum charged now. Usually the same as `max_amount`. */
+  scaled_max_amount?: string | undefined;
+}
+/** How the product is charged. A product can be charged in more than one way. */
+export type ProductPricesList = Array<Price>;
+/** Free usage that comes with a product. */
+export interface Allowance {
+  /** Identifier of the allowance. */
+  allowance_id?: string | undefined;
+  /** How much free usage is included, in `unit`. */
+  quantity: string;
+  /** Unit of `quantity`. */
+  unit: string;
+}
+/** Free usage that comes with the product. */
+export type ProductAllowancesList = Array<Allowance>;
+/** Properties of the product. */
+export type ProductAttributesList = Array<Attribute>;
+/** A product as it is sold today. */
+export interface Product {
+  /** The product's billing identifier. */
+  sku: string;
+  /** Name of the product. */
+  display_name: string;
+  /** Type of product, such as `IAAS`, `PAAS` or `SAAS`. */
+  category: string;
+  /** How the product is charged. A product can be charged in more than one way. */
+  prices: ProductPricesList;
+  /** Free usage that comes with the product. */
+  allowances: ProductAllowancesList;
+  /** Properties of the product. */
+  attributes: ProductAttributesList;
+  /** The `id` of the product group this product belongs to. Left out when it has no group. */
+  product_group_id?: string | undefined;
+}
+export type ListCatalogProductsResponseProductsList = Array<Product>;
+export interface ListCatalogProductsResponse {
+  products: ListCatalogProductsResponseProductsList;
+  terms: string;
+}
+export type ListCatalogSkusRequestFilterList = Array<string>;
+export type ListCatalogSkusRequestSkusList = Array<string>;
+export interface ListCatalogSkusRequest {
+  /** Only return SKUs whose attribute matches. Written as name, operator and value, such as `vcpu>=32` or `gpu_model=nvidia_h100`. Operators are `=`, `>`, `>=`, `<` and `<=`. `=` compares text without regard to case; the other operators need a number. Repeat the parameter to combine filters; a SKU must match all of them. Up to 20 filters are allowed. When searching a group, only attributes in the group's `searchable_attributes` can be used. When searching the whole catalog, any attribute that is searchable in at least one group can be used. */
+  filter?: ListCatalogSkusRequestFilterList | undefined;
+  /** Only return prices whose `monthly_cap` is at or below this amount. SKUs left with no prices are not returned. */
+  max_monthly_price?: string | undefined;
+  /** Only return these SKUs, formatted as `1-XX-XXXXX-XXXXX`. Repeat the parameter for each SKU, up to 100. */
+  skus?: ListCatalogSkusRequestSkusList | undefined;
+  /** Number of SKUs to return per page. */
+  page_size?: number | undefined;
+  /** The `next_page_token` from the previous response. Leave it out to get the first page. */
+  page_token?: string | undefined;
+}
+export type ListCatalogSkusResponseSkusList = Array<CatalogSku>;
+export interface ListCatalogSkusResponse {
+  skus: ListCatalogSkusResponseSkusList;
+  /** Number of matching SKUs across all pages. */
+  total_count: number;
+  /** Pass as `page_token` to get the next page. Left out on the last page. */
+  next_page_token?: string | undefined;
+  terms: string;
+}
 export interface ListHarnessWorkspacesRequest {
   /** Page size. The server applies a default when omitted and clamps large values. */
   page_size?: number | undefined;
@@ -374,10 +581,10 @@ export interface ListVpcSubnetsRequest {
   /** Which 'page' of paginated results to return. */
   page?: number | undefined;
 }
-export type ListVpcSubnetsResponseVpcSubnetList = Array<VpcSubnet>;
+export type ListVpcSubnetsResponseVpcSubnetsList = Array<VpcSubnet>;
 export type ListVpcSubnetsResponseMeta = ListVpcRoutesResponseMeta;
 export interface ListVpcSubnetsResponse {
-  vpc_subnet: ListVpcSubnetsResponseVpcSubnetList;
+  vpc_subnets: ListVpcSubnetsResponseVpcSubnetsList;
   links?: PageLinks | undefined;
   meta: ListVpcRoutesResponseMeta;
 }
@@ -428,8 +635,8 @@ export const createHarnessWorkspace: API.OperationMethod<
   CreateHarnessWorkspaceError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<CreateHarnessWorkspaceRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<CreateWorkspaceResponse>,
+  input: __S(152, __c19, 0) as any as S.Schema<CreateHarnessWorkspaceRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<CreateWorkspaceResponse>,
   errors: [BadRequest, Forbidden, Conflict, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -446,8 +653,8 @@ export const createVpcSubnet: API.OperationMethod<
   CreateVpcSubnetError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<CreateVpcSubnetRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<CreateVpcSubnetResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<CreateVpcSubnetRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<CreateVpcSubnetResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -468,8 +675,8 @@ export const createVpcSubnetRoute: API.OperationMethod<
   CreateVpcSubnetRouteError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<CreateVpcSubnetRouteRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<CreateVpcSubnetRouteResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<CreateVpcSubnetRouteRequest>,
+  output: __S(224, __c28, 0) as any as S.Schema<CreateVpcSubnetRouteResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -486,8 +693,8 @@ export const deleteHarnessWorkspace: API.OperationMethod<
   DeleteHarnessWorkspaceError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<DeleteHarnessWorkspaceRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<DeleteHarnessWorkspaceResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<DeleteHarnessWorkspaceRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DeleteHarnessWorkspaceResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -504,8 +711,8 @@ export const deleteVpcSubnet: API.OperationMethod<
   DeleteVpcSubnetError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<DeleteVpcSubnetRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<DeleteVpcSubnetResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DeleteVpcSubnetRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DeleteVpcSubnetResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -522,8 +729,8 @@ export const deleteVpcSubnetRoute: API.OperationMethod<
   DeleteVpcSubnetRouteError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(4, __c1, 0) as any as S.Schema<DeleteVpcSubnetRouteRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<DeleteVpcSubnetRouteResponse>,
+  input: __S(8, __c1, 0) as any as S.Schema<DeleteVpcSubnetRouteRequest>,
+  output: __S(240, __c30, 0) as any as S.Schema<DeleteVpcSubnetRouteResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -540,8 +747,8 @@ export const getHarnessWorkspace: API.OperationMethod<
   GetHarnessWorkspaceError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<GetHarnessWorkspaceRequest>,
-  output: __S(56, __c14, 0) as any as S.Schema<GetWorkspaceResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<GetHarnessWorkspaceRequest>,
+  output: __S(160, __c20, 0) as any as S.Schema<GetWorkspaceResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -558,14 +765,86 @@ export const getVpcSubnet: API.OperationMethod<
   GetVpcSubnetError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(12, __c3, 0) as any as S.Schema<GetVpcSubnetRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<GetVpcSubnetResponse>,
+  input: __S(24, __c3, 0) as any as S.Schema<GetVpcSubnetRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<GetVpcSubnetResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetVpcSubnet",
+}));
+
+export type ListCatalogGroupSkusError = BadRequest | NotFound | DigitalOceanOpError;
+/** Search SKUs in a Product Group To search the SKUs in a product group, send a GET request to `/v2/catalog/product-groups/$GROUP_ID/skus`. The search includes SKUs in the group's child groups too. With no query parameters, every SKU in the group is returned, 20 at a time. */
+export const listCatalogGroupSkus: API.OperationMethod<
+  ListCatalogGroupSkusRequest,
+  ListCatalogGroupSkusResponse,
+  ListCatalogGroupSkusError,
+  DigitalOceanPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c4, 0) as any as S.Schema<ListCatalogGroupSkusRequest>,
+  output: __S(33, __c4, 1) as any as S.Schema<ListCatalogGroupSkusResponse>,
+  errors: [BadRequest, NotFound],
+  serviceErrors: DigitalOceanServiceErrors,
+  protocol: DigitalOceanPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCatalogGroupSkus",
+}));
+
+export type ListCatalogProductGroupsError = BadRequest | DigitalOceanOpError;
+/** List Product Groups To list the product groups, send a GET request to `/v2/catalog/product-groups`. Groups form a tree: a group with a `parent_id` belongs to that group. Use a group's `id` to [search its SKUs](#operation/catalog_list_group_skus), and its `searchable_attributes` to see which filters that search accepts. */
+export const listCatalogProductGroups: API.OperationMethod<
+  ListCatalogProductGroupsRequest,
+  ListCatalogProductGroupsResponse,
+  ListCatalogProductGroupsError,
+  DigitalOceanPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<ListCatalogProductGroupsRequest>,
+  output: __S(59, __c7, 3) as any as S.Schema<ListCatalogProductGroupsResponse>,
+  errors: [BadRequest],
+  serviceErrors: DigitalOceanServiceErrors,
+  protocol: DigitalOceanPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCatalogProductGroups",
+}));
+
+export type ListCatalogProductsError = BadRequest | DigitalOceanOpError;
+/** List Products for a SKU To get the current prices for one SKU, send a GET request to `/v2/catalog/products?sku=$SKU`. The response is a list holding at most one product, because exactly one SKU is looked up. Only prices in effect now are returned. */
+export const listCatalogProducts: API.OperationMethod<
+  ListCatalogProductsRequest,
+  ListCatalogProductsResponse,
+  ListCatalogProductsError,
+  DigitalOceanPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(64, __c8, 0) as any as S.Schema<ListCatalogProductsRequest>,
+  output: __S(71, __c8, 7) as any as S.Schema<ListCatalogProductsResponse>,
+  errors: [BadRequest],
+  serviceErrors: DigitalOceanServiceErrors,
+  protocol: DigitalOceanPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCatalogProducts",
+}));
+
+export type ListCatalogSkusError = BadRequest | DigitalOceanOpError;
+/** Search All SKUs To search every SKU in the catalog, send a GET request to `/v2/catalog/skus`. This works like [Search SKUs in a Product Group](#operation/catalog_list_group_skus), but across all groups. A `filter` can use any attribute that is searchable in at least one group. */
+export const listCatalogSkus: API.OperationMethod<
+  ListCatalogSkusRequest,
+  ListCatalogSkusResponse,
+  ListCatalogSkusError,
+  DigitalOceanPublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(72, __c9, 0) as any as S.Schema<ListCatalogSkusRequest>,
+  output: __S(73, __c9, 1) as any as S.Schema<ListCatalogSkusResponse>,
+  errors: [BadRequest],
+  serviceErrors: DigitalOceanServiceErrors,
+  protocol: DigitalOceanPublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListCatalogSkus",
 }));
 
 export type ListHarnessWorkspacesError = BadRequest | Forbidden | DigitalOceanOpError;
@@ -576,8 +855,8 @@ export const listHarnessWorkspaces: API.OperationMethod<
   ListHarnessWorkspacesError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<ListHarnessWorkspacesRequest>,
-  output: __S(18, __c4, 2) as any as S.Schema<ListWorkspacesResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<ListHarnessWorkspacesRequest>,
+  output: __S(82, __c10, 2) as any as S.Schema<ListWorkspacesResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -596,8 +875,8 @@ export const listVpcRoutes: API.PaginatedOperationMethod<
   Route
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(20, __c5, 0) as any as S.Schema<ListVpcRoutesRequest>,
-    output: __S(29, __c7, 1) as any as S.Schema<ListVpcRoutesResponse>,
+    input: __S(88, __c11, 0) as any as S.Schema<ListVpcRoutesRequest>,
+    output: __S(105, __c13, 1) as any as S.Schema<ListVpcRoutesResponse>,
     errors: [NotFound],
     serviceErrors: DigitalOceanServiceErrors,
     protocol: DigitalOceanProtocol,
@@ -625,8 +904,8 @@ export const listVpcSubnetMembers: API.PaginatedOperationMethod<
   VpcMember
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(32, __c8, 0) as any as S.Schema<ListVpcSubnetMembersRequest>,
-    output: __S(35, __c8, 3) as any as S.Schema<ListVpcSubnetMembersResponse>,
+    input: __S(112, __c14, 0) as any as S.Schema<ListVpcSubnetMembersRequest>,
+    output: __S(115, __c14, 3) as any as S.Schema<ListVpcSubnetMembersResponse>,
     errors: [NotFound],
     serviceErrors: DigitalOceanServiceErrors,
     protocol: DigitalOceanProtocol,
@@ -654,8 +933,8 @@ export const listVpcSubnetRoutes: API.PaginatedOperationMethod<
   Route
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(36, __c9, 0) as any as S.Schema<ListVpcSubnetRoutesRequest>,
-    output: __S(29, __c7, 1) as any as S.Schema<ListVpcSubnetRoutesResponse>,
+    input: __S(120, __c15, 0) as any as S.Schema<ListVpcSubnetRoutesRequest>,
+    output: __S(105, __c13, 1) as any as S.Schema<ListVpcSubnetRoutesResponse>,
     errors: [NotFound],
     serviceErrors: DigitalOceanServiceErrors,
     protocol: DigitalOceanProtocol,
@@ -683,8 +962,8 @@ export const listVpcSubnets: API.PaginatedOperationMethod<
   VpcSubnet
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c10, 0) as any as S.Schema<ListVpcSubnetsRequest>,
-    output: __S(42, __c10, 2) as any as S.Schema<ListVpcSubnetsResponse>,
+    input: __S(128, __c16, 0) as any as S.Schema<ListVpcSubnetsRequest>,
+    output: __S(130, __c16, 2) as any as S.Schema<ListVpcSubnetsResponse>,
     errors: [NotFound],
     serviceErrors: DigitalOceanServiceErrors,
     protocol: DigitalOceanProtocol,
@@ -695,7 +974,7 @@ export const listVpcSubnets: API.PaginatedOperationMethod<
       mode: "page",
       inputToken: "page",
       outputToken: "links.pages.next",
-      items: "vpc_subnet",
+      items: "vpc_subnets",
       pageSize: "per_page",
     } as const,
   }),
@@ -710,8 +989,8 @@ export const updateVpcSubnet: API.OperationMethod<
   UpdateVpcSubnetError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<UpdateVpcSubnetRequest>,
-  output: __S(72, __c18, 0) as any as S.Schema<UpdateVpcSubnetResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<UpdateVpcSubnetRequest>,
+  output: __S(192, __c24, 0) as any as S.Schema<UpdateVpcSubnetResponse>,
   errors: [NotFound],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -732,8 +1011,8 @@ export const updateVpcSubnetRoute: API.OperationMethod<
   UpdateVpcSubnetRouteError,
   DigitalOceanOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<UpdateVpcSubnetRouteRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<UpdateVpcSubnetRouteResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<UpdateVpcSubnetRouteRequest>,
+  output: __S(224, __c28, 0) as any as S.Schema<UpdateVpcSubnetRouteResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: DigitalOceanServiceErrors,
   protocol: DigitalOceanProtocol,
@@ -807,23 +1086,215 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          group_id: S.String.pipe(T.Label()),
+          filter: S.optional(__S(208, __c26, 0).pipe(T.Query())),
+          max_monthly_price: S.optional(S.String.pipe(T.Query())),
+          skus: S.optional(__S(208, __c26, 0).pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          page_token: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/v2/catalog/product-groups/{group_id}/skus", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListCatalogGroupSkusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          group: __S(48, __c6, 0),
+          skus: __S(54, __c6, 6),
+          total_count: S.Number,
+          next_page_token: S.optional(S.String),
+          terms: S.String,
+        }),
+      ).annotate({ identifier: "ListCatalogGroupSkusResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          value: S.String,
+          unit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Attribute" });
+    case 1:
+      return S.Array(__S(40, __c5, 0));
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "ProductGroupRef" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          currency: S.String,
+          unit: S.String,
+          rate: S.String,
+          monthly_cap: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CatalogPrice" });
+    case 2:
+      return S.Array(__S(49, __c6, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          quantity: S.String,
+          unit: S.String,
+        }),
+      ).annotate({ identifier: "CatalogAllowance" });
+    case 4:
+      return S.Array(__S(51, __c6, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          sku: S.String,
+          display_name: S.String,
+          group: __S(48, __c6, 0),
+          attributes: __S(41, __c5, 1),
+          prices: __S(50, __c6, 2),
+          allowances: __S(52, __c6, 4),
+        }),
+      ).annotate({ identifier: "CatalogSku" });
+    case 6:
+      return S.Array(__S(53, __c6, 5));
+  }
+}
+function __c7(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v2/catalog/product-groups", code: 200 })),
+      ).annotate({ identifier: "ListCatalogProductGroupsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          parent_id: S.optional(S.String),
+          searchable_attributes: __S(208, __c26, 0),
+        }),
+      ).annotate({ identifier: "ProductGroup" });
+    case 2:
+      return S.Array(__S(57, __c7, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          groups: __S(58, __c7, 2),
+          terms: S.String,
+        }),
+      ).annotate({ identifier: "ListCatalogProductGroupsResponse" });
+  }
+}
+function __c8(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          sku: S.String.pipe(T.Query()),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/catalog/products", code: 200 })),
+      ).annotate({ identifier: "ListCatalogProductsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          unit: S.String,
+          rate: S.String,
+          min_amount: S.optional(S.String),
+          max_amount: S.optional(S.String),
+          min_usage: S.optional(S.String),
+          max_usage: S.optional(S.String),
+          currency: S.String,
+          price_attributes: __S(41, __c5, 1),
+          scaled_rate: S.optional(S.String),
+          scaled_max_amount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Price" });
+    case 2:
+      return S.Array(__S(65, __c8, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          allowance_id: S.optional(S.String),
+          quantity: S.String,
+          unit: S.String,
+        }),
+      ).annotate({ identifier: "Allowance" });
+    case 4:
+      return S.Array(__S(67, __c8, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          sku: S.String,
+          display_name: S.String,
+          category: S.String,
+          prices: __S(66, __c8, 2),
+          allowances: __S(68, __c8, 4),
+          attributes: __S(41, __c5, 1),
+          product_group_id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Product" });
+    case 6:
+      return S.Array(__S(69, __c8, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          products: __S(70, __c8, 6),
+          terms: S.String,
+        }),
+      ).annotate({ identifier: "ListCatalogProductsResponse" });
+  }
+}
+function __c9(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          filter: S.optional(__S(208, __c26, 0).pipe(T.Query())),
+          max_monthly_price: S.optional(S.String.pipe(T.Query())),
+          skus: S.optional(__S(208, __c26, 0).pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          page_token: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v2/catalog/skus", code: 200 })),
+      ).annotate({ identifier: "ListCatalogSkusRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          skus: __S(54, __c6, 6),
+          total_count: S.Number,
+          next_page_token: S.optional(S.String),
+          terms: S.String,
+        }),
+      ).annotate({ identifier: "ListCatalogSkusResponse" });
+  }
+}
+function __c10(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           page_size: S.optional(S.Number.pipe(T.Query())),
           page_token: S.optional(S.String.pipe(T.Query())),
           state: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v2/harness-runtime/workspaces", code: 200 })),
       ).annotate({ identifier: "ListHarnessWorkspacesRequest" });
     case 1:
-      return S.Array(__S(60, __c15, 0));
+      return S.Array(__S(168, __c21, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          workspaces: S.optional(__S(17, __c4, 1)),
+          workspaces: S.optional(__S(81, __c10, 1)),
           next_page_token: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListWorkspacesResponse" });
   }
 }
-function __c5(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -835,7 +1306,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "ListVpcRoutesRequest" });
   }
 }
-function __c6(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -849,7 +1320,7 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pages: S.optional(__S(24, __c6, 0)),
+          pages: S.optional(__S(96, __c12, 0)),
         }),
       ).annotate({ identifier: "PageLinks" });
     case 2:
@@ -860,21 +1331,21 @@ function __c6(j: number): any {
       ).annotate({ identifier: "ListVpcRoutesResponseMeta" });
   }
 }
-function __c7(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(81, __c20, 1));
+      return S.Array(__S(216, __c27, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          routes: __S(28, __c7, 0),
-          links: S.optional(__S(25, __c6, 1)),
-          meta: __S(26, __c6, 2),
+          routes: __S(104, __c13, 0),
+          links: S.optional(__S(97, __c12, 1)),
+          meta: __S(98, __c12, 2),
         }),
       ).annotate({ identifier: "ListVpcRoutesResponse" });
   }
 }
-function __c8(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -901,18 +1372,18 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "VpcMember" });
     case 2:
-      return S.Array(__S(33, __c8, 1));
+      return S.Array(__S(113, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          members: __S(34, __c8, 2),
-          links: S.optional(__S(25, __c6, 1)),
-          meta: __S(26, __c6, 2),
+          members: __S(114, __c14, 2),
+          links: S.optional(__S(97, __c12, 1)),
+          meta: __S(98, __c12, 2),
         }),
       ).annotate({ identifier: "ListVpcSubnetMembersResponse" });
   }
 }
-function __c9(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -931,7 +1402,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "ListVpcSubnetRoutesRequest" });
   }
 }
-function __c10(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -942,18 +1413,18 @@ function __c10(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v2/vpcs/{vpc_uuid}/subnets", code: 200 })),
       ).annotate({ identifier: "ListVpcSubnetsRequest" });
     case 1:
-      return S.Array(__S(71, __c17, 3));
+      return S.Array(__S(187, __c23, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          vpc_subnet: __S(41, __c10, 1),
-          links: S.optional(__S(25, __c6, 1)),
-          meta: __S(26, __c6, 2),
+          vpc_subnets: __S(129, __c16, 1),
+          links: S.optional(__S(97, __c12, 1)),
+          meta: __S(98, __c12, 2),
         }),
       ).annotate({ identifier: "ListVpcSubnetsResponse" });
   }
 }
-function __c11(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -967,7 +1438,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "UpdateVpcSubnetRequest" });
   }
 }
-function __c12(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -975,7 +1446,7 @@ function __c12(j: number): any {
           vpc_uuid: S.String.pipe(T.Label()),
           subnet_uuid: S.String.pipe(T.Label()),
           route_uuid: S.String.pipe(T.Label()),
-          target_urns: __S(80, __c20, 0),
+          target_urns: __S(208, __c26, 0),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -986,7 +1457,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "UpdateVpcSubnetRouteRequest" });
   }
 }
-function __c13(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1000,17 +1471,17 @@ function __c13(j: number): any {
       ).annotate({ identifier: "CreateHarnessWorkspaceRequest" });
   }
 }
-function __c14(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          workspace: S.optional(__S(60, __c15, 0)),
+          workspace: S.optional(__S(168, __c21, 0)),
         }),
       ).annotate({ identifier: "CreateWorkspaceResponse" });
   }
 }
-function __c15(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1030,7 +1501,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "Workspace" });
   }
 }
-function __c16(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1042,7 +1513,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateVpcSubnetRequest" });
   }
 }
-function __c17(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
@@ -1050,13 +1521,13 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           members: S.optional(S.Number),
-          resources: S.optional(__S(68, __c17, 0)),
+          resources: S.optional(__S(184, __c23, 0)),
         }),
       ).annotate({ identifier: "VpcSubnetStatistics" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          stats: S.optional(__S(69, __c17, 1)),
+          stats: S.optional(__S(185, __c23, 1)),
         }),
       ).annotate({ identifier: "VpcSubnetMeta" });
     case 3:
@@ -1070,22 +1541,22 @@ function __c17(j: number): any {
           type: S.String,
           region: S.String,
           created_at: S.String,
-          meta: S.optional(__S(70, __c17, 2)),
+          meta: S.optional(__S(186, __c23, 2)),
         }),
       ).annotate({ identifier: "VpcSubnet" });
   }
 }
-function __c18(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          vpc_subnet: S.optional(__S(71, __c17, 3)),
+          vpc_subnet: S.optional(__S(187, __c23, 3)),
         }),
       ).annotate({ identifier: "CreateVpcSubnetResponse" });
   }
 }
-function __c19(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1093,7 +1564,7 @@ function __c19(j: number): any {
           vpc_uuid: S.String.pipe(T.Label()),
           subnet_uuid: S.String.pipe(T.Label()),
           destination_cidr: S.String,
-          target_urns: __S(80, __c20, 0),
+          target_urns: __S(208, __c26, 0),
         }).pipe(
           T.Http({
             method: "POST",
@@ -1104,34 +1575,38 @@ function __c19(j: number): any {
       ).annotate({ identifier: "CreateVpcSubnetRouteRequest" });
   }
 }
-function __c20(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
-    case 1:
+  }
+}
+function __c27(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           type: S.String,
           destination_cidr: S.String,
-          target_urns: __S(80, __c20, 0),
+          target_urns: __S(208, __c26, 0),
           modifiable: S.optional(S.Boolean),
           created_at: S.optional(S.String),
         }),
       ).annotate({ identifier: "Route" });
   }
 }
-function __c21(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          route: S.optional(__S(81, __c20, 1)),
+          route: S.optional(__S(216, __c27, 0)),
         }),
       ).annotate({ identifier: "CreateVpcSubnetRouteResponse" });
   }
 }
-function __c22(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1147,7 +1622,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteHarnessWorkspaceRequest" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -1155,7 +1630,7 @@ function __c23(j: number): any {
       });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

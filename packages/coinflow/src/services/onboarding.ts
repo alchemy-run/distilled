@@ -49,7 +49,7 @@ export type OnboardingStepState = "blocked" | "action_required" | "in_review" | 
 export type OnboardingStepDependsOnList = Array<OnboardingStepKey>;
 /** The subset of `dependsOn` that is not complete yet. */
 export type OnboardingStepBlockedByList = Array<OnboardingStepKey>;
-export type OnboardingCompletionMethod = "embed";
+export type OnboardingCompletionMethod = "embed" | "api";
 export type OnboardingStepCompletionMethodsList = Array<OnboardingCompletionMethod>;
 export interface OnboardingStep {
   key: OnboardingStepKey;
@@ -79,9 +79,11 @@ export interface OnboardingSummary {
   /** Only the steps that apply to this merchant, in order. */
   steps: OnboardingSummaryStepsList;
   questions: OnboardingQuestionsSummary;
+  /** ISO time, while staff have reopened the submitted application for edits. */
+  applicationReopenedAt?: string | undefined;
 }
 export type GetOnboardingError = CoinflowOpError;
-/** Get Onboarding The sub-merchant's overall onboarding status and the steps that apply to it. Call with your API key and the `x-coinflow-submerchant-id` header. New step keys, step statuses and onboarding statuses may be added at any time: ignore steps you don't recognize and treat unknown statuses as still in progress. */
+/** Get Onboarding The sub-merchant's overall onboarding status and the steps that apply to it, for the embedded onboarding session. With your API key, call `GET /submerchant/{submerchantId}/onboarding` instead. New step keys, step statuses and onboarding statuses may be added at any time: ignore steps you don't recognize and treat unknown statuses as still in progress. */
 export const getOnboarding: API.OperationMethod<
   GetOnboardingRequest,
   OnboardingSummary,
@@ -138,6 +140,7 @@ function __c0(j: number): any {
           openRfiCount: S.Number,
           steps: __S(3, __c0, 3),
           questions: __S(4, __c0, 4),
+          applicationReopenedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "OnboardingSummary" });
   }

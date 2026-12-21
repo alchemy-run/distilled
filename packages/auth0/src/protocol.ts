@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * Auth0Protocol -- hand-written.
  *
@@ -17,11 +15,26 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             by status, then the shared HTTP-status classes, then
  *             {@link UnknownAuth0Error}.
  */
+
+import { ConfigError } from "@distilled.cloud/core/errors";
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
+import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
-import { UnknownAuth0Error, Auth0ParseError, type Auth0ServiceError } from "./errors.ts";
+import { Credentials, TokenBaseUrl, tenantRootForDomain } from "./credentials.ts";
+import {
+  UnknownAuth0Error,
+  Auth0ParseError,
+  type Auth0ServiceError,
+  type TokenRequestFailed,
+} from "./errors.ts";
 
 /**
  * What every generated Auth0 operation fails with besides its own errors: the
@@ -30,10 +43,20 @@ import { UnknownAuth0Error, Auth0ParseError, type Auth0ServiceError } from "./er
  * `API.OperationMethod<I, O, Auth0OpError, Auth0OpContext>` explicitly so the
  * compiler never infers these back out of the schema generics.
  */
-export type Auth0OpError = Auth0ServiceError | ErrorOf<typeof Auth0Protocol>;
+export type Auth0OpError =
+  | Auth0ServiceError
+  | ErrorOf<typeof Auth0Protocol | typeof Auth0PublicProtocol>;
 
 /** Context (requirements) shared by every generated Auth0 operation. */
 export type Auth0OpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the Authentication API token operation, which sends no credentials. */
+export type Auth0PublicOpContext = HttpClient.HttpClient;
+
+const failures = {
+  unknownError: (info: RestErrorInfo) => new UnknownAuth0Error(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new Auth0ParseError({ body, cause }),
+};
 
 export const Auth0Protocol = /*@__PURE__*/ restProtocol({
   // The Credentials service holds an effect -- resolving it here (per
@@ -45,6 +68,34 @@ export const Auth0Protocol = /*@__PURE__*/ restProtocol({
   }),
   // Auth0's error body is `{ statusCode?, error?, errorCode?, message }` --
   // the factory's default lenient envelope covers it.
-  unknownError: (info) => new UnknownAuth0Error(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new Auth0ParseError({ body, cause }),
+  ...failures,
+});
+
+const publicBaseUrl: Effect.Effect<string, ConfigError | TokenRequestFailed> =
+  /*@__PURE__*/ Effect.flatMap(TokenBaseUrl, (fromLayer) =>
+    fromLayer !== undefined
+      ? Effect.succeed(fromLayer)
+      : Effect.flatMap(
+          Effect.serviceOption(Credentials),
+          (creds): Effect.Effect<string, ConfigError | TokenRequestFailed> =>
+            Option.isSome(creds)
+              ? Effect.map(creds.value, (config) => tenantRootForDomain(config.domain))
+              : Effect.fail(
+                  new ConfigError({
+                    message:
+                      "postOauthToken needs the tenant domain: provide Auth0 Credentials or TokenBaseUrl",
+                  }),
+                ),
+        ),
+  );
+
+/**
+ * The Authentication API token endpoint at the tenant root
+ * (`https://{domain}`), which reads the client ID and secret from the body.
+ */
+export const Auth0PublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: publicBaseUrl,
+  baseUrl: (tenantRoot) => tenantRoot,
+  headers: () => ({}),
+  ...failures,
 });

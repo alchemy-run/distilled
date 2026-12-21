@@ -36,7 +36,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -47,7 +53,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -69,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class PaymentRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -80,7 +104,13 @@ export class PaymentRequired
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
     [{ status: 402 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AssignAliasRequest {
   /** The deployment or alias ID or URL to assign from */
@@ -200,6 +230,8 @@ export interface GetAliasResponseMicrofrontendsDefaultApp {
 export interface GetAliasResponseMicrofrontends {
   applications: GetAliasResponseMicrofrontendsApplications;
   defaultApp: GetAliasResponseMicrofrontendsDefaultApp;
+  /** Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
 }
 export type GetAliasResponseProtectionBypassValueCase0Scope = "shareable-link";
 /** The protection bypass for the alias */
@@ -330,6 +362,8 @@ export type ListAliasesResponseAliasesItemMicrofrontendsDefaultApp =
 export interface ListAliasesResponseAliasesItemMicrofrontends {
   applications: ListAliasesResponseAliasesItemMicrofrontendsApplications;
   defaultApp: GetAliasResponseMicrofrontendsDefaultApp;
+  /** Set on the aliases of a child project that protects its production domains. The default app's Standard Protection then protects every path of the alias, including the paths served by other projects in the group. */
+  inheritStandardProtectionAsAll?: boolean | undefined;
 }
 export type ListAliasesResponseAliasesItemProtectionBypassValueCase0Scope = "shareable-link";
 /** The protection bypass for the alias */
@@ -500,7 +534,7 @@ export interface ListDeploymentAliasesResponse {
 /** Optional instructions for revoking and regenerating a shareable link */
 export interface PatchUrlProtectionBypassRequestBodyCase0Revoke {
   /** Sharebale link to revoked */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Whether or not a new shareable link should be created after the provided secret is revoked */
   regenerate: boolean;
 }
@@ -748,6 +782,7 @@ function __c3(j: number): any {
         S.Struct({
           applications: S.Unknown,
           defaultApp: __S(34, __c4, 2),
+          inheritStandardProtectionAsAll: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "GetAliasResponseMicrofrontends" });
     case 2:
@@ -820,6 +855,7 @@ function __c5(j: number): any {
         S.Struct({
           applications: S.Unknown,
           defaultApp: __S(34, __c4, 2),
+          inheritStandardProtectionAsAll: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ListAliasesResponseAliasesItemMicrofrontends" });
     case 2:

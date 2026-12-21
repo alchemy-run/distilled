@@ -1,0 +1,60 @@
+{
+  "description": "The spec writes each union as an object with one optional member per variant (`{ GridLayoutKind?, RowsLayoutKind?, … }`), the Go struct behind it. The wire holds the variant itself. On Grafana 13.4.0 on 2026-12-20, with raw HTTP: a full dashboard spec (`title`, `elements`, `layout`, `variables`, `links`, `tags`, `timeSettings`, …) with `layout: { kind: \"GridLayout\", spec }` answers 201 and reads back the same; with `layout: { GridLayoutKind: { … } }` it answers 422 `DashboardSpec.layout.kind: … conflicting values`, and with `elements: { p1: { PanelKind: { … } } }` it answers 422 `DashboardSpec.elements.p1: … conflicting values`. A spec with only `title`, `elements` and `layout` answers 201 to both, and reads back `layout` as `{ kind: \"GridLayout\", spec: { items: null } }` and the element as `p1: null`. A variable whose `spec` is `{ CustomVariableKind: { … } }` answers 400 `variable spec must include exactly one variable kind`. Every union this patch rewrites was sent in its wire form and read back unchanged on 2026-12-19 (Grafana 13.4.0): the dashboard and row layouts (`GridLayout`, `RowsLayout`, `AutoGridLayout`), `preferences.layout` (`AutoGridLayout`), a `Panel` and a `LibraryPanel` element, the four value mappings (`value`, `range`, `regex`, `special`), a row's and a panel query's conditional rendering (`ConditionalRenderingVariable`, `ConditionalRenderingTimeRangeSize`), an adhoc variable's `defaultKeys` values (a string and a number), a custom variable's `current` (a string and an array of strings), and `VariableSpec` (`TextVariable`). The generated schema for a union is `unknown`, so response validation does not look inside these.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardAutoGridLayoutKindOrGridLayoutKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardConditionalRenderingVariableKindOrConditionalRenderingDataKindOrConditionalRenderingTimeRangeSizeKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardConditionalRenderingVariableKindOrConditionalRenderingTimeRangeSizeKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardGridLayoutKindOrAutoGridLayoutKindOrTabsLayoutKindOrRowsLayoutKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardGridLayoutKindOrRowsLayoutKindOrAutoGridLayoutKindOrTabsLayoutKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardPanelKindOrLibraryPanelKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardQueryVariableKindOrTextVariableKindOrConstantVariableKindOrDatasourceVariableKindOrIntervalVariableKindOrCustomVariableKindOrGroupByVariableKindOrAdhocVariableKindOrSwitchVariableKind/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardStringOrArrayOfString/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardStringOrFloat64/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#DashboardValueMapOrRangeMapOrRegexMapOrSpecialValueMap/type",
+      "value": "union"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.grafana.dashboard.v2#VariableSpec/type",
+      "value": "union"
+    }
+  ]
+}

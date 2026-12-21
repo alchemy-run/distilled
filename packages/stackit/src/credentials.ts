@@ -20,6 +20,7 @@
  * ({@link check}): a missing token or a region that can't be a host label
  * is a `ConfigError` at setup, and no call fails for it.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
@@ -70,11 +71,33 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   return invalid === undefined ? Effect.succeed(config as Checked<Config>) : Effect.fail(invalid);
 };
 
+export type Endpoint = Pick<Config, "region" | "apiBaseUrl">;
+
+/**
+ * The region and host override of the operations that send no credentials.
+ * Default {@link DEFAULT_REGION}; `CredentialsFromEnv` and `credentials` set
+ * it to their checked values.
+ */
+export const ApiEndpoint = /*@__PURE__*/ Context.Reference<Effect.Effect<Checked<Endpoint>>>(
+  "StackitApiEndpoint",
+  { defaultValue: () => Effect.succeed({ region: DEFAULT_REGION } as Checked<Endpoint>) },
+);
+
 /** A layer that resolves and checks `config` once, when it is built. */
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(Effect.flatMap(config, check), (checked) => Effect.succeed(checked)),
+  Layer.unwrap(
+    Effect.map(Effect.flatMap(config, check), (checked) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(checked)),
+        Layer.succeed(
+          ApiEndpoint,
+          Effect.succeed({
+            region: checked.region,
+            apiBaseUrl: checked.apiBaseUrl,
+          } as Checked<Endpoint>),
+        ),
+      ),
+    ),
   );
 
 const envConfig = /*@__PURE__*/ EffectConfig.all({

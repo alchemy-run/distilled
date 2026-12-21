@@ -578,11 +578,11 @@ export interface ExportResourceSpecification {
   testSetExportSpecification?: TestSetExportSpecification | undefined;
 }
 export type ImportExportFileFormat = "LexJson" | "TSV" | "CSV" | (string & {});
-export type ImportExportFilePassword = string | redacted.Redacted<string>;
+export type ImportExportFilePassword = redacted.Redacted<string>;
 export interface CreateExportRequest {
   resourceSpecification: ExportResourceSpecification;
   fileFormat: ImportExportFileFormat;
-  filePassword?: string | redacted.Redacted<string> | undefined;
+  filePassword?: redacted.Redacted<string> | undefined;
 }
 export type ExportStatus = "InProgress" | "Completed" | "Failed" | "Deleting" | (string & {});
 export interface CreateExportResponse {
@@ -1493,11 +1493,11 @@ export interface S3BucketTranscriptSource {
 export interface TranscriptSourceSetting {
   s3BucketTranscriptSource?: S3BucketTranscriptSource | undefined;
 }
-export type FilePassword = string | redacted.Redacted<string>;
+export type FilePassword = redacted.Redacted<string>;
 export interface EncryptionSetting {
   kmsKeyArn?: string | undefined;
-  botLocaleExportPassword?: string | redacted.Redacted<string> | undefined;
-  associatedTranscriptsPassword?: string | redacted.Redacted<string> | undefined;
+  botLocaleExportPassword?: redacted.Redacted<string> | undefined;
+  associatedTranscriptsPassword?: redacted.Redacted<string> | undefined;
 }
 export type Count = number;
 export interface IntentStatistics {
@@ -3329,7 +3329,7 @@ export interface StartImportRequest {
   importId: string;
   resourceSpecification: ImportResourceSpecification;
   mergeStrategy: MergeStrategy;
-  filePassword?: string | redacted.Redacted<string> | undefined;
+  filePassword?: redacted.Redacted<string> | undefined;
 }
 export interface StartImportResponse {
   importId?: string | undefined;
@@ -3508,7 +3508,7 @@ export interface UpdateBotRecommendationResponse {
 }
 export interface UpdateExportRequest {
   exportId: string;
-  filePassword?: string | redacted.Redacted<string> | undefined;
+  filePassword?: redacted.Redacted<string> | undefined;
 }
 export interface UpdateExportResponse {
   exportId?: string | undefined;

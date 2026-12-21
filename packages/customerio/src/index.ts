@@ -17,8 +17,10 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   CustomerioProtocol,
+  CustomerioPublicProtocol,
   type CustomerioOpError,
   type CustomerioOpContext,
+  type CustomerioPublicOpContext,
 } from "./protocol.ts";
 export { paginateCursor } from "./pagination.ts";
 export * as Retry from "./retry.ts";

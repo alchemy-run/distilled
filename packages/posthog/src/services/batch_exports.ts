@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +51,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +68,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** * `Cancelled` - Cancelled * `Completed` - Completed * `ContinuedAsNew` - Continued As New * `Failed` - Failed * `FailedRetryable` - Failed Retryable * `Terminated` - Terminated * `TimedOut` - Timedout * `Running` - Running * `Starting` - Starting */
 export type BatchExportBackfillStatusEnum =
@@ -194,8 +212,6 @@ export type BatchExportModelEnum = "events" | "persons" | "sessions" | "hogql";
 export type DatabricksDestinationRequestTypeEnum = "Databricks";
 /** Typed configuration for a Databricks batch-export destination. Credentials live in the linked Integration, not in this config. Mirrors `DatabricksBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface DatabricksDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Databricks SQL warehouse HTTP path. */
   http_path: string;
   /** Unity Catalog name. */
@@ -224,8 +240,6 @@ export type CompressionEnum = "brotli" | "gzip" | "lz4" | "snappy" | "zstd";
 export type FileFormatEnum = "Parquet" | "JSONLines";
 /** Typed configuration for an Azure Blob Storage batch-export destination. Credentials live in the linked Integration, not in this config. Mirrors `AzureBlobBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface AzureBlobDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Azure Blob Storage container name. */
   container_name: string;
   /** Object key prefix applied to every exported file. */
@@ -250,8 +264,6 @@ export interface AzureBlobDestinationRequest {
 export type BigQueryDestinationRequestTypeEnum = "BigQuery";
 /** Typed configuration for a BigQuery batch-export destination. Credentials live in the linked Integration, not in this config. Mirrors the non-credential fields of `BigQueryBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface BigQueryDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** BigQuery dataset ID to write to. */
   dataset_id: string;
   /** BigQuery table ID inside the dataset. */
@@ -270,8 +282,6 @@ export interface BigQueryDestinationRequest {
 export type PostgresDestinationRequestTypeEnum = "Postgres";
 /** Typed configuration for a PostgreSQL batch-export destination. Connection credentials live in the linked Integration, never here. Mirrors the non-credential fields of `PostgresBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface PostgresDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** PostgreSQL database name to connect to. */
   database: string;
   /** PostgreSQL schema name containing the destination table. */
@@ -292,8 +302,6 @@ export interface PostgresDestinationRequest {
 export type AwsS3DestinationRequestTypeEnum = "AwsS3";
 /** Typed configuration for an AWS S3 batch-export destination. AWS credentials live in the linked aws-s3 Integration. Mirrors the non-credential fields of `AwsS3BatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface AwsS3DestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Name of the destination bucket. */
   bucket_name: string;
   /** Region the bucket is in (e.g. 'us-east-1'). */
@@ -324,8 +332,6 @@ export interface AwsS3DestinationRequest {
 export type S3CompatibleDestinationRequestTypeEnum = "S3Compatible";
 /** Typed configuration for an S3-compatible batch-export destination (Cloudflare R2, DigitalOcean Spaces, etc.). Credentials and the provider `endpoint_url` live in the linked s3-compatible Integration. Mirrors the non-credential fields of `S3CompatibleBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface S3CompatibleDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Name of the destination bucket. */
   bucket_name: string;
   /** Region the bucket is in (e.g. 'us-east-1'). */
@@ -354,8 +360,6 @@ export interface S3CompatibleDestinationRequest {
 export type SnowflakeDestinationRequestTypeEnum = "Snowflake";
 /** Typed configuration for a Snowflake batch-export destination. Account, user, authentication type and credentials live in the linked Integration, never here. Mirrors the non-credential fields of `SnowflakeBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface SnowflakeDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Snowflake database to write to. */
   database: string;
   /** Snowflake compute warehouse to use. */
@@ -397,8 +401,6 @@ export interface RedshiftCopyInputs {
 }
 /** Typed configuration for a Redshift batch-export destination. Connection credentials live in the linked Integration, never here. Mirrors the non-credential fields of `RedshiftBatchExportInputs` in `products/batch_exports/backend/service.py`. */
 export interface RedshiftDestinationConfig {
-  /** Whether this export reads the new events table. Use it to try the new table on one export, such as a copy of a production export, before your other exports move. Setting it to false does not keep the export on the old table after all exports move. */
-  use_new_events_schema?: boolean | undefined;
   /** Redshift database name to connect to. */
   database: string;
   /** Redshift cluster or Serverless workgroup endpoint. Required when using an AWS Redshift integration; plain Redshift integrations store the host themselves. */
@@ -567,8 +569,12 @@ export interface HogQLQueryModifiers {
     | null
     | undefined;
   formatCsvAllowDoubleQuotes?: boolean | null | undefined;
+  /** On a query that filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), set `ignore_data_skipping_indices` to the minmax indexes of the materialized event columns that the query never reads. ClickHouse otherwise builds a condition from the whole filter for each of them. The rows returned do not change. */
+  ignoreUnreadColumnSkipIndexes?: boolean | null | undefined;
   inCohortVia?: InCohortVia | (string & {}) | null | undefined;
   inlineCohortCalculation?: InlineCohortCalculation | (string & {}) | null | undefined;
+  /** Print the other filters of an events read as an explicit `PREWHERE` when its WHERE filters on a bot classification (`$virt_is_bot`, `$virt_traffic_type` and the related fields and functions), so ClickHouse evaluates the classification after them and does not prepare it again for every part it reads. The rows returned do not change. A read that keeps only bots reads the columns it selects for every row the other filters keep. */
+  keepBotClassificationOutOfPrewhere?: boolean | null | undefined;
   materializationMode?: MaterializationMode | (string & {}) | null | undefined;
   /** Reuse eligible bounded event aggregates within one query execution. When unset, the server may enable it via the cloud feature flag. */
   materializeRepeatedCTEs?: boolean | null | undefined;
@@ -609,7 +615,7 @@ export interface HogQLQueryModifiers {
   /** Remove provably redundant casts and nullability wrappers (e.g. `toString(String)`, `assumeNotNull(non_nullable)`, dead `ifNull` fallbacks) using inferred expression types */
   typeAwareCastSimplification?: boolean | null | undefined;
   useMaterializedViews?: boolean | null | undefined;
-  /** Read events from the native JSON events table (`true`) or the legacy events table (`false`). When unset, a staff person's tab switch or `ph_new_events_schema` cookie applies, then the project. A project reads the native table once PostHog has moved it there. Before that, it can opt in early by storing `true` here in its project settings. A stored `false` is ignored. */
+  /** Has no effect. Every query reads the events table of its project. The field stays so that requests and saved queries that still send it remain valid. */
   useNewEventsSchema?: boolean | null | undefined;
   usePreaggregatedIntermediateResults?: boolean | null | undefined;
   /** Try to automatically convert HogQL queries to use preaggregated tables at the AST level * */
@@ -656,7 +662,7 @@ export interface CreateBatchExportRequest {
   /** Hour-of-day offset (0-23) for daily and weekly intervals. */
   offset_hour?: number | null | undefined;
 }
-/** * `AwsS3` - Aws S3 * `S3Compatible` - S3 Compatible * `Snowflake` - Snowflake * `Postgres` - Postgres * `Redshift` - Redshift * `BigQuery` - Bigquery * `Databricks` - Databricks * `AzureBlob` - Azure Blob * `Workflows` - Workflows * `HTTP` - Http * `NoOp` - Noop * `FileDownload` - File Download */
+/** * `AwsS3` - Aws S3 * `S3Compatible` - S3 Compatible * `Snowflake` - Snowflake * `Postgres` - Postgres * `Redshift` - Redshift * `BigQuery` - Bigquery * `Databricks` - Databricks * `AzureBlob` - Azure Blob * `HTTP` - Http * `NoOp` - Noop * `FileDownload` - File Download */
 export type BatchExportDestinationTypeEnum =
   | "AwsS3"
   | "S3Compatible"
@@ -666,7 +672,6 @@ export type BatchExportDestinationTypeEnum =
   | "BigQuery"
   | "Databricks"
   | "AzureBlob"
-  | "Workflows"
   | "HTTP"
   | "NoOp"
   | "FileDownload";
@@ -681,7 +686,7 @@ export type BatchExportDestinationConfig =
   | RedshiftDestinationConfig;
 /** Serializer for an BatchExportDestination model. The `config` field is polymorphic and typed only for destinations that keep credentials in the linked Integration (currently Databricks, AzureBlob, BigQuery, Postgres, AwsS3, S3Compatible, Snowflake, Redshift). Other destination types accept the same JSON shape but without a typed OpenAPI schema. Secret fields are stripped from `config` on read. */
 export interface BatchExportDestinationOutput {
-  /** A choice of supported BatchExportDestination types. * `AwsS3` - Aws S3 * `S3Compatible` - S3 Compatible * `Snowflake` - Snowflake * `Postgres` - Postgres * `Redshift` - Redshift * `BigQuery` - Bigquery * `Databricks` - Databricks * `AzureBlob` - Azure Blob * `Workflows` - Workflows * `HTTP` - Http * `NoOp` - Noop * `FileDownload` - File Download */
+  /** A choice of supported BatchExportDestination types. * `AwsS3` - Aws S3 * `S3Compatible` - S3 Compatible * `Snowflake` - Snowflake * `Postgres` - Postgres * `Redshift` - Redshift * `BigQuery` - Bigquery * `Databricks` - Databricks * `AzureBlob` - Azure Blob * `HTTP` - Http * `NoOp` - Noop * `FileDownload` - File Download */
   type?: BatchExportDestinationTypeEnum | undefined;
   /** Destination-specific configuration. Fields depend on `type`. Credentials for integration-backed destinations (Databricks, AzureBlob, BigQuery, Postgres, AwsS3, S3Compatible, Snowflake, Redshift) are NOT stored here -- they live in the linked Integration. Secret fields are stripped from responses. */
   config?: BatchExportDestinationConfig | undefined;
@@ -1434,7 +1439,7 @@ export interface CreateBatchExportsPauseRequest {
 export interface CreateBatchExportsPauseResponse {}
 /** Serializer for an BatchExportDestination model. The `config` field is polymorphic and typed only for destinations that keep credentials in the linked Integration (currently Databricks, AzureBlob, BigQuery, Postgres, AwsS3, S3Compatible, Snowflake, Redshift). Other destination types accept the same JSON shape but without a typed OpenAPI schema. Secret fields are stripped from `config` on read. */
 export interface BatchExportDestination {
-  /** A choice of supported BatchExportDestination types. * `AwsS3` - Aws S3 * `S3Compatible` - S3 Compatible * `Snowflake` - Snowflake * `Postgres` - Postgres * `Redshift` - Redshift * `BigQuery` - Bigquery * `Databricks` - Databricks * `AzureBlob` - Azure Blob * `Workflows` - Workflows * `HTTP` - Http * `NoOp` - Noop * `FileDownload` - File Download */
+  /** A choice of supported BatchExportDestination types. * `AwsS3` - Aws S3 * `S3Compatible` - S3 Compatible * `Snowflake` - Snowflake * `Postgres` - Postgres * `Redshift` - Redshift * `BigQuery` - Bigquery * `Databricks` - Databricks * `AzureBlob` - Azure Blob * `HTTP` - Http * `NoOp` - Noop * `FileDownload` - File Download */
   type?: BatchExportDestinationTypeEnum | (string & {}) | undefined;
   /** Destination-specific configuration. Fields depend on `type`. Credentials for integration-backed destinations (Databricks, AzureBlob, BigQuery, Postgres, AwsS3, S3Compatible, Snowflake, Redshift) are NOT stored here -- they live in the linked Integration. Secret fields are stripped from responses. */
   config?: BatchExportDestinationConfig | undefined;
@@ -3186,8 +3191,10 @@ function __c29(j: number): any {
           debug: S.optional(S.NullOr(S.Boolean)),
           forceClickhouseDataSkippingIndexes: S.optional(S.NullOr(__S(468, __c29, 4))),
           formatCsvAllowDoubleQuotes: S.optional(S.NullOr(S.Boolean)),
+          ignoreUnreadColumnSkipIndexes: S.optional(S.NullOr(S.Boolean)),
           inCohortVia: S.optional(S.NullOr(S.String)),
           inlineCohortCalculation: S.optional(S.NullOr(S.String)),
+          keepBotClassificationOutOfPrewhere: S.optional(S.NullOr(S.Boolean)),
           materializationMode: S.optional(S.NullOr(S.String)),
           materializeRepeatedCTEs: S.optional(S.NullOr(S.Boolean)),
           materializedColumnsOptimizationMode: S.optional(S.NullOr(S.String)),

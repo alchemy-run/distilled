@@ -6,7 +6,13 @@ import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { WhopServiceErrors } from "../errors.ts";
 import { paginateRelay } from "../pagination.ts";
-import { WhopProtocol, type WhopOpError, type WhopOpContext } from "../protocol.ts";
+import {
+  WhopProtocol,
+  WhopPublicProtocol,
+  type WhopPublicOpContext,
+  type WhopOpError,
+  type WhopOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -40,7 +46,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +65,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +84,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,7 +103,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The type of app to create. Defaults to `b2c_app`. */
@@ -153,7 +171,7 @@ export interface AppApiKey {
   /** When the key was created, as an ISO 8601 timestamp. */
   created_at: string;
   /** The key's secret token, sent as a bearer token to authenticate requests on the app's behalf. */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 /** The type of end-user the app is built for. */
 export type AppAppType = "b2b_app" | "b2c_app" | "company_app" | "component" | "website";
@@ -184,9 +202,9 @@ export interface AppDefaultApiKey {
   /** Human-readable name identifying the API key, or `null` when none was set. */
   name: string | null;
   /** Masked version of the secret key, so the key can be recognized without revealing the full secret. */
-  obfuscated_secret_key: string | Redacted.Redacted<string>;
+  obfuscated_secret_key: Redacted.Redacted<string>;
   /** The full secret used to authenticate requests. `null` unless the caller could have created the key themselves. */
-  secret_key: string | Redacted.Redacted<string> | null;
+  secret_key: Redacted.Redacted<string> | null;
 }
 /** The stage a running deployment has reached, or `null` when none is running. Later phases dominate the wall clock: `process_archive` waits on the upload pipeline and `promote` waits for the build to go live. */
 export type AppDeploymentPhase =
@@ -340,6 +358,8 @@ export interface App {
   account: AccountParent;
   /** Legacy app API key used to authenticate requests on the app's behalf. `null` when no key exists or the caller lacks the `developer:manage_api_key` permission. */
   api_key: AppApiKey | null;
+  /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. `null` if the app adds no script. */
+  app_script_url: string | null;
   /** Detailed description shown on the app store's in-depth app page, or `null` when none has been set. */
   app_store_description: string | null;
   /** The type of end-user the app is built for. */
@@ -406,7 +426,7 @@ export interface App {
   /** Five-field cron expression, read in UTC, on which Whop runs the production web build's `scheduled()` export once for every installation, with the installation in `ctx.props.app_installation`, no more often than every 15 minutes. Slots are skipped while the app has no production web build with a server entry. `null` when the app has no per-install schedule, or if the caller lacks the `developer:basic:read` permission on the app's account. */
   per_install_schedule: string | null;
   /** A short-lived signed pass scoping the caller to this app's gated preview hosts -- every build preview and the live dev-server sandbox. Add it to a preview host as the `__whop_preview` query param (or `x-whop-preview-token` header). `null` unless the caller is a team member who can read the app's developer settings. */
-  preview_token: string | Redacted.Redacted<string> | null;
+  preview_token: Redacted.Redacted<string> | null;
   /** Product category a business built from this app as a template sells, such as `pressure_washing`, or `null` when none has been set. */
   product_category: string | null;
   /** ID of the app's product listing on the Whop app store, or `null` when the app has no associated product. */
@@ -697,6 +717,8 @@ export type UpdateAppRequestStatus = "live" | "unlisted" | "hidden";
 export interface UpdateAppRequest {
   /** App ID (prefixed `app_`). Retrieval also accepts the app's claimed route, an active verified custom hostname, or its proxy domain id. A custom hostname returns `404` when its assignment is inactive or the app or its owning account is deleted. */
   id: string;
+  /** The `https` address of the script Whop adds to the websites of each business that lets this app add its script, such as `https://cdn.example.com/pixel.js`. Set to `null` to stop adding it. */
+  app_script_url?: string | null | undefined;
   /** The detailed description shown on the app store's in-depth app view page. */
   app_store_description?: string | undefined;
   /** The type of end-user the app is built for. Cannot be changed on an app whose type is already `website`. */
@@ -844,7 +866,7 @@ export const listAppCategories: API.PaginatedOperationMethod<
   ListAppCategoriesRequest,
   ListAppCategoriesResponse,
   ListAppCategoriesError,
-  WhopOpContext,
+  WhopPublicOpContext,
   AppCategory
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
@@ -852,7 +874,7 @@ export const listAppCategories: API.PaginatedOperationMethod<
     output: __S(211, __c13, 3) as any as S.Schema<ListAppCategoriesResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
-    protocol: WhopProtocol,
+    protocol: WhopPublicProtocol,
     retry: Retry.Retry,
     telemetry: TELEMETRY,
     span: "ListAppCategories",
@@ -1069,6 +1091,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
+          app_script_url: S.optional(S.NullOr(S.String)),
           app_store_description: S.optional(S.String),
           app_type: S.optional(S.String),
           base_url: S.optional(S.NullOr(S.String)),
@@ -1281,6 +1304,7 @@ function __c8(j: number): any {
         S.Struct({
           account: __S(115, __c7, 3),
           api_key: S.NullOr(__S(128, __c8, 0)),
+          app_script_url: S.NullOr(S.String),
           app_store_description: S.NullOr(S.String),
           app_type: S.String,
           average_review_rating: S.Number,

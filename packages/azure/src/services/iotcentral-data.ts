@@ -61,7 +61,7 @@ export interface CreateApiTokenResponse {
   /** Unique ID of the API token. */
   id?: string | undefined;
   /** Value of the API token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** String-formatted date representing the time when the token expires. */
   expiry?: string | undefined;
 }
@@ -385,7 +385,7 @@ export interface CreateFileUploadRequest {
   /** The storage account name where to upload the file to */
   account?: string | undefined;
   /** The connection string used to configure the storage account */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** The name of the container inside the storage account */
   container: string;
   /** ISO 8601 duration standard, The amount of time the device's request to upload a file is valid before it expires. */
@@ -400,7 +400,7 @@ export interface FileUpload {
   /** The storage account name where to upload the file to */
   account?: string | undefined;
   /** The connection string used to configure the storage account */
-  connectionString: string | Redacted.Redacted<string>;
+  connectionString: Redacted.Redacted<string>;
   /** The name of the container inside the storage account */
   container: string;
   /** ISO 8601 duration standard, The amount of time the device's request to upload a file is valid before it expires. */
@@ -809,7 +809,7 @@ export interface GetApiTokenResponse {
   /** Unique ID of the API token. */
   id?: string | undefined;
   /** Value of the API token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** String-formatted date representing the time when the token expires. */
   expiry?: string | undefined;
 }
@@ -1201,7 +1201,7 @@ export interface ApiToken {
   /** Unique ID of the API token. */
   id?: string | undefined;
   /** Value of the API token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** String-formatted date representing the time when the token expires. */
   expiry?: string | undefined;
 }

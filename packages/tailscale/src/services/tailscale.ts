@@ -5,7 +5,13 @@ import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import type * as Redacted from "effect/Redacted";
 import { TailscaleServiceErrors } from "../errors.ts";
-import { TailscaleProtocol, type TailscaleOpError, type TailscaleOpContext } from "../protocol.ts";
+import {
+  TailscaleProtocol,
+  TailscalePublicProtocol,
+  type TailscalePublicOpContext,
+  type TailscaleOpError,
+  type TailscaleOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -38,7 +44,9 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -53,7 +61,9 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The device invite does not exist: it was deleted, its device was deleted, or the ID is malformed (Tailscale answers HTTP 400 with `invalid invite`). */
@@ -65,7 +75,30 @@ export class DeviceInviteNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400, message: { includes: "invalid invite" } }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** No manageable device matching this ID exists in the tailnet (HTTP 404, 'no manageable device matching this ID found'). */
+export class DeviceNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<DeviceNotFound>()("DeviceNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 404, message: { includes: "no manageable device matching this ID found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The tailnet's billing plan does not include this feature (HTTP 403 or 400, 'feature not available on current billing plan' or 'current plan does not allow'). */
 export class FeatureNotAvailable
@@ -85,7 +118,9 @@ export class FeatureNotAvailable
     ],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -100,7 +135,9 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -115,7 +152,9 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class PreconditionFailed
@@ -130,7 +169,27 @@ export class PreconditionFailed
     [{ status: 412 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+/** No Tailscale Service with this name exists in the tailnet (HTTP 404, 'service not found'). */
+export class ServiceNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<ServiceNotFound>()("ServiceNotFound", {
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withBadRequestError),
+    [{ status: 404, message: { includes: "service not found" } }],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The credential cannot reach this tailnet: the tailnet ID is wrong, or the tailnet is one the credential has no access to (HTTP 404, 'tailnet "<id>" not found'). A missing object in a tailnet the credential can reach is NotFound instead. */
@@ -146,7 +205,9 @@ export class TailnetNotFound
     [{ status: 404, message: { matches: '^tailnet ".*" not found$' } }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -154,26 +215,38 @@ export class UnprocessableEntity
     /*@__PURE__*/ S.TaggedError<UnprocessableEntity>()("UnprocessableEntity", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(760, __c95, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 422 }],
   )
 {
+  declare readonly message: string;
   declare readonly body?: Error422Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The operation is only permitted for user-owned keys, such as a user's API access token, and the credential is not one (HTTP 403, 'operation only permitted for user-owned keys'). */
+/** The operation is only permitted for user-owned keys, such as a user's API access token, and the credential is not one (HTTP 403 'operation only permitted for user-owned keys', or HTTP 400 'API access token must be user-owned'). */
 export class UserOwnedKeyRequired
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<UserOwnedKeyRequired>()("UserOwnedKeyRequired", {
       message: S.String,
-      body: /*@__PURE__*/ S.optional(S.Unknown),
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)), S.String]),
+      ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
-    [{ status: 403, message: { includes: "operation only permitted for user-owned keys" } }],
-  ) {}
+    [
+      { status: 403, message: { includes: "operation only permitted for user-owned keys" } },
+      { status: 400, message: { includes: "must be user-owned" } },
+    ],
+  )
+{
+  declare readonly message: string;
+  declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface AcceptDeviceInviteRequest {
   /** The URL of the invite (in the form `https://login.tailscale.com/admin/invite/{code}`) or the `{code}` component of the URL. */
@@ -460,6 +533,27 @@ export interface OAuthApp {
   /** The time the OAuth app was last updated. */
   updated?: string | undefined;
 }
+export interface CreateOAuthTokenRequest {
+  /** Set this value to `client_credentials`. */
+  grant_type: string;
+  /** The OAuth client's ID. */
+  client_id: string;
+  /** The OAuth client's secret. */
+  client_secret: Redacted.Redacted<string>;
+  /** Space-delimited scopes to request. The OAuth client must be allowed to grant them. */
+  scope?: string | undefined;
+  /** Space-delimited tags to request. Only used with the `devices:core`, `auth_keys` or `all` scopes. */
+  tags?: string | undefined;
+  /** The ID of an API-only tailnet to scope the token to. */
+  tailnet?: string | undefined;
+}
+export interface OAuthTokenResponse {
+  access_token: Redacted.Redacted<string>;
+  token_type?: string | undefined;
+  /** Seconds until the token expires. */
+  expires_in: number;
+  scope?: string | undefined;
+}
 /** The device posture provider. Required on POST requests, ignored on PATCH requests. */
 export type CreatePostureIntegrationRequestProvider =
   | "falcon"
@@ -706,6 +800,12 @@ export interface DisableLogStreamingRequest {
   logType: DisableLogStreamingRequestLogType | (string & {});
 }
 export interface DisableLogStreamingResponse {}
+export interface ExchangeOAuthTokenRequest {
+  /** The federated identity's client ID. */
+  client_id: string;
+  /** The signed OIDC JWT that the cloud provider gave the workload. */
+  jwt: Redacted.Redacted<string>;
+}
 export interface ExpireDeviceKeyRequest {
   /** ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used. */
   deviceId: string;
@@ -885,6 +985,8 @@ export interface Device {
   isEphemeral?: boolean | undefined;
   /** distro provides details of the operating system distribution, if available. */
   distro?: DeviceDistro | undefined;
+  /** ID of the OAuth client whose auth key registered the device. Absent for a device registered otherwise. */
+  oauthClientId?: string | undefined;
 }
 export interface GetDeviceInviteRequest {
   /** ID of the device invite. */
@@ -1447,7 +1549,8 @@ export type ConfigurationAuditLogTargetType =
   | "ADMIN_CONSOLE"
   | "WEB_INTERFACE"
   | "WEBHOOK_ENDPOINT"
-  | "FAILED_REQUEST";
+  | "FAILED_REQUEST"
+  | "OAUTH_ACCESS_TOKEN";
 /** The property name on this target which was updated by the event. When empty, the event didn't update any fields on this target. */
 export type ConfigurationAuditLogTargetProperty =
   | "ACL"
@@ -1583,10 +1686,10 @@ export type ListConfigurationAuditLogsResponseLogsList = Array<ConfigurationAudi
 export interface ListConfigurationAuditLogsResponse {
   /** Version of audit logs response. */
   version?: string | undefined;
-  /** The tailnet on which the logged configuration changes were made. */
-  tailnet?: string | undefined;
   /** Matching log entries, ordered chronologically. */
   logs?: ListConfigurationAuditLogsResponseLogsList | undefined;
+  /** The tailnet on which the logged configuration changes were made. */
+  tailnetId?: string | undefined;
 }
 export interface ListDeviceInvitesRequest {
   /** ID of the device. Using the device's `nodeId` is preferred, but its numeric `id` value can also be used. */
@@ -1734,8 +1837,6 @@ export interface ListTailnetDevicesRequest {
   tailnet: string;
   /** Optionally controls whether the response returns **all** fields or only a predefined subset of fields. Currently, there are two supported options: - **`all`:** return all fields in the response - **`default`:** return the following fields - `addresses` - `id` - `nodeId` - `user` - `name` - `hostname` - `clientVersion` - `updateAvailable` - `os` - `created` - `connectedToControl` - `lastSeen` - `keyExpiryDisabled` - `expires` - `authorized` - `isExternal` - `machineKey` - `nodeKey` - `blocksIncomingConnections` - `tailnetLockKey` - `tailnetLockError` - `tags` - `isEphemeral` If the `fields` parameter is not supplied, then the default (limited fields) option is used. */
   fields?: ListTailnetDevicesRequestFields | (string & {}) | undefined;
-  /** This endpoint supports server-side filtering of devices by specifying one or more filters in the form `<field>=<value>`. Fields must be a top-level device property - e.g. `isEphemeral`, `tags`, `hostname`, etc. Values are matched as _exact_ matches. Properties with simple types (strings, numbers, dates, etc) and lists are supported. Properties that are complex objects (e.g. `clientConnectivity`) are not supported. When multiple parameters are provided, the server performs a logical `AND` across all filter parameters before returning results. For example, `isEphemeral=true&tags=tag:prod&tags=tag:subnetrouter` would return devices where `isEphemeral` is `true` and `tags` contains both `tag:prod` and `tag:subnetrouter`. */
-  _field___value__filters?: string | undefined;
 }
 export type ListTailnetDevicesResponseDevicesList = Array<Device>;
 export interface ListTailnetDevicesResponse {
@@ -1797,11 +1898,14 @@ export interface PreviewRuleMatchesRequest {
   type: PreviewRuleMatchesRequestType | (string & {});
   /** - If `type` is `user`, provide the email of a valid user with registered machines. - If `type` is `ipport`, provide an IP address + port: `10.0.0.1:80`. The supplied policy file is queried with this parameter to determine which rules match. */
   previewFor: string;
+  /** The policy file to preview, as HuJSON text. */
+  body: string;
 }
 /** Source entities affected by the rule. */
 export type PreviewRuleMatchesResponseMatchesItemUsersList = Array<string>;
 /** Destinations that can be accessed. */
 export type PreviewRuleMatchesResponseMatchesItemPortsList = Array<string>;
+export type PreviewRuleMatchesResponseMatchesItemPosturesList = Array<string>;
 export interface PreviewRuleMatchesResponseMatchesItem {
   /** Source entities affected by the rule. */
   users: PreviewRuleMatchesResponseMatchesItemUsersList;
@@ -1809,14 +1913,22 @@ export interface PreviewRuleMatchesResponseMatchesItem {
   ports: PreviewRuleMatchesResponseMatchesItemPortsList;
   /** The rule's location in the policy file. */
   lineNumber: number;
+  /** The rule's device posture conditions, or null when it has none. */
+  postures?: PreviewRuleMatchesResponseMatchesItemPosturesList | null | undefined;
 }
 export type PreviewRuleMatchesResponseMatchesList = Array<PreviewRuleMatchesResponseMatchesItem>;
+export type PreviewRuleMatchesResponsePosturesValueList = Array<string>;
+export type PreviewRuleMatchesResponsePosturesMap = {
+  [key: string]: PreviewRuleMatchesResponsePosturesValueList | undefined;
+};
 export interface PreviewRuleMatchesResponse {
   matches: PreviewRuleMatchesResponseMatchesList;
   /** Echoes the `type` provided in the request. */
   type: string;
   /** Echoes the `previewFor` provided in the request. */
   previewFor: string;
+  /** Map of posture names declared in the policy file to their condition expressions. Omitted when the policy defines no postures. */
+  postures?: PreviewRuleMatchesResponsePosturesMap | undefined;
 }
 export type ResendContactVerificationEmailRequestContactType = "account" | "support" | "security";
 export interface ResendContactVerificationEmailRequest {
@@ -2197,6 +2309,7 @@ export interface UpdateTailnetSettingsRequest {
   /** Whether provisioning of [HTTPS certificates](/docs/how-to/set-up-https-certificates) is enabled for this tailnet. */
   httpsEnabled?: boolean | null | undefined;
 }
+export type UpdateTailnetSettingsResponse = TailnetSettings | null;
 /** The role of the user. Learn more about [user roles](/docs/reference/user-roles). A pending user cannot be made the owner until they are approved. */
 export type UpdateUserRoleRequestRole =
   | "owner"
@@ -2223,7 +2336,15 @@ export interface ValidateAndTestPolicyFileRequest {
   tailnet: string;
   body: string;
 }
-export type ValidateAndTestPolicyFileResponseDataList = Array<unknown>;
+export type ValidateAndTestPolicyFileResponseDataItemErrors = Array<string>;
+export interface ValidateAndTestPolicyFileResponseDataItem {
+  /** The user or address the failing test ran as. */
+  user?: string | undefined;
+  /** Why the test failed. */
+  errors?: ValidateAndTestPolicyFileResponseDataItemErrors | undefined;
+}
+export type ValidateAndTestPolicyFileResponseDataList =
+  Array<ValidateAndTestPolicyFileResponseDataItem>;
 export interface ValidateAndTestPolicyFileResponse {
   message?: string | undefined;
   data?: ValidateAndTestPolicyFileResponseDataList | undefined;
@@ -2234,7 +2355,7 @@ export interface ValidateAwsExternalIdRequest {
   /** The AWS external ID to validate. */
   id: string;
   /** ARN of the AWS IAM role to validate with this external ID. */
-  roleArn?: string | undefined;
+  roleArn: string;
 }
 export interface ValidateAwsExternalIdResponse {}
 export interface Error {
@@ -2244,7 +2365,7 @@ export interface Error422Body {
   /** The reason for validation failure. */
   message?: string | undefined;
 }
-export type AcceptDeviceInviteError = BadRequest | TailscaleOpError;
+export type AcceptDeviceInviteError = BadRequest | UserOwnedKeyRequired | TailscaleOpError;
 /** Accept a device invite Accepts the invitation to share a device into the requesting user's tailnet. Note that device invites cannot be accepted using an API access token generated from an OAuth client as the shared device is scoped to a user. */
 export const acceptDeviceInvite: API.OperationMethod<
   AcceptDeviceInviteRequest,
@@ -2252,9 +2373,9 @@ export const acceptDeviceInvite: API.OperationMethod<
   AcceptDeviceInviteError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c1, 0) as any as S.Schema<AcceptDeviceInviteRequest>,
-  output: __S(11, __c1, 3) as any as S.Schema<AcceptDeviceInviteResponse>,
-  errors: [BadRequest],
+  input: __S(48, __c6, 0) as any as S.Schema<AcceptDeviceInviteRequest>,
+  output: __S(51, __c6, 3) as any as S.Schema<AcceptDeviceInviteResponse>,
+  errors: [BadRequest, UserOwnedKeyRequired],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2270,8 +2391,8 @@ export const approveUser: API.OperationMethod<
   ApproveUserError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c2, 0) as any as S.Schema<ApproveUserRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<ApproveUserResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<ApproveUserRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<ApproveUserResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2280,7 +2401,7 @@ export const approveUser: API.OperationMethod<
   span: "ApproveUser",
 }));
 
-export type AuthorizeDeviceError = BadRequest | NotFound | TailscaleOpError;
+export type AuthorizeDeviceError = BadRequest | NotFound | DeviceNotFound | TailscaleOpError;
 /** Authorize device This call marks a device as authorized or revokes its authorization for tailnets where device authorization is required, according to the authorized field in the payload. OAuth Scope: `devices:core`. */
 export const authorizeDevice: API.OperationMethod<
   AuthorizeDeviceRequest,
@@ -2288,9 +2409,9 @@ export const authorizeDevice: API.OperationMethod<
   AuthorizeDeviceError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c4, 0) as any as S.Schema<AuthorizeDeviceRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<AuthorizeDeviceResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(72, __c9, 0) as any as S.Schema<AuthorizeDeviceRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<AuthorizeDeviceResponse>,
+  errors: [BadRequest, NotFound, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2301,6 +2422,7 @@ export const authorizeDevice: API.OperationMethod<
 export type BatchUpdateCustomDevicePostureAttributesError =
   | BadRequest
   | NotFound
+  | FeatureNotAvailable
   | TailnetNotFound
   | TailscaleOpError;
 /** Batch update custom device posture attributes Batch updates posture attributes across devices in a tailnet. This endpoint uses [JSON Merge Patch](https://datatracker.ietf.org/doc/html/rfc7396) semantics. Specifying `null` for an attribute will delete that attribute. Attributes must be in the `custom:` namespace. OAuth Scope: `devices:posture_attributes`. */
@@ -2310,9 +2432,9 @@ export const batchUpdateCustomDevicePostureAttributes: API.OperationMethod<
   BatchUpdateCustomDevicePostureAttributesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(43, __c5, 3) as any as S.Schema<BatchUpdateCustomDevicePostureAttributesRequest>,
-  output: __S(44, __c5, 4) as any as S.Schema<BatchUpdateCustomDevicePostureAttributesResponse>,
-  errors: [BadRequest, NotFound, TailnetNotFound],
+  input: __S(83, __c10, 3) as any as S.Schema<BatchUpdateCustomDevicePostureAttributesRequest>,
+  output: __S(84, __c10, 4) as any as S.Schema<BatchUpdateCustomDevicePostureAttributesResponse>,
+  errors: [BadRequest, NotFound, FeatureNotAvailable, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2320,7 +2442,11 @@ export const batchUpdateCustomDevicePostureAttributes: API.OperationMethod<
   span: "BatchUpdateCustomDevicePostureAttributes",
 }));
 
-export type CreateDeviceInvitesError = NotFound | TailscaleOpError;
+export type CreateDeviceInvitesError =
+  | NotFound
+  | DeviceNotFound
+  | UserOwnedKeyRequired
+  | TailscaleOpError;
 /** Create device invites Create new share invites for a device. Note that device invites cannot be created using an API access token generated from an OAuth client as the shared device is scoped to a user. */
 export const createDeviceInvites: API.OperationMethod<
   CreateDeviceInvitesRequest,
@@ -2328,9 +2454,9 @@ export const createDeviceInvites: API.OperationMethod<
   CreateDeviceInvitesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(50, __c6, 2) as any as S.Schema<CreateDeviceInvitesRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<CreateDeviceInvitesResponse>,
-  errors: [NotFound],
+  input: __S(90, __c11, 2) as any as S.Schema<CreateDeviceInvitesRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<CreateDeviceInvitesResponse>,
+  errors: [NotFound, DeviceNotFound, UserOwnedKeyRequired],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2346,8 +2472,8 @@ export const createKey: API.OperationMethod<
   CreateKeyError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c9, 0) as any as S.Schema<CreateKeyRequest>,
-  output: __S(100, __c12, 4) as any as S.Schema<Key>,
+  input: __S(112, __c14, 0) as any as S.Schema<CreateKeyRequest>,
+  output: __S(140, __c17, 4) as any as S.Schema<Key>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2369,14 +2495,32 @@ export const createOAuthApp: API.OperationMethod<
   CreateOAuthAppError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c13, 0) as any as S.Schema<CreateOAuthAppRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<OAuthApp>,
+  input: __S(144, __c18, 0) as any as S.Schema<CreateOAuthAppRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<OAuthApp>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateOAuthApp",
+}));
+
+export type CreateOAuthTokenError = TailscaleOpError;
+/** Create an API access token Exchanges an OAuth client's ID and secret for an API access token (OAuth 2.0 client credentials grant). The token expires after one hour. */
+export const createOAuthToken: API.OperationMethod<
+  CreateOAuthTokenRequest,
+  OAuthTokenResponse,
+  CreateOAuthTokenError,
+  TailscalePublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(160, __c20, 0) as any as S.Schema<CreateOAuthTokenRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<OAuthTokenResponse>,
+  errors: [],
+  serviceErrors: TailscaleServiceErrors,
+  protocol: TailscalePublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateOAuthToken",
 }));
 
 export type CreatePostureIntegrationError =
@@ -2391,8 +2535,8 @@ export const createPostureIntegration: API.OperationMethod<
   CreatePostureIntegrationError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<CreatePostureIntegrationRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<PostureIntegrationOutput>,
+  input: __S(176, __c22, 0) as any as S.Schema<CreatePostureIntegrationRequest>,
+  output: __S(185, __c23, 1) as any as S.Schema<PostureIntegrationOutput>,
   errors: [Forbidden, Conflict, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2413,8 +2557,8 @@ export const createUserInvites: API.OperationMethod<
   CreateUserInvitesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(138, __c17, 2) as any as S.Schema<CreateUserInvitesRequest>,
-  output: __S(153, __c19, 1) as any as S.Schema<CreateUserInvitesResponse>,
+  input: __S(194, __c24, 2) as any as S.Schema<CreateUserInvitesRequest>,
+  output: __S(209, __c26, 1) as any as S.Schema<CreateUserInvitesResponse>,
   errors: [NotFound, FeatureNotAvailable, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2436,8 +2580,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Webhook>,
+  input: __S(216, __c27, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<Webhook>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2448,6 +2592,7 @@ export const createWebhook: API.OperationMethod<
 
 export type DeleteCustomDevicePostureAttributesError =
   | NotFound
+  | DeviceNotFound
   | FeatureNotAvailable
   | TailscaleOpError;
 /** Delete custom device posture attributes Delete a posture attribute from the specified device. This is only applicable to user-managed posture attributes in the custom namespace, which is indicated by prefixing the attribute key with `custom:`. OAuth Scope: `devices:posture_attributes`. */
@@ -2457,9 +2602,9 @@ export const deleteCustomDevicePostureAttributes: API.OperationMethod<
   DeleteCustomDevicePostureAttributesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DeleteCustomDevicePostureAttributesRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DeleteCustomDevicePostureAttributesResponse>,
-  errors: [NotFound, FeatureNotAvailable],
+  input: __S(240, __c30, 0) as any as S.Schema<DeleteCustomDevicePostureAttributesRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteCustomDevicePostureAttributesResponse>,
+  errors: [NotFound, DeviceNotFound, FeatureNotAvailable],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2467,7 +2612,7 @@ export const deleteCustomDevicePostureAttributes: API.OperationMethod<
   span: "DeleteCustomDevicePostureAttributes",
 }));
 
-export type DeleteDeviceError = BadRequest | TailscaleOpError;
+export type DeleteDeviceError = BadRequest | DeviceNotFound | TailscaleOpError;
 /** Delete a device Deletes the device from its tailnet. The device must belong to the requesting user's tailnet. Deleting devices shared with the tailnet is not supported. OAuth Scope: `devices:core`. */
 export const deleteDevice: API.OperationMethod<
   DeleteDeviceRequest,
@@ -2475,9 +2620,9 @@ export const deleteDevice: API.OperationMethod<
   DeleteDeviceError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DeleteDeviceRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DeleteDeviceResponse>,
-  errors: [BadRequest],
+  input: __S(248, __c31, 0) as any as S.Schema<DeleteDeviceRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteDeviceResponse>,
+  errors: [BadRequest, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2493,8 +2638,8 @@ export const deleteDeviceInvite: API.OperationMethod<
   DeleteDeviceInviteError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DeleteDeviceInviteRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DeleteDeviceInviteResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<DeleteDeviceInviteRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteDeviceInviteResponse>,
   errors: [NotFound, DeviceInviteNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2511,8 +2656,8 @@ export const deleteKey: API.OperationMethod<
   DeleteKeyError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DeleteKeyRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DeleteKeyResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<DeleteKeyRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteKeyResponse>,
   errors: [Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2534,8 +2679,8 @@ export const deleteOAuthApp: API.OperationMethod<
   DeleteOAuthAppError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DeleteOAuthAppRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DeleteOAuthAppResponse>,
+  input: __S(272, __c34, 0) as any as S.Schema<DeleteOAuthAppRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteOAuthAppResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2552,8 +2697,8 @@ export const deletePostureIntegration: API.OperationMethod<
   DeletePostureIntegrationError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DeletePostureIntegrationRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DeletePostureIntegrationResponse>,
+  input: __S(280, __c35, 0) as any as S.Schema<DeletePostureIntegrationRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeletePostureIntegrationResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2566,6 +2711,7 @@ export type DeleteServiceError =
   | BadRequest
   | Forbidden
   | NotFound
+  | ServiceNotFound
   | TailnetNotFound
   | TailscaleOpError;
 /** Delete a Service Delete the specified Service from the tailnet. OAuth Scope: `services`. */
@@ -2575,9 +2721,9 @@ export const deleteService: API.OperationMethod<
   DeleteServiceError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DeleteServiceRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DeleteServiceResponse>,
-  errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
+  input: __S(288, __c36, 0) as any as S.Schema<DeleteServiceRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteServiceResponse>,
+  errors: [BadRequest, Forbidden, NotFound, ServiceNotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2593,8 +2739,8 @@ export const deleteUser: API.OperationMethod<
   DeleteUserError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<DeleteUserRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DeleteUserResponse>,
+  input: __S(296, __c37, 0) as any as S.Schema<DeleteUserRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteUserResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2611,8 +2757,8 @@ export const deleteUserInvite: API.OperationMethod<
   DeleteUserInviteError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<DeleteUserInviteRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DeleteUserInviteResponse>,
+  input: __S(304, __c38, 0) as any as S.Schema<DeleteUserInviteRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteUserInviteResponse>,
   errors: [NotFound, UserOwnedKeyRequired],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2629,8 +2775,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(312, __c39, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2652,8 +2798,8 @@ export const disableLogStreaming: API.OperationMethod<
   DisableLogStreamingError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<DisableLogStreamingRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<DisableLogStreamingResponse>,
+  input: __S(320, __c40, 0) as any as S.Schema<DisableLogStreamingRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<DisableLogStreamingResponse>,
   errors: [Forbidden, NotFound, FeatureNotAvailable, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2662,7 +2808,25 @@ export const disableLogStreaming: API.OperationMethod<
   span: "DisableLogStreaming",
 }));
 
-export type ExpireDeviceKeyError = NotFound | TailscaleOpError;
+export type ExchangeOAuthTokenError = TailscaleOpError;
+/** Exchange a workload identity token Exchanges a signed OIDC JWT from a cloud provider for a short-lived API access token, for a federated identity configured in the admin console. */
+export const exchangeOAuthToken: API.OperationMethod<
+  ExchangeOAuthTokenRequest,
+  OAuthTokenResponse,
+  ExchangeOAuthTokenError,
+  TailscalePublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(328, __c41, 0) as any as S.Schema<ExchangeOAuthTokenRequest>,
+  output: __S(168, __c21, 0) as any as S.Schema<OAuthTokenResponse>,
+  errors: [],
+  serviceErrors: TailscaleServiceErrors,
+  protocol: TailscalePublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ExchangeOAuthToken",
+}));
+
+export type ExpireDeviceKeyError = NotFound | DeviceNotFound | TailscaleOpError;
 /** Expire a device's key Mark a device's node key as expired. This will require the device to re-authenticate in order to connect to the tailnet. The device must belong to the requesting user's tailnet. OAuth Scope: `devices:core`. */
 export const expireDeviceKey: API.OperationMethod<
   ExpireDeviceKeyRequest,
@@ -2670,9 +2834,9 @@ export const expireDeviceKey: API.OperationMethod<
   ExpireDeviceKeyError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<ExpireDeviceKeyRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<ExpireDeviceKeyResponse>,
-  errors: [NotFound],
+  input: __S(336, __c42, 0) as any as S.Schema<ExpireDeviceKeyRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<ExpireDeviceKeyResponse>,
+  errors: [NotFound, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2688,8 +2852,8 @@ export const getAwsExternalId: API.OperationMethod<
   GetAwsExternalIdError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetAwsExternalIdRequest>,
-  output: __S(281, __c35, 1) as any as S.Schema<AwsExternalId>,
+  input: __S(344, __c43, 0) as any as S.Schema<GetAwsExternalIdRequest>,
+  output: __S(345, __c43, 1) as any as S.Schema<AwsExternalId>,
   errors: [Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2706,8 +2870,8 @@ export const getContacts: API.OperationMethod<
   GetContactsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<GetContactsRequest>,
-  output: __S(290, __c36, 2) as any as S.Schema<GetContactsResponse>,
+  input: __S(352, __c44, 0) as any as S.Schema<GetContactsRequest>,
+  output: __S(354, __c44, 2) as any as S.Schema<GetContactsResponse>,
   errors: [Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2716,7 +2880,7 @@ export const getContacts: API.OperationMethod<
   span: "GetContacts",
 }));
 
-export type GetDeviceError = BadRequest | NotFound | TailscaleOpError;
+export type GetDeviceError = BadRequest | NotFound | DeviceNotFound | TailscaleOpError;
 /** Get a device Retrieve the details for the specified device. OAuth Scope: `devices:core:read`. */
 export const getDevice: API.OperationMethod<
   GetDeviceRequest,
@@ -2724,9 +2888,9 @@ export const getDevice: API.OperationMethod<
   GetDeviceError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GetDeviceRequest>,
-  output: __S(311, __c38, 7) as any as S.Schema<Device>,
-  errors: [BadRequest, NotFound],
+  input: __S(360, __c45, 0) as any as S.Schema<GetDeviceRequest>,
+  output: __S(375, __c46, 7) as any as S.Schema<Device>,
+  errors: [BadRequest, NotFound, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2742,8 +2906,8 @@ export const getDeviceInvite: API.OperationMethod<
   GetDeviceInviteError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<GetDeviceInviteRequest>,
-  output: __S(57, __c7, 1) as any as S.Schema<DeviceInvite>,
+  input: __S(376, __c47, 0) as any as S.Schema<GetDeviceInviteRequest>,
+  output: __S(97, __c12, 1) as any as S.Schema<DeviceInvite>,
   errors: [NotFound, DeviceInviteNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2752,7 +2916,7 @@ export const getDeviceInvite: API.OperationMethod<
   span: "GetDeviceInvite",
 }));
 
-export type GetDevicePostureAttributesError = NotFound | TailscaleOpError;
+export type GetDevicePostureAttributesError = NotFound | DeviceNotFound | TailscaleOpError;
 /** Get device posture attributes Retrieve all posture attributes for the specified device. This returns a JSON object of all the key-value pairs of posture attributes for the device. OAuth Scope: `devices:posture_attributes:read`. */
 export const getDevicePostureAttributes: API.OperationMethod<
   GetDevicePostureAttributesRequest,
@@ -2760,9 +2924,9 @@ export const getDevicePostureAttributes: API.OperationMethod<
   GetDevicePostureAttributesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<GetDevicePostureAttributesRequest>,
-  output: __S(329, __c41, 1) as any as S.Schema<DevicePostureAttributes>,
-  errors: [NotFound],
+  input: __S(384, __c48, 0) as any as S.Schema<GetDevicePostureAttributesRequest>,
+  output: __S(393, __c49, 1) as any as S.Schema<DevicePostureAttributes>,
+  errors: [NotFound, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2778,8 +2942,8 @@ export const getDnsConfiguration: API.OperationMethod<
   GetDnsConfigurationError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<GetDnsConfigurationRequest>,
-  output: __S(348, __c43, 4) as any as S.Schema<DnsConfiguration>,
+  input: __S(400, __c50, 0) as any as S.Schema<GetDnsConfigurationRequest>,
+  output: __S(412, __c51, 4) as any as S.Schema<DnsConfiguration>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2796,8 +2960,8 @@ export const getDnsPreferences: API.OperationMethod<
   GetDnsPreferencesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<GetDnsPreferencesRequest>,
-  output: __S(360, __c45, 0) as any as S.Schema<DnsPreferences>,
+  input: __S(416, __c52, 0) as any as S.Schema<GetDnsPreferencesRequest>,
+  output: __S(424, __c53, 0) as any as S.Schema<DnsPreferences>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2810,8 +2974,8 @@ export type GetKeyError = NotFound | TailnetNotFound | TailscaleOpError;
 /** Get key Returns a JSON object with information about a specific api access token, OAuth client, federated identity, or auth key, such as its creation and expiration dates and its capabilities. OAuth Scope: `api_access_tokens:read` grants access to personal API access tokens. OAuth Scope: `auth_keys:read` grants access to machine auth keys. OAuth Scope: `oauth_keys:read` grants access to OAuth clients and OAuth tokens. OAuth Scope: `federated_keys:read` grants access to federated identities. */
 export const getKey: API.OperationMethod<GetKeyRequest, Key, GetKeyError, TailscaleOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(368, __c46, 0) as any as S.Schema<GetKeyRequest>,
-    output: __S(100, __c12, 4) as any as S.Schema<Key>,
+    input: __S(432, __c54, 0) as any as S.Schema<GetKeyRequest>,
+    output: __S(140, __c17, 4) as any as S.Schema<Key>,
     errors: [NotFound, TailnetNotFound],
     serviceErrors: TailscaleServiceErrors,
     protocol: TailscaleProtocol,
@@ -2832,8 +2996,8 @@ export const getLogStreamingConfiguration: API.OperationMethod<
   GetLogStreamingConfigurationError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<GetLogStreamingConfigurationRequest>,
-  output: __S(377, __c47, 1) as any as S.Schema<LogstreamEndpointConfigurationOutput>,
+  input: __S(440, __c55, 0) as any as S.Schema<GetLogStreamingConfigurationRequest>,
+  output: __S(441, __c55, 1) as any as S.Schema<LogstreamEndpointConfigurationOutput>,
   errors: [NotFound, FeatureNotAvailable, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2854,8 +3018,8 @@ export const getLogStreamingStatus: API.OperationMethod<
   GetLogStreamingStatusError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<GetLogStreamingStatusRequest>,
-  output: __S(385, __c48, 1) as any as S.Schema<LogstreamEndpointPublishingStatus>,
+  input: __S(448, __c56, 0) as any as S.Schema<GetLogStreamingStatusRequest>,
+  output: __S(449, __c56, 1) as any as S.Schema<LogstreamEndpointPublishingStatus>,
   errors: [NotFound, FeatureNotAvailable, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2877,8 +3041,8 @@ export const getOAuthApp: API.OperationMethod<
   GetOAuthAppError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<GetOAuthAppRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<OAuthApp>,
+  input: __S(456, __c57, 0) as any as S.Schema<GetOAuthAppRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<OAuthApp>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2900,8 +3064,8 @@ export const getPolicyFile: API.OperationMethod<
   GetPolicyFileError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<GetPolicyFileRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<GetPolicyFileResponse>,
+  input: __S(464, __c58, 0) as any as S.Schema<GetPolicyFileRequest>,
+  output: __S(472, __c59, 0) as any as S.Schema<GetPolicyFileResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2918,8 +3082,8 @@ export const getPostureIntegration: API.OperationMethod<
   GetPostureIntegrationError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<GetPostureIntegrationRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<PostureIntegrationOutput>,
+  input: __S(480, __c60, 0) as any as S.Schema<GetPostureIntegrationRequest>,
+  output: __S(185, __c23, 1) as any as S.Schema<PostureIntegrationOutput>,
   errors: [NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2936,8 +3100,8 @@ export const getPostureIntegrations: API.OperationMethod<
   GetPostureIntegrationsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<GetPostureIntegrationsRequest>,
-  output: __S(426, __c53, 2) as any as S.Schema<GetPostureIntegrationsResponse>,
+  input: __S(488, __c61, 0) as any as S.Schema<GetPostureIntegrationsRequest>,
+  output: __S(490, __c61, 2) as any as S.Schema<GetPostureIntegrationsResponse>,
   errors: [Forbidden, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -2950,6 +3114,7 @@ export type GetServiceError =
   | BadRequest
   | Forbidden
   | NotFound
+  | ServiceNotFound
   | TailnetNotFound
   | TailscaleOpError;
 /** Get a Service Retrieve the details for the specified Service. OAuth Scope: `services:read`. */
@@ -2959,9 +3124,9 @@ export const getService: API.OperationMethod<
   GetServiceError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<GetServiceRequest>,
-  output: __S(440, __c55, 0) as any as S.Schema<VIPServiceInfo>,
-  errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
+  input: __S(496, __c62, 0) as any as S.Schema<GetServiceRequest>,
+  output: __S(504, __c63, 0) as any as S.Schema<VIPServiceInfo>,
+  errors: [BadRequest, Forbidden, NotFound, ServiceNotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -2973,6 +3138,8 @@ export type GetServiceDeviceApprovalError =
   | BadRequest
   | Forbidden
   | NotFound
+  | DeviceNotFound
+  | ServiceNotFound
   | TailnetNotFound
   | TailscaleOpError;
 /** Get approval status of Service on a device Retrieve the approval status of the specified Service on a specific device. OAuth Scope: `services`, `devices:core`. */
@@ -2982,9 +3149,9 @@ export const getServiceDeviceApproval: API.OperationMethod<
   GetServiceDeviceApprovalError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<GetServiceDeviceApprovalRequest>,
-  output: __S(456, __c57, 0) as any as S.Schema<VIPServiceApproval>,
-  errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
+  input: __S(512, __c64, 0) as any as S.Schema<GetServiceDeviceApprovalRequest>,
+  output: __S(520, __c65, 0) as any as S.Schema<VIPServiceApproval>,
+  errors: [BadRequest, Forbidden, NotFound, DeviceNotFound, ServiceNotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3000,8 +3167,8 @@ export const getSplitDns: API.OperationMethod<
   GetSplitDnsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<GetSplitDnsRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<GetSplitDnsResponse>,
+  input: __S(528, __c66, 0) as any as S.Schema<GetSplitDnsRequest>,
+  output: __S(537, __c67, 1) as any as S.Schema<GetSplitDnsResponse>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3018,8 +3185,8 @@ export const getTailnetSettings: API.OperationMethod<
   GetTailnetSettingsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<GetTailnetSettingsRequest>,
-  output: __S(488, __c61, 0) as any as S.Schema<TailnetSettings>,
+  input: __S(544, __c68, 0) as any as S.Schema<GetTailnetSettingsRequest>,
+  output: __S(552, __c69, 0) as any as S.Schema<TailnetSettings>,
   errors: [BadRequest, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3032,8 +3199,8 @@ export type GetUserError = BadRequest | Forbidden | NotFound | TailscaleOpError;
 /** Get a user Retrieve details about the specified user. OAuth Scope: `users:read`. */
 export const getUser: API.OperationMethod<GetUserRequest, User, GetUserError, TailscaleOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(496, __c62, 0) as any as S.Schema<GetUserRequest>,
-    output: __S(504, __c63, 0) as any as S.Schema<User>,
+    input: __S(560, __c70, 0) as any as S.Schema<GetUserRequest>,
+    output: __S(568, __c71, 0) as any as S.Schema<User>,
     errors: [BadRequest, Forbidden, NotFound],
     serviceErrors: TailscaleServiceErrors,
     protocol: TailscaleProtocol,
@@ -3050,8 +3217,8 @@ export const getUserInvite: API.OperationMethod<
   GetUserInviteError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<GetUserInviteRequest>,
-  output: __S(144, __c18, 0) as any as S.Schema<UserInvite>,
+  input: __S(576, __c72, 0) as any as S.Schema<GetUserInviteRequest>,
+  output: __S(200, __c25, 0) as any as S.Schema<UserInvite>,
   errors: [NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3068,8 +3235,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Webhook>,
+  input: __S(584, __c73, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<Webhook>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3091,8 +3258,8 @@ export const listConfigurationAuditLogs: API.OperationMethod<
   ListConfigurationAuditLogsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<ListConfigurationAuditLogsRequest>,
-  output: __S(533, __c66, 5) as any as S.Schema<ListConfigurationAuditLogsResponse>,
+  input: __S(592, __c74, 0) as any as S.Schema<ListConfigurationAuditLogsRequest>,
+  output: __S(597, __c74, 5) as any as S.Schema<ListConfigurationAuditLogsResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3101,7 +3268,7 @@ export const listConfigurationAuditLogs: API.OperationMethod<
   span: "ListConfigurationAuditLogs",
 }));
 
-export type ListDeviceInvitesError = NotFound | TailscaleOpError;
+export type ListDeviceInvitesError = NotFound | DeviceNotFound | TailscaleOpError;
 /** List device invites List all share invites for a device. OAuth Scope: `device_invites:read`. */
 export const listDeviceInvites: API.OperationMethod<
   ListDeviceInvitesRequest,
@@ -3109,9 +3276,9 @@ export const listDeviceInvites: API.OperationMethod<
   ListDeviceInvitesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<ListDeviceInvitesRequest>,
-  output: __S(65, __c8, 1) as any as S.Schema<ListDeviceInvitesResponse>,
-  errors: [NotFound],
+  input: __S(600, __c75, 0) as any as S.Schema<ListDeviceInvitesRequest>,
+  output: __S(105, __c13, 1) as any as S.Schema<ListDeviceInvitesResponse>,
+  errors: [NotFound, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3119,7 +3286,7 @@ export const listDeviceInvites: API.OperationMethod<
   span: "ListDeviceInvites",
 }));
 
-export type ListDeviceRoutesError = NotFound | TailscaleOpError;
+export type ListDeviceRoutesError = NotFound | DeviceNotFound | TailscaleOpError;
 /** List device routes Retrieve the list of subnet routes that a device is advertising, as well as those that are enabled for it. Routes must be both advertised and enabled for a device to act as a subnet router or exit node. If a device has advertised routes, they are not exposed to traffic until they are enabled. Conversely, if routes are enabled before they are advertised, they are not available for routing until the device in question has advertised them. Learn more about [subnet routers](/docs/features/subnet-routers) and [exit nodes](/docs/features/exit-nodes). OAuth Scope: `devices:routes:read`. */
 export const listDeviceRoutes: API.OperationMethod<
   ListDeviceRoutesRequest,
@@ -3127,9 +3294,9 @@ export const listDeviceRoutes: API.OperationMethod<
   ListDeviceRoutesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(544, __c68, 0) as any as S.Schema<ListDeviceRoutesRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<DeviceRoutes>,
-  errors: [NotFound],
+  input: __S(608, __c76, 0) as any as S.Schema<ListDeviceRoutesRequest>,
+  output: __S(616, __c77, 0) as any as S.Schema<DeviceRoutes>,
+  errors: [NotFound, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3145,8 +3312,8 @@ export const listDnsNameservers: API.OperationMethod<
   ListDnsNameserversError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<ListDnsNameserversRequest>,
-  output: __S(561, __c70, 1) as any as S.Schema<ListDnsNameserversResponse>,
+  input: __S(624, __c78, 0) as any as S.Schema<ListDnsNameserversRequest>,
+  output: __S(625, __c78, 1) as any as S.Schema<ListDnsNameserversResponse>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3163,8 +3330,8 @@ export const listDnsSearchPaths: API.OperationMethod<
   ListDnsSearchPathsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<ListDnsSearchPathsRequest>,
-  output: __S(576, __c72, 0) as any as S.Schema<DnsSearchPaths>,
+  input: __S(632, __c79, 0) as any as S.Schema<ListDnsSearchPathsRequest>,
+  output: __S(640, __c80, 0) as any as S.Schema<DnsSearchPaths>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3177,6 +3344,7 @@ export type ListNetworkFlowLogsError =
   | BadRequest
   | Forbidden
   | NotFound
+  | FeatureNotAvailable
   | TailnetNotFound
   | TailscaleOpError;
 /** List network flow logs List all network flow logs for a tailnet. OAuth Scope: `logs:network:read`. */
@@ -3186,9 +3354,9 @@ export const listNetworkFlowLogs: API.OperationMethod<
   ListNetworkFlowLogsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<ListNetworkFlowLogsRequest>,
-  output: __S(589, __c73, 5) as any as S.Schema<ListNetworkFlowLogsResponse>,
-  errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
+  input: __S(648, __c81, 0) as any as S.Schema<ListNetworkFlowLogsRequest>,
+  output: __S(653, __c81, 5) as any as S.Schema<ListNetworkFlowLogsResponse>,
+  errors: [BadRequest, Forbidden, NotFound, FeatureNotAvailable, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3209,8 +3377,8 @@ export const listOAuthApps: API.OperationMethod<
   ListOAuthAppsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<ListOAuthAppsRequest>,
-  output: __S(594, __c74, 2) as any as S.Schema<ListOAuthAppsResponse>,
+  input: __S(656, __c82, 0) as any as S.Schema<ListOAuthAppsRequest>,
+  output: __S(658, __c82, 2) as any as S.Schema<ListOAuthAppsResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3232,8 +3400,8 @@ export const listServiceHosts: API.OperationMethod<
   ListServiceHostsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(600, __c75, 0) as any as S.Schema<ListServiceHostsRequest>,
-  output: __S(603, __c75, 3) as any as S.Schema<ListServiceHostsResponse>,
+  input: __S(664, __c83, 0) as any as S.Schema<ListServiceHostsRequest>,
+  output: __S(667, __c83, 3) as any as S.Schema<ListServiceHostsResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3255,8 +3423,8 @@ export const listServices: API.OperationMethod<
   ListServicesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c76, 0) as any as S.Schema<ListServicesRequest>,
-  output: __S(610, __c76, 2) as any as S.Schema<ListServicesResponse>,
+  input: __S(672, __c84, 0) as any as S.Schema<ListServicesRequest>,
+  output: __S(674, __c84, 2) as any as S.Schema<ListServicesResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3273,8 +3441,8 @@ export const listTailnetDevices: API.OperationMethod<
   ListTailnetDevicesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<ListTailnetDevicesRequest>,
-  output: __S(618, __c77, 2) as any as S.Schema<ListTailnetDevicesResponse>,
+  input: __S(680, __c85, 0) as any as S.Schema<ListTailnetDevicesRequest>,
+  output: __S(682, __c85, 2) as any as S.Schema<ListTailnetDevicesResponse>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3291,8 +3459,8 @@ export const listTailnetKeys: API.OperationMethod<
   ListTailnetKeysError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c78, 0) as any as S.Schema<ListTailnetKeysRequest>,
-  output: __S(626, __c78, 2) as any as S.Schema<ListTailnetKeysResponse>,
+  input: __S(688, __c86, 0) as any as S.Schema<ListTailnetKeysRequest>,
+  output: __S(690, __c86, 2) as any as S.Schema<ListTailnetKeysResponse>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3309,8 +3477,8 @@ export const listUserInvites: API.OperationMethod<
   ListUserInvitesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(632, __c79, 0) as any as S.Schema<ListUserInvitesRequest>,
-  output: __S(153, __c19, 1) as any as S.Schema<ListUserInvitesResponse>,
+  input: __S(696, __c87, 0) as any as S.Schema<ListUserInvitesRequest>,
+  output: __S(209, __c26, 1) as any as S.Schema<ListUserInvitesResponse>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3327,8 +3495,8 @@ export const listUsers: API.OperationMethod<
   ListUsersError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<ListUsersRequest>,
-  output: __S(642, __c80, 2) as any as S.Schema<ListUsersResponse>,
+  input: __S(704, __c88, 0) as any as S.Schema<ListUsersRequest>,
+  output: __S(706, __c88, 2) as any as S.Schema<ListUsersResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3350,8 +3518,8 @@ export const listWebhooks: API.OperationMethod<
   ListWebhooksError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(648, __c81, 0) as any as S.Schema<ListWebhooksRequest>,
-  output: __S(650, __c81, 2) as any as S.Schema<ListWebhooksResponse>,
+  input: __S(712, __c89, 0) as any as S.Schema<ListWebhooksRequest>,
+  output: __S(714, __c89, 2) as any as S.Schema<ListWebhooksResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3373,8 +3541,8 @@ export const previewRuleMatches: API.OperationMethod<
   PreviewRuleMatchesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(656, __c82, 0) as any as S.Schema<PreviewRuleMatchesRequest>,
-  output: __S(659, __c82, 3) as any as S.Schema<PreviewRuleMatchesResponse>,
+  input: __S(720, __c90, 0) as any as S.Schema<PreviewRuleMatchesRequest>,
+  output: __S(724, __c90, 4) as any as S.Schema<PreviewRuleMatchesResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3396,8 +3564,8 @@ export const resendContactVerificationEmail: API.OperationMethod<
   ResendContactVerificationEmailError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(664, __c83, 0) as any as S.Schema<ResendContactVerificationEmailRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<ResendContactVerificationEmailResponse>,
+  input: __S(728, __c91, 0) as any as S.Schema<ResendContactVerificationEmailRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<ResendContactVerificationEmailResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3406,7 +3574,11 @@ export const resendContactVerificationEmail: API.OperationMethod<
   span: "ResendContactVerificationEmail",
 }));
 
-export type ResendDeviceInviteError = NotFound | TailscaleOpError;
+export type ResendDeviceInviteError =
+  | NotFound
+  | DeviceInviteNotFound
+  | UserOwnedKeyRequired
+  | TailscaleOpError;
 /** Resend a device invite Resend a device invite by email. You can only use this if the specified invite was originally created with an email specified. Refer to [creating device invites for a device](#tag/deviceinvites/post/device/{deviceId}/device-invites). Note: Invite resends are rate limited to one per minute. Note that device invites cannot be resent using an API access token generated from an OAuth client as the shared device is scoped to a user. */
 export const resendDeviceInvite: API.OperationMethod<
   ResendDeviceInviteRequest,
@@ -3414,9 +3586,9 @@ export const resendDeviceInvite: API.OperationMethod<
   ResendDeviceInviteError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c84, 0) as any as S.Schema<ResendDeviceInviteRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<ResendDeviceInviteResponse>,
-  errors: [NotFound],
+  input: __S(736, __c92, 0) as any as S.Schema<ResendDeviceInviteRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<ResendDeviceInviteResponse>,
+  errors: [NotFound, DeviceInviteNotFound, UserOwnedKeyRequired],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3432,8 +3604,8 @@ export const resendUserInvite: API.OperationMethod<
   ResendUserInviteError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(680, __c85, 0) as any as S.Schema<ResendUserInviteRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<ResendUserInviteResponse>,
+  input: __S(744, __c93, 0) as any as S.Schema<ResendUserInviteRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<ResendUserInviteResponse>,
   errors: [NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3450,8 +3622,8 @@ export const restoreUser: API.OperationMethod<
   RestoreUserError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c86, 0) as any as S.Schema<RestoreUserRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<RestoreUserResponse>,
+  input: __S(752, __c94, 0) as any as S.Schema<RestoreUserRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<RestoreUserResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3468,8 +3640,8 @@ export const rotateWebhookSecret: API.OperationMethod<
   RotateWebhookSecretError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<RotateWebhookSecretRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Webhook>,
+  input: __S(760, __c95, 0) as any as S.Schema<RotateWebhookSecretRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<Webhook>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3480,6 +3652,7 @@ export const rotateWebhookSecret: API.OperationMethod<
 
 export type SetCustomDevicePostureAttributesError =
   | NotFound
+  | DeviceNotFound
   | FeatureNotAvailable
   | TailscaleOpError;
 /** Set custom device posture attributes Create or update a custom posture attribute on the specified device. User-managed attributes must be in the custom namespace, which is indicated by prefixing the attribute key with `custom:`. OAuth Scope: `devices:posture_attributes`. */
@@ -3489,9 +3662,9 @@ export const setCustomDevicePostureAttributes: API.OperationMethod<
   SetCustomDevicePostureAttributesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<SetCustomDevicePostureAttributesRequest>,
-  output: __S(329, __c41, 1) as any as S.Schema<DevicePostureAttributes>,
-  errors: [NotFound, FeatureNotAvailable],
+  input: __S(768, __c96, 0) as any as S.Schema<SetCustomDevicePostureAttributesRequest>,
+  output: __S(393, __c49, 1) as any as S.Schema<DevicePostureAttributes>,
+  errors: [NotFound, DeviceNotFound, FeatureNotAvailable],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3499,7 +3672,7 @@ export const setCustomDevicePostureAttributes: API.OperationMethod<
   span: "SetCustomDevicePostureAttributes",
 }));
 
-export type SetDeviceIpError = BadRequest | NotFound | TailscaleOpError;
+export type SetDeviceIpError = BadRequest | NotFound | DeviceNotFound | TailscaleOpError;
 /** Set device IPv4 address When a device is added to a tailnet, its Tailscale IPv4 address is set at random either from the CGNAT range, or a subset of the CGNAT range specified by an [ip pool](https://tailscale.com/docs/reference/ip-pool). This endpoint can be used to replace the existing IPv4 address with a specific value. This action will break any existing connections to this machine. You will need to reconnect to this machine using the new IP address. You may also need to flush your DNS cache. OAuth Scope: `devices:core`. */
 export const setDeviceIp: API.OperationMethod<
   SetDeviceIpRequest,
@@ -3507,9 +3680,9 @@ export const setDeviceIp: API.OperationMethod<
   SetDeviceIpError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(712, __c89, 0) as any as S.Schema<SetDeviceIpRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<SetDeviceIpResponse>,
-  errors: [BadRequest, NotFound],
+  input: __S(776, __c97, 0) as any as S.Schema<SetDeviceIpRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<SetDeviceIpResponse>,
+  errors: [BadRequest, NotFound, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3517,7 +3690,7 @@ export const setDeviceIp: API.OperationMethod<
   span: "SetDeviceIp",
 }));
 
-export type SetDeviceNameError = NotFound | TailscaleOpError;
+export type SetDeviceNameError = NotFound | DeviceNotFound | TailscaleOpError;
 /** Set device name When a device is added to a tailnet, its Tailscale [device name](https://tailscale.com/docs/concepts/machine-names) (also sometimes referred to as machine name) is generated from its OS hostname. The device name is the canonical name for the device on your tailnet. Device name changes immediately get propogated through your tailnet, so be aware that any existing [Magic DNS](https://tailscale.com/docs/features/magicdns) URLs using the old name will no longer work. OAuth Scope: `devices:core`. */
 export const setDeviceName: API.OperationMethod<
   SetDeviceNameRequest,
@@ -3525,9 +3698,9 @@ export const setDeviceName: API.OperationMethod<
   SetDeviceNameError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c90, 0) as any as S.Schema<SetDeviceNameRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<SetDeviceNameResponse>,
-  errors: [NotFound],
+  input: __S(784, __c98, 0) as any as S.Schema<SetDeviceNameRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<SetDeviceNameResponse>,
+  errors: [NotFound, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3535,7 +3708,7 @@ export const setDeviceName: API.OperationMethod<
   span: "SetDeviceName",
 }));
 
-export type SetDeviceRoutesError = NotFound | TailscaleOpError;
+export type SetDeviceRoutesError = NotFound | DeviceNotFound | TailscaleOpError;
 /** Set device routes Set a device's enabled subnet routes by replacing the existing list of subnet routes with the supplied parameters. [Advertised routes](/docs/features/subnet-routers#advertise-subnet-routes) cannot be set through the API, since they must be set directly on the device. Routes must be both advertised and enabled for a device to act as a subnet router or exit node. If a device has advertised routes, they are not exposed to traffic until they are enabled. Conversely, if routes are enabled before they are advertised, they are not available for routing until the device in question has advertised them. Learn more about [subnet routers](/docs/features/subnet-routers) and [exit nodes](/docs/features/exit-nodes). OAuth Scope: `devices:routes`. */
 export const setDeviceRoutes: API.OperationMethod<
   SetDeviceRoutesRequest,
@@ -3543,9 +3716,9 @@ export const setDeviceRoutes: API.OperationMethod<
   SetDeviceRoutesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<SetDeviceRoutesRequest>,
-  output: __S(552, __c69, 0) as any as S.Schema<DeviceRoutes>,
-  errors: [NotFound],
+  input: __S(792, __c99, 0) as any as S.Schema<SetDeviceRoutesRequest>,
+  output: __S(616, __c77, 0) as any as S.Schema<DeviceRoutes>,
+  errors: [NotFound, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3553,7 +3726,7 @@ export const setDeviceRoutes: API.OperationMethod<
   span: "SetDeviceRoutes",
 }));
 
-export type SetDeviceTagsError = BadRequest | TailscaleOpError;
+export type SetDeviceTagsError = BadRequest | DeviceNotFound | TailscaleOpError;
 /** Set device tags Tags let you assign an identity to a device that is separate from human users, and use that identity as part of an ACL to restrict access. Tags are similar to role accounts, but more flexible. Tags are created in the tailnet policy file by defining the tag and an owner of the tag. Once a device is tagged, the tag is the owner of that device. A single node can have multiple tags assigned. Consult the policy file for your tailnet in the [admin console](https://login.tailscale.com/admin/acls) for the list of tags that have been created for your tailnet. Learn more about [tags](https://tailscale.com/docs/features/tags). OAuth Scope: `devices:core`. */
 export const setDeviceTags: API.OperationMethod<
   SetDeviceTagsRequest,
@@ -3561,9 +3734,9 @@ export const setDeviceTags: API.OperationMethod<
   SetDeviceTagsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c92, 0) as any as S.Schema<SetDeviceTagsRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<SetDeviceTagsResponse>,
-  errors: [BadRequest],
+  input: __S(800, __c100, 0) as any as S.Schema<SetDeviceTagsRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<SetDeviceTagsResponse>,
+  errors: [BadRequest, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3579,8 +3752,8 @@ export const setDnsConfiguration: API.OperationMethod<
   SetDnsConfigurationError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(744, __c93, 0) as any as S.Schema<SetDnsConfigurationRequest>,
-  output: __S(348, __c43, 4) as any as S.Schema<DnsConfiguration>,
+  input: __S(808, __c101, 0) as any as S.Schema<SetDnsConfigurationRequest>,
+  output: __S(412, __c51, 4) as any as S.Schema<DnsConfiguration>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3597,8 +3770,8 @@ export const setDnsNameservers: API.OperationMethod<
   SetDnsNameserversError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c94, 0) as any as S.Schema<SetDnsNameserversRequest>,
-  output: __S(753, __c94, 1) as any as S.Schema<SetDnsNameserversResponse>,
+  input: __S(816, __c102, 0) as any as S.Schema<SetDnsNameserversRequest>,
+  output: __S(817, __c102, 1) as any as S.Schema<SetDnsNameserversResponse>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3615,8 +3788,8 @@ export const setDnsPreferences: API.OperationMethod<
   SetDnsPreferencesError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c96, 0) as any as S.Schema<SetDnsPreferencesRequest>,
-  output: __S(360, __c45, 0) as any as S.Schema<DnsPreferences>,
+  input: __S(824, __c103, 0) as any as S.Schema<SetDnsPreferencesRequest>,
+  output: __S(424, __c53, 0) as any as S.Schema<DnsPreferences>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3633,8 +3806,8 @@ export const setDnsSearchPaths: API.OperationMethod<
   SetDnsSearchPathsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(776, __c97, 0) as any as S.Schema<SetDnsSearchPathsRequest>,
-  output: __S(576, __c72, 0) as any as S.Schema<DnsSearchPaths>,
+  input: __S(832, __c104, 0) as any as S.Schema<SetDnsSearchPathsRequest>,
+  output: __S(640, __c80, 0) as any as S.Schema<DnsSearchPaths>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3647,8 +3820,8 @@ export type SetKeyError = NotFound | TailnetNotFound | TailscaleOpError;
 /** Set key Set the configuration for an existing OAuth client or federated identity. OAuth Scope: `oauth_keys` grants access to OAuth clients. OAuth Scope: `federated_keys` grants access to federated identities. */
 export const setKey: API.OperationMethod<SetKeyRequest, Key, SetKeyError, TailscaleOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(784, __c98, 0) as any as S.Schema<SetKeyRequest>,
-    output: __S(100, __c12, 4) as any as S.Schema<Key>,
+    input: __S(840, __c105, 0) as any as S.Schema<SetKeyRequest>,
+    output: __S(140, __c17, 4) as any as S.Schema<Key>,
     errors: [NotFound, TailnetNotFound],
     serviceErrors: TailscaleServiceErrors,
     protocol: TailscaleProtocol,
@@ -3671,8 +3844,8 @@ export const setLogStreamingConfiguration: API.OperationMethod<
   SetLogStreamingConfigurationError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(792, __c99, 0) as any as S.Schema<SetLogStreamingConfigurationRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<SetLogStreamingConfigurationResponse>,
+  input: __S(848, __c106, 0) as any as S.Schema<SetLogStreamingConfigurationRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<SetLogStreamingConfigurationResponse>,
   errors: [BadRequest, Forbidden, NotFound, FeatureNotAvailable, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3695,8 +3868,8 @@ export const setPolicyFile: API.OperationMethod<
   SetPolicyFileError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c100, 0) as any as S.Schema<SetPolicyFileRequest>,
-  output: __S(408, __c51, 0) as any as S.Schema<SetPolicyFileResponse>,
+  input: __S(856, __c107, 0) as any as S.Schema<SetPolicyFileRequest>,
+  output: __S(472, __c59, 0) as any as S.Schema<SetPolicyFileResponse>,
   errors: [BadRequest, Forbidden, NotFound, PreconditionFailed, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3713,8 +3886,8 @@ export const setSplitDns: API.OperationMethod<
   SetSplitDnsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(808, __c101, 0) as any as S.Schema<SetSplitDnsRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<SetSplitDnsResponse>,
+  input: __S(864, __c108, 0) as any as S.Schema<SetSplitDnsRequest>,
+  output: __S(537, __c67, 1) as any as S.Schema<SetSplitDnsResponse>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3731,8 +3904,8 @@ export const suspendUser: API.OperationMethod<
   SuspendUserError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c102, 0) as any as S.Schema<SuspendUserRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<SuspendUserResponse>,
+  input: __S(872, __c109, 0) as any as S.Schema<SuspendUserRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<SuspendUserResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3749,8 +3922,8 @@ export const testWebhook: API.OperationMethod<
   TestWebhookError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(824, __c103, 0) as any as S.Schema<TestWebhookRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<TestWebhookResponse>,
+  input: __S(880, __c110, 0) as any as S.Schema<TestWebhookRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<TestWebhookResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3767,8 +3940,8 @@ export const updateContact: API.OperationMethod<
   UpdateContactError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c104, 0) as any as S.Schema<UpdateContactRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<UpdateContactResponse>,
+  input: __S(888, __c111, 0) as any as S.Schema<UpdateContactRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<UpdateContactResponse>,
   errors: [Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3777,7 +3950,7 @@ export const updateContact: API.OperationMethod<
   span: "UpdateContact",
 }));
 
-export type UpdateDeviceKeyError = NotFound | TailscaleOpError;
+export type UpdateDeviceKeyError = NotFound | DeviceNotFound | TailscaleOpError;
 /** Update device key When a device is added to a tailnet, its key expiry is set according to the tailnet's key expiry setting. If the key is not refreshed and expires, the device can no longer communicate with other devices in the tailnet. OAuth Scope: `devices:core`. */
 export const updateDeviceKey: API.OperationMethod<
   UpdateDeviceKeyRequest,
@@ -3785,9 +3958,9 @@ export const updateDeviceKey: API.OperationMethod<
   UpdateDeviceKeyError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(840, __c105, 0) as any as S.Schema<UpdateDeviceKeyRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<UpdateDeviceKeyResponse>,
-  errors: [NotFound],
+  input: __S(896, __c112, 0) as any as S.Schema<UpdateDeviceKeyRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<UpdateDeviceKeyResponse>,
+  errors: [NotFound, DeviceNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3808,8 +3981,8 @@ export const updateOAuthApp: API.OperationMethod<
   UpdateOAuthAppError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c106, 0) as any as S.Schema<UpdateOAuthAppRequest>,
-  output: __S(112, __c14, 0) as any as S.Schema<OAuthApp>,
+  input: __S(904, __c113, 0) as any as S.Schema<UpdateOAuthAppRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<OAuthApp>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3826,8 +3999,8 @@ export const updatePostureIntegration: API.OperationMethod<
   UpdatePostureIntegrationError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(856, __c107, 0) as any as S.Schema<UpdatePostureIntegrationRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<PostureIntegrationOutput>,
+  input: __S(912, __c114, 0) as any as S.Schema<UpdatePostureIntegrationRequest>,
+  output: __S(185, __c23, 1) as any as S.Schema<PostureIntegrationOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3849,8 +4022,8 @@ export const updateService: API.OperationMethod<
   UpdateServiceError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c108, 0) as any as S.Schema<UpdateServiceRequest>,
-  output: __S(440, __c55, 0) as any as S.Schema<VIPServiceInfo>,
+  input: __S(920, __c115, 0) as any as S.Schema<UpdateServiceRequest>,
+  output: __S(504, __c63, 0) as any as S.Schema<VIPServiceInfo>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3863,6 +4036,8 @@ export type UpdateServiceDeviceApprovalError =
   | BadRequest
   | Forbidden
   | NotFound
+  | DeviceNotFound
+  | ServiceNotFound
   | TailnetNotFound
   | TailscaleOpError;
 /** Update approval status of Service on a device Update the approval status of the specified Service on a specific device. OAuth Scope: `services`, `devices:core`. */
@@ -3872,9 +4047,9 @@ export const updateServiceDeviceApproval: API.OperationMethod<
   UpdateServiceDeviceApprovalError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(872, __c109, 0) as any as S.Schema<UpdateServiceDeviceApprovalRequest>,
-  output: __S(456, __c57, 0) as any as S.Schema<VIPServiceApproval>,
-  errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
+  input: __S(928, __c116, 0) as any as S.Schema<UpdateServiceDeviceApprovalRequest>,
+  output: __S(520, __c65, 0) as any as S.Schema<VIPServiceApproval>,
+  errors: [BadRequest, Forbidden, NotFound, DeviceNotFound, ServiceNotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
   retry: Retry.Retry,
@@ -3890,8 +4065,8 @@ export const updateSplitDns: API.OperationMethod<
   UpdateSplitDnsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(880, __c110, 0) as any as S.Schema<UpdateSplitDnsRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<UpdateSplitDnsResponse>,
+  input: __S(936, __c117, 0) as any as S.Schema<UpdateSplitDnsRequest>,
+  output: __S(537, __c67, 1) as any as S.Schema<UpdateSplitDnsResponse>,
   errors: [NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3909,12 +4084,12 @@ export type UpdateTailnetSettingsError =
 /** Update tailnet settings Update the settings for a specific tailnet. OAuth Scope: `feature_settings` - required to update all settings except those governed by the below scopes. OAuth Scope: `logs:network` - required to update the `networkFlowLoggingOn` setting. OAuth Scope: `networking_settings` - required to update the `httpsEnabled` setting. OAuth Scope: `policy_file` - required to update the `aclsExternallyManagedOn` & `aclsExternalLink` settings. */
 export const updateTailnetSettings: API.OperationMethod<
   UpdateTailnetSettingsRequest,
-  TailnetSettings,
+  UpdateTailnetSettingsResponse,
   UpdateTailnetSettingsError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(888, __c111, 0) as any as S.Schema<UpdateTailnetSettingsRequest>,
-  output: __S(488, __c61, 0) as any as S.Schema<TailnetSettings>,
+  input: __S(944, __c118, 0) as any as S.Schema<UpdateTailnetSettingsRequest>,
+  output: __S(945, __c118, 1) as any as S.Schema<UpdateTailnetSettingsResponse>,
   errors: [BadRequest, NotFound, FeatureNotAvailable, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3931,8 +4106,8 @@ export const updateUserRole: API.OperationMethod<
   UpdateUserRoleError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c112, 0) as any as S.Schema<UpdateUserRoleRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<UpdateUserRoleResponse>,
+  input: __S(16, __c2, 0) as any as S.Schema<UpdateUserRoleRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<UpdateUserRoleResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3949,8 +4124,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(904, __c113, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Webhook>,
+  input: __S(24, __c3, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(232, __c29, 0) as any as S.Schema<Webhook>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3972,8 +4147,8 @@ export const validateAndTestPolicyFile: API.OperationMethod<
   ValidateAndTestPolicyFileError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(913, __c114, 1) as any as S.Schema<ValidateAndTestPolicyFileRequest>,
-  output: __S(914, __c114, 2) as any as S.Schema<ValidateAndTestPolicyFileResponse>,
+  input: __S(32, __c4, 0) as any as S.Schema<ValidateAndTestPolicyFileRequest>,
+  output: __S(35, __c4, 3) as any as S.Schema<ValidateAndTestPolicyFileResponse>,
   errors: [BadRequest, Forbidden, NotFound, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -3995,8 +4170,8 @@ export const validateAwsExternalId: API.OperationMethod<
   ValidateAwsExternalIdError,
   TailscaleOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(920, __c115, 0) as any as S.Schema<ValidateAwsExternalIdRequest>,
-  output: __S(24, __c3, 0) as any as S.Schema<ValidateAwsExternalIdResponse>,
+  input: __S(40, __c5, 0) as any as S.Schema<ValidateAwsExternalIdRequest>,
+  output: __S(64, __c8, 0) as any as S.Schema<ValidateAwsExternalIdResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity, TailnetNotFound],
   serviceErrors: TailscaleServiceErrors,
   protocol: TailscaleProtocol,
@@ -4017,6 +4192,90 @@ function __c0(j: number): any {
   }
 }
 function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Error422Body" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          userId: S.String.pipe(T.Label()),
+          role: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/users/{userId}/role", code: 200 })),
+      ).annotate({ identifier: "UpdateUserRoleRequest" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          endpointId: S.String.pipe(T.Label()),
+          subscriptions: S.optional(__S(224, __c28, 0)),
+        }).pipe(T.Http({ method: "PATCH", uri: "/webhooks/{endpointId}", code: 200 })),
+      ).annotate({ identifier: "UpdateWebhookRequest" });
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tailnet: S.String.pipe(T.Label()),
+          body: S.String.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/tailnet/{tailnet}/acl/validate",
+            code: 200,
+            bodyMediaType: "application/hujson",
+          }),
+        ),
+      ).annotate({ identifier: "ValidateAndTestPolicyFileRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          user: S.optional(S.String),
+          errors: S.optional(__S(120, __c15, 0)),
+        }),
+      ).annotate({ identifier: "ValidateAndTestPolicyFileResponseDataItem" });
+    case 2:
+      return S.Array(__S(33, __c4, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          message: S.optional(S.String),
+          data: S.optional(__S(34, __c4, 2)),
+        }),
+      ).annotate({ identifier: "ValidateAndTestPolicyFileResponse" });
+  }
+}
+function __c5(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          tailnet: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          roleArn: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/tailnet/{tailnet}/aws-external-id/{id}/validate-aws-trust-policy",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ValidateAwsExternalIdRequest" });
+  }
+}
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4048,14 +4307,14 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          device: S.optional(__S(9, __c1, 1)),
-          sharer: S.optional(__S(10, __c1, 2)),
-          acceptedBy: S.optional(__S(10, __c1, 2)),
+          device: S.optional(__S(49, __c6, 1)),
+          sharer: S.optional(__S(50, __c6, 2)),
+          acceptedBy: S.optional(__S(50, __c6, 2)),
         }),
       ).annotate({ identifier: "AcceptDeviceInviteResponse" });
   }
 }
-function __c2(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4065,13 +4324,13 @@ function __c2(j: number): any {
       ).annotate({ identifier: "ApproveUserRequest" });
   }
 }
-function __c3(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "ApproveUserResponse" });
   }
 }
-function __c4(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4082,7 +4341,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "AuthorizeDeviceRequest" });
   }
 }
-function __c5(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4092,14 +4351,14 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "BatchUpdateCustomDevicePostureAttributesRequestNodesValueValue" });
     case 1:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(40, __c5, 0)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(80, __c10, 0)));
     case 2:
-      return S.Record(S.String, __S(41, __c5, 1));
+      return S.Record(S.String, __S(81, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
-          nodes: S.optional(__S(42, __c5, 2)),
+          nodes: S.optional(__S(82, __c10, 2)),
           comment: S.optional(S.String),
         }).pipe(
           T.Http({ method: "PATCH", uri: "/tailnet/{tailnet}/device-attributes", code: 200 }),
@@ -4111,7 +4370,7 @@ function __c5(j: number): any {
       });
   }
 }
-function __c6(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4122,17 +4381,17 @@ function __c6(j: number): any {
         }),
       ).annotate({ identifier: "CreateDeviceInvitesRequestBodyItem" });
     case 1:
-      return S.Array(__S(48, __c6, 0));
+      return S.Array(__S(88, __c11, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           deviceId: S.String.pipe(T.Label()),
-          body: S.optional(__S(49, __c6, 1).pipe(T.HttpBody())),
+          body: S.optional(__S(89, __c11, 1).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/device/{deviceId}/device-invites", code: 200 })),
       ).annotate({ identifier: "CreateDeviceInvitesRequest" });
   }
 }
-function __c7(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4156,22 +4415,22 @@ function __c7(j: number): any {
           lastEmailSentAt: S.optional(S.String),
           inviteUrl: S.optional(S.String.pipe(T.SensitiveValue({}))),
           accepted: S.optional(S.Boolean),
-          acceptedBy: S.optional(__S(56, __c7, 0)),
+          acceptedBy: S.optional(__S(96, __c12, 0)),
         }),
       ).annotate({ identifier: "DeviceInvite" });
   }
 }
-function __c8(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(57, __c7, 1));
+      return S.Array(__S(97, __c12, 1));
     case 1:
-      return S.suspend(() => __S(64, __c8, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(104, __c13, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateDeviceInvitesResponse",
       });
   }
 }
-function __c9(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4179,31 +4438,31 @@ function __c9(j: number): any {
           tailnet: S.String.pipe(T.Label()),
           keyType: S.optional(S.String),
           description: S.optional(S.String),
-          capabilities: S.optional(__S(99, __c12, 3)),
+          capabilities: S.optional(__S(139, __c17, 3)),
           expirySeconds: S.optional(S.Number),
-          scopes: S.optional(__S(80, __c10, 0)),
-          tags: S.optional(__S(80, __c10, 0)),
+          scopes: S.optional(__S(120, __c15, 0)),
+          tags: S.optional(__S(120, __c15, 0)),
           issuer: S.optional(S.String),
           subject: S.optional(S.String),
           audience: S.optional(S.String),
-          customClaimRules: S.optional(__S(88, __c11, 0)),
+          customClaimRules: S.optional(__S(128, __c16, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/tailnet/{tailnet}/keys", code: 200 })),
       ).annotate({ identifier: "CreateKeyRequest" });
   }
 }
-function __c10(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c11(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c12(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -4213,20 +4472,20 @@ function __c12(j: number): any {
           reusable: S.optional(S.Boolean),
           ephemeral: S.optional(S.Boolean),
           preauthorized: S.optional(S.Boolean),
-          tags: S.optional(__S(80, __c10, 0)),
-          nodeAttributes: S.optional(__S(96, __c12, 0)),
+          tags: S.optional(__S(120, __c15, 0)),
+          nodeAttributes: S.optional(__S(136, __c17, 0)),
         }),
       ).annotate({ identifier: "KeyCapabilitiesDevicesCreate" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          create: S.optional(__S(97, __c12, 1)),
+          create: S.optional(__S(137, __c17, 1)),
         }),
       ).annotate({ identifier: "KeyCapabilitiesDevices" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          devices: S.optional(__S(98, __c12, 2)),
+          devices: S.optional(__S(138, __c17, 2)),
         }),
       ).annotate({ identifier: "KeyCapabilities" });
     case 4:
@@ -4240,21 +4499,21 @@ function __c12(j: number): any {
           updated: S.optional(S.String),
           expires: S.optional(S.String),
           revoked: S.optional(S.String),
-          capabilities: S.optional(__S(99, __c12, 3)),
-          scopes: S.optional(__S(80, __c10, 0)),
-          tags: S.optional(__S(80, __c10, 0)),
+          capabilities: S.optional(__S(139, __c17, 3)),
+          scopes: S.optional(__S(120, __c15, 0)),
+          tags: S.optional(__S(120, __c15, 0)),
           description: S.optional(S.String),
           invalid: S.optional(S.Boolean),
           userId: S.optional(S.String),
           audience: S.optional(S.String),
           issuer: S.optional(S.String),
           subject: S.optional(S.String),
-          customClaimRules: S.optional(__S(88, __c11, 0)),
+          customClaimRules: S.optional(__S(128, __c16, 0)),
         }),
       ).annotate({ identifier: "Key" });
   }
 }
-function __c13(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4262,14 +4521,14 @@ function __c13(j: number): any {
           tailnet: S.String.pipe(T.Label()),
           name: S.String,
           description: S.optional(S.String),
-          redirectURIs: __S(80, __c10, 0),
-          scopes: __S(80, __c10, 0),
-          allowedNodeAttributes: S.optional(__S(80, __c10, 0)),
+          redirectURIs: __S(120, __c15, 0),
+          scopes: __S(120, __c15, 0),
+          allowedNodeAttributes: S.optional(__S(120, __c15, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/tailnet/{tailnet}/oauth-apps", code: 200 })),
       ).annotate({ identifier: "CreateOAuthAppRequest" });
   }
 }
-function __c14(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4277,9 +4536,9 @@ function __c14(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          redirectURIs: S.optional(__S(80, __c10, 0)),
-          scopes: S.optional(__S(80, __c10, 0)),
-          allowedNodeAttributes: S.optional(__S(80, __c10, 0)),
+          redirectURIs: S.optional(__S(120, __c15, 0)),
+          scopes: S.optional(__S(120, __c15, 0)),
+          allowedNodeAttributes: S.optional(__S(120, __c15, 0)),
           clientSecret: S.optional(S.String.pipe(T.SensitiveValue({}))),
           created: S.optional(S.String),
           updated: S.optional(S.String),
@@ -4287,7 +4546,42 @@ function __c14(j: number): any {
       ).annotate({ identifier: "OAuthApp" });
   }
 }
-function __c15(j: number): any {
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          grant_type: S.String,
+          client_id: S.String,
+          client_secret: S.String.pipe(T.SensitiveValue({})),
+          scope: S.optional(S.String),
+          tags: S.optional(S.String),
+          tailnet: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/oauth/token",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "CreateOAuthTokenRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          access_token: S.String.pipe(T.SensitiveValue({})),
+          token_type: S.optional(S.String),
+          expires_in: S.Number,
+          scope: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "OAuthTokenResponse" });
+  }
+}
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4304,7 +4598,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreatePostureIntegrationRequest" });
   }
 }
-function __c16(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4325,12 +4619,12 @@ function __c16(j: number): any {
           tenantId: S.optional(S.String),
           id: S.optional(S.String),
           configUpdated: S.optional(S.String),
-          status: S.optional(__S(128, __c16, 0)),
+          status: S.optional(__S(184, __c23, 0)),
         }),
       ).annotate({ identifier: "PostureIntegrationOutput" });
   }
 }
-function __c17(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4340,17 +4634,17 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "CreateUserInvitesRequestBodyItem" });
     case 1:
-      return S.Array(__S(136, __c17, 0));
+      return S.Array(__S(192, __c24, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
-          body: S.optional(__S(137, __c17, 1).pipe(T.HttpBody())),
+          body: S.optional(__S(193, __c24, 1).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/tailnet/{tailnet}/user-invites", code: 200 })),
       ).annotate({ identifier: "CreateUserInvitesRequest" });
   }
 }
-function __c18(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4366,17 +4660,17 @@ function __c18(j: number): any {
       ).annotate({ identifier: "UserInvite" });
   }
 }
-function __c19(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(144, __c18, 0));
+      return S.Array(__S(200, __c25, 0));
     case 1:
-      return S.suspend(() => __S(152, __c19, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(208, __c26, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "CreateUserInvitesResponse",
       });
   }
 }
-function __c20(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4384,18 +4678,18 @@ function __c20(j: number): any {
           tailnet: S.String.pipe(T.Label()),
           endpointUrl: S.String.pipe(T.SensitiveValue({})),
           providerType: S.optional(S.String),
-          subscriptions: __S(168, __c21, 0),
+          subscriptions: __S(224, __c28, 0),
         }).pipe(T.Http({ method: "POST", uri: "/tailnet/{tailnet}/webhooks", code: 200 })),
       ).annotate({ identifier: "CreateWebhookRequest" });
   }
 }
-function __c21(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c22(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4406,13 +4700,13 @@ function __c22(j: number): any {
           creatorLoginName: S.optional(S.String),
           created: S.optional(S.String),
           lastModified: S.optional(S.String),
-          subscriptions: S.optional(__S(168, __c21, 0)),
+          subscriptions: S.optional(__S(224, __c28, 0)),
           secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "Webhook" });
   }
 }
-function __c23(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4429,7 +4723,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteCustomDevicePostureAttributesRequest" });
   }
 }
-function __c24(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4439,7 +4733,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteDeviceRequest" });
   }
 }
-function __c25(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4449,7 +4743,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteDeviceInviteRequest" });
   }
 }
-function __c26(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4460,7 +4754,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteKeyRequest" });
   }
 }
-function __c27(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4473,7 +4767,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteOAuthAppRequest" });
   }
 }
-function __c28(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4483,7 +4777,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeletePostureIntegrationRequest" });
   }
 }
-function __c29(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4496,7 +4790,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteServiceRequest" });
   }
 }
-function __c30(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4506,7 +4800,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteUserRequest" });
   }
 }
-function __c31(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4516,7 +4810,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DeleteUserInviteRequest" });
   }
 }
-function __c32(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4526,7 +4820,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c33(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4543,7 +4837,25 @@ function __c33(j: number): any {
       ).annotate({ identifier: "DisableLogStreamingRequest" });
   }
 }
-function __c34(j: number): any {
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          client_id: S.String,
+          jwt: S.String.pipe(T.SensitiveValue({})),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/oauth/token-exchange",
+            code: 200,
+            contentType: "form-urlencoded",
+          }),
+        ),
+      ).annotate({ identifier: "ExchangeOAuthTokenRequest" });
+  }
+}
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4553,7 +4865,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "ExpireDeviceKeyRequest" });
   }
 }
-function __c35(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4571,7 +4883,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "AwsExternalId" });
   }
 }
-function __c36(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4590,14 +4902,14 @@ function __c36(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          account: S.optional(__S(289, __c36, 1)),
-          support: S.optional(__S(289, __c36, 1)),
-          security: S.optional(__S(289, __c36, 1)),
+          account: S.optional(__S(353, __c44, 1)),
+          support: S.optional(__S(353, __c44, 1)),
+          security: S.optional(__S(353, __c44, 1)),
         }),
       ).annotate({ identifier: "GetContactsResponse" });
   }
 }
-function __c37(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4608,7 +4920,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetDeviceRequest" });
   }
 }
-function __c38(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4618,7 +4930,7 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "DeviceClientConnectivityLatencyValue" });
     case 1:
-      return S.Record(S.String, __S(304, __c38, 0));
+      return S.Record(S.String, __S(368, __c46, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -4633,16 +4945,16 @@ function __c38(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          endpoints: S.optional(__S(80, __c10, 0)),
+          endpoints: S.optional(__S(120, __c15, 0)),
           mappingVariesByDestIP: S.optional(S.Boolean),
-          latency: S.optional(__S(305, __c38, 1)),
-          clientSupports: S.optional(__S(306, __c38, 2)),
+          latency: S.optional(__S(369, __c46, 1)),
+          clientSupports: S.optional(__S(370, __c46, 2)),
         }),
       ).annotate({ identifier: "DeviceClientConnectivity" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          serialNumbers: S.optional(__S(80, __c10, 0)),
+          serialNumbers: S.optional(__S(120, __c15, 0)),
           disabled: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "DevicePostureIdentity" });
@@ -4651,7 +4963,7 @@ function __c38(j: number): any {
         S.Struct({
           passing: S.optional(S.Boolean),
           impacting: S.optional(S.Boolean),
-          failingAssertions: S.optional(__S(80, __c10, 0)),
+          failingAssertions: S.optional(__S(120, __c15, 0)),
         }),
       ).annotate({ identifier: "DevicePostureStatus" });
     case 6:
@@ -4665,7 +4977,7 @@ function __c38(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          addresses: S.optional(__S(80, __c10, 0)),
+          addresses: S.optional(__S(120, __c15, 0)),
           id: S.optional(S.String),
           nodeId: S.optional(S.String),
           user: S.optional(S.String),
@@ -4685,22 +4997,23 @@ function __c38(j: number): any {
           machineKey: S.optional(S.String),
           nodeKey: S.optional(S.String),
           blocksIncomingConnections: S.optional(S.Boolean),
-          enabledRoutes: S.optional(__S(80, __c10, 0)),
-          advertisedRoutes: S.optional(__S(80, __c10, 0)),
-          clientConnectivity: S.optional(__S(307, __c38, 3)),
-          tags: S.optional(__S(80, __c10, 0)),
+          enabledRoutes: S.optional(__S(120, __c15, 0)),
+          advertisedRoutes: S.optional(__S(120, __c15, 0)),
+          clientConnectivity: S.optional(__S(371, __c46, 3)),
+          tags: S.optional(__S(120, __c15, 0)),
           tailnetLockError: S.optional(S.String),
           tailnetLockKey: S.optional(S.String),
           sshEnabled: S.optional(S.Boolean),
-          postureIdentity: S.optional(__S(308, __c38, 4)),
-          postureStatus: S.optional(__S(309, __c38, 5)),
+          postureIdentity: S.optional(__S(372, __c46, 4)),
+          postureStatus: S.optional(__S(373, __c46, 5)),
           isEphemeral: S.optional(S.Boolean),
-          distro: S.optional(__S(310, __c38, 6)),
+          distro: S.optional(__S(374, __c46, 6)),
+          oauthClientId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Device" });
   }
 }
-function __c39(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4710,7 +5023,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "GetDeviceInviteRequest" });
   }
 }
-function __c40(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4720,20 +5033,20 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetDevicePostureAttributesRequest" });
   }
 }
-function __c41(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(328, __c41, 0)),
-          expiries: S.optional(__S(88, __c11, 0)),
+          attributes: S.optional(__S(392, __c49, 0)),
+          expiries: S.optional(__S(128, __c16, 0)),
         }),
       ).annotate({ identifier: "DevicePostureAttributes" });
   }
 }
-function __c42(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4743,7 +5056,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetDnsConfigurationRequest" });
   }
 }
-function __c43(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4753,9 +5066,9 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "DnsConfigurationResolver" });
     case 1:
-      return S.Array(__S(344, __c43, 0));
+      return S.Array(__S(408, __c51, 0));
     case 2:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(345, __c43, 1)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(409, __c51, 1)));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4766,15 +5079,15 @@ function __c43(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          nameservers: S.optional(__S(345, __c43, 1)),
-          splitDNS: S.optional(__S(346, __c43, 2)),
-          searchPaths: S.optional(__S(80, __c10, 0)),
-          preferences: S.optional(__S(347, __c43, 3)),
+          nameservers: S.optional(__S(409, __c51, 1)),
+          splitDNS: S.optional(__S(410, __c51, 2)),
+          searchPaths: S.optional(__S(120, __c15, 0)),
+          preferences: S.optional(__S(411, __c51, 3)),
         }),
       ).annotate({ identifier: "DnsConfiguration" });
   }
 }
-function __c44(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4784,7 +5097,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetDnsPreferencesRequest" });
   }
 }
-function __c45(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4794,7 +5107,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "DnsPreferences" });
   }
 }
-function __c46(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4805,7 +5118,7 @@ function __c46(j: number): any {
       ).annotate({ identifier: "GetKeyRequest" });
   }
 }
-function __c47(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4834,13 +5147,13 @@ function __c47(j: number): any {
           s3ExternalId: S.optional(S.String),
           gcsBucket: S.optional(S.String),
           gcsKeyPrefix: S.optional(S.String),
-          gcsScopes: S.optional(__S(80, __c10, 0)),
+          gcsScopes: S.optional(__S(120, __c15, 0)),
           gcsCredentials: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "LogstreamEndpointConfigurationOutput" });
   }
 }
-function __c48(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4874,7 +5187,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "LogstreamEndpointPublishingStatus" });
   }
 }
-function __c49(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4885,7 +5198,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetOAuthAppRequest" });
   }
 }
-function __c50(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4897,7 +5210,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetPolicyFileRequest" });
   }
 }
-function __c51(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4908,7 +5221,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetPolicyFileResponse" });
   }
 }
-function __c52(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4918,7 +5231,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetPostureIntegrationRequest" });
   }
 }
-function __c53(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4929,16 +5242,16 @@ function __c53(j: number): any {
         ),
       ).annotate({ identifier: "GetPostureIntegrationsRequest" });
     case 1:
-      return S.Array(__S(129, __c16, 1));
+      return S.Array(__S(185, __c23, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          integrations: S.optional(__S(425, __c53, 1)),
+          integrations: S.optional(__S(489, __c61, 1)),
         }),
       ).annotate({ identifier: "GetPostureIntegrationsResponse" });
   }
 }
-function __c54(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4951,7 +5264,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetServiceRequest" });
   }
 }
-function __c55(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4959,15 +5272,15 @@ function __c55(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
-          addrs: S.optional(__S(80, __c10, 0)),
+          addrs: S.optional(__S(120, __c15, 0)),
           comment: S.optional(S.String),
-          ports: S.optional(__S(80, __c10, 0)),
-          tags: S.optional(__S(80, __c10, 0)),
+          ports: S.optional(__S(120, __c15, 0)),
+          tags: S.optional(__S(120, __c15, 0)),
         }),
       ).annotate({ identifier: "VIPServiceInfo" });
   }
 }
-function __c56(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4985,7 +5298,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetServiceDeviceApprovalRequest" });
   }
 }
-function __c57(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4996,7 +5309,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "VIPServiceApproval" });
   }
 }
-function __c58(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5006,17 +5319,17 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetSplitDnsRequest" });
   }
 }
-function __c59(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(80, __c10, 0)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(120, __c15, 0)));
     case 1:
-      return S.suspend(() => __S(472, __c59, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(536, __c67, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSplitDnsResponse",
       });
   }
 }
-function __c60(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5026,7 +5339,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetTailnetSettingsRequest" });
   }
 }
-function __c61(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5048,7 +5361,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "TailnetSettings" });
   }
 }
-function __c62(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5058,7 +5371,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "GetUserRequest" });
   }
 }
-function __c63(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5079,7 +5392,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "User" });
   }
 }
-function __c64(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5089,7 +5402,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetUserInviteRequest" });
   }
 }
-function __c65(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5099,7 +5412,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c66(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5107,9 +5420,9 @@ function __c66(j: number): any {
           tailnet: S.String.pipe(T.Label()),
           start: S.String.pipe(T.Query()),
           end: S.String.pipe(T.Query()),
-          actor: S.optional(__S(80, __c10, 0).pipe(T.Query())),
-          target: S.optional(__S(80, __c10, 0).pipe(T.Query())),
-          event: S.optional(__S(168, __c21, 0).pipe(T.Query())),
+          actor: S.optional(__S(120, __c15, 0).pipe(T.Query())),
+          target: S.optional(__S(120, __c15, 0).pipe(T.Query())),
+          event: S.optional(__S(224, __c28, 0).pipe(T.Query())),
         }).pipe(
           T.Http({ method: "GET", uri: "/tailnet/{tailnet}/logging/configuration", code: 200 }),
         ),
@@ -5121,7 +5434,7 @@ function __c66(j: number): any {
           type: S.optional(S.String),
           loginName: S.optional(S.String),
           displayName: S.optional(S.String),
-          tags: S.optional(__S(80, __c10, 0)),
+          tags: S.optional(__S(120, __c15, 0)),
         }),
       ).annotate({ identifier: "ConfigurationAuditLogActor" });
     case 2:
@@ -5142,8 +5455,8 @@ function __c66(j: number): any {
           deferredAt: S.optional(S.String),
           eventGroupID: S.String,
           origin: S.String,
-          actor: __S(529, __c66, 1),
-          target: __S(530, __c66, 2),
+          actor: __S(593, __c74, 1),
+          target: __S(594, __c74, 2),
           action: S.String,
           old: S.optional(S.Unknown),
           new: S.optional(S.Unknown),
@@ -5152,18 +5465,18 @@ function __c66(j: number): any {
         }),
       ).annotate({ identifier: "ConfigurationAuditLog" });
     case 4:
-      return S.Array(__S(531, __c66, 3));
+      return S.Array(__S(595, __c74, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           version: S.optional(S.String),
-          tailnet: S.optional(S.String),
-          logs: S.optional(__S(532, __c66, 4)),
+          logs: S.optional(__S(596, __c74, 4)),
+          tailnetId: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListConfigurationAuditLogsResponse" });
   }
 }
-function __c67(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5173,7 +5486,7 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ListDeviceInvitesRequest" });
   }
 }
-function __c68(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5183,18 +5496,18 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ListDeviceRoutesRequest" });
   }
 }
-function __c69(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          advertisedRoutes: S.optional(__S(80, __c10, 0)),
-          enabledRoutes: S.optional(__S(80, __c10, 0)),
+          advertisedRoutes: S.optional(__S(120, __c15, 0)),
+          enabledRoutes: S.optional(__S(120, __c15, 0)),
         }),
       ).annotate({ identifier: "DeviceRoutes" });
   }
 }
-function __c70(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5205,12 +5518,12 @@ function __c70(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dns: S.optional(__S(80, __c10, 0)),
+          dns: S.optional(__S(120, __c15, 0)),
         }),
       ).annotate({ identifier: "ListDnsNameserversResponse" });
   }
 }
-function __c71(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5220,17 +5533,17 @@ function __c71(j: number): any {
       ).annotate({ identifier: "ListDnsSearchPathsRequest" });
   }
 }
-function __c72(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          searchPaths: __S(80, __c10, 0),
+          searchPaths: __S(120, __c15, 0),
         }),
       ).annotate({ identifier: "DnsSearchPaths" });
   }
 }
-function __c73(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5253,7 +5566,7 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "ConnectionCounts" });
     case 2:
-      return S.Array(__S(585, __c73, 1));
+      return S.Array(__S(649, __c81, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5261,23 +5574,23 @@ function __c73(j: number): any {
           nodeId: S.optional(S.String),
           start: S.optional(S.String),
           end: S.optional(S.String),
-          virtualTraffic: S.optional(__S(586, __c73, 2)),
-          subnetTraffic: S.optional(__S(586, __c73, 2)),
-          exitTraffic: S.optional(__S(586, __c73, 2)),
-          physicalTraffic: S.optional(__S(586, __c73, 2)),
+          virtualTraffic: S.optional(__S(650, __c81, 2)),
+          subnetTraffic: S.optional(__S(650, __c81, 2)),
+          exitTraffic: S.optional(__S(650, __c81, 2)),
+          physicalTraffic: S.optional(__S(650, __c81, 2)),
         }),
       ).annotate({ identifier: "NetworkFlowLog" });
     case 4:
-      return S.Array(__S(587, __c73, 3));
+      return S.Array(__S(651, __c81, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          logs: S.optional(__S(588, __c73, 4)),
+          logs: S.optional(__S(652, __c81, 4)),
         }),
       ).annotate({ identifier: "ListNetworkFlowLogsResponse" });
   }
 }
-function __c74(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5286,16 +5599,16 @@ function __c74(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/tailnet/{tailnet}/oauth-apps", code: 200 })),
       ).annotate({ identifier: "ListOAuthAppsRequest" });
     case 1:
-      return S.Array(__S(112, __c14, 0));
+      return S.Array(__S(152, __c19, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          oauthApps: S.optional(__S(593, __c74, 1)),
+          oauthApps: S.optional(__S(657, __c82, 1)),
         }),
       ).annotate({ identifier: "ListOAuthAppsResponse" });
   }
 }
-function __c75(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5319,16 +5632,16 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "ServiceHostInfo" });
     case 2:
-      return S.Array(__S(601, __c75, 1));
+      return S.Array(__S(665, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hosts: S.optional(__S(602, __c75, 2)),
+          hosts: S.optional(__S(666, __c83, 2)),
         }),
       ).annotate({ identifier: "ListServiceHostsResponse" });
   }
 }
-function __c76(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5337,36 +5650,35 @@ function __c76(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/tailnet/{tailnet}/services", code: 200 })),
       ).annotate({ identifier: "ListServicesRequest" });
     case 1:
-      return S.Array(__S(440, __c55, 0));
+      return S.Array(__S(504, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          vipServices: S.optional(__S(609, __c76, 1)),
+          vipServices: S.optional(__S(673, __c84, 1)),
         }),
       ).annotate({ identifier: "ListServicesResponse" });
   }
 }
-function __c77(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
           fields: S.optional(S.String.pipe(T.Query())),
-          _field___value__filters: S.optional(S.String.pipe(T.Query("<field>=<value> filters"))),
         }).pipe(T.Http({ method: "GET", uri: "/tailnet/{tailnet}/devices", code: 200 })),
       ).annotate({ identifier: "ListTailnetDevicesRequest" });
     case 1:
-      return S.Array(__S(311, __c38, 7));
+      return S.Array(__S(375, __c46, 7));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          devices: S.optional(__S(617, __c77, 1)),
+          devices: S.optional(__S(681, __c85, 1)),
         }),
       ).annotate({ identifier: "ListTailnetDevicesResponse" });
   }
 }
-function __c78(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5376,16 +5688,16 @@ function __c78(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/tailnet/{tailnet}/keys", code: 200 })),
       ).annotate({ identifier: "ListTailnetKeysRequest" });
     case 1:
-      return S.Array(__S(100, __c12, 4));
+      return S.Array(__S(140, __c17, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          keys: S.optional(__S(625, __c78, 1)),
+          keys: S.optional(__S(689, __c86, 1)),
         }),
       ).annotate({ identifier: "ListTailnetKeysResponse" });
   }
 }
-function __c79(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5395,7 +5707,7 @@ function __c79(j: number): any {
       ).annotate({ identifier: "ListUserInvitesRequest" });
   }
 }
-function __c80(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5406,16 +5718,16 @@ function __c80(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/tailnet/{tailnet}/users", code: 200 })),
       ).annotate({ identifier: "ListUsersRequest" });
     case 1:
-      return S.Array(__S(504, __c63, 0));
+      return S.Array(__S(568, __c71, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: S.optional(__S(641, __c80, 1)),
+          users: S.optional(__S(705, __c88, 1)),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
 }
-function __c81(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5424,16 +5736,16 @@ function __c81(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/tailnet/{tailnet}/webhooks", code: 200 })),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
-      return S.Array(__S(176, __c22, 0));
+      return S.Array(__S(232, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          webhooks: S.optional(S.NullOr(__S(649, __c81, 1))),
+          webhooks: S.optional(S.NullOr(__S(713, __c89, 1))),
         }),
       ).annotate({ identifier: "ListWebhooksResponse" });
   }
 }
-function __c82(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5441,29 +5753,41 @@ function __c82(j: number): any {
           tailnet: S.String.pipe(T.Label()),
           type: S.String.pipe(T.Query()),
           previewFor: S.String.pipe(T.Query()),
-        }).pipe(T.Http({ method: "POST", uri: "/tailnet/{tailnet}/acl/preview", code: 200 })),
+          body: S.String.pipe(T.HttpBody()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/tailnet/{tailnet}/acl/preview",
+            code: 200,
+            bodyMediaType: "application/hujson",
+          }),
+        ),
       ).annotate({ identifier: "PreviewRuleMatchesRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          users: __S(80, __c10, 0),
-          ports: __S(80, __c10, 0),
+          users: __S(120, __c15, 0),
+          ports: __S(120, __c15, 0),
           lineNumber: S.Number,
+          postures: S.optional(S.NullOr(__S(120, __c15, 0))),
         }),
       ).annotate({ identifier: "PreviewRuleMatchesResponseMatchesItem" });
     case 2:
-      return S.Array(__S(657, __c82, 1));
+      return S.Array(__S(721, __c90, 1));
     case 3:
+      return S.Record(S.String, __S(120, __c15, 0));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          matches: __S(658, __c82, 2),
+          matches: __S(722, __c90, 2),
           type: S.String,
           previewFor: S.String,
+          postures: S.optional(__S(723, __c90, 3)),
         }),
       ).annotate({ identifier: "PreviewRuleMatchesResponse" });
   }
 }
-function __c83(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5480,7 +5804,7 @@ function __c83(j: number): any {
       ).annotate({ identifier: "ResendContactVerificationEmailRequest" });
   }
 }
-function __c84(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5492,7 +5816,7 @@ function __c84(j: number): any {
       ).annotate({ identifier: "ResendDeviceInviteRequest" });
   }
 }
-function __c85(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5502,7 +5826,7 @@ function __c85(j: number): any {
       ).annotate({ identifier: "ResendUserInviteRequest" });
   }
 }
-function __c86(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5512,7 +5836,7 @@ function __c86(j: number): any {
       ).annotate({ identifier: "RestoreUserRequest" });
   }
 }
-function __c87(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5522,7 +5846,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "RotateWebhookSecretRequest" });
   }
 }
-function __c88(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5542,7 +5866,7 @@ function __c88(j: number): any {
       ).annotate({ identifier: "SetCustomDevicePostureAttributesRequest" });
   }
 }
-function __c89(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5553,7 +5877,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "SetDeviceIpRequest" });
   }
 }
-function __c90(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5564,71 +5888,61 @@ function __c90(j: number): any {
       ).annotate({ identifier: "SetDeviceNameRequest" });
   }
 }
-function __c91(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           deviceId: S.String.pipe(T.Label()),
-          routes: S.optional(__S(80, __c10, 0)),
+          routes: S.optional(__S(120, __c15, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/device/{deviceId}/routes", code: 200 })),
       ).annotate({ identifier: "SetDeviceRoutesRequest" });
   }
 }
-function __c92(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           deviceId: S.String.pipe(T.Label()),
-          tags: S.optional(__S(80, __c10, 0)),
+          tags: S.optional(__S(120, __c15, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/device/{deviceId}/tags", code: 200 })),
       ).annotate({ identifier: "SetDeviceTagsRequest" });
   }
 }
-function __c93(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
-          nameservers: S.optional(__S(345, __c43, 1)),
-          splitDNS: S.optional(__S(346, __c43, 2)),
-          searchPaths: S.optional(__S(80, __c10, 0)),
-          preferences: S.optional(__S(347, __c43, 3)),
+          nameservers: S.optional(__S(409, __c51, 1)),
+          splitDNS: S.optional(__S(410, __c51, 2)),
+          searchPaths: S.optional(__S(120, __c15, 0)),
+          preferences: S.optional(__S(411, __c51, 3)),
         }).pipe(T.Http({ method: "POST", uri: "/tailnet/{tailnet}/dns/configuration", code: 200 })),
       ).annotate({ identifier: "SetDnsConfigurationRequest" });
   }
 }
-function __c94(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
-          dns: S.optional(__S(80, __c10, 0)),
+          dns: S.optional(__S(120, __c15, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/tailnet/{tailnet}/dns/nameservers", code: 200 })),
       ).annotate({ identifier: "SetDnsNameserversRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          dns: S.optional(__S(80, __c10, 0)),
+          dns: S.optional(__S(120, __c15, 0)),
           magicDNS: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "SetDnsNameserversResponse" });
   }
 }
-function __c95(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Error422Body" });
-  }
-}
-function __c96(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5639,18 +5953,18 @@ function __c96(j: number): any {
       ).annotate({ identifier: "SetDnsPreferencesRequest" });
   }
 }
-function __c97(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
-          searchPaths: __S(80, __c10, 0),
+          searchPaths: __S(120, __c15, 0),
         }).pipe(T.Http({ method: "POST", uri: "/tailnet/{tailnet}/dns/searchpaths", code: 200 })),
       ).annotate({ identifier: "SetDnsSearchPathsRequest" });
   }
 }
-function __c98(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5659,17 +5973,17 @@ function __c98(j: number): any {
           keyId: S.String.pipe(T.Label()),
           keyType: S.optional(S.String),
           description: S.optional(S.String),
-          scopes: S.optional(__S(80, __c10, 0)),
-          tags: S.optional(__S(80, __c10, 0)),
+          scopes: S.optional(__S(120, __c15, 0)),
+          tags: S.optional(__S(120, __c15, 0)),
           issuer: S.optional(S.String),
           subject: S.optional(S.String),
           audience: S.optional(S.String),
-          customClaimRules: S.optional(__S(88, __c11, 0)),
+          customClaimRules: S.optional(__S(128, __c16, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/tailnet/{tailnet}/keys/{keyId}", code: 200 })),
       ).annotate({ identifier: "SetKeyRequest" });
   }
 }
-function __c99(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5691,7 +6005,7 @@ function __c99(j: number): any {
           s3RoleArn: S.optional(S.String),
           gcsBucket: S.optional(S.String),
           gcsKeyPrefix: S.optional(S.String),
-          gcsScopes: S.optional(__S(80, __c10, 0)),
+          gcsScopes: S.optional(__S(120, __c15, 0)),
           gcsCredentials: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }).pipe(
           T.Http({ method: "PUT", uri: "/tailnet/{tailnet}/logging/{logType}/stream", code: 200 }),
@@ -5699,7 +6013,7 @@ function __c99(j: number): any {
       ).annotate({ identifier: "SetLogStreamingConfigurationRequest" });
   }
 }
-function __c100(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5719,18 +6033,18 @@ function __c100(j: number): any {
       ).annotate({ identifier: "SetPolicyFileRequest" });
   }
 }
-function __c101(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
-          body: S.optional(__S(472, __c59, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(536, __c67, 0).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "PUT", uri: "/tailnet/{tailnet}/dns/split-dns", code: 200 })),
       ).annotate({ identifier: "SetSplitDnsRequest" });
   }
 }
-function __c102(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5740,7 +6054,7 @@ function __c102(j: number): any {
       ).annotate({ identifier: "SuspendUserRequest" });
   }
 }
-function __c103(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5750,7 +6064,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "TestWebhookRequest" });
   }
 }
-function __c104(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5764,7 +6078,7 @@ function __c104(j: number): any {
       ).annotate({ identifier: "UpdateContactRequest" });
   }
 }
-function __c105(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5775,7 +6089,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "UpdateDeviceKeyRequest" });
   }
 }
-function __c106(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5784,14 +6098,14 @@ function __c106(j: number): any {
           appId: S.String.pipe(T.Label()),
           name: S.String,
           description: S.optional(S.String),
-          redirectURIs: __S(80, __c10, 0),
-          scopes: __S(80, __c10, 0),
-          allowedNodeAttributes: S.optional(__S(80, __c10, 0)),
+          redirectURIs: __S(120, __c15, 0),
+          scopes: __S(120, __c15, 0),
+          allowedNodeAttributes: S.optional(__S(120, __c15, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/tailnet/{tailnet}/oauth-apps/{appId}", code: 200 })),
       ).annotate({ identifier: "UpdateOAuthAppRequest" });
   }
 }
-function __c107(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5806,26 +6120,26 @@ function __c107(j: number): any {
       ).annotate({ identifier: "UpdatePostureIntegrationRequest" });
   }
 }
-function __c108(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
           serviceName: S.String.pipe(T.Label()),
-          addrs: S.optional(__S(80, __c10, 0)),
+          addrs: S.optional(__S(120, __c15, 0)),
           name: S.optional(S.String),
           displayName: S.optional(S.String),
           comment: S.optional(S.String),
-          ports: S.optional(__S(80, __c10, 0)),
-          tags: S.optional(__S(80, __c10, 0)),
+          ports: S.optional(__S(120, __c15, 0)),
+          tags: S.optional(__S(120, __c15, 0)),
         }).pipe(
           T.Http({ method: "PUT", uri: "/tailnet/{tailnet}/services/{serviceName}", code: 200 }),
         ),
       ).annotate({ identifier: "UpdateServiceRequest" });
   }
 }
-function __c109(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5844,18 +6158,18 @@ function __c109(j: number): any {
       ).annotate({ identifier: "UpdateServiceDeviceApprovalRequest" });
   }
 }
-function __c110(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           tailnet: S.String.pipe(T.Label()),
-          body: S.optional(__S(472, __c59, 0).pipe(T.HttpBody())),
+          body: S.optional(__S(536, __c67, 0).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "PATCH", uri: "/tailnet/{tailnet}/dns/split-dns", code: 200 })),
       ).annotate({ identifier: "UpdateSplitDnsRequest" });
   }
 }
-function __c111(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5875,73 +6189,10 @@ function __c111(j: number): any {
           httpsEnabled: S.optional(S.NullOr(S.Boolean)),
         }).pipe(T.Http({ method: "PATCH", uri: "/tailnet/{tailnet}/settings", code: 200 })),
       ).annotate({ identifier: "UpdateTailnetSettingsRequest" });
-  }
-}
-function __c112(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          userId: S.String.pipe(T.Label()),
-          role: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/users/{userId}/role", code: 200 })),
-      ).annotate({ identifier: "UpdateUserRoleRequest" });
-  }
-}
-function __c113(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          endpointId: S.String.pipe(T.Label()),
-          subscriptions: S.optional(__S(168, __c21, 0)),
-        }).pipe(T.Http({ method: "PATCH", uri: "/webhooks/{endpointId}", code: 200 })),
-      ).annotate({ identifier: "UpdateWebhookRequest" });
-  }
-}
-function __c114(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          tailnet: S.String.pipe(T.Label()),
-          body: S.String.pipe(T.HttpBody()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/tailnet/{tailnet}/acl/validate",
-            code: 200,
-            bodyMediaType: "application/hujson",
-          }),
-        ),
-      ).annotate({ identifier: "ValidateAndTestPolicyFileRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          message: S.optional(S.String),
-          data: S.optional(__S(912, __c114, 0)),
-        }),
-      ).annotate({ identifier: "ValidateAndTestPolicyFileResponse" });
-  }
-}
-function __c115(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          tailnet: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-          roleArn: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/tailnet/{tailnet}/aws-external-id/{id}/validate-aws-trust-policy",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ValidateAwsExternalIdRequest" });
+      return S.suspend(() => S.NullOr(__S(552, __c69, 0)).pipe(T.RawResponseRoot())).annotate({
+        identifier: "UpdateTailnetSettingsResponse",
+      });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

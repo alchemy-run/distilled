@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -98,7 +110,7 @@ export class UnprocessableEntity
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(7648, __c239, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(7680, __c240, 0)),
           S.String,
         ]),
       ),
@@ -107,7 +119,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error | Error422Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ArchiveContactRequest {
@@ -1620,14 +1635,14 @@ export interface Tags {
 }
 /** The type of object - `article_statistics`. */
 export type ArticleStatisticsType = "article_statistics";
-/** The statistics of an article. */
+/** The statistics of an article. Returned on the single-article endpoints (retrieve, create, update, and the draft endpoints); the list and search endpoints leave it out. */
 export interface ArticleStatistics {
   /** The type of object - `article_statistics`. */
   type?: ArticleStatisticsType | undefined;
-  /** The number of total views the article has received. */
+  /** The number of views the article has received, as a single total rather than per period. */
   views?: number | undefined;
   /** The number of conversations started from the article. */
-  conversions?: number | undefined;
+  conversations?: number | undefined;
   /** The number of total reactions the article has received. */
   reactions?: number | undefined;
   /** The percentage of happy reactions the article has received against other types of reaction. */
@@ -2153,6 +2168,8 @@ export interface CreateConversationRequest {
   attachment_urls?: CreateConversationRequestAttachmentUrlsList | undefined;
   /** The time the conversation was created as a UTC Unix timestamp. If not provided, the current time will be used. This field is only recommneded for migrating past conversations from another source into Intercom. */
   created_at?: number | undefined;
+  /** The type of message to create. Set to `email` to create the conversation on the email channel; `subject` is then required. When omitted, the conversation is created as an in-app message. */
+  message_type?: string | undefined;
   /** The unique identifier of the brand to associate with this conversation. */
   brand_id?: string | undefined;
 }
@@ -2772,7 +2789,7 @@ export interface ConversationStreamTokenStream {
   /** The channel to subscribe to. */
   channel?: string | undefined;
   /** The token to connect with. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 /** The request that issues a new token for the contact. */
 export interface ConversationStreamTokenLinksSelf {
@@ -2840,6 +2857,12 @@ export interface CustomObjectInstance {
 }
 /** The model that the data attribute belongs to. */
 export type CreateDataAttributeRequestModel = "contact" | "company";
+export type CreateDataAttributeRequestDataType = "options";
+export interface CreateDataAttributeRequestOptionsItem {
+  value?: string | undefined;
+}
+/** Array of objects representing the options of the list, with `value` as the key and the option as the value. At least two options are required. */
+export type CreateDataAttributeRequestOptionsList = Array<CreateDataAttributeRequestOptionsItem>;
 export interface CreateDataAttributeRequest {
   /** The name of the data attribute. */
   name: string;
@@ -2849,6 +2872,9 @@ export interface CreateDataAttributeRequest {
   description?: string | undefined;
   /** Can this attribute be updated by the Messenger */
   messenger_writable?: boolean | undefined;
+  data_type: CreateDataAttributeRequestDataType | (string & {});
+  /** Array of objects representing the options of the list, with `value` as the key and the option as the value. At least two options are required. */
+  options?: CreateDataAttributeRequestOptionsList | undefined;
 }
 /** Value is `data_attribute`. */
 export type DataAttributeType = "data_attribute";
@@ -4162,9 +4188,9 @@ export interface Jobs {
   status?: JobsStatus | undefined;
   /** The type of resource created during job execution. */
   resource_type?: string | undefined;
-  /** The id of the resource created during job execution (e.g. ticket id) */
+  /** The id of the resource created during job execution (e.g. ticket id). */
   resource_id?: string | null | undefined;
-  /** The url of the resource created during job exeuction. Use this url to fetch the resource. */
+  /** The url of the resource created during job execution. Use this url to fetch the resource. */
   resource_url?: string | null | undefined;
 }
 /** A hash of attributes associated with the user. Attributes can be used by Fin to target content and responses. Limit to 10 attributes. */
@@ -5721,7 +5747,7 @@ export type TeamAdminIdsList = Array<number>;
 export type AdminPriorityLevelPrimaryAdminIdsList = Array<number>;
 /** The secondary admin ids for the team */
 export type AdminPriorityLevelSecondaryAdminIdsList = Array<number>;
-/** Admin priority levels for the team */
+/** Admin priority levels for the team. This field is only present when the team's distribution type is load balanced. */
 export interface AdminPriorityLevel {
   /** The primary admin ids for the team */
   primary_admin_ids?: AdminPriorityLevelPrimaryAdminIdsList | null | undefined;
@@ -5741,7 +5767,7 @@ export interface Team {
   admin_priority_level?: AdminPriorityLevel | null | undefined;
   /** The assignment limit for the team. This field is only present when the team's distribution type is load balanced. */
   assignment_limit?: number | null | undefined;
-  /** Describes how assignments are distributed among the team members */
+  /** Describes how assignments are distributed among the team members: `round_robin`, `load_balanced` or `manual`, or `null` when the team has no distribution method saved. */
   distribution_method?: string | null | undefined;
 }
 export interface GetTeamMetricsRequest {
@@ -8109,10 +8135,42 @@ export interface ReplyConversationRequest2 {
   conversation_id: string;
   body?: ReplyConversationRequest | undefined;
 }
+/** The type of reply. Tracker tickets and back-office tickets that are not shared with the customer do not support `comment`; use `note` instead. */
+export type ReplyTicketRequestMessageType = "comment" | "note" | "quick_reply";
+export type ReplyTicketRequestType = "admin";
+export interface ReplyTicketRequestReplyOptionsItem {
+  /** The text to display in this quick reply option. */
+  text: string;
+  /** A unique identifier for this quick reply option. This value will be available within the metadata of the comment ticket part that is created when a user clicks on this reply option. */
+  uuid: string;
+}
+/** The quick reply options to display. Must be present for quick_reply message types. */
+export type ReplyTicketRequestReplyOptionsList = Array<ReplyTicketRequestReplyOptionsItem>;
+/** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
+export type ReplyTicketRequestAttachmentUrlsList = Array<string>;
+/** A list of files that will be added as attachments. You can include up to 10 files. If both attachment_files and attachment_urls are provided, attachment_files takes precedence. */
+export type ReplyTicketRequestAttachmentFilesList = Array<ConversationAttachmentFiles>;
 export interface ReplyTicketRequest {
   ticket_id: string;
   /** Option to disable notifications when replying to a Ticket. */
   skip_notifications?: boolean | undefined;
+  /** The type of reply. Tracker tickets and back-office tickets that are not shared with the customer do not support `comment`; use `note` instead. */
+  message_type?: ReplyTicketRequestMessageType | (string & {}) | undefined;
+  type?: ReplyTicketRequestType | (string & {}) | undefined;
+  /** The text body of the reply. Notes accept some HTML formatting. Must be present for comment and note message types. */
+  body?: string | undefined;
+  /** The id of the admin who is authoring the comment. */
+  admin_id?: string | undefined;
+  /** The time the reply was created. If not provided, the current time will be used. */
+  created_at?: number | undefined;
+  /** The quick reply options to display. Must be present for quick_reply message types. */
+  reply_options?: ReplyTicketRequestReplyOptionsList | undefined;
+  /** A list of image URLs that will be added as attachments. You can include up to 10 URLs. */
+  attachment_urls?: ReplyTicketRequestAttachmentUrlsList | undefined;
+  /** A list of files that will be added as attachments. You can include up to 10 files. If both attachment_files and attachment_urls are provided, attachment_files takes precedence. */
+  attachment_files?: ReplyTicketRequestAttachmentFilesList | undefined;
+  /** If set to true, the note will be cross-posted to all linked conversations. Only applicable to note message types on back-office tickets. */
+  cross_post?: boolean | undefined;
 }
 /** Always ticket_part */
 export type TicketReplyType = "ticket_part";
@@ -9220,6 +9278,9 @@ export interface UpdateConversationAttributeOptionRequest {
   label: string;
 }
 export type UpdateConversationAttributeOptionResponse = ConversationAttribute;
+export type UpdateDataAttributeRequestOptionsItem = CreateDataAttributeRequestOptionsItem;
+/** Array of objects representing the options of the list, with `value` as the key and the option as the value. At least two options are required. */
+export type UpdateDataAttributeRequestOptionsList = Array<CreateDataAttributeRequestOptionsItem>;
 export interface UpdateDataAttributeRequest {
   /** The data attribute id */
   data_attribute_id: number;
@@ -9229,6 +9290,8 @@ export interface UpdateDataAttributeRequest {
   description?: string | undefined;
   /** Can this attribute be updated by the Messenger */
   messenger_writable?: boolean | undefined;
+  /** Array of objects representing the options of the list, with `value` as the key and the option as the value. At least two options are required. */
+  options?: UpdateDataAttributeRequestOptionsList | undefined;
 }
 /** The desired state of the connector. */
 export type UpdateDataConnectorRequestState = "draft" | "live";
@@ -9562,8 +9625,8 @@ export const archiveContact: API.OperationMethod<
   ArchiveContactError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8288, __c259, 0) as any as S.Schema<ArchiveContactRequest>,
-  output: __S(8320, __c260, 0) as any as S.Schema<ArchiveContactResponse>,
+  input: __S(8320, __c260, 0) as any as S.Schema<ArchiveContactRequest>,
+  output: __S(8352, __c261, 0) as any as S.Schema<ArchiveContactResponse>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -9580,8 +9643,8 @@ export const askFin: API.OperationMethod<
   AskFinError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8800, __c275, 0) as any as S.Schema<AskFinRequest>,
-  output: __S(8866, __c277, 2) as any as S.Schema<AskFinResponse>,
+  input: __S(8832, __c276, 0) as any as S.Schema<AskFinRequest>,
+  output: __S(8898, __c278, 2) as any as S.Schema<AskFinResponse>,
   errors: [BadRequest],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -9598,8 +9661,8 @@ export const attachContactToACompany: API.OperationMethod<
   AttachContactToACompanyError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9344, __c292, 0) as any as S.Schema<AttachContactToACompanyRequest>,
-  output: __S(9605, __c300, 5) as any as S.Schema<Company>,
+  input: __S(9376, __c293, 0) as any as S.Schema<AttachContactToACompanyRequest>,
+  output: __S(9637, __c301, 5) as any as S.Schema<Company>,
   errors: [BadRequest, NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -9616,8 +9679,8 @@ export const attachContactToConversation: API.OperationMethod<
   AttachContactToConversationError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9984, __c312, 0) as any as S.Schema<AttachContactToConversationRequest>,
-  output: __S(10018, __c313, 2) as any as S.Schema<ConversationParticipantsResponse>,
+  input: __S(10016, __c313, 0) as any as S.Schema<AttachContactToConversationRequest>,
+  output: __S(10050, __c314, 2) as any as S.Schema<ConversationParticipantsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -9634,8 +9697,8 @@ export const attachSubscriptionTypeToContact: API.OperationMethod<
   AttachSubscriptionTypeToContactError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10368, __c324, 0) as any as S.Schema<AttachSubscriptionTypeToContactRequest>,
-  output: __S(10434, __c326, 2) as any as S.Schema<SubscriptionType>,
+  input: __S(10400, __c325, 0) as any as S.Schema<AttachSubscriptionTypeToContactRequest>,
+  output: __S(10466, __c327, 2) as any as S.Schema<SubscriptionType>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10059,7 +10122,7 @@ export const createContentSnippet: API.OperationMethod<
 }));
 
 export type CreateConversationError = Forbidden | NotFound | IntercomOpError;
-/** Creates a conversation You can create a conversation that has been initiated by a contact (ie. user or lead). The conversation can be an in-app message only. {% admonition type="info" name="Sending for visitors" %} You can also send a message from a visitor by specifying their `user_id` or `id` value in the `from` field, along with a `type` field value of `contact`. This visitor will be automatically converted to a contact with a lead role once the conversation is created. {% /admonition %} This will return the Message model that has been created. */
+/** Creates a conversation You can create a conversation that has been initiated by a contact (ie. user or lead). By default, the conversation is created as an in-app message. Set `message_type` to `email` to create it on the email channel instead; `subject` is then required. {% admonition type="info" name="Sending for visitors" %} You can also send a message from a visitor by specifying their `user_id` or `id` value in the `from` field, along with a `type` field value of `contact`. This visitor will be automatically converted to a contact with a lead role once the conversation is created. {% /admonition %} This will return the Message model that has been created. */
 export const createConversation: API.OperationMethod<
   CreateConversationRequest,
   CreateConversationResponse,
@@ -10181,8 +10244,8 @@ export const createDataConnector: API.OperationMethod<
   CreateDataConnectorError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7552, __c236, 0) as any as S.Schema<CreateDataConnectorRequest>,
-  output: __S(7596, __c237, 12) as any as S.Schema<DataConnectorDetail>,
+  input: __S(7584, __c237, 0) as any as S.Schema<CreateDataConnectorRequest>,
+  output: __S(7628, __c238, 12) as any as S.Schema<DataConnectorDetail>,
   errors: [UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10199,7 +10262,7 @@ export const createDataEvent: API.OperationMethod<
   CreateDataEventError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7712, __c241, 0) as any as S.Schema<CreateDataEventRequest>,
+  input: __S(7744, __c242, 0) as any as S.Schema<CreateDataEventRequest>,
   output: __S(3392, __c106, 0) as any as S.Schema<CreateDataEventResponse>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
@@ -10217,7 +10280,7 @@ export const createDataExport: API.OperationMethod<
   CreateDataExportError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7744, __c242, 0) as any as S.Schema<CreateDataExportRequest>,
+  input: __S(7776, __c243, 0) as any as S.Schema<CreateDataExportRequest>,
   output: __S(3840, __c120, 0) as any as S.Schema<DataExport>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
@@ -10235,8 +10298,8 @@ export const createExportReportingDataEnqueue: API.OperationMethod<
   CreateExportReportingDataEnqueueError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7776, __c243, 0) as any as S.Schema<CreateExportReportingDataEnqueueRequest>,
-  output: __S(7808, __c244, 0) as any as S.Schema<CreateExportReportingDataEnqueueResponse>,
+  input: __S(7808, __c244, 0) as any as S.Schema<CreateExportReportingDataEnqueueRequest>,
+  output: __S(7840, __c245, 0) as any as S.Schema<CreateExportReportingDataEnqueueResponse>,
   errors: [BadRequest],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10253,8 +10316,8 @@ export const createExternalPage: API.OperationMethod<
   CreateExternalPageError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7840, __c245, 0) as any as S.Schema<CreateExternalPageRequest>,
-  output: __S(7872, __c246, 0) as any as S.Schema<ExternalPage>,
+  input: __S(7872, __c246, 0) as any as S.Schema<CreateExternalPageRequest>,
+  output: __S(7904, __c247, 0) as any as S.Schema<ExternalPage>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10276,8 +10339,8 @@ export const createHelpCenterRedirect: API.OperationMethod<
   CreateHelpCenterRedirectError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7904, __c247, 0) as any as S.Schema<CreateHelpCenterRedirectRequest>,
-  output: __S(7936, __c248, 0) as any as S.Schema<HelpCenterRedirect>,
+  input: __S(7936, __c248, 0) as any as S.Schema<CreateHelpCenterRedirectRequest>,
+  output: __S(7968, __c249, 0) as any as S.Schema<HelpCenterRedirect>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10294,8 +10357,8 @@ export const createInternalArticle: API.OperationMethod<
   CreateInternalArticleError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(7968, __c249, 0) as any as S.Schema<CreateInternalArticleRequest>,
-  output: __S(8000, __c250, 0) as any as S.Schema<CreateInternalArticleResponse>,
+  input: __S(8000, __c250, 0) as any as S.Schema<CreateInternalArticleRequest>,
+  output: __S(8032, __c251, 0) as any as S.Schema<CreateInternalArticleResponse>,
   errors: [BadRequest],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10312,8 +10375,8 @@ export const createMessage: API.OperationMethod<
   CreateMessageError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8033, __c251, 1) as any as S.Schema<CreateMessageRequest>,
-  output: __S(8034, __c251, 2) as any as S.Schema<Message>,
+  input: __S(8065, __c252, 1) as any as S.Schema<CreateMessageRequest>,
+  output: __S(8066, __c252, 2) as any as S.Schema<Message>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10330,8 +10393,8 @@ export const createNewsItem: API.OperationMethod<
   CreateNewsItemError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8064, __c252, 0) as any as S.Schema<CreateNewsItemRequest>,
-  output: __S(8099, __c253, 3) as any as S.Schema<NewsItem>,
+  input: __S(8096, __c253, 0) as any as S.Schema<CreateNewsItemRequest>,
+  output: __S(8131, __c254, 3) as any as S.Schema<NewsItem>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10348,7 +10411,7 @@ export const createNote: API.OperationMethod<
   CreateNoteError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8128, __c254, 0) as any as S.Schema<CreateNoteRequest>,
+  input: __S(8160, __c255, 0) as any as S.Schema<CreateNoteRequest>,
   output: __S(7008, __c219, 0) as any as S.Schema<Note>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -10366,8 +10429,8 @@ export const createOfficeHoursException: API.OperationMethod<
   CreateOfficeHoursExceptionError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8160, __c255, 0) as any as S.Schema<CreateOfficeHoursExceptionRequest>,
-  output: __S(8192, __c256, 0) as any as S.Schema<OfficeHoursException>,
+  input: __S(8192, __c256, 0) as any as S.Schema<CreateOfficeHoursExceptionRequest>,
+  output: __S(8224, __c257, 0) as any as S.Schema<OfficeHoursException>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10384,8 +10447,8 @@ export const createOfficeHoursSchedule: API.OperationMethod<
   CreateOfficeHoursScheduleError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8352, __c261, 0) as any as S.Schema<CreateOfficeHoursScheduleRequest>,
-  output: __S(8384, __c262, 0) as any as S.Schema<OfficeHoursSchedule>,
+  input: __S(8384, __c262, 0) as any as S.Schema<CreateOfficeHoursScheduleRequest>,
+  output: __S(8416, __c263, 0) as any as S.Schema<OfficeHoursSchedule>,
   errors: [UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10402,8 +10465,8 @@ export const createOrUpdateCompany: API.OperationMethod<
   CreateOrUpdateCompanyError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8416, __c263, 0) as any as S.Schema<CreateOrUpdateCompanyRequest>,
-  output: __S(9605, __c300, 5) as any as S.Schema<Company>,
+  input: __S(8448, __c264, 0) as any as S.Schema<CreateOrUpdateCompanyRequest>,
+  output: __S(9637, __c301, 5) as any as S.Schema<Company>,
   errors: [BadRequest],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10420,8 +10483,8 @@ export const createPhoneSwitch: API.OperationMethod<
   CreatePhoneSwitchError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8448, __c264, 0) as any as S.Schema<CreatePhoneSwitchRequest>,
-  output: __S(8449, __c264, 1) as any as S.Schema<PhoneSwitch>,
+  input: __S(8480, __c265, 0) as any as S.Schema<CreatePhoneSwitchRequest>,
+  output: __S(8481, __c265, 1) as any as S.Schema<PhoneSwitch>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10438,8 +10501,8 @@ export const createTag: API.OperationMethod<
   CreateTagError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8512, __c266, 0) as any as S.Schema<CreateTagRequest>,
-  output: __S(8515, __c266, 3) as any as S.Schema<CreateTagResponse>,
+  input: __S(8544, __c267, 0) as any as S.Schema<CreateTagRequest>,
+  output: __S(8547, __c267, 3) as any as S.Schema<CreateTagResponse>,
   errors: [BadRequest],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10456,7 +10519,7 @@ export const createTicket: API.OperationMethod<
   CreateTicketError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8545, __c267, 1) as any as S.Schema<CreateTicketRequest>,
+  input: __S(8577, __c268, 1) as any as S.Schema<CreateTicketRequest>,
   output: __S(4391, __c137, 7) as any as S.Schema<Ticket>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
@@ -10474,7 +10537,7 @@ export const createTicketType: API.OperationMethod<
   CreateTicketTypeError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<CreateTicketTypeRequest>,
+  input: __S(8640, __c270, 0) as any as S.Schema<CreateTicketTypeRequest>,
   output: __S(4421, __c138, 5) as any as S.Schema<TicketType2>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
@@ -10492,7 +10555,7 @@ export const createTicketTypeAttribute: API.OperationMethod<
   CreateTicketTypeAttributeError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<CreateTicketTypeAttributeRequest>,
+  input: __S(8672, __c271, 0) as any as S.Schema<CreateTicketTypeAttributeRequest>,
   output: __S(4448, __c139, 0) as any as S.Schema<TicketTypeAttribute>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
@@ -10510,7 +10573,7 @@ export const dataEventSummaries: API.OperationMethod<
   DataEventSummariesError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8673, __c271, 1) as any as S.Schema<DataEventSummariesRequest>,
+  input: __S(8705, __c272, 1) as any as S.Schema<DataEventSummariesRequest>,
   output: __S(3392, __c106, 0) as any as S.Schema<DataEventSummariesResponse>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
@@ -10528,8 +10591,8 @@ export const deleteArticle: API.OperationMethod<
   DeleteArticleError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<DeleteArticleRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<DeletedArticleObject>,
+  input: __S(8736, __c273, 0) as any as S.Schema<DeleteArticleRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<DeletedArticleObject>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10546,7 +10609,7 @@ export const deleteAudience: API.OperationMethod<
   DeleteAudienceError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8768, __c274, 0) as any as S.Schema<DeleteAudienceRequest>,
+  input: __S(8800, __c275, 0) as any as S.Schema<DeleteAudienceRequest>,
   output: __S(3392, __c106, 0) as any as S.Schema<DeleteAudienceResponse>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -10564,8 +10627,8 @@ export const deleteCollection: API.OperationMethod<
   DeleteCollectionError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8992, __c281, 0) as any as S.Schema<DeleteCollectionRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<DeletedCollectionObject>,
+  input: __S(9024, __c282, 0) as any as S.Schema<DeleteCollectionRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<DeletedCollectionObject>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10582,8 +10645,8 @@ export const deleteCompany: API.OperationMethod<
   DeleteCompanyError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9024, __c282, 0) as any as S.Schema<DeleteCompanyRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<DeletedCompanyObject>,
+  input: __S(9056, __c283, 0) as any as S.Schema<DeleteCompanyRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<DeletedCompanyObject>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10600,8 +10663,8 @@ export const deleteContact: API.OperationMethod<
   DeleteContactError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<DeleteContactRequest>,
-  output: __S(9057, __c283, 1) as any as S.Schema<DeleteContactResponse>,
+  input: __S(9088, __c284, 0) as any as S.Schema<DeleteContactRequest>,
+  output: __S(9089, __c284, 1) as any as S.Schema<DeleteContactResponse>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10618,7 +10681,7 @@ export const deleteContentImportSource: API.OperationMethod<
   DeleteContentImportSourceError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9088, __c284, 0) as any as S.Schema<DeleteContentImportSourceRequest>,
+  input: __S(9120, __c285, 0) as any as S.Schema<DeleteContentImportSourceRequest>,
   output: __S(3392, __c106, 0) as any as S.Schema<DeleteContentImportSourceResponse>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
@@ -10636,7 +10699,7 @@ export const deleteContentSnippet: API.OperationMethod<
   DeleteContentSnippetError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<DeleteContentSnippetRequest>,
+  input: __S(9152, __c286, 0) as any as S.Schema<DeleteContentSnippetRequest>,
   output: __S(3392, __c106, 0) as any as S.Schema<DeleteContentSnippetResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
@@ -10654,8 +10717,8 @@ export const deleteConversation: API.OperationMethod<
   DeleteConversationError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9152, __c286, 0) as any as S.Schema<DeleteConversationRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<ConversationDeleted>,
+  input: __S(9184, __c287, 0) as any as S.Schema<DeleteConversationRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<ConversationDeleted>,
   errors: [Forbidden],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10672,7 +10735,7 @@ export const deleteConversationAttribute: API.OperationMethod<
   DeleteConversationAttributeError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<DeleteConversationAttributeRequest>,
+  input: __S(9216, __c288, 0) as any as S.Schema<DeleteConversationAttributeRequest>,
   output: __S(7328, __c229, 0) as any as S.Schema<DeleteConversationAttributeResponse>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -10693,7 +10756,7 @@ export const deleteConversationAttributeOption: API.OperationMethod<
   DeleteConversationAttributeOptionError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9216, __c288, 0) as any as S.Schema<DeleteConversationAttributeOptionRequest>,
+  input: __S(9248, __c289, 0) as any as S.Schema<DeleteConversationAttributeOptionRequest>,
   output: __S(7328, __c229, 0) as any as S.Schema<DeleteConversationAttributeOptionResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
@@ -10711,8 +10774,8 @@ export const deleteCustomObjectInstancesByExternalId: API.OperationMethod<
   DeleteCustomObjectInstancesByExternalIdError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<DeleteCustomObjectInstancesByExternalIdRequest>,
-  output: __S(9280, __c290, 0) as any as S.Schema<CustomObjectInstanceDeleted>,
+  input: __S(9280, __c290, 0) as any as S.Schema<DeleteCustomObjectInstancesByExternalIdRequest>,
+  output: __S(9312, __c291, 0) as any as S.Schema<CustomObjectInstanceDeleted>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10729,8 +10792,8 @@ export const deleteCustomObjectInstancesById: API.OperationMethod<
   DeleteCustomObjectInstancesByIdError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9313, __c291, 1) as any as S.Schema<DeleteCustomObjectInstancesByIdRequest>,
-  output: __S(9280, __c290, 0) as any as S.Schema<CustomObjectInstanceDeleted>,
+  input: __S(9345, __c292, 1) as any as S.Schema<DeleteCustomObjectInstancesByIdRequest>,
+  output: __S(9312, __c291, 0) as any as S.Schema<CustomObjectInstanceDeleted>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10747,8 +10810,8 @@ export const deleteDataConnector: API.OperationMethod<
   DeleteDataConnectorError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9632, __c301, 0) as any as S.Schema<DeleteDataConnectorRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<DeletedDataConnectorObject>,
+  input: __S(9664, __c302, 0) as any as S.Schema<DeleteDataConnectorRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<DeletedDataConnectorObject>,
   errors: [NotFound, Conflict],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10765,8 +10828,8 @@ export const deleteExternalPage: API.OperationMethod<
   DeleteExternalPageError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9664, __c302, 0) as any as S.Schema<DeleteExternalPageRequest>,
-  output: __S(7872, __c246, 0) as any as S.Schema<ExternalPage>,
+  input: __S(9696, __c303, 0) as any as S.Schema<DeleteExternalPageRequest>,
+  output: __S(7904, __c247, 0) as any as S.Schema<ExternalPage>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10783,8 +10846,8 @@ export const deleteHelpCenterRedirect: API.OperationMethod<
   DeleteHelpCenterRedirectError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9696, __c303, 0) as any as S.Schema<DeleteHelpCenterRedirectRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<DeletedHelpCenterRedirectObject>,
+  input: __S(9728, __c304, 0) as any as S.Schema<DeleteHelpCenterRedirectRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<DeletedHelpCenterRedirectObject>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10801,8 +10864,8 @@ export const deleteInternalArticle: API.OperationMethod<
   DeleteInternalArticleError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<DeleteInternalArticleRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<DeletedInternalArticleObject>,
+  input: __S(9760, __c305, 0) as any as S.Schema<DeleteInternalArticleRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<DeletedInternalArticleObject>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10819,8 +10882,8 @@ export const deleteNewsItem: API.OperationMethod<
   DeleteNewsItemError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9760, __c305, 0) as any as S.Schema<DeleteNewsItemRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<DeletedObject>,
+  input: __S(9792, __c306, 0) as any as S.Schema<DeleteNewsItemRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<DeletedObject>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10837,8 +10900,8 @@ export const deleteOfficeHoursException: API.OperationMethod<
   DeleteOfficeHoursExceptionError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9792, __c306, 0) as any as S.Schema<DeleteOfficeHoursExceptionRequest>,
-  output: __S(9824, __c307, 0) as any as S.Schema<DeleteOfficeHoursExceptionResponse>,
+  input: __S(9824, __c307, 0) as any as S.Schema<DeleteOfficeHoursExceptionRequest>,
+  output: __S(9856, __c308, 0) as any as S.Schema<DeleteOfficeHoursExceptionResponse>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10855,8 +10918,8 @@ export const deleteOfficeHoursSchedule: API.OperationMethod<
   DeleteOfficeHoursScheduleError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9856, __c308, 0) as any as S.Schema<DeleteOfficeHoursScheduleRequest>,
-  output: __S(9824, __c307, 0) as any as S.Schema<DeleteOfficeHoursScheduleResponse>,
+  input: __S(9888, __c309, 0) as any as S.Schema<DeleteOfficeHoursScheduleRequest>,
+  output: __S(9856, __c308, 0) as any as S.Schema<DeleteOfficeHoursScheduleResponse>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10873,7 +10936,7 @@ export const deleteTag: API.OperationMethod<
   DeleteTagError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9888, __c309, 0) as any as S.Schema<DeleteTagRequest>,
+  input: __S(9920, __c310, 0) as any as S.Schema<DeleteTagRequest>,
   output: __S(3392, __c106, 0) as any as S.Schema<DeleteTagResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -10891,8 +10954,8 @@ export const deleteTicket: API.OperationMethod<
   DeleteTicketError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<DeleteTicketRequest>,
-  output: __S(8736, __c273, 0) as any as S.Schema<TicketDeleted>,
+  input: __S(9952, __c311, 0) as any as S.Schema<DeleteTicketRequest>,
+  output: __S(8768, __c274, 0) as any as S.Schema<TicketDeleted>,
   errors: [Forbidden, NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10909,8 +10972,8 @@ export const detachContactFromACompany: API.OperationMethod<
   DetachContactFromACompanyError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9952, __c311, 0) as any as S.Schema<DetachContactFromACompanyRequest>,
-  output: __S(9605, __c300, 5) as any as S.Schema<Company>,
+  input: __S(9984, __c312, 0) as any as S.Schema<DetachContactFromACompanyRequest>,
+  output: __S(9637, __c301, 5) as any as S.Schema<Company>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10931,8 +10994,8 @@ export const detachContactFromConversation: API.OperationMethod<
   DetachContactFromConversationError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10048, __c314, 0) as any as S.Schema<DetachContactFromConversationRequest>,
-  output: __S(10018, __c313, 2) as any as S.Schema<ConversationParticipantsResponse>,
+  input: __S(10080, __c315, 0) as any as S.Schema<DetachContactFromConversationRequest>,
+  output: __S(10050, __c314, 2) as any as S.Schema<ConversationParticipantsResponse>,
   errors: [Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10949,8 +11012,8 @@ export const detachSubscriptionTypeToContact: API.OperationMethod<
   DetachSubscriptionTypeToContactError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10080, __c315, 0) as any as S.Schema<DetachSubscriptionTypeToContactRequest>,
-  output: __S(10434, __c326, 2) as any as S.Schema<SubscriptionType>,
+  input: __S(10112, __c316, 0) as any as S.Schema<DetachSubscriptionTypeToContactRequest>,
+  output: __S(10466, __c327, 2) as any as S.Schema<SubscriptionType>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -10967,7 +11030,7 @@ export const detachTagFromArticle: API.OperationMethod<
   DetachTagFromArticleError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10112, __c316, 0) as any as S.Schema<DetachTagFromArticleRequest>,
+  input: __S(10144, __c317, 0) as any as S.Schema<DetachTagFromArticleRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<Tag>,
   errors: [Forbidden, NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -10985,7 +11048,7 @@ export const detachTagFromContact: API.OperationMethod<
   DetachTagFromContactError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<DetachTagFromContactRequest>,
+  input: __S(10176, __c318, 0) as any as S.Schema<DetachTagFromContactRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<Tag>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -11003,7 +11066,7 @@ export const detachTagFromContentSnippet: API.OperationMethod<
   DetachTagFromContentSnippetError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<DetachTagFromContentSnippetRequest>,
+  input: __S(10208, __c319, 0) as any as S.Schema<DetachTagFromContentSnippetRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<Tag>,
   errors: [Forbidden, NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -11021,7 +11084,7 @@ export const detachTagFromConversation: API.OperationMethod<
   DetachTagFromConversationError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10208, __c319, 0) as any as S.Schema<DetachTagFromConversationRequest>,
+  input: __S(10240, __c320, 0) as any as S.Schema<DetachTagFromConversationRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<Tag>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -11039,7 +11102,7 @@ export const detachTagFromInternalArticle: API.OperationMethod<
   DetachTagFromInternalArticleError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10240, __c320, 0) as any as S.Schema<DetachTagFromInternalArticleRequest>,
+  input: __S(10272, __c321, 0) as any as S.Schema<DetachTagFromInternalArticleRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<Tag>,
   errors: [Forbidden, NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -11057,7 +11120,7 @@ export const detachTagFromTicket: API.OperationMethod<
   DetachTagFromTicketError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10272, __c321, 0) as any as S.Schema<DetachTagFromTicketRequest>,
+  input: __S(10304, __c322, 0) as any as S.Schema<DetachTagFromTicketRequest>,
   output: __S(96, __c3, 0) as any as S.Schema<Tag>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -11075,8 +11138,8 @@ export const dismissContactBanner: API.OperationMethod<
   DismissContactBannerError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10304, __c322, 0) as any as S.Schema<DismissContactBannerRequest>,
-  output: __S(10305, __c322, 1) as any as S.Schema<BannerDismiss>,
+  input: __S(10336, __c323, 0) as any as S.Schema<DismissContactBannerRequest>,
+  output: __S(10337, __c323, 1) as any as S.Schema<BannerDismiss>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11093,7 +11156,7 @@ export const downloadDataExport: API.OperationMethod<
   DownloadDataExportError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10336, __c323, 0) as any as S.Schema<DownloadDataExportRequest>,
+  input: __S(10368, __c324, 0) as any as S.Schema<DownloadDataExportRequest>,
   output: __S(3392, __c106, 0) as any as S.Schema<DownloadDataExportResponse>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
@@ -11111,8 +11174,8 @@ export const enqueueCreateTicket: API.OperationMethod<
   EnqueueCreateTicketError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10465, __c327, 1) as any as S.Schema<EnqueueCreateTicketRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<Jobs>,
+  input: __S(10497, __c328, 1) as any as S.Schema<EnqueueCreateTicketRequest>,
+  output: __S(10528, __c329, 0) as any as S.Schema<Jobs>,
   errors: [BadRequest],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11129,8 +11192,8 @@ export const escalateFinConversation: API.OperationMethod<
   EscalateFinConversationError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<EscalateFinConversationRequest>,
-  output: __S(10529, __c329, 1) as any as S.Schema<EscalateFinConversationResponse>,
+  input: __S(10560, __c330, 0) as any as S.Schema<EscalateFinConversationRequest>,
+  output: __S(10561, __c330, 1) as any as S.Schema<EscalateFinConversationResponse>,
   errors: [BadRequest],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11147,8 +11210,8 @@ export const exportWorkflow: API.OperationMethod<
   ExportWorkflowError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10560, __c330, 0) as any as S.Schema<ExportWorkflowRequest>,
-  output: __S(10562, __c330, 2) as any as S.Schema<WorkflowExport>,
+  input: __S(10592, __c331, 0) as any as S.Schema<ExportWorkflowRequest>,
+  output: __S(10594, __c331, 2) as any as S.Schema<WorkflowExport>,
   errors: [Forbidden, NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11165,8 +11228,8 @@ export const findTag: API.OperationMethod<
   FindTagError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10592, __c331, 0) as any as S.Schema<FindTagRequest>,
-  output: __S(9408, __c294, 0) as any as S.Schema<TagBasic>,
+  input: __S(10624, __c332, 0) as any as S.Schema<FindTagRequest>,
+  output: __S(9440, __c295, 0) as any as S.Schema<TagBasic>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11183,8 +11246,8 @@ export const getACompanyById: API.OperationMethod<
   GetACompanyByIdError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10624, __c332, 0) as any as S.Schema<GetACompanyByIdRequest>,
-  output: __S(9605, __c300, 5) as any as S.Schema<Company>,
+  input: __S(10656, __c333, 0) as any as S.Schema<GetACompanyByIdRequest>,
+  output: __S(9637, __c301, 5) as any as S.Schema<Company>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11201,8 +11264,8 @@ export const getAdmin: API.OperationMethod<
   GetAdminError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<GetAdminRequest>,
-  output: __S(9473, __c296, 1) as any as S.Schema<Admin>,
+  input: __S(10688, __c334, 0) as any as S.Schema<GetAdminRequest>,
+  output: __S(9505, __c297, 1) as any as S.Schema<Admin>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11219,7 +11282,7 @@ export const getArticle: API.OperationMethod<
   GetArticleError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10688, __c334, 0) as any as S.Schema<GetArticleRequest>,
+  input: __S(10720, __c335, 0) as any as S.Schema<GetArticleRequest>,
   output: __S(6817, __c213, 1) as any as S.Schema<GetArticleResponse>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -11237,7 +11300,7 @@ export const getArticleDraft: API.OperationMethod<
   GetArticleDraftError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10720, __c335, 0) as any as S.Schema<GetArticleDraftRequest>,
+  input: __S(10752, __c336, 0) as any as S.Schema<GetArticleDraftRequest>,
   output: __S(6817, __c213, 1) as any as S.Schema<GetArticleDraftResponse>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -11255,8 +11318,8 @@ export const getArticleVersion: API.OperationMethod<
   GetArticleVersionError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10752, __c336, 0) as any as S.Schema<GetArticleVersionRequest>,
-  output: __S(10753, __c336, 1) as any as S.Schema<ArticleVersion>,
+  input: __S(10784, __c337, 0) as any as S.Schema<GetArticleVersionRequest>,
+  output: __S(10785, __c337, 1) as any as S.Schema<ArticleVersion>,
   errors: [BadRequest, NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11273,7 +11336,7 @@ export const getAudience: API.OperationMethod<
   GetAudienceError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<GetAudienceRequest>,
+  input: __S(10816, __c338, 0) as any as S.Schema<GetAudienceRequest>,
   output: __S(6882, __c215, 2) as any as S.Schema<Audience>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
@@ -11522,7 +11585,7 @@ export const getDataConnector: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<GetDataConnectorRequest>,
-  output: __S(7596, __c237, 12) as any as S.Schema<DataConnectorDetail>,
+  output: __S(7628, __c238, 12) as any as S.Schema<DataConnectorDetail>,
   errors: [BadRequest, NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11612,7 +11675,7 @@ export const getExportReportingData: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1088, __c34, 0) as any as S.Schema<GetExportReportingDataRequest>,
-  output: __S(7808, __c244, 0) as any as S.Schema<GetExportReportingDataResponse>,
+  output: __S(7840, __c245, 0) as any as S.Schema<GetExportReportingDataResponse>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11630,7 +11693,7 @@ export const getExternalPage: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<GetExternalPageRequest>,
-  output: __S(7872, __c246, 0) as any as S.Schema<ExternalPage>,
+  output: __S(7904, __c247, 0) as any as S.Schema<ExternalPage>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11666,7 +11729,7 @@ export const getHelpCenterRedirect: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1248, __c39, 0) as any as S.Schema<GetHelpCenterRedirectRequest>,
-  output: __S(7936, __c248, 0) as any as S.Schema<HelpCenterRedirect>,
+  output: __S(7968, __c249, 0) as any as S.Schema<HelpCenterRedirect>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11684,7 +11747,7 @@ export const getInternalArticle: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1280, __c40, 0) as any as S.Schema<GetInternalArticleRequest>,
-  output: __S(8000, __c250, 0) as any as S.Schema<GetInternalArticleResponse>,
+  output: __S(8032, __c251, 0) as any as S.Schema<GetInternalArticleResponse>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11756,7 +11819,7 @@ export const getNewsItem: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1472, __c46, 0) as any as S.Schema<GetNewsItemRequest>,
-  output: __S(8099, __c253, 3) as any as S.Schema<NewsItem>,
+  output: __S(8131, __c254, 3) as any as S.Schema<NewsItem>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11788,7 +11851,7 @@ export const getOfficeHoursException: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1536, __c48, 0) as any as S.Schema<GetOfficeHoursExceptionRequest>,
-  output: __S(8192, __c256, 0) as any as S.Schema<OfficeHoursException>,
+  output: __S(8224, __c257, 0) as any as S.Schema<OfficeHoursException>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11806,7 +11869,7 @@ export const getOfficeHoursSchedule: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1568, __c49, 0) as any as S.Schema<GetOfficeHoursScheduleRequest>,
-  output: __S(8384, __c262, 0) as any as S.Schema<OfficeHoursSchedule>,
+  output: __S(8416, __c263, 0) as any as S.Schema<OfficeHoursSchedule>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11824,7 +11887,7 @@ export const getSegment: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1632, __c51, 0) as any as S.Schema<GetSegmentRequest>,
-  output: __S(9504, __c297, 0) as any as S.Schema<Segment>,
+  output: __S(9536, __c298, 0) as any as S.Schema<Segment>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -11982,7 +12045,7 @@ export const jobsStatus2: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2016, __c63, 0) as any as S.Schema<JobsStatusRequest>,
-  output: __S(10496, __c328, 0) as any as S.Schema<Jobs>,
+  output: __S(10528, __c329, 0) as any as S.Schema<Jobs>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -12982,7 +13045,7 @@ export const listTicketTypes: API.OperationMethod<
 }));
 
 export type ManageConversationError = Forbidden | NotFound | IntercomOpError;
-/** Manage a conversation For managing conversations you can: - Close a conversation - Snooze a conversation to reopen on a future date - Open a conversation which is `snoozed` or `closed` - Assign a conversation to an admin and/or team. {% admonition type="info" name="Sending messages" %} To send a comment, note or quick reply, use [Reply to a conversation](/docs/references/rest-api/api.intercom.io/conversations/replyconversation). {% /admonition %} */
+/** Manage a conversation For managing conversations you can: - Close a conversation - Snooze a conversation to reopen on a future date - Open a conversation which is `snoozed` or `closed` - Assign a conversation to an admin and/or team. {% admonition type="info" name="Sending messages" %} To send a comment, note or quick reply, use [Reply to a conversation](/docs/references/rest-api/api.intercom.io/conversations/replyconversation). {% /admonition %} If the conversation has no admin assignee, opening it, or closing it with a message, can assign it to the admin given in `admin_id`, when that admin can be assigned conversations in the workspace. */
 export const manageConversation: API.OperationMethod<
   ManageConversationRequest,
   Conversation,
@@ -13142,8 +13205,8 @@ export const replyTicket: API.OperationMethod<
   ReplyTicketError,
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(5056, __c158, 0) as any as S.Schema<ReplyTicketRequest>,
-  output: __S(5057, __c158, 1) as any as S.Schema<TicketReply>,
+  input: __S(5060, __c158, 4) as any as S.Schema<ReplyTicketRequest>,
+  output: __S(5061, __c158, 5) as any as S.Schema<TicketReply>,
   errors: [BadRequest, NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13161,7 +13224,7 @@ export const replyToFin: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5088, __c159, 0) as any as S.Schema<ReplyToFinRequest>,
-  output: __S(8866, __c277, 2) as any as S.Schema<ReplyToFinResponse>,
+  output: __S(8898, __c278, 2) as any as S.Schema<ReplyToFinResponse>,
   errors: [BadRequest],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13363,7 +13426,7 @@ export const setAwayAdmin: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5472, __c171, 0) as any as S.Schema<SetAwayAdminRequest>,
-  output: __S(9473, __c296, 1) as any as S.Schema<Admin>,
+  output: __S(9505, __c297, 1) as any as S.Schema<Admin>,
   errors: [BadRequest, NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13399,7 +13462,7 @@ export const startFinConversation: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5536, __c173, 0) as any as S.Schema<StartFinConversationRequest>,
-  output: __S(8866, __c277, 2) as any as S.Schema<StartFinConversationResponse>,
+  output: __S(8898, __c278, 2) as any as S.Schema<StartFinConversationResponse>,
   errors: [BadRequest],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13435,7 +13498,7 @@ export const unarchiveContact: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5600, __c175, 0) as any as S.Schema<UnarchiveContactRequest>,
-  output: __S(8320, __c260, 0) as any as S.Schema<UnarchiveContactResponse>,
+  output: __S(8352, __c261, 0) as any as S.Schema<UnarchiveContactResponse>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13525,7 +13588,7 @@ export const updateCompany: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(5792, __c181, 0) as any as S.Schema<UpdateCompanyRequest>,
-  output: __S(9605, __c300, 5) as any as S.Schema<Company>,
+  output: __S(9637, __c301, 5) as any as S.Schema<Company>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13676,7 +13739,7 @@ export const updateDataConnector: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6080, __c190, 0) as any as S.Schema<UpdateDataConnectorRequest>,
-  output: __S(7596, __c237, 12) as any as S.Schema<DataConnectorDetail>,
+  output: __S(7628, __c238, 12) as any as S.Schema<DataConnectorDetail>,
   errors: [NotFound, Conflict, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13694,7 +13757,7 @@ export const updateExternalPage: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6112, __c191, 0) as any as S.Schema<UpdateExternalPageRequest>,
-  output: __S(7872, __c246, 0) as any as S.Schema<ExternalPage>,
+  output: __S(7904, __c247, 0) as any as S.Schema<ExternalPage>,
   errors: [],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13712,7 +13775,7 @@ export const updateInternalArticle: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6144, __c192, 0) as any as S.Schema<UpdateInternalArticleRequest>,
-  output: __S(8000, __c250, 0) as any as S.Schema<UpdateInternalArticleResponse>,
+  output: __S(8032, __c251, 0) as any as S.Schema<UpdateInternalArticleResponse>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13748,7 +13811,7 @@ export const updateNewsItem: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6208, __c194, 0) as any as S.Schema<UpdateNewsItemRequest>,
-  output: __S(8099, __c253, 3) as any as S.Schema<NewsItem>,
+  output: __S(8131, __c254, 3) as any as S.Schema<NewsItem>,
   errors: [NotFound],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13766,7 +13829,7 @@ export const updateOfficeHoursException: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6240, __c195, 0) as any as S.Schema<UpdateOfficeHoursExceptionRequest>,
-  output: __S(8192, __c256, 0) as any as S.Schema<OfficeHoursException>,
+  output: __S(8224, __c257, 0) as any as S.Schema<OfficeHoursException>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -13784,7 +13847,7 @@ export const updateOfficeHoursSchedule: API.OperationMethod<
   IntercomOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6272, __c196, 0) as any as S.Schema<UpdateOfficeHoursScheduleRequest>,
-  output: __S(8384, __c262, 0) as any as S.Schema<OfficeHoursSchedule>,
+  output: __S(8416, __c263, 0) as any as S.Schema<OfficeHoursSchedule>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: IntercomServiceErrors,
   protocol: IntercomProtocol,
@@ -14040,7 +14103,7 @@ function __c11(j: number): any {
 function __c12(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9605, __c300, 5));
+      return S.Array(__S(9637, __c301, 5));
   }
 }
 function __c13(j: number): any {
@@ -14328,7 +14391,7 @@ function __c22(j: number): any {
         S.Struct({
           outcome: S.optional(S.NullOr(S.String)),
           routing_outcome: S.optional(S.NullOr(S.String)),
-          collected_data: S.optional(S.NullOr(__S(7680, __c240, 0))),
+          collected_data: S.optional(S.NullOr(__S(7712, __c241, 0))),
         }),
       ).annotate({ identifier: "SalesAgent" });
     case 20:
@@ -14339,7 +14402,7 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "ConversationChannel" });
     case 21:
-      return S.Array(__S(9440, __c295, 0));
+      return S.Array(__S(9472, __c296, 0));
     case 22:
       return S.suspend(() =>
         S.Struct({
@@ -14454,7 +14517,7 @@ function __c23(j: number): any {
           email_message_metadata: S.optional(S.NullOr(__S(737, __c23, 1))),
           metadata: S.optional(S.NullOr(__S(740, __c23, 4))),
           state: S.optional(S.String),
-          tags: S.optional(S.NullOr(__S(9568, __c299, 0))),
+          tags: S.optional(S.NullOr(__S(9600, __c300, 0))),
           event_details: S.optional(S.NullOr(S.Unknown)),
           app_package_code: S.optional(S.NullOr(S.String)),
           translations: S.optional(S.NullOr(__S(4320, __c135, 0))),
@@ -14490,13 +14553,13 @@ function __c24(j: number): any {
           priority: S.optional(S.String),
           admin_assignee_id: S.optional(S.Number),
           team_assignee_id: S.optional(S.Number),
-          company: S.optional(S.NullOr(__S(9605, __c300, 5))),
+          company: S.optional(S.NullOr(__S(9637, __c301, 5))),
           tags: S.optional(__S(6752, __c211, 0)),
           conversation_rating: S.optional(S.NullOr(__S(704, __c22, 0))),
           source: S.optional(__S(711, __c22, 7)),
           contacts: S.optional(__S(4290, __c134, 2)),
           teammates: S.optional(S.NullOr(__S(713, __c22, 9))),
-          custom_attributes: S.optional(__S(8480, __c265, 0)),
+          custom_attributes: S.optional(__S(8512, __c266, 0)),
           first_contact_reply: S.optional(S.NullOr(__S(714, __c22, 10))),
           sla_applied: S.optional(S.NullOr(__S(715, __c22, 11))),
           statistics: S.optional(S.NullOr(__S(718, __c22, 14))),
@@ -14790,7 +14853,7 @@ function __c44(j: number): any {
           updated_at: S.optional(S.String),
           visible_to: S.optional(S.String),
           visible_to_team_ids: S.optional(__S(7264, __c227, 0)),
-          available_on: S.optional(__S(10400, __c325, 0)),
+          available_on: S.optional(__S(10432, __c326, 0)),
         }),
       ).annotate({ identifier: "Macro" });
   }
@@ -14901,8 +14964,8 @@ function __c53(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primary_admin_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
-          secondary_admin_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          primary_admin_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
+          secondary_admin_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
         }),
       ).annotate({ identifier: "AdminPriorityLevel" });
     case 1:
@@ -14911,7 +14974,7 @@ function __c53(j: number): any {
           type: S.optional(S.String),
           id: S.optional(S.String),
           name: S.optional(S.String),
-          admin_ids: S.optional(__S(9376, __c293, 0)),
+          admin_ids: S.optional(__S(9408, __c294, 0)),
           admin_priority_level: S.optional(S.NullOr(__S(1696, __c53, 0))),
           assignment_limit: S.optional(S.NullOr(S.Number)),
           distribution_method: S.optional(S.NullOr(S.String)),
@@ -15060,7 +15123,7 @@ function __c58(j: number): any {
           has_hard_bounced: S.optional(S.Boolean),
           tags: S.optional(__S(1861, __c58, 5)),
           segments: S.optional(__S(1862, __c58, 6)),
-          custom_attributes: S.optional(__S(7680, __c240, 0)),
+          custom_attributes: S.optional(__S(7712, __c241, 0)),
           referrer: S.optional(S.NullOr(S.String)),
           utm_campaign: S.optional(S.NullOr(S.String)),
           utm_content: S.optional(S.NullOr(S.String)),
@@ -15187,7 +15250,7 @@ function __c62(j: number): any {
           away_mode_enabled: S.optional(S.Boolean),
           away_mode_reassign: S.optional(S.Boolean),
           has_inbox_seat: S.optional(S.Boolean),
-          team_ids: S.optional(__S(9376, __c293, 0)),
+          team_ids: S.optional(__S(9408, __c294, 0)),
           avatar: S.optional(__S(6560, __c205, 0)),
           email_verified: S.optional(S.NullOr(S.Boolean)),
           app: S.optional(S.NullOr(__S(1985, __c62, 1))),
@@ -15408,7 +15471,7 @@ function __c71(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/admins", code: 200 })),
       ).annotate({ identifier: "ListAdminsRequest" });
     case 1:
-      return S.Array(/*@__PURE__*/ S.NullOr(__S(9473, __c296, 1)));
+      return S.Array(/*@__PURE__*/ S.NullOr(__S(9505, __c297, 1)));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -15472,7 +15535,7 @@ function __c74(j: number): any {
           has_unpublished_changes: S.optional(S.Boolean),
           draft_updated_at: S.optional(S.NullOr(S.Number)),
           url: S.optional(S.NullOr(S.String)),
-          parent_ids: S.optional(__S(9376, __c293, 0)),
+          parent_ids: S.optional(__S(9408, __c294, 0)),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -15593,7 +15656,7 @@ function __c80(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          data: S.optional(__S(9536, __c298, 0)),
+          data: S.optional(__S(9568, __c299, 0)),
         }),
       ).annotate({ identifier: "CompanyAttachedSegments" });
   }
@@ -15700,7 +15763,7 @@ function __c85(j: number): any {
         }).pipe(T.Http({ method: "POST", uri: "/calls/search", code: 200 })),
       ).annotate({ identifier: "ListCallsWithTranscriptsRequest" });
     case 1:
-      return S.Array(__S(8928, __c279, 0));
+      return S.Array(__S(8960, __c280, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -15993,13 +16056,13 @@ function __c98(j: number): any {
           priority: S.optional(S.String),
           admin_assignee_id: S.optional(S.Number),
           team_assignee_id: S.optional(S.Number),
-          company: S.optional(S.NullOr(__S(9605, __c300, 5))),
+          company: S.optional(S.NullOr(__S(9637, __c301, 5))),
           tags: S.optional(__S(6752, __c211, 0)),
           conversation_rating: S.optional(S.NullOr(__S(704, __c22, 0))),
           source: S.optional(__S(711, __c22, 7)),
           contacts: S.optional(__S(4290, __c134, 2)),
           teammates: S.optional(S.NullOr(__S(713, __c22, 9))),
-          custom_attributes: S.optional(__S(8480, __c265, 0)),
+          custom_attributes: S.optional(__S(8512, __c266, 0)),
           first_contact_reply: S.optional(S.NullOr(__S(714, __c22, 10))),
           sla_applied: S.optional(S.NullOr(__S(715, __c22, 11))),
           statistics: S.optional(S.NullOr(__S(718, __c22, 14))),
@@ -16189,16 +16252,16 @@ function __c104(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          add_segment_ids: S.optional(__S(9376, __c293, 0)),
-          remove_segment_ids: S.optional(__S(9376, __c293, 0)),
+          add_segment_ids: S.optional(__S(9408, __c294, 0)),
+          remove_segment_ids: S.optional(__S(9408, __c294, 0)),
           remove_all: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "BulkContentActionsRequestAudience" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          add_tag_ids: S.optional(__S(9376, __c293, 0)),
-          remove_tag_ids: S.optional(__S(9376, __c293, 0)),
+          add_tag_ids: S.optional(__S(9408, __c294, 0)),
+          remove_tag_ids: S.optional(__S(9408, __c294, 0)),
         }),
       ).annotate({ identifier: "BulkContentActionsRequestTags" });
     case 4:
@@ -16295,7 +16358,7 @@ function __c109(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/ai/external_pages", code: 200 })),
       ).annotate({ identifier: "ListExternalPagesRequest" });
     case 1:
-      return S.Array(__S(7872, __c246, 0));
+      return S.Array(__S(7904, __c247, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16312,7 +16375,7 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user: __S(8960, __c280, 0),
+          user: __S(8992, __c281, 0),
         }).pipe(T.Http({ method: "POST", uri: "/fin/capabilities", code: 200 })),
       ).annotate({ identifier: "ListFinCapabilitiesRequest" });
     case 1:
@@ -16390,7 +16453,7 @@ function __c112(j: number): any {
         ),
       ).annotate({ identifier: "ListHelpCenterRedirectsRequest" });
     case 1:
-      return S.Array(__S(7936, __c248, 0));
+      return S.Array(__S(7968, __c249, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16439,7 +16502,7 @@ function __c114(j: number): any {
 function __c115(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8000, __c250, 0));
+      return S.Array(__S(8032, __c251, 0));
   }
 }
 function __c116(j: number): any {
@@ -16553,7 +16616,7 @@ function __c124(j: number): any {
         ),
       ).annotate({ identifier: "ListOfficeHoursExceptionsRequest" });
     case 1:
-      return S.Array(__S(8192, __c256, 0));
+      return S.Array(__S(8224, __c257, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16570,7 +16633,7 @@ function __c125(j: number): any {
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/office_hours_schedules", code: 200 })),
       ).annotate({ identifier: "ListOfficeHoursSchedulesRequest" });
     case 1:
-      return S.Array(__S(8384, __c262, 0));
+      return S.Array(__S(8416, __c263, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -16592,7 +16655,7 @@ function __c126(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          segments: S.optional(__S(9536, __c298, 0)),
+          segments: S.optional(__S(9568, __c299, 0)),
           pages: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "SegmentList" });
@@ -16663,7 +16726,7 @@ function __c129(j: number): any {
 function __c130(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10434, __c326, 2));
+      return S.Array(__S(10466, __c327, 2));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17193,11 +17256,39 @@ function __c158(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          text: S.String,
+          uuid: S.String,
+        }),
+      ).annotate({ identifier: "ContactReplyIntercomUserIdRequestReplyOptionsItem" });
+    case 1:
+      return S.Array(__S(5056, __c158, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          content_type: S.optional(S.String),
+          data: S.optional(S.String),
+          name: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ConversationAttachmentFiles" });
+    case 3:
+      return S.Array(__S(5058, __c158, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           ticket_id: S.String.pipe(T.Label()),
           skip_notifications: S.optional(S.Boolean),
+          message_type: S.optional(S.String),
+          type: S.optional(S.String),
+          body: S.optional(S.String),
+          admin_id: S.optional(S.String),
+          created_at: S.optional(S.Number),
+          reply_options: S.optional(__S(5057, __c158, 1)),
+          attachment_urls: S.optional(__S(7264, __c227, 0)),
+          attachment_files: S.optional(__S(5059, __c158, 3)),
+          cross_post: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/tickets/{ticket_id}/reply", code: 200 })),
       ).annotate({ identifier: "ReplyTicketRequest" });
-    case 1:
+    case 5:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
@@ -17220,9 +17311,9 @@ function __c159(j: number): any {
       return S.suspend(() =>
         S.Struct({
           conversation_id: S.String,
-          message: __S(8832, __c276, 0),
-          user: __S(8960, __c280, 0),
-          attachments: S.optional(__S(8865, __c277, 1)),
+          message: __S(8864, __c277, 0),
+          user: __S(8992, __c281, 0),
+          attachments: S.optional(__S(8897, __c278, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/fin/reply", code: 200 })),
       ).annotate({ identifier: "ReplyToFinRequest" });
   }
@@ -17242,7 +17333,7 @@ function __c161(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(8928, __c279, 0)),
+          attributes: S.optional(__S(8960, __c280, 0)),
         }),
       ).annotate({ identifier: "RunFinProcedureRequestConversationMetadata" });
     case 1:
@@ -17250,8 +17341,8 @@ function __c161(j: number): any {
         S.Struct({
           procedure_id: S.String.pipe(T.Label()),
           conversation_id: S.String,
-          user: __S(8960, __c280, 0),
-          message: S.optional(__S(8832, __c276, 0)),
+          user: __S(8992, __c281, 0),
+          message: S.optional(__S(8864, __c277, 0)),
           conversation_metadata: S.optional(__S(5152, __c161, 0)),
           environment: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/fin/procedures/{procedure_id}/run", code: 200 })),
@@ -17265,7 +17356,7 @@ function __c161(j: number): any {
           procedure_id: S.optional(S.String),
           status: S.optional(S.String),
           created_at_ms: S.optional(S.String),
-          errors: S.optional(__S(8834, __c276, 2)),
+          errors: S.optional(__S(8866, __c277, 2)),
         }),
       ).annotate({ identifier: "RunFinProcedureResponse" });
   }
@@ -17394,19 +17485,19 @@ function __c167(j: number): any {
           query: S.optional(S.String.pipe(T.Query())),
           page: S.optional(S.Number.pipe(T.Query())),
           per_page: S.optional(S.Number.pipe(T.Query())),
-          states: S.optional(__S(10400, __c325, 0).pipe(T.Query())),
-          locales: S.optional(__S(7264, __c227, 0).pipe(T.Query())),
-          tag_ids: S.optional(__S(9376, __c293, 0).pipe(T.Query())),
+          states: S.optional(__S(10432, __c326, 0).pipe(T.Query(), T.CommaDelimited())),
+          locales: S.optional(__S(7264, __c227, 0).pipe(T.Query(), T.CommaDelimited())),
+          tag_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query(), T.CommaDelimited())),
           tag_operator: S.optional(S.String.pipe(T.Query())),
-          any_tag_ids: S.optional(__S(9376, __c293, 0).pipe(T.Query())),
-          folder_ids: S.optional(__S(9376, __c293, 0).pipe(T.Query())),
+          any_tag_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query(), T.CommaDelimited())),
+          folder_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query(), T.CommaDelimited())),
           folder_entity_type: S.optional(S.String.pipe(T.Query())),
-          content_types: S.optional(__S(10400, __c325, 0).pipe(T.Query())),
+          content_types: S.optional(__S(10432, __c326, 0).pipe(T.Query(), T.CommaDelimited())),
           copilot_state: S.optional(S.String.pipe(T.Query())),
           fin_service_state: S.optional(S.String.pipe(T.Query())),
           fin_sales_state: S.optional(S.String.pipe(T.Query())),
-          created_by_ids: S.optional(__S(9376, __c293, 0).pipe(T.Query())),
-          last_updated_by_ids: S.optional(__S(9376, __c293, 0).pipe(T.Query())),
+          created_by_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query(), T.CommaDelimited())),
+          last_updated_by_ids: S.optional(__S(9408, __c294, 0).pipe(T.Query(), T.CommaDelimited())),
           created_at_after: S.optional(S.Number.pipe(T.Query())),
           created_at_before: S.optional(S.Number.pipe(T.Query())),
           updated_at_after: S.optional(S.Number.pipe(T.Query())),
@@ -17525,7 +17616,7 @@ function __c172(j: number): any {
           parent_id: S.optional(S.String),
           parent_type: S.optional(S.String),
           translated_content: S.optional(S.NullOr(__S(6689, __c209, 1))),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -17541,10 +17632,10 @@ function __c173(j: number): any {
       return S.suspend(() =>
         S.Struct({
           conversation_id: S.String,
-          message: __S(8832, __c276, 0),
-          user: __S(8960, __c280, 0),
-          attachments: S.optional(__S(8865, __c277, 1)),
-          conversation_metadata: S.optional(__S(8897, __c278, 1)),
+          message: __S(8864, __c277, 0),
+          user: __S(8992, __c281, 0),
+          attachments: S.optional(__S(8897, __c278, 1)),
+          conversation_metadata: S.optional(__S(8929, __c279, 1)),
           environment: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/fin/start", code: 200 })),
       ).annotate({ identifier: "StartFinConversationRequest" });
@@ -17624,7 +17715,7 @@ function __c178(j: number): any {
           parent_id: S.optional(S.String),
           parent_type: S.optional(S.String),
           translated_content: S.optional(S.NullOr(__S(6689, __c209, 1))),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -17674,7 +17765,7 @@ function __c181(j: number): any {
           size: S.optional(S.Number),
           website: S.optional(S.String),
           industry: S.optional(S.String),
-          custom_attributes: S.optional(__S(7680, __c240, 0)),
+          custom_attributes: S.optional(__S(7712, __c241, 0)),
           monthly_spend: S.optional(S.Number),
         }).pipe(T.Http({ method: "PUT", uri: "/companies/{company_id}", code: 200 })),
       ).annotate({ identifier: "UpdateCompanyRequest" });
@@ -17736,7 +17827,7 @@ function __c184(j: number): any {
           json_blocks: S.optional(__S(4928, __c154, 0)),
           body_markdown: S.optional(S.String),
           locale: S.optional(S.String),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -17753,7 +17844,7 @@ function __c185(j: number): any {
           display_as: S.optional(S.String.pipe(T.Query())),
           read: S.optional(S.Boolean),
           title: S.optional(S.String),
-          custom_attributes: S.optional(__S(8480, __c265, 0)),
+          custom_attributes: S.optional(__S(8512, __c266, 0)),
           company_id: S.optional(S.String),
         }).pipe(T.Http({ method: "PUT", uri: "/conversations/{conversation_id}", code: 200 })),
       ).annotate({ identifier: "UpdateConversationRequest" });
@@ -17827,6 +17918,7 @@ function __c189(j: number): any {
           archived: S.optional(S.Boolean),
           description: S.optional(S.String),
           messenger_writable: S.optional(S.Boolean),
+          options: S.optional(__S(7553, __c236, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/data_attributes/{data_attribute_id}", code: 200 })),
       ).annotate({ identifier: "UpdateDataAttributeRequest" });
   }
@@ -17844,9 +17936,9 @@ function __c190(j: number): any {
           url: S.optional(S.String),
           body: S.optional(S.String),
           direct_fin_usage: S.optional(S.Boolean),
-          audiences: S.optional(__S(10400, __c325, 0)),
-          headers: S.optional(__S(7585, __c237, 1)),
-          data_inputs: S.optional(__S(7617, __c238, 1)),
+          audiences: S.optional(__S(10432, __c326, 0)),
+          headers: S.optional(__S(7617, __c238, 1)),
+          data_inputs: S.optional(__S(7649, __c239, 1)),
           customer_authentication: S.optional(S.Boolean),
           bypass_authentication: S.optional(S.Boolean),
           validate_missing_attributes: S.optional(S.Boolean),
@@ -17869,7 +17961,7 @@ function __c191(j: number): any {
           locale: S.String,
           source_id: S.Number,
           external_id: S.optional(S.String),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
         }).pipe(T.Http({ method: "PUT", uri: "/ai/external_pages/{page_id}", code: 200 })),
       ).annotate({ identifier: "UpdateExternalPageRequest" });
   }
@@ -17885,7 +17977,7 @@ function __c192(j: number): any {
           body_markdown: S.optional(S.String),
           author_id: S.optional(S.Number),
           owner_id: S.optional(S.Number),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -17919,8 +18011,8 @@ function __c194(j: number): any {
           state: S.optional(S.String),
           deliver_silently: S.optional(S.Boolean),
           labels: S.optional(__S(7264, __c227, 0)),
-          reactions: S.optional(__S(8096, __c253, 0)),
-          newsfeed_assignments: S.optional(__S(8098, __c253, 2)),
+          reactions: S.optional(__S(8128, __c254, 0)),
+          newsfeed_assignments: S.optional(__S(8130, __c254, 2)),
         }).pipe(T.Http({ method: "PUT", uri: "/news/news_items/{news_item_id}", code: 200 })),
       ).annotate({ identifier: "UpdateNewsItemRequest" });
   }
@@ -17935,7 +18027,7 @@ function __c195(j: number): any {
           exception_date: S.optional(S.String),
           exception_type: S.optional(S.String),
           name: S.optional(S.String),
-          time_intervals: S.optional(S.NullOr(__S(8257, __c258, 1))),
+          time_intervals: S.optional(S.NullOr(__S(8289, __c259, 1))),
           recurring_annually: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -17955,7 +18047,7 @@ function __c196(j: number): any {
           id: S.String.pipe(T.Label()),
           name: S.optional(S.String),
           time_zone_name: S.optional(S.String),
-          time_intervals: S.optional(__S(8257, __c258, 1)),
+          time_intervals: S.optional(__S(8289, __c259, 1)),
         }).pipe(T.Http({ method: "PUT", uri: "/office_hours_schedules/{id}", code: 200 })),
       ).annotate({ identifier: "UpdateOfficeHoursScheduleRequest" });
   }
@@ -18051,7 +18143,7 @@ function __c202(j: number): any {
           id: S.optional(S.String),
           user_id: S.optional(S.String),
           name: S.optional(S.String),
-          custom_attributes: S.optional(__S(7680, __c240, 0)),
+          custom_attributes: S.optional(__S(7712, __c241, 0)),
         }).pipe(T.Http({ method: "PUT", uri: "/visitors", code: 200 })),
       ).annotate({ identifier: "UpdateVisitorRequest" });
   }
@@ -18230,7 +18322,7 @@ function __c208(j: number): any {
           parent_id: S.optional(S.Number),
           parent_type: S.optional(S.String),
           translated_content: S.optional(S.NullOr(__S(6689, __c209, 1))),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -18257,7 +18349,7 @@ function __c209(j: number): any {
           has_unpublished_changes: S.optional(S.Boolean),
           draft_updated_at: S.optional(S.NullOr(S.Number)),
           url: S.optional(S.String),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -18342,7 +18434,7 @@ function __c212(j: number): any {
           has_unpublished_changes: S.optional(S.Boolean),
           draft_updated_at: S.optional(S.NullOr(S.Number)),
           url: S.optional(S.String),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -18402,7 +18494,7 @@ function __c213(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           views: S.optional(S.Number),
-          conversions: S.optional(S.Number),
+          conversations: S.optional(S.Number),
           reactions: S.optional(S.Number),
           happy_reaction_percentage: S.optional(S.Number),
           neutral_reaction_percentage: S.optional(S.Number),
@@ -18429,7 +18521,7 @@ function __c213(j: number): any {
           has_unpublished_changes: S.optional(S.Boolean),
           draft_updated_at: S.optional(S.NullOr(S.Number)),
           url: S.optional(S.NullOr(S.String)),
-          parent_ids: S.optional(__S(9376, __c293, 0)),
+          parent_ids: S.optional(__S(9408, __c294, 0)),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -18593,9 +18685,9 @@ function __c219(j: number): any {
           type: S.optional(S.String),
           id: S.optional(S.String),
           created_at: S.optional(S.Number),
-          contact: S.optional(S.NullOr(__S(9440, __c295, 0))),
-          company: S.optional(S.NullOr(__S(9440, __c295, 0))),
-          author: S.optional(S.NullOr(__S(9473, __c296, 1))),
+          contact: S.optional(S.NullOr(__S(9472, __c296, 0))),
+          company: S.optional(S.NullOr(__S(9472, __c296, 0))),
+          author: S.optional(S.NullOr(__S(9505, __c297, 1))),
           body: S.optional(S.String),
         }),
       ).annotate({ identifier: "Note" });
@@ -18704,7 +18796,7 @@ function __c223(j: number): any {
           url: S.String,
           created_at: S.Number,
           updated_at: S.Number,
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
         }),
       ).annotate({ identifier: "ContentImportSource" });
   }
@@ -18718,7 +18810,7 @@ function __c224(j: number): any {
           json_blocks: S.optional(__S(4928, __c154, 0)),
           body_markdown: S.optional(S.String),
           locale: S.optional(S.String),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -18744,7 +18836,7 @@ function __c225(j: number): any {
           ai_sales_agent_availability: S.optional(S.Boolean),
           created_at: S.optional(S.Number),
           updated_at: S.optional(S.Number),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
         }),
       ).annotate({ identifier: "ContentSnippet" });
   }
@@ -18759,6 +18851,7 @@ function __c226(j: number): any {
           subject: S.optional(S.String),
           attachment_urls: S.optional(__S(7264, __c227, 0)),
           created_at: S.optional(S.Number),
+          message_type: S.optional(S.String),
           brand_id: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/conversations", code: 200 })),
       ).annotate({ identifier: "CreateConversationRequest" });
@@ -18864,7 +18957,7 @@ function __c232(j: number): any {
           external_id: S.optional(S.String),
           external_created_at: S.optional(S.NullOr(S.Number)),
           external_updated_at: S.optional(S.NullOr(S.Number)),
-          custom_attributes: S.optional(S.NullOr(__S(7680, __c240, 0))),
+          custom_attributes: S.optional(S.NullOr(__S(7712, __c241, 0))),
         }).pipe(
           T.Http({
             method: "POST",
@@ -18887,7 +18980,7 @@ function __c233(j: number): any {
           created_at: S.optional(S.Number),
           updated_at: S.optional(S.Number),
           type: S.optional(S.String),
-          custom_attributes: S.optional(__S(7680, __c240, 0)),
+          custom_attributes: S.optional(__S(7712, __c241, 0)),
         }),
       ).annotate({ identifier: "CustomObjectInstance" });
   }
@@ -18901,6 +18994,8 @@ function __c234(j: number): any {
           model: S.String,
           description: S.optional(S.String),
           messenger_writable: S.optional(S.Boolean),
+          data_type: S.String,
+          options: S.optional(__S(7553, __c236, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/data_attributes", code: 200 })),
       ).annotate({ identifier: "CreateDataAttributeRequest" });
   }
@@ -18936,15 +19031,27 @@ function __c236(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          value: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CreateDataAttributeRequestOptionsItem" });
+    case 1:
+      return S.Array(__S(7552, __c236, 0));
+  }
+}
+function __c237(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           name: S.String,
           description: S.optional(S.String),
           http_method: S.optional(S.String),
           url: S.optional(S.String),
           body: S.optional(S.String),
           direct_fin_usage: S.optional(S.Boolean),
-          audiences: S.optional(__S(10400, __c325, 0)),
-          headers: S.optional(__S(7585, __c237, 1)),
-          data_inputs: S.optional(__S(7617, __c238, 1)),
+          audiences: S.optional(__S(10432, __c326, 0)),
+          headers: S.optional(__S(7617, __c238, 1)),
+          data_inputs: S.optional(__S(7649, __c239, 1)),
           customer_authentication: S.optional(S.Boolean),
           bypass_authentication: S.optional(S.Boolean),
           validate_missing_attributes: S.optional(S.Boolean),
@@ -18954,7 +19061,7 @@ function __c236(j: number): any {
       ).annotate({ identifier: "CreateDataConnectorRequest" });
   }
 }
-function __c237(j: number): any {
+function __c238(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -18964,7 +19071,7 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "CreateDataConnectorRequestHeadersItem" });
     case 1:
-      return S.Array(__S(7584, __c237, 0));
+      return S.Array(__S(7616, __c238, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18976,7 +19083,7 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "DataConnectorDetailDataInputsItem" });
     case 3:
-      return S.Array(__S(7586, __c237, 2));
+      return S.Array(__S(7618, __c238, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -18987,7 +19094,7 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "DataConnectorDetailResponseFieldsItem" });
     case 5:
-      return S.Array(__S(7588, __c237, 4));
+      return S.Array(__S(7620, __c238, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -18997,7 +19104,7 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "DataConnectorDetailObjectMappingsItemAttributeMappingsItem" });
     case 7:
-      return S.Array(__S(7590, __c237, 6));
+      return S.Array(__S(7622, __c238, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -19006,18 +19113,18 @@ function __c237(j: number): any {
         }),
       ).annotate({ identifier: "DataConnectorDetailObjectMappingsItemReferenceMappingsItem" });
     case 9:
-      return S.Array(__S(7592, __c237, 8));
+      return S.Array(__S(7624, __c238, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           response_object_path: S.optional(S.String),
           intercom_object_type: S.optional(S.String),
-          attribute_mappings: S.optional(__S(7591, __c237, 7)),
-          reference_mappings: S.optional(__S(7593, __c237, 9)),
+          attribute_mappings: S.optional(__S(7623, __c238, 7)),
+          reference_mappings: S.optional(__S(7625, __c238, 9)),
         }),
       ).annotate({ identifier: "DataConnectorDetailObjectMappingsItem" });
     case 11:
-      return S.Array(__S(7594, __c237, 10));
+      return S.Array(__S(7626, __c238, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
@@ -19028,18 +19135,18 @@ function __c237(j: number): any {
           state: S.optional(S.String),
           url: S.optional(S.NullOr(S.String)),
           body: S.optional(S.String),
-          headers: S.optional(__S(7585, __c237, 1)),
+          headers: S.optional(__S(7617, __c238, 1)),
           http_method: S.optional(S.String),
           direct_fin_usage: S.optional(S.Boolean),
-          audiences: S.optional(__S(10400, __c325, 0)),
+          audiences: S.optional(__S(10432, __c326, 0)),
           execution_type: S.optional(S.NullOr(S.String)),
           configuration_response_type: S.optional(S.NullOr(S.String)),
           data_transformation_type: S.optional(S.NullOr(S.String)),
           client_function_name: S.optional(S.NullOr(S.String)),
           client_function_timeout_ms: S.optional(S.NullOr(S.Number)),
-          data_inputs: S.optional(__S(7587, __c237, 3)),
-          response_fields: S.optional(__S(7589, __c237, 5)),
-          object_mappings: S.optional(__S(7595, __c237, 11)),
+          data_inputs: S.optional(__S(7619, __c238, 3)),
+          response_fields: S.optional(__S(7621, __c238, 5)),
+          object_mappings: S.optional(__S(7627, __c238, 11)),
           token_ids: S.optional(__S(7264, __c227, 0)),
           customer_authentication: S.optional(S.Boolean),
           bypass_authentication: S.optional(S.Boolean),
@@ -19053,7 +19160,7 @@ function __c237(j: number): any {
       ).annotate({ identifier: "DataConnectorDetail" });
   }
 }
-function __c238(j: number): any {
+function __c239(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19066,26 +19173,26 @@ function __c238(j: number): any {
         }),
       ).annotate({ identifier: "CreateDataConnectorRequestDataInputsItem" });
     case 1:
-      return S.Array(__S(7616, __c238, 0));
-  }
-}
-function __c239(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          errors: S.optional(__S(7680, __c240, 0)),
-        }),
-      ).annotate({ identifier: "Error422Body" });
+      return S.Array(__S(7648, __c239, 0));
   }
 }
 function __c240(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
+      return S.suspend(() =>
+        S.Struct({
+          errors: S.optional(__S(7712, __c241, 0)),
+        }),
+      ).annotate({ identifier: "Error422Body" });
   }
 }
 function __c241(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c242(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19095,12 +19202,12 @@ function __c241(j: number): any {
           user_id: S.optional(S.String),
           id: S.optional(S.String),
           email: S.optional(S.String),
-          metadata: S.optional(__S(7680, __c240, 0)),
+          metadata: S.optional(__S(7712, __c241, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/events", code: 200 })),
       ).annotate({ identifier: "CreateDataEventRequest" });
   }
 }
-function __c242(j: number): any {
+function __c243(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19111,7 +19218,7 @@ function __c242(j: number): any {
       ).annotate({ identifier: "CreateDataExportRequest" });
   }
 }
-function __c243(j: number): any {
+function __c244(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19124,7 +19231,7 @@ function __c243(j: number): any {
       ).annotate({ identifier: "CreateExportReportingDataEnqueueRequest" });
   }
 }
-function __c244(j: number): any {
+function __c245(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19137,7 +19244,7 @@ function __c244(j: number): any {
       ).annotate({ identifier: "CreateExportReportingDataEnqueueResponse" });
   }
 }
-function __c245(j: number): any {
+function __c246(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19150,12 +19257,12 @@ function __c245(j: number): any {
           locale: S.String,
           source_id: S.Number,
           external_id: S.String,
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
         }).pipe(T.Http({ method: "POST", uri: "/ai/external_pages", code: 200 })),
       ).annotate({ identifier: "CreateExternalPageRequest" });
   }
 }
-function __c246(j: number): any {
+function __c247(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19172,7 +19279,7 @@ function __c246(j: number): any {
           locale: S.String,
           source_id: S.Number,
           external_id: S.String,
-          audience_ids: S.optional(__S(9376, __c293, 0)),
+          audience_ids: S.optional(__S(9408, __c294, 0)),
           created_at: S.Number,
           updated_at: S.Number,
           last_ingested_at: S.Number,
@@ -19180,7 +19287,7 @@ function __c246(j: number): any {
       ).annotate({ identifier: "ExternalPage" });
   }
 }
-function __c247(j: number): any {
+function __c248(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19200,7 +19307,7 @@ function __c247(j: number): any {
       ).annotate({ identifier: "CreateHelpCenterRedirectRequest" });
   }
 }
-function __c248(j: number): any {
+function __c249(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19218,7 +19325,7 @@ function __c248(j: number): any {
       ).annotate({ identifier: "HelpCenterRedirect" });
   }
 }
-function __c249(j: number): any {
+function __c250(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19228,7 +19335,7 @@ function __c249(j: number): any {
           body_markdown: S.optional(S.String),
           author_id: S.Number,
           owner_id: S.Number,
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -19236,7 +19343,7 @@ function __c249(j: number): any {
       ).annotate({ identifier: "CreateInternalArticleRequest" });
   }
 }
-function __c250(j: number): any {
+function __c251(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19251,7 +19358,7 @@ function __c250(j: number): any {
           created_at: S.optional(S.Number),
           updated_at: S.optional(S.Number),
           locale: S.optional(S.String),
-          audience_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          audience_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
           ai_chatbot_availability: S.optional(S.Boolean),
           ai_copilot_availability: S.optional(S.Boolean),
           ai_sales_agent_availability: S.optional(S.Boolean),
@@ -19259,7 +19366,7 @@ function __c250(j: number): any {
       ).annotate({ identifier: "CreateInternalArticleResponse" });
   }
 }
-function __c251(j: number): any {
+function __c252(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19276,7 +19383,7 @@ function __c251(j: number): any {
           subject: S.optional(S.String),
           body: S.optional(S.String),
           template: S.optional(S.String),
-          from: S.optional(__S(8032, __c251, 0)),
+          from: S.optional(__S(8064, __c252, 0)),
           to: S.optional(S.Unknown),
           cc: S.optional(S.Unknown),
           bcc: S.optional(S.Unknown),
@@ -19298,7 +19405,7 @@ function __c251(j: number): any {
       ).annotate({ identifier: "Message" });
   }
 }
-function __c252(j: number): any {
+function __c253(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19309,13 +19416,13 @@ function __c252(j: number): any {
           state: S.optional(S.String),
           deliver_silently: S.optional(S.Boolean),
           labels: S.optional(__S(7264, __c227, 0)),
-          reactions: S.optional(__S(8096, __c253, 0)),
-          newsfeed_assignments: S.optional(__S(8098, __c253, 2)),
+          reactions: S.optional(__S(8128, __c254, 0)),
+          newsfeed_assignments: S.optional(__S(8130, __c254, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/news/news_items", code: 200 })),
       ).annotate({ identifier: "CreateNewsItemRequest" });
   }
 }
-function __c253(j: number): any {
+function __c254(j: number): any {
   switch (j) {
     case 0:
       return S.Array(/*@__PURE__*/ S.NullOr(S.String));
@@ -19327,7 +19434,7 @@ function __c253(j: number): any {
         }),
       ).annotate({ identifier: "NewsfeedAssignment" });
     case 2:
-      return S.Array(__S(8097, __c253, 1));
+      return S.Array(__S(8129, __c254, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -19338,10 +19445,10 @@ function __c253(j: number): any {
           body: S.optional(S.String),
           sender_id: S.optional(S.Number),
           state: S.optional(S.String),
-          newsfeed_assignments: S.optional(__S(8098, __c253, 2)),
-          labels: S.optional(__S(8096, __c253, 0)),
+          newsfeed_assignments: S.optional(__S(8130, __c254, 2)),
+          labels: S.optional(__S(8128, __c254, 0)),
           cover_image_url: S.optional(S.NullOr(S.String)),
-          reactions: S.optional(__S(8096, __c253, 0)),
+          reactions: S.optional(__S(8128, __c254, 0)),
           deliver_silently: S.optional(S.Boolean),
           created_at: S.optional(S.Number),
           updated_at: S.optional(S.Number),
@@ -19349,7 +19456,7 @@ function __c253(j: number): any {
       ).annotate({ identifier: "NewsItem" });
   }
 }
-function __c254(j: number): any {
+function __c255(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19361,7 +19468,7 @@ function __c254(j: number): any {
       ).annotate({ identifier: "CreateNoteRequest" });
   }
 }
-function __c255(j: number): any {
+function __c256(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19370,7 +19477,7 @@ function __c255(j: number): any {
           exception_date: S.String,
           exception_type: S.String,
           name: S.optional(S.String),
-          time_intervals: S.optional(S.NullOr(__S(8257, __c258, 1))),
+          time_intervals: S.optional(S.NullOr(__S(8289, __c259, 1))),
           recurring_annually: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -19382,7 +19489,7 @@ function __c255(j: number): any {
       ).annotate({ identifier: "CreateOfficeHoursExceptionRequest" });
   }
 }
-function __c256(j: number): any {
+function __c257(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19393,7 +19500,7 @@ function __c256(j: number): any {
           exception_date: S.optional(S.String),
           exception_type: S.optional(S.String),
           name: S.optional(S.NullOr(S.String)),
-          time_intervals: S.optional(S.NullOr(__S(8225, __c257, 1))),
+          time_intervals: S.optional(S.NullOr(__S(8257, __c258, 1))),
           recurring_annually: S.optional(S.Boolean),
           created_at: S.optional(S.Number),
           updated_at: S.optional(S.Number),
@@ -19401,7 +19508,7 @@ function __c256(j: number): any {
       ).annotate({ identifier: "OfficeHoursException" });
   }
 }
-function __c257(j: number): any {
+function __c258(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19412,10 +19519,10 @@ function __c257(j: number): any {
         }),
       ).annotate({ identifier: "OfficeHoursTimeInterval" });
     case 1:
-      return S.Array(__S(8224, __c257, 0));
+      return S.Array(__S(8256, __c258, 0));
   }
 }
-function __c258(j: number): any {
+function __c259(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19425,10 +19532,10 @@ function __c258(j: number): any {
         }),
       ).annotate({ identifier: "OfficeHoursTimeIntervalInput" });
     case 1:
-      return S.Array(__S(8256, __c258, 0));
+      return S.Array(__S(8288, __c259, 0));
   }
 }
-function __c259(j: number): any {
+function __c260(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19438,7 +19545,7 @@ function __c259(j: number): any {
       ).annotate({ identifier: "ArchiveContactRequest" });
   }
 }
-function __c260(j: number): any {
+function __c261(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19451,19 +19558,19 @@ function __c260(j: number): any {
       ).annotate({ identifier: "ArchiveContactResponse" });
   }
 }
-function __c261(j: number): any {
+function __c262(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           time_zone_name: S.String,
-          time_intervals: __S(8257, __c258, 1),
+          time_intervals: __S(8289, __c259, 1),
         }).pipe(T.Http({ method: "POST", uri: "/office_hours_schedules", code: 200 })),
       ).annotate({ identifier: "CreateOfficeHoursScheduleRequest" });
   }
 }
-function __c262(j: number): any {
+function __c263(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19472,7 +19579,7 @@ function __c262(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           time_zone_name: S.optional(S.String),
-          time_intervals: S.optional(__S(8225, __c257, 1)),
+          time_intervals: S.optional(__S(8257, __c258, 1)),
           twenty_four_seven: S.optional(S.Boolean),
           created_at: S.optional(S.Number),
           updated_at: S.optional(S.Number),
@@ -19480,7 +19587,7 @@ function __c262(j: number): any {
       ).annotate({ identifier: "OfficeHoursSchedule" });
   }
 }
-function __c263(j: number): any {
+function __c264(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19491,7 +19598,7 @@ function __c263(j: number): any {
           size: S.optional(S.Number),
           website: S.optional(S.String),
           industry: S.optional(S.String),
-          custom_attributes: S.optional(__S(7680, __c240, 0)),
+          custom_attributes: S.optional(__S(7712, __c241, 0)),
           remote_created_at: S.optional(S.Number),
           update_last_request_at: S.optional(S.Boolean),
           monthly_spend: S.optional(S.Number),
@@ -19499,13 +19606,13 @@ function __c263(j: number): any {
       ).annotate({ identifier: "CreateOrUpdateCompanyRequest" });
   }
 }
-function __c264(j: number): any {
+function __c265(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           phone: S.String,
-          custom_attributes: S.optional(__S(8480, __c265, 0)),
+          custom_attributes: S.optional(__S(8512, __c266, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/phone_call_redirects", code: 200 })),
       ).annotate({ identifier: "CreatePhoneSwitchRequest" });
     case 1:
@@ -19517,13 +19624,13 @@ function __c264(j: number): any {
       ).annotate({ identifier: "PhoneSwitch" });
   }
 }
-function __c265(j: number): any {
+function __c266(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c266(j: number): any {
+function __c267(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19539,20 +19646,20 @@ function __c266(j: number): any {
         }),
       ).annotate({ identifier: "CreateTagResponseUsersItem" });
     case 2:
-      return S.Array(__S(8513, __c266, 1));
+      return S.Array(__S(8545, __c267, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           id: S.optional(S.String),
           name: S.optional(S.String),
-          users: S.optional(S.NullOr(__S(8514, __c266, 2))),
-          companies: S.optional(S.NullOr(__S(8514, __c266, 2))),
+          users: S.optional(S.NullOr(__S(8546, __c267, 2))),
+          companies: S.optional(S.NullOr(__S(8546, __c267, 2))),
         }),
       ).annotate({ identifier: "CreateTagResponse" });
   }
 }
-function __c267(j: number): any {
+function __c268(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -19560,19 +19667,19 @@ function __c267(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ticket_type_id: S.String,
-          contacts: __S(8544, __c267, 0),
+          contacts: __S(8576, __c268, 0),
           conversation_to_link_id: S.optional(S.String),
           company_id: S.optional(S.String),
           created_at: S.optional(S.Number),
           ticket_attributes: S.optional(__S(6368, __c199, 0)),
-          assignment: S.optional(__S(8576, __c268, 0)),
+          assignment: S.optional(__S(8608, __c269, 0)),
           channel: S.optional(S.String),
           skip_notifications: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/tickets", code: 200 })),
       ).annotate({ identifier: "CreateTicketRequest" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19583,7 +19690,7 @@ function __c268(j: number): any {
       ).annotate({ identifier: "CreateTicketRequestAssignment" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19597,7 +19704,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "CreateTicketTypeRequest" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19619,7 +19726,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "CreateTicketTypeAttributeRequest" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19634,12 +19741,12 @@ function __c271(j: number): any {
       return S.suspend(() =>
         S.Struct({
           user_id: S.optional(S.String),
-          event_summaries: S.optional(__S(8672, __c271, 0)),
+          event_summaries: S.optional(__S(8704, __c272, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/events/summaries", code: 200 })),
       ).annotate({ identifier: "DataEventSummariesRequest" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19649,7 +19756,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "DeleteArticleRequest" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19661,7 +19768,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "DeletedArticleObject" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19671,22 +19778,22 @@ function __c274(j: number): any {
       ).annotate({ identifier: "DeleteAudienceRequest" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           conversation_id: S.String,
-          message: __S(8832, __c276, 0),
-          user: __S(8960, __c280, 0),
-          conversation_metadata: S.optional(__S(8897, __c278, 1)),
-          attachments: S.optional(__S(8865, __c277, 1)),
+          message: __S(8864, __c277, 0),
+          user: __S(8992, __c281, 0),
+          conversation_metadata: S.optional(__S(8929, __c279, 1)),
+          attachments: S.optional(__S(8897, __c278, 1)),
           environment: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/fin/ask", code: 200 })),
       ).annotate({ identifier: "AskFinRequest" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19700,19 +19807,19 @@ function __c276(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          attributes: S.optional(__S(7680, __c240, 0)),
+          attributes: S.optional(__S(7712, __c241, 0)),
         }),
       ).annotate({ identifier: "FinAgentAttributeErrorsUser" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(__S(8833, __c276, 1)),
-          conversation: S.optional(__S(8833, __c276, 1)),
+          user: S.optional(__S(8865, __c277, 1)),
+          conversation: S.optional(__S(8865, __c277, 1)),
         }),
       ).annotate({ identifier: "FinAgentAttributeErrors" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19725,7 +19832,7 @@ function __c277(j: number): any {
         }),
       ).annotate({ identifier: "FinAgentAttachment" });
     case 1:
-      return S.Array(__S(8864, __c277, 0));
+      return S.Array(__S(8896, __c278, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -19734,31 +19841,31 @@ function __c277(j: number): any {
           user_id: S.optional(S.String),
           status: S.optional(S.String),
           created_at_ms: S.optional(S.String),
-          errors: S.optional(__S(8834, __c276, 2)),
+          errors: S.optional(__S(8866, __c277, 2)),
         }),
       ).annotate({ identifier: "AskFinResponse" });
-  }
-}
-function __c278(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(8832, __c276, 0));
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          history: S.optional(__S(8896, __c278, 0)),
-          attributes: S.optional(__S(8928, __c279, 0)),
-        }),
-      ).annotate({ identifier: "FinAgentConversationMetadata" });
   }
 }
 function __c279(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.Unknown);
+      return S.Array(__S(8864, __c277, 0));
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          history: S.optional(__S(8928, __c279, 0)),
+          attributes: S.optional(__S(8960, __c280, 0)),
+        }),
+      ).annotate({ identifier: "FinAgentConversationMetadata" });
   }
 }
 function __c280(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.Unknown);
+  }
+}
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19766,12 +19873,12 @@ function __c280(j: number): any {
           id: S.String,
           name: S.optional(S.String),
           email: S.optional(S.String),
-          attributes: S.optional(__S(8928, __c279, 0)),
+          attributes: S.optional(__S(8960, __c280, 0)),
         }),
       ).annotate({ identifier: "FinAgentUser" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19783,7 +19890,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "DeleteCollectionRequest" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19793,7 +19900,7 @@ function __c282(j: number): any {
       ).annotate({ identifier: "DeleteCompanyRequest" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19812,7 +19919,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "DeleteContactResponse" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19824,7 +19931,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "DeleteContentImportSourceRequest" });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19834,7 +19941,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "DeleteContentSnippetRequest" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19845,7 +19952,7 @@ function __c286(j: number): any {
       ).annotate({ identifier: "DeleteConversationRequest" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19855,7 +19962,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "DeleteConversationAttributeRequest" });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19872,7 +19979,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "DeleteConversationAttributeOptionRequest" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19889,7 +19996,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "DeleteCustomObjectInstancesByExternalIdRequest" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19901,7 +20008,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "CustomObjectInstanceDeleted" });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19913,7 +20020,7 @@ function __c291(j: number): any {
       return S.suspend(() =>
         S.Struct({
           custom_object_type_identifier: S.String.pipe(T.Label()),
-          external_id: __S(9312, __c291, 0).pipe(T.Query()),
+          external_id: __S(9344, __c292, 0).pipe(T.Query(), T.QueryParams()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -19924,7 +20031,7 @@ function __c291(j: number): any {
       ).annotate({ identifier: "DeleteCustomObjectInstancesByIdRequest" });
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19935,13 +20042,13 @@ function __c292(j: number): any {
       ).annotate({ identifier: "AttachContactToACompanyRequest" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19953,7 +20060,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "CompanyPlan" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -19964,13 +20071,13 @@ function __c295(j: number): any {
       ).annotate({ identifier: "CompanyNoteCompany" });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          primary_team_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
-          secondary_team_ids: S.optional(S.NullOr(__S(9376, __c293, 0))),
+          primary_team_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
+          secondary_team_ids: S.optional(S.NullOr(__S(9408, __c294, 0))),
         }),
       ).annotate({ identifier: "TeamPriorityLevel" });
     case 1:
@@ -19985,15 +20092,15 @@ function __c296(j: number): any {
           away_mode_reassign: S.optional(S.Boolean),
           away_status_reason_id: S.optional(S.NullOr(S.Number)),
           has_inbox_seat: S.optional(S.Boolean),
-          team_ids: S.optional(__S(9376, __c293, 0)),
+          team_ids: S.optional(__S(9408, __c294, 0)),
           avatar: S.optional(S.NullOr(S.String)),
-          team_priority_level: S.optional(S.NullOr(__S(9472, __c296, 0))),
-          role: S.optional(S.NullOr(__S(9408, __c294, 0))),
+          team_priority_level: S.optional(S.NullOr(__S(9504, __c297, 0))),
+          role: S.optional(S.NullOr(__S(9440, __c295, 0))),
         }),
       ).annotate({ identifier: "Admin" });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20009,32 +20116,32 @@ function __c297(j: number): any {
       ).annotate({ identifier: "Segment" });
   }
 }
-function __c298(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(__S(9504, __c297, 0));
-  }
-}
 function __c299(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9408, __c294, 0));
+      return S.Array(__S(9536, __c298, 0));
   }
 }
 function __c300(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(__S(9440, __c295, 0));
+  }
+}
+function __c301(j: number): any {
+  switch (j) {
+    case 0:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          tags: S.optional(__S(9568, __c299, 0)),
+          tags: S.optional(__S(9600, __c300, 0)),
         }),
       ).annotate({ identifier: "CompanyTags" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          segments: S.optional(__S(9536, __c298, 0)),
+          segments: S.optional(__S(9568, __c299, 0)),
         }),
       ).annotate({ identifier: "CompanySegments" });
     case 2:
@@ -20043,18 +20150,18 @@ function __c300(j: number): any {
           type: S.optional(S.String),
           id: S.optional(S.String),
           created_at: S.optional(S.Number),
-          company: S.optional(S.NullOr(__S(9440, __c295, 0))),
-          author: S.optional(S.NullOr(__S(9473, __c296, 1))),
+          company: S.optional(S.NullOr(__S(9472, __c296, 0))),
+          author: S.optional(S.NullOr(__S(9505, __c297, 1))),
           body: S.optional(S.String),
         }),
       ).annotate({ identifier: "CompanyNote" });
     case 3:
-      return S.Array(__S(9602, __c300, 2));
+      return S.Array(__S(9634, __c301, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
-          notes: S.optional(__S(9603, __c300, 3)),
+          notes: S.optional(__S(9635, __c301, 3)),
         }),
       ).annotate({ identifier: "CompanyNotes" });
     case 5:
@@ -20064,7 +20171,7 @@ function __c300(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           app_id: S.optional(S.String),
-          plan: S.optional(__S(9408, __c294, 0)),
+          plan: S.optional(__S(9440, __c295, 0)),
           company_id: S.optional(S.String),
           remote_created_at: S.optional(S.Number),
           created_at: S.optional(S.Number),
@@ -20076,15 +20183,15 @@ function __c300(j: number): any {
           monthly_spend: S.optional(S.Number),
           session_count: S.optional(S.Number),
           user_count: S.optional(S.Number),
-          custom_attributes: S.optional(__S(7680, __c240, 0)),
-          tags: S.optional(__S(9600, __c300, 0)),
-          segments: S.optional(__S(9601, __c300, 1)),
-          notes: S.optional(__S(9604, __c300, 4)),
+          custom_attributes: S.optional(__S(7712, __c241, 0)),
+          tags: S.optional(__S(9632, __c301, 0)),
+          segments: S.optional(__S(9633, __c301, 1)),
+          notes: S.optional(__S(9636, __c301, 4)),
         }),
       ).annotate({ identifier: "Company" });
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20094,7 +20201,7 @@ function __c301(j: number): any {
       ).annotate({ identifier: "DeleteDataConnectorRequest" });
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20104,7 +20211,7 @@ function __c302(j: number): any {
       ).annotate({ identifier: "DeleteExternalPageRequest" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20121,7 +20228,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "DeleteHelpCenterRedirectRequest" });
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20133,7 +20240,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "DeleteInternalArticleRequest" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20143,7 +20250,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "DeleteNewsItemRequest" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20160,7 +20267,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "DeleteOfficeHoursExceptionRequest" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20172,7 +20279,7 @@ function __c307(j: number): any {
       ).annotate({ identifier: "DeleteOfficeHoursExceptionResponse" });
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20182,7 +20289,7 @@ function __c308(j: number): any {
       ).annotate({ identifier: "DeleteOfficeHoursScheduleRequest" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20192,7 +20299,7 @@ function __c309(j: number): any {
       ).annotate({ identifier: "DeleteTagRequest" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20202,7 +20309,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "DeleteTicketRequest" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20219,7 +20326,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "DetachContactFromACompanyRequest" });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20233,7 +20340,7 @@ function __c312(j: number): any {
       ).annotate({ identifier: "AttachContactToConversationRequest" });
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20243,16 +20350,16 @@ function __c313(j: number): any {
         }),
       ).annotate({ identifier: "ConversationParticipantsResponseCustomersItem" });
     case 1:
-      return S.Array(__S(10016, __c313, 0));
+      return S.Array(__S(10048, __c314, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          customers: __S(10017, __c313, 1),
+          customers: __S(10049, __c314, 1),
         }),
       ).annotate({ identifier: "ConversationParticipantsResponse" });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20270,7 +20377,7 @@ function __c314(j: number): any {
       ).annotate({ identifier: "DetachContactFromConversationRequest" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20287,7 +20394,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "DetachSubscriptionTypeToContactRequest" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20298,7 +20405,7 @@ function __c316(j: number): any {
       ).annotate({ identifier: "DetachTagFromArticleRequest" });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20311,7 +20418,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "DetachTagFromContactRequest" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20328,7 +20435,7 @@ function __c318(j: number): any {
       ).annotate({ identifier: "DetachTagFromContentSnippetRequest" });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20346,7 +20453,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "DetachTagFromConversationRequest" });
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20363,7 +20470,7 @@ function __c320(j: number): any {
       ).annotate({ identifier: "DetachTagFromInternalArticleRequest" });
   }
 }
-function __c321(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20375,7 +20482,7 @@ function __c321(j: number): any {
       ).annotate({ identifier: "DetachTagFromTicketRequest" });
   }
 }
-function __c322(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20396,7 +20503,7 @@ function __c322(j: number): any {
       ).annotate({ identifier: "BannerDismiss" });
   }
 }
-function __c323(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20408,7 +20515,7 @@ function __c323(j: number): any {
       ).annotate({ identifier: "DownloadDataExportRequest" });
   }
 }
-function __c324(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20420,13 +20527,13 @@ function __c324(j: number): any {
       ).annotate({ identifier: "AttachSubscriptionTypeToContactRequest" });
   }
 }
-function __c325(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c326(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20437,22 +20544,22 @@ function __c326(j: number): any {
         }),
       ).annotate({ identifier: "Translation" });
     case 1:
-      return S.Array(__S(10432, __c326, 0));
+      return S.Array(__S(10464, __c327, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           type: S.optional(S.String),
           id: S.optional(S.String),
           state: S.optional(S.String),
-          default_translation: S.optional(__S(10432, __c326, 0)),
-          translations: S.optional(__S(10433, __c326, 1)),
+          default_translation: S.optional(__S(10464, __c327, 0)),
+          translations: S.optional(__S(10465, __c327, 1)),
           consent_type: S.optional(S.String),
-          content_types: S.optional(__S(10400, __c325, 0)),
+          content_types: S.optional(__S(10432, __c326, 0)),
         }),
       ).annotate({ identifier: "SubscriptionType" });
   }
 }
-function __c327(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
@@ -20460,19 +20567,19 @@ function __c327(j: number): any {
       return S.suspend(() =>
         S.Struct({
           ticket_type_id: S.String,
-          contacts: __S(10464, __c327, 0),
+          contacts: __S(10496, __c328, 0),
           conversation_to_link_id: S.optional(S.String),
           company_id: S.optional(S.String),
           created_at: S.optional(S.Number),
           ticket_attributes: S.optional(__S(6368, __c199, 0)),
-          assignment: S.optional(__S(8576, __c268, 0)),
+          assignment: S.optional(__S(8608, __c269, 0)),
           channel: S.optional(S.String),
           skip_notifications: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/tickets/enqueue", code: 200 })),
       ).annotate({ identifier: "EnqueueCreateTicketRequest" });
   }
 }
-function __c328(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20488,13 +20595,13 @@ function __c328(j: number): any {
       ).annotate({ identifier: "Jobs" });
   }
 }
-function __c329(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           conversation_id: S.optional(S.String),
-          user: S.optional(__S(8960, __c280, 0)),
+          user: S.optional(__S(8992, __c281, 0)),
           context: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/fin/escalate", code: 200 })),
       ).annotate({ identifier: "EscalateFinConversationRequest" });
@@ -20508,7 +20615,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "EscalateFinConversationResponse" });
   }
 }
-function __c330(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20540,12 +20647,12 @@ function __c330(j: number): any {
           export_version: S.optional(S.String),
           exported_at: S.optional(S.String),
           app_id: S.optional(S.Number),
-          workflow: S.optional(__S(10561, __c330, 1)),
+          workflow: S.optional(__S(10593, __c331, 1)),
         }),
       ).annotate({ identifier: "WorkflowExport" });
   }
 }
-function __c331(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20555,7 +20662,7 @@ function __c331(j: number): any {
       ).annotate({ identifier: "FindTagRequest" });
   }
 }
-function __c332(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20565,7 +20672,7 @@ function __c332(j: number): any {
       ).annotate({ identifier: "GetACompanyByIdRequest" });
   }
 }
-function __c333(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20575,7 +20682,7 @@ function __c333(j: number): any {
       ).annotate({ identifier: "GetAdminRequest" });
   }
 }
-function __c334(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20585,7 +20692,7 @@ function __c334(j: number): any {
       ).annotate({ identifier: "GetArticleRequest" });
   }
 }
-function __c335(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20595,7 +20702,7 @@ function __c335(j: number): any {
       ).annotate({ identifier: "GetArticleDraftRequest" });
   }
 }
-function __c336(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -20626,7 +20733,7 @@ function __c336(j: number): any {
       ).annotate({ identifier: "ArticleVersion" });
   }
 }
-function __c337(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

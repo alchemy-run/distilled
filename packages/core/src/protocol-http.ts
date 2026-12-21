@@ -1,7 +1,3 @@
-import * as Effect from "effect/Effect";
-import * as Headers from "effect/http/Headers";
-import * as HttpBody from "effect/http/HttpBody";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
 /**
  * Generic REST protocol machinery, shared by SDK protocols.
  *
@@ -12,6 +8,11 @@ import * as HttpClientRequest from "effect/http/HttpClientRequest";
  * decode-side helpers ({@link getProps}/{@link mapKeys}/
  * {@link matchTypedError}).
  */
+
+import * as Effect from "effect/Effect";
+import * as Headers from "effect/http/Headers";
+import * as HttpBody from "effect/http/HttpBody";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as AST from "effect/SchemaAST";
 import type * as Stream from "effect/Stream";
 import { getAnn, getProps, resolveNode } from "./annotations.ts";
@@ -25,15 +26,18 @@ import { restoreStack, suppressStack } from "./telemetry.ts";
 import {
   bodySymbol,
   commaDelimitedSymbol,
+  deepObjectSymbol,
   deepQuerySymbol,
   formDataFileSymbol,
   getErrorMatchers,
+  headerJsonSymbol,
   headerSymbol,
   httpBodySymbol,
   httpSymbol,
   keyDictionarySymbol,
   labelSymbol,
   labelEncodingSymbol,
+  queryParamsSymbol,
   querySymbol,
   stringEncodedSymbol,
   unionCasesSymbol,
@@ -68,6 +72,8 @@ export interface ResponseHeaderMember {
   readonly wire: string;
   /** The member is a number; the header's text is parsed. */
   readonly number: boolean;
+  /** The member's type, when the header carries it as JSON (`T.Header(name, { json: true })`). */
+  readonly json: AST.AST | undefined;
 }
 
 const noHeaderMembers: ReadonlyArray<ResponseHeaderMember> = [];
@@ -84,6 +90,7 @@ export const responseHeaderMembers = (outputAst: AST.AST): ReadonlyArray<Respons
       key: String(prop.name),
       wire: nameOf(prop, headerSymbol).toLowerCase(),
       number: resolveNode(prop.type)._tag === "Number",
+      json: hasPropAnn(prop, headerJsonSymbol) ? prop.type : undefined,
     });
   }
   members = found.length === 0 ? noHeaderMembers : found;
@@ -93,9 +100,11 @@ export const responseHeaderMembers = (outputAst: AST.AST): ReadonlyArray<Respons
 
 /**
  * Copy the response headers an output declares onto its decoded body. A
- * number member gets the header parsed; text that is not a number is kept
- * as sent, so strict validation reports it. A body that is not an object
- * (a raw root) is returned as is -- generators bind no headers there.
+ * number member gets the header parsed, and a JSON member gets it parsed
+ * and its keys mapped to their TS names; text that is not a number or not
+ * JSON is kept as sent, so strict validation reports it. A body that is not
+ * an object (a raw root) is returned as is -- generators bind no headers
+ * there.
  */
 export const withResponseHeaders = (
   members: ReadonlyArray<ResponseHeaderMember>,
@@ -110,11 +119,36 @@ export const withResponseHeaders = (
     const raw = headers[m.wire];
     if (raw === undefined) continue;
     result ??= { ...(body as Record<string, unknown>) };
+    if (m.json !== undefined) {
+      result[m.key] = jsonHeaderValue(m.json, raw);
+      continue;
+    }
     const parsed = m.number && raw.trim() !== "" ? Number(raw) : Number.NaN;
     result[m.key] = Number.isNaN(parsed) ? raw : parsed;
   }
   return result ?? body;
 };
+
+const jsonHeaderValue = (type: AST.AST, raw: string): unknown => {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return raw;
+  }
+  return mapKeys(type, parsed, "decode");
+};
+
+/**
+ * `value` as JSON text a header can carry: every character outside
+ * printable ASCII (DEL and above) escaped as `\uXXXX`, a character beyond
+ * U+FFFF as its two surrogate escapes. Throws what `JSON.stringify` throws.
+ */
+const jsonHeaderTextOrThrow = (value: unknown): string =>
+  JSON.stringify(value).replace(
+    /[\u007f-\uffff]/g,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`,
+  );
 //#endregion
 
 //#region Recursive wire-name mapping
@@ -151,13 +185,14 @@ const renameTable = (
           ]),
         ));
 
-/** The TS name of the first entry whose wire name is `wire` (not a list of spellings). */
+/** The TS name of the first entry that lists `wire` as one of its spellings. */
 const tsNameOf = (dict: KeyDictionaryEntries, wire: string): string | undefined => {
   const tables = tablesOf(dict);
   if (tables.first === undefined) {
     tables.first = new Map();
     for (const [ts, w] of Object.entries(dict))
-      if (typeof w === "string" && !tables.first.has(w)) tables.first.set(w, ts);
+      for (const spelling of typeof w === "string" ? [w] : w)
+        if (!tables.first.has(spelling)) tables.first.set(spelling, ts);
   }
   return tables.first.get(wire);
 };
@@ -565,9 +600,16 @@ export interface BuildRequestOptions {
    *   (`expand[0]=a&expand[1]=b`), the same rule as form-urlencoded bodies.
    *   Stripe needs this: its v2 API refuses `key[]` and repeated keys.
    *
-   * `T.CommaDelimited` and `T.DeepQuery` members keep their own spelling.
+   * `T.CommaDelimited`, `T.DeepObject`, `T.QueryParams` and `T.DeepQuery`
+   * members keep their own spelling.
    */
   readonly queryStyle?: "dotted" | "brackets";
+  /**
+   * The `Accept` header to send when nothing else sets one: neither a
+   * modeled `Accept` member, `headers`, nor the operation's `Http({ accept })`.
+   * The REST protocol passes the media type of the operation's response.
+   */
+  readonly accept?: string;
 }
 
 /**
@@ -576,8 +618,7 @@ export interface BuildRequestOptions {
  * so each segment is encoded on its own and the `/` separators are kept.
  * Leading slashes are dropped because the URI template already supplies one.
  */
-export const encodeGreedyLabel = (value: string): string =>
-  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `encodeLabel`, the one caller of this function, has refused such a value (`invalidLabel`)
+const encodeGreedyLabelOrThrow = (value: string): string =>
   value.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
 
 /**
@@ -632,8 +673,14 @@ interface MemberPlan {
   /** The schema marks the member optional (`S.optional`). */
   readonly optional: boolean;
   readonly stringEncoded: boolean;
+  /** A header member sent as JSON text (`T.Header(name, { json: true })`). */
+  readonly json: boolean;
   /** A list query member sent as one comma-separated parameter. */
   readonly commaDelimited: boolean;
+  /** An object query member sent in bracket notation (`k[a]=1`). */
+  readonly deepObject: boolean;
+  /** An object query member whose entries are sent as their own parameters. */
+  readonly queryParams: boolean;
   /** `mapKeys(type, value, "encode", rootDict)` returns the value unchanged. */
   readonly verbatim: boolean;
   /** A binary raw body (see {@link binaryBodySymbol}). */
@@ -701,7 +748,10 @@ const planFor = (inputAst: AST.AST): RequestPlan | SdkError => {
       greedy,
       optional: prop.type.context?.isOptional === true,
       stringEncoded: hasPropAnn(prop, stringEncodedSymbol),
+      json: hasPropAnn(prop, headerJsonSymbol),
       commaDelimited: hasPropAnn(prop, commaDelimitedSymbol),
+      deepObject: hasPropAnn(prop, deepObjectSymbol),
+      queryParams: hasPropAnn(prop, queryParamsSymbol),
       verbatim: rootDict === undefined && mapsVerbatim(prop.type, "encode"),
       binary: hasPropAnn(prop, binaryBodySymbol),
     });
@@ -770,7 +820,7 @@ export const unsendable = (cause: unknown): InvalidInput =>
  * lone UTF-16 surrogate, `"\ud800"`): `encodeURIComponent` throws `URIError`
  * on it, and no encoding keeps the name as written.
  */
-export const invalidLabel = (
+const invalidLabel = (
   member: string,
   value: unknown,
   greedy?: boolean,
@@ -793,20 +843,45 @@ export const invalidLabel = (
 };
 
 /**
- * A path label value, percent-encoded, or the {@link InvalidInput} that
- * {@link invalidLabel} refuses it with. A greedy label keeps its `/` and
- * encodes each segment ({@link encodeGreedyLabel}). Use it wherever a
- * caller's value goes into a URL path, so the check can't be skipped.
+ * Check a path label value: fails with the {@link InvalidInput} that
+ * {@link invalidLabel} refuses it with. For a value that the caller puts in a
+ * URL path itself, or checks once when a layer is built.
+ */
+export const checkLabel = (
+  member: string,
+  value: unknown,
+  greedy?: boolean,
+  optional?: boolean,
+): Effect.Effect<void, InvalidInput> => {
+  const refused = invalidLabel(member, value, greedy, optional);
+  return refused === undefined ? Effect.void : Effect.fail(refused);
+};
+
+/**
+ * A path label value, percent-encoded, or a failure with the
+ * {@link InvalidInput} that {@link invalidLabel} refuses it with. A greedy
+ * label keeps its `/` and encodes each segment
+ * ({@link encodeGreedyLabelOrThrow}). Use it wherever a caller's value goes
+ * into a URL path, so the check can't be skipped.
  */
 export const encodeLabel = (
   member: string,
   value: unknown,
   greedy?: boolean,
   optional?: boolean,
-): string | InvalidInput =>
-  invalidLabel(member, value, greedy, optional) ??
-  // oxlint-disable-next-line distilled/no-unguarded-throwing-builtin -- `encodeURIComponent` throws on one kind of text only: a string that holds half of an emoji (a "lone surrogate", such as "\ud83d"). `invalidLabel` has refused such a value
-  (greedy ? encodeGreedyLabel(String(value)) : encodeURIComponent(String(value)));
+): Effect.Effect<string, InvalidInput> => {
+  const refused = invalidLabel(member, value, greedy, optional);
+  if (refused !== undefined) return Effect.fail(refused);
+  const text = String(value);
+  return Effect.try({
+    try: () => (greedy ? encodeGreedyLabelOrThrow(text) : encodeURIComponent(text)),
+    catch: (cause) =>
+      new InvalidInput({
+        member,
+        message: `Input member ${member} cannot be ${JSON.stringify(String(value))}: ${String(cause)}`,
+      }),
+  });
+};
 
 /** One RFC 1123 DNS label: 1-63 letters, digits and `-`, no `-` at either end. */
 const HOST_LABEL = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
@@ -916,33 +991,41 @@ export const originFromConfig = (
  */
 export const buildRequest = (
   options: BuildRequestOptions,
-): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> => {
-  let request: HttpClientRequest.HttpClientRequest | InvalidInput | SdkError;
-  try {
-    // oxlint-disable-next-line distilled/or-throw -- per-call path: this one plain `try` turns whatever the request builder throws into `InvalidInput`, with no Effect step
-    request = requestOrThrow(options);
-  } catch (cause) {
-    request = unsendable(cause);
-  }
-  return request instanceof InvalidInput || request instanceof SdkError
-    ? Effect.fail(request)
-    : Effect.succeed(request);
-};
+): Effect.Effect<HttpClientRequest.HttpClientRequest, InvalidInput | SdkError> =>
+  Effect.gen(function* () {
+    const plan = planFor(options.inputAst);
+    if (plan instanceof SdkError) return yield* plan;
+    const { unwrap, input } = options;
+    const inputObj = yield* Effect.try({
+      try: () => ((unwrap ? unwrap(input) : input) ?? {}) as Record<string, unknown>,
+      catch: unsendable,
+    });
+    const labels = new Map<string, string>();
+    for (const m of plan.members) {
+      const value = m.bind === "label" ? inputObj[m.key] : undefined;
+      if (value === undefined) continue;
+      labels.set(m.key, yield* encodeLabel(m.key, value, m.greedy, m.optional));
+    }
+    return yield* Effect.try({
+      try: () => requestOrThrow(options, plan, inputObj, labels),
+      catch: unsendable,
+    });
+  });
 
-const requestOrThrow = ({
-  input,
-  unwrap,
-  inputAst,
-  baseUrl,
-  headers: baseHeaders,
-  mapMemberHeader,
-  unknownKeyToWire,
-  emptyJsonBody,
-  queryStyle,
-}: BuildRequestOptions): HttpClientRequest.HttpClientRequest | InvalidInput | SdkError => {
-  const inputObj = ((unwrap ? unwrap(input) : input) ?? {}) as Record<string, unknown>;
-  const plan = planFor(inputAst);
-  if (plan instanceof SdkError) return plan;
+const requestOrThrow = (
+  {
+    baseUrl,
+    headers: baseHeaders,
+    mapMemberHeader,
+    unknownKeyToWire,
+    emptyJsonBody,
+    queryStyle,
+    accept: defaultAccept,
+  }: BuildRequestOptions,
+  plan: RequestPlan,
+  inputObj: Record<string, unknown>,
+  labels: ReadonlyMap<string, string>,
+): HttpClientRequest.HttpClientRequest => {
   const { http, rootDict, members, known } = plan;
   let hasBodyMembers = plan.hasBodyMembers;
 
@@ -970,8 +1053,7 @@ const requestOrThrow = ({
     }
     switch (m.bind) {
       case "label": {
-        const encoded = encodeLabel(m.key, value, m.greedy, m.optional);
-        if (encoded instanceof InvalidInput) return encoded;
+        const encoded = labels.get(m.key)!;
         const preserve = m.preserve;
         const label =
           preserve !== undefined && !m.greedy
@@ -984,7 +1066,9 @@ const requestOrThrow = ({
         break;
       }
       case "header": {
-        const hVal = String(value);
+        const hVal = m.json
+          ? jsonHeaderTextOrThrow(m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict))
+          : String(value);
         headers[m.name] = mapMemberHeader ? mapMemberHeader(m.name, hVal) : hVal;
         if (m.name === "content-type") memberContentType = headers[m.name];
         break;
@@ -992,6 +1076,18 @@ const requestOrThrow = ({
       case "query":
         if (m.commaDelimited && Array.isArray(value)) {
           (query ??= new URLSearchParams()).append(m.name, value.map(String).join(","));
+        } else if ((m.deepObject || m.queryParams) && value !== null && typeof value === "object") {
+          const mapped = (
+            m.verbatim ? value : mapKeys(m.type, value, "encode", rootDict)
+          ) as Record<string, unknown>;
+          query ??= new URLSearchParams();
+          if (m.deepObject) {
+            for (const [k, v] of flattenToFormPairs({ [m.name]: mapped })) query.append(k, v);
+          } else {
+            for (const [k, v] of Object.entries(mapped)) {
+              if (v !== undefined && v !== null) appendQuery(query, k, v);
+            }
+          }
         } else if (queryStyle === "brackets") {
           query ??= new URLSearchParams();
           for (const [k, v] of flattenToFormPairs({ [m.name]: value })) query.append(k, v);
@@ -1052,6 +1148,11 @@ const requestOrThrow = ({
       : value;
     bodyKeys++;
     hasBodyMembers = true;
+  }
+
+  const accept = http.accept ?? defaultAccept;
+  if (accept !== undefined && !Object.keys(headers).some((k) => k.toLowerCase() === "accept")) {
+    headers.accept = accept;
   }
 
   const qs = query === undefined ? "" : query.toString();

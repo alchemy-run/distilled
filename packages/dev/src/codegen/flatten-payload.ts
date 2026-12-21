@@ -25,6 +25,7 @@
  * parameter wins and the body field is left out — the rule the OpenAPI
  * converter follows ("labels win, then query, then body").
  */
+
 import { ADDITIONAL_PROPERTIES_TRAIT } from "./members.ts";
 
 const PAYLOAD_TRAIT = "smithy.api#httpPayload";

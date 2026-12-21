@@ -604,7 +604,7 @@ export interface DeleteTemplateInput {
   templateIdentifier: string;
 }
 export interface DeleteTemplateResponse {}
-export type SensitiveString = string | redacted.Redacted<string>;
+export type SensitiveString = redacted.Redacted<string>;
 export type WAFConfigDataType =
   | "DefaultAction"
   | "VisibilityConfig"
@@ -618,7 +618,7 @@ export type WAFConfigDataType =
   | "TokenDomains"
   | (string & {});
 export interface GenerateRuleConfigurationRequest {
-  prompt: string | redacted.Redacted<string>;
+  prompt: redacted.Redacted<string>;
   ruleFirewallType: RuleFirewallType;
   ruleType: RuleType;
   wafConfigDataType?: WAFConfigDataType | undefined;
@@ -633,12 +633,12 @@ export interface GetAdminAccountRequest {
   accountId: string;
 }
 export type AdminPriority = number;
-export type SensitiveAccountName = string | redacted.Redacted<string>;
-export type SensitiveAccountEmail = string | redacted.Redacted<string>;
+export type SensitiveAccountName = redacted.Redacted<string>;
+export type SensitiveAccountEmail = redacted.Redacted<string>;
 export interface AccountReference {
   accountId: string;
-  name?: string | redacted.Redacted<string> | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
 }
 export type AccountReferenceList = AccountReference[];
 export type OrganizationalUnitId = string;
@@ -771,13 +771,13 @@ export interface ListAdminAccountsRequest {
   maxResults?: number | undefined;
   nextToken?: string | undefined;
 }
-export type SensitiveName = string | redacted.Redacted<string>;
-export type SensitiveEmail = string | redacted.Redacted<string>;
+export type SensitiveName = redacted.Redacted<string>;
+export type SensitiveEmail = redacted.Redacted<string>;
 export interface AdminAccountSummary {
   accountId: string;
   priority?: number | undefined;
-  name?: string | redacted.Redacted<string> | undefined;
-  email?: string | redacted.Redacted<string> | undefined;
+  name?: redacted.Redacted<string> | undefined;
+  email?: redacted.Redacted<string> | undefined;
 }
 export type AdminAccountSummaryList = AdminAccountSummary[];
 export interface ListAdminAccountsResponse {

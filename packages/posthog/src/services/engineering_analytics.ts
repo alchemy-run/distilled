@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,8 +51,56 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
+export interface CommitEngineeringAnalyticsRepoFailuresRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
+  date_from?: string | undefined;
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
+  date_to?: string | undefined;
+  /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
+  repo?: string | undefined;
+  /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
+  source_id?: string | undefined;
+}
+export type FailedCommitFailingWorkflowsList = Array<string>;
+export interface FailedCommit {
+  head_sha: string;
+  run_started_at: string;
+  duration_seconds: number | null;
+  failing_workflows: FailedCommitFailingWorkflowsList;
+}
+/** Most recent failed commits in this bucket. */
+export type CommitFailureBucketLatestFailuresList = Array<FailedCommit>;
+export interface CommitFailureBucket {
+  /** Most recent failed commits in this bucket. */
+  latest_failures: CommitFailureBucketLatestFailuresList;
+  bucket_start: string;
+  /** Only part of the calendar interval falls inside the selected window. */
+  partial: boolean;
+  /** Settled commits with at least one passing or failing workflow. */
+  conclusive: number;
+  /** Conclusive commits with at least one failed workflow. */
+  failed: number;
+  /** latest_failures holds fewer commits than failed counts. */
+  truncated: boolean;
+}
+export type RepoCommitFailuresBucketsList = Array<CommitFailureBucket>;
+export interface RepoCommitFailures {
+  buckets: RepoCommitFailuresBucketsList;
+  branch: string;
+  granularity: string;
+  /** Most failed commits that latest_failures lists per bucket. */
+  limit: number;
+}
 export interface EnableEngineeringAnalyticsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1032,7 +1086,9 @@ export type EngineeringAnalyticsJobAggregatesRequestRunScope =
   | "all"
   | "default_branch"
   | "merge_queue"
-  | "pull_request";
+  | "other"
+  | "pull_request"
+  | "schedule";
 export interface EngineeringAnalyticsJobAggregatesRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1044,7 +1100,7 @@ export interface EngineeringAnalyticsJobAggregatesRequest {
   date_to?: string | undefined;
   /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
   repo?: string | undefined;
-  /** Which group of runs to report on: 'all' (default) is every run; 'default_branch' is runs on master or main; 'pull_request' is runs on PR branches, excluding default-branch and merge-queue runs; 'merge_queue' is the gate runs the merge queue fired before a merge landed. Fork PRs carry no PR attribution (a GitHub limitation), so they appear only under 'all'. Any other value is a 400. */
+  /** Execution context. Default branch covers pushes to main or master. Pull requests include forks and drafts. Merge queue includes gate branches and merge groups. Other includes missing triggers. */
   run_scope?: EngineeringAnalyticsJobAggregatesRequestRunScope | (string & {}) | undefined;
   /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
   source_id?: string | undefined;
@@ -1066,7 +1122,7 @@ export interface WorkflowJobAggregate {
   queue_p50_seconds: number | null;
   /** Median duration of successful job instances, in seconds: cancelled and failed instances end early and would bias the percentile. Null if none succeeded. */
   p50_seconds: number | null;
-  /** 95th-percentile duration of successful job instances, in seconds: cancelled and failed instances end early and would bias the percentile. Null if none succeeded. */
+  /** 95th-percentile duration of successful job instances, in seconds: cancelled and failed instances end early and would bias the percentile. Null with fewer than 20 successes. */
   p95_seconds: number | null;
   /** Decisive failures over job instances with a pass-or-fail verdict (0-1). Skipped, cancelled, neutral, and action-required instances are excluded. Null if none reached a verdict. */
   failure_rate: number | null;
@@ -1355,6 +1411,123 @@ export interface WorkflowRunDetail {
 }
 export type EngineeringAnalyticsPrRunsResponseBodyList = Array<WorkflowRunDetail>;
 export type EngineeringAnalyticsPrRunsResponse = EngineeringAnalyticsPrRunsResponseBodyList;
+export type EngineeringAnalyticsPullRequestFlowRequestCohort =
+  | "closed"
+  | "failures"
+  | "gates"
+  | "merged"
+  | "opened"
+  | "ready"
+  | "reruns"
+  | "slowest";
+export interface EngineeringAnalyticsPullRequestFlowRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Evidence selection. Defaults to merged. */
+  cohort?: EngineeringAnalyticsPullRequestFlowRequestCohort | (string & {}) | undefined;
+  /** First UTC date or -7d, -14d or -28d. Defaults to -7d. */
+  date_from?: string | undefined;
+  /** Exclusive UTC date. Defaults to today. */
+  date_to?: string | undefined;
+  /** Restrict evidence to one UTC day. */
+  day?: string | undefined;
+  /** Skip this many matches. Returns up to 25. */
+  offset?: number | undefined;
+  /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
+  repo?: string | undefined;
+  /** Filter evidence by title, author or PR number. */
+  search?: string | undefined;
+  /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
+  source_id?: string | undefined;
+}
+export interface PullRequestPeriod {
+  /** First included UTC date. */
+  start: string;
+  /** Exclusive UTC end. */
+  end: string;
+  /** Created during the period. */
+  opened: number;
+  /** Closed without merging by latest closure date. */
+  closed: number;
+  /** Merged during the period. */
+  merged: number;
+  /** Merges with a valid creation timestamp. */
+  open_samples: number;
+  /** Merges with an observable ready time. */
+  ready_samples: number;
+  /** Median elapsed seconds from opening to merge, including draft time. */
+  median_open_seconds: number | null;
+  /** 90th percentile of elapsed seconds from opening to merge. */
+  p90_open_seconds: number | null;
+  /** Median elapsed seconds from last ready time to merge. */
+  median_ready_seconds: number | null;
+  /** Merges with conclusive PR CI on a known commit in the last seven days before merge. */
+  ci_samples: number;
+  /** Merges with failures on at least two distinct commits. */
+  repeated_failures: number;
+  /** Merges with GitHub PR run attempt metadata. */
+  rerun_samples: number;
+  /** Merges with a GitHub PR run past attempt one. */
+  reruns: number;
+  /** Merges with an observed queue gate. */
+  queued: number;
+  /** Merges with more than one gate branch. */
+  repeated_gates: number;
+}
+/** Daily observations in UTC. */
+export type PullRequestFlowDaysList = Array<PullRequestPeriod>;
+export interface PullRequestObservation {
+  /** Repository owner/name from the PR base. */
+  repository: string;
+  /** Repository pull request number. */
+  number: number;
+  /** Current title. */
+  title: string;
+  /** GitHub handle. */
+  author: string;
+  /** When the pull request opened. */
+  created_at: string | null;
+  /** When the pull request merged. */
+  merged_at: string | null;
+  /** Last recorded closure. */
+  closed_at: string | null;
+  /** Elapsed time including drafts. */
+  open_to_merge_seconds: number | null;
+  /** Elapsed time from last ready event, or creation when covered without transitions. */
+  ready_to_merge_seconds: number | null;
+  /** Distinct commits with a decisive PR run. */
+  commits: number;
+  /** Distinct commits with a failed PR run. */
+  failed_commits: number;
+  /** GitHub PR runs with a recorded attempt. */
+  github_runs: number;
+  /** Extra attempts of GitHub PR runs. */
+  reruns: number;
+  /** Distinct merge queue branches. */
+  gates: number;
+}
+/** Matching evidence in rank order. */
+export type PullRequestFlowItemsList = Array<PullRequestObservation>;
+export interface PullRequestFlow {
+  /** Selected period. */
+  current: PullRequestPeriod;
+  /** Immediately preceding equal period. */
+  previous: PullRequestPeriod;
+  /** Daily observations in UTC. */
+  days: PullRequestFlowDaysList;
+  /** Matching evidence in rank order. */
+  items: PullRequestFlowItemsList;
+  /** Oldest observed PR creation, a lower bound on history. */
+  earliest_opened_at: string | null;
+  /** Start of last successful PR sync. */
+  pull_requests_synced_at: string | null;
+  /** Start of last successful issue event sync. */
+  issue_events_synced_at: string | null;
+  /** Oldest contributing run sync. */
+  runs_synced_at: string | null;
+  /** Matching pull requests before pagination. */
+  total: number;
+}
 export interface EngineeringAnalyticsPullRequestFrictionRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1644,6 +1817,54 @@ export interface QuarantineRequestResult {
   /** Branch the pull request was opened from. */
   branch: string;
 }
+export interface EngineeringAnalyticsRepoHealthRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
+  date_from?: string | undefined;
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
+  date_to?: string | undefined;
+  /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
+  repo?: string | undefined;
+  /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
+  source_id?: string | undefined;
+}
+export interface RepoHealth {
+  /** Fraction of conclusive runs that succeeded (0-1) in the window. Skipped, cancelled, neutral, and action_required runs are excluded. Null if no run reached a verdict. */
+  success_rate: number | null;
+  /** Conclusive-run success rate over the previous window. Null if no run reached a verdict. */
+  success_rate_prev: number | null;
+  /** PRs merged in the window, all authors and bots included. billable_minutes and estimated_cost_usd cover every run in the window, including default-branch and unmerged PR runs, so dividing them by this count spreads all CI spend over the merges. */
+  merged_pr_count: number;
+  /** Merged-PR count over the previous window. */
+  merged_pr_count_prev: number;
+  /** PRs merged in the window whose title names a revert: GitHub's 'Revert "..."', the same wording after a conventional-commit type such as 'fix(scope): revert "..."', or a conventional-commit 'revert: ...' / 'revert(scope): ...' title. Counts the revert when it merges, not the change it undid, which may have merged in an earlier window. Same population as merged_pr_count. */
+  reverting_pr_count: number;
+  /** Reverting-PR count over the previous window. */
+  reverting_pr_count_prev: number;
+  /** reverting_pr_count divided by merged_pr_count: the share of merges that undid an earlier merge. The guardrail to watch when review requirements are loosened. Null when nothing merged. */
+  revert_share: number | null;
+  /** The same share over the previous window. Null when nothing merged. */
+  revert_share_prev: number | null;
+  /** Billable (self-hosted) job minutes in the window; null when the job-level source isn't synced. */
+  billable_minutes: number | null;
+  /** Estimated CI cost in USD (billable minutes x runner-tier rate); null when the job-level source isn't synced. */
+  estimated_cost_usd: number | null;
+  /** Estimated cost over the previous window; null when the job-level source isn't synced. */
+  estimated_cost_usd_prev: number | null;
+  /** estimated_cost_usd divided by merged_pr_count: the window's CI cost per merged PR. Null when the job-level source isn't synced or nothing merged. */
+  cost_per_merge_usd: number | null;
+  /** The same ratio over the previous window. Null when the job-level source isn't synced or nothing merged. */
+  cost_per_merge_usd_prev: number | null;
+  /** Median wall clock for a PR push round to settle fully green over the window: the window-level twin of time_to_green_series, same population and exclusions. Null when no fully green rounds. */
+  median_time_to_green_seconds: number | null;
+  /** The same median over the previous window. Null when no fully green rounds. */
+  median_time_to_green_seconds_prev: number | null;
+  /** Whether the job-level source is synced (cost and queue figures exist). */
+  jobs_available: boolean;
+  /** 'master' or 'main', picked by observed run volume in the window. */
+  default_branch: string;
+}
 export interface EngineeringAnalyticsRepoOverviewRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1749,18 +1970,10 @@ export interface RepoOverview {
   ready_to_merge_series: RepoOverviewReadyToMergeSeriesList;
   /** Reverting merges over all merges (all authors, bots included) per bucket across the window, oldest first, zero-filled, bucketed by revert_share_series_granularity. Empty buckets carry a null share; the whole series is empty when include_series=false. */
   revert_share_series: RepoOverviewRevertShareSeriesList;
-  /** Workflow runs started in the window, all branches and workflows. */
-  run_count: number;
-  /** Same count over the equal-length window immediately before date_from: the delta baseline. */
-  run_count_prev: number;
   /** Fraction of conclusive runs that succeeded (0-1) in the window. Skipped, cancelled, neutral, and action_required runs are excluded. Null if no run reached a verdict. */
   success_rate: number | null;
   /** Conclusive-run success rate over the previous window. Null if no run reached a verdict. */
   success_rate_prev: number | null;
-  /** Runs in the window that were a 2nd+ attempt (attempt > 1). */
-  rerun_cycles: number;
-  /** Re-run cycles over the previous window. */
-  rerun_cycles_prev: number;
   /** PRs merged in the window, all authors and bots included. billable_minutes and estimated_cost_usd cover every run in the window, including default-branch and unmerged PR runs, so dividing them by this count spreads all CI spend over the merges. */
   merged_pr_count: number;
   /** Merged-PR count over the previous window. */
@@ -1773,18 +1986,8 @@ export interface RepoOverview {
   revert_share: number | null;
   /** The same share over the previous window. Null when nothing merged. */
   revert_share_prev: number | null;
-  /** Median merged_at - created_at over PRs merged in the window, bots and drafts excluded. Coarse by design: draft and ready-for-review time are fused. Null when nothing merged. */
-  median_open_to_merge_seconds: number | null;
-  /** The same median over the previous window. Null when nothing merged. */
-  median_open_to_merge_seconds_prev: number | null;
-  /** Median per-PR ready_to_merge_seconds (the true cycle time: merged_at minus the last observed ready-for-review transition) over PRs merged in the window, bots and drafts excluded. Null when the issue-events table isn't synced or no merged PR has an observed value; fall back to median_open_to_merge_seconds and label it open-to-merge. */
-  median_ready_to_merge_seconds: number | null;
-  /** The same median over the previous window. Null when not observed. */
-  median_ready_to_merge_seconds_prev: number | null;
   /** Billable (self-hosted) job minutes in the window; null when the job-level source isn't synced. */
   billable_minutes: number | null;
-  /** Billable minutes over the previous window; null when the job-level source isn't synced. */
-  billable_minutes_prev: number | null;
   /** Estimated CI cost in USD (billable minutes x runner-tier rate); null when the job-level source isn't synced. */
   estimated_cost_usd: number | null;
   /** Estimated cost over the previous window; null when the job-level source isn't synced. */
@@ -1793,6 +1996,32 @@ export interface RepoOverview {
   cost_per_merge_usd: number | null;
   /** The same ratio over the previous window. Null when the job-level source isn't synced or nothing merged. */
   cost_per_merge_usd_prev: number | null;
+  /** Median wall clock for a PR push round to settle fully green over the window: the window-level twin of time_to_green_series, same population and exclusions. Null when no fully green rounds. */
+  median_time_to_green_seconds: number | null;
+  /** The same median over the previous window. Null when no fully green rounds. */
+  median_time_to_green_seconds_prev: number | null;
+  /** Whether the job-level source is synced (cost and queue figures exist). */
+  jobs_available: boolean;
+  /** 'master' or 'main', picked by observed run volume in the window. */
+  default_branch: string;
+  /** Workflow runs started in the window, all branches and workflows. */
+  run_count: number;
+  /** Same count over the equal-length window immediately before date_from: the delta baseline. */
+  run_count_prev: number;
+  /** Runs in the window that were a 2nd+ attempt (attempt > 1). */
+  rerun_cycles: number;
+  /** Re-run cycles over the previous window. */
+  rerun_cycles_prev: number;
+  /** Median merged_at - created_at over PRs merged in the window, bots and drafts excluded. Coarse by design: draft and ready-for-review time are fused. Null when nothing merged. */
+  median_open_to_merge_seconds: number | null;
+  /** The same median over the previous window. Null when nothing merged. */
+  median_open_to_merge_seconds_prev: number | null;
+  /** Median per-PR ready_to_merge_seconds (the true cycle time: merged_at minus the last observed ready-for-review transition) over PRs merged in the window, bots and drafts excluded. Null when the issue-events table isn't synced or no merged PR has an observed value; fall back to median_open_to_merge_seconds and label it open-to-merge. */
+  median_ready_to_merge_seconds: number | null;
+  /** The same median over the previous window. Null when not observed. */
+  median_ready_to_merge_seconds_prev: number | null;
+  /** Billable minutes over the previous window; null when the job-level source isn't synced. */
+  billable_minutes_prev: number | null;
   /** Slice of billable_minutes spent on merge-queue batch branches (trunk-merge/**); null when the job-level source isn't synced. */
   merge_queue_billable_minutes: number | null;
   /** Merge-queue billable minutes over the previous window; null when the job-level source isn't synced. */
@@ -1843,14 +2072,6 @@ export interface RepoOverview {
   merge_queue_skip_the_line_count: number | null;
   /** Skip-the-line entries over the previous window. Null when the Trunk source isn't synced. */
   merge_queue_skip_the_line_count_prev: number | null;
-  /** Median wall clock for a PR push round to settle fully green over the window: the window-level twin of time_to_green_series, same population and exclusions. Null when no fully green rounds. */
-  median_time_to_green_seconds: number | null;
-  /** The same median over the previous window. Null when no fully green rounds. */
-  median_time_to_green_seconds_prev: number | null;
-  /** Whether the job-level source is synced (cost and queue figures exist). */
-  jobs_available: boolean;
-  /** 'master' or 'main', picked by observed run volume in the window. */
-  default_branch: string;
   /** Bucket width of the cost_series trend, chosen to fit the window: 'hour', 'day', or 'week'. */
   cost_series_granularity: string;
   /** Bucket width of the time_to_green_series trend: 'hour', 'day', or 'week'. */
@@ -2151,11 +2372,75 @@ export interface TrunkQuarantineDebt {
   /** Maximum tests returned, oldest quarantine first. */
   limit: number;
 }
+export interface EngineeringAnalyticsWorkflowDurationsRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** Window start: relative ('-30d', '-8w') or ISO8601. Defaults to -30d. Any other value returns 400. */
+  date_from?: string | undefined;
+  /** Window end: relative or ISO8601. Defaults to now. Any other value returns 400. */
+  date_to?: string | undefined;
+  /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
+  repo?: string | undefined;
+  /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
+  source_id?: string | undefined;
+}
+/** * `all` - All * `default_branch` - Default Branch * `pull_request` - Pull Request * `merge_queue` - Merge Queue * `schedule` - Schedule * `other` - Other */
+export type WorkflowHealthRunScopeEnum =
+  | "all"
+  | "default_branch"
+  | "pull_request"
+  | "merge_queue"
+  | "schedule"
+  | "other";
+export interface WorkflowDuration {
+  /** Repository where the workflow ran. */
+  repo: RepoRef;
+  /** CI engine that ran the workflow. * `github_actions` - GitHub Actions * `depot_ci` - Depot CI */
+  ci_engine: CIEngineEnum;
+  /** GitHub workflow ID when available. Otherwise grouped by name. */
+  workflow_id: number | null;
+  /** Most recent name in this context. */
+  workflow_name: string;
+  /** Execution context determined by queue membership and trigger. * `all` - All * `default_branch` - Default Branch * `pull_request` - Pull Request * `merge_queue` - Merge Queue * `schedule` - Schedule * `other` - Other */
+  context: WorkflowHealthRunScopeEnum;
+  /** Successful runs used for the current duration. */
+  samples: number;
+  /** Successful runs used for the previous duration. */
+  previous_samples: number;
+  /** Median elapsed seconds from run start to final update. */
+  median_seconds: number | null;
+  /** Median for the preceding equal window. */
+  previous_median_seconds: number | null;
+  /** Current minus previous median. Null for incomparable samples. */
+  change_seconds: number | null;
+  /** Nearest-rank 95th percentile with at least 20 samples. */
+  p95_seconds: number | null;
+  /** Longest sampled run. Use with ci_engine. */
+  slowest_run_id: number | null;
+  /** Duration of the longest sampled run. */
+  slowest_seconds: number | null;
+}
+/** Durations by workflow and execution context. */
+export type WorkflowDurationReportItemsList = Array<WorkflowDuration>;
+export interface WorkflowDurationReport {
+  /** Durations by workflow and execution context. */
+  items: WorkflowDurationReportItemsList;
+  /** Start of the preceding equal window. */
+  previous_from: string;
+  /** Start of the current window and exclusive end of the previous one. */
+  current_from: string;
+  /** Exclusive upper bound on run starts, capped at the last known sync. */
+  current_to: string;
+  /** Oldest run source sync time, or null if any sync time is unknown. */
+  runs_synced_at: string | null;
+}
 export type EngineeringAnalyticsWorkflowHealthRequestRunScope =
   | "all"
   | "default_branch"
   | "merge_queue"
-  | "pull_request";
+  | "other"
+  | "pull_request"
+  | "schedule";
 export interface EngineeringAnalyticsWorkflowHealthRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -2167,7 +2452,7 @@ export interface EngineeringAnalyticsWorkflowHealthRequest {
   date_to?: string | undefined;
   /** 'owner/name' repository to scope to when the selected source syncs several repositories (from the `sources` list). Defaults to the source's first repository. */
   repo?: string | undefined;
-  /** Which group of runs to report on: 'all' (default) is every run; 'default_branch' is runs on master or main; 'pull_request' is runs on PR branches, excluding default-branch and merge-queue runs; 'merge_queue' is the gate runs the merge queue fired before a merge landed. Fork PRs carry no PR attribution (a GitHub limitation), so they appear only under 'all'. Any other value is a 400. */
+  /** Execution context. Default branch covers pushes to main or master. Pull requests include forks and drafts. Merge queue includes gate branches and merge groups. Other includes missing triggers. */
   run_scope?: EngineeringAnalyticsWorkflowHealthRequestRunScope | (string & {}) | undefined;
   /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
   source_id?: string | undefined;
@@ -2205,7 +2490,7 @@ export interface WorkflowHealthItem {
   success_rate: number | null;
   /** Median duration in seconds over successful runs only: cancelled (superseded) and failed runs end early and would bias the percentile. Runs under 10 seconds that did no work are excluded when longer successful runs exist. An all-fast workflow uses every successful run. Null if no run succeeded in the window. */
   p50_seconds: number | null;
-  /** 95th-percentile duration in seconds over successful runs only: cancelled (superseded) and failed runs end early and would bias the percentile. Runs under 10 seconds that did no work are excluded when longer successful runs exist. An all-fast workflow uses every successful run. Null if no run succeeded in the window. */
+  /** 95th-percentile duration in seconds over successful runs only: cancelled (superseded) and failed runs end early and would bias the percentile. Runs under 10 seconds that did no work are excluded when longer successful runs exist. An all-fast workflow uses every successful run. Null with fewer than 20 such runs in the window. */
   p95_seconds: number | null;
   /** When the most recent decisive failure started, or null. */
   last_failure_at: string | null;
@@ -2311,7 +2596,9 @@ export type EngineeringAnalyticsWorkflowRunnerCostsRequestRunScope =
   | "all"
   | "default_branch"
   | "merge_queue"
-  | "pull_request";
+  | "other"
+  | "pull_request"
+  | "schedule";
 export interface EngineeringAnalyticsWorkflowRunnerCostsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -2323,7 +2610,7 @@ export interface EngineeringAnalyticsWorkflowRunnerCostsRequest {
   date_to?: string | undefined;
   /** 'owner/name' repository the workflow belongs to. */
   repo: string;
-  /** Which group of runs to report on: 'all' (default) is every run; 'default_branch' is runs on master or main; 'pull_request' is runs on PR branches, excluding default-branch and merge-queue runs; 'merge_queue' is the gate runs the merge queue fired before a merge landed. Fork PRs carry no PR attribution (a GitHub limitation), so they appear only under 'all'. Any other value is a 400. */
+  /** Execution context. Default branch covers pushes to main or master. Pull requests include forks and drafts. Merge queue includes gate branches and merge groups. Other includes missing triggers. */
   run_scope?: EngineeringAnalyticsWorkflowRunnerCostsRequestRunScope | (string & {}) | undefined;
   /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
   source_id?: string | undefined;
@@ -2349,7 +2636,9 @@ export type EngineeringAnalyticsWorkflowRunsRequestRunScope =
   | "all"
   | "default_branch"
   | "merge_queue"
-  | "pull_request";
+  | "other"
+  | "pull_request"
+  | "schedule";
 export interface EngineeringAnalyticsWorkflowRunsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -2361,7 +2650,7 @@ export interface EngineeringAnalyticsWorkflowRunsRequest {
   date_to?: string | undefined;
   /** 'owner/name' repository the workflow belongs to. */
   repo: string;
-  /** Which group of runs to report on: 'all' (default) is every run; 'default_branch' is runs on master or main; 'pull_request' is runs on PR branches, excluding default-branch and merge-queue runs; 'merge_queue' is the gate runs the merge queue fired before a merge landed. Fork PRs carry no PR attribution (a GitHub limitation), so they appear only under 'all'. Any other value is a 400. */
+  /** Execution context. Default branch covers pushes to main or master. Pull requests include forks and drafts. Merge queue includes gate branches and merge groups. Other includes missing triggers. */
   run_scope?: EngineeringAnalyticsWorkflowRunsRequestRunScope | (string & {}) | undefined;
   /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
   source_id?: string | undefined;
@@ -2505,7 +2794,9 @@ export type RunEngineeringAnalyticsWorkflowActivityRequestRunScope =
   | "all"
   | "default_branch"
   | "merge_queue"
-  | "pull_request";
+  | "other"
+  | "pull_request"
+  | "schedule";
 export interface RunEngineeringAnalyticsWorkflowActivityRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -2517,7 +2808,7 @@ export interface RunEngineeringAnalyticsWorkflowActivityRequest {
   date_to?: string | undefined;
   /** 'owner/name' repository the workflow belongs to. */
   repo: string;
-  /** Which group of runs to report on: 'all' (default) is every run; 'default_branch' is runs on master or main; 'pull_request' is runs on PR branches, excluding default-branch and merge-queue runs; 'merge_queue' is the gate runs the merge queue fired before a merge landed. Fork PRs carry no PR attribution (a GitHub limitation), so they appear only under 'all'. Any other value is a 400. */
+  /** Execution context. Default branch covers pushes to main or master. Pull requests include forks and drafts. Merge queue includes gate branches and merge groups. Other includes missing triggers. */
   run_scope?: RunEngineeringAnalyticsWorkflowActivityRequestRunScope | (string & {}) | undefined;
   /** Connected GitHub data warehouse source to read from. Defaults to the oldest connected GitHub source that the `sources` list reports as synced, when the team has more than one. */
   source_id?: string | undefined;
@@ -2530,6 +2821,24 @@ export interface UpdateEngineeringAnalyticsCiSignalsConfigRequest {
   /** Enable or disable every CI signal detector atomically. */
   enabled: boolean;
 }
+export type CommitEngineeringAnalyticsRepoFailuresError = BadRequest | PosthogOpError;
+/** Default-branch commits with CI failures over the full window, grouped by first workflow start in the window. Only settled commits with a pass or failure count. Each workflow's latest run determines its result. Only pushes and runs with no recorded trigger count. */
+export const commitEngineeringAnalyticsRepoFailures: API.OperationMethod<
+  CommitEngineeringAnalyticsRepoFailuresRequest,
+  RepoCommitFailures,
+  CommitEngineeringAnalyticsRepoFailuresError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(176, __c11, 0) as any as S.Schema<CommitEngineeringAnalyticsRepoFailuresRequest>,
+  output: __S(181, __c11, 5) as any as S.Schema<RepoCommitFailures>,
+  errors: [BadRequest],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CommitEngineeringAnalyticsRepoFailures",
+}));
+
 export type EnableEngineeringAnalyticsError = PosthogOpError;
 /** Enable engineering analytics for this project. Creates the project's managed warehouse views and opts it into the background work (view sync after each GitHub or Depot load, the daily test census, CI failure log collection). Safe to call again: an enabled project stays enabled. */
 export const enableEngineeringAnalytics: API.OperationMethod<
@@ -2538,8 +2847,8 @@ export const enableEngineeringAnalytics: API.OperationMethod<
   EnableEngineeringAnalyticsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<EnableEngineeringAnalyticsRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<EnableEngineeringAnalyticsResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<EnableEngineeringAnalyticsRequest>,
+  output: __S(401, __c25, 1) as any as S.Schema<EnableEngineeringAnalyticsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2556,8 +2865,8 @@ export const engineeringAnalyticsAttentionPullRequests: API.OperationMethod<
   EngineeringAnalyticsAttentionPullRequestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<EngineeringAnalyticsAttentionPullRequestsRequest>,
-  output: __S(385, __c24, 1) as any as S.Schema<AttentionPullRequestList>,
+  input: __S(576, __c36, 0) as any as S.Schema<EngineeringAnalyticsAttentionPullRequestsRequest>,
+  output: __S(577, __c36, 1) as any as S.Schema<AttentionPullRequestList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2574,8 +2883,8 @@ export const engineeringAnalyticsAuthorFriction: API.OperationMethod<
   EngineeringAnalyticsAuthorFrictionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<EngineeringAnalyticsAuthorFrictionRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<AuthorFrictionList>,
+  input: __S(832, __c52, 0) as any as S.Schema<EngineeringAnalyticsAuthorFrictionRequest>,
+  output: __S(834, __c52, 2) as any as S.Schema<AuthorFrictionList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2592,8 +2901,8 @@ export const engineeringAnalyticsAuthorFrictionDetail: API.OperationMethod<
   EngineeringAnalyticsAuthorFrictionDetailError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(848, __c53, 0) as any as S.Schema<EngineeringAnalyticsAuthorFrictionDetailRequest>,
-  output: __S(851, __c53, 3) as any as S.Schema<AuthorFrictionDetail>,
+  input: __S(928, __c58, 0) as any as S.Schema<EngineeringAnalyticsAuthorFrictionDetailRequest>,
+  output: __S(931, __c58, 3) as any as S.Schema<AuthorFrictionDetail>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2610,8 +2919,8 @@ export const engineeringAnalyticsAuthorLlmSpend: API.OperationMethod<
   EngineeringAnalyticsAuthorLlmSpendError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(864, __c54, 0) as any as S.Schema<EngineeringAnalyticsAuthorLlmSpendRequest>,
-  output: __S(867, __c54, 3) as any as S.Schema<AuthorLLMSpendList>,
+  input: __S(944, __c59, 0) as any as S.Schema<EngineeringAnalyticsAuthorLlmSpendRequest>,
+  output: __S(947, __c59, 3) as any as S.Schema<AuthorLLMSpendList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2628,8 +2937,8 @@ export const engineeringAnalyticsAuthorWorkflowCosts: API.OperationMethod<
   EngineeringAnalyticsAuthorWorkflowCostsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c56, 0) as any as S.Schema<EngineeringAnalyticsAuthorWorkflowCostsRequest>,
-  output: __S(897, __c56, 1) as any as S.Schema<EngineeringAnalyticsAuthorWorkflowCostsResponse>,
+  input: __S(976, __c61, 0) as any as S.Schema<EngineeringAnalyticsAuthorWorkflowCostsRequest>,
+  output: __S(977, __c61, 1) as any as S.Schema<EngineeringAnalyticsAuthorWorkflowCostsResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2646,8 +2955,8 @@ export const engineeringAnalyticsBrokenTests: API.OperationMethod<
   EngineeringAnalyticsBrokenTestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<EngineeringAnalyticsBrokenTestsRequest>,
-  output: __S(931, __c58, 3) as any as S.Schema<BrokenTestsResult>,
+  input: __S(1008, __c63, 0) as any as S.Schema<EngineeringAnalyticsBrokenTestsRequest>,
+  output: __S(1011, __c63, 3) as any as S.Schema<BrokenTestsResult>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2664,8 +2973,8 @@ export const engineeringAnalyticsCiCards: API.OperationMethod<
   EngineeringAnalyticsCiCardsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<EngineeringAnalyticsCiCardsRequest>,
-  output: __S(961, __c60, 1) as any as S.Schema<CICardSummary>,
+  input: __S(0, __c0, 0) as any as S.Schema<EngineeringAnalyticsCiCardsRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<CICardSummary>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2682,8 +2991,8 @@ export const engineeringAnalyticsCiDataFreshness: API.OperationMethod<
   EngineeringAnalyticsCiDataFreshnessError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<EngineeringAnalyticsCiDataFreshnessRequest>,
-  output: __S(1, __c0, 1) as any as S.Schema<CIDataFreshness>,
+  input: __S(16, __c1, 0) as any as S.Schema<EngineeringAnalyticsCiDataFreshnessRequest>,
+  output: __S(17, __c1, 1) as any as S.Schema<CIDataFreshness>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2700,8 +3009,8 @@ export const engineeringAnalyticsCiFailureLogs: API.OperationMethod<
   EngineeringAnalyticsCiFailureLogsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<EngineeringAnalyticsCiFailureLogsRequest>,
-  output: __S(17, __c1, 1) as any as S.Schema<CIFailureLogs>,
+  input: __S(32, __c2, 0) as any as S.Schema<EngineeringAnalyticsCiFailureLogsRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<CIFailureLogs>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2718,8 +3027,8 @@ export const engineeringAnalyticsCiTimingContext: API.OperationMethod<
   EngineeringAnalyticsCiTimingContextError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<EngineeringAnalyticsCiTimingContextRequest>,
-  output: __S(51, __c3, 3) as any as S.Schema<CITimingContext>,
+  input: __S(64, __c4, 0) as any as S.Schema<EngineeringAnalyticsCiTimingContextRequest>,
+  output: __S(67, __c4, 3) as any as S.Schema<CITimingContext>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2736,8 +3045,8 @@ export const engineeringAnalyticsCurrentBranchHealth: API.OperationMethod<
   EngineeringAnalyticsCurrentBranchHealthError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<EngineeringAnalyticsCurrentBranchHealthRequest>,
-  output: __S(65, __c4, 1) as any as S.Schema<CurrentBranchHealth>,
+  input: __S(80, __c5, 0) as any as S.Schema<EngineeringAnalyticsCurrentBranchHealthRequest>,
+  output: __S(81, __c5, 1) as any as S.Schema<CurrentBranchHealth>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2754,8 +3063,8 @@ export const engineeringAnalyticsDeliveryComparison: API.OperationMethod<
   EngineeringAnalyticsDeliveryComparisonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<EngineeringAnalyticsDeliveryComparisonRequest>,
-  output: __S(85, __c5, 5) as any as S.Schema<DeliveryComparison>,
+  input: __S(96, __c6, 0) as any as S.Schema<EngineeringAnalyticsDeliveryComparisonRequest>,
+  output: __S(101, __c6, 5) as any as S.Schema<DeliveryComparison>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2772,8 +3081,8 @@ export const engineeringAnalyticsDeliverySummary: API.OperationMethod<
   EngineeringAnalyticsDeliverySummaryError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<EngineeringAnalyticsDeliverySummaryRequest>,
-  output: __S(101, __c6, 5) as any as S.Schema<DeliverySummary>,
+  input: __S(112, __c7, 0) as any as S.Schema<EngineeringAnalyticsDeliverySummaryRequest>,
+  output: __S(117, __c7, 5) as any as S.Schema<DeliverySummary>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2790,8 +3099,8 @@ export const engineeringAnalyticsDepotCiUsage: API.OperationMethod<
   EngineeringAnalyticsDepotCiUsageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<EngineeringAnalyticsDepotCiUsageRequest>,
-  output: __S(115, __c7, 3) as any as S.Schema<EngineeringAnalyticsDepotCiUsageResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<EngineeringAnalyticsDepotCiUsageRequest>,
+  output: __S(131, __c8, 3) as any as S.Schema<EngineeringAnalyticsDepotCiUsageResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2808,8 +3117,8 @@ export const engineeringAnalyticsDora: API.OperationMethod<
   EngineeringAnalyticsDoraError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<EngineeringAnalyticsDoraRequest>,
-  output: __S(133, __c8, 5) as any as S.Schema<DoraOverview>,
+  input: __S(144, __c9, 0) as any as S.Schema<EngineeringAnalyticsDoraRequest>,
+  output: __S(149, __c9, 5) as any as S.Schema<DoraOverview>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2826,8 +3135,8 @@ export const engineeringAnalyticsFlakyTests: API.OperationMethod<
   EngineeringAnalyticsFlakyTestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<EngineeringAnalyticsFlakyTestsRequest>,
-  output: __S(147, __c9, 3) as any as S.Schema<FlakyTestList>,
+  input: __S(160, __c10, 0) as any as S.Schema<EngineeringAnalyticsFlakyTestsRequest>,
+  output: __S(163, __c10, 3) as any as S.Schema<FlakyTestList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2844,8 +3153,8 @@ export const engineeringAnalyticsJobAggregates: API.OperationMethod<
   EngineeringAnalyticsJobAggregatesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<EngineeringAnalyticsJobAggregatesRequest>,
-  output: __S(163, __c10, 3) as any as S.Schema<EngineeringAnalyticsJobAggregatesResponse>,
+  input: __S(208, __c13, 0) as any as S.Schema<EngineeringAnalyticsJobAggregatesRequest>,
+  output: __S(211, __c13, 3) as any as S.Schema<EngineeringAnalyticsJobAggregatesResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2862,8 +3171,8 @@ export const engineeringAnalyticsJobLogInsights: API.OperationMethod<
   EngineeringAnalyticsJobLogInsightsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<EngineeringAnalyticsJobLogInsightsRequest>,
-  output: __S(197, __c12, 5) as any as S.Schema<JobLogInsights>,
+  input: __S(224, __c14, 0) as any as S.Schema<EngineeringAnalyticsJobLogInsightsRequest>,
+  output: __S(229, __c14, 5) as any as S.Schema<JobLogInsights>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2880,8 +3189,8 @@ export const engineeringAnalyticsLlmSpendCoverage: API.OperationMethod<
   EngineeringAnalyticsLlmSpendCoverageError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<EngineeringAnalyticsLlmSpendCoverageRequest>,
-  output: __S(209, __c13, 1) as any as S.Schema<LLMSpendCoverage>,
+  input: __S(240, __c15, 0) as any as S.Schema<EngineeringAnalyticsLlmSpendCoverageRequest>,
+  output: __S(241, __c15, 1) as any as S.Schema<LLMSpendCoverage>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2898,8 +3207,8 @@ export const engineeringAnalyticsMasterFailures: API.OperationMethod<
   EngineeringAnalyticsMasterFailuresError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<EngineeringAnalyticsMasterFailuresRequest>,
-  output: __S(227, __c14, 3) as any as S.Schema<EngineeringAnalyticsMasterFailuresResponse>,
+  input: __S(256, __c16, 0) as any as S.Schema<EngineeringAnalyticsMasterFailuresRequest>,
+  output: __S(259, __c16, 3) as any as S.Schema<EngineeringAnalyticsMasterFailuresResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2916,8 +3225,8 @@ export const engineeringAnalyticsPrCost: API.OperationMethod<
   EngineeringAnalyticsPrCostError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<EngineeringAnalyticsPrCostRequest>,
-  output: __S(243, __c15, 3) as any as S.Schema<PRCostSummary>,
+  input: __S(272, __c17, 0) as any as S.Schema<EngineeringAnalyticsPrCostRequest>,
+  output: __S(275, __c17, 3) as any as S.Schema<PRCostSummary>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2934,8 +3243,8 @@ export const engineeringAnalyticsPrLifecycle: API.OperationMethod<
   EngineeringAnalyticsPrLifecycleError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<EngineeringAnalyticsPrLifecycleRequest>,
-  output: __S(260, __c16, 4) as any as S.Schema<PRLifecycle>,
+  input: __S(288, __c18, 0) as any as S.Schema<EngineeringAnalyticsPrLifecycleRequest>,
+  output: __S(292, __c18, 4) as any as S.Schema<PRLifecycle>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2952,14 +3261,32 @@ export const engineeringAnalyticsPrRuns: API.OperationMethod<
   EngineeringAnalyticsPrRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c17, 0) as any as S.Schema<EngineeringAnalyticsPrRunsRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<EngineeringAnalyticsPrRunsResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<EngineeringAnalyticsPrRunsRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<EngineeringAnalyticsPrRunsResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EngineeringAnalyticsPrRuns",
+}));
+
+export type EngineeringAnalyticsPullRequestFlowError = BadRequest | PosthogOpError;
+/** Compare complete UTC days excluding bots and current drafts. Evidence filters leave totals unchanged. */
+export const engineeringAnalyticsPullRequestFlow: API.OperationMethod<
+  EngineeringAnalyticsPullRequestFlowRequest,
+  PullRequestFlow,
+  EngineeringAnalyticsPullRequestFlowError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(352, __c22, 0) as any as S.Schema<EngineeringAnalyticsPullRequestFlowRequest>,
+  output: __S(357, __c22, 5) as any as S.Schema<PullRequestFlow>,
+  errors: [BadRequest],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EngineeringAnalyticsPullRequestFlow",
 }));
 
 export type EngineeringAnalyticsPullRequestFrictionError = BadRequest | PosthogOpError;
@@ -2970,8 +3297,8 @@ export const engineeringAnalyticsPullRequestFriction: API.OperationMethod<
   EngineeringAnalyticsPullRequestFrictionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<EngineeringAnalyticsPullRequestFrictionRequest>,
-  output: __S(322, __c20, 2) as any as S.Schema<PullRequestFrictionDetail>,
+  input: __S(368, __c23, 0) as any as S.Schema<EngineeringAnalyticsPullRequestFrictionRequest>,
+  output: __S(370, __c23, 2) as any as S.Schema<PullRequestFrictionDetail>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2988,8 +3315,8 @@ export const engineeringAnalyticsPullRequests: API.OperationMethod<
   EngineeringAnalyticsPullRequestsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<EngineeringAnalyticsPullRequestsRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<PullRequestList>,
+  input: __S(384, __c24, 0) as any as S.Schema<EngineeringAnalyticsPullRequestsRequest>,
+  output: __S(385, __c24, 1) as any as S.Schema<PullRequestList>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3006,8 +3333,8 @@ export const engineeringAnalyticsPullRequestTimelines: API.OperationMethod<
   EngineeringAnalyticsPullRequestTimelinesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<EngineeringAnalyticsPullRequestTimelinesRequest>,
-  output: __S(361, __c22, 9) as any as S.Schema<PullRequestTimelines>,
+  input: __S(416, __c26, 0) as any as S.Schema<EngineeringAnalyticsPullRequestTimelinesRequest>,
+  output: __S(425, __c26, 9) as any as S.Schema<PullRequestTimelines>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3024,8 +3351,8 @@ export const engineeringAnalyticsQuarantine: API.OperationMethod<
   EngineeringAnalyticsQuarantineError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<EngineeringAnalyticsQuarantineRequest>,
-  output: __S(371, __c23, 3) as any as S.Schema<QuarantineFile>,
+  input: __S(432, __c27, 0) as any as S.Schema<EngineeringAnalyticsQuarantineRequest>,
+  output: __S(435, __c27, 3) as any as S.Schema<QuarantineFile>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3042,14 +3369,32 @@ export const engineeringAnalyticsQuarantineRequest2: API.OperationMethod<
   EngineeringAnalyticsQuarantineRequest2Error,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<EngineeringAnalyticsQuarantineRequestRequest>,
-  output: __S(465, __c29, 1) as any as S.Schema<QuarantineRequestResult>,
+  input: __S(448, __c28, 0) as any as S.Schema<EngineeringAnalyticsQuarantineRequestRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<QuarantineRequestResult>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "EngineeringAnalyticsQuarantineRequest2",
+}));
+
+export type EngineeringAnalyticsRepoHealthError = BadRequest | PosthogOpError;
+/** CI health, estimated cost and reverts for the selected and preceding windows. */
+export const engineeringAnalyticsRepoHealth: API.OperationMethod<
+  EngineeringAnalyticsRepoHealthRequest,
+  RepoHealth,
+  EngineeringAnalyticsRepoHealthError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(464, __c29, 0) as any as S.Schema<EngineeringAnalyticsRepoHealthRequest>,
+  output: __S(465, __c29, 1) as any as S.Schema<RepoHealth>,
+  errors: [BadRequest],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EngineeringAnalyticsRepoHealth",
 }));
 
 export type EngineeringAnalyticsRepoOverviewError = BadRequest | PosthogOpError;
@@ -3168,8 +3513,8 @@ export const engineeringAnalyticsTrunkQuarantine: API.OperationMethod<
   EngineeringAnalyticsTrunkQuarantineError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<EngineeringAnalyticsTrunkQuarantineRequest>,
-  output: __S(581, __c36, 5) as any as S.Schema<TrunkQuarantineDebt>,
+  input: __S(640, __c40, 0) as any as S.Schema<EngineeringAnalyticsTrunkQuarantineRequest>,
+  output: __S(645, __c40, 5) as any as S.Schema<TrunkQuarantineDebt>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3178,16 +3523,34 @@ export const engineeringAnalyticsTrunkQuarantine: API.OperationMethod<
   span: "EngineeringAnalyticsTrunkQuarantine",
 }));
 
+export type EngineeringAnalyticsWorkflowDurationsError = BadRequest | PosthogOpError;
+/** Successful workflow durations by execution context compared with the preceding equal window. */
+export const engineeringAnalyticsWorkflowDurations: API.OperationMethod<
+  EngineeringAnalyticsWorkflowDurationsRequest,
+  WorkflowDurationReport,
+  EngineeringAnalyticsWorkflowDurationsError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(656, __c41, 0) as any as S.Schema<EngineeringAnalyticsWorkflowDurationsRequest>,
+  output: __S(659, __c41, 3) as any as S.Schema<WorkflowDurationReport>,
+  errors: [BadRequest],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "EngineeringAnalyticsWorkflowDurations",
+}));
+
 export type EngineeringAnalyticsWorkflowHealthError = BadRequest | PosthogOpError;
-/** Per-workflow CI health over a window (default last 24 hours, maximum 366 days): run count, success rate, p50/p95 duration, last failure time, latest-run status, and a zero-filled run history bucketed by hour/day/week to fit the window. Success rate covers runs that succeeded or ended in a decisive failure. Skipped, cancelled, neutral, and action-required runs are excluded. p50/p95 are over successful runs only, so cancelled (superseded) and failed runs never bias the duration trend. Runs under 10 seconds that did no work are excluded when longer successful runs exist. An all-fast workflow uses every successful run. Optionally scope to a single git branch via `branch`, to one workflow via `workflow_name`, or to one run group via `run_scope` (default_branch, pull_request, merge_queue). Use this for 'is CI getting slower' and 'which workflow is the long pole'; compare two windows to get a trend. */
+/** Per-workflow CI health over a window (default last 24 hours, maximum 366 days): run count, success rate, p50/p95 duration, last failure time, latest-run status, and a zero-filled run history bucketed by hour/day/week to fit the window. Success rate covers runs that succeeded or ended in a decisive failure. Skipped, cancelled, neutral, and action-required runs are excluded. p50/p95 are over successful runs only, so cancelled (superseded) and failed runs never bias the duration trend. Runs under 10 seconds that did no work are excluded when longer successful runs exist. An all-fast workflow uses every successful run. Optionally scope to a single git branch via `branch`, to one workflow via `workflow_name`, or to one run group via `run_scope` (default_branch, pull_request, merge_queue, schedule, other). Use this for 'is CI getting slower' and 'which workflow is the long pole'; compare two windows to get a trend. */
 export const engineeringAnalyticsWorkflowHealth: API.OperationMethod<
   EngineeringAnalyticsWorkflowHealthRequest,
   EngineeringAnalyticsWorkflowHealthResponse,
   EngineeringAnalyticsWorkflowHealthError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<EngineeringAnalyticsWorkflowHealthRequest>,
-  output: __S(597, __c37, 5) as any as S.Schema<EngineeringAnalyticsWorkflowHealthResponse>,
+  input: __S(672, __c42, 0) as any as S.Schema<EngineeringAnalyticsWorkflowHealthRequest>,
+  output: __S(677, __c42, 5) as any as S.Schema<EngineeringAnalyticsWorkflowHealthResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3204,8 +3567,8 @@ export const engineeringAnalyticsWorkflowJobs: API.OperationMethod<
   EngineeringAnalyticsWorkflowJobsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<EngineeringAnalyticsWorkflowJobsRequest>,
-  output: __S(613, __c38, 5) as any as S.Schema<EngineeringAnalyticsWorkflowJobsResponse>,
+  input: __S(688, __c43, 0) as any as S.Schema<EngineeringAnalyticsWorkflowJobsRequest>,
+  output: __S(693, __c43, 5) as any as S.Schema<EngineeringAnalyticsWorkflowJobsResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3222,8 +3585,8 @@ export const engineeringAnalyticsWorkflowRunnerCosts: API.OperationMethod<
   EngineeringAnalyticsWorkflowRunnerCostsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<EngineeringAnalyticsWorkflowRunnerCostsRequest>,
-  output: __S(675, __c42, 3) as any as S.Schema<EngineeringAnalyticsWorkflowRunnerCostsResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<EngineeringAnalyticsWorkflowRunnerCostsRequest>,
+  output: __S(707, __c44, 3) as any as S.Schema<EngineeringAnalyticsWorkflowRunnerCostsResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3240,8 +3603,8 @@ export const engineeringAnalyticsWorkflowRuns: API.OperationMethod<
   EngineeringAnalyticsWorkflowRunsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<EngineeringAnalyticsWorkflowRunsRequest>,
-  output: __S(289, __c18, 1) as any as S.Schema<EngineeringAnalyticsWorkflowRunsResponse>,
+  input: __S(720, __c45, 0) as any as S.Schema<EngineeringAnalyticsWorkflowRunsRequest>,
+  output: __S(321, __c20, 1) as any as S.Schema<EngineeringAnalyticsWorkflowRunsResponse>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3258,8 +3621,8 @@ export const getEngineeringAnalyticsCiSignalsConfig: API.OperationMethod<
   GetEngineeringAnalyticsCiSignalsConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<GetEngineeringAnalyticsCiSignalsConfigRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<CISignalsConfig>,
+  input: __S(736, __c46, 0) as any as S.Schema<GetEngineeringAnalyticsCiSignalsConfigRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<CISignalsConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3276,8 +3639,8 @@ export const mergeEngineeringAnalyticsTeamTrend: API.OperationMethod<
   MergeEngineeringAnalyticsTeamTrendError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<MergeEngineeringAnalyticsTeamTrendRequest>,
-  output: __S(739, __c46, 3) as any as S.Schema<TeamMergeTrend>,
+  input: __S(768, __c48, 0) as any as S.Schema<MergeEngineeringAnalyticsTeamTrendRequest>,
+  output: __S(771, __c48, 3) as any as S.Schema<TeamMergeTrend>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3294,8 +3657,8 @@ export const runEngineeringAnalyticsFailureLogs: API.OperationMethod<
   RunEngineeringAnalyticsFailureLogsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<RunEngineeringAnalyticsFailureLogsRequest>,
-  output: __S(753, __c47, 1) as any as S.Schema<RunFailureLogs>,
+  input: __S(784, __c49, 0) as any as S.Schema<RunEngineeringAnalyticsFailureLogsRequest>,
+  output: __S(785, __c49, 1) as any as S.Schema<RunFailureLogs>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3305,15 +3668,15 @@ export const runEngineeringAnalyticsFailureLogs: API.OperationMethod<
 }));
 
 export type RunEngineeringAnalyticsRepoActivityError = BadRequest | PosthogOpError;
-/** Default-branch health as compact chart points over a window (default -30d), newest first, for the repo-hub run-activity chart. All of a commit's workflow runs are collapsed into ONE point per commit (head SHA): its earliest workflow start, wall-clock duration until the last workflow settled (null while any is still running), and an overall conclusion that is 'failure' if any workflow decisively failed, else 'success' when at least one passed, else 'neutral'. `branch` overrides the detected default branch. `truncated` is true when more commits matched than the cap, so the chart covers only the most recent commits. */
+/** Default-branch health as compact chart points over a window (default -30d), newest first, for the repo-hub run-activity chart. On main and master only pushes and runs without a recorded trigger count. Other branches include all triggers. Workflows form one point per commit (head SHA): its earliest workflow start, wall-clock duration until the last workflow settled (null while any is still running), and an overall conclusion that is 'failure' if any workflow decisively failed, else 'success' when at least one passed, else 'neutral'. `branch` overrides the detected default branch. `truncated` is true when more commits matched than the cap, so the chart covers only the most recent commits. */
 export const runEngineeringAnalyticsRepoActivity: API.OperationMethod<
   RunEngineeringAnalyticsRepoActivityRequest,
   WorkflowRunActivity,
   RunEngineeringAnalyticsRepoActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<RunEngineeringAnalyticsRepoActivityRequest>,
-  output: __S(786, __c49, 2) as any as S.Schema<WorkflowRunActivity>,
+  input: __S(800, __c50, 0) as any as S.Schema<RunEngineeringAnalyticsRepoActivityRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<WorkflowRunActivity>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3330,8 +3693,8 @@ export const runEngineeringAnalyticsWorkflow: API.OperationMethod<
   RunEngineeringAnalyticsWorkflowError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c50, 0) as any as S.Schema<RunEngineeringAnalyticsWorkflowRequest>,
-  output: __S(304, __c19, 0) as any as S.Schema<WorkflowRunDetail>,
+  input: __S(880, __c55, 0) as any as S.Schema<RunEngineeringAnalyticsWorkflowRequest>,
+  output: __S(336, __c21, 0) as any as S.Schema<WorkflowRunDetail>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3348,8 +3711,8 @@ export const runEngineeringAnalyticsWorkflowActivity: API.OperationMethod<
   RunEngineeringAnalyticsWorkflowActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c51, 0) as any as S.Schema<RunEngineeringAnalyticsWorkflowActivityRequest>,
-  output: __S(786, __c49, 2) as any as S.Schema<WorkflowRunActivity>,
+  input: __S(896, __c56, 0) as any as S.Schema<RunEngineeringAnalyticsWorkflowActivityRequest>,
+  output: __S(818, __c51, 2) as any as S.Schema<WorkflowRunActivity>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3366,8 +3729,8 @@ export const updateEngineeringAnalyticsCiSignalsConfig: API.OperationMethod<
   UpdateEngineeringAnalyticsCiSignalsConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c52, 0) as any as S.Schema<UpdateEngineeringAnalyticsCiSignalsConfigRequest>,
-  output: __S(720, __c45, 0) as any as S.Schema<CISignalsConfig>,
+  input: __S(912, __c57, 0) as any as S.Schema<UpdateEngineeringAnalyticsCiSignalsConfigRequest>,
+  output: __S(752, __c47, 0) as any as S.Schema<CISignalsConfig>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -3378,6 +3741,33 @@ export const updateEngineeringAnalyticsCiSignalsConfig: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/ci_cards/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EngineeringAnalyticsCiCardsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          open_prs: S.Number,
+          repos: S.Number,
+          stuck: S.Number,
+          failing_ci: S.Number,
+        }),
+      ).annotate({ identifier: "CICardSummary" });
+  }
+}
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3402,7 +3792,7 @@ function __c0(j: number): any {
       ).annotate({ identifier: "CIDataFreshness" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3422,8 +3812,8 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
-          jobs: __S(35, __c2, 3),
+          repo: __S(592, __c37, 0),
+          jobs: __S(51, __c3, 3),
           pr_number: S.Number,
           runs_attributed: S.Number,
           logs_available: S.Boolean,
@@ -3432,7 +3822,7 @@ function __c1(j: number): any {
       ).annotate({ identifier: "CIFailureLogs" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3442,11 +3832,11 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "CIFailureLogLine" });
     case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(48, __c3, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          lines: __S(33, __c2, 1),
+          lines: __S(49, __c3, 1),
           job_id: S.Number,
           run_id: S.Number,
           conclusion: S.String,
@@ -3458,10 +3848,10 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "CIJobFailureLog" });
     case 3:
-      return S.Array(__S(34, __c2, 2));
+      return S.Array(__S(50, __c3, 2));
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3502,11 +3892,11 @@ function __c3(j: number): any {
         }),
       ).annotate({ identifier: "CITimingSample" });
     case 2:
-      return S.Array(__S(49, __c3, 1));
+      return S.Array(__S(65, __c4, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          recent: __S(50, __c3, 2),
+          recent: __S(66, __c4, 2),
           default_branch: S.NullOr(S.String),
           window_days: S.Number,
           identity: S.String,
@@ -3521,7 +3911,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "CITimingContext" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3543,12 +3933,12 @@ function __c4(j: number): any {
           default_branch: S.String,
           settled_workflows: S.Number,
           failing_workflows: S.Number,
-          failing_workflow_names: __S(448, __c28, 0),
+          failing_workflow_names: __S(192, __c12, 0),
         }),
       ).annotate({ identifier: "CurrentBranchHealth" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3582,12 +3972,12 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          medians: S.NullOr(__S(81, __c5, 1)),
+          medians: S.NullOr(__S(97, __c6, 1)),
           github_team: S.String,
         }),
       ).annotate({ identifier: "TeamReadyToMergeMedians" });
     case 3:
-      return S.Array(__S(82, __c5, 2));
+      return S.Array(__S(98, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -3601,10 +3991,10 @@ function __c5(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          author_medians: __S(81, __c5, 1),
-          teams: __S(83, __c5, 3),
-          repo_medians: __S(81, __c5, 1),
-          pull_request: S.NullOr(__S(84, __c5, 4)),
+          author_medians: __S(97, __c6, 1),
+          teams: __S(99, __c6, 3),
+          repo_medians: __S(97, __c6, 1),
+          pull_request: S.NullOr(__S(100, __c6, 4)),
           author: S.String,
           has_membership_data: S.Boolean,
           review_data_available: S.Boolean,
@@ -3614,7 +4004,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "DeliveryComparison" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3658,16 +4048,16 @@ function __c6(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          scope: __S(98, __c6, 2),
-          repo: __S(98, __c6, 2),
+          scope: __S(114, __c7, 2),
+          repo: __S(114, __c7, 2),
         }),
       ).annotate({ identifier: "ScopeRepoDistribution" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          open_to_deploy: __S(99, __c6, 3),
-          open_to_merge: __S(99, __c6, 3),
-          merge_to_deploy: __S(99, __c6, 3),
+          open_to_deploy: __S(115, __c7, 3),
+          open_to_merge: __S(115, __c7, 3),
+          merge_to_deploy: __S(115, __c7, 3),
           deploy_data_available: S.Boolean,
           environment_scope: S.String,
           merged_pr_count: S.Number,
@@ -3677,18 +4067,18 @@ function __c6(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          cost_per_merged_pr_usd: __S(97, __c6, 1),
-          billable_minutes_per_merged_pr: __S(97, __c6, 1),
-          cost_per_push_usd: __S(97, __c6, 1),
-          median_ready_to_merge_seconds: __S(97, __c6, 1),
-          p90_ready_to_merge_seconds: __S(97, __c6, 1),
-          median_ready_to_first_approval_seconds: __S(97, __c6, 1),
-          median_first_approval_to_merge_seconds: __S(97, __c6, 1),
-          before_first_approval_share: __S(97, __c6, 1),
-          pushes_after_approval_per_merged_pr: __S(97, __c6, 1),
-          merge_queue_attempts_per_merged_pr: __S(97, __c6, 1),
-          failed_merge_queue_share: __S(97, __c6, 1),
-          lead_time: __S(100, __c6, 4),
+          cost_per_merged_pr_usd: __S(113, __c7, 1),
+          billable_minutes_per_merged_pr: __S(113, __c7, 1),
+          cost_per_push_usd: __S(113, __c7, 1),
+          median_ready_to_merge_seconds: __S(113, __c7, 1),
+          p90_ready_to_merge_seconds: __S(113, __c7, 1),
+          median_ready_to_first_approval_seconds: __S(113, __c7, 1),
+          median_first_approval_to_merge_seconds: __S(113, __c7, 1),
+          before_first_approval_share: __S(113, __c7, 1),
+          pushes_after_approval_per_merged_pr: __S(113, __c7, 1),
+          merge_queue_attempts_per_merged_pr: __S(113, __c7, 1),
+          failed_merge_queue_share: __S(113, __c7, 1),
+          lead_time: __S(116, __c7, 4),
           scope_kind: S.String,
           scope: S.String,
           has_membership_data: S.Boolean,
@@ -3706,7 +4096,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeliverySummary" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3731,14 +4121,14 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "DepotCIRepoUsage" });
     case 2:
-      return S.Array(__S(113, __c7, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
-      return S.suspend(() => __S(114, __c7, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(130, __c8, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsDepotCiUsageResponse",
       });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3746,7 +4136,7 @@ function __c8(j: number): any {
           project_id: S.String.pipe(T.Label()),
           date_from: S.optional(S.String.pipe(T.Query())),
           date_to: S.optional(S.String.pipe(T.Query())),
-          environment: S.optional(__S(448, __c28, 0).pipe(T.Query())),
+          environment: S.optional(__S(192, __c12, 0).pipe(T.Query())),
           github_team: S.optional(S.String.pipe(T.Query())),
           granularity: S.optional(S.String.pipe(T.Query())),
           repo: S.optional(S.String.pipe(T.Query())),
@@ -3767,7 +4157,7 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "DeploymentFrequencyBucket" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(145, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3784,20 +4174,20 @@ function __c8(j: number): any {
         }),
       ).annotate({ identifier: "LeadTimeBucket" });
     case 4:
-      return S.Array(__S(131, __c8, 3));
+      return S.Array(__S(147, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          deployment_frequency_series: __S(130, __c8, 2),
-          merge_to_deploy_series: __S(132, __c8, 4),
-          open_to_merge_series: __S(132, __c8, 4),
-          open_to_deploy_series: __S(132, __c8, 4),
+          deployment_frequency_series: __S(146, __c9, 2),
+          merge_to_deploy_series: __S(148, __c9, 4),
+          open_to_merge_series: __S(148, __c9, 4),
+          open_to_deploy_series: __S(148, __c9, 4),
           deploy_data_available: S.Boolean,
           environment_scope: S.String,
-          environments: __S(448, __c28, 0),
-          selected_environments: __S(448, __c28, 0),
+          environments: __S(192, __c12, 0),
+          selected_environments: __S(192, __c12, 0),
           has_membership_data: S.Boolean,
-          github_teams: __S(448, __c28, 0),
+          github_teams: __S(192, __c12, 0),
           deployment_count: S.Number,
           deployment_count_prev: S.Number,
           deployments_per_day: S.NullOr(S.Number),
@@ -3822,7 +4212,7 @@ function __c8(j: number): any {
       ).annotate({ identifier: "DoraOverview" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3862,18 +4252,77 @@ function __c9(j: number): any {
         }),
       ).annotate({ identifier: "FlakyTestItem" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(161, __c10, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(146, __c9, 2),
+          items: __S(162, __c10, 2),
           truncated: S.Boolean,
           limit: S.Number,
         }),
       ).annotate({ identifier: "FlakyTestList" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/repo_commit_failures/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CommitEngineeringAnalyticsRepoFailuresRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          head_sha: S.String,
+          run_started_at: S.String,
+          duration_seconds: S.NullOr(S.Number),
+          failing_workflows: __S(192, __c12, 0),
+        }),
+      ).annotate({ identifier: "FailedCommit" });
+    case 2:
+      return S.Array(__S(177, __c11, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          latest_failures: __S(178, __c11, 2),
+          bucket_start: S.String,
+          partial: S.Boolean,
+          conclusive: S.Number,
+          failed: S.Number,
+          truncated: S.Boolean,
+        }),
+      ).annotate({ identifier: "CommitFailureBucket" });
+    case 4:
+      return S.Array(__S(179, __c11, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          buckets: __S(180, __c11, 4),
+          branch: S.String,
+          granularity: S.String,
+          limit: S.Number,
+        }),
+      ).annotate({ identifier: "RepoCommitFailures" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3912,34 +4361,14 @@ function __c10(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowJobAggregate" });
     case 2:
-      return S.Array(__S(161, __c10, 1));
+      return S.Array(__S(209, __c13, 1));
     case 3:
-      return S.suspend(() => __S(162, __c10, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(210, __c13, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsJobAggregatesResponse",
       });
   }
 }
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/api/projects/{project_id}/engineering_analytics/enable/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EnableEngineeringAnalyticsRequest" });
-    case 1:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "EnableEngineeringAnalyticsResponse",
-      });
-  }
-}
-function __c12(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3964,25 +4393,25 @@ function __c12(j: number): any {
           kind: S.String,
           state: S.String,
           count: S.Number,
-          detail: __S(448, __c28, 0),
+          detail: __S(192, __c12, 0),
         }),
       ).annotate({ identifier: "JobLogBadge" });
     case 2:
-      return S.Array(__S(193, __c12, 1));
+      return S.Array(__S(225, __c14, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          badges: __S(194, __c12, 2),
+          badges: __S(226, __c14, 2),
           number: S.Number,
         }),
       ).annotate({ identifier: "JobStepLogBadges" });
     case 4:
-      return S.Array(__S(195, __c12, 3));
+      return S.Array(__S(227, __c14, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          job: __S(194, __c12, 2),
-          steps: __S(196, __c12, 4),
+          job: __S(226, __c14, 2),
+          steps: __S(228, __c14, 4),
           log_read: S.Boolean,
           attributed_to_steps: S.Boolean,
           log_truncated: S.optional(S.Boolean),
@@ -3990,7 +4419,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "JobLogInsights" });
   }
 }
-function __c13(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4019,7 +4448,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "LLMSpendCoverage" });
   }
 }
-function __c14(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4041,7 +4470,7 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
+          repo: __S(592, __c37, 0),
           workflow_name: S.String,
           failed_job: S.String,
           run_count: S.Number,
@@ -4052,14 +4481,14 @@ function __c14(j: number): any {
         }),
       ).annotate({ identifier: "MasterFailureGroup" });
     case 2:
-      return S.Array(__S(225, __c14, 1));
+      return S.Array(__S(257, __c16, 1));
     case 3:
-      return S.suspend(() => __S(226, __c14, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(258, __c16, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsMasterFailuresResponse",
       });
   }
 }
-function __c15(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4087,13 +4516,13 @@ function __c15(j: number): any {
         }),
       ).annotate({ identifier: "RunCost" });
     case 2:
-      return S.Array(__S(241, __c15, 1));
+      return S.Array(__S(273, __c17, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          by_workflow: __S(913, __c57, 1),
-          by_run: __S(242, __c15, 2),
-          llm_spend: S.optional(S.NullOr(__S(880, __c55, 0))),
+          by_workflow: __S(993, __c62, 1),
+          by_run: __S(274, __c17, 2),
+          llm_spend: S.optional(S.NullOr(__S(960, __c60, 0))),
           jobs_available: S.Boolean,
           billable_minutes: S.Number,
           estimated_cost_usd: S.NullOr(S.Number),
@@ -4104,7 +4533,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "PRCostSummary" });
   }
 }
-function __c16(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4124,8 +4553,8 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          author: __S(416, __c26, 0),
-          repo: __S(400, __c25, 0),
+          author: __S(608, __c38, 0),
+          repo: __S(592, __c37, 0),
           id: S.Number,
           number: S.Number,
           title: S.String,
@@ -4147,18 +4576,18 @@ function __c16(j: number): any {
         }),
       ).annotate({ identifier: "PRLifecycleEvent" });
     case 3:
-      return S.Array(__S(258, __c16, 2));
+      return S.Array(__S(290, __c18, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          pull_request: __S(257, __c16, 1),
-          events: __S(259, __c16, 3),
+          pull_request: __S(289, __c18, 1),
+          events: __S(291, __c18, 3),
           metric_quality: S.optional(S.String),
         }),
       ).annotate({ identifier: "PRLifecycle" });
   }
 }
-function __c17(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4177,22 +4606,22 @@ function __c17(j: number): any {
       ).annotate({ identifier: "EngineeringAnalyticsPrRunsRequest" });
   }
 }
-function __c18(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(304, __c19, 0));
+      return S.Array(__S(336, __c21, 0));
     case 1:
-      return S.suspend(() => __S(288, __c18, 0).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(320, __c20, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsPrRunsResponse",
       });
   }
 }
-function __c19(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
+          repo: __S(592, __c37, 0),
           id: S.Number,
           workflow_name: S.String,
           head_sha: S.String,
@@ -4215,7 +4644,89 @@ function __c19(j: number): any {
       ).annotate({ identifier: "WorkflowRunDetail" });
   }
 }
-function __c20(j: number): any {
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          cohort: S.optional(S.String.pipe(T.Query())),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          day: S.optional(S.String.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          repo: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/pull_request_flow/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EngineeringAnalyticsPullRequestFlowRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          start: S.String,
+          end: S.String,
+          opened: S.Number,
+          closed: S.Number,
+          merged: S.Number,
+          open_samples: S.Number,
+          ready_samples: S.Number,
+          median_open_seconds: S.NullOr(S.Number),
+          p90_open_seconds: S.NullOr(S.Number),
+          median_ready_seconds: S.NullOr(S.Number),
+          ci_samples: S.Number,
+          repeated_failures: S.Number,
+          rerun_samples: S.Number,
+          reruns: S.Number,
+          queued: S.Number,
+          repeated_gates: S.Number,
+        }),
+      ).annotate({ identifier: "PullRequestPeriod" });
+    case 2:
+      return S.Array(__S(353, __c22, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          repository: S.String,
+          number: S.Number,
+          title: S.String,
+          author: S.String,
+          created_at: S.NullOr(S.String),
+          merged_at: S.NullOr(S.String),
+          closed_at: S.NullOr(S.String),
+          open_to_merge_seconds: S.NullOr(S.Number),
+          ready_to_merge_seconds: S.NullOr(S.Number),
+          commits: S.Number,
+          failed_commits: S.Number,
+          github_runs: S.Number,
+          reruns: S.Number,
+          gates: S.Number,
+        }),
+      ).annotate({ identifier: "PullRequestObservation" });
+    case 4:
+      return S.Array(__S(355, __c22, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          current: __S(353, __c22, 1),
+          previous: __S(353, __c22, 1),
+          days: __S(354, __c22, 2),
+          items: __S(356, __c22, 4),
+          earliest_opened_at: S.NullOr(S.String),
+          pull_requests_synced_at: S.NullOr(S.String),
+          issue_events_synced_at: S.NullOr(S.String),
+          runs_synced_at: S.NullOr(S.String),
+          total: S.Number,
+        }),
+      ).annotate({ identifier: "PullRequestFlow" });
+  }
+}
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4235,7 +4746,7 @@ function __c20(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(657, __c41, 1),
+          groups: __S(865, __c54, 1),
           score: S.Number,
           flake_red_count: S.Number,
           master_red_count: S.Number,
@@ -4243,7 +4754,7 @@ function __c20(j: number): any {
           own_red_count: S.Number,
           futile_rerun_count: S.Number,
           push_count: S.Number,
-          ci_wait_seconds: __S(944, __c59, 0),
+          ci_wait_seconds: __S(1024, __c64, 0),
           first_approval_wait_seconds: S.NullOr(S.Number),
           pushes_after_approval: S.NullOr(S.Number),
           queue_seconds: S.NullOr(S.Number),
@@ -4253,14 +4764,14 @@ function __c20(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pull_request: S.NullOr(__S(321, __c20, 1)),
+          pull_request: S.NullOr(__S(369, __c23, 1)),
           available: S.Boolean,
           window_days: S.Number,
         }),
       ).annotate({ identifier: "PullRequestFrictionDetail" });
   }
 }
-function __c21(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4285,14 +4796,34 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          items: __S(436, __c27, 4),
+          items: __S(628, __c39, 4),
           truncated: S.Boolean,
           limit: S.Number,
         }),
       ).annotate({ identifier: "PullRequestList" });
   }
 }
-function __c22(j: number): any {
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/engineering_analytics/enable/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EnableEngineeringAnalyticsRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "EnableEngineeringAnalyticsResponse",
+      });
+  }
+}
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4321,7 +4852,7 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "PRTimelinePush" });
     case 2:
-      return S.Array(__S(353, __c22, 1));
+      return S.Array(__S(417, __c26, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4331,16 +4862,16 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "PRTimelineSegment" });
     case 4:
-      return S.Array(__S(355, __c22, 3));
+      return S.Array(__S(419, __c26, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
-          pushes: __S(354, __c22, 2),
-          segments: __S(356, __c22, 4),
+          repo: __S(592, __c37, 0),
+          pushes: __S(418, __c26, 2),
+          segments: __S(420, __c26, 4),
           number: S.Number,
           title: S.String,
-          author: __S(416, __c26, 0),
+          author: __S(608, __c38, 0),
           state: S.String,
           is_draft: S.Boolean,
           created_at: S.String,
@@ -4351,7 +4882,7 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "PRTimeline" });
     case 6:
-      return S.Array(__S(357, __c22, 5));
+      return S.Array(__S(421, __c26, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -4360,12 +4891,12 @@ function __c22(j: number): any {
         }),
       ).annotate({ identifier: "PRTimelineRedTime" });
     case 8:
-      return S.Array(__S(359, __c22, 7));
+      return S.Array(__S(423, __c26, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
-          items: __S(358, __c22, 6),
-          red_seconds_per_merged_pr: __S(360, __c22, 8),
+          items: __S(422, __c26, 6),
+          red_seconds_per_merged_pr: __S(424, __c26, 8),
           scope_kind: S.String,
           scope: S.String,
           has_membership_data: S.Boolean,
@@ -4380,7 +4911,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "PullRequestTimelines" });
   }
 }
-function __c23(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4413,130 +4944,22 @@ function __c23(j: number): any {
         }),
       ).annotate({ identifier: "QuarantineEntry" });
     case 2:
-      return S.Array(__S(369, __c23, 1));
+      return S.Array(__S(433, __c27, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(370, __c23, 2),
-          repo: S.NullOr(__S(400, __c25, 0)),
+          entries: __S(434, __c27, 2),
+          repo: S.NullOr(__S(592, __c37, 0)),
           available: S.Boolean,
-          parse_errors: __S(448, __c28, 0),
-          parse_warnings: __S(448, __c28, 0),
+          parse_errors: __S(192, __c12, 0),
+          parse_warnings: __S(192, __c12, 0),
           source_url: S.String,
           generated_at: S.String,
         }),
       ).annotate({ identifier: "QuarantineFile" });
   }
 }
-function __c24(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          repo: S.optional(S.String.pipe(T.Query())),
-          source_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/engineering_analytics/attention_pull_requests/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EngineeringAnalyticsAttentionPullRequestsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(436, __c27, 4),
-          total: S.Number,
-          limit: S.Number,
-        }),
-      ).annotate({ identifier: "AttentionPullRequestList" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          provider: S.String,
-          owner: S.String,
-          name: S.String,
-        }),
-      ).annotate({ identifier: "RepoRef" });
-  }
-}
-function __c26(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          handle: S.String,
-          display_name: S.String,
-          avatar_url: S.String,
-          is_bot: S.Boolean,
-        }),
-      ).annotate({ identifier: "Author" });
-  }
-}
-function __c27(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          runs: S.Number,
-          passing: S.Number,
-          failing: S.Number,
-          pending: S.Number,
-          inconclusive: S.Number,
-          failing_workflows: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "CIStatusRollup" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          head_sha: S.String,
-          started_at: S.String,
-          wall_seconds: S.NullOr(S.Number),
-          failed: S.Boolean,
-          pending: S.Boolean,
-        }),
-      ).annotate({ identifier: "PushCISample" });
-    case 2:
-      return S.Array(__S(433, __c27, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          author: __S(416, __c26, 0),
-          repo: __S(400, __c25, 0),
-          ci: __S(432, __c27, 0),
-          push_history: __S(434, __c27, 2),
-          number: S.Number,
-          title: S.String,
-          state: S.String,
-          is_draft: S.Boolean,
-          created_at: S.String,
-          merged_at: S.NullOr(S.String),
-          open_to_merge_seconds: S.NullOr(S.Number),
-          ready_to_merge_seconds: S.NullOr(S.Number),
-          labels: __S(448, __c28, 0),
-          pushes: S.Number,
-          rerun_cycles: S.Number,
-          estimated_cost_usd: S.optional(S.NullOr(S.Number)),
-          billable_minutes: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "PullRequestListItem" });
-    case 4:
-      return S.Array(__S(435, __c27, 3));
-  }
-}
 function __c28(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.String);
-  }
-}
-function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4567,6 +4990,48 @@ function __c29(j: number): any {
           branch: S.String,
         }),
       ).annotate({ identifier: "QuarantineRequestResult" });
+  }
+}
+function __c29(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/repo_health/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EngineeringAnalyticsRepoHealthRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          success_rate: S.NullOr(S.Number),
+          success_rate_prev: S.NullOr(S.Number),
+          merged_pr_count: S.Number,
+          merged_pr_count_prev: S.Number,
+          reverting_pr_count: S.Number,
+          reverting_pr_count_prev: S.Number,
+          revert_share: S.NullOr(S.Number),
+          revert_share_prev: S.NullOr(S.Number),
+          billable_minutes: S.NullOr(S.Number),
+          estimated_cost_usd: S.NullOr(S.Number),
+          estimated_cost_usd_prev: S.NullOr(S.Number),
+          cost_per_merge_usd: S.NullOr(S.Number),
+          cost_per_merge_usd_prev: S.NullOr(S.Number),
+          median_time_to_green_seconds: S.NullOr(S.Number),
+          median_time_to_green_seconds_prev: S.NullOr(S.Number),
+          jobs_available: S.Boolean,
+          default_branch: S.String,
+        }),
+      ).annotate({ identifier: "RepoHealth" });
   }
 }
 function __c30(j: number): any {
@@ -4656,28 +5121,32 @@ function __c30(j: number): any {
           delivery_pipeline: __S(489, __c30, 9),
           ready_to_merge_series: __S(484, __c30, 4),
           revert_share_series: __S(491, __c30, 11),
-          run_count: S.Number,
-          run_count_prev: S.Number,
           success_rate: S.NullOr(S.Number),
           success_rate_prev: S.NullOr(S.Number),
-          rerun_cycles: S.Number,
-          rerun_cycles_prev: S.Number,
           merged_pr_count: S.Number,
           merged_pr_count_prev: S.Number,
           reverting_pr_count: S.Number,
           reverting_pr_count_prev: S.Number,
           revert_share: S.NullOr(S.Number),
           revert_share_prev: S.NullOr(S.Number),
-          median_open_to_merge_seconds: S.NullOr(S.Number),
-          median_open_to_merge_seconds_prev: S.NullOr(S.Number),
-          median_ready_to_merge_seconds: S.NullOr(S.Number),
-          median_ready_to_merge_seconds_prev: S.NullOr(S.Number),
           billable_minutes: S.NullOr(S.Number),
-          billable_minutes_prev: S.NullOr(S.Number),
           estimated_cost_usd: S.NullOr(S.Number),
           estimated_cost_usd_prev: S.NullOr(S.Number),
           cost_per_merge_usd: S.NullOr(S.Number),
           cost_per_merge_usd_prev: S.NullOr(S.Number),
+          median_time_to_green_seconds: S.NullOr(S.Number),
+          median_time_to_green_seconds_prev: S.NullOr(S.Number),
+          jobs_available: S.Boolean,
+          default_branch: S.String,
+          run_count: S.Number,
+          run_count_prev: S.Number,
+          rerun_cycles: S.Number,
+          rerun_cycles_prev: S.Number,
+          median_open_to_merge_seconds: S.NullOr(S.Number),
+          median_open_to_merge_seconds_prev: S.NullOr(S.Number),
+          median_ready_to_merge_seconds: S.NullOr(S.Number),
+          median_ready_to_merge_seconds_prev: S.NullOr(S.Number),
+          billable_minutes_prev: S.NullOr(S.Number),
           merge_queue_billable_minutes: S.NullOr(S.Number),
           merge_queue_billable_minutes_prev: S.NullOr(S.Number),
           depot_ci_billable_minutes: S.NullOr(S.Number),
@@ -4703,10 +5172,6 @@ function __c30(j: number): any {
           merge_queue_failed_or_cancelled_share_prev: S.NullOr(S.Number),
           merge_queue_skip_the_line_count: S.NullOr(S.Number),
           merge_queue_skip_the_line_count_prev: S.NullOr(S.Number),
-          median_time_to_green_seconds: S.NullOr(S.Number),
-          median_time_to_green_seconds_prev: S.NullOr(S.Number),
-          jobs_available: S.Boolean,
-          default_branch: S.String,
           cost_series_granularity: S.String,
           time_to_green_series_granularity: S.String,
           success_rate_series_granularity: S.String,
@@ -4963,6 +5428,108 @@ function __c36(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/attention_pull_requests/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EngineeringAnalyticsAttentionPullRequestsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(628, __c39, 4),
+          total: S.Number,
+          limit: S.Number,
+        }),
+      ).annotate({ identifier: "AttentionPullRequestList" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          provider: S.String,
+          owner: S.String,
+          name: S.String,
+        }),
+      ).annotate({ identifier: "RepoRef" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          handle: S.String,
+          display_name: S.String,
+          avatar_url: S.String,
+          is_bot: S.Boolean,
+        }),
+      ).annotate({ identifier: "Author" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          runs: S.Number,
+          passing: S.Number,
+          failing: S.Number,
+          pending: S.Number,
+          inconclusive: S.Number,
+          failing_workflows: S.optional(__S(192, __c12, 0)),
+        }),
+      ).annotate({ identifier: "CIStatusRollup" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          head_sha: S.String,
+          started_at: S.String,
+          wall_seconds: S.NullOr(S.Number),
+          failed: S.Boolean,
+          pending: S.Boolean,
+        }),
+      ).annotate({ identifier: "PushCISample" });
+    case 2:
+      return S.Array(__S(625, __c39, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          author: __S(608, __c38, 0),
+          repo: __S(592, __c37, 0),
+          ci: __S(624, __c39, 0),
+          push_history: __S(626, __c39, 2),
+          number: S.Number,
+          title: S.String,
+          state: S.String,
+          is_draft: S.Boolean,
+          created_at: S.String,
+          merged_at: S.NullOr(S.String),
+          open_to_merge_seconds: S.NullOr(S.Number),
+          ready_to_merge_seconds: S.NullOr(S.Number),
+          labels: __S(192, __c12, 0),
+          pushes: S.Number,
+          rerun_cycles: S.Number,
+          estimated_cost_usd: S.optional(S.NullOr(S.Number)),
+          billable_minutes: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "PullRequestListItem" });
+    case 4:
+      return S.Array(__S(627, __c39, 3));
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
             uri: "/api/projects/{project_id}/engineering_analytics/trunk_quarantine/",
             code: 200,
           }),
@@ -4978,7 +5545,7 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "TrunkQuarantineTeamDebt" });
     case 2:
-      return S.Array(__S(577, __c36, 1));
+      return S.Array(__S(641, __c40, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -4994,12 +5561,12 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "TrunkQuarantinedTest" });
     case 4:
-      return S.Array(__S(579, __c36, 3));
+      return S.Array(__S(643, __c40, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          teams: __S(578, __c36, 2),
-          tests: __S(580, __c36, 4),
+          teams: __S(642, __c40, 2),
+          tests: __S(644, __c40, 4),
           available: S.Boolean,
           owners_resolved: S.Boolean,
           ttl_days: S.Number,
@@ -5011,7 +5578,57 @@ function __c36(j: number): any {
       ).annotate({ identifier: "TrunkQuarantineDebt" });
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          date_from: S.optional(S.String.pipe(T.Query())),
+          date_to: S.optional(S.String.pipe(T.Query())),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/workflow_durations/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EngineeringAnalyticsWorkflowDurationsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          repo: __S(592, __c37, 0),
+          ci_engine: S.String,
+          workflow_id: S.NullOr(S.Number),
+          workflow_name: S.String,
+          context: S.String,
+          samples: S.Number,
+          previous_samples: S.Number,
+          median_seconds: S.NullOr(S.Number),
+          previous_median_seconds: S.NullOr(S.Number),
+          change_seconds: S.NullOr(S.Number),
+          p95_seconds: S.NullOr(S.Number),
+          slowest_run_id: S.NullOr(S.Number),
+          slowest_seconds: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "WorkflowDuration" });
+    case 2:
+      return S.Array(__S(657, __c41, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(658, __c41, 2),
+          previous_from: S.String,
+          current_from: S.String,
+          current_to: S.String,
+          runs_synced_at: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "WorkflowDurationReport" });
+  }
+}
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5043,12 +5660,12 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowHealthBucket" });
     case 2:
-      return S.Array(__S(593, __c37, 1));
+      return S.Array(__S(673, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          repo: __S(400, __c25, 0),
-          buckets: __S(594, __c37, 2),
+          repo: __S(592, __c37, 0),
+          buckets: __S(674, __c42, 2),
           workflow_name: S.String,
           run_count: S.Number,
           successful_run_count: S.Number,
@@ -5072,14 +5689,14 @@ function __c37(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowHealthItem" });
     case 4:
-      return S.Array(__S(595, __c37, 3));
+      return S.Array(__S(675, __c42, 3));
     case 5:
-      return S.suspend(() => __S(596, __c37, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(676, __c42, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsWorkflowHealthResponse",
       });
   }
 }
-function __c38(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5111,11 +5728,11 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowJobStep" });
     case 2:
-      return S.Array(__S(609, __c38, 1));
+      return S.Array(__S(689, __c43, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          steps: __S(610, __c38, 2),
+          steps: __S(690, __c43, 2),
           id: S.Number,
           run_id: S.Number,
           name: S.String,
@@ -5135,88 +5752,14 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowJob" });
     case 4:
-      return S.Array(__S(611, __c38, 3));
+      return S.Array(__S(691, __c43, 3));
     case 5:
-      return S.suspend(() => __S(612, __c38, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(692, __c43, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsWorkflowJobsResponse",
       });
   }
 }
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          github_team: S.optional(S.String.pipe(T.Query())),
-          repo: S.optional(S.String.pipe(T.Query())),
-          source_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/engineering_analytics/author_friction/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EngineeringAnalyticsAuthorFrictionRequest" });
-    case 1:
-      return S.Array(__S(640, __c40, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          items: __S(625, __c39, 1),
-          teams: __S(642, __c40, 2),
-          available: S.Boolean,
-          window_days: S.Number,
-          ranked_author_count: S.Number,
-          github_team: S.NullOr(S.String),
-          has_membership_data: S.Boolean,
-        }),
-      ).annotate({ identifier: "AuthorFrictionList" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          groups: __S(657, __c41, 1),
-          author: S.String,
-          avatar_url: S.String,
-          score: S.Number,
-          pr_count: S.Number,
-          rank: S.Number,
-          rank_low: S.Number,
-          rank_high: S.Number,
-          teams: S.optional(__S(448, __c28, 0)),
-        }),
-      ).annotate({ identifier: "AuthorFriction" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          github_team: S.String,
-          median_score: S.Number,
-          scored_author_count: S.Number,
-        }),
-      ).annotate({ identifier: "TeamFriction" });
-    case 2:
-      return S.Array(__S(641, __c40, 1));
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          group: S.String,
-          score: S.Number,
-        }),
-      ).annotate({ identifier: "FrictionGroupShare" });
-    case 1:
-      return S.Array(__S(656, __c41, 0));
-  }
-}
-function __c42(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5248,14 +5791,14 @@ function __c42(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowRunnerCost" });
     case 2:
-      return S.Array(__S(673, __c42, 1));
+      return S.Array(__S(705, __c44, 1));
     case 3:
-      return S.suspend(() => __S(674, __c42, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(706, __c44, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsWorkflowRunnerCostsResponse",
       });
   }
 }
-function __c43(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5278,7 +5821,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "EngineeringAnalyticsWorkflowRunsRequest" });
   }
 }
-function __c44(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5294,7 +5837,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetEngineeringAnalyticsCiSignalsConfigRequest" });
   }
 }
-function __c45(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5306,7 +5849,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "CISignalsConfig" });
   }
 }
-function __c46(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5335,18 +5878,18 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "TeamMergeTrendPoint" });
     case 2:
-      return S.Array(__S(737, __c46, 1));
+      return S.Array(__S(769, __c48, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          points: __S(738, __c46, 2),
+          points: __S(770, __c48, 2),
           owner_team: S.String,
           has_membership_data: S.Boolean,
         }),
       ).annotate({ identifier: "TeamMergeTrend" });
   }
 }
-function __c47(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5367,7 +5910,7 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          jobs: __S(35, __c2, 3),
+          jobs: __S(51, __c3, 3),
           run_id: S.Number,
           logs_available: S.Boolean,
           truncated: S.Boolean,
@@ -5376,7 +5919,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "RunFailureLogs" });
   }
 }
-function __c48(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5397,7 +5940,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "RunEngineeringAnalyticsRepoActivityRequest" });
   }
 }
-function __c49(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5413,18 +5956,92 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowRunActivityPoint" });
     case 1:
-      return S.Array(__S(784, __c49, 0));
+      return S.Array(__S(816, __c51, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          points: __S(785, __c49, 1),
+          points: __S(817, __c51, 1),
           truncated: S.Boolean,
           limit: S.Number,
         }),
       ).annotate({ identifier: "WorkflowRunActivity" });
   }
 }
-function __c50(j: number): any {
+function __c52(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          github_team: S.optional(S.String.pipe(T.Query())),
+          repo: S.optional(S.String.pipe(T.Query())),
+          source_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/engineering_analytics/author_friction/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "EngineeringAnalyticsAuthorFrictionRequest" });
+    case 1:
+      return S.Array(__S(848, __c53, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          items: __S(833, __c52, 1),
+          teams: __S(850, __c53, 2),
+          available: S.Boolean,
+          window_days: S.Number,
+          ranked_author_count: S.Number,
+          github_team: S.NullOr(S.String),
+          has_membership_data: S.Boolean,
+        }),
+      ).annotate({ identifier: "AuthorFrictionList" });
+  }
+}
+function __c53(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          groups: __S(865, __c54, 1),
+          author: S.String,
+          avatar_url: S.String,
+          score: S.Number,
+          pr_count: S.Number,
+          rank: S.Number,
+          rank_low: S.Number,
+          rank_high: S.Number,
+          teams: S.optional(__S(192, __c12, 0)),
+        }),
+      ).annotate({ identifier: "AuthorFriction" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          github_team: S.String,
+          median_score: S.Number,
+          scored_author_count: S.Number,
+        }),
+      ).annotate({ identifier: "TeamFriction" });
+    case 2:
+      return S.Array(__S(849, __c53, 1));
+  }
+}
+function __c54(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          group: S.String,
+          score: S.Number,
+        }),
+      ).annotate({ identifier: "FrictionGroupShare" });
+    case 1:
+      return S.Array(__S(864, __c54, 0));
+  }
+}
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5444,7 +6061,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "RunEngineeringAnalyticsWorkflowRequest" });
   }
 }
-function __c51(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5467,7 +6084,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "RunEngineeringAnalyticsWorkflowActivityRequest" });
   }
 }
-function __c52(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5484,7 +6101,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UpdateEngineeringAnalyticsCiSignalsConfigRequest" });
   }
 }
-function __c53(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5504,7 +6121,7 @@ function __c53(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          groups: __S(657, __c41, 1),
+          groups: __S(865, __c54, 1),
           number: S.Number,
           repo_owner: S.String,
           repo_name: S.String,
@@ -5513,13 +6130,13 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "PullRequestFrictionItem" });
     case 2:
-      return S.Array(__S(849, __c53, 1));
+      return S.Array(__S(929, __c58, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          author: S.NullOr(__S(640, __c40, 0)),
-          teams: __S(642, __c40, 2),
-          pull_requests: __S(850, __c53, 2),
+          author: S.NullOr(__S(848, __c53, 0)),
+          teams: __S(850, __c53, 2),
+          pull_requests: __S(930, __c58, 2),
           available: S.Boolean,
           window_days: S.Number,
           ranked_author_count: S.Number,
@@ -5529,7 +6146,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "AuthorFrictionDetail" });
   }
 }
-function __c54(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5552,7 +6169,7 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          llm_spend: S.NullOr(__S(880, __c55, 0)),
+          llm_spend: S.NullOr(__S(960, __c60, 0)),
           number: S.Number,
           title: S.String,
           state: S.String,
@@ -5561,18 +6178,18 @@ function __c54(j: number): any {
         }),
       ).annotate({ identifier: "AuthorPRLLMSpend" });
     case 2:
-      return S.Array(__S(865, __c54, 1));
+      return S.Array(__S(945, __c59, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          items: __S(866, __c54, 2),
+          items: __S(946, __c59, 2),
           truncated: S.Boolean,
           limit: S.Number,
         }),
       ).annotate({ identifier: "AuthorLLMSpendList" });
   }
 }
-function __c55(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5588,7 +6205,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "PRLLMSpend" });
   }
 }
-function __c56(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5608,12 +6225,12 @@ function __c56(j: number): any {
         ),
       ).annotate({ identifier: "EngineeringAnalyticsAuthorWorkflowCostsRequest" });
     case 1:
-      return S.suspend(() => __S(913, __c57, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(993, __c62, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "EngineeringAnalyticsAuthorWorkflowCostsResponse",
       });
   }
 }
-function __c57(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5627,10 +6244,10 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "WorkflowCost" });
     case 1:
-      return S.Array(__S(912, __c57, 0));
+      return S.Array(__S(992, __c62, 0));
   }
 }
-function __c58(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5664,17 +6281,17 @@ function __c58(j: number): any {
           master_hits: S.Number,
           latest_run_id: S.Number,
           latest_branch: S.String,
-          trend_24h: S.optional(__S(944, __c59, 0)),
+          trend_24h: S.optional(__S(1024, __c64, 0)),
           latest_ci_engine: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "BrokenTestRow" });
     case 2:
-      return S.Array(__S(929, __c58, 1));
+      return S.Array(__S(1009, __c63, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rows: __S(930, __c58, 2),
-          breaking_master_jobs: __S(448, __c28, 0),
+          rows: __S(1010, __c63, 2),
+          breaking_master_jobs: __S(192, __c12, 0),
           window_days: S.Number,
           truncated: S.Boolean,
           limit: S.Number,
@@ -5682,37 +6299,10 @@ function __c58(j: number): any {
       ).annotate({ identifier: "BrokenTestsResult" });
   }
 }
-function __c59(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
-  }
-}
-function __c60(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          repo: S.optional(S.String.pipe(T.Query())),
-          source_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/engineering_analytics/ci_cards/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "EngineeringAnalyticsCiCardsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          open_prs: S.Number,
-          repos: S.Number,
-          stuck: S.Number,
-          failing_ci: S.Number,
-        }),
-      ).annotate({ identifier: "CICardSummary" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

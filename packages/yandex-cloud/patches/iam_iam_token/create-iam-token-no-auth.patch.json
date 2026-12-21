@@ -1,0 +1,10 @@
+{
+  "description": "`IamTokenService/Create` (`POST /iam/v1/tokens`) takes no credentials: it is where the IAM token comes from. The official Go SDK sends no token for it (`needAuth` returns false for `iam.v1.IamTokenService/Create`, https://github.com/yandex-cloud/go-sdk/blob/e1247dc0b724201281d1b46bf2de4b7f94b17a0a/pkg/transport/middleware/authentication/middleware.go#L246-L254), and the docs' cURL exchange sends no `Authorization` header (https://yandex.cloud/en/docs/iam/operations/iam-token/create-for-sa#get-iam-token). Smithy's empty `auth` trait says so, and scripts/generate.ts sends operations that carry it through `YandexCloudPublicProtocol`.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/cloud.yandex.iam.iam.token#CreateIamToken/traits/smithy.api#auth",
+      "value": []
+    }
+  ]
+}

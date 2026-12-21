@@ -48,7 +48,13 @@ export class ChannelNotFound
         body: { "/error/innererror/code": "ChannelStorage+ErrorCode.DocumentNotFound" },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** The media object does not exist (HTTP 404 `MediaNotFound`). */
 export class MediaNotFound
@@ -60,7 +66,13 @@ export class MediaNotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404, body: { "/error/code": "MediaNotFound" } }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface GetStreamOperationMediaRequest {
   /** The communication resource, for example https://my-resource.communication.azure.com */

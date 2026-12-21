@@ -47,6 +47,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body4
     | Error400Body
@@ -55,6 +57,7 @@ export class BadRequest
     | Error400Body5
     | Error400Body6
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -75,7 +78,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error409Body3 | Error409Body | Error409Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -91,7 +97,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -116,6 +125,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body
     | Error404Body3
@@ -125,6 +136,7 @@ export class NotFound
     | Error404Body4
     | Error404Body5
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddLocationToGroupRequest {

@@ -92,7 +92,7 @@ export interface CheckBankCardInformationResponse {
   RequestId?: string | undefined;
 }
 export interface CheckEidTokenStatusRequest {
-  EidToken: string | Redacted.Redacted<string>;
+  EidToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -238,7 +238,7 @@ export interface DetectAuthRequest {
 }
 export interface DetectAuthResponse {
   Url?: string | undefined;
-  BizToken?: string | Redacted.Redacted<string> | undefined;
+  BizToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface EncryptedPhoneVerificationRequest {
@@ -284,7 +284,7 @@ export interface GetAttackDetailResponse {
   RequestId?: string | undefined;
 }
 export interface GetDetectInfoRequest {
-  BizToken: string | Redacted.Redacted<string>;
+  BizToken: Redacted.Redacted<string>;
   RuleId: string;
   InfoType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
@@ -295,7 +295,7 @@ export interface GetDetectInfoResponse {
   RequestId?: string | undefined;
 }
 export interface GetDetectInfoEnhancedRequest {
-  BizToken: string | Redacted.Redacted<string>;
+  BizToken: Redacted.Redacted<string>;
   RuleId: string;
   InfoType?: string | undefined;
   BestFramesCount?: number | undefined;
@@ -424,7 +424,7 @@ export interface GetDetectInfoEnhancedResponse {
   RequestId?: string | undefined;
 }
 export interface GetEidResultRequest {
-  EidToken: string | Redacted.Redacted<string>;
+  EidToken: Redacted.Redacted<string>;
   InfoType?: string | undefined;
   BestFramesCount?: number | undefined;
   IsCutIdCardImage?: boolean | undefined;
@@ -474,12 +474,12 @@ export interface GetEidTokenRequest {
   region?: string | undefined;
 }
 export interface GetEidTokenResponse {
-  EidToken?: string | Redacted.Redacted<string> | undefined;
+  EidToken?: Redacted.Redacted<string> | undefined;
   Url?: string | undefined;
   RequestId?: string | undefined;
 }
 export interface GetFaceIdResultRequest {
-  FaceIdToken: string | Redacted.Redacted<string>;
+  FaceIdToken: Redacted.Redacted<string>;
   IsNeedVideo?: boolean | undefined;
   IsNeedBestFrame?: boolean | undefined;
   IsEncryptResponse?: boolean | undefined;
@@ -506,7 +506,7 @@ export interface GetFaceIdResultResponse {
   RequestId?: string | undefined;
 }
 export interface GetFaceIdRiskInfoRequest {
-  FaceIdToken: string | Redacted.Redacted<string>;
+  FaceIdToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -526,7 +526,7 @@ export interface GetFaceidRiskInfoTokenRequest {
   region?: string | undefined;
 }
 export interface GetFaceidRiskInfoTokenResponse {
-  FaceIdToken?: string | Redacted.Redacted<string> | undefined;
+  FaceIdToken?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface GetFaceIdTokenRequest {
@@ -544,7 +544,7 @@ export interface GetFaceIdTokenRequest {
   region?: string | undefined;
 }
 export interface GetFaceIdTokenResponse {
-  FaceIdToken?: string | Redacted.Redacted<string> | undefined;
+  FaceIdToken?: Redacted.Redacted<string> | undefined;
   ClientConfig?: string | undefined;
   RequestId?: string | undefined;
 }
@@ -561,7 +561,7 @@ export interface GetNFCTokenRequest {
   region?: string | undefined;
 }
 export interface GetNFCTokenResponse {
-  Token?: string | Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
   RequestId?: string | undefined;
 }
 export interface GetWeChatBillDetailsRequest {
@@ -584,7 +584,7 @@ export interface ChargeDetail {
 }
 export type ChargeDetailList = Array<ChargeDetail>;
 export interface WeChatBillDetail {
-  BizToken?: string | Redacted.Redacted<string> | undefined;
+  BizToken?: Redacted.Redacted<string> | undefined;
   ChargeCount?: number | undefined;
   ChargeDetails?: ChargeDetailList | undefined;
   RuleId?: string | undefined;
@@ -597,7 +597,7 @@ export interface GetWeChatBillDetailsResponse {
   RequestId?: string | undefined;
 }
 export interface GetWxNFCResultRequest {
-  NFCToken: string | Redacted.Redacted<string>;
+  NFCToken: Redacted.Redacted<string>;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }

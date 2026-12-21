@@ -43,7 +43,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CheckoutErrorResponseEntity | ServiceError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -63,7 +66,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CheckoutErrorResponseEntity | ServiceError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -83,7 +89,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: CheckoutErrorResponseEntity | ServiceError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface CreateApplePaySessionRequest {
@@ -95,6 +104,8 @@ export interface CreateApplePaySessionRequest {
   domainName: string;
   /** Your merchant identifier registered with Apple Pay. Use the value of the `configuration.merchantId` field from the [`/paymentMethods`](https://docs.adyen.com/api-explorer/#/CheckoutService/latest/post/paymentMethods) response. */
   merchantIdentifier: string;
+  /** The `validationURL` from the Apple Pay [`onvalidatemerchant`](https://developer.apple.com/documentation/applepayontheweb/applepaysession/onvalidatemerchant) event. Adyen uses it to select the Apple Pay gateway for the merchant session, for example the China gateway for China UnionPay (CUP) Apple Pay. If omitted, the global Apple Pay gateway is used. */
+  validationURL?: string | undefined;
 }
 export interface ApplePaySessionResponse {
   /** Base64 encoded data you need to [complete the Apple Pay merchant validation](https://docs.adyen.com/payment-methods/apple-pay/api-only?tab=adyen-certificate-validation_1#complete-apple-pay-session-validation). */
@@ -164,7 +175,7 @@ export interface CalculateTaxResponse {
   taxCalculation?: TaxCalculation | undefined;
   /** The unique reference for the tax calculation. */
   taxCalculationReference?: string | undefined;
-  /** The encrypted and signed token representing the tax calculation. Submit this value as `taxCalculation.taxCalculationToken` in `/payments`. */
+  /** The encrypted and signed token representing the tax calculation. Submit this value as `taxCalculation.taxCalculationToken` in `/payments`. The token expires 21600 seconds (six hours) after issuance by default. `/payments` rejects expired tokens. Call `/calculateTax` again to obtain a new token. */
   taxCalculationToken?: string | undefined;
 }
 export interface CommonField {
@@ -337,7 +348,7 @@ export interface AccountInfo {
   /** Shopper's mobile phone number (including the country code). */
   mobilePhone?: string | undefined;
   /** Date when the shopper last changed their password. */
-  passwordChangeDate?: string | Redacted.Redacted<string> | undefined;
+  passwordChangeDate?: Redacted.Redacted<string> | undefined;
   /** Indicator when the shopper has changed their password. Allowed values: * notApplicable * thisTransaction * lessThan30Days * from30To60Days * moreThan60Days */
   passwordChangeIndicator?: AccountInfoPasswordChangeIndicator | (string & {}) | undefined;
   /** Number of all transactions (successful and abandoned) from this shopper in the past 24 hours. */
@@ -576,11 +587,13 @@ export interface ThreeDSecureData {
 }
 /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
 export type ApplePayDonationsFundingSource = "credit" | "debit" | "prepaid";
+/** The type of flow to initiate. Set to **express** for the Apple Pay express checkout flow. */
+export type ApplePayDonationsSubtype = "express" | "sdk";
 /** **applepay** */
 export type ApplePayDonationsType = "applepay";
 export interface ApplePayDonations {
   /** The stringified and base64 encoded `paymentData` you retrieved from the Apple framework. */
-  applePayToken: string | Redacted.Redacted<string>;
+  applePayToken: Redacted.Redacted<string>;
   /** The checkout attempt identifier. */
   checkoutAttemptId?: string | undefined;
   /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
@@ -591,6 +604,8 @@ export interface ApplePayDonations {
   sdkData?: string | undefined;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   storedPaymentMethodId?: string | undefined;
+  /** The type of flow to initiate. Set to **express** for the Apple Pay express checkout flow. */
+  subtype?: ApplePayDonationsSubtype | (string & {}) | undefined;
   /** **applepay** */
   type?: ApplePayDonationsType | (string & {}) | undefined;
 }
@@ -623,7 +638,7 @@ export interface CardDonations {
   /** The encrypted card expiry year. */
   encryptedExpiryYear?: string | undefined;
   /** This field contains an encrypted, one-time password or an authentication code provided by the cardholder. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
   /** The encrypted card verification code. */
   encryptedSecurityCode?: string | undefined;
   /** The card expiry month. Only collect raw card data if you are [fully PCI compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide). */
@@ -665,6 +680,8 @@ export interface CardDonations {
 }
 /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
 export type GooglePayDonationsFundingSource = "credit" | "debit" | "prepaid";
+/** The type of flow to initiate. Set to **express** for the Google Pay express checkout flow. */
+export type GooglePayDonationsSubtype = "express" | "sdk";
 /** **googlepay**, **paywithgoogle** */
 export type GooglePayDonationsType = "googlepay";
 export interface GooglePayDonations {
@@ -675,13 +692,15 @@ export interface GooglePayDonations {
   /** The selected payment card network. */
   googlePayCardNetwork?: string | undefined;
   /** The `token` that you obtained from the [Google Pay API](https://developers.google.com/pay/api/web/reference/response-objects#PaymentData) `PaymentData` response. */
-  googlePayToken: string | Redacted.Redacted<string>;
+  googlePayToken: Redacted.Redacted<string>;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
   sdkData?: string | undefined;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   storedPaymentMethodId?: string | undefined;
+  /** The type of flow to initiate. Set to **express** for the Google Pay express checkout flow. */
+  subtype?: GooglePayDonationsSubtype | (string & {}) | undefined;
   /** Required for mobile integrations. Version of the 3D Secure 2 mobile SDK. */
   threeDS2SdkVersion?: string | undefined;
   /** **googlepay**, **paywithgoogle** */
@@ -705,6 +724,8 @@ export interface IdealDonations {
 }
 /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
 export type PayWithGoogleDonationsFundingSource = "credit" | "debit" | "prepaid";
+/** The type of flow to initiate. Set to **express** for the Google Pay express checkout flow. */
+export type PayWithGoogleDonationsSubtype = "express" | "sdk";
 /** **paywithgoogle** */
 export type PayWithGoogleDonationsType = "paywithgoogle";
 export interface PayWithGoogleDonations {
@@ -713,13 +734,15 @@ export interface PayWithGoogleDonations {
   /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
   fundingSource?: PayWithGoogleDonationsFundingSource | (string & {}) | undefined;
   /** The `token` that you obtained from the [Google Pay API](https://developers.google.com/pay/api/web/reference/response-objects#PaymentData) `PaymentData` response. */
-  googlePayToken: string | Redacted.Redacted<string>;
+  googlePayToken: Redacted.Redacted<string>;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
   sdkData?: string | undefined;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   storedPaymentMethodId?: string | undefined;
+  /** The type of flow to initiate. Set to **express** for the Google Pay express checkout flow. */
+  subtype?: PayWithGoogleDonationsSubtype | (string & {}) | undefined;
   /** Required for mobile integrations. Version of the 3D Secure 2 mobile SDK. */
   threeDS2SdkVersion?: string | undefined;
   /** **paywithgoogle** */
@@ -1018,7 +1041,7 @@ export interface CreateDonationRequest {
   /** PSP reference of the transaction from which the donation token is generated. Required when `donationToken` is provided. */
   donationOriginalPspReference?: string | undefined;
   /** Donation token received in the `/payments` call. */
-  donationToken?: string | Redacted.Redacted<string> | undefined;
+  donationToken?: Redacted.Redacted<string> | undefined;
   /** Price and product information about the purchased items, to be included on the invoice sent to the shopper. > This field is required for 3x 4x Oney, Affirm, Afterpay, Clearpay, Klarna, Ratepay, and Riverty. */
   lineItems?: CreateDonationRequestLineItemsList | undefined;
   /** The merchant account identifier, with which you want to process the transaction. */
@@ -1119,13 +1142,13 @@ export interface CheckoutBankTransferAction {
 export type CheckoutDelegatedAuthenticationActionType = "delegatedAuthentication";
 export interface CheckoutDelegatedAuthenticationAction {
   /** A token needed to authorise a payment. */
-  authorisationToken?: string | Redacted.Redacted<string> | undefined;
+  authorisationToken?: Redacted.Redacted<string> | undefined;
   /** Encoded payment data. */
   paymentData?: string | undefined;
   /** Specifies the payment method. */
   paymentMethodType?: string | undefined;
   /** A token to pass to the delegatedAuthentication component. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** **delegatedAuthentication** */
   type: CheckoutDelegatedAuthenticationActionType;
   /** Specifies the URL to redirect to. */
@@ -1201,7 +1224,7 @@ export interface CheckoutSDKAction {
 export type CheckoutThreeDS2ActionType = "threeDS2";
 export interface CheckoutThreeDS2Action {
   /** A token needed to authorise a payment. */
-  authorisationToken?: string | Redacted.Redacted<string> | undefined;
+  authorisationToken?: Redacted.Redacted<string> | undefined;
   /** Encoded payment data. */
   paymentData?: string | undefined;
   /** Specifies the payment method. */
@@ -1209,7 +1232,7 @@ export interface CheckoutThreeDS2Action {
   /** A subtype of the token. */
   subtype?: string | undefined;
   /** A token to pass to the 3DS2 Component to get the fingerprint. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** **threeDS2** */
   type: CheckoutThreeDS2ActionType;
   /** Specifies the URL to redirect to. */
@@ -1294,7 +1317,7 @@ export interface OpiResponse {
   /** The OPI issuer id. */
   issuerId?: string | undefined;
   /** The OPI transaction token. */
-  transToken?: string | Redacted.Redacted<string> | undefined;
+  transToken?: Redacted.Redacted<string> | undefined;
 }
 export interface CheckoutOrderResponse {
   /** The initial amount of the order. */
@@ -1437,7 +1460,7 @@ export interface PaymentResponse {
   /** Authorised amount in the transaction. */
   amount?: TaxAmount | undefined;
   /** Donation Token containing payment details for Adyen Giving. */
-  donationToken?: string | Redacted.Redacted<string> | undefined;
+  donationToken?: Redacted.Redacted<string> | undefined;
   /** The fraud result properties of the payment. */
   fraudResult?: FraudResult | undefined;
   /** The reference to uniquely identify a payment. This reference is used in all communication with you about the payment status. We recommend using a unique value per payment; however, it is not a requirement. If you need to provide multiple references for a transaction, separate them with hyphens ("-"). Maximum length: 80 characters. */
@@ -1605,7 +1628,7 @@ export interface CheckoutOutgoingForwardRequest {
   /** The request body that you want Adyen to forward to the third party on your behalf, in string format. Include key value pairs to specify the payment details, and use [placeholders](https://docs.adyen.com/online-payments/tokenization/forward-payment-details#placeholders) for the values. Adyen replaces the placeholders with the payment details when making the request to the third party. When forwarding a network token, include a [condition](https://docs.adyen.com/online-payments/tokenization/forward-payment-details#conditional-placeholders) that checks if the network token exists, and informs Adyen of which fields to send depending on the outcome. */
   body: string;
   /** Your credentials that are needed to authenticate with the third party. */
-  credentials?: string | Redacted.Redacted<string> | undefined;
+  credentials?: Redacted.Redacted<string> | undefined;
   /** The request headers that will be included in the request Adyen makes to the third party on your behalf. Supports the `{{credentials}}` [placeholder](https://docs.adyen.com/online-payments/tokenization/forward-payment-details#placeholders). */
   headers?: CheckoutOutgoingForwardRequestHeadersMap | undefined;
   /** The HTTP method to use for the request Adyen makes on your behalf to the third party. */
@@ -1811,27 +1834,27 @@ export interface ForexQuote {
   validTill: string;
 }
 export interface Agency {
-  /** The reference number for the invoice, issued by the agency. * Encoding: ASCII * minLength: 1 character * maxLength: 6 characters * **additionalData key:** `airline.agency_invoice_number` */
+  /** The reference number for the invoice, issued by the agency. * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1 character * maxLength: 6 characters * **additionalData key:** `airline.agency_invoice_number` */
   invoiceNumber?: string | undefined;
-  /** The two-letter agency plan identifier. * Encoding: ASCII * minLength: 2 characters * maxLength: 2 characters * **additionalData key:** `airline.agency_plan_name` */
+  /** The two-letter agency plan identifier. * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 2 characters * maxLength: 2 characters * **additionalData key:** `airline.agency_plan_name` */
   planName?: string | undefined;
 }
 export interface Leg {
-  /** The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. This field is required if the airline data includes leg details. * Example: KLM = KL * minLength: 2 characters * maxLength: 2 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].carrier_code` */
+  /** The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. This field is required if the airline data includes leg details. * Example: KLM = KL * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 2 characters * maxLength: 2 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].carrier_code` */
   carrierCode?: string | undefined;
-  /** A one-letter travel class identifier. The following are common: * F: first class * J: business class * Y: economy class * W: premium economy * Encoding: ASCII * minLength: 1 character * maxLength: 1 character * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].class_of_travel` */
+  /** A one-letter travel class identifier. The following are common: * F: first class * J: business class * Y: economy class * W: premium economy * Encoding: ASCII * Must contain only letters (A-Z, a-z). * minLength: 1 character * maxLength: 1 character * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].class_of_travel` */
   classOfTravel?: string | undefined;
   /** Date and time of travel in format `yyyy-MM-ddTHH:mm`. * Use local time of departure airport. * minLength: 16 characters * maxLength: 16 characters * **additionalData key:** `airline.leg[N].date_of_travel` */
   dateOfTravel?: string | undefined;
-  /** The [IATA](https://www.iata.org/services/pages/codes.aspx) three-letter airport code of the departure airport. This field is required if the airline data includes leg details. * Encoding: ASCII * Example: Amsterdam = AMS * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].depart_airport` */
+  /** The [IATA](https://www.iata.org/services/pages/codes.aspx) three-letter airport code of the departure airport. This field is required if the airline data includes leg details. * Encoding: ASCII * Example: Amsterdam = AMS * Must contain only letters (A-Z, a-z). * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].depart_airport` */
   departureAirportCode?: string | undefined;
   /** The amount of [departure tax](https://en.wikipedia.org/wiki/Departure_tax) charged, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * Encoding: Numeric * minLength: 1 * maxLength: 11 * Must not be all zeros. * **additionalData key:** `airline.leg[N].depart_tax` */
   departureTax?: number | undefined;
-  /** The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-letter airport code of the destination airport. This field is required if the airline data includes leg details. * Example: Amsterdam = AMS * Encoding: ASCII * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].destination_code` */
+  /** The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-letter airport code of the destination airport. This field is required if the airline data includes leg details. * Example: Amsterdam = AMS * Encoding: ASCII * Must contain only letters (A-Z, a-z). * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].destination_code` */
   destinationAirportCode?: string | undefined;
   /** The [fare basis code](https://en.wikipedia.org/wiki/Fare_basis_code), alphanumeric. * minLength: 1 character * maxLength: 15 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].fare_base_code` */
   fareBasisCode?: string | undefined;
-  /** The flight identifier. * minLength: 1 character * maxLength: 5 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].flight_number` */
+  /** The flight identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1 character * maxLength: 5 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.leg[N].flight_number` */
   flightNumber?: string | undefined;
   /** A one-letter code that indicates whether the passenger is entitled to make a stopover. Can be a space, O if the passenger is entitled to make a stopover, or X if they are not. * Encoding: ASCII * minLength: 1 character * maxLength: 1 character * **additionalData key:** `airline.leg[N].stop_over_code` */
   stopOverCode?: string | undefined;
@@ -1840,13 +1863,13 @@ export type AirlineLegsList = Array<Leg>;
 export interface Passenger {
   /** The passenger's date of birth. * Format `yyyy-MM-dd` * minLength: 10 * maxLength: 10 * **additionalData key:** `airline.passenger[N].date_of_birth` */
   dateOfBirth?: string | undefined;
-  /** The passenger's first name. > This field is required if the airline data includes passenger details or leg details. * Encoding: ASCII * **additionalData key:** `airline.passenger[N].first_name` */
+  /** The passenger's first name. > This field is required if the airline data includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49 characters * Allowed characters: letters, digits, spaces, and `' ' . _ * / \ , : & -` * **additionalData key:** `airline.passenger[N].first_name` */
   firstName?: string | undefined;
-  /** The passenger's last name. > This field is required if the airline data includes passenger details or leg details. * Encoding: ASCII * **additionalData key:** `airline.passenger[N].last_name` */
+  /** The passenger's last name. > This field is required if the airline data includes passenger details or leg details. * Encoding: UTF-8 * minLength: 1 character * maxLength: 49 characters * Allowed characters: letters, digits, spaces, and `' ' . _ * / \ , : & -` * **additionalData key:** `airline.passenger[N].last_name` */
   lastName?: string | undefined;
   /** The passenger's phone number, including country code. This is an alphanumeric field that can include the '+' and '-' signs. * Encoding: ASCII * minLength: 3 characters * maxLength: 30 characters * **additionalData key:** `airline.passenger[N].phone_number` */
   phoneNumber?: string | undefined;
-  /** The IATA passenger type code (PTC). * Encoding: ASCII * minLength: 3 characters * maxLength: 6 characters * **additionalData key:** `airline.passenger[N].traveller_type` */
+  /** The IATA passenger type code (PTC). * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 3 characters * maxLength: 6 characters * **additionalData key:** `airline.passenger[N].traveller_type` */
   travellerType?: string | undefined;
 }
 export type AirlinePassengersList = Array<Passenger>;
@@ -1855,13 +1878,13 @@ export interface Ticket {
   issueAddress?: string | undefined;
   /** The date that the ticket was issued to the passenger. * minLength: 10 characters * maxLength: 10 characters * Format [ISO 8601](https://www.w3.org/TR/NOTE-datetime): yyyy-MM-dd * **additionalData key:** `airline.issue_date` */
   issueDate?: string | undefined;
-  /** The ticket's unique identifier. * minLength: 1 character * maxLength: 15 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.ticket_number` */
+  /** The ticket's unique identifier. * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1 character * maxLength: 15 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.ticket_number` */
   number?: string | undefined;
 }
 export interface TravelAgency {
-  /** The unique identifier from IATA or ARC for the travel agency that issues the ticket. * Encoding: ASCII * minLength: 1 character * maxLength: 8 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.travel_agency_code` */
+  /** The unique identifier from IATA or ARC for the travel agency that issues the ticket. * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 1 character * maxLength: 8 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.travel_agency_code` */
   code?: string | undefined;
-  /** The name of the travel agency. * Encoding: ASCII * minLength: 1 character * maxLength: 25 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.travel_agency_name` */
+  /** The name of the travel agency. * Encoding: UTF-8 * minLength: 1 character * maxLength: 25 characters * Allowed characters: letters, digits, spaces, and `' ' . _ * / \ , : & -` * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.travel_agency_name` */
   name?: string | undefined;
 }
 export interface Airline {
@@ -1870,73 +1893,73 @@ export interface Airline {
   boardingFee?: number | undefined;
   /** The [IATA](https://www.iata.org/services/pages/codes.aspx) 3-digit accounting code (PAX) that identifies the carrier. * Format: IATA 3-digit accounting code (PAX) * Example: KLM = 074 * minLength: 3 characters * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.airline_code` */
   code?: string | undefined;
-  /** The [CRS](https://en.wikipedia.org/wiki/Computer_reservation_system) used to make the reservation and purchase the ticket. * Encoding: ASCII * minLength: 4 characters * maxLength: 4 characters * **additionalData key:** `airline.computerized_reservation_system` */
+  /** The [CRS](https://en.wikipedia.org/wiki/Computer_reservation_system) used to make the reservation and purchase the ticket. * Encoding: ASCII * Format: Alphanumeric (A-Z, a-z, 0-9) * minLength: 4 characters * maxLength: 4 characters * **additionalData key:** `airline.computerized_reservation_system` */
   computerizedReservationSystem?: string | undefined;
-  /** The alphanumeric customer reference number. * Encoding: ASCII * maxLength: 20 characters * If you send more than 20 characters, the customer reference number is truncated * Must not start with a space or be all spaces. * **additionalData key:** `airline.customer_reference_number` */
+  /** The alphanumeric customer reference number. * Encoding: ASCII * maxLength: 20 characters * If you send more than 20 characters, the customer reference number is truncated * Allowed characters: letters, digits, spaces, and `_ - . , ' & = :` * Must not start with a space or be all spaces. * **additionalData key:** `airline.customer_reference_number` */
   customerReferenceNumber?: string | undefined;
-  /** The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. * Encoding: ASCII * Example: KLM = KL * minLength: 2 characters * maxLength: 2 characters * Must not start with a space or be all spaces. * **additionalData key:** `airline.airline_designator_code` */
+  /** The [IATA](https://www.iata.org/services/pages/codes.aspx) 2-letter accounting code (PAX) that identifies the carrier. * Encoding: ASCII * Example: KLM = KL * minLength: 2 characters * maxLength: 2 characters * Format: Alphanumeric (A-Z, a-z, 0-9) * Must not start with a space or be all spaces. * **additionalData key:** `airline.airline_designator_code` */
   designatorCode?: string | undefined;
-  /** A code that identifies the type of item bought. The description of the code can appear on credit card statements. * Encoding: ASCII * Example: Passenger ticket = 01 * minLength: 2 characters * maxLength: 2 characters * **additionalData key:** `airline.document_type` */
+  /** A code that identifies the type of item bought. The description of the code can appear on credit card statements. * Encoding: ASCII * Format: Numeric (0-9) * Example: Passenger ticket = 01 * minLength: 2 characters * maxLength: 2 characters * **additionalData key:** `airline.document_type` */
   documentType?: string | undefined;
   /** The flight departure date. Time is optional. * Format for date only: `yyyy-MM-dd` * Format for date and time: `yyyy-MM-ddTHH:mm` * Use local time of departure airport. * minLength: 10 characters * maxLength: 16 characters * **additionalData key:** `airline.flight_date` */
   flightDate?: string | undefined;
   legs?: AirlineLegsList | undefined;
-  /** The passenger's name, initials, and title. * Format: last name + first name or initials + title * Example: *FLYER / MARY MS* * minLength: 1 character * maxLength: 20 characters * If you send more than 20 characters, the name is truncated * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.passenger_name` */
+  /** The passenger's name, initials, and title. * Format: last name + first name or initials + title * Example: *FLYER / MARY MS* * minLength: 1 character * maxLength: 49 characters * The name is truncated to 20 characters for Visa clearing. * Allowed characters: letters, digits, spaces, and `' ' . _ * / \ , : & -` * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `airline.passenger_name` */
   passengerName: string;
   passengers?: AirlinePassengersList | undefined;
   ticket?: Ticket | undefined;
   travelAgency?: TravelAgency | undefined;
 }
 export interface PickupInfo {
-  /** The city where the car is rented. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.locationCity` */
+  /** The city where the car is rented. * Format: ASCII * maxLength: 18 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.locationCity` */
   city?: string | undefined;
-  /** The country where the car is rented, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters * **additionalData key:** `carRental.locationCountry` */
+  /** The country where the car is rented, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:** `carRental.locationCountry` */
   countryCode?: string | undefined;
   /** The pick-up date. * minLength: 10 characters * maxLength: 10 characters * Format [ISO 8601](https://www.w3.org/TR/NOTE-datetime): yyyy-MM-dd * **additionalData key:** `carRental.checkOutDate` */
   date?: string | undefined;
-  /** The state or province where the car is rented. * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.locationStateProvince` */
+  /** The state or province where the car is rented. * maxLength: 3 characters * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.locationStateProvince` */
   stateOrProvince?: string | undefined;
 }
 /** Indicates whether the rental rate is daily or weekly. * **additionalData key:** `carRental.rateIndicator` */
 export type CarRentalRateType = "daily" | "weekly";
 export interface RentalSurcharges {
-  /** The fuel charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `carRental.fuelCharges` */
+  /** The fuel charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `carRental.fuelCharges` */
   fuel?: number | undefined;
-  /** Any insurance charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `carRental.insuranceCharges` */
+  /** Any insurance charges associated with the rental, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `carRental.insuranceCharges` */
   insurance?: number | undefined;
-  /** The charge for not returning a car to the original rental location, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `carRental.oneWayDropOffCharges` */
+  /** The charge for not returning a car to the original rental location, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `carRental.oneWayDropOffCharges` */
   oneWayDropOff?: number | undefined;
 }
 export interface ReturnInfo {
   /** The city where the car must be returned. * Format: ASCII * maxLength: 18 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.returnCity` */
   city?: string | undefined;
-  /** The country where the car must be returned, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * maxLength: 2 characters * **additionalData key:** `carRental.returnCountry` */
+  /** The country where the car must be returned, in [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format. * minLength: 2 characters * maxLength: 2 characters * Must contain only letters (A-Z, a-z). * **additionalData key:** `carRental.returnCountry` */
   countryCode?: string | undefined;
   /** The date by which the car must be returned. * minLength: 10 characters * maxLength: 10 characters * Format [ISO 8601](https://www.w3.org/TR/NOTE-datetime): yyyy-MM-dd * **additionalData key:** `carRental.returnDate` */
   date?: string | undefined;
   /** The agency code, phone number, or address abbreviation. * Format: ASCII * maxLength: 10 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.returnLocationId` */
   locationId?: string | undefined;
-  /** The state or province where the car must be returned. * Format: ASCII * maxLength: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.returnStateProvince` */
+  /** The state or province where the car must be returned. * Format: ASCII * maxLength: 3 characters * Must contain only letters (A-Z, a-z). * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.returnStateProvince` */
   stateOrProvince?: string | undefined;
 }
 export interface CarRental {
-  /** The customer service phone number of the car rental company. * Format: Alphanumeric * maxLength: 17 * For US and CA numbers must be 10 characters in length * Must not contain any special characters such as + or - * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.customerServiceTollFreeNumber` */
+  /** The customer service phone number of the car rental company. * Format: Alphanumeric * maxLength: 17 * For US and CA numbers must be 10 characters in length * Must not contain any special characters such as + or - * Must not end with a space. * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.customerServiceTollFreeNumber` */
   customerServicePhoneNumber?: string | undefined;
   /** Indicates if the customer didn't pick up their rental car. * **additionalData key:** `carRental.noShowIndicator` */
   noShow?: boolean | undefined;
   pickupInfo?: PickupInfo | undefined;
   /** Indicates whether the rental rate is daily or weekly. * **additionalData key:** `carRental.rateIndicator` */
   rateType?: CarRentalRateType | (string & {}) | undefined;
-  /** The rental agreement number for the car rental. * Format: ASCII * maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.rentalAgreementNumber` */
+  /** The rental agreement number for the car rental. * Format: ASCII * minLength: 1 character * maxLength: 9 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.rentalAgreementNumber` */
   rentalAgreementNumber?: string | undefined;
-  /** The classification of the rental car. * Format: Alphanumeric * maxLength: 4 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.rentalClassId` */
+  /** The classification of the rental car. * Format: Alphanumeric * minLength: 4 characters * maxLength: 4 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.rentalClassId` */
   rentalClassId?: string | undefined;
-  /** The number of days the car is rented for. * Format: Numeric * Max value: 9999 * **additionalData key:** `carRental.daysRented` */
+  /** The number of days the car is rented for. * Format: Numeric * Min value: 1 * Max value: 9999 * **additionalData key:** `carRental.daysRented` */
   rentalDays?: number | undefined;
-  /** Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Frequency of the rental rate is specified in the rateType field. * **additionalData key:** `carRental.rate` */
+  /** Rental rate, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Frequency of the rental rate is specified in the rateType field. * **additionalData key:** `carRental.rate` */
   rentalRate?: number | undefined;
   rentalSurcharges?: RentalSurcharges | undefined;
-  /** The name of the person renting the car. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.renterName` */
+  /** The name of the person renting the car. * Format: ASCII * minLength: 1 character * maxLength: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `carRental.renterName` */
   renterName: string;
   returnInfo?: ReturnInfo | undefined;
   /** Indicates if the goods or services were tax-exempt, or if tax was not collected. * **additionalData key:** `carRental.taxExemptIndicator` */
@@ -1949,17 +1972,17 @@ export interface Healthcare {
   otherMedicalValue?: number | undefined;
   /** The prescription/Rx amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 */
   prescriptionValue?: number | undefined;
-  /** The total healthcare amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 */
+  /** The total healthcare amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * Must not be less than the sum of the positive values of prescriptionValue, visionPrescriptionValue, dentalValue, and otherMedicalValue. Zero and negative sub-amounts do not contribute to this sum. * Must not exceed the payment amount. */
   totalHealthcareValue: number;
   /** The vision/optical prescription amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 */
   visionPrescriptionValue?: number | undefined;
 }
 export interface Destination {
-  /** The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1 alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * **additionalData key:** `enhancedSchemeData.destinationCountryCode` */
+  /** The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) or three-letter [ISO 3166-1 alpha-3 country code](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) for the destination address. * Encoding: ASCII * Min length: 2 characters * Max length: 3 characters * Must contain only uppercase letters (A-Z). * **additionalData key:** `enhancedSchemeData.destinationCountryCode` */
   countryCode?: string | undefined;
-  /** The postal code of the destination address. * Encoding: ASCII * Max length: 10 characters * Must not start with a space. * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * **additionalData key:** `enhancedSchemeData.destinationPostalCode` */
+  /** The postal code of the destination address. * Encoding: ASCII * Max length: 10 characters * Must not start with a space. * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * Must not be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.destinationPostalCode` */
   postalCode?: string | undefined;
-  /** The state or province code of the destination address. * Encoding: ASCII * Max length: 3 characters * Must not start with a space. * **additionalData key:** `enhancedSchemeData.destinationStateProvinceCode` */
+  /** The state or province code of the destination address. * Encoding: ASCII * Max length: 3 characters * Must not start with a space. * Min length: 2 characters * Must contain only uppercase letters (A-Z). * **additionalData key:** `enhancedSchemeData.destinationStateProvinceCode` */
   stateOrProvince?: string | undefined;
 }
 export interface ItemDetailLine {
@@ -1969,13 +1992,13 @@ export interface ItemDetailLine {
   description?: string | undefined;
   /** The discount amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].discountAmount` */
   discountAmount?: number | undefined;
-  /** The product code. Must be a unique product code associated with the item or service. This can be your unique code for the item, or the manufacturer's product code. * Encoding: ASCII. * Max length: 12 characters * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].productCode` */
+  /** The product code. Must be a unique product code associated with the item or service. This can be your unique code for the item, or the manufacturer's product code. * Encoding: ASCII. * Max length: 12 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].productCode` */
   productCode?: string | undefined;
   /** The number of items. Must be an integer greater than zero. * Encoding: Numeric * Max value: 9999 * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].quantity` */
   quantity?: number | undefined;
   /** The total amount for the line item, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 See [Amount requirements for level 2/3 ESD](https://docs.adyen.com//payment-methods/cards/enhanced-scheme-data/l2-l3#amount-requirements) to learn more about how to calculate the line item total. * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].totalAmount` */
   totalAmount?: number | undefined;
-  /** The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].unitOfMeasure` */
+  /** The unit of measurement for an item. * Encoding: ASCII * Max length: 3 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].unitOfMeasure` */
   unitOfMeasure?: string | undefined;
   /** The unit price, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `enhancedSchemeData.itemDetailLine[N].unitPrice` */
   unitPrice?: number | undefined;
@@ -1995,15 +2018,15 @@ export interface LevelTwoThree {
   itemDetailLines?: LevelTwoThreeItemDetailLinesList | undefined;
   /** The date of the order. * Min Length: 10 characters * Max Length: 10 characters * Format [ISO 8601](https://www.w3.org/TR/NOTE-datetime): yyyy-MM-dd * **additionalData key:** `enhancedSchemeData.orderDate` */
   orderDate?: string | undefined;
-  /** The postal code of the address where the item is shipped from. * Encoding: ASCII * Max length: 10 characters * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * **additionalData key:** `enhancedSchemeData.shipFromPostalCode` */
+  /** The postal code of the address where the item is shipped from. * Encoding: ASCII * Max length: 10 characters * For the US, it must be in five or nine digits format. For example, 10001 or 10001-0000. * For Canada, it must be in 6 digits format. For example, M4B 1G5. * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.shipFromPostalCode` */
   shipFromPostalCode?: string | undefined;
   /** The amount of state or provincial [tax included in the total transaction amount](https://docs.adyen.com/payment-methods/cards/enhanced-scheme-data/l2-l3#requirements-to-send-level-2-3-esd), in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * For L2 data: must not be all zeroes. * For L3 data: can be zero. * **additionalData key:** `enhancedSchemeData.totalTaxAmount` */
   totalTaxAmount?: number | undefined;
 }
 export interface Folio {
-  /** The folio cash advances, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.folioCashAdvances` */
+  /** The folio cash advances, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `lodging.folioCashAdvances` */
   cashAdvances?: number | undefined;
-  /** The card acceptor's internal invoice or billing ID reference number. * Format: Alphanumeric * Must not start with a space * Must not contain any special characters * Must not be all zeros. * **additionalData key:** `lodging.folioNumber` */
+  /** The card acceptor's internal invoice or billing ID reference number. * Format: Alphanumeric * Max length: 25 characters * Must not start with a space * Must not contain any special characters * Must not be all zeros. * **additionalData key:** `lodging.folioNumber` */
   number?: string | undefined;
 }
 /** The category of lodging charges for the payment. * **additionalData key:** `lodging.specialProgramCode` */
@@ -2011,53 +2034,53 @@ export type LodgingLodgingChargeType = "advanceDeposit" | "noShow" | "stay";
 export interface Room {
   /** The total number of nights the room is booked for. * Format: Numeric * Must be a number between 1 and 99 * **additionalData key:** `lodging.room[N].numberOfNights` */
   numberOfNights?: number | undefined;
-  /** Room rate per night, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.room[N].rate` */
+  /** Room rate per night, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Min value: 1 * **additionalData key:** `lodging.room[N].rate` */
   rate?: number | undefined;
 }
-/** The list of rooms booked. */
+/** The list of rooms booked. * Maximum number of rooms: 100 */
 export type LodgingRoomsList = Array<Room>;
 export interface Lodging {
   /** The check-in date. * Min Length: 10 characters * Max Length: 10 characters * Format [ISO 8601](https://www.w3.org/TR/NOTE-datetime): yyyy-MM-dd * **additionalData key:** `lodging.checkInDate` */
   checkInDate?: string | undefined;
   /** The check-out date. * Min Length: 10 characters * Max Length: 10 characters * Format [ISO 8601](https://www.w3.org/TR/NOTE-datetime): yyyy-MM-dd * **additionalData key:** `lodging.checkOutDate` */
   checkOutDate?: string | undefined;
-  /** The toll-free phone number for the lodging customer service. * Format: Alphanumeric * For US and CA numbers must be 10 characters in length * Must not start with a space * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** `lodging.customerServiceTollFreeNumber` */
+  /** The toll-free phone number for the lodging customer service. * Format: Alphanumeric * Max length: 17 characters * For US and CA numbers must be 10 characters in length * Must not start or end with a space, or be all spaces * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** `lodging.customerServiceTollFreeNumber` */
   customerServicePhoneNumber?: string | undefined;
   /** Indicates that the facility complies with the Hotel and Motel Fire Safety Act of 1990. * **additionalData key:** `lodging.fireSafetyActIndicator` */
   fireSafetyCompliance?: boolean | undefined;
   /** The folio information for the booking. */
   folio?: Folio | undefined;
-  /** Any charges for food and beverages associated with the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.foodBeverageCharges` */
+  /** Any charges for food and beverages associated with the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `lodging.foodBeverageCharges` */
   foodBeverageCharges?: number | undefined;
   /** The category of lodging charges for the payment. * **additionalData key:** `lodging.specialProgramCode` */
   lodgingChargeType?: LodgingLodgingChargeType | (string & {}) | undefined;
   /** Indicates if the customer didn't check in for their booking. * **additionalData key:** `lodging.noShowIndicator` */
   noShow?: boolean | undefined;
-  /** The prepaid expenses for the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.prepaidExpenses` */
+  /** The prepaid expenses for the booking, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `lodging.prepaidExpenses` */
   prepaidExpenses?: number | undefined;
-  /** The lodging property location's phone number. * Format: Alphanumeric * Min length: 10 characters * For US and CA numbers must be 10 characters in length * Must not start with a space * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** `lodging.propertyPhoneNumber` */
+  /** The lodging property location's phone number. * Format: Alphanumeric * Min length: 10 characters * Max length: 17 characters * For US and CA numbers must be 10 characters in length * Must not start or end with a space, or be all spaces * Must not contain any special characters such as + or - * Must not be all zeros. * **additionalData key:** `lodging.propertyPhoneNumber` */
   propertyPhoneNumber?: string | undefined;
-  /** The name of the person renting the room. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `lodging.renterName` */
+  /** The name of the person renting the room. * Format: ASCII * Min length: 1 character * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `lodging.renterName` */
   renterName?: string | undefined;
-  /** The list of rooms booked. */
+  /** The list of rooms booked. * Maximum number of rooms: 100 */
   rooms?: LodgingRoomsList | undefined;
-  /** The total room tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.totalRoomTax` */
+  /** The total room tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `lodging.totalRoomTax` */
   totalRoomTax?: number | undefined;
-  /** The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `lodging.totalTax` */
+  /** The total tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * Must not be negative. * **additionalData key:** `lodging.totalTax` */
   totalTax?: number | undefined;
 }
 export interface TemporaryServices {
-  /** The name or ID of the person working in a temporary capacity. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.employeeName` */
+  /** The name or ID of the person working in a temporary capacity. * Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.employeeName` */
   employeeName?: string | undefined;
   /** The billing period end date. * Format [ISO 8601](https://www.w3.org/TR/NOTE-datetime): yyyy-MM-dd * **additionalData key:** `enhancedSchemeData.tempWeekEnding` */
   endDate?: string | undefined;
-  /** The hourly rate for the temporary services, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Max value: 10000000000 * **additionalData key:** `enhancedSchemeData.regularHoursRate` */
+  /** The hourly rate for the temporary services, in [minor units](https://docs.adyen.com/development-resources/currency-codes). * For example, 2000 means USD 20.00. * Encoding: Numeric * Min value: 1 * Max value: 9999999 * **additionalData key:** `enhancedSchemeData.regularHoursRate` */
   hourRate?: number | undefined;
-  /** The number of hours worked during the billing period. * Format: Numeric * **additionalData key:** `enhancedSchemeData.regularHoursWorked` */
+  /** The number of hours worked during the billing period. * Format: Numeric * Min value: 1 * Max value: 99999 * **additionalData key:** `enhancedSchemeData.regularHoursWorked` */
   hoursWorked?: number | undefined;
-  /** The job description of the person working in a temporary capacity. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.jobDescription` */
+  /** The job description of the person working in a temporary capacity. * Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.jobDescription` */
   jobDescription?: string | undefined;
-  /** The name of the person requesting the temporary services. * Format: ASCII * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.requestName` */
+  /** The name of the person requesting the temporary services. * Format: ASCII * Max length: 40 characters * Must not start with a space or be all spaces. * Must not be all zeros. * **additionalData key:** `enhancedSchemeData.requestName` */
   serviceRequestor?: string | undefined;
   /** The billing period start date. * Format [ISO 8601](https://www.w3.org/TR/NOTE-datetime): yyyy-MM-dd * **additionalData key:** `enhancedSchemeData.tempStartDate` */
   startDate?: string | undefined;
@@ -2121,7 +2144,7 @@ export interface CardDetails {
   /** The encrypted card expiry year. */
   encryptedExpiryYear?: string | undefined;
   /** This field contains an encrypted, one-time password or an authentication code provided by the cardholder. */
-  encryptedPassword?: string | Redacted.Redacted<string> | undefined;
+  encryptedPassword?: Redacted.Redacted<string> | undefined;
   /** The encrypted card verification code. */
   encryptedSecurityCode?: string | undefined;
   /** The card expiry month. Only collect raw card data if you are [fully PCI compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide). */
@@ -2372,7 +2395,7 @@ export interface AlmaDetails {
 export type AmazonPayDetailsType = "amazonpay";
 export interface AmazonPayDetails {
   /** This is the `amazonPayToken` that you obtained from the [Get Checkout Session](https://amazon-pay-acquirer-guide.s3-eu-west-1.amazonaws.com/v1/amazon-pay-api-v2/checkout-session.html#get-checkout-session) response. This token is used for API only integration specifically. */
-  amazonPayToken?: string | Redacted.Redacted<string> | undefined;
+  amazonPayToken?: Redacted.Redacted<string> | undefined;
   /** The checkout attempt identifier. */
   checkoutAttemptId?: string | undefined;
   /** The `checkoutSessionId` is used to identify the checkout session at the Amazon Pay side. This field is required only for drop-in and components integration, where it replaces the amazonPayToken. */
@@ -2410,11 +2433,13 @@ export interface AndroidPayDetails {
 }
 /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
 export type ApplePayDetailsFundingSource = "credit" | "debit" | "prepaid";
+/** The type of flow to initiate. Set to **express** for the Apple Pay express checkout flow. */
+export type ApplePayDetailsSubtype = "express" | "sdk";
 /** **applepay** */
 export type ApplePayDetailsType = "applepay";
 export interface ApplePayDetails {
   /** The stringified and base64 encoded `paymentData` you retrieved from the Apple framework. */
-  applePayToken: string | Redacted.Redacted<string>;
+  applePayToken: Redacted.Redacted<string>;
   /** The checkout attempt identifier. */
   checkoutAttemptId?: string | undefined;
   /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
@@ -2425,6 +2450,8 @@ export interface ApplePayDetails {
   sdkData?: string | undefined;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   storedPaymentMethodId?: string | undefined;
+  /** The type of flow to initiate. Set to **express** for the Apple Pay express checkout flow. */
+  subtype?: ApplePayDetailsSubtype | (string & {}) | undefined;
   /** **applepay** */
   type?: ApplePayDetailsType | (string & {}) | undefined;
 }
@@ -2729,6 +2756,8 @@ export interface GenericIssuerPaymentMethodDetails {
 }
 /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
 export type GooglePayDetailsFundingSource = "credit" | "debit" | "prepaid";
+/** The type of flow to initiate. Set to **express** for the Google Pay express checkout flow. */
+export type GooglePayDetailsSubtype = "express" | "sdk";
 /** **googlepay**, **paywithgoogle** */
 export type GooglePayDetailsType = "googlepay";
 export interface GooglePayDetails {
@@ -2739,13 +2768,15 @@ export interface GooglePayDetails {
   /** The selected payment card network. */
   googlePayCardNetwork?: string | undefined;
   /** The `token` that you obtained from the [Google Pay API](https://developers.google.com/pay/api/web/reference/response-objects#PaymentData) `PaymentData` response. */
-  googlePayToken: string | Redacted.Redacted<string>;
+  googlePayToken: Redacted.Redacted<string>;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
   sdkData?: string | undefined;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   storedPaymentMethodId?: string | undefined;
+  /** The type of flow to initiate. Set to **express** for the Google Pay express checkout flow. */
+  subtype?: GooglePayDetailsSubtype | (string & {}) | undefined;
   /** Required for mobile integrations. Version of the 3D Secure 2 mobile SDK. */
   threeDS2SdkVersion?: string | undefined;
   /** **googlepay**, **paywithgoogle** */
@@ -2810,7 +2841,7 @@ export interface KlarnaNetworkDetails {
   /** The Klarna Network Payment Account identifier to use for the transaction. Required when `klarnaNetworkSessionToken` is provided. */
   klarnaNetworkPaymentAccountId?: string | undefined;
   /** The token obtained from the Klarna SDK during an Express Checkout flow. */
-  klarnaNetworkSessionToken?: string | Redacted.Redacted<string> | undefined;
+  klarnaNetworkSessionToken?: Redacted.Redacted<string> | undefined;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
@@ -3008,6 +3039,8 @@ export interface PayUUpiDetails {
 }
 /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
 export type PayWithGoogleDetailsFundingSource = "credit" | "debit" | "prepaid";
+/** The type of flow to initiate. Set to **express** for the Google Pay express checkout flow. */
+export type PayWithGoogleDetailsSubtype = "express" | "sdk";
 /** **paywithgoogle** */
 export type PayWithGoogleDetailsType = "paywithgoogle";
 export interface PayWithGoogleDetails {
@@ -3016,13 +3049,15 @@ export interface PayWithGoogleDetails {
   /** The funding source that should be used when multiple sources are available. For Brazilian combo cards, by default the funding source is credit. To use debit, set this value to **debit**. */
   fundingSource?: PayWithGoogleDetailsFundingSource | (string & {}) | undefined;
   /** The `token` that you obtained from the [Google Pay API](https://developers.google.com/pay/api/web/reference/response-objects#PaymentData) `PaymentData` response. */
-  googlePayToken: string | Redacted.Redacted<string>;
+  googlePayToken: Redacted.Redacted<string>;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
   sdkData?: string | undefined;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   storedPaymentMethodId?: string | undefined;
+  /** The type of flow to initiate. Set to **express** for the Google Pay express checkout flow. */
+  subtype?: PayWithGoogleDetailsSubtype | (string & {}) | undefined;
   /** Required for mobile integrations. Version of the 3D Secure 2 mobile SDK. */
   threeDS2SdkVersion?: string | undefined;
   /** **paywithgoogle** */
@@ -3295,7 +3330,7 @@ export interface SamsungPayDetails {
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
   recurringDetailReference?: string | undefined;
   /** The payload you received from the Samsung Pay SDK response. */
-  samsungPayToken: string | Redacted.Redacted<string>;
+  samsungPayToken: Redacted.Redacted<string>;
   /** Base64-encoded JSON object containing SDK related parameters required by the SDK */
   sdkData?: string | undefined;
   /** This is the `recurringDetailReference` returned in the response when you created the token. */
@@ -3622,7 +3657,7 @@ export interface RiskData {
 export type CreatePaymentRequestShopperInteraction = "Ecommerce" | "ContAuth" | "Moto" | "POS";
 export interface TokenizedShopperTaxIdentification {
   /** The `verifiedShopperTaxIdentificationToken` returned by `/verifyShopperTaxIdentification`. Treat the token as opaque: do not parse or modify it. */
-  verifiedShopperTaxIdentificationToken: string | Redacted.Redacted<string>;
+  verifiedShopperTaxIdentificationToken: Redacted.Redacted<string>;
 }
 export interface ShopperTaxInfo {
   /** The two-character [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code associated with the provided tax identification number. Currently used only for Indian PA-CB tax verification, when applicable. */
@@ -3695,10 +3730,40 @@ export interface Surcharge {
   /** The [surcharge](https://docs.adyen.com/online-payments/surcharge/) amount to apply to the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes). When you apply surcharge, include the surcharge in the `amount.value` field. Review our [Surcharge compliance guide](https://docs.adyen.com/development-resources/surcharge-compliance/) to learn about how to comply with regulatory requirements when applying surcharge. */
   value: number;
 }
+export interface FiscalDocument {
+  /** The identifier of the fiscal document, 1 to 50 letters and digits. For an NF-e, this is the access key. */
+  id: string;
+}
+/** The type of tax. Each type can appear only once in `taxAmounts`. Possible values: * **brCbs**: Brazil, Contribuição sobre Bens e Serviços (CBS). * **brIbs**: Brazil, Imposto sobre Bens e Serviços (IBS). */
+export type TaxAmountEntryType = "brCbs" | "brIbs";
+export interface TaxAmountEntry {
+  /** The tax amount in minor units, included in `amount.value`. `currency` must equal `amount.currency`, and `value` must be 0 or more. */
+  taxAmount: TaxAmount;
+  /** The type of tax. Each type can appear only once in `taxAmounts`. Possible values: * **brCbs**: Brazil, Contribuição sobre Bens e Serviços (CBS). * **brIbs**: Brazil, Imposto sobre Bens e Serviços (IBS). */
+  type: TaxAmountEntryType | (string & {});
+}
+/** The tax amounts that are included in `amount.value`. Send exactly one entry of type **brCbs** and exactly one of type **brIbs**. Together the entries must not exceed `amount.value`. The request must also contain `socialSecurityNumber` with the CNPJ of the customer. */
+export type BrTaxCalculationTaxAmountsList = Array<TaxAmountEntry>;
+/** The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code whose tax rules apply. */
+export type BrTaxCalculationTaxCountryCode = "BR";
+export interface BrTaxCalculation {
+  /** The fiscal document the tax relates to. Optional: Adyen still splits the tax without it, for example for prepaid orders. Adyen checks the format only, not whether the document exists. */
+  fiscalDocument?: FiscalDocument | undefined;
+  /** The tax amounts that are included in `amount.value`. Send exactly one entry of type **brCbs** and exactly one of type **brIbs**. Together the entries must not exceed `amount.value`. The request must also contain `socialSecurityNumber` with the CNPJ of the customer. */
+  taxAmounts: BrTaxCalculationTaxAmountsList;
+  /** The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code whose tax rules apply. */
+  taxCountryCode: BrTaxCalculationTaxCountryCode;
+}
+/** The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code whose tax rules apply. */
+export type TokenizedTaxCalculationTaxCountryCode = "IN";
 export interface TokenizedTaxCalculation {
   /** The `taxCalculationToken` returned by `/calculateTax`. Treat the token as opaque: do not parse or modify it. */
-  taxCalculationToken: string | Redacted.Redacted<string>;
+  taxCalculationToken: string;
+  /** The two-letter [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country code whose tax rules apply. */
+  taxCountryCode: TokenizedTaxCalculationTaxCountryCode;
 }
+/** The tax data for this payment. The fields depend on `taxCountryCode`: * **IN**: the `taxCalculationToken` returned by `/calculateTax`. * **BR**: the CBS and IBS amounts included in `amount.value`, for Pix payments. `taxCountryCode` is required. */
+export type CreatePaymentRequestTaxCalculation = BrTaxCalculation | TokenizedTaxCalculation;
 /** Request-specific parameter values to populate the template placeholders. Each key must match a placeholder defined in the template referenced by `requestTemplateCode`. */
 export type ThirdPartyTokenRedundancyInfoRequestParametersMap = {
   [key: string]: string | undefined;
@@ -3857,8 +3922,8 @@ export interface CreatePaymentRequest {
   subMerchants?: CreatePaymentRequestSubMerchantsList | undefined;
   /** The [surcharge](https://docs.adyen.com/online-payments/surcharge/) amount to apply to the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes). When you apply surcharge, include the surcharge in the `amount.value` field. Review our [Surcharge compliance guide](https://docs.adyen.com/development-resources/surcharge-compliance/) to learn about how to comply with regulatory requirements when applying surcharge. */
   surcharge?: Surcharge | undefined;
-  /** The tax calculated by Adyen for this payment. Contains the token returned by `/calculateTax`. */
-  taxCalculation?: TokenizedTaxCalculation | undefined;
+  /** The tax data for this payment. The fields depend on `taxCountryCode`: * **IN**: the `taxCalculationToken` returned by `/calculateTax`. * **BR**: the CBS and IBS amounts included in `amount.value`, for Pix payments. `taxCountryCode` is required. */
+  taxCalculation?: CreatePaymentRequestTaxCalculation | undefined;
   /** The shopper's telephone number. The phone number must include a plus sign (+) and a country code (1-3 digits), followed by the number (4-15 digits). If the value you provide does not follow the guidelines, we do not submit it for authentication. > Required for Visa and JCB transactions that require 3D Secure 2 authentication, if you did not include the `shopperEmail`. */
   telephoneNumber?: string | undefined;
   /** Configuration for creating redundant payment tokens with third-party token vaults using the Adyen Forward API. This feature requires Forward API webhook integration and pre-configured templates in your Adyen account. Contact your Adyen account manager for setup and availability. */
@@ -4521,7 +4586,7 @@ export interface StoredPaymentMethod {
   /** The last two digits of the year the card expires. For example, **22** for the year 2022. */
   expiryYear?: string | undefined;
   /** The token issued by an external tokenization service representing the shopper's payment method */
-  externalToken?: string | Redacted.Redacted<string> | undefined;
+  externalToken?: Redacted.Redacted<string> | undefined;
   /** The name of the payment method holder. */
   holderName?: string | undefined;
   /** The IBAN of the bank account. */
@@ -4546,6 +4611,8 @@ export interface StoredPaymentMethod {
     | undefined;
   /** The supported shopper interactions for this stored payment method. */
   supportedShopperInteractions?: StoredPaymentMethodSupportedShopperInteractionsList | undefined;
+  /** The Mastercard transaction link ID associated with the stored payment method. Treat this value as an opaque identifier. */
+  transactionLinkId?: string | undefined;
   /** The type of payment method. */
   type?: string | undefined;
 }
@@ -4954,13 +5021,13 @@ export interface PaymentCompletionDetails {
   PaReq?: string | undefined;
   /** (3D) Payment Authentication Response data by the card issuer. */
   PaRes?: string | undefined;
-  authorization_token?: string | Redacted.Redacted<string> | undefined;
+  authorization_token?: Redacted.Redacted<string> | undefined;
   /** PayPal-generated token for recurring payments. */
-  billingToken?: string | Redacted.Redacted<string> | undefined;
+  billingToken?: Redacted.Redacted<string> | undefined;
   /** The SMS verification code collected from the shopper. */
   cupsecureplus_smscode?: string | undefined;
   /** PayPal-generated third party access token. */
-  facilitatorAccessToken?: string | Redacted.Redacted<string> | undefined;
+  facilitatorAccessToken?: Redacted.Redacted<string> | undefined;
   /** A random number sent to the mobile phone number of the shopper to verify the payment. */
   oneTimePasscode?: string | undefined;
   /** PayPal-assigned ID for the order. */
@@ -4986,7 +5053,7 @@ export interface PaymentCompletionDetails {
   /** Base64-encoded string returned by the Component after the challenge flow. It contains the following parameter: `threeDSCompInd`. */
   threeds2_fingerprint?: string | undefined;
   /** PayPalv2-generated token for recurring payments. */
-  vaultToken?: string | Redacted.Redacted<string> | undefined;
+  vaultToken?: Redacted.Redacted<string> | undefined;
 }
 export interface CreatePaymentsDetailRequest {
   /** A unique identifier for the message with a maximum of 64 characters (we recommend a UUID). */
@@ -5026,7 +5093,7 @@ export interface PaymentDetailsResponse {
   /** Authorised amount in the transaction. */
   amount?: TaxAmount | undefined;
   /** Donation Token containing payment details for Adyen Giving. */
-  donationToken?: string | Redacted.Redacted<string> | undefined;
+  donationToken?: Redacted.Redacted<string> | undefined;
   /** The fraud result properties of the payment. */
   fraudResult?: FraudResult | undefined;
   /** The reference used during the /payments request. */
@@ -5111,7 +5178,7 @@ export type CreateSessionRequestAdditionalDataMap = { [key: string]: string | un
 export type CreateSessionRequestAllowedPaymentMethodsList = Array<string>;
 /** List of payment methods to be hidden from the shopper. To refer to payment methods, use their [payment method type](https://docs.adyen.com/payment-methods/payment-method-types). Example: `"blockedPaymentMethods":["ideal","applepay"]` */
 export type CreateSessionRequestBlockedPaymentMethodsList = Array<string>;
-/** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** */
+/** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** Not supported when `mode` is **hosted**. */
 export type CreateSessionRequestChannel = "iOS" | "Android" | "Web";
 export type CheckoutSessionInstallmentOptionPlansItem =
   | "bonus"
@@ -5146,7 +5213,7 @@ export type CreateSessionRequestInstallmentOptionsMap = {
 export type CreateSessionRequestLineItemsList = Array<LineItem>;
 /** Metadata consists of entries, each of which includes a key and a value. Limits: * Maximum 20 key-value pairs per request. * Maximum 20 characters per key. * Maximum 80 characters per value. */
 export type CreateSessionRequestMetadataMap = { [key: string]: string | undefined };
-/** Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration */
+/** Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration The following fields are not supported when `mode` is **hosted**: `authenticationData`, `channel`, `fundOrigin`, `fundRecipient`, `platformChargebackLogic`, `redirectFromIssuerMethod`, `redirectToIssuerMethod`, `shopperIP`, `threeDSAuthenticationOnly`. */
 export type CreateSessionRequestMode = "embedded" | "hosted";
 /** Defines a recurring payment type. Required when creating a token to store payment details. Allowed values: * `Subscription` - A transaction for a fixed or variable amount, which follows a fixed schedule. * `CardOnFile` - With a card-on-file (CoF) transaction, card details are stored to enable one-click or omnichannel journeys, or simply to streamline the checkout process. Any subscription not following a fixed schedule is also considered a card-on-file transaction. * `UnscheduledCardOnFile` - An unscheduled card-on-file (UCoF) transaction is a transaction that occurs on a non-fixed schedule and/or have variable amounts. For example, automatic top-ups when a cardholder's balance drops below a certain amount. */
 export type CreateSessionRequestRecurringProcessingModel =
@@ -5176,7 +5243,7 @@ export interface CreateSessionRequest {
   amount: TaxAmount;
   /** Information about your application. For more details, see [Building Adyen solutions](https://docs.adyen.com/development-resources/building-adyen-solutions). */
   applicationInfo?: ApplicationInfo | undefined;
-  /** Configuration data for 3DS payments. */
+  /** Configuration data for 3DS payments. Not supported when `mode` is **hosted**. */
   authenticationData?: AuthenticationData | undefined;
   /** The address where to send the invoice. */
   billingAddress?: BillingAddress | undefined;
@@ -5184,7 +5251,7 @@ export interface CreateSessionRequest {
   blockedPaymentMethods?: CreateSessionRequestBlockedPaymentMethodsList | undefined;
   /** The delay between the authorisation and scheduled auto-capture, specified in hours. */
   captureDelayHours?: number | undefined;
-  /** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** */
+  /** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** Not supported when `mode` is **hosted**. */
   channel?: CreateSessionRequestChannel | (string & {}) | undefined;
   /** Information regarding the company. */
   company?: Company | undefined;
@@ -5206,9 +5273,9 @@ export interface CreateSessionRequest {
   enhancedSchemeData?: EnhancedSchemeData | undefined;
   /** The date the session expires in [ISO8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. When not specified, the expiry date is set to 1 hour after session creation. You cannot set the session expiry to more than 24 hours after session creation. */
   expiresAt?: string | undefined;
-  /** The person or entity funding the money. */
+  /** The person or entity funding the money. Not supported when `mode` is **hosted**. */
   fundOrigin?: FundOrigin | undefined;
-  /** the person or entity receiving the money */
+  /** the person or entity receiving the money Not supported when `mode` is **hosted**. */
   fundRecipient?: FundRecipient | undefined;
   /** A set of key-value pairs that specifies the installment options available per payment method. The key must be a payment method name in lowercase. For example, **card** to specify installment options for all cards, or **visa** or **mc**. The value must be an object containing the installment options. */
   installmentOptions?: CreateSessionRequestInstallmentOptionsMap | undefined;
@@ -5224,13 +5291,13 @@ export interface CreateSessionRequest {
   merchantOrderReference?: string | undefined;
   /** Metadata consists of entries, each of which includes a key and a value. Limits: * Maximum 20 key-value pairs per request. * Maximum 20 characters per key. * Maximum 80 characters per value. */
   metadata?: CreateSessionRequestMetadataMap | undefined;
-  /** Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration */
+  /** Indicates the type of front end integration. Possible values: * **embedded** (default): Drop-in or Components integration * **hosted**: Hosted Checkout integration The following fields are not supported when `mode` is **hosted**: `authenticationData`, `channel`, `fundOrigin`, `fundRecipient`, `platformChargebackLogic`, `redirectFromIssuerMethod`, `redirectToIssuerMethod`, `shopperIP`, `threeDSAuthenticationOnly`. */
   mode?: CreateSessionRequestMode | (string & {}) | undefined;
   /** Authentication data produced by an MPI (Mastercard SecureCode, Visa Secure, or Cartes Bancaires). */
   mpiData?: ThreeDSecureData | undefined;
   /** Indicates if the session is payable. If the payment amount is final, set this to **true** to indicate that the session is payable, so that the shopper can proceed to submit the payment. When you set this to **true**, you can no longer update the session. If you set this to **false**, you must make another request to update the session and set this to **true** before the shopper can submit the payment. If not specified, this defaults to **true**. */
   payable?: boolean | undefined;
-  /** Defines how to book chargebacks when using [Adyen for Platforms](https://docs.adyen.com/adyen-for-platforms-model). */
+  /** Defines how to book chargebacks when using [Adyen for Platforms](https://docs.adyen.com/adyen-for-platforms-model). Not supported when `mode` is **hosted**. */
   platformChargebackLogic?: PlatformChargebackLogic | undefined;
   /** Date after which no further authorisations shall be performed. Only for 3D Secure 2. */
   recurringExpiry?: string | undefined;
@@ -5241,9 +5308,9 @@ export interface CreateSessionRequest {
     | CreateSessionRequestRecurringProcessingModel
     | (string & {})
     | undefined;
-  /** Specifies the redirect method (GET or POST) when redirecting back from the issuer. */
+  /** Specifies the redirect method (GET or POST) when redirecting back from the issuer. Not supported when `mode` is **hosted**. */
   redirectFromIssuerMethod?: string | undefined;
-  /** Specifies the redirect method (GET or POST) when redirecting to the issuer. */
+  /** Specifies the redirect method (GET or POST) when redirecting to the issuer. Not supported when `mode` is **hosted**. */
   redirectToIssuerMethod?: string | undefined;
   /** The reference to uniquely identify a payment. */
   reference: string;
@@ -5255,7 +5322,7 @@ export interface CreateSessionRequest {
   shopperConversionId?: string | undefined;
   /** The shopper's email address. */
   shopperEmail?: string | undefined;
-  /** The shopper's IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). > Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the `shopperEmail`. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new). */
+  /** The shopper's IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). > Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the `shopperEmail`. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new). Not supported when `mode` is **hosted**. */
   shopperIP?: string | undefined;
   /** Specifies the sales channel, through which the shopper gives their card details, and whether the shopper is a returning customer. For the web service API, Adyen assumes Ecommerce shopper interaction by default. This field has the following possible values: * `Ecommerce` - Online transactions where the cardholder is present (online). For better authorisation rates, we recommend sending the card security code (CSC) along with the request. * `ContAuth` - Card on file and/or subscription transactions, where the cardholder is known to the merchant (returning customer). If the shopper is present (online), you can supply also the CSC to improve authorisation (one-click payment). * `Moto` - Mail-order and telephone-order transactions where the shopper is in contact with the merchant via email or telephone. * `POS` - Point-of-sale transactions where the shopper is physically present to make a payment using a secure payment terminal. */
   shopperInteraction?: CreateSessionRequestShopperInteraction | (string & {}) | undefined;
@@ -5285,6 +5352,8 @@ export interface CreateSessionRequest {
   storePaymentMethod?: boolean | undefined;
   /** Indicates if the details of the payment method will be stored for the shopper. Possible values: * **disabled** - No details will be stored (default). * **askForConsent** - If the `shopperReference` is provided, the Drop-in/Component shows a checkbox where the shopper can select to store their payment details for card payments. * **enabled** - If the `shopperReference` is provided, the details will be stored without asking the shopper for consent. */
   storePaymentMethodMode?: CreateSessionRequestStorePaymentMethodMode | (string & {}) | undefined;
+  /** The tax amounts for Brazil (CBS and IBS) included in `amount.value`. Set `taxCountryCode` to **BR**. Adyen splits the tax only when the shopper pays with Pix; other payment methods are processed without a tax split. The customer CNPJ must be in `socialSecurityNumber`, in the session or in the payment request. Sessions do not support `taxCalculationToken`. */
+  taxCalculation?: BrTaxCalculation | undefined;
   /** The shopper's telephone number. The phone number must include a plus sign (+) and a country code (1-3 digits), followed by the number (4-15 digits). If the value you provide does not follow the guidelines, we do not submit it for authentication. > Required for Visa and JCB transactions that require 3D Secure 2 authentication, if you did not include the `shopperEmail`. */
   telephoneNumber?: string | undefined;
   /** Sets a custom theme for [Hosted Checkout](https://docs.adyen.com/online-payments/build-your-integration/?platform=Web&integration=Hosted+Checkout). The value can be any of the **Theme ID** values from your Customer Area. */
@@ -5293,7 +5362,7 @@ export interface CreateSessionRequest {
   thirdPartyTokenRedundancyInfo?: ThirdPartyTokenRedundancyInfo | undefined;
   /** Request fields for 3D Secure 2. To check if any of the following fields are required for your integration, refer to [Online payments](https://docs.adyen.com/online-payments). */
   threeDS2RequestData?: CheckoutSessionThreeDS2RequestData | undefined;
-  /** Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization. Default: **false**. */
+  /** Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization. Default: **false**. Not supported when `mode` is **hosted**. */
   threeDSAuthenticationOnly?: boolean | undefined;
   /** Set to true if the payment should be routed to a trusted MID. */
   trustedShopper?: boolean | undefined;
@@ -5304,7 +5373,7 @@ export type CreateCheckoutSessionResponseAdditionalDataMap = { [key: string]: st
 export type CreateCheckoutSessionResponseAllowedPaymentMethodsList = Array<string>;
 /** List of payment methods to be hidden from the shopper. To refer to payment methods, use their [payment method type](https://docs.adyen.com/payment-methods/payment-method-types). Example: `"blockedPaymentMethods":["ideal","applepay"]` */
 export type CreateCheckoutSessionResponseBlockedPaymentMethodsList = Array<string>;
-/** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** */
+/** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** Not supported when `mode` is **hosted**. */
 export type CreateCheckoutSessionResponseChannel = "iOS" | "Android" | "Web";
 /** A set of key-value pairs that specifies the installment options available per payment method. The key must be a payment method name in lowercase. For example, **card** to specify installment options for all cards, or **visa** or **mc**. The value must be an object containing the installment options. */
 export type CreateCheckoutSessionResponseInstallmentOptionsMap = {
@@ -5352,7 +5421,7 @@ export interface CreateCheckoutSessionResponse {
   amount: TaxAmount;
   /** Information about your application. For more details, see [Building Adyen solutions](https://docs.adyen.com/development-resources/building-adyen-solutions). */
   applicationInfo?: ApplicationInfo | undefined;
-  /** Configuration data for 3DS payments. */
+  /** Configuration data for 3DS payments. Not supported when `mode` is **hosted**. */
   authenticationData?: AuthenticationData | undefined;
   /** The address where to send the invoice. */
   billingAddress?: BillingAddress | undefined;
@@ -5360,7 +5429,7 @@ export interface CreateCheckoutSessionResponse {
   blockedPaymentMethods?: CreateCheckoutSessionResponseBlockedPaymentMethodsList | undefined;
   /** The delay between the authorisation and scheduled auto-capture, specified in hours. */
   captureDelayHours?: number | undefined;
-  /** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** */
+  /** The platform where a payment transaction takes place. This field is optional for filtering out payment methods that are only available on specific platforms. If this value is not set, then we will try to infer it from the `sdkVersion` or `token`. Possible values: * **iOS** * **Android** * **Web** Not supported when `mode` is **hosted**. */
   channel?: CreateCheckoutSessionResponseChannel | undefined;
   /** Information regarding the company. */
   company?: Company | undefined;
@@ -5382,9 +5451,9 @@ export interface CreateCheckoutSessionResponse {
   enhancedSchemeData?: EnhancedSchemeData | undefined;
   /** The date the session expires in [ISO8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. When not specified, the expiry date is set to 1 hour after session creation. You cannot set the session expiry to more than 24 hours after session creation. */
   expiresAt: string;
-  /** The person or entity funding the money. */
+  /** The person or entity funding the money. Not supported when `mode` is **hosted**. */
   fundOrigin?: FundOrigin | undefined;
-  /** the person or entity receiving the money */
+  /** the person or entity receiving the money Not supported when `mode` is **hosted**. */
   fundRecipient?: FundRecipient | undefined;
   /** A unique identifier of the session. */
   id: string;
@@ -5408,7 +5477,7 @@ export interface CreateCheckoutSessionResponse {
   mpiData?: ThreeDSecureData | undefined;
   /** Indicates if the session is payable. If the payment amount is final, set this to **true** to indicate that the session is payable, so that the shopper can proceed to submit the payment. When you set this to **true**, you can no longer update the session. If you set this to **false**, you must make another request to update the session and set this to **true** before the shopper can submit the payment. If not specified, this defaults to **true**. */
   payable?: boolean | undefined;
-  /** Defines how to book chargebacks when using [Adyen for Platforms](https://docs.adyen.com/adyen-for-platforms-model). */
+  /** Defines how to book chargebacks when using [Adyen for Platforms](https://docs.adyen.com/adyen-for-platforms-model). Not supported when `mode` is **hosted**. */
   platformChargebackLogic?: PlatformChargebackLogic | undefined;
   /** Date after which no further authorisations shall be performed. Only for 3D Secure 2. */
   recurringExpiry?: string | undefined;
@@ -5416,9 +5485,9 @@ export interface CreateCheckoutSessionResponse {
   recurringFrequency?: string | undefined;
   /** Defines a recurring payment type. Required when creating a token to store payment details. Allowed values: * `Subscription` - A transaction for a fixed or variable amount, which follows a fixed schedule. * `CardOnFile` - With a card-on-file (CoF) transaction, card details are stored to enable one-click or omnichannel journeys, or simply to streamline the checkout process. Any subscription not following a fixed schedule is also considered a card-on-file transaction. * `UnscheduledCardOnFile` - An unscheduled card-on-file (UCoF) transaction is a transaction that occurs on a non-fixed schedule and/or have variable amounts. For example, automatic top-ups when a cardholder's balance drops below a certain amount. */
   recurringProcessingModel?: CreateCheckoutSessionResponseRecurringProcessingModel | undefined;
-  /** Specifies the redirect method (GET or POST) when redirecting back from the issuer. */
+  /** Specifies the redirect method (GET or POST) when redirecting back from the issuer. Not supported when `mode` is **hosted**. */
   redirectFromIssuerMethod?: string | undefined;
-  /** Specifies the redirect method (GET or POST) when redirecting to the issuer. */
+  /** Specifies the redirect method (GET or POST) when redirecting to the issuer. Not supported when `mode` is **hosted**. */
   redirectToIssuerMethod?: string | undefined;
   /** The reference to uniquely identify a payment. */
   reference: string;
@@ -5430,7 +5499,7 @@ export interface CreateCheckoutSessionResponse {
   sessionData?: string | undefined;
   /** The shopper's email address. */
   shopperEmail?: string | undefined;
-  /** The shopper's IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). > Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the `shopperEmail`. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new). */
+  /** The shopper's IP address. We recommend that you provide this data, as it is used in a number of risk checks (for instance, number of payment attempts or location-based checks). > Required for Visa and JCB transactions that require 3D Secure 2 authentication for all web and mobile integrations, if you did not include the `shopperEmail`. For native mobile integrations, the field is required to support cases where authentication is routed to the redirect flow. This field is also mandatory for some merchants depending on your business model. For more information, [contact Support](https://www.adyen.help/hc/en-us/requests/new). Not supported when `mode` is **hosted**. */
   shopperIP?: string | undefined;
   /** Specifies the sales channel, through which the shopper gives their card details, and whether the shopper is a returning customer. For the web service API, Adyen assumes Ecommerce shopper interaction by default. This field has the following possible values: * `Ecommerce` - Online transactions where the cardholder is present (online). For better authorisation rates, we recommend sending the card security code (CSC) along with the request. * `ContAuth` - Card on file and/or subscription transactions, where the cardholder is known to the merchant (returning customer). If the shopper is present (online), you can supply also the CSC to improve authorisation (one-click payment). * `Moto` - Mail-order and telephone-order transactions where the shopper is in contact with the merchant via email or telephone. * `POS` - Point-of-sale transactions where the shopper is physically present to make a payment using a secure payment terminal. */
   shopperInteraction?: CreateCheckoutSessionResponseShopperInteraction | undefined;
@@ -5460,6 +5529,8 @@ export interface CreateCheckoutSessionResponse {
   storePaymentMethod?: boolean | undefined;
   /** Indicates if the details of the payment method will be stored for the shopper. Possible values: * **disabled** - No details will be stored (default). * **askForConsent** - If the `shopperReference` is provided, the Drop-in/Component shows a checkbox where the shopper can select to store their payment details for card payments. * **enabled** - If the `shopperReference` is provided, the details will be stored without asking the shopper for consent. */
   storePaymentMethodMode?: CreateCheckoutSessionResponseStorePaymentMethodMode | undefined;
+  /** The tax amounts for Brazil (CBS and IBS) included in `amount.value`. Set `taxCountryCode` to **BR**. Adyen splits the tax only when the shopper pays with Pix; other payment methods are processed without a tax split. The customer CNPJ must be in `socialSecurityNumber`, in the session or in the payment request. Sessions do not support `taxCalculationToken`. */
+  taxCalculation?: BrTaxCalculation | undefined;
   /** The shopper's telephone number. The phone number must include a plus sign (+) and a country code (1-3 digits), followed by the number (4-15 digits). If the value you provide does not follow the guidelines, we do not submit it for authentication. > Required for Visa and JCB transactions that require 3D Secure 2 authentication, if you did not include the `shopperEmail`. */
   telephoneNumber?: string | undefined;
   /** Sets a custom theme for [Hosted Checkout](https://docs.adyen.com/online-payments/build-your-integration/?platform=Web&integration=Hosted+Checkout). The value can be any of the **Theme ID** values from your Customer Area. */
@@ -5468,7 +5539,7 @@ export interface CreateCheckoutSessionResponse {
   thirdPartyTokenRedundancyInfo?: ThirdPartyTokenRedundancyInfo | undefined;
   /** Request fields for 3D Secure 2. To check if any of the following fields are required for your integration, refer to [Online payments](https://docs.adyen.com/online-payments). */
   threeDS2RequestData?: CheckoutSessionThreeDS2RequestData | undefined;
-  /** Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization. Default: **false**. */
+  /** Required to trigger the [authentication-only flow](https://docs.adyen.com/online-payments/3d-secure/authentication-only/). If set to **true**, you will only perform the 3D Secure 2 authentication, and will not proceed to the payment authorization. Default: **false**. Not supported when `mode` is **hosted**. */
   threeDSAuthenticationOnly?: boolean | undefined;
   /** Set to true if the payment should be routed to a trusted MID. */
   trustedShopper?: boolean | undefined;
@@ -5496,8 +5567,12 @@ export interface PaymentMethodToStore {
   expiryYear?: string | undefined;
   /** The name of the card holder. */
   holderName?: string | undefined;
+  /** The network transaction reference associated with the stored payment method. */
+  networkTxReference?: string | undefined;
   /** The card number. Only collect raw card data if you are [fully PCI compliant](https://docs.adyen.com/development-resources/pci-dss-compliance-guide). */
   number?: string | undefined;
+  /** The Mastercard transaction link ID from the original transaction. Send the value exactly as you received it. Must be 22 printable ASCII characters. This parameter is ignored if: * The payment method is not Mastercard. * The value has an invalid format. * `networkTxReference` is missing or invalid. */
+  transactionLinkId?: string | undefined;
   /** Set to **scheme**. */
   type?: string | undefined;
 }
@@ -5641,6 +5716,8 @@ export interface StoredPaymentMethodResource {
   supportedRecurringProcessingModels?:
     | StoredPaymentMethodResourceSupportedRecurringProcessingModelsList
     | undefined;
+  /** The Mastercard transaction link ID associated with the stored card details, from the original transaction. Send the value exactly as you received it. You must also include a valid value in `networkTxReference`. */
+  transactionLinkId?: string | undefined;
   /** The type of payment method. */
   type?: string | undefined;
 }
@@ -5688,6 +5765,7 @@ export interface CreateVerifyShopperTaxIdentificationRequest {
   /** The shopper's tax identification to verify. */
   shopperTaxIdentification: ShopperTaxIdentification;
 }
+export type TaxVerificationResult = "valid" | "invalid";
 export interface VerifiedShopperTaxIdentification {
   /** The masked name of the tax identification holder. The full name is not returned. */
   maskedName?: string | undefined;
@@ -5697,18 +5775,18 @@ export interface VerifiedShopperTaxIdentification {
   taxIdentificationType?: TaxIdentificationType | undefined;
 }
 export interface VerifyShopperTaxIdentificationResponse {
-  /** The human-readable reason for an **INVALID** or **UNKNOWN** verification result. */
+  /** The human-readable reason for an **invalid** verification result. */
   reason?: string | undefined;
-  /** The code for an unsuccessful verification, if available. */
+  /** The code for an **invalid** verification result. Current codes include: * **invalidTaxIdentificationNumberFormat**: the tax identification number format is invalid. * **corporateTaxIdentificationNotAllowed**: a corporate tax identification number is not accepted for this merchant account. * **invalidTaxIdentificationNumber**: the tax identification number could not be verified as valid. * **verificationUnavailable**: the verification service did not return a response. * **missingVerifiedDetails**: verification did not return the required verified name or date of birth. Additional codes can be introduced. Handle unrecognized codes using the `result` and `reason` fields. */
   reasonCode?: string | undefined;
-  /** The result of verifying the shopper's tax identification. Possible results for this endpoint: * **VALID**: verification succeeded. The response includes a token and masked tax identification. * **INVALID**: the tax identification is invalid or unsupported. The response includes a `reason` and no token. * **UNKNOWN**: verification did not return the required details. The response includes a `reason` and no token. */
-  result?: Result | undefined;
-  /** The unique reference for the verification. Returned only when `result` is **VALID**. */
+  /** The result of verifying the shopper's tax identification. Possible results for this endpoint: * **valid**: verification succeeded. The response includes a token and masked tax identification. * **invalid**: the tax identification is invalid or its verified details are incomplete. The response includes a `reason` and no token. When verified details are incomplete, `result` is **invalid** and `reasonCode` is **missingVerifiedDetails**. The response does not include `verifiedShopperTaxIdentificationToken` or `verifiedShopperTaxIdentification`. */
+  result?: TaxVerificationResult | undefined;
+  /** The unique reference for the verification. Returned only when `result` is **valid**. */
   taxVerificationReference?: string | undefined;
-  /** The masked representation of the verified tax identification. Returned only when `result` is **VALID**. */
+  /** The masked representation of the verified tax identification. Returned only when `result` is **valid**. */
   verifiedShopperTaxIdentification?: VerifiedShopperTaxIdentification | undefined;
-  /** The encrypted and signed token representing a successful verification. Returned only when `result` is **VALID**. Submit this value as `shopperTaxIdentification.verifiedShopperTaxIdentificationToken` in `/payments` with the same `shopperReference` used for verification. */
-  verifiedShopperTaxIdentificationToken?: string | Redacted.Redacted<string> | undefined;
+  /** The encrypted and signed token representing a successful verification. Returned only when `result` is **valid**. Submit this value as `shopperTaxIdentification.verifiedShopperTaxIdentificationToken` in `/payments` with the same `shopperReference` used for verification. The token expires 21600 seconds (six hours) after issuance by default. `/payments` rejects expired tokens. Call `/verifyShopperTaxIdentification` again to obtain a new token. */
+  verifiedShopperTaxIdentificationToken?: Redacted.Redacted<string> | undefined;
 }
 export interface DeleteStoredPaymentMethodRequest {
   /** The unique identifier of the token. */
@@ -5796,16 +5874,113 @@ export interface SessionAmountUpdate {
   /** The amount of the transaction, in [minor units](https://docs.adyen.com/development-resources/currency-codes). */
   value: number;
 }
+export interface SessionPatchLineItem {
+  /** The purchase amount of the line item, excluding the tax, in [minor units](https://docs.adyen.com/development-resources/currency-codes/#minor-units). */
+  amountExcludingTax?: number | undefined;
+  /** The purchase amount of the line item, including the tax, in [minor units](https://docs.adyen.com/development-resources/currency-codes/#minor-units). */
+  amountIncludingTax?: number | undefined;
+  /** The brand of the item. */
+  brand?: string | undefined;
+  /** The color of the item. */
+  color?: string | undefined;
+  /** The description of the line item. */
+  description?: string | undefined;
+  /** Your identifier for the line item. */
+  id?: string | undefined;
+  /** The link to the picture of the purchased item. */
+  imageUrl?: string | undefined;
+  /** The item category, used by the payment methods PayPal and Ratepay. */
+  itemCategory?: string | undefined;
+  /** The manufacturer of the item. */
+  manufacturer?: string | undefined;
+  /** The marketplace seller id. */
+  marketplaceSellerId?: string | undefined;
+  /** The link to the purchased item. */
+  productUrl?: string | undefined;
+  /** The number of items. */
+  quantity?: number | undefined;
+  /** The email associated with the given product in the basket (usually in electronic gift cards). */
+  receiverEmail?: string | undefined;
+  /** The shipping company handling the return of the item. */
+  returnShippingCompany?: string | undefined;
+  /** The tracking number for the return of the item. */
+  returnTrackingNumber?: string | undefined;
+  /** The tracking URI for the return of the item. */
+  returnTrackingUri?: string | undefined;
+  /** An optional, free-text category for the item to be used in the risk evaluation. When provided, Protect uses this value to evaluate custom risk rules. */
+  riskCategory?: string | undefined;
+  /** The shipping company handling the delivery of the item. */
+  shippingCompany?: string | undefined;
+  /** The shipping method used to deliver the item. */
+  shippingMethod?: string | undefined;
+  /** The size of the item. */
+  size?: string | undefined;
+  /** The stock keeping unit. */
+  sku?: string | undefined;
+  /** The tax amount, in [minor units](https://docs.adyen.com/development-resources/currency-codes/#minor-units). */
+  taxAmount?: number | undefined;
+  /** The tax percentage, represented as a [basis point](https://en.wikipedia.org/wiki/Basis_point) integer. For example: - **530** for 5.3% (five point three percent) - **2100** for 21% (twenty-one percent) */
+  taxPercentage?: number | undefined;
+  /** The tracking number for the delivery of the item. */
+  trackingNumber?: string | undefined;
+  /** The tracking URI for the delivery of the item. */
+  trackingUri?: string | undefined;
+  /** The Universal Product Code. */
+  upc?: string | undefined;
+}
+/** The price and product information about the purchased items. Replaces all line items of the session. * If you do not include this field, or send `null`, the session keeps its current line items. * If you send an empty array, the session's line items are removed. * Otherwise, the total of the line items must equal the session amount after the update. */
+export type UpdateSessionRequestLineItemsList = Array<SessionPatchLineItem>;
+export type SessionPatchSplitAmount = SplitAmount;
+/** The part of the payment you want to book to the specified `account`. Possible values for the [Balance Platform](https://docs.adyen.com/adyen-for-platforms-model): * **BalanceAccount**: Books part of the payment (specified in `amount`) to the specified `account`. * Transaction fees types that you can book to the specified `account`: * **AcquiringFees**: The aggregated amount of the interchange and scheme fees. * **PaymentFee**: The aggregated amount of all transaction fees. * **AdyenFees**: The aggregated amount of Adyen's commission and markup fees. * **AdyenCommission**: The transaction fees due to Adyen under [blended rates](https://www.adyen.com/knowledge-hub/interchange-fees-explained). * **AdyenMarkup**: The transaction fees due to Adyen under [Interchange ++ pricing](https://www.adyen.com/knowledge-hub/interchange-fees-explained). * **Interchange**: The fees paid to the issuer for each payment made with the card network. * **SchemeFee**: The fees paid to the card scheme for using their network. * **Commission**: Your platform's commission on the payment (specified in `amount`), booked to your liable balance account. * **Remainder**: The amount left over after a currency conversion, booked to the specified `account`. * **Surcharge**: The payment acceptance fee imposed by the card scheme or debit network provider, paid by your user's customer. * **TopUp**: Allows you and your users to top up balance accounts using direct debit, card payments, or other payment methods. * **VAT**: The value-added tax charged on the payment, booked to your platforms liable balance account. * **Default**: In very specific use cases, allows you to book the specified `amount` to the specified `account`. For more information, contact Adyen support. Possible values for the [Classic Platforms integration](https://docs.adyen.com/classic-platforms): **Commission**, **Default**, **MarketPlace**, **PaymentFee**, **VAT**. */
+export type SessionPatchSplitType =
+  | "Default"
+  | "PaymentFee"
+  | "VAT"
+  | "Commission"
+  | "MarketPlace"
+  | "Verification"
+  | "BalanceAccount"
+  | "Remainder"
+  | "Surcharge"
+  | "Tip"
+  | "TopUp"
+  | "AcquiringFees"
+  | "Interchange"
+  | "SchemeFee"
+  | "AdyenFees"
+  | "AdyenCommission"
+  | "AdyenMarkup";
+export interface SessionPatchSplit {
+  /** The unique identifier of the account to which the split amount is booked. Required if `type` is **MarketPlace** or **BalanceAccount**. * [Classic Platforms integration](https://docs.adyen.com/classic-platforms): The [`accountCode`](https://docs.adyen.com/api-explorer/Account/latest/post/updateAccount#request-accountCode) of the account to which the split amount is booked. * [Balance Platform](https://docs.adyen.com/adyen-for-platforms-model): The [`balanceAccountId`](https://docs.adyen.com/api-explorer/balanceplatform/latest/get/balanceAccounts/_id_#path-id) of the account to which the split amount is booked. */
+  account?: string | undefined;
+  /** The amount of the split item. * Required for all split types in the [Classic Platforms integration](https://docs.adyen.com/classic-platforms). * Required if `type` is **BalanceAccount**, **Commission**, **Surcharge**, **Default**, or **VAT** in your [Balance Platform](https://docs.adyen.com/adyen-for-platforms-model) integration. */
+  amount?: SplitAmount | undefined;
+  /** Your description for the split item. */
+  description?: string | undefined;
+  /** Your unique reference for the part of the payment booked to the specified `account`. This is required if `type` is **MarketPlace** ([Classic Platforms integration](https://docs.adyen.com/classic-platforms)) or **BalanceAccount** ([Balance Platform](https://docs.adyen.com/adyen-for-platforms-model)). For the other types, we also recommend providing a **unique** reference so you can reconcile the split and the associated payment in the transaction overview and in the reports. */
+  reference?: string | undefined;
+  /** The part of the payment you want to book to the specified `account`. Possible values for the [Balance Platform](https://docs.adyen.com/adyen-for-platforms-model): * **BalanceAccount**: Books part of the payment (specified in `amount`) to the specified `account`. * Transaction fees types that you can book to the specified `account`: * **AcquiringFees**: The aggregated amount of the interchange and scheme fees. * **PaymentFee**: The aggregated amount of all transaction fees. * **AdyenFees**: The aggregated amount of Adyen's commission and markup fees. * **AdyenCommission**: The transaction fees due to Adyen under [blended rates](https://www.adyen.com/knowledge-hub/interchange-fees-explained). * **AdyenMarkup**: The transaction fees due to Adyen under [Interchange ++ pricing](https://www.adyen.com/knowledge-hub/interchange-fees-explained). * **Interchange**: The fees paid to the issuer for each payment made with the card network. * **SchemeFee**: The fees paid to the card scheme for using their network. * **Commission**: Your platform's commission on the payment (specified in `amount`), booked to your liable balance account. * **Remainder**: The amount left over after a currency conversion, booked to the specified `account`. * **Surcharge**: The payment acceptance fee imposed by the card scheme or debit network provider, paid by your user's customer. * **TopUp**: Allows you and your users to top up balance accounts using direct debit, card payments, or other payment methods. * **VAT**: The value-added tax charged on the payment, booked to your platforms liable balance account. * **Default**: In very specific use cases, allows you to book the specified `amount` to the specified `account`. For more information, contact Adyen support. Possible values for the [Classic Platforms integration](https://docs.adyen.com/classic-platforms): **Commission**, **Default**, **MarketPlace**, **PaymentFee**, **VAT**. */
+  type: SessionPatchSplitType | (string & {});
+}
+/** An array of objects specifying how to split a payment when using [Adyen for Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information), [Classic Platforms integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information), or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the session. * If you do not include this field, or send `null`, the session keeps its current splits. * If you send an empty array, the session's splits are removed. * Otherwise, the splits are validated against the session amount after the update. */
+export type UpdateSessionRequestSplitsList = Array<SessionPatchSplit>;
 export interface UpdateSessionRequest {
   sessionId: string;
-  /** The amount to update for the payment session. */
-  amount: SessionAmountUpdate;
+  /** The amount to update for the payment session. If you do not include this field, the session keeps its current amount. */
+  amount?: SessionAmountUpdate | undefined;
+  /** The price and product information about the purchased items. Replaces all line items of the session. * If you do not include this field, or send `null`, the session keeps its current line items. * If you send an empty array, the session's line items are removed. * Otherwise, the total of the line items must equal the session amount after the update. */
+  lineItems?: UpdateSessionRequestLineItemsList | undefined;
   /** Indicates if the session is payable. If the payment amount is final, set this to **true** to indicate that the session is payable, so that the shopper can proceed to submit the payment. When you set this to **true**, you can no longer update the session. If you set this to **false**, you must make another request to update the session and set this to **true** before the shopper can submit the payment. */
   payable?: boolean | undefined;
-  /** The encoded payment session data from the `beforeSubmit` callback from [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Components#update-the-session-amount). */
+  /** The URL to return to in case of a redirection. Replaces the session's `returnUrl`. If you do not include this field, or send `null`, the session keeps its current `returnUrl`. It cannot be removed. The format depends on the channel. * For web, include the protocol `http://` or `https://`. You can also include your own additional query parameters, for example, shopper ID or order reference number. Example: `https://your-company.example.com/checkout?shopperOrder=12xy` * For iOS, use the custom URL for your app. To know more about setting custom URL schemes, refer to the [Apple Developer documentation](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app). Example: `my-app://` * For Android, use a custom URL handled by an Activity on your app. You can configure it with an [intent filter](https://developer.android.com/guide/components/intents-filters). Example: `my-app://your.package.name` If the URL to return to includes non-ASCII characters, like spaces or special letters, URL encode the value. > The URL must not include personally identifiable information (PII), for example name or email address. */
+  returnUrl?: string | undefined;
+  /** For a session that you have not updated: The encoded payment session data from the `beforeSubmit` callback from [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Components#update-the-session-amount). If you have already updated the session: The `sessionData` returned by your previous update of this session. Each successful update returns a new `sessionData` value. Use it for further updates to the session, and pass it to Drop-in or the Component. Previous `sessionData` can no longer be used to update the session. */
   sessionData: string;
+  /** An array of objects specifying how to split a payment when using [Adyen for Platforms](https://docs.adyen.com/platforms/process-payments#providing-split-information), [Classic Platforms integration](https://docs.adyen.com/classic-platforms/processing-payments#providing-split-information), or [Issuing](https://docs.adyen.com/issuing/manage-funds#split). Replaces all splits of the session. * If you do not include this field, or send `null`, the session keeps its current splits. * If you send an empty array, the session's splits are removed. * Otherwise, the splits are validated against the session amount after the update. */
+  splits?: UpdateSessionRequestSplitsList | undefined;
 }
 export interface CheckoutSessionPatchSessionResponse {
+  /** The encoded payment session data after the update. Use this value for subsequent updates and pass it to [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Drop-in#update-the-session-amount) or [the Component](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow?platform=Web&integration=Components#update-the-session-amount). */
   sessionData?: string | undefined;
 }
 export interface CheckoutErrorResponseEntity {
@@ -6005,7 +6180,7 @@ export const createPayment: API.OperationMethod<
   CreatePaymentError,
   AdyenOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(167, __c5, 7) as any as S.Schema<CreatePaymentRequest>,
+  input: __S(166, __c5, 6) as any as S.Schema<CreatePaymentRequest>,
   output: __S(1505, __c47, 1) as any as S.Schema<PaymentResponse>,
   errors: [BadRequest, Forbidden, UnprocessableEntity],
   serviceErrors: AdyenServiceErrors,
@@ -6211,7 +6386,7 @@ export const createPaypalUpdateOrder: API.OperationMethod<
   span: "CreatePaypalUpdateOrder",
 }));
 
-export type CreateSessionError = AdyenOpError;
+export type CreateSessionError = UnprocessableEntity | AdyenOpError;
 /** Create a payment session Creates a payment session for [Drop-in](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow/?platform=Web&integration=Drop-in), [Components](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow/?platform=Web&integration=Components), and [Hosted Checkout](https://docs.adyen.com/online-payments/build-your-integration/sessions-flow/?platform=Web&integration=Hosted+Checkout) integrations. The response contains encrypted payment session data. The front end then uses the session data to make any required server-side calls for the payment flow. You get the payment outcome asynchronously, in an [AUTHORISATION](https://docs.adyen.com/api-explorer/#/Webhooks/latest/post/AUTHORISATION) webhook. */
 export const createSession: API.OperationMethod<
   CreateSessionRequest,
@@ -6219,9 +6394,9 @@ export const createSession: API.OperationMethod<
   CreateSessionError,
   AdyenOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(866, __c27, 2) as any as S.Schema<CreateSessionRequest>,
-  output: __S(867, __c27, 3) as any as S.Schema<CreateCheckoutSessionResponse>,
-  errors: [],
+  input: __S(870, __c27, 6) as any as S.Schema<CreateSessionRequest>,
+  output: __S(871, __c27, 7) as any as S.Schema<CreateCheckoutSessionResponse>,
+  errors: [UnprocessableEntity],
   serviceErrors: AdyenServiceErrors,
   protocol: AdyenProtocol,
   retry: Retry.Retry,
@@ -6382,7 +6557,7 @@ export const updatePaymentLink: API.OperationMethod<
 }));
 
 export type UpdateSessionError = AdyenOpError;
-/** Update a payment session Updates an existing payment session with the `sessionId` specified in the path. You can update the session's `amount` and `payable` fields. The session can only be updated if it is not yet payable. */
+/** Update a payment session Updates an existing payment session with the `sessionId` specified in the path. You can update the following fields of the session: * `amount` * `lineItems` * `splits` * `returnUrl` * `payable` Fields that you do not include keep their current value. `lineItems` and `splits` replace the whole array. Send an empty array to remove them. The session can only be updated when you have set it to not payable. After you set `payable` to **true** or after the shopper submits the payment, you can no longer make updates to the session. The response contains new `sessionData`. Use it for any further update and pass it to Drop-in or the Component; the previous `sessionData` can no longer be used to update the session. If an update is rejected, the session is unchanged and your current `sessionData` remains valid. */
 export const updateSession: API.OperationMethod<
   UpdateSessionRequest,
   CheckoutSessionPatchSessionResponse,
@@ -6545,12 +6720,6 @@ function __c5(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          taxCalculationToken: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "TokenizedTaxCalculation" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
           idempotencyKey: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
@@ -6625,7 +6794,7 @@ function __c5(j: number): any {
           storePaymentMethod: S.optional(S.Boolean),
           subMerchants: S.optional(__S(225, __c7, 1)),
           surcharge: S.optional(__S(165, __c5, 5)),
-          taxCalculation: S.optional(__S(166, __c5, 6)),
+          taxCalculation: S.optional(S.Unknown),
           telephoneNumber: S.optional(S.String),
           thirdPartyTokenRedundancyInfo: S.optional(__S(386, __c12, 2)),
           threeDS2RequestData: S.optional(__S(1504, __c47, 0)),
@@ -7459,6 +7628,7 @@ function __c21(j: number): any {
           shopperEmail: S.optional(S.String),
           supportedRecurringProcessingModels: S.optional(__S(1408, __c44, 0)),
           supportedShopperInteractions: S.optional(__S(1408, __c44, 0)),
+          transactionLinkId: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "StoredPaymentMethod" });
@@ -7787,14 +7957,37 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+        }),
+      ).annotate({ identifier: "FiscalDocument" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          taxAmount: __S(1280, __c40, 0),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "TaxAmountEntry" });
+    case 2:
+      return S.Array(__S(865, __c27, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          fiscalDocument: S.optional(__S(864, __c27, 0)),
+          taxAmounts: __S(866, __c27, 2),
+          taxCountryCode: S.String,
+        }),
+      ).annotate({ identifier: "BrTaxCalculation" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
           plans: S.optional(__S(1633, __c51, 1)),
           preselectedValue: S.optional(S.Number),
           values: S.optional(__S(1952, __c61, 0)),
         }),
       ).annotate({ identifier: "CheckoutSessionInstallmentOption" });
-    case 1:
-      return S.Record(S.String, __S(864, __c27, 0));
-    case 2:
+    case 5:
+      return S.Record(S.String, __S(868, __c27, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           idempotencyKey: S.optional(
@@ -7823,7 +8016,7 @@ function __c27(j: number): any {
           expiresAt: S.optional(S.String),
           fundOrigin: S.optional(__S(321, __c10, 1)),
           fundRecipient: S.optional(__S(323, __c10, 3)),
-          installmentOptions: S.optional(__S(865, __c27, 1)),
+          installmentOptions: S.optional(__S(869, __c27, 5)),
           lineItems: S.optional(__S(1537, __c48, 1)),
           mandate: S.optional(__S(385, __c12, 1)),
           mcc: S.optional(S.String),
@@ -7859,6 +8052,7 @@ function __c27(j: number): any {
           storeFiltrationMode: S.optional(S.String),
           storePaymentMethod: S.optional(S.Boolean),
           storePaymentMethodMode: S.optional(S.String),
+          taxCalculation: S.optional(__S(867, __c27, 3)),
           telephoneNumber: S.optional(S.String),
           themeId: S.optional(S.String),
           thirdPartyTokenRedundancyInfo: S.optional(__S(386, __c12, 2)),
@@ -7867,7 +8061,7 @@ function __c27(j: number): any {
           trustedShopper: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/sessions", code: 200 })),
       ).annotate({ identifier: "CreateSessionRequest" });
-    case 3:
+    case 7:
       return S.suspend(() =>
         S.Struct({
           accountInfo: S.optional(__S(1728, __c54, 0)),
@@ -7894,7 +8088,7 @@ function __c27(j: number): any {
           fundOrigin: S.optional(__S(321, __c10, 1)),
           fundRecipient: S.optional(__S(323, __c10, 3)),
           id: S.String,
-          installmentOptions: S.optional(__S(865, __c27, 1)),
+          installmentOptions: S.optional(__S(869, __c27, 5)),
           lineItems: S.optional(__S(1537, __c48, 1)),
           mandate: S.optional(__S(385, __c12, 1)),
           mcc: S.optional(S.String),
@@ -7930,6 +8124,7 @@ function __c27(j: number): any {
           storeFiltrationMode: S.optional(S.String),
           storePaymentMethod: S.optional(S.Boolean),
           storePaymentMethodMode: S.optional(S.String),
+          taxCalculation: S.optional(__S(867, __c27, 3)),
           telephoneNumber: S.optional(S.String),
           themeId: S.optional(S.String),
           thirdPartyTokenRedundancyInfo: S.optional(__S(386, __c12, 2)),
@@ -7956,7 +8151,9 @@ function __c28(j: number): any {
           expiryMonth: S.optional(S.String),
           expiryYear: S.optional(S.String),
           holderName: S.optional(S.String),
+          networkTxReference: S.optional(S.String),
           number: S.optional(S.String),
+          transactionLinkId: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "PaymentMethodToStore" });
@@ -8033,6 +8230,7 @@ function __c29(j: number): any {
           shopperEmail: S.optional(S.String),
           shopperReference: S.optional(S.String),
           supportedRecurringProcessingModels: S.optional(__S(1408, __c44, 0)),
+          transactionLinkId: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "StoredPaymentMethodResource" });
@@ -8173,6 +8371,7 @@ function __c35(j: number): any {
           displayName: S.String,
           domainName: S.String,
           merchantIdentifier: S.String,
+          validationURL: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/applePay/sessions", code: 200 })),
       ).annotate({ identifier: "CreateApplePaySessionRequest" });
     case 1:
@@ -8221,9 +8420,12 @@ function __c38(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sessionId: S.String.pipe(T.Label()),
-          amount: __S(1280, __c40, 0),
+          amount: S.optional(__S(1280, __c40, 0)),
+          lineItems: S.optional(__S(1537, __c48, 1)),
           payable: S.optional(S.Boolean),
+          returnUrl: S.optional(S.String),
           sessionData: S.String,
+          splits: S.optional(__S(194, __c6, 2)),
         }).pipe(T.Http({ method: "PATCH", uri: "/sessions/{sessionId}", code: 200 })),
       ).annotate({ identifier: "UpdateSessionRequest" });
     case 1:

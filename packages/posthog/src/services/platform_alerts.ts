@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +51,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +68,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -67,47 +85,34 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
-export type ErrorTrackingPlatformAlertFiltersPropertiesItemMap = {
-  [key: string]: unknown | undefined;
-};
-/** Property filters on the exception event. Every filter must match. At most 20 filters. */
-export type ErrorTrackingPlatformAlertFiltersPropertiesList =
-  Array<ErrorTrackingPlatformAlertFiltersPropertiesItemMap>;
-/** Which issues and exceptions the alert announces, in the shape error tracking's destinations use. */
-export interface ErrorTrackingPlatformAlertFilters {
-  /** Property filters on the exception event. Every filter must match. At most 20 filters. */
-  properties?: ErrorTrackingPlatformAlertFiltersPropertiesList | undefined;
+/** Views the alert watches. With no views and no tags, the alert watches every materialized view in the project, including views added later. */
+export type DataModelingAlertConfigSavedQueryIdsList = Array<string>;
+/** The alert also watches every view with any of these tags. Case is ignored. */
+export type DataModelingAlertConfigTagsList = Array<string>;
+export interface DataModelingAlertConfig {
+  /** Views the alert watches. With no views and no tags, the alert watches every materialized view in the project, including views added later. */
+  saved_query_ids?: DataModelingAlertConfigSavedQueryIdsList | undefined;
+  /** The alert also watches every view with any of these tags. Case is ignored. */
+  tags?: DataModelingAlertConfigTagsList | undefined;
 }
-export type ErrorTrackingPlatformAlertTrigger =
-  | "issue_created"
-  | "issue_reopened"
-  | "issue_assigned";
-/** The issue changes the alert announces. Each matching change is announced once. */
-export type ErrorTrackingPlatformAlertConditionTriggersList = Array<
-  ErrorTrackingPlatformAlertTrigger | (string & {})
->;
-export interface ErrorTrackingPlatformAlertCondition {
-  /** The issue changes the alert announces. Each matching change is announced once. */
-  triggers: ErrorTrackingPlatformAlertConditionTriggersList;
-}
-export interface ErrorTrackingPlatformAlertConfig {
-  /** The issues and exceptions the alert announces. */
-  filters?: ErrorTrackingPlatformAlertFilters | undefined;
-  /** The issue changes the alert announces. */
-  condition: ErrorTrackingPlatformAlertCondition;
-}
-/** * `single` - Single * `by_result_labels` - By result labels */
-export type GroupingModeEnum = "single" | "by_result_labels";
-/** Result labels whose values make a group, such as service_name. Empty for mode single, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
+/** * `single` - Single * `by_result_labels` - By result labels * `by_all_result_labels` - By all result labels */
+export type GroupingModeEnum = "single" | "by_result_labels" | "by_all_result_labels";
+/** Result labels whose values make a group, such as service_name. Empty for modes single and by_all_result_labels, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
 export type GroupingKeysList = Array<string>;
 /** * `degrade_visible` - Degrade visible */
 export type OnOverflowEnum = "degrade_visible";
 export interface Grouping {
-  /** single keeps one instance for the whole alert. by_result_labels keeps one instance per distinct value of the labels in keys, so each group fires and resolves on its own. * `single` - Single * `by_result_labels` - By result labels */
+  /** single keeps one instance for the whole alert. by_result_labels keeps one instance per distinct value of the labels in keys, so each group fires and resolves on its own. by_all_result_labels keeps one instance per distinct set of all of a result's labels, and only metrics alerts accept it. * `single` - Single * `by_result_labels` - By result labels * `by_all_result_labels` - By all result labels */
   mode: GroupingModeEnum | (string & {});
-  /** Result labels whose values make a group, such as service_name. Empty for mode single, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
+  /** Result labels whose values make a group, such as service_name. Empty for modes single and by_all_result_labels, required for by_result_labels. Changing them deletes the existing instances and closes their notification threads without a message. */
   keys?: GroupingKeysList | undefined;
   /** Most instances the alert keeps at once. Groups past it are not tracked, and the last message says how many were left out. */
   max_instances?: number | undefined;
@@ -127,10 +132,123 @@ export interface AlertScheduleRestriction {
   blocked_windows?: AlertScheduleRestrictionBlockedWindowsList | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type DataModelingPlatformAlertConfigurationCreateLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type DataModelingPlatformAlertConfigurationCreateAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings of a new alert. Every one but source_config has a default, which is stored. */
+export interface DataModelingPlatformAlertConfigurationCreate {
+  /** Product whose data the alert evaluates. It cannot change after the create. */
+  source_kind: string;
+  /** Human-readable name of the alert. Defaults to 'Untitled alert'. */
+  name?: string | undefined;
+  /** Whether the alert is evaluated on schedule. Defaults to true. */
+  enabled?: boolean | undefined;
+  /** Settings for a data_modeling alert. The bound the alert is evaluated against is under condition. */
+  source_config: DataModelingAlertConfig;
+  /** How the alert splits its results into instances. Defaults to mode by_result_labels with keys ["saved_query_id"] and max_instances 25. */
+  grouping?: Grouping | undefined;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. Defaults to null. */
+  schedule_restriction?: AlertScheduleRestriction | null | undefined;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. Defaults to 1. */
+  evaluation_periods?: number | undefined;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. Defaults to 1. */
+  datapoints_to_alarm?: number | undefined;
+  /** Minimum minutes between notifications for the same alert. Defaults to 0. */
+  cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. Defaults to true. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: DataModelingPlatformAlertConfigurationCreateLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: DataModelingPlatformAlertConfigurationCreateAnnotationsMap | undefined;
+}
+/** Checks the alert watches. With tags, a check matches when it is listed here or carries one of the tags. Both empty watches every check in the project, including checks added later. The grouping must be by_result_labels with keys [check_id]. */
+export type DataQualityAlertConfigCheckIdsList = Array<string>;
+/** Watches every check that carries one of these tags. Matching ignores case. */
+export type DataQualityAlertConfigTagsList = Array<string>;
+export type DataQualityCheckSeverityEnum = "error" | "warn";
+export interface DataQualityAlertConfig {
+  /** Checks the alert watches. With tags, a check matches when it is listed here or carries one of the tags. Both empty watches every check in the project, including checks added later. The grouping must be by_result_labels with keys [check_id]. */
+  check_ids?: DataQualityAlertConfigCheckIdsList | undefined;
+  /** Watches every check that carries one of these tags. Matching ignores case. */
+  tags?: DataQualityAlertConfigTagsList | undefined;
+  /** error alerts only on error-severity checks. warn also alerts on warn-severity checks. */
+  min_severity?: DataQualityCheckSeverityEnum | (string & {}) | undefined;
+}
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type DataQualityPlatformAlertConfigurationCreateLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type DataQualityPlatformAlertConfigurationCreateAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings of a new alert. Every one but source_config has a default, which is stored. */
+export interface DataQualityPlatformAlertConfigurationCreate {
+  /** Product whose data the alert evaluates. It cannot change after the create. */
+  source_kind: string;
+  /** Human-readable name of the alert. Defaults to 'Untitled alert'. */
+  name?: string | undefined;
+  /** Whether the alert is evaluated on schedule. Defaults to true. */
+  enabled?: boolean | undefined;
+  /** Settings for a data_quality alert. The bound the alert is evaluated against is under condition. */
+  source_config: DataQualityAlertConfig;
+  /** How the alert splits its results into instances. Defaults to mode single. */
+  grouping?: Grouping | undefined;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. Defaults to null. */
+  schedule_restriction?: AlertScheduleRestriction | null | undefined;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. Defaults to 1. */
+  evaluation_periods?: number | undefined;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. Defaults to 1. */
+  datapoints_to_alarm?: number | undefined;
+  /** Minimum minutes between notifications for the same alert. Defaults to 0. */
+  cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. Defaults to true. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: DataQualityPlatformAlertConfigurationCreateLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: DataQualityPlatformAlertConfigurationCreateAnnotationsMap | undefined;
+}
+export type ErrorTrackingPlatformAlertFiltersPropertiesItemMap = {
+  [key: string]: unknown | undefined;
+};
+/** Property filters on the exception event. Every filter must match. At most 20 filters. */
+export type ErrorTrackingPlatformAlertFiltersPropertiesList =
+  Array<ErrorTrackingPlatformAlertFiltersPropertiesItemMap>;
+/** Which issues and exceptions the alert announces, in the shape error tracking's destinations use. */
+export interface ErrorTrackingPlatformAlertFilters {
+  /** Property filters on the exception event. Every filter must match. At most 20 filters. */
+  properties?: ErrorTrackingPlatformAlertFiltersPropertiesList | undefined;
+}
+export type ErrorTrackingPlatformAlertTrigger =
+  | "issue_created"
+  | "issue_reopened"
+  | "issue_assigned"
+  | "issue_spiking";
+/** The issue changes the alert announces. Each matching change is announced once. */
+export type ErrorTrackingPlatformAlertConditionTriggersList = Array<
+  ErrorTrackingPlatformAlertTrigger | (string & {})
+>;
+export interface ErrorTrackingPlatformAlertCondition {
+  /** The issue changes the alert announces. Each matching change is announced once. */
+  triggers: ErrorTrackingPlatformAlertConditionTriggersList;
+}
+export interface ErrorTrackingPlatformAlertConfig {
+  /** The issues and exceptions the alert announces. */
+  filters?: ErrorTrackingPlatformAlertFilters | undefined;
+  /** The issue changes the alert announces. */
+  condition: ErrorTrackingPlatformAlertCondition;
+}
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type ErrorTrackingPlatformAlertConfigurationCreateLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type ErrorTrackingPlatformAlertConfigurationCreateAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -158,7 +276,7 @@ export interface ErrorTrackingPlatformAlertConfigurationCreate {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: ErrorTrackingPlatformAlertConfigurationCreateLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: ErrorTrackingPlatformAlertConfigurationCreateAnnotationsMap | undefined;
 }
 export type FilterLogicalOperator = "AND" | "OR";
@@ -304,8 +422,11 @@ export interface CohortPropertyFilter {
   type?: string | undefined;
   value: number;
 }
-export type DurationType = "duration" | "active_seconds" | "inactive_seconds";
-export type RecordingPropertyFilterKey = DurationType | string;
+export type RecordingPropertyFilterKey =
+  | "duration"
+  | "active_seconds"
+  | "inactive_seconds"
+  | (string & {});
 export type RecordingPropertyFilterValueCase0Item = string | number | boolean;
 export type RecordingPropertyFilterValueCase0List = Array<RecordingPropertyFilterValueCase0Item>;
 export type RecordingPropertyFilterValue =
@@ -617,7 +738,7 @@ export interface LogsPlatformAlertSourceConfig {
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type LogsPlatformAlertConfigurationCreateLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type LogsPlatformAlertConfigurationCreateAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -645,9 +766,62 @@ export interface LogsPlatformAlertConfigurationCreate {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: LogsPlatformAlertConfigurationCreateLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: LogsPlatformAlertConfigurationCreateAnnotationsMap | undefined;
 }
+export type MetricsPlatformAlertConfigLanguageEnum = "promql" | "builder" | "sql";
+export type MetricsAggregation =
+  | "sum"
+  | "avg"
+  | "count"
+  | "min"
+  | "max"
+  | "quantile"
+  | "rate"
+  | "increase"
+  | "histogram_quantile"
+  | "count_rate"
+  | "count_increase";
+export type MetricsFilterOp = "eq" | "neq" | "regex" | "not_regex";
+export type MetricsAttributeScope = "resource" | "attribute" | "auto";
+export interface MetricsQueryFilter {
+  key: string;
+  op: MetricsFilterOp | (string & {});
+  scope?: MetricsAttributeScope | (string & {}) | null | undefined;
+  value: string;
+}
+export type MetricsQueryClauseFiltersList = Array<MetricsQueryFilter>;
+export interface MetricsQueryGroupBy {
+  key: string;
+  scope?: MetricsAttributeScope | (string & {}) | null | undefined;
+}
+export type MetricsQueryClauseGroupByList = Array<MetricsQueryGroupBy>;
+export type MetricsOtelType = "gauge" | "sum" | "histogram" | "exponential_histogram" | "summary";
+export type MetricsRangeFunction = "rate" | "increase";
+export interface MetricsQueryClause {
+  /** Omit to get one line per series (at most 100), without combining them */
+  aggregation?: MetricsAggregation | (string & {}) | null | undefined;
+  /** Apdex threshold T in milliseconds for `posthog.derived.spans.apdex`: a request is satisfied at or under T and tolerating up to 4T. Defaults to 500. */
+  apdexThresholdMs?: number | null | undefined;
+  filters?: MetricsQueryClauseFiltersList | null | undefined;
+  groupBy?: MetricsQueryClauseGroupByList | null | undefined;
+  metricName: string;
+  /** Series identity includes the OTel type -- one name can exist as e.g. both a counter and a gauge -- so a clause pins it to avoid blending distinct series. */
+  metricType?: MetricsOtelType | (string & {}) | null | undefined;
+  /** Alias a formula refers to (e.g. "a"); must be unique within the query */
+  name: string;
+  /** In (0, 1); required for `quantile` / `histogram_quantile` aggregations */
+  quantile?: number | null | undefined;
+  /** Applied to each series before `aggregation`, like `rate()` in PromQL */
+  rangeFunction?: MetricsRangeFunction | (string & {}) | null | undefined;
+}
+export type MetricsPlatformAlertConfigClausesList = Array<MetricsQueryClause>;
+export type MetricsPlatformAlertConfigBucketInterval =
+  | "minute"
+  | "minute_5"
+  | "minute_15"
+  | "minute_30"
+  | "hour";
 export type MetricsPlatformAlertConditionKindEnum = "threshold" | "present";
 export type MetricsPlatformAlertConditionOperator = "gt" | "gte" | "lt" | "lte" | "eq" | "ne";
 export interface MetricsPlatformAlertCondition {
@@ -659,8 +833,16 @@ export interface MetricsPlatformAlertCondition {
   threshold?: number | null | undefined;
 }
 export interface MetricsPlatformAlertConfig {
-  /** A PromQL expression over this project's metrics. Each series it returns is one group. For a threshold condition, leave the comparison out of the expression. */
-  query: string;
+  /** How the query is written. promql and sql put it in `query`, builder in `clauses` and `formula`. */
+  language?: MetricsPlatformAlertConfigLanguageEnum | (string & {}) | undefined;
+  /** For promql, an expression over this project's metrics. For sql, a SELECT that returns a `time` and a `value` column, and a column for each label. Each series it returns is one group. For a threshold condition, leave the comparison out of the query. */
+  query?: string | null | undefined;
+  /** For builder, the series to read, as in a metrics insight. */
+  clauses?: MetricsPlatformAlertConfigClausesList | null | undefined;
+  /** For builder, an expression over the clause names, such as `a / b`. Omit it to alert on each clause's series. */
+  formula?: string | null | undefined;
+  /** For builder and sql, the width of the bucket each check reads: the last complete bucket before the check. Defaults to minute_5. */
+  bucket_interval?: MetricsPlatformAlertConfigBucketInterval | (string & {}) | null | undefined;
   /** When a series is in breach. */
   condition: MetricsPlatformAlertCondition;
 }
@@ -668,7 +850,7 @@ export interface MetricsPlatformAlertConfig {
 export type MetricsPlatformAlertConfigurationCreateLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type MetricsPlatformAlertConfigurationCreateAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -696,7 +878,7 @@ export interface MetricsPlatformAlertConfigurationCreate {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: MetricsPlatformAlertConfigurationCreateLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: MetricsPlatformAlertConfigurationCreateAnnotationsMap | undefined;
   /** Minutes between scheduled checks. One of: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60. Defaults to 1 on a create. An edit that leaves it out keeps the stored value. */
   check_interval_minutes?: number | undefined;
@@ -724,6 +906,8 @@ export interface TracesPlatformAlertCondition {
   threshold_operator: TracesAlertThresholdOperator | (string & {});
   /** Time window in minutes that each check measures. */
   window_minutes: WindowMinutesEnum | (number & {});
+  /** For error_rate and latency only: a window with fewer requests than this counts as no data, which never breaches. Keeps a few slow or failed requests in a quiet window from firing the alert. */
+  min_requests?: number | null | undefined;
 }
 export interface TracesPlatformAlertConfig {
   /** The requests the alert measures. */
@@ -733,7 +917,7 @@ export interface TracesPlatformAlertConfig {
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type TracesPlatformAlertConfigurationCreateLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type TracesPlatformAlertConfigurationCreateAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -761,7 +945,7 @@ export interface TracesPlatformAlertConfigurationCreate {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: TracesPlatformAlertConfigurationCreateLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: TracesPlatformAlertConfigurationCreateAnnotationsMap | undefined;
 }
 /** Warehouse destinations the alert watches. Empty watches every destination in the project, including destinations added later. The grouping must be by_result_labels with keys [destination_id]. */
@@ -776,7 +960,7 @@ export interface WarehouseDestinationAlertConfig {
 export type WarehouseDestinationPlatformAlertConfigurationCreateLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type WarehouseDestinationPlatformAlertConfigurationCreateAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -804,7 +988,7 @@ export interface WarehouseDestinationPlatformAlertConfigurationCreate {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: WarehouseDestinationPlatformAlertConfigurationCreateLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: WarehouseDestinationPlatformAlertConfigurationCreateAnnotationsMap | undefined;
 }
 /** Warehouse sources the alert watches. Empty watches every source in the project, including sources added later. */
@@ -824,7 +1008,7 @@ export interface WarehouseSourceAlertConfig {
 export type WarehouseSourcePlatformAlertConfigurationCreateLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type WarehouseSourcePlatformAlertConfigurationCreateAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -852,10 +1036,12 @@ export interface WarehouseSourcePlatformAlertConfigurationCreate {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: WarehouseSourcePlatformAlertConfigurationCreateLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: WarehouseSourcePlatformAlertConfigurationCreateAnnotationsMap | undefined;
 }
 export type PlatformAlertConfigurationCreate =
+  | DataModelingPlatformAlertConfigurationCreate
+  | DataQualityPlatformAlertConfigurationCreate
   | ErrorTrackingPlatformAlertConfigurationCreate
   | LogsPlatformAlertConfigurationCreate
   | MetricsPlatformAlertConfigurationCreate
@@ -867,7 +1053,7 @@ export interface CreatePlatformAlertRequest {
   project_id: string;
   body?: PlatformAlertConfigurationCreate | undefined;
 }
-/** * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking */
+/** * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `billing` - Billing * `data_modeling` - Data modeling * `data_quality` - Data quality */
 export type PlatformAlertConfigurationSourceKindEnum =
   | "logs"
   | "insight"
@@ -875,7 +1061,10 @@ export type PlatformAlertConfigurationSourceKindEnum =
   | "warehouse_destination"
   | "metrics"
   | "traces"
-  | "error_tracking";
+  | "error_tracking"
+  | "billing"
+  | "data_modeling"
+  | "data_quality";
 /** * `threshold` - Threshold * `appearance` - Appearance */
 export type PlatformAlertKindEnum = "threshold" | "appearance";
 /** Source-specific settings. The shape depends on source_kind. The bound the alert is evaluated against is under the condition key. */
@@ -915,7 +1104,7 @@ export interface PlatformAlert {
 export type PlatformAlertConfigurationAlertsList = Array<PlatformAlert>;
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type PlatformAlertConfigurationLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type PlatformAlertConfigurationAnnotationsMap = { [key: string]: string | undefined };
 /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
 export type PlatformAlertConfigurationManagedViaMap = { [key: string]: string | undefined };
@@ -979,7 +1168,7 @@ export interface PlatformAlertConfiguration {
   name: string;
   /** Whether the alert is evaluated on schedule. */
   enabled: boolean;
-  /** Product whose data the alert evaluates. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking */
+  /** Product whose data the alert evaluates. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `billing` - Billing * `data_modeling` - Data modeling * `data_quality` - Data quality */
   source_kind: PlatformAlertConfigurationSourceKindEnum;
   /** How the alert's checks decide. threshold compares a value with a bound. appearance announces each new, or returning, identity once, such as a new log pattern. * `threshold` - Threshold * `appearance` - Appearance */
   alert_kind: PlatformAlertKindEnum;
@@ -1027,7 +1216,7 @@ export interface PlatformAlertConfiguration {
   alerts: PlatformAlertConfigurationAlertsList;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels: PlatformAlertConfigurationLabelsMap;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations: PlatformAlertConfigurationAnnotationsMap;
   /** When each infrastructure-as-code client last read or changed this alert, keyed by client name, such as `terraform`. A Terraform run reads every alert it manages, so a recent time means Terraform still manages the alert. Empty when no such client has read or changed it. A Terraform provider older than 1.1.6 also stamps an alert when a plan imports it, even if nobody applies that import. */
   managed_via: PlatformAlertConfigurationManagedViaMap;
@@ -1042,6 +1231,20 @@ export interface PlatformAlertConfiguration {
   /** Types of the alert's enabled notification destinations, such as slack. Empty when it has none. */
   destination_types: PlatformAlertConfigurationDestinationTypesList;
 }
+export type CreatePlatformAlertsDestinationRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type CreatePlatformAlertsDestinationRequestSourceKindList = Array<
+  CreatePlatformAlertsDestinationRequestSourceKindItem | (string & {})
+>;
 /** * `slack` - Slack * `webhook` - Webhook * `teams` - Microsoft Teams * `discord` - Discord * `pagerduty` - PagerDuty */
 export type PlatformAlertDestinationTypeEnum =
   | "slack"
@@ -1063,6 +1266,8 @@ export interface CreatePlatformAlertsDestinationRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: CreatePlatformAlertsDestinationRequestSourceKindList | undefined;
   /** Notification destination type. * `slack` - Slack * `webhook` - Webhook * `teams` - Microsoft Teams * `discord` - Discord * `pagerduty` - PagerDuty */
   type: PlatformAlertDestinationTypeEnum | (string & {});
   /** Integration ID for the Slack workspace. Required when type=slack. */
@@ -1108,33 +1313,103 @@ export interface PlatformAlertDestination {
   /** PagerDuty service region the events go to. * `us` - us * `eu` - eu */
   pagerduty_region?: PagerDutyRegionEnum | undefined;
 }
+export type CreatePlatformAlertsSnoozeRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type CreatePlatformAlertsSnoozeRequestSourceKindList = Array<
+  CreatePlatformAlertsSnoozeRequestSourceKindItem | (string & {})
+>;
 export interface CreatePlatformAlertsSnoozeRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: CreatePlatformAlertsSnoozeRequestSourceKindList | undefined;
   /** Time until which every group's notifications are muted. Must be in the future and at most 30 days away. Null clears the snooze. The alert keeps being checked. */
   snooze_until: string | null;
 }
+export type CreatePlatformAlertsSnoozeGroupRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type CreatePlatformAlertsSnoozeGroupRequestSourceKindList = Array<
+  CreatePlatformAlertsSnoozeGroupRequestSourceKindItem | (string & {})
+>;
 export interface CreatePlatformAlertsSnoozeGroupRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: CreatePlatformAlertsSnoozeGroupRequestSourceKindList | undefined;
   /** Key of the group to snooze, as the grouping_key of one of the alert's instances. */
   grouping_key: string;
   /** Time until which this group's notifications are muted. Must be in the future and at most 30 days away. Null clears the group's snooze. The group keeps being checked, and its firing stays open. */
   snooze_until: string | null;
 }
+export type CreatePlatformAlertsTestRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type CreatePlatformAlertsTestRequestSourceKindList = Array<
+  CreatePlatformAlertsTestRequestSourceKindItem | (string & {})
+>;
+export interface CreatePlatformAlertsTestRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: CreatePlatformAlertsTestRequestSourceKindList | undefined;
+}
+export interface CreatePlatformAlertsTestResponse {}
+export type GetPlatformAlertRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type GetPlatformAlertRequestSourceKindList = Array<
+  GetPlatformAlertRequestSourceKindItem | (string & {})
+>;
 export interface GetPlatformAlertRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: GetPlatformAlertRequestSourceKindList | undefined;
 }
 export interface GetPlatformAlertsFacetRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
 }
 export interface PlatformAlertSourceKindFacetValue {
-  /** The source kind, as `source_kind` takes it. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking */
+  /** The source kind, as `source_kind` takes it. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `billing` - Billing * `data_modeling` - Data modeling * `data_quality` - Data quality */
   value: PlatformAlertConfigurationSourceKindEnum;
   /** How many alerts are of this source kind. */
   count: number;
@@ -1152,7 +1427,10 @@ export type ListPlatformAlertsRequestSourceKind =
   | "warehouse_destination"
   | "metrics"
   | "traces"
-  | "error_tracking";
+  | "error_tracking"
+  | "billing"
+  | "data_modeling"
+  | "data_quality";
 export interface ListPlatformAlertsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1164,7 +1442,7 @@ export interface ListPlatformAlertsRequest {
   limit?: number | undefined;
   /** The initial index from which to return the results. */
   offset?: number | undefined;
-  /** Only alerts of this source kind, such as metrics. A kind the caller cannot read returns no alerts. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking */
+  /** Only alerts of this source kind, such as metrics. A kind the caller cannot read returns no alerts. * `logs` - Logs * `insight` - Insight * `warehouse_source` - Warehouse source * `warehouse_destination` - Warehouse destination * `metrics` - Metrics * `traces` - Traces * `error_tracking` - Error tracking * `billing` - Billing * `data_modeling` - Data modeling * `data_quality` - Data quality */
   source_kind?: ListPlatformAlertsRequestSourceKind | (string & {}) | undefined;
 }
 export type PaginatedPlatformAlertConfigurationListResultsList = Array<PlatformAlertConfiguration>;
@@ -1174,19 +1452,51 @@ export interface PaginatedPlatformAlertConfigurationList {
   previous?: string | null | undefined;
   results: PaginatedPlatformAlertConfigurationListResultsList;
 }
+export type ListPlatformAlertsDestinationsRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type ListPlatformAlertsDestinationsRequestSourceKindList = Array<
+  ListPlatformAlertsDestinationsRequestSourceKindItem | (string & {})
+>;
 export interface ListPlatformAlertsDestinationsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: ListPlatformAlertsDestinationsRequestSourceKindList | undefined;
 }
 export type ListPlatformAlertsDestinationsResponseBodyList = Array<PlatformAlertDestination>;
 export type ListPlatformAlertsDestinationsResponse = ListPlatformAlertsDestinationsResponseBodyList;
+export type ListPlatformAlertsEventsRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type ListPlatformAlertsEventsRequestSourceKindList = Array<
+  ListPlatformAlertsEventsRequestSourceKindItem | (string & {})
+>;
 export interface ListPlatformAlertsEventsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
   /** Most events to return, newest first. Up to 100. */
   limit?: number | undefined;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: ListPlatformAlertsEventsRequestSourceKindList | undefined;
 }
 /** * `check` - Check * `enable` - Enable * `disable` - Disable * `snooze` - Snooze * `unsnooze` - Unsnooze * `reset` - Reset * `config_change` - Config change * `handback` - Handback */
 export type PlatformAlertEventKindEnum =
@@ -1220,32 +1530,164 @@ export interface PlatformAlertEvent {
 }
 export type ListPlatformAlertsEventsResponseBodyList = Array<PlatformAlertEvent>;
 export type ListPlatformAlertsEventsResponse = ListPlatformAlertsEventsResponseBodyList;
+export type PlatformAlertsDestinationsDeleteCreateRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type PlatformAlertsDestinationsDeleteCreateRequestSourceKindList = Array<
+  PlatformAlertsDestinationsDeleteCreateRequestSourceKindItem | (string & {})
+>;
 /** IDs of the destinations to delete, as the list endpoint returns them. */
 export type PlatformAlertsDestinationsDeleteCreateRequestDestinationIdsList = Array<string>;
 export interface PlatformAlertsDestinationsDeleteCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: PlatformAlertsDestinationsDeleteCreateRequestSourceKindList | undefined;
   /** IDs of the destinations to delete, as the list endpoint returns them. */
   destination_ids: PlatformAlertsDestinationsDeleteCreateRequestDestinationIdsList;
 }
 export interface PlatformAlertsDestinationsDeleteCreateResponse {}
+export type PlatformAlertsDestroyRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type PlatformAlertsDestroyRequestSourceKindList = Array<
+  PlatformAlertsDestroyRequestSourceKindItem | (string & {})
+>;
 export interface PlatformAlertsDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: PlatformAlertsDestroyRequestSourceKindList | undefined;
 }
 export interface PlatformAlertsDestroyResponse {}
+export type PlatformAlertsResetCreateRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type PlatformAlertsResetCreateRequestSourceKindList = Array<
+  PlatformAlertsResetCreateRequestSourceKindItem | (string & {})
+>;
 export interface PlatformAlertsResetCreateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: PlatformAlertsResetCreateRequestSourceKindList | undefined;
+}
+export type UpdatePlatformAlertRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type UpdatePlatformAlertRequestSourceKindList = Array<
+  UpdatePlatformAlertRequestSourceKindItem | (string & {})
+>;
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type DataModelingPlatformAlertConfigurationEditLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type DataModelingPlatformAlertConfigurationEditAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings an edit can change. Each source kind subclasses it with a typed `source_config`. */
+export interface DataModelingPlatformAlertConfigurationEdit {
+  /** Product whose data the alert evaluates. It cannot change, so it must match the stored value. */
+  source_kind: string;
+  /** Human-readable name of the alert. */
+  name: string;
+  /** Whether the alert is evaluated on schedule. */
+  enabled: boolean;
+  /** Settings for a data_modeling alert. The bound the alert is evaluated against is under condition. */
+  source_config: DataModelingAlertConfig;
+  /** How the alert splits its results into instances. */
+  grouping: Grouping;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. */
+  schedule_restriction: AlertScheduleRestriction | null;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. */
+  evaluation_periods: number;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. */
+  datapoints_to_alarm: number;
+  /** Minimum minutes between notifications for the same alert. */
+  cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: DataModelingPlatformAlertConfigurationEditLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: DataModelingPlatformAlertConfigurationEditAnnotationsMap | undefined;
+}
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type DataQualityPlatformAlertConfigurationEditLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type DataQualityPlatformAlertConfigurationEditAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings an edit can change. Each source kind subclasses it with a typed `source_config`. */
+export interface DataQualityPlatformAlertConfigurationEdit {
+  /** Product whose data the alert evaluates. It cannot change, so it must match the stored value. */
+  source_kind: string;
+  /** Human-readable name of the alert. */
+  name: string;
+  /** Whether the alert is evaluated on schedule. */
+  enabled: boolean;
+  /** Settings for a data_quality alert. The bound the alert is evaluated against is under condition. */
+  source_config: DataQualityAlertConfig;
+  /** How the alert splits its results into instances. */
+  grouping: Grouping;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. */
+  schedule_restriction: AlertScheduleRestriction | null;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. */
+  evaluation_periods: number;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. */
+  datapoints_to_alarm: number;
+  /** Minimum minutes between notifications for the same alert. */
+  cooldown_minutes: number;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: DataQualityPlatformAlertConfigurationEditLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: DataQualityPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type ErrorTrackingPlatformAlertConfigurationEditLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type ErrorTrackingPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1273,7 +1715,7 @@ export interface ErrorTrackingPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: ErrorTrackingPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: ErrorTrackingPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 export interface InsightsThresholdBounds {
@@ -1330,7 +1772,7 @@ export interface InsightPlatformAlertSourceConfig {
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type InsightPlatformAlertConfigurationEditLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type InsightPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1358,12 +1800,12 @@ export interface InsightPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: InsightPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: InsightPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type LogsPlatformAlertConfigurationEditLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type LogsPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1391,12 +1833,12 @@ export interface LogsPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: LogsPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: LogsPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type MetricsPlatformAlertConfigurationEditLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type MetricsPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1424,14 +1866,14 @@ export interface MetricsPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: MetricsPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: MetricsPlatformAlertConfigurationEditAnnotationsMap | undefined;
   /** Minutes between scheduled checks. One of: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60. Defaults to 1 on a create. An edit that leaves it out keeps the stored value. */
   check_interval_minutes?: number | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type TracesPlatformAlertConfigurationEditLabelsMap = { [key: string]: string | undefined };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type TracesPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1459,14 +1901,14 @@ export interface TracesPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: TracesPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: TracesPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type WarehouseDestinationPlatformAlertConfigurationEditLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type WarehouseDestinationPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1494,14 +1936,14 @@ export interface WarehouseDestinationPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: WarehouseDestinationPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: WarehouseDestinationPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type WarehouseSourcePlatformAlertConfigurationEditLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type WarehouseSourcePlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1529,10 +1971,12 @@ export interface WarehouseSourcePlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: WarehouseSourcePlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: WarehouseSourcePlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 export type PlatformAlertConfigurationEdit =
+  | DataModelingPlatformAlertConfigurationEdit
+  | DataQualityPlatformAlertConfigurationEdit
   | ErrorTrackingPlatformAlertConfigurationEdit
   | InsightPlatformAlertConfigurationEdit
   | LogsPlatformAlertConfigurationEdit
@@ -1544,13 +1988,99 @@ export interface UpdatePlatformAlertRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: UpdatePlatformAlertRequestSourceKindList | undefined;
   body?: PlatformAlertConfigurationEdit | undefined;
+}
+export type UpdatePlatformAlertsPartialRequestSourceKindItem =
+  | "billing"
+  | "data_modeling"
+  | "data_quality"
+  | "error_tracking"
+  | "insight"
+  | "logs"
+  | "metrics"
+  | "traces"
+  | "warehouse_destination"
+  | "warehouse_source";
+export type UpdatePlatformAlertsPartialRequestSourceKindList = Array<
+  UpdatePlatformAlertsPartialRequestSourceKindItem | (string & {})
+>;
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type PatchedDataModelingPlatformAlertConfigurationEditLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type PatchedDataModelingPlatformAlertConfigurationEditAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings an edit can change. Each source kind subclasses it with a typed `source_config`. */
+export interface PatchedDataModelingPlatformAlertConfigurationEdit {
+  /** Product whose data the alert evaluates. It cannot change, so it must match the stored value. */
+  source_kind?: string | undefined;
+  /** Human-readable name of the alert. */
+  name?: string | undefined;
+  /** Whether the alert is evaluated on schedule. */
+  enabled?: boolean | undefined;
+  /** Settings for a data_modeling alert. The bound the alert is evaluated against is under condition. */
+  source_config?: DataModelingAlertConfig | undefined;
+  /** How the alert splits its results into instances. */
+  grouping?: Grouping | undefined;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. */
+  schedule_restriction?: AlertScheduleRestriction | null | undefined;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. */
+  evaluation_periods?: number | undefined;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. */
+  datapoints_to_alarm?: number | undefined;
+  /** Minimum minutes between notifications for the same alert. */
+  cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: PatchedDataModelingPlatformAlertConfigurationEditLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: PatchedDataModelingPlatformAlertConfigurationEditAnnotationsMap | undefined;
+}
+/** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+export type PatchedDataQualityPlatformAlertConfigurationEditLabelsMap = {
+  [key: string]: string | undefined;
+};
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+export type PatchedDataQualityPlatformAlertConfigurationEditAnnotationsMap = {
+  [key: string]: string | undefined;
+};
+/** The settings an edit can change. Each source kind subclasses it with a typed `source_config`. */
+export interface PatchedDataQualityPlatformAlertConfigurationEdit {
+  /** Product whose data the alert evaluates. It cannot change, so it must match the stored value. */
+  source_kind?: string | undefined;
+  /** Human-readable name of the alert. */
+  name?: string | undefined;
+  /** Whether the alert is evaluated on schedule. */
+  enabled?: boolean | undefined;
+  /** Settings for a data_quality alert. The bound the alert is evaluated against is under condition. */
+  source_config?: DataQualityAlertConfig | undefined;
+  /** How the alert splits its results into instances. */
+  grouping?: Grouping | undefined;
+  /** Blocked local time windows (HH:MM in the project timezone) when the alert does not notify. Null means no quiet hours. */
+  schedule_restriction?: AlertScheduleRestriction | null | undefined;
+  /** Number of recent checks considered when deciding to fire. Most source kinds allow up to 10; metrics alerts allow up to 1441. */
+  evaluation_periods?: number | undefined;
+  /** Number of breaching checks within evaluation_periods required to fire. Cannot exceed evaluation_periods. */
+  datapoints_to_alarm?: number | undefined;
+  /** Minimum minutes between notifications for the same alert. */
+  cooldown_minutes?: number | undefined;
+  /** False stops the message destinations get when a firing ends. True sends the resolve messages the source sends, and insight alerts send none. Incident destinations always get the resolve, so their incidents close. */
+  send_resolved?: boolean | undefined;
+  /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
+  labels?: PatchedDataQualityPlatformAlertConfigurationEditLabelsMap | undefined;
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
+  annotations?: PatchedDataQualityPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type PatchedErrorTrackingPlatformAlertConfigurationEditLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type PatchedErrorTrackingPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1578,14 +2108,14 @@ export interface PatchedErrorTrackingPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedErrorTrackingPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: PatchedErrorTrackingPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type PatchedInsightPlatformAlertConfigurationEditLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type PatchedInsightPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1613,14 +2143,14 @@ export interface PatchedInsightPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedInsightPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: PatchedInsightPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type PatchedLogsPlatformAlertConfigurationEditLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type PatchedLogsPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1648,14 +2178,14 @@ export interface PatchedLogsPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedLogsPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: PatchedLogsPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type PatchedMetricsPlatformAlertConfigurationEditLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type PatchedMetricsPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1683,7 +2213,7 @@ export interface PatchedMetricsPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedMetricsPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: PatchedMetricsPlatformAlertConfigurationEditAnnotationsMap | undefined;
   /** Minutes between scheduled checks. One of: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60. Defaults to 1 on a create. An edit that leaves it out keeps the stored value. */
   check_interval_minutes?: number | undefined;
@@ -1692,7 +2222,7 @@ export interface PatchedMetricsPlatformAlertConfigurationEdit {
 export type PatchedTracesPlatformAlertConfigurationEditLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type PatchedTracesPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1720,14 +2250,14 @@ export interface PatchedTracesPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedTracesPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: PatchedTracesPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type PatchedWarehouseDestinationPlatformAlertConfigurationEditLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type PatchedWarehouseDestinationPlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1755,14 +2285,14 @@ export interface PatchedWarehouseDestinationPlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedWarehouseDestinationPlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: PatchedWarehouseDestinationPlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
 export type PatchedWarehouseSourcePlatformAlertConfigurationEditLabelsMap = {
   [key: string]: string | undefined;
 };
-/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+/** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
 export type PatchedWarehouseSourcePlatformAlertConfigurationEditAnnotationsMap = {
   [key: string]: string | undefined;
 };
@@ -1790,10 +2320,12 @@ export interface PatchedWarehouseSourcePlatformAlertConfigurationEdit {
   send_resolved?: boolean | undefined;
   /** Labels that say who owns the alert and how urgent it is, such as {"team": "checkout", "severity": "critical"}. Names use letters, digits and underscores. alertname and names that start with posthog_ are reserved. Values cannot use templates. */
   labels?: PatchedWarehouseSourcePlatformAlertConfigurationEditLabelsMap | undefined;
-  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values can use {{ $labels.<name> }} for a grouping key or label of the alert, and {{ $value }}. An annotation whose name ends in _url must start with https://. */
+  /** Context for whoever responds, such as {"runbook_url": "https://..."}. Values use Go templates, as in Prometheus: {{ $labels.<name> }} reads a grouping key or label of the alert, {{ $value }} the checked value, with if, else, with, and the functions humanize, humanize1024, humanizeDuration, humanizePercentage, printf, print, reReplaceAll, match, toUpper, toLower, len, eq, ne, lt, le, gt, ge, and, or and not. An annotation whose name ends in _url must start with https://, and its host cannot use a label or the value. */
   annotations?: PatchedWarehouseSourcePlatformAlertConfigurationEditAnnotationsMap | undefined;
 }
 export type PatchedPlatformAlertConfigurationEdit =
+  | PatchedDataModelingPlatformAlertConfigurationEdit
+  | PatchedDataQualityPlatformAlertConfigurationEdit
   | PatchedErrorTrackingPlatformAlertConfigurationEdit
   | PatchedInsightPlatformAlertConfigurationEdit
   | PatchedLogsPlatformAlertConfigurationEdit
@@ -1805,6 +2337,8 @@ export interface UpdatePlatformAlertsPartialRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
   id: string;
+  /** Only accept an alert of one of these source kinds, comma-separated. An alert of another kind returns 404, so a client built for one kind never reads or changes another kind's alert. A POST can send it in the body instead. */
+  source_kind?: UpdatePlatformAlertsPartialRequestSourceKindList | undefined;
   body?: PatchedPlatformAlertConfigurationEdit | undefined;
 }
 export type CreatePlatformAlertError = BadRequest | Forbidden | Conflict | PosthogOpError;
@@ -1894,6 +2428,29 @@ export const createPlatformAlertsSnoozeGroup: API.OperationMethod<
   span: "CreatePlatformAlertsSnoozeGroup",
 }));
 
+export type CreatePlatformAlertsTestError =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | PosthogOpError;
+/** Send a test message Queues a test message to every enabled destination of the alert that hears firings. The response says how many destinations it was queued for, not whether they received it. */
+export const createPlatformAlertsTest: API.OperationMethod<
+  CreatePlatformAlertsTestRequest,
+  CreatePlatformAlertsTestResponse,
+  CreatePlatformAlertsTestError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(304, __c19, 0) as any as S.Schema<CreatePlatformAlertsTestRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<CreatePlatformAlertsTestResponse>,
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreatePlatformAlertsTest",
+}));
+
 export type GetPlatformAlertError = NotFound | PosthogOpError;
 /** Get an alert Get one alert with the runtime state of each of its groups. */
 export const getPlatformAlert: API.OperationMethod<
@@ -1902,7 +2459,7 @@ export const getPlatformAlert: API.OperationMethod<
   GetPlatformAlertError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetPlatformAlertRequest>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetPlatformAlertRequest>,
   output: __S(232, __c14, 8) as any as S.Schema<PlatformAlertConfiguration>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -1920,8 +2477,8 @@ export const getPlatformAlertsFacet: API.OperationMethod<
   GetPlatformAlertsFacetError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetPlatformAlertsFacetRequest>,
-  output: __S(323, __c20, 3) as any as S.Schema<PlatformAlertFacets>,
+  input: __S(0, __c0, 0) as any as S.Schema<GetPlatformAlertsFacetRequest>,
+  output: __S(3, __c0, 3) as any as S.Schema<PlatformAlertFacets>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1938,8 +2495,8 @@ export const listPlatformAlerts: API.OperationMethod<
   ListPlatformAlertsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<ListPlatformAlertsRequest>,
-  output: __S(2, __c0, 2) as any as S.Schema<PaginatedPlatformAlertConfigurationList>,
+  input: __S(16, __c1, 0) as any as S.Schema<ListPlatformAlertsRequest>,
+  output: __S(18, __c1, 2) as any as S.Schema<PaginatedPlatformAlertConfigurationList>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1956,8 +2513,8 @@ export const listPlatformAlertsDestinations: API.OperationMethod<
   ListPlatformAlertsDestinationsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<ListPlatformAlertsDestinationsRequest>,
-  output: __S(18, __c1, 2) as any as S.Schema<ListPlatformAlertsDestinationsResponse>,
+  input: __S(32, __c2, 0) as any as S.Schema<ListPlatformAlertsDestinationsRequest>,
+  output: __S(34, __c2, 2) as any as S.Schema<ListPlatformAlertsDestinationsResponse>,
   errors: [NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1974,8 +2531,8 @@ export const listPlatformAlertsEvents: API.OperationMethod<
   ListPlatformAlertsEventsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<ListPlatformAlertsEventsRequest>,
-  output: __S(35, __c2, 3) as any as S.Schema<ListPlatformAlertsEventsResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<ListPlatformAlertsEventsRequest>,
+  output: __S(51, __c3, 3) as any as S.Schema<ListPlatformAlertsEventsResponse>,
   errors: [NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1996,8 +2553,8 @@ export const platformAlertsDestinationsDeleteCreate: API.OperationMethod<
   PlatformAlertsDestinationsDeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<PlatformAlertsDestinationsDeleteCreateRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<PlatformAlertsDestinationsDeleteCreateResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<PlatformAlertsDestinationsDeleteCreateRequest>,
+  output: __S(320, __c20, 0) as any as S.Schema<PlatformAlertsDestinationsDeleteCreateResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2015,7 +2572,7 @@ export const platformAlertsDestroy: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<PlatformAlertsDestroyRequest>,
-  output: __S(64, __c4, 0) as any as S.Schema<PlatformAlertsDestroyResponse>,
+  output: __S(320, __c20, 0) as any as S.Schema<PlatformAlertsDestroyResponse>,
   errors: [Forbidden, NotFound, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2090,6 +2647,37 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/platform_alerts/facets/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetPlatformAlertsFacetRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          value: S.String,
+          count: S.Number,
+        }),
+      ).annotate({ identifier: "PlatformAlertSourceKindFacetValue" });
+    case 2:
+      return S.Array(__S(1, __c0, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          source_kinds: __S(2, __c0, 2),
+        }),
+      ).annotate({ identifier: "PlatformAlertFacets" });
+  }
+}
+function __c1(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
           created_by: S.optional(S.String.pipe(T.Query())),
           legacy_configuration_id: S.optional(S.String.pipe(T.Query())),
           limit: S.optional(S.Number.pipe(T.Query())),
@@ -2107,18 +2695,19 @@ function __c0(j: number): any {
           count: S.Number,
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: __S(1, __c0, 1),
+          results: __S(17, __c1, 1),
         }),
       ).annotate({ identifier: "PaginatedPlatformAlertConfigurationList" });
   }
 }
-function __c1(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2130,12 +2719,12 @@ function __c1(j: number): any {
     case 1:
       return S.Array(__S(256, __c16, 0));
     case 2:
-      return S.suspend(() => __S(17, __c1, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(33, __c2, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPlatformAlertsDestinationsResponse",
       });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2143,6 +2732,7 @@ function __c2(j: number): any {
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
           limit: S.optional(S.Number.pipe(T.Query())),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2165,20 +2755,21 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "PlatformAlertEvent" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(49, __c3, 1));
     case 3:
-      return S.suspend(() => __S(34, __c2, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(50, __c3, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListPlatformAlertsEventsResponse",
       });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           destination_ids: __S(208, __c13, 0),
         }).pipe(
           T.Http({
@@ -2190,14 +2781,6 @@ function __c3(j: number): any {
       ).annotate({ identifier: "PlatformAlertsDestinationsDeleteCreateRequest" });
   }
 }
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({
-        identifier: "PlatformAlertsDestinationsDeleteCreateResponse",
-      });
-  }
-}
 function __c5(j: number): any {
   switch (j) {
     case 0:
@@ -2205,6 +2788,7 @@ function __c5(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -2222,6 +2806,7 @@ function __c6(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2239,6 +2824,7 @@ function __c7(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -2257,6 +2843,7 @@ function __c8(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           body: S.optional(S.Unknown.pipe(T.HttpBody())),
         }).pipe(
           T.Http({
@@ -2419,6 +3006,7 @@ function __c15(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           type: S.String,
           slack_workspace_id: S.optional(S.Number),
           slack_channel_id: S.optional(S.String),
@@ -2465,6 +3053,7 @@ function __c17(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           snooze_until: S.NullOr(S.String),
         }).pipe(
           T.Http({
@@ -2483,6 +3072,7 @@ function __c18(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
           grouping_key: S.String,
           snooze_until: S.NullOr(S.String),
         }).pipe(
@@ -2502,6 +3092,33 @@ function __c19(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/platform_alerts/{id}/test/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreatePlatformAlertsTestRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({
+        identifier: "CreatePlatformAlertsTestResponse",
+      });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+          source_kind: S.optional(__S(160, __c10, 0).pipe(T.Query(), T.CommaDelimited())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -2510,37 +3127,6 @@ function __c19(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetPlatformAlertRequest" });
-  }
-}
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/platform_alerts/facets/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetPlatformAlertsFacetRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          value: S.String,
-          count: S.Number,
-        }),
-      ).annotate({ identifier: "PlatformAlertSourceKindFacetValue" });
-    case 2:
-      return S.Array(__S(321, __c20, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          source_kinds: __S(322, __c20, 2),
-        }),
-      ).annotate({ identifier: "PlatformAlertFacets" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

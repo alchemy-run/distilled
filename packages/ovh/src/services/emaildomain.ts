@@ -50,7 +50,7 @@ export interface ConfirmEmailDomainTerminationRequest {
   /** Reason of your termination request */
   reason?: ServiceTerminationReasonEnum | (string & {}) | undefined;
   /** The termination token sent by mail to the admin contact */
-  token: string | Redacted.Redacted<string>;
+  token: Redacted.Redacted<string>;
 }
 export type ConfirmEmailDomainTerminationResponse = string;
 export interface CreateEmailDomainAccountRequest {
@@ -61,7 +61,7 @@ export interface CreateEmailDomainAccountRequest {
   /** Description Account */
   description?: string | undefined;
   /** Account password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   /** Account size in bytes (default : 5000000000) (possible values : /email/domain/{domain}/allowedAccountSize ) */
   size?: number | undefined;
 }
@@ -94,7 +94,7 @@ export interface CreateEmailDomainAccountChangePasswordRequest {
   /** Name of account */
   accountName: string;
   /** New password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEmailDomainAccountDelegationRequest {
   /** Name of your domain name */
@@ -223,7 +223,7 @@ export interface CreateEmailDomainDelegatedAccountChangePasswordRequest {
   /** Email */
   email: string;
   /** New password */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface CreateEmailDomainDelegatedAccountFilterRequest {
   /** Email */
@@ -1359,7 +1359,7 @@ export interface MigrateEmailDomainAccountMigrateDestinationEmailAddressRequest 
   /** Destination account name */
   destinationEmailAddress: string;
   /** New password used for migration */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 export interface MigrateEmailDomainDelegationV3toV6Request {
   /** Name of your domain name */
@@ -4890,7 +4890,7 @@ function __c86(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          iamTags: S.optional(__S(345, __c86, 1).pipe(T.Query())),
+          iamTags: S.optional(__S(345, __c86, 1).pipe(T.Query(), T.QueryParams())),
         }).pipe(T.Http({ method: "GET", uri: "/email/domain", code: 200 })),
       ).annotate({ identifier: "ListEmailDomainRequest" });
   }

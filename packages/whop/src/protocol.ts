@@ -1,9 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import {
-  restProtocol,
-  type RestErrorEnvelope,
-  unknownErrorProps,
-} from "@distilled.cloud/core/protocol-rest";
 /**
  * WhopProtocol -- the shared bearer-REST protocol instantiated for Whop.
  *
@@ -30,10 +24,19 @@ import {
  *
  * @see https://docs.whop.com/api-reference/beta/overview
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import {
+  restProtocol,
+  type RestErrorEnvelope,
+  type RestErrorInfo,
+  type RestParseErrorInfo,
+  unknownErrorProps,
+} from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
-import { Credentials } from "./credentials.ts";
+import { ApiEndpoint, Credentials } from "./credentials.ts";
 import { UnknownWhopError, WhopParseError, type WhopServiceError } from "./errors.ts";
 
 /**
@@ -43,10 +46,15 @@ import { UnknownWhopError, WhopParseError, type WhopServiceError } from "./error
  * `API.OperationMethod<I, O, WhopOpError, WhopOpContext>` explicitly so the
  * compiler never infers these back out of the schema generics.
  */
-export type WhopOpError = WhopServiceError | ErrorOf<typeof WhopProtocol>;
+export type WhopOpError =
+  | WhopServiceError
+  | ErrorOf<typeof WhopProtocol | typeof WhopPublicProtocol>;
 
 /** Context (requirements) shared by every generated Whop operation. */
 export type WhopOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of the operations that send no credentials. */
+export type WhopPublicOpContext = HttpClient.HttpClient;
 
 /**
  * Whop's error bodies: `{ error: { type, message } }` on the versioned
@@ -67,6 +75,12 @@ const errorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
   };
 };
 
+const failures = {
+  errorEnvelope,
+  unknownError: (info: RestErrorInfo) => new UnknownWhopError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new WhopParseError({ body, cause }),
+};
+
 // A failed status becomes the class the service declares for it
 // (`WhopServiceErrors`: core's status classes plus `402`. Whop bills ad
 // campaigns and generated media against an account balance, and answers a
@@ -81,7 +95,12 @@ export const WhopProtocol = /*@__PURE__*/ restProtocol({
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
     "Api-Version-Date": creds.apiVersionDate,
   }),
-  errorEnvelope,
-  unknownError: (info) => new UnknownWhopError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new WhopParseError({ body, cause }),
+  ...failures,
+});
+
+export const WhopPublicProtocol = /*@__PURE__*/ restProtocol({
+  credentials: /*@__PURE__*/ Effect.flatten(ApiEndpoint),
+  baseUrl: (endpoint) => endpoint.apiBaseUrl,
+  headers: (endpoint) => ({ "Api-Version-Date": endpoint.apiVersionDate }),
+  ...failures,
 });

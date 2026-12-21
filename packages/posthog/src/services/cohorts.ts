@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +51,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,7 +68,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Person UUIDs to add to the cohort (the `id` column of the persons table, not distinct IDs). At most 1000 per request. */
 export type CohortsAddPersonsToStaticCohortPartialUpdateRequestPersonIdsList = Array<string>;
@@ -192,6 +210,7 @@ export interface CreateCohortRequest {
   project_id: string;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -294,6 +313,7 @@ export interface CohortOutput {
   id?: number | undefined;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -344,7 +364,7 @@ export interface GetCohortsActivityRequest {
   project_id: string;
   /** A unique integer value identifying this cohort. */
   id: number;
-  /** Number of items per page */
+  /** Number of items per page, at most 1000 */
   limit?: number | undefined;
   /** Page number */
   page?: number | undefined;
@@ -375,6 +395,8 @@ export interface Detail {
   name: string;
   short_id: string;
   type: string;
+  /** Scope-specific facts about the change, such as the summary of a feature flag configuration change. Absent when the change has none. */
+  context?: unknown | undefined;
 }
 export interface ActivityLogEntry {
   id: string;
@@ -714,6 +736,7 @@ export interface UpdateCohortRequest {
   id: number;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -738,6 +761,7 @@ export interface UpdateCohortsPartialRequest {
   id: number;
   name?: string | null | undefined;
   description?: string | undefined;
+  /** Deprecated: use `filters`. Legacy cohort criteria. */
   groups?: unknown | undefined;
   deleted?: boolean | undefined;
   filters?: CohortFilters | null | undefined;
@@ -1650,6 +1674,7 @@ function __c19(j: number): any {
           name: S.String,
           short_id: S.String,
           type: S.String,
+          context: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "Detail" });
     case 6:

@@ -108,6 +108,8 @@ export type CompareCheckpointSessionsList = Array<CheckpointSessionInfo>;
 export interface CompareCheckpoint {
   agents: CompareCheckpointAgentsList | null;
   checkpointId: string;
+  linkClaimedByUsername?: string | undefined;
+  linkUnverified?: boolean | undefined;
   sessionCount: number;
   sessions?: CompareCheckpointSessionsList | undefined;
 }
@@ -744,6 +746,8 @@ function __c0(j: number): any {
         S.Struct({
           agents: S.NullOr(__S(16, __c1, 0)),
           checkpointId: S.String,
+          linkClaimedByUsername: S.optional(S.String),
+          linkUnverified: S.optional(S.Boolean),
           sessionCount: S.Number,
           sessions: S.optional(__S(57, __c3, 9)),
         }),

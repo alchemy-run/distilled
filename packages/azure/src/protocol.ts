@@ -1,21 +1,3 @@
-import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
-import type {
-  DecodeArgs,
-  EncodeArgs,
-  ErrorOf,
-  Protocol,
-  ProtocolOf,
-} from "@distilled.cloud/core/protocol";
-import {
-  buildRequest,
-  getAnn,
-  mapKeys,
-  responseHeaderMembers,
-  withResponseHeaders,
-} from "@distilled.cloud/core/protocol-http";
-import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/protocol-rest";
-import { SdkError } from "@distilled.cloud/core/sdk-error";
-import { httpSymbol } from "@distilled.cloud/core/trait";
 /**
  * AzureProtocol -- hand-written.
  *
@@ -56,6 +38,25 @@ import { httpSymbol } from "@distilled.cloud/core/trait";
  *             (`AzureServiceErrors`): the protocol builds one only from the
  *             classes the operation lists.
  */
+
+import { ConfigError, InvalidInput } from "@distilled.cloud/core/errors";
+import type {
+  DecodeArgs,
+  EncodeArgs,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
+import {
+  buildRequest,
+  getAnn,
+  mapKeys,
+  responseHeaderMembers,
+  withResponseHeaders,
+} from "@distilled.cloud/core/protocol-http";
+import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/protocol-rest";
+import { SdkError } from "@distilled.cloud/core/sdk-error";
+import { httpSymbol } from "@distilled.cloud/core/trait";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -88,6 +89,9 @@ export type AzureOpError =
 
 /** Context (requirements) shared by every generated Azure operation. */
 export type AzureOpContext = Credentials | HttpClient.HttpClient;
+
+/** Context of an operation that takes no credentials (`AzurePublicDataPlaneProtocol`). */
+export type AzurePublicOpContext = HttpClient.HttpClient;
 
 /** `url` with `pair` appended to its query. */
 const withQuery = (url: string, pair: string): string =>

@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CreateNotificationCustomRequestHeadersMap = { [key: string]: string | undefined };
@@ -116,7 +125,7 @@ export interface CreateNotificationEmailRequest {
   smtpServer: string;
   smtpPort: number;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   fromAddress: string;
   toAddresses: CreateNotificationEmailRequestToAddressesList;
 }
@@ -132,7 +141,7 @@ export interface CreateNotificationGotifyRequest {
   dockerCleanup: boolean;
   serverThreshold: boolean;
   serverUrl: string;
-  appToken: string | Redacted.Redacted<string>;
+  appToken: Redacted.Redacted<string>;
   priority: number;
   decoration: boolean;
 }
@@ -177,7 +186,7 @@ export interface CreateNotificationNtfyRequest {
   serverThreshold: boolean;
   serverUrl: string;
   topic: string;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   priority: number;
 }
 export type CreateNotificationNtfyResponse = unknown;
@@ -192,7 +201,7 @@ export interface CreateNotificationPushoverRequest {
   dockerCleanup?: boolean | undefined;
   serverThreshold?: boolean | undefined;
   userKey: string;
-  apiToken: string | Redacted.Redacted<string>;
+  apiToken: Redacted.Redacted<string>;
   priority?: number | undefined;
   retry?: number | null | undefined;
   expire?: number | null | undefined;
@@ -209,7 +218,7 @@ export interface CreateNotificationResendRequest {
   appDeploy: boolean;
   dockerCleanup: boolean;
   serverThreshold: boolean;
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   fromAddress: string;
   toAddresses: CreateNotificationResendRequestToAddressesList;
 }
@@ -251,7 +260,7 @@ export interface CreateNotificationTelegramRequest {
   appDeploy: boolean;
   dockerCleanup: boolean;
   serverThreshold: boolean;
-  botToken: string | Redacted.Redacted<string>;
+  botToken: Redacted.Redacted<string>;
   chatId: string;
   messageThreadId: string;
 }
@@ -268,18 +277,6 @@ export interface GetNotificationEmailProvidersRequest {}
 export type GetNotificationEmailProvidersResponse = unknown;
 export interface ListNotificationsRequest {}
 export type ListNotificationsResponse = unknown;
-export type ReceiveNotificationRequestServerType = "Dokploy" | "Remote";
-export type ReceiveNotificationRequestType = "Memory" | "CPU";
-export interface ReceiveNotificationRequest {
-  ServerType?: ReceiveNotificationRequestServerType | (string & {}) | undefined;
-  Type: ReceiveNotificationRequestType | (string & {});
-  Value: number;
-  Threshold: number;
-  Message: string;
-  Timestamp: string;
-  Token: string | Redacted.Redacted<string>;
-}
-export type ReceiveNotificationResponse = unknown;
 export type TestNotificationCustomConnectionRequestHeadersMap = {
   [key: string]: string | undefined;
 };
@@ -298,14 +295,14 @@ export interface TestNotificationEmailConnectionRequest {
   smtpServer: string;
   smtpPort: number;
   username: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   toAddresses: TestNotificationEmailConnectionRequestToAddressesList;
   fromAddress: string;
 }
 export type TestNotificationEmailConnectionResponse = unknown;
 export interface TestNotificationGotifyConnectionRequest {
   serverUrl: string;
-  appToken: string | Redacted.Redacted<string>;
+  appToken: Redacted.Redacted<string>;
   priority: number;
   decoration?: boolean | undefined;
 }
@@ -323,13 +320,13 @@ export type TestNotificationMattermostConnectionResponse = unknown;
 export interface TestNotificationNtfyConnectionRequest {
   serverUrl: string;
   topic: string;
-  accessToken: string | Redacted.Redacted<string>;
+  accessToken: Redacted.Redacted<string>;
   priority: number;
 }
 export type TestNotificationNtfyConnectionResponse = unknown;
 export interface TestNotificationPushoverConnectionRequest {
   userKey: string;
-  apiToken: string | Redacted.Redacted<string>;
+  apiToken: Redacted.Redacted<string>;
   priority: number;
   retry?: number | null | undefined;
   expire?: number | null | undefined;
@@ -337,7 +334,7 @@ export interface TestNotificationPushoverConnectionRequest {
 export type TestNotificationPushoverConnectionResponse = unknown;
 export type TestNotificationResendConnectionRequestToAddressesList = Array<string>;
 export interface TestNotificationResendConnectionRequest {
-  apiKey: string | Redacted.Redacted<string>;
+  apiKey: Redacted.Redacted<string>;
   fromAddress: string;
   toAddresses: TestNotificationResendConnectionRequestToAddressesList;
 }
@@ -352,7 +349,7 @@ export interface TestNotificationTeamsConnectionRequest {
 }
 export type TestNotificationTeamsConnectionResponse = unknown;
 export interface TestNotificationTelegramConnectionRequest {
-  botToken: string | Redacted.Redacted<string>;
+  botToken: Redacted.Redacted<string>;
   chatId: string;
   messageThreadId: string;
 }
@@ -406,7 +403,7 @@ export interface UpdateNotificationEmailRequest {
   smtpServer?: string | undefined;
   smtpPort?: number | undefined;
   username?: string | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   fromAddress?: string | undefined;
   toAddresses?: UpdateNotificationEmailRequestToAddressesList | undefined;
   notificationId: string;
@@ -425,7 +422,7 @@ export interface UpdateNotificationGotifyRequest {
   dockerCleanup?: boolean | undefined;
   serverThreshold?: boolean | undefined;
   serverUrl?: string | undefined;
-  appToken?: string | Redacted.Redacted<string> | undefined;
+  appToken?: Redacted.Redacted<string> | undefined;
   priority?: number | undefined;
   decoration?: boolean | undefined;
   notificationId: string;
@@ -479,7 +476,7 @@ export interface UpdateNotificationNtfyRequest {
   serverThreshold?: boolean | undefined;
   serverUrl?: string | undefined;
   topic?: string | undefined;
-  accessToken?: string | Redacted.Redacted<string> | undefined;
+  accessToken?: Redacted.Redacted<string> | undefined;
   priority?: number | undefined;
   notificationId: string;
   ntfyId: string;
@@ -491,7 +488,7 @@ export interface UpdateNotificationPushoverRequest {
   pushoverId: string;
   organizationId?: string | undefined;
   userKey?: string | undefined;
-  apiToken?: string | Redacted.Redacted<string> | undefined;
+  apiToken?: Redacted.Redacted<string> | undefined;
   priority?: number | undefined;
   retry?: number | null | undefined;
   expire?: number | null | undefined;
@@ -517,7 +514,7 @@ export interface UpdateNotificationResendRequest {
   appDeploy?: boolean | undefined;
   dockerCleanup?: boolean | undefined;
   serverThreshold?: boolean | undefined;
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: Redacted.Redacted<string> | undefined;
   fromAddress?: string | undefined;
   toAddresses?: UpdateNotificationResendRequestToAddressesList | undefined;
   notificationId: string;
@@ -568,7 +565,7 @@ export interface UpdateNotificationTelegramRequest {
   appDeploy?: boolean | undefined;
   dockerCleanup?: boolean | undefined;
   serverThreshold?: boolean | undefined;
-  botToken?: string | Redacted.Redacted<string> | undefined;
+  botToken?: Redacted.Redacted<string> | undefined;
   chatId?: string | undefined;
   messageThreadId?: string | undefined;
   notificationId: string;
@@ -655,7 +652,7 @@ export const createNotificationEmail: API.OperationMethod<
   CreateNotificationEmailError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(156, __c39, 0) as any as S.Schema<CreateNotificationEmailRequest>,
+  input: __S(152, __c38, 0) as any as S.Schema<CreateNotificationEmailRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<CreateNotificationEmailResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -672,7 +669,7 @@ export const createNotificationGotify: API.OperationMethod<
   CreateNotificationGotifyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(164, __c41, 0) as any as S.Schema<CreateNotificationGotifyRequest>,
+  input: __S(160, __c40, 0) as any as S.Schema<CreateNotificationGotifyRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<CreateNotificationGotifyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -689,7 +686,7 @@ export const createNotificationLark: API.OperationMethod<
   CreateNotificationLarkError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c42, 0) as any as S.Schema<CreateNotificationLarkRequest>,
+  input: __S(164, __c41, 0) as any as S.Schema<CreateNotificationLarkRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<CreateNotificationLarkResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -706,7 +703,7 @@ export const createNotificationMattermost: API.OperationMethod<
   CreateNotificationMattermostError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(172, __c43, 0) as any as S.Schema<CreateNotificationMattermostRequest>,
+  input: __S(168, __c42, 0) as any as S.Schema<CreateNotificationMattermostRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<CreateNotificationMattermostResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -723,7 +720,7 @@ export const createNotificationNtfy: API.OperationMethod<
   CreateNotificationNtfyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c44, 0) as any as S.Schema<CreateNotificationNtfyRequest>,
+  input: __S(172, __c43, 0) as any as S.Schema<CreateNotificationNtfyRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<CreateNotificationNtfyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -886,23 +883,6 @@ export const listNotifications: API.OperationMethod<
   span: "ListNotifications",
 }));
 
-export type ReceiveNotificationError = BadRequest | Forbidden | DokployOpError;
-export const receiveNotification: API.OperationMethod<
-  ReceiveNotificationRequest,
-  ReceiveNotificationResponse,
-  ReceiveNotificationError,
-  DokployOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(40, __c10, 0) as any as S.Schema<ReceiveNotificationRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<ReceiveNotificationResponse>,
-  errors: [BadRequest, Forbidden],
-  serviceErrors: DokployServiceErrors,
-  protocol: DokployProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "ReceiveNotification",
-}));
-
 export type TestNotificationCustomConnectionError = BadRequest | Forbidden | DokployOpError;
 export const testNotificationCustomConnection: API.OperationMethod<
   TestNotificationCustomConnectionRequest,
@@ -910,7 +890,7 @@ export const testNotificationCustomConnection: API.OperationMethod<
   TestNotificationCustomConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(44, __c11, 0) as any as S.Schema<TestNotificationCustomConnectionRequest>,
+  input: __S(40, __c10, 0) as any as S.Schema<TestNotificationCustomConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationCustomConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -927,7 +907,7 @@ export const testNotificationDiscordConnection: API.OperationMethod<
   TestNotificationDiscordConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<TestNotificationDiscordConnectionRequest>,
+  input: __S(44, __c11, 0) as any as S.Schema<TestNotificationDiscordConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationDiscordConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -944,7 +924,7 @@ export const testNotificationEmailConnection: API.OperationMethod<
   TestNotificationEmailConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(52, __c13, 0) as any as S.Schema<TestNotificationEmailConnectionRequest>,
+  input: __S(48, __c12, 0) as any as S.Schema<TestNotificationEmailConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationEmailConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -961,7 +941,7 @@ export const testNotificationGotifyConnection: API.OperationMethod<
   TestNotificationGotifyConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<TestNotificationGotifyConnectionRequest>,
+  input: __S(52, __c13, 0) as any as S.Schema<TestNotificationGotifyConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationGotifyConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -978,7 +958,7 @@ export const testNotificationLarkConnection: API.OperationMethod<
   TestNotificationLarkConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<TestNotificationLarkConnectionRequest>,
+  input: __S(56, __c14, 0) as any as S.Schema<TestNotificationLarkConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationLarkConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -995,7 +975,7 @@ export const testNotificationMattermostConnection: API.OperationMethod<
   TestNotificationMattermostConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<TestNotificationMattermostConnectionRequest>,
+  input: __S(60, __c15, 0) as any as S.Schema<TestNotificationMattermostConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationMattermostConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1012,7 +992,7 @@ export const testNotificationNtfyConnection: API.OperationMethod<
   TestNotificationNtfyConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c17, 0) as any as S.Schema<TestNotificationNtfyConnectionRequest>,
+  input: __S(64, __c16, 0) as any as S.Schema<TestNotificationNtfyConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationNtfyConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1029,7 +1009,7 @@ export const testNotificationPushoverConnection: API.OperationMethod<
   TestNotificationPushoverConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<TestNotificationPushoverConnectionRequest>,
+  input: __S(68, __c17, 0) as any as S.Schema<TestNotificationPushoverConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationPushoverConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1046,7 +1026,7 @@ export const testNotificationResendConnection: API.OperationMethod<
   TestNotificationResendConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<TestNotificationResendConnectionRequest>,
+  input: __S(72, __c18, 0) as any as S.Schema<TestNotificationResendConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationResendConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1063,7 +1043,7 @@ export const testNotificationSlackConnection: API.OperationMethod<
   TestNotificationSlackConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<TestNotificationSlackConnectionRequest>,
+  input: __S(76, __c19, 0) as any as S.Schema<TestNotificationSlackConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationSlackConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1080,7 +1060,7 @@ export const testNotificationTeamsConnection: API.OperationMethod<
   TestNotificationTeamsConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<TestNotificationTeamsConnectionRequest>,
+  input: __S(80, __c20, 0) as any as S.Schema<TestNotificationTeamsConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationTeamsConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1097,7 +1077,7 @@ export const testNotificationTelegramConnection: API.OperationMethod<
   TestNotificationTelegramConnectionError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(100, __c25, 0) as any as S.Schema<TestNotificationTelegramConnectionRequest>,
+  input: __S(96, __c24, 0) as any as S.Schema<TestNotificationTelegramConnectionRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<TestNotificationTelegramConnectionResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1114,7 +1094,7 @@ export const updateNotificationCustom: API.OperationMethod<
   UpdateNotificationCustomError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(104, __c26, 0) as any as S.Schema<UpdateNotificationCustomRequest>,
+  input: __S(100, __c25, 0) as any as S.Schema<UpdateNotificationCustomRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationCustomResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1131,7 +1111,7 @@ export const updateNotificationDiscord: API.OperationMethod<
   UpdateNotificationDiscordError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(108, __c27, 0) as any as S.Schema<UpdateNotificationDiscordRequest>,
+  input: __S(104, __c26, 0) as any as S.Schema<UpdateNotificationDiscordRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationDiscordResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1148,7 +1128,7 @@ export const updateNotificationEmail: API.OperationMethod<
   UpdateNotificationEmailError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c28, 0) as any as S.Schema<UpdateNotificationEmailRequest>,
+  input: __S(108, __c27, 0) as any as S.Schema<UpdateNotificationEmailRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationEmailResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1165,7 +1145,7 @@ export const updateNotificationGotify: API.OperationMethod<
   UpdateNotificationGotifyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(116, __c29, 0) as any as S.Schema<UpdateNotificationGotifyRequest>,
+  input: __S(112, __c28, 0) as any as S.Schema<UpdateNotificationGotifyRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationGotifyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1182,7 +1162,7 @@ export const updateNotificationLark: API.OperationMethod<
   UpdateNotificationLarkError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c30, 0) as any as S.Schema<UpdateNotificationLarkRequest>,
+  input: __S(116, __c29, 0) as any as S.Schema<UpdateNotificationLarkRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationLarkResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1199,7 +1179,7 @@ export const updateNotificationMattermost: API.OperationMethod<
   UpdateNotificationMattermostError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(124, __c31, 0) as any as S.Schema<UpdateNotificationMattermostRequest>,
+  input: __S(120, __c30, 0) as any as S.Schema<UpdateNotificationMattermostRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationMattermostResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1216,7 +1196,7 @@ export const updateNotificationNtfy: API.OperationMethod<
   UpdateNotificationNtfyError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c32, 0) as any as S.Schema<UpdateNotificationNtfyRequest>,
+  input: __S(124, __c31, 0) as any as S.Schema<UpdateNotificationNtfyRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationNtfyResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1233,7 +1213,7 @@ export const updateNotificationPushover: API.OperationMethod<
   UpdateNotificationPushoverError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(132, __c33, 0) as any as S.Schema<UpdateNotificationPushoverRequest>,
+  input: __S(128, __c32, 0) as any as S.Schema<UpdateNotificationPushoverRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationPushoverResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1250,7 +1230,7 @@ export const updateNotificationResend: API.OperationMethod<
   UpdateNotificationResendError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(140, __c35, 0) as any as S.Schema<UpdateNotificationResendRequest>,
+  input: __S(132, __c33, 0) as any as S.Schema<UpdateNotificationResendRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationResendResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1267,7 +1247,7 @@ export const updateNotificationSlack: API.OperationMethod<
   UpdateNotificationSlackError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c36, 0) as any as S.Schema<UpdateNotificationSlackRequest>,
+  input: __S(140, __c35, 0) as any as S.Schema<UpdateNotificationSlackRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationSlackResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1284,7 +1264,7 @@ export const updateNotificationTeams: API.OperationMethod<
   UpdateNotificationTeamsError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(148, __c37, 0) as any as S.Schema<UpdateNotificationTeamsRequest>,
+  input: __S(144, __c36, 0) as any as S.Schema<UpdateNotificationTeamsRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationTeamsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1301,7 +1281,7 @@ export const updateNotificationTelegram: API.OperationMethod<
   UpdateNotificationTelegramError,
   DokployOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c38, 0) as any as S.Schema<UpdateNotificationTelegramRequest>,
+  input: __S(148, __c37, 0) as any as S.Schema<UpdateNotificationTelegramRequest>,
   output: __S(92, __c23, 0) as any as S.Schema<UpdateNotificationTelegramResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: DokployServiceErrors,
@@ -1371,7 +1351,7 @@ function __c2(j: number): any {
           serverThreshold: S.Boolean,
           apiKey: S.String.pipe(T.SensitiveValue({})),
           fromAddress: S.String,
-          toAddresses: __S(160, __c40, 0),
+          toAddresses: __S(156, __c39, 0),
         }).pipe(T.Http({ method: "POST", uri: "/notification.createResend", code: 200 })),
       ).annotate({ identifier: "CreateNotificationResendRequest" });
   }
@@ -1479,29 +1459,13 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ServerType: S.optional(S.String),
-          Type: S.String,
-          Value: S.Number,
-          Threshold: S.Number,
-          Message: S.String,
-          Timestamp: S.String,
-          Token: S.String.pipe(T.SensitiveValue({})),
-        }).pipe(T.Http({ method: "POST", uri: "/notification.receiveNotification", code: 200 })),
-      ).annotate({ identifier: "ReceiveNotificationRequest" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           endpoint: S.String,
           headers: S.optional(__S(88, __c22, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/notification.testCustomConnection", code: 200 })),
       ).annotate({ identifier: "TestNotificationCustomConnectionRequest" });
   }
 }
-function __c12(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1512,7 +1476,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "TestNotificationDiscordConnectionRequest" });
   }
 }
-function __c13(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1521,13 +1485,13 @@ function __c13(j: number): any {
           smtpPort: S.Number,
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
-          toAddresses: __S(160, __c40, 0),
+          toAddresses: __S(156, __c39, 0),
           fromAddress: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/notification.testEmailConnection", code: 200 })),
       ).annotate({ identifier: "TestNotificationEmailConnectionRequest" });
   }
 }
-function __c14(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1540,7 +1504,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "TestNotificationGotifyConnectionRequest" });
   }
 }
-function __c15(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1550,7 +1514,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "TestNotificationLarkConnectionRequest" });
   }
 }
-function __c16(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1564,7 +1528,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "TestNotificationMattermostConnectionRequest" });
   }
 }
-function __c17(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1577,7 +1541,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "TestNotificationNtfyConnectionRequest" });
   }
 }
-function __c18(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1591,19 +1555,19 @@ function __c18(j: number): any {
       ).annotate({ identifier: "TestNotificationPushoverConnectionRequest" });
   }
 }
-function __c19(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           apiKey: S.String.pipe(T.SensitiveValue({})),
           fromAddress: S.String,
-          toAddresses: __S(160, __c40, 0),
+          toAddresses: __S(156, __c39, 0),
         }).pipe(T.Http({ method: "POST", uri: "/notification.testResendConnection", code: 200 })),
       ).annotate({ identifier: "TestNotificationResendConnectionRequest" });
   }
 }
-function __c20(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1612,6 +1576,16 @@ function __c20(j: number): any {
           channel: S.String,
         }).pipe(T.Http({ method: "POST", uri: "/notification.testSlackConnection", code: 200 })),
       ).annotate({ identifier: "TestNotificationSlackConnectionRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          webhookUrl: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/notification.testTeamsConnection", code: 200 })),
+      ).annotate({ identifier: "TestNotificationTeamsConnectionRequest" });
   }
 }
 function __c21(j: number): any {
@@ -1653,16 +1627,6 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          webhookUrl: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/notification.testTeamsConnection", code: 200 })),
-      ).annotate({ identifier: "TestNotificationTeamsConnectionRequest" });
-  }
-}
-function __c25(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
           botToken: S.String.pipe(T.SensitiveValue({})),
           chatId: S.String,
           messageThreadId: S.String,
@@ -1670,7 +1634,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "TestNotificationTelegramConnectionRequest" });
   }
 }
-function __c26(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1693,7 +1657,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "UpdateNotificationCustomRequest" });
   }
 }
-function __c27(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1716,7 +1680,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "UpdateNotificationDiscordRequest" });
   }
 }
-function __c28(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1735,7 +1699,7 @@ function __c28(j: number): any {
           username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           fromAddress: S.optional(S.String),
-          toAddresses: S.optional(__S(160, __c40, 0)),
+          toAddresses: S.optional(__S(156, __c39, 0)),
           notificationId: S.String,
           emailId: S.String,
           organizationId: S.optional(S.String),
@@ -1743,7 +1707,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "UpdateNotificationEmailRequest" });
   }
 }
-function __c29(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1768,7 +1732,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "UpdateNotificationGotifyRequest" });
   }
 }
-function __c30(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1790,7 +1754,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateNotificationLarkRequest" });
   }
 }
-function __c31(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1814,7 +1778,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "UpdateNotificationMattermostRequest" });
   }
 }
-function __c32(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1839,7 +1803,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "UpdateNotificationNtfyRequest" });
   }
 }
-function __c33(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1863,6 +1827,30 @@ function __c33(j: number): any {
           serverThreshold: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/notification.updatePushover", code: 200 })),
       ).annotate({ identifier: "UpdateNotificationPushoverRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          appBuildError: S.optional(S.Boolean),
+          databaseBackup: S.optional(S.Boolean),
+          dokployBackup: S.optional(S.Boolean),
+          volumeBackup: S.optional(S.Boolean),
+          dokployRestart: S.optional(S.Boolean),
+          name: S.optional(S.String),
+          appDeploy: S.optional(S.Boolean),
+          dockerCleanup: S.optional(S.Boolean),
+          serverThreshold: S.optional(S.Boolean),
+          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          fromAddress: S.optional(S.String),
+          toAddresses: S.optional(__S(156, __c39, 0)),
+          notificationId: S.String,
+          resendId: S.String,
+          organizationId: S.optional(S.String),
+        }).pipe(T.Http({ method: "POST", uri: "/notification.updateResend", code: 200 })),
+      ).annotate({ identifier: "UpdateNotificationResendRequest" });
   }
 }
 function __c34(j: number): any {
@@ -1899,30 +1887,6 @@ function __c35(j: number): any {
           appDeploy: S.optional(S.Boolean),
           dockerCleanup: S.optional(S.Boolean),
           serverThreshold: S.optional(S.Boolean),
-          apiKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          fromAddress: S.optional(S.String),
-          toAddresses: S.optional(__S(160, __c40, 0)),
-          notificationId: S.String,
-          resendId: S.String,
-          organizationId: S.optional(S.String),
-        }).pipe(T.Http({ method: "POST", uri: "/notification.updateResend", code: 200 })),
-      ).annotate({ identifier: "UpdateNotificationResendRequest" });
-  }
-}
-function __c36(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          appBuildError: S.optional(S.Boolean),
-          databaseBackup: S.optional(S.Boolean),
-          dokployBackup: S.optional(S.Boolean),
-          volumeBackup: S.optional(S.Boolean),
-          dokployRestart: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          appDeploy: S.optional(S.Boolean),
-          dockerCleanup: S.optional(S.Boolean),
-          serverThreshold: S.optional(S.Boolean),
           webhookUrl: S.optional(S.String),
           channel: S.optional(S.String),
           notificationId: S.String,
@@ -1932,7 +1896,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "UpdateNotificationSlackRequest" });
   }
 }
-function __c37(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1954,7 +1918,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "UpdateNotificationTeamsRequest" });
   }
 }
-function __c38(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1978,7 +1942,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "UpdateNotificationTelegramRequest" });
   }
 }
-function __c39(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1997,18 +1961,18 @@ function __c39(j: number): any {
           username: S.String,
           password: S.String.pipe(T.SensitiveValue({})),
           fromAddress: S.String,
-          toAddresses: __S(160, __c40, 0),
+          toAddresses: __S(156, __c39, 0),
         }).pipe(T.Http({ method: "POST", uri: "/notification.createEmail", code: 200 })),
       ).annotate({ identifier: "CreateNotificationEmailRequest" });
   }
 }
-function __c40(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c41(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2030,7 +1994,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "CreateNotificationGotifyRequest" });
   }
 }
-function __c42(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2049,7 +2013,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateNotificationLarkRequest" });
   }
 }
-function __c43(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2070,7 +2034,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CreateNotificationMattermostRequest" });
   }
 }
-function __c44(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>

@@ -1,0 +1,14 @@
+{
+  "description": "Align dns#DnssecEdit with distilled cloudflare/dns patchDnssec",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.dns#EditDnssec/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.dns#Forbidden"
+        }
+      ]
+    }
+  ]
+}

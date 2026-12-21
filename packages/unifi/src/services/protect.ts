@@ -45,7 +45,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: IdRequiredError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -57,7 +60,13 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Desired output state. If omitted, toggles the current state. */
 export type ActivateRelayOutputRequestState = "on" | "off";
@@ -280,10 +289,10 @@ export interface CreateCameraRtspsStreamRequest {
 }
 /** The RTSPS stream URLs for the camera */
 export interface CreatedRtspsStreams {
-  high?: string | Redacted.Redacted<string> | undefined;
-  medium?: string | Redacted.Redacted<string> | undefined;
-  low?: string | Redacted.Redacted<string> | undefined;
-  package?: string | Redacted.Redacted<string> | undefined;
+  high?: Redacted.Redacted<string> | undefined;
+  medium?: Redacted.Redacted<string> | undefined;
+  low?: Redacted.Redacted<string> | undefined;
+  package?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateCameraTalkbackSessionRequest {
   /** The primary key of camera */
@@ -293,7 +302,7 @@ export interface CreateCameraTalkbackSessionRequest {
 }
 /** Talkback session information */
 export interface TalkbackSession {
-  url: string | Redacted.Redacted<string>;
+  url: Redacted.Redacted<string>;
   codec: string;
   samplingRate: number;
   bitsPerSample: number;
@@ -1190,10 +1199,10 @@ export interface GetCameraRtspsStreamRequest {
 }
 /** The RTSPS stream URLs for the camera. All qualities (high, medium, low) are available for all cameras. The package quality is only available for cameras with hasPackageCamera: true. */
 export interface ExistingRtspsStreams {
-  high?: string | Redacted.Redacted<string> | null | undefined;
-  medium?: string | Redacted.Redacted<string> | null | undefined;
-  low?: string | Redacted.Redacted<string> | null | undefined;
-  package?: string | Redacted.Redacted<string> | null | undefined;
+  high?: Redacted.Redacted<string> | null | undefined;
+  medium?: Redacted.Redacted<string> | null | undefined;
+  low?: Redacted.Redacted<string> | null | undefined;
+  package?: Redacted.Redacted<string> | null | undefined;
 }
 /** Camera channel to capture snapshot from. Use "package" for cameras with a package camera (hasPackageCamera: true). */
 export type SnapshotChannel = "main" | "package";

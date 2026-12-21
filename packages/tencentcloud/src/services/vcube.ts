@@ -42,7 +42,7 @@ export interface CreateActivityLicenseResponse {
   Duration?: number | undefined;
   StartTime?: string | undefined;
   EndTime?: string | undefined;
-  LicenseKey?: string | Redacted.Redacted<string> | undefined;
+  LicenseKey?: Redacted.Redacted<string> | undefined;
   LicenseUrl?: string | undefined;
   ResidueDay?: number | undefined;
   Residue?: number | undefined;
@@ -272,9 +272,9 @@ export interface DescribeSTSResponse {
   Region?: string | undefined;
   StartTime?: number | undefined;
   ExpiredTime?: number | undefined;
-  SessionToken?: string | Redacted.Redacted<string> | undefined;
+  SessionToken?: Redacted.Redacted<string> | undefined;
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
   Path?: string | undefined;
   RequestId?: string | undefined;
 }
@@ -386,7 +386,7 @@ export interface ApplicationInfo {
   BundleId?: string | null | undefined;
   AppType?: string | undefined;
   Licenses?: LicenseList | null | undefined;
-  LicenseKey?: string | Redacted.Redacted<string> | undefined;
+  LicenseKey?: Redacted.Redacted<string> | undefined;
   PackageName?: string | null | undefined;
   CreatedAt?: string | undefined;
   UpdatedAt?: string | undefined;

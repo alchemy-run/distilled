@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into the Doppler
  * Effect SDK.
@@ -12,15 +11,14 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * Doppler keeps the wire's snake_case member names on the TS surface, so no
  * member renaming or wire dictionaries appear here.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
-
-/** Explicitly anonymous operations, recorded by the model's auth trait. */
-const AUTH_TRAIT = "smithy.api#auth";
 
 /** Doppler's provider spec for the shared smithy→SDK compiler. */
 const dopplerSpec: SdkSpec = {
@@ -38,18 +36,12 @@ const dopplerSpec: SdkSpec = {
     },
   ],
 
-  // The core REST protocol unwraps redacted inputs and wraps sensitive
-  // outputs. Preserve a sensitive member's actual wire type, including
-  // structured integration configuration and credential lists.
+  // Sensitive strings (tokens, secrets, API keys): the schema member carries
+  // T.SensitiveValue; the protocol wraps decoded values in Redacted and unwraps
+  // the Redacted values a caller sends.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m, tsRef) =>
-    SENSITIVE_TRAIT in m.traits
-      ? m.target === "smithy.api#Document"
-        ? "unknown"
-        : `${tsRef(m.target)} | Redacted.Redacted<${tsRef(m.target)}>${m.nullable ? " | null" : ""}`
-      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -59,8 +51,9 @@ const dopplerSpec: SdkSpec = {
     `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
   ],
 
-  // Doppler's numbered lists can omit continuation metadata. The shared
-  // page-number strategy supports an explicit items-only termination rule.
+  // One pagination profile: Doppler's page/per_page lists are not auto-
+  // detected by the converter; cursor-mode ops (if stamped) use core's
+  // paginateCursor.
   paginationProfiles: {
     cursor: {
       strategy: "paginateCursor",
@@ -68,7 +61,6 @@ const dopplerSpec: SdkSpec = {
     },
     page: {
       strategy: "paginatePageNumber",
-      itemsFallback: "items",
     },
   },
   paginationProfileFor: (trait) => (trait.mode === "page" ? "page" : "cursor"),
@@ -79,25 +71,13 @@ const dopplerSpec: SdkSpec = {
     serviceErrors: "DopplerServiceErrors",
     protocol: "DopplerProtocol",
     retry: "Retry.Retry",
-    // An empty auth trait is explicit anonymous authentication. Public
-    // operations never resolve or send an additional bearer token.
-    overrides: (ctx) =>
-      Array.isArray(ctx.op.def.traits?.[AUTH_TRAIT]) && ctx.op.def.traits[AUTH_TRAIT].length === 0
-        ? {
-            protocol: "DopplerPublicProtocol",
-            contextType: "DopplerPublicOpContext",
-          }
-        : undefined,
+    noAuth: { protocol: "DopplerPublicProtocol", contextType: "DopplerPublicOpContext" },
   },
 
   sourceNote: ".generated-specs (specs/distilled-spec-doppler)",
 
   // Sensitive member types reference Redacted; pull the import in when used.
-  postProcess: (source) => {
-    const code = source.replace(
-      `  DopplerProtocol,`,
-      `  DopplerProtocol,\n  DopplerPublicProtocol,\n  type DopplerPublicOpContext,`,
-    );
+  postProcess: (code) => {
     return code.includes("Redacted.Redacted<")
       ? code.replace(
           `import * as S from "@distilled.cloud/core/schema-lite";\n`,
@@ -111,8 +91,8 @@ runGeneratorCli({
   description: "Generate the Doppler Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  // scripts/convert.ts applies the Smithy patches before operation renaming.
-  // Do not apply the same patch chain again here.
+  // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
+  // there is no smithy-model patch chain.
   patchesDir: false,
   spec: () => dopplerSpec,
 });

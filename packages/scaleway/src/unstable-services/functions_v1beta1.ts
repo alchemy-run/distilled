@@ -146,7 +146,7 @@ export type FunctionRuntime =
 export type FunctionPrivacy = "unknown_privacy" | "public" | "private";
 export interface Secret {
   key?: string | undefined;
-  value?: string | Redacted.Redacted<string> | null | undefined;
+  value?: Redacted.Redacted<string> | null | undefined;
 }
 export type CreateFunctionRequestSecretEnvironmentVariablesList = Array<Secret>;
 export type FunctionHttpOption = "unknown_http_option" | "enabled" | "redirected";
@@ -465,7 +465,7 @@ export interface Token {
   /** UUID of the token. */
   id?: string | undefined;
   /** String of the token. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** UUID of the function the token is associated with. Precisely one of function_id, namespace_id can be set. */
   function_id?: string | null | undefined;
   /** UUID of the namespace the token is associated with. Precisely one of function_id, namespace_id can be set. */

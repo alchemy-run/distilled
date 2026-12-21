@@ -38,7 +38,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorBADREQUEST | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -54,7 +57,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorFORBIDDEN | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -70,7 +76,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorNOTFOUND | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AddSsoTrustedOriginRequest {
@@ -109,7 +118,7 @@ export interface RegisterSsoRequestOidcConfigMapping {
 }
 export interface RegisterSsoRequestOidcConfig {
   clientId: string;
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   authorizationEndpoint?: string | undefined;
   tokenEndpoint?: string | undefined;
   userInfoEndpoint?: string | undefined;
@@ -134,10 +143,10 @@ export interface RegisterSsoRequestSamlConfigIdpMetadata {
   metadata?: string | undefined;
   entityID?: string | undefined;
   cert?: string | undefined;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   privateKeyPass?: string | undefined;
   isAssertionEncrypted?: boolean | undefined;
-  encPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  encPrivateKey?: Redacted.Redacted<string> | undefined;
   encPrivateKeyPass?: string | undefined;
   singleSignOnService?: RegisterSsoRequestSamlConfigIdpMetadataSingleSignOnServiceList | undefined;
 }
@@ -145,10 +154,10 @@ export interface RegisterSsoRequestSamlConfigSpMetadata {
   metadata?: string | undefined;
   entityID?: string | undefined;
   binding?: string | undefined;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   privateKeyPass?: string | undefined;
   isAssertionEncrypted?: boolean | undefined;
-  encPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  encPrivateKey?: Redacted.Redacted<string> | undefined;
   encPrivateKeyPass?: string | undefined;
 }
 export type RegisterSsoRequestSamlConfigAdditionalParamsMap = {
@@ -178,7 +187,7 @@ export interface RegisterSsoRequestSamlConfig {
   signatureAlgorithm?: string | undefined;
   digestAlgorithm?: string | undefined;
   identifierFormat?: string | undefined;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   decryptionPvk?: string | undefined;
   additionalParams?: RegisterSsoRequestSamlConfigAdditionalParamsMap | undefined;
   mapping?: RegisterSsoRequestSamlConfigMapping | undefined;
@@ -217,7 +226,7 @@ export interface UpdateSsoRequestOidcConfigMapping {
 }
 export interface UpdateSsoRequestOidcConfig {
   clientId: string;
-  clientSecret: string | Redacted.Redacted<string>;
+  clientSecret: Redacted.Redacted<string>;
   authorizationEndpoint?: string | undefined;
   tokenEndpoint?: string | undefined;
   userInfoEndpoint?: string | undefined;
@@ -240,10 +249,10 @@ export interface UpdateSsoRequestSamlConfigIdpMetadata {
   metadata?: string | undefined;
   entityID?: string | undefined;
   cert?: string | undefined;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   privateKeyPass?: string | undefined;
   isAssertionEncrypted?: boolean | undefined;
-  encPrivateKey?: string | Redacted.Redacted<string> | undefined;
+  encPrivateKey?: Redacted.Redacted<string> | undefined;
   encPrivateKeyPass?: string | undefined;
   singleSignOnService?: UpdateSsoRequestSamlConfigIdpMetadataSingleSignOnServiceList | undefined;
 }
@@ -273,7 +282,7 @@ export interface UpdateSsoRequestSamlConfig {
   signatureAlgorithm?: string | undefined;
   digestAlgorithm?: string | undefined;
   identifierFormat?: string | undefined;
-  privateKey?: string | Redacted.Redacted<string> | undefined;
+  privateKey?: Redacted.Redacted<string> | undefined;
   decryptionPvk?: string | undefined;
   additionalParams?: UpdateSsoRequestSamlConfigAdditionalParamsMap | undefined;
   mapping?: UpdateSsoRequestSamlConfigMapping | undefined;

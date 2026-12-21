@@ -1,0 +1,14 @@
+{
+  "description": "Align origin_tls_client_auth#SettingsGet with distilled cloudflare/origin-tls-client-auth getSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.ssl#GetOriginTlsClientAuthSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.ssl#Forbidden"
+        }
+      ]
+    }
+  ]
+}

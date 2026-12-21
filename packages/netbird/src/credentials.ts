@@ -1,5 +1,3 @@
-import * as EffectConfig from "@distilled.cloud/core/config";
-import { ConfigError } from "@distilled.cloud/core/errors";
 /**
  * NetBird credentials -- hand-written.
  *
@@ -16,6 +14,9 @@ import { ConfigError } from "@distilled.cloud/core/errors";
  * its own origin. Operation paths in the spec already start with `/api`, so
  * the base URL is an origin without a path.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -61,11 +62,21 @@ export const normalizeApiBaseUrl = (value: string): Effect.Effect<string, Config
   return Effect.succeed(url.origin);
 };
 
+/** Origin of the operations that send no credentials; every credentials layer sets it. */
+export const ApiBaseUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>(
+  "NetBirdApiBaseUrl",
+  { defaultValue: () => Effect.succeed(DEFAULT_API_BASE_URL) },
+);
+
 /** A layer that resolves and checks `config` once, when it is built. */
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(config, (resolved) => Effect.succeed(resolved)),
+  Layer.unwrap(
+    Effect.map(config, (resolved) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(resolved)),
+        Layer.succeed(ApiBaseUrl, Effect.succeed(resolved.apiBaseUrl)),
+      ),
+    ),
   );
 
 /**

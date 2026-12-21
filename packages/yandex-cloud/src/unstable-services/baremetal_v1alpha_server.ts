@@ -66,11 +66,12 @@ export interface PublicNetworkInterfaceNativeSubnet {
 export type PublicNetworkInterfaceNewNativeSubnetAddressingType =
   | "ADDRESSING_TYPE_UNSPECIFIED"
   | "DHCP"
-  | "STATIC";
+  | "STATIC"
+  | (string & {});
 /** Configuration for creating new native subnet. */
 export interface PublicNetworkInterfaceNewNativeSubnet {
   /** Addressing type (DHCP | Static). */
-  addressingType?: PublicNetworkInterfaceNewNativeSubnetAddressingType | (string & {}) | undefined;
+  addressingType?: PublicNetworkInterfaceNewNativeSubnetAddressingType | undefined;
 }
 export interface PublicNetworkInterface {
   /** Use existing native subnet. Input only field. */
@@ -109,25 +110,25 @@ export interface LockboxSecret {
   key?: string | undefined;
 }
 /** Disk drive type. */
-export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME";
+export type DiskDriveType = "DISK_DRIVE_TYPE_UNSPECIFIED" | "HDD" | "SSD" | "NVME" | (string & {});
 /** Disk. */
 export interface Disk {
   /** ID of the disk. */
   id?: string | undefined;
   /** Type of the disk drive. */
-  type?: DiskDriveType | (string & {}) | undefined;
+  type?: DiskDriveType | undefined;
   /** Deprecated. Size of the disk in gibibytes (2^30 bytes). Use size_bytes instead. */
   sizeGib?: string | undefined;
   /** Size in bytes. */
   sizeBytes?: string | undefined;
 }
 /** RaidType represents different RAID configurations. */
-export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10";
+export type RaidType = "RAID_TYPE_UNSPECIFIED" | "RAID0" | "RAID1" | "RAID10" | (string & {});
 export type DiskList = Array<Disk>;
 /** RAID storage. */
 export interface Raid {
   /** RAID type. */
-  type?: RaidType | (string & {}) | undefined;
+  type?: RaidType | undefined;
   /** Array of disks in the RAID configuration. */
   disks?: DiskList | undefined;
 }
@@ -137,10 +138,11 @@ export type StoragePartitionType =
   | "EXT4"
   | "SWAP"
   | "EXT3"
-  | "XFS";
+  | "XFS"
+  | (string & {});
 export interface StoragePartition {
   /** Partition type. */
-  type?: StoragePartitionType | (string & {}) | undefined;
+  type?: StoragePartitionType | undefined;
   /** Deprecated. Size of the storage partition in gibibytes (2^30 bytes). Use size_bytes instead. */
   sizeGib?: string | undefined;
   /** Storage mount point. */
@@ -165,9 +167,9 @@ export interface OsSettingsSpec {
   /** ID of the user SSH key to use for the server. To get the user SSH key ID, use a [yandex.cloud.organizationmanager.v1.UserSshKeyService.List] request. */
   userSshId?: string | undefined;
   /** Raw password. */
-  passwordPlainText?: string | Redacted.Redacted<string> | undefined;
+  passwordPlainText?: Redacted.Redacted<string> | undefined;
   /** Reference to the Lockbox secret used to obtain the password. */
-  passwordLockboxSecret?: string | Redacted.Redacted<string> | undefined;
+  passwordLockboxSecret?: LockboxSecret | undefined;
   /** ID of the image that the server was created from. */
   imageId?: string | undefined;
   /** List of storages to be created on the server. If not specified, the default value based on the selected configuration will be used as the field value. */
@@ -300,7 +302,8 @@ export type DiskDriveConfigurationList = Array<DiskDriveConfiguration>;
 export type ConfigurationNetworkInterfaceInterfaceMode =
   | "INTERFACE_MODE_UNSPECIFIED"
   | "PRIVATE"
-  | "PUBLIC";
+  | "PUBLIC"
+  | (string & {});
 export type ConfigurationNetworkInterfaceInterfaceModeList =
   Array<ConfigurationNetworkInterfaceInterfaceMode>;
 /** MC-LAG aggregation options for the network interface. */
@@ -326,12 +329,14 @@ export type ConfigurationNetworkInterfaceList = Array<ConfigurationNetworkInterf
 export type MountingAvailability =
   | "MOUNTING_AVAILABILITY_UNSPECIFIED"
   | "AVAILABLE"
-  | "UNAVAILABLE";
+  | "UNAVAILABLE"
+  | (string & {});
 /** Type of servers represented by a configuration. */
 export type ServerType =
   | "SERVER_TYPE_UNSPECIFIED"
   | "SERVER_TYPE_BAREMETAL"
-  | "SERVER_TYPE_MAC_MINI";
+  | "SERVER_TYPE_MAC_MINI"
+  | (string & {});
 export interface Configuration {
   /** ID of the configuration. */
   id: string;
@@ -369,7 +374,8 @@ export type ServerStatus =
   | "QUARANTINED"
   | "RUNNING"
   | "ASSEMBLING"
-  | "MAINTENANCE";
+  | "MAINTENANCE"
+  | (string & {});
 export interface OsSettings {
   /** ID of the image that the server was created from. */
   imageId: string;
@@ -595,12 +601,12 @@ export interface ProlongateEndedRentResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type RebootMode = "REBOOT_MODE_UNSPECIFIED" | "NETWORK" | "CDROM" | "BIOS";
+export type RebootMode = "REBOOT_MODE_UNSPECIFIED" | "NETWORK" | "CDROM" | "BIOS" | (string & {});
 export interface RebootServerRequest {
   /** ID of the server to reboot. To get the server ID, use a [ServerService.List] request. */
   serverId: string;
   /** Optional parameter to specify in what mode to boot after successfull reboot. */
-  rebootMode?: RebootMode | (string & {}) | undefined;
+  rebootMode?: RebootMode | undefined;
 }
 export interface RebootServerResponse {
   /** ID of the operation. */

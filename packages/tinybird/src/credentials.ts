@@ -13,6 +13,7 @@
  * and the rest are set through `TINYBIRD_API_BASE_URL` or `apiBaseUrl`. A
  * token sent to another region's host answers `404`.
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";

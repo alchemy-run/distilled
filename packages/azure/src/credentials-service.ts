@@ -5,10 +5,11 @@
  * Kept apart from the providers in `credentials.ts` so that both the
  * providers and the protocol can import it without an import cycle.
  */
+
 import * as Category from "@distilled.cloud/core/category";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
-import { invalidLabel } from "@distilled.cloud/core/protocol-http";
+import { checkLabel } from "@distilled.cloud/core/protocol-http";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -131,12 +132,14 @@ export class Credentials
  * a `Credentials` layer of your own.
  */
 export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigError> =>
-  config.subscriptionId === "" ||
-  invalidLabel("subscriptionId", config.subscriptionId) === undefined
-    ? // The one place that says a Config is checked.
-      Effect.succeed(config as Checked<Config>)
-    : Effect.fail(
+  // An empty subscription ID may be "" (an optional label).
+  checkLabel("subscriptionId", config.subscriptionId, false, true).pipe(
+    // The one place that says a Config is checked.
+    Effect.as(config as Checked<Config>),
+    Effect.mapError(
+      () =>
         new ConfigError({
           message: `The configured subscriptionId ${JSON.stringify(String(config.subscriptionId))} cannot be a URL path segment`,
         }),
-      );
+    ),
+  );

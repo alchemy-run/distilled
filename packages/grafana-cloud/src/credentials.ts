@@ -18,6 +18,7 @@
  * origin, is a `ConfigError` at setup, and no call fails for it
  * (`AGENTS.md` rule 18).
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
@@ -58,11 +59,24 @@ export const check = (config: Config): Effect.Effect<Checked<Config>, ConfigErro
   return Effect.succeed({ token: config.token, apiUrl } as Checked<Config>);
 };
 
+/**
+ * The grafana.com origin of the operations that send no credentials. Default
+ * {@link DEFAULT_API_URL}; `credentials` and `CredentialsFromEnv` set it to
+ * their checked `apiUrl`.
+ */
+export const ApiUrl = /*@__PURE__*/ Context.Reference<Effect.Effect<string>>("GrafanaCloudApiUrl", {
+  defaultValue: () => Effect.succeed(DEFAULT_API_URL),
+});
+
 /** A layer that resolves and checks `config` once, when it is built. */
 const layer = (config: Effect.Effect<Config, ConfigError>): Layer.Layer<Credentials, ConfigError> =>
-  Layer.effect(
-    Credentials,
-    Effect.map(Effect.flatMap(config, check), (checked) => Effect.succeed(checked)),
+  Layer.unwrap(
+    Effect.map(Effect.flatMap(config, check), (checked) =>
+      Layer.mergeAll(
+        Layer.succeed(Credentials, Effect.succeed(checked)),
+        Layer.succeed(ApiUrl, Effect.succeed(checked.apiUrl)),
+      ),
+    ),
   );
 
 /** Layer from a redacted access policy token, with an optional API URL. */

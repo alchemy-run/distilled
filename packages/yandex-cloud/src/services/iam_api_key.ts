@@ -62,13 +62,13 @@ export interface ApiKey {
   /** API key expiration timestamp. */
   expiresAt?: string | undefined;
   /** Masked value of the API key's secret part: `\*{4}[a-zA-Z0-9_]{6}` */
-  maskedSecret: string | Redacted.Redacted<string>;
+  maskedSecret: Redacted.Redacted<string>;
 }
 export interface CreateApiKeyResponse {
   /** ApiKey resource. */
-  apiKey?: string | Redacted.Redacted<string> | undefined;
+  apiKey?: ApiKey | undefined;
   /** Secret part of the API key. This secret key you may use in the requests for authentication. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 export interface DeleteApiKeyRequest {
   /** ID of the API key to delete. To get the API key ID, use a [ApiKeyService.List] request. */
@@ -126,7 +126,7 @@ export interface GetApiKeyResponse {
   /** API key expiration timestamp. */
   expiresAt?: string | undefined;
   /** Masked value of the API key's secret part: `\*{4}[a-zA-Z0-9_]{6}` */
-  maskedSecret: string | Redacted.Redacted<string>;
+  maskedSecret: Redacted.Redacted<string>;
 }
 export interface ListApiKeysRequest {
   /** ID of the service account to list API keys for. To get the service account ID, use a [yandex.cloud.iam.v1.ServiceAccountService.List] request. If not specified, it defaults to the subject that made the request. */

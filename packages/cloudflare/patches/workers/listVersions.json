@@ -1,0 +1,14 @@
+{
+  "description": "Align workers#BetaWorkersVersionsList with distilled cloudflare/workers listBetaWorkerVersions",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers#ListVersions/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.workers#WorkerNotFound"
+        }
+      ]
+    }
+  ]
+}

@@ -52,13 +52,14 @@ export type TitleWidgetTitleSize =
   | "TITLE_SIZE_XS"
   | "TITLE_SIZE_S"
   | "TITLE_SIZE_M"
-  | "TITLE_SIZE_L";
+  | "TITLE_SIZE_L"
+  | (string & {});
 /** Title widget. */
 export interface TitleWidget {
   /** Title text. */
   text?: string | undefined;
   /** Title size. */
-  size?: TitleWidgetTitleSize | (string & {}) | undefined;
+  size?: TitleWidgetTitleSize | undefined;
 }
 /** Query target. */
 export interface ChartWidgetQueriesTarget {
@@ -80,13 +81,15 @@ export type DownsamplingGridAggregation =
   | "GRID_AGGREGATION_SUM"
   | "GRID_AGGREGATION_AVG"
   | "GRID_AGGREGATION_LAST"
-  | "GRID_AGGREGATION_COUNT";
+  | "GRID_AGGREGATION_COUNT"
+  | (string & {});
 /** List of available gap filling policy for downsampling. */
 export type DownsamplingGapFilling =
   | "GAP_FILLING_UNSPECIFIED"
   | "GAP_FILLING_NULL"
   | "GAP_FILLING_NONE"
-  | "GAP_FILLING_PREVIOUS";
+  | "GAP_FILLING_PREVIOUS"
+  | (string & {});
 /** List of available aggregate functions for downsampling. */
 export interface Downsampling {
   /** Maximum number of points to be returned. */
@@ -96,9 +99,9 @@ export interface Downsampling {
   /** Disable downsampling. */
   disabled?: boolean | undefined;
   /** Function that is used for downsampling. */
-  gridAggregation?: DownsamplingGridAggregation | (string & {}) | undefined;
+  gridAggregation?: DownsamplingGridAggregation | undefined;
   /** Parameters for filling gaps in data. */
-  gapFilling?: DownsamplingGapFilling | (string & {}) | undefined;
+  gapFilling?: DownsamplingGapFilling | undefined;
 }
 /** Query settings. */
 export interface ChartWidgetQueries {
@@ -118,19 +121,22 @@ export type ChartWidgetVisualizationSettingsVisualizationType =
   | "VISUALIZATION_TYPE_BARS"
   | "VISUALIZATION_TYPE_DISTRIBUTION"
   | "VISUALIZATION_TYPE_HEATMAP"
-  | "VISUALIZATION_TYPE_TABLE";
+  | "VISUALIZATION_TYPE_TABLE"
+  | (string & {});
 export type ChartWidgetVisualizationSettingsInterpolate =
   | "INTERPOLATE_UNSPECIFIED"
   | "INTERPOLATE_LINEAR"
   | "INTERPOLATE_LEFT"
-  | "INTERPOLATE_RIGHT";
+  | "INTERPOLATE_RIGHT"
+  | (string & {});
 export type ChartWidgetVisualizationSettingsSeriesAggregation =
   | "SERIES_AGGREGATION_UNSPECIFIED"
   | "SERIES_AGGREGATION_AVG"
   | "SERIES_AGGREGATION_MIN"
   | "SERIES_AGGREGATION_MAX"
   | "SERIES_AGGREGATION_LAST"
-  | "SERIES_AGGREGATION_SUM";
+  | "SERIES_AGGREGATION_SUM"
+  | (string & {});
 export interface ChartWidgetVisualizationSettingsColorSchemeSettingsAutomaticColorScheme {}
 export type ChartWidgetVisualizationSettingsColorSchemeSettingsStandardColorScheme =
   ChartWidgetVisualizationSettingsColorSchemeSettingsAutomaticColorScheme;
@@ -152,12 +158,12 @@ export type ChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorSc
   | "AGGREGATION_MIN"
   | "AGGREGATION_MAX"
   | "AGGREGATION_AVG"
-  | "AGGREGATION_SUM";
+  | "AGGREGATION_SUM"
+  | (string & {});
 export interface ChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorScheme {
   /** Aggregation */
   aggregation?:
     | ChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorSchemeAggregation
-    | (string & {})
     | undefined;
 }
 export interface ChartWidgetVisualizationSettingsColorSchemeSettingsConstantColorScheme {
@@ -192,7 +198,8 @@ export interface ChartWidgetVisualizationSettingsHeatmapSettings {
 export type ChartWidgetVisualizationSettingsYaxisType =
   | "YAXIS_TYPE_UNSPECIFIED"
   | "YAXIS_TYPE_LINEAR"
-  | "YAXIS_TYPE_LOGARITHMIC";
+  | "YAXIS_TYPE_LOGARITHMIC"
+  | (string & {});
 export type UnitFormat =
   | "UNIT_FORMAT_UNSPECIFIED"
   | "UNIT_NONE"
@@ -304,11 +311,12 @@ export type UnitFormat =
   | "UNIT_OHM"
   | "UNIT_KILOOHM"
   | "UNIT_MEGAOHM"
-  | "UNIT_GIGAOHM";
+  | "UNIT_GIGAOHM"
+  | (string & {});
 /** Y axis settings. */
 export interface ChartWidgetVisualizationSettingsYaxis {
   /** Type. */
-  type?: ChartWidgetVisualizationSettingsYaxisType | (string & {}) | undefined;
+  type?: ChartWidgetVisualizationSettingsYaxisType | undefined;
   /** Title or empty. */
   title?: string | undefined;
   /** Min value in extended number format or empty. */
@@ -316,7 +324,7 @@ export interface ChartWidgetVisualizationSettingsYaxis {
   /** Max value in extended number format or empty. */
   max?: string | undefined;
   /** Unit format. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
   /** Tick value precision (null as default, 0-7 in other cases). */
   precision?: string | undefined;
 }
@@ -326,16 +334,17 @@ export interface ChartWidgetVisualizationSettingsYaxisSettings {
   /** Right Y axis settings. */
   right?: ChartWidgetVisualizationSettingsYaxis | undefined;
 }
-export type SortOrder = "SORT_ORDER_UNSPECIFIED" | "ASC" | "DESC";
+export type SortOrder = "SORT_ORDER_UNSPECIFIED" | "ASC" | "DESC" | (string & {});
 export type ChartWidgetVisualizationSettingsTilesSettingsSortField =
   | "SORT_FIELD_UNSPECIFIED"
   | "VALUE"
-  | "TITLE";
+  | "TITLE"
+  | (string & {});
 export interface ChartWidgetVisualizationSettingsTilesSettings {
   /** Sorting order. */
-  sortOrder?: SortOrder | (string & {}) | undefined;
+  sortOrder?: SortOrder | undefined;
   /** Field to sort by. */
-  sortField?: ChartWidgetVisualizationSettingsTilesSettingsSortField | (string & {}) | undefined;
+  sortField?: ChartWidgetVisualizationSettingsTilesSettingsSortField | undefined;
   /** Show stat title. */
   showTitle?: boolean | undefined;
   /** Show stat value. */
@@ -346,25 +355,33 @@ export interface ChartWidgetVisualizationSettingsTilesSettings {
 export type BarChartSettingsOrientation =
   | "ORIENTATION_UNSPECIFIED"
   | "ORIENTATION_VERTICAL"
-  | "ORIENTATION_HORIZONTAL";
-export type BarChartSettingsStacking = "STACKING_UNSPECIFIED" | "STACKING_OFF" | "STACKING_NORMAL";
+  | "ORIENTATION_HORIZONTAL"
+  | (string & {});
+export type BarChartSettingsStacking =
+  | "STACKING_UNSPECIFIED"
+  | "STACKING_OFF"
+  | "STACKING_NORMAL"
+  | (string & {});
 export type BarChartSettingsShowValues =
   | "SHOW_VALUES_UNSPECIFIED"
   | "SHOW_VALUES_AUTO"
   | "SHOW_VALUES_ALWAYS"
-  | "SHOW_VALUES_NEVER";
+  | "SHOW_VALUES_NEVER"
+  | (string & {});
 export type BarChartSettingsLabelSpacing =
   | "LABEL_SPACING_UNSPECIFIED"
   | "LABEL_SPACING_NONE"
   | "LABEL_SPACING_SMALL"
   | "LABEL_SPACING_MEDIUM"
-  | "LABEL_SPACING_LARGE";
+  | "LABEL_SPACING_LARGE"
+  | (string & {});
 export type BarChartSettingsSort =
   | "SORT_UNSPECIFIED"
   | "SORT_VALUE_ASC"
   | "SORT_VALUE_DESC"
   | "SORT_CATEGORY_ASC"
-  | "SORT_CATEGORY_DESC";
+  | "SORT_CATEGORY_DESC"
+  | (string & {});
 export type BarChartSettingsAggregation =
   | "AGGREGATION_UNSPECIFIED"
   | "AGGREGATION_AVG"
@@ -372,7 +389,8 @@ export type BarChartSettingsAggregation =
   | "AGGREGATION_MAX"
   | "AGGREGATION_LAST"
   | "AGGREGATION_SUM"
-  | "AGGREGATION_COUNT";
+  | "AGGREGATION_COUNT"
+  | (string & {});
 /** Settings shared by the categorical bar chart (VISUALIZATION_TYPE_BARS) and the distribution chart (VISUALIZATION_TYPE_DISTRIBUTION). A bar value is the aggregation below applied to every series over the window; the widget-level VisualizationSettings.aggregation is not used by these two visualization types. */
 export interface BarChartSettings {
   /** The category (bar group): either a label name, e.g. "code", or a template over several labels, e.g. "{{method}} {{code}}". Series rendering the same value share a category. Empty for BARS: every series is its own category. Empty for DISTRIBUTION: the bin label is auto-detected - "bin" when present, otherwise the single varying label. */
@@ -380,24 +398,30 @@ export interface BarChartSettings {
   /** A bar inside the category group, in the same two forms as category: a label name, e.g. "method", or a template, e.g. "{{method}}". Empty: one bar per query. When several series fall into the same bar, the aggregation applies per series and the results are summed. */
   bar?: string | undefined;
   /** Bars orientation. */
-  orientation?: BarChartSettingsOrientation | (string & {}) | undefined;
+  orientation?: BarChartSettingsOrientation | undefined;
   /** Stacking mode of bars inside a group. */
-  stacking?: BarChartSettingsStacking | (string & {}) | undefined;
+  stacking?: BarChartSettingsStacking | undefined;
   /** Show bar values on the chart. */
-  showValues?: BarChartSettingsShowValues | (string & {}) | undefined;
+  showValues?: BarChartSettingsShowValues | undefined;
   /** Relative bar width, [0..1]; 0 - minimal width; unset - renderer default (0.97). */
   barWidth?: number | undefined;
   /** Category tick label rotation in degrees, [-90..90]; unset - automatic label handling (fit, rotate, hide). */
   labelRotation?: string | undefined;
   /** Minimum spacing between category labels. */
-  labelSpacing?: BarChartSettingsLabelSpacing | (string & {}) | undefined;
+  labelSpacing?: BarChartSettingsLabelSpacing | undefined;
   /** Display order of categories. */
-  sort?: BarChartSettingsSort | (string & {}) | undefined;
+  sort?: BarChartSettingsSort | undefined;
   /** How every series collapses to its bar value over the window. */
-  aggregation?: BarChartSettingsAggregation | (string & {}) | undefined;
+  aggregation?: BarChartSettingsAggregation | undefined;
 }
 /** Fill of the area under a series. Shared by the widget-level setting and by the per-series override, so a single series can carry a fill different from the widget's one. Defined for line series; for other visualization types the behaviour is not defined yet. */
-export type Fill = "FILL_UNSPECIFIED" | "FILL_OFF" | "FILL_SOLID" | "FILL_GRADIENT" | "FILL_HATCH";
+export type Fill =
+  | "FILL_UNSPECIFIED"
+  | "FILL_OFF"
+  | "FILL_SOLID"
+  | "FILL_GRADIENT"
+  | "FILL_HATCH"
+  | (string & {});
 export type TableSettingsAggregation =
   | "AGGREGATION_UNSPECIFIED"
   | "AGGREGATION_AVG"
@@ -405,13 +429,14 @@ export type TableSettingsAggregation =
   | "AGGREGATION_MAX"
   | "AGGREGATION_LAST"
   | "AGGREGATION_SUM"
-  | "AGGREGATION_COUNT";
-export type TableSettingsAggregationList = Array<TableSettingsAggregation | (string & {})>;
+  | "AGGREGATION_COUNT"
+  | (string & {});
+export type TableSettingsAggregationList = Array<TableSettingsAggregation>;
 export interface TableSettingsValueColumn {
   /** Query name, as in QueryMatcher.names. Empty when the column does not belong to one query: a single-query table or an empty group_by. */
   query?: string | undefined;
   /** The aggregation that produced the column; AGGREGATION_UNSPECIFIED reads as AGGREGATION_LAST, as in value_columns. */
-  aggregation?: TableSettingsAggregation | (string & {}) | undefined;
+  aggregation?: TableSettingsAggregation | undefined;
 }
 /** A table column: a label column by label name, or a value column by the query it comes from and the aggregation that produced it. */
 export interface TableSettingsColumnRef {
@@ -425,14 +450,15 @@ export interface TableSettingsSort {
   /** Column. */
   column?: TableSettingsColumnRef | undefined;
   /** Sort direction. */
-  direction?: SortOrder | (string & {}) | undefined;
+  direction?: SortOrder | undefined;
 }
 export type TableSettingsSortList = Array<TableSettingsSort>;
 export type TableSettingsCellDisplayMode =
   | "CELL_DISPLAY_MODE_UNSPECIFIED"
   | "CELL_DISPLAY_MODE_VALUE"
   | "CELL_DISPLAY_MODE_COLORED_BACKGROUND"
-  | "CELL_DISPLAY_MODE_COLORED_TEXT";
+  | "CELL_DISPLAY_MODE_COLORED_TEXT"
+  | (string & {});
 export type StringList = Array<string>;
 /** Settings of the table visualization (VISUALIZATION_TYPE_TABLE). A row is a series; a value column is the aggregation below applied to the series over the window. Every setting here applies to the whole table; the per-column title is an override matched by ColumnMatcher. */
 export interface TableSettings {
@@ -453,22 +479,22 @@ export interface TableSettings {
   /** Keep the footer visible when the table scrolls. */
   freezeFooter?: boolean | undefined;
   /** How value cells are rendered. */
-  cellDisplayMode?: TableSettingsCellDisplayMode | (string & {}) | undefined;
+  cellDisplayMode?: TableSettingsCellDisplayMode | undefined;
   /** Labels that group series into rows, e.g. ["namespace", "pod"]. Series with the same values of every listed label form one row, and every listed label is a label column of the row. Rows of several queries are matched by the label values, and every query contributes its value columns. A value column first collapses every member series over the window with its aggregation, then combines the members with cross_series_aggregation. Empty: no grouping, a row per series of every query, and the queries share the value columns. */
   groupBy?: StringList | undefined;
   /** How member series of a group combine into the cell value. Unspecified: sum, matching BarChartSettings. */
-  crossSeriesAggregation?: TableSettingsAggregation | (string & {}) | undefined;
+  crossSeriesAggregation?: TableSettingsAggregation | undefined;
 }
 /** Visualization settings. */
 export interface ChartWidgetVisualizationSettings {
   /** Visualization type. */
-  type?: ChartWidgetVisualizationSettingsVisualizationType | (string & {}) | undefined;
+  type?: ChartWidgetVisualizationSettingsVisualizationType | undefined;
   /** Normalize. */
   normalize?: boolean | undefined;
   /** Interpolate. */
-  interpolate?: ChartWidgetVisualizationSettingsInterpolate | (string & {}) | undefined;
+  interpolate?: ChartWidgetVisualizationSettingsInterpolate | undefined;
   /** Aggregation. */
-  aggregation?: ChartWidgetVisualizationSettingsSeriesAggregation | (string & {}) | undefined;
+  aggregation?: ChartWidgetVisualizationSettingsSeriesAggregation | undefined;
   /** Color scheme settings. */
   colorSchemeSettings?: ChartWidgetVisualizationSettingsColorSchemeSettings | undefined;
   /** Heatmap settings. */
@@ -486,7 +512,7 @@ export interface ChartWidgetVisualizationSettings {
   /** Settings for the categorical bar chart. */
   barChartSettings?: BarChartSettings | undefined;
   /** Fill of the area under a series. Defined for line series; for other visualization types the behaviour is not defined yet. */
-  fill?: Fill | (string & {}) | undefined;
+  fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the renderer uses the default opacity for the selected fill. Zero means fully transparent. */
   fillOpacity?: string | undefined;
   /** Table visualization settings. */
@@ -497,26 +523,31 @@ export type ChartWidgetSeriesOverridesSeriesVisualizationType =
   | "SERIES_VISUALIZATION_TYPE_LINE"
   | "SERIES_VISUALIZATION_TYPE_STACK"
   | "SERIES_VISUALIZATION_TYPE_COLUMN"
-  | "SERIES_VISUALIZATION_TYPE_POINTS";
+  | "SERIES_VISUALIZATION_TYPE_POINTS"
+  | (string & {});
 export type ChartWidgetSeriesOverridesYaxisPosition =
   | "YAXIS_POSITION_UNSPECIFIED"
   | "YAXIS_POSITION_LEFT"
-  | "YAXIS_POSITION_RIGHT";
+  | "YAXIS_POSITION_RIGHT"
+  | (string & {});
 export type ChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle =
   | "LINE_STYLE_UNSPECIFIED"
   | "LINE_STYLE_SOLID"
   | "LINE_STYLE_DASH"
-  | "LINE_STYLE_DOTS";
+  | "LINE_STYLE_DOTS"
+  | (string & {});
 export type ChartWidgetSeriesOverridesSeriesOverrideSettingsLineHidingType =
   | "LINE_HIDING_TYPE_UNSPECIFIED"
   | "LINE_HIDING_TYPE_HIDE_LEGEND"
   | "LINE_HIDING_TYPE_HIDE_TOOLTIP"
-  | "LINE_HIDING_TYPE_HIDE_EVERYWHERE";
+  | "LINE_HIDING_TYPE_HIDE_EVERYWHERE"
+  | (string & {});
 /** Visibility override settings for a line element. */
 export type ChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings =
   | "LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"
   | "LINE_OVERRIDE_VISIBILITY_SETTINGS_VISIBLE"
-  | "LINE_OVERRIDE_VISIBILITY_SETTINGS_HIDDEN";
+  | "LINE_OVERRIDE_VISIBILITY_SETTINGS_HIDDEN"
+  | (string & {});
 export interface ThresholdsItem {
   /** Color in hexadecimal format */
   color?: string | undefined;
@@ -524,12 +555,15 @@ export interface ThresholdsItem {
   value?: number | undefined;
 }
 export type ThresholdsItemList = Array<ThresholdsItem>;
-export type ThresholdsShowMode = "SHOW_MODE_UNSPECIFIED" | "SHOW_MODE_CONSTANT_LINE";
+export type ThresholdsShowMode =
+  | "SHOW_MODE_UNSPECIFIED"
+  | "SHOW_MODE_CONSTANT_LINE"
+  | (string & {});
 export interface Thresholds {
   /** Thresholds */
   items?: ThresholdsItemList | undefined;
   /** Thresholds visualisation mode */
-  showMode?: ThresholdsShowMode | (string & {}) | undefined;
+  showMode?: ThresholdsShowMode | undefined;
 }
 export interface ChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Series name or empty. */
@@ -537,22 +571,19 @@ export interface ChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Series color or empty. */
   color?: string | undefined;
   /** Type. */
-  type?: ChartWidgetSeriesOverridesSeriesVisualizationType | (string & {}) | undefined;
+  type?: ChartWidgetSeriesOverridesSeriesVisualizationType | undefined;
   /** Stack name or empty. */
   stackName?: string | undefined;
   /** Stack grow down. */
   growDown?: boolean | undefined;
   /** Yaxis position. */
-  yaxisPosition?: ChartWidgetSeriesOverridesYaxisPosition | (string & {}) | undefined;
+  yaxisPosition?: ChartWidgetSeriesOverridesYaxisPosition | undefined;
   /** Line Border Width */
   lineWidth?: string | undefined;
   /** Linet style settings. */
-  lineStyle?: ChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle | (string & {}) | undefined;
+  lineStyle?: ChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle | undefined;
   /** Line hiding settings. */
-  lineHidingType?:
-    | ChartWidgetSeriesOverridesSeriesOverrideSettingsLineHidingType
-    | (string & {})
-    | undefined;
+  lineHidingType?: ChartWidgetSeriesOverridesSeriesOverrideSettingsLineHidingType | undefined;
   /** Hide line in legend. */
   lineHidingInLegend?: boolean | undefined;
   /** Hide line in tooltip. */
@@ -562,30 +593,27 @@ export interface ChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Line visibility in legend. Replaces line_hiding_in_legend. */
   lineVisibilityInLegend?:
     | ChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Line visibility in tooltip. Replaces line_hiding_in_tooltip. */
   lineVisibilityInTooltip?:
     | ChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Line visibility in chart. Replaces line_hiding_in_chart. */
   lineVisibilityInChart?:
     | ChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Fill for this series. FILL_UNSPECIFIED leaves the widget setting in force, any other value overrides it. */
-  fill?: Fill | (string & {}) | undefined;
+  fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the widget setting remains in force. Zero means fully transparent. */
   fillOpacity?: string | undefined;
   /** Unit of the series values; for a table column matched by ColumnMatcher, the unit of the column values. UNIT_FORMAT_UNSPECIFIED leaves the widget setting in force. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
   /** Color scheme of the series. For a table column matched by ColumnMatcher, the color scheme of the column cells. If unset, the widget setting remains in force. */
   colorSchemeSettings?: ChartWidgetVisualizationSettingsColorSchemeSettings | undefined;
   /** Thresholds for the color scheme of the series. For a table column matched by ColumnMatcher, the thresholds of the column cells. If unset, the widget thresholds remain in force. */
   thresholds?: Thresholds | undefined;
   /** For a table column matched by ColumnMatcher, how the column cells show their values. CELL_DISPLAY_MODE_UNSPECIFIED leaves the widget setting in force. */
-  cellDisplayMode?: TableSettingsCellDisplayMode | (string & {}) | undefined;
+  cellDisplayMode?: TableSettingsCellDisplayMode | undefined;
 }
 export interface ChartWidgetQueryMatcher {
   /** Query names. */
@@ -602,10 +630,11 @@ export interface ChartWidgetRegExpMatcher {
 export type ChartWidgetValuesType =
   | "VALUES_TYPE_UNSPECIFIED"
   | "VALUES_TYPE_ALL_ZEROS"
-  | "VALUES_TYPE_ALL_NULL";
+  | "VALUES_TYPE_ALL_NULL"
+  | (string & {});
 export interface ChartWidgetValueMatcher {
   /** Value type. */
-  valueType?: ChartWidgetValuesType | (string & {}) | undefined;
+  valueType?: ChartWidgetValuesType | undefined;
 }
 /** Table columns, see TableSettings.columns. Of the override settings only name, unit_format, color_scheme_settings, thresholds and cell_display_mode apply: the column title, the unit of its values and the coloring of its cells. */
 export interface ChartWidgetColumnMatcher {
@@ -650,7 +679,8 @@ export type ChartWidgetFreezeDuration =
   | "FREEZE_DURATION_HOUR"
   | "FREEZE_DURATION_DAY"
   | "FREEZE_DURATION_WEEK"
-  | "FREEZE_DURATION_MONTH";
+  | "FREEZE_DURATION_MONTH"
+  | (string & {});
 export interface ChartWidgetRepeatSettings {
   /** Parameters to repeat by. */
   repeatBy?: StringList | undefined;
@@ -676,7 +706,7 @@ export interface ChartWidget {
   /** Enable legend under chart. */
   displayLegend?: boolean | undefined;
   /** Fixed time interval for chart. */
-  freeze?: ChartWidgetFreezeDuration | (string & {}) | undefined;
+  freeze?: ChartWidgetFreezeDuration | undefined;
   /** Setting for repeat panel / repeat row */
   repeat?: ChartWidgetRepeatSettings | undefined;
   /** Threshold settings */
@@ -749,19 +779,22 @@ export type MultiSourceChartWidgetVisualizationSettingsVisualizationType =
   | "VISUALIZATION_TYPE_BARS"
   | "VISUALIZATION_TYPE_DISTRIBUTION"
   | "VISUALIZATION_TYPE_HEATMAP"
-  | "VISUALIZATION_TYPE_TABLE";
+  | "VISUALIZATION_TYPE_TABLE"
+  | (string & {});
 export type MultiSourceChartWidgetVisualizationSettingsInterpolate =
   | "INTERPOLATE_UNSPECIFIED"
   | "INTERPOLATE_LINEAR"
   | "INTERPOLATE_LEFT"
-  | "INTERPOLATE_RIGHT";
+  | "INTERPOLATE_RIGHT"
+  | (string & {});
 export type MultiSourceChartWidgetVisualizationSettingsSeriesAggregation =
   | "SERIES_AGGREGATION_UNSPECIFIED"
   | "SERIES_AGGREGATION_AVG"
   | "SERIES_AGGREGATION_MIN"
   | "SERIES_AGGREGATION_MAX"
   | "SERIES_AGGREGATION_LAST"
-  | "SERIES_AGGREGATION_SUM";
+  | "SERIES_AGGREGATION_SUM"
+  | (string & {});
 export type MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsAutomaticColorScheme =
   ChartWidgetVisualizationSettingsColorSchemeSettingsAutomaticColorScheme;
 export type MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsStandardColorScheme =
@@ -776,12 +809,12 @@ export type MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsThresh
   | "AGGREGATION_MIN"
   | "AGGREGATION_MAX"
   | "AGGREGATION_AVG"
-  | "AGGREGATION_SUM";
+  | "AGGREGATION_SUM"
+  | (string & {});
 export interface MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorScheme {
   /** Aggregation */
   aggregation?:
     | MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorSchemeAggregation
-    | (string & {})
     | undefined;
 }
 export interface MultiSourceChartWidgetVisualizationSettingsColorSchemeSettingsConstantColorScheme {
@@ -812,11 +845,12 @@ export type MultiSourceChartWidgetVisualizationSettingsHeatmapSettings =
 export type MultiSourceChartWidgetVisualizationSettingsYaxisType =
   | "YAXIS_TYPE_UNSPECIFIED"
   | "YAXIS_TYPE_LINEAR"
-  | "YAXIS_TYPE_LOGARITHMIC";
+  | "YAXIS_TYPE_LOGARITHMIC"
+  | (string & {});
 /** Y axis settings. */
 export interface MultiSourceChartWidgetVisualizationSettingsYaxis {
   /** Type. */
-  type?: MultiSourceChartWidgetVisualizationSettingsYaxisType | (string & {}) | undefined;
+  type?: MultiSourceChartWidgetVisualizationSettingsYaxisType | undefined;
   /** Title or empty. */
   title?: string | undefined;
   /** Min value in extended number format or empty. */
@@ -824,7 +858,7 @@ export interface MultiSourceChartWidgetVisualizationSettingsYaxis {
   /** Max value in extended number format or empty. */
   max?: string | undefined;
   /** Unit format. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
   /** Tick value precision (null as default, 0-7 in other cases). */
   precision?: string | undefined;
 }
@@ -837,15 +871,13 @@ export interface MultiSourceChartWidgetVisualizationSettingsYaxisSettings {
 export type MultiSourceChartWidgetVisualizationSettingsTilesSettingsSortField =
   | "SORT_FIELD_UNSPECIFIED"
   | "VALUE"
-  | "TITLE";
+  | "TITLE"
+  | (string & {});
 export interface MultiSourceChartWidgetVisualizationSettingsTilesSettings {
   /** Sorting order. */
-  sortOrder?: SortOrder | (string & {}) | undefined;
+  sortOrder?: SortOrder | undefined;
   /** Field to sort by. */
-  sortField?:
-    | MultiSourceChartWidgetVisualizationSettingsTilesSettingsSortField
-    | (string & {})
-    | undefined;
+  sortField?: MultiSourceChartWidgetVisualizationSettingsTilesSettingsSortField | undefined;
   /** Show stat title. */
   showTitle?: boolean | undefined;
   /** Show stat value. */
@@ -856,16 +888,13 @@ export interface MultiSourceChartWidgetVisualizationSettingsTilesSettings {
 /** Visualization settings. */
 export interface MultiSourceChartWidgetVisualizationSettings {
   /** Visualization type. */
-  type?: MultiSourceChartWidgetVisualizationSettingsVisualizationType | (string & {}) | undefined;
+  type?: MultiSourceChartWidgetVisualizationSettingsVisualizationType | undefined;
   /** Normalize. */
   normalize?: boolean | undefined;
   /** Interpolate. */
-  interpolate?: MultiSourceChartWidgetVisualizationSettingsInterpolate | (string & {}) | undefined;
+  interpolate?: MultiSourceChartWidgetVisualizationSettingsInterpolate | undefined;
   /** Aggregation. */
-  aggregation?:
-    | MultiSourceChartWidgetVisualizationSettingsSeriesAggregation
-    | (string & {})
-    | undefined;
+  aggregation?: MultiSourceChartWidgetVisualizationSettingsSeriesAggregation | undefined;
   /** Color scheme settings. */
   colorSchemeSettings?: MultiSourceChartWidgetVisualizationSettingsColorSchemeSettings | undefined;
   /** Heatmap settings. */
@@ -883,7 +912,7 @@ export interface MultiSourceChartWidgetVisualizationSettings {
   /** Settings for the categorical bar chart. */
   barChartSettings?: BarChartSettings | undefined;
   /** Fill of the area under a series. Defined for line series; for other visualization types the behaviour is not defined yet. */
-  fill?: Fill | (string & {}) | undefined;
+  fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the renderer uses the default opacity for the selected fill. Zero means fully transparent. */
   fillOpacity?: string | undefined;
   /** Table visualization settings. */
@@ -894,50 +923,51 @@ export type MultiSourceChartWidgetSeriesOverridesSeriesVisualizationType =
   | "SERIES_VISUALIZATION_TYPE_LINE"
   | "SERIES_VISUALIZATION_TYPE_STACK"
   | "SERIES_VISUALIZATION_TYPE_COLUMN"
-  | "SERIES_VISUALIZATION_TYPE_POINTS";
+  | "SERIES_VISUALIZATION_TYPE_POINTS"
+  | (string & {});
 export type MultiSourceChartWidgetSeriesOverridesYaxisPosition =
   | "YAXIS_POSITION_UNSPECIFIED"
   | "YAXIS_POSITION_LEFT"
-  | "YAXIS_POSITION_RIGHT";
+  | "YAXIS_POSITION_RIGHT"
+  | (string & {});
 export type MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle =
   | "LINE_STYLE_UNSPECIFIED"
   | "LINE_STYLE_SOLID"
   | "LINE_STYLE_DASH"
-  | "LINE_STYLE_DOTS";
+  | "LINE_STYLE_DOTS"
+  | (string & {});
 export type MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineHidingType =
   | "LINE_HIDING_TYPE_UNSPECIFIED"
   | "LINE_HIDING_TYPE_HIDE_LEGEND"
   | "LINE_HIDING_TYPE_HIDE_TOOLTIP"
-  | "LINE_HIDING_TYPE_HIDE_EVERYWHERE";
+  | "LINE_HIDING_TYPE_HIDE_EVERYWHERE"
+  | (string & {});
 /** Visibility override settings for a line element. */
 export type MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings =
   | "LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"
   | "LINE_OVERRIDE_VISIBILITY_SETTINGS_VISIBLE"
-  | "LINE_OVERRIDE_VISIBILITY_SETTINGS_HIDDEN";
+  | "LINE_OVERRIDE_VISIBILITY_SETTINGS_HIDDEN"
+  | (string & {});
 export interface MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Series name or empty. */
   name?: string | undefined;
   /** Series color or empty. */
   color?: string | undefined;
   /** Type. */
-  type?: MultiSourceChartWidgetSeriesOverridesSeriesVisualizationType | (string & {}) | undefined;
+  type?: MultiSourceChartWidgetSeriesOverridesSeriesVisualizationType | undefined;
   /** Stack name or empty. */
   stackName?: string | undefined;
   /** Stack grow down. */
   growDown?: boolean | undefined;
   /** Yaxis position. */
-  yaxisPosition?: MultiSourceChartWidgetSeriesOverridesYaxisPosition | (string & {}) | undefined;
+  yaxisPosition?: MultiSourceChartWidgetSeriesOverridesYaxisPosition | undefined;
   /** Line Border Width */
   lineWidth?: string | undefined;
   /** Linet style settings. */
-  lineStyle?:
-    | MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle
-    | (string & {})
-    | undefined;
+  lineStyle?: MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineStyle | undefined;
   /** Line hiding settings. */
   lineHidingType?:
     | MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineHidingType
-    | (string & {})
     | undefined;
   /** Hide line in legend. */
   lineHidingInLegend?: boolean | undefined;
@@ -948,30 +978,27 @@ export interface MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettings {
   /** Line visibility in legend. Replaces line_hiding_in_legend. */
   lineVisibilityInLegend?:
     | MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Line visibility in tooltip. Replaces line_hiding_in_tooltip. */
   lineVisibilityInTooltip?:
     | MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Line visibility in chart. Replaces line_hiding_in_chart. */
   lineVisibilityInChart?:
     | MultiSourceChartWidgetSeriesOverridesSeriesOverrideSettingsLineOverrideVisibilitySettings
-    | (string & {})
     | undefined;
   /** Fill for this series. FILL_UNSPECIFIED leaves the widget setting in force, any other value overrides it. */
-  fill?: Fill | (string & {}) | undefined;
+  fill?: Fill | undefined;
   /** Fill opacity in percent, from 0 to 100. If unset, the widget setting remains in force. Zero means fully transparent. */
   fillOpacity?: string | undefined;
   /** Unit of the series values; for a table column matched by ColumnMatcher, the unit of the column values. UNIT_FORMAT_UNSPECIFIED leaves the widget setting in force. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
   /** Color scheme of the series. For a table column matched by ColumnMatcher, the color scheme of the column cells. If unset, the widget setting remains in force. */
   colorSchemeSettings?: MultiSourceChartWidgetVisualizationSettingsColorSchemeSettings | undefined;
   /** Thresholds for the color scheme of the series. For a table column matched by ColumnMatcher, the thresholds of the column cells. If unset, the widget thresholds remain in force. */
   thresholds?: Thresholds | undefined;
   /** For a table column matched by ColumnMatcher, how the column cells show their values. CELL_DISPLAY_MODE_UNSPECIFIED leaves the widget setting in force. */
-  cellDisplayMode?: TableSettingsCellDisplayMode | (string & {}) | undefined;
+  cellDisplayMode?: TableSettingsCellDisplayMode | undefined;
 }
 export type MultiSourceChartWidgetQueryMatcher = ChartWidgetQueryMatcher;
 export type MultiSourceChartWidgetLineMatcher = ChartWidgetLineMatcher;
@@ -979,10 +1006,11 @@ export type MultiSourceChartWidgetRegExpMatcher = ChartWidgetRegExpMatcher;
 export type MultiSourceChartWidgetValuesType =
   | "VALUES_TYPE_UNSPECIFIED"
   | "VALUES_TYPE_ALL_ZEROS"
-  | "VALUES_TYPE_ALL_NULL";
+  | "VALUES_TYPE_ALL_NULL"
+  | (string & {});
 export interface MultiSourceChartWidgetValueMatcher {
   /** Value type. */
-  valueType?: MultiSourceChartWidgetValuesType | (string & {}) | undefined;
+  valueType?: MultiSourceChartWidgetValuesType | undefined;
 }
 /** Table columns, see TableSettings.columns. Of the override settings only name, unit_format, color_scheme_settings, thresholds and cell_display_mode apply: the column title, the unit of its values and the coloring of its cells. */
 export type MultiSourceChartWidgetColumnMatcher = ChartWidgetColumnMatcher;
@@ -1020,7 +1048,8 @@ export type MultiSourceChartWidgetFreezeDuration =
   | "FREEZE_DURATION_HOUR"
   | "FREEZE_DURATION_DAY"
   | "FREEZE_DURATION_WEEK"
-  | "FREEZE_DURATION_MONTH";
+  | "FREEZE_DURATION_MONTH"
+  | (string & {});
 export type MultiSourceChartWidgetRepeatSettings = ChartWidgetRepeatSettings;
 /** Multi-source chart widget. */
 export interface MultiSourceChartWidget {
@@ -1043,7 +1072,7 @@ export interface MultiSourceChartWidget {
   /** Enable legend under chart. */
   displayLegend?: boolean | undefined;
   /** Fixed time interval for chart. */
-  freeze?: MultiSourceChartWidgetFreezeDuration | (string & {}) | undefined;
+  freeze?: MultiSourceChartWidgetFreezeDuration | undefined;
   /** Setting for repeat panel / repeat row */
   repeat?: ChartWidgetRepeatSettings | undefined;
   /** Threshold settings */
@@ -1147,14 +1176,14 @@ export interface IntegerParameter {
   /** Default value. */
   defaultValue?: string | undefined;
   /** Parameter unit. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
 }
 /** Double parameter. */
 export interface DoubleParameter {
   /** Default value. */
   defaultValue?: number | undefined;
   /** Parameter unit. */
-  unitFormat?: UnitFormat | (string & {}) | undefined;
+  unitFormat?: UnitFormat | undefined;
 }
 /** Text multiple values parameter. */
 export interface TextValuesParameter {

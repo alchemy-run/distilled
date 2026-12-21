@@ -29,9 +29,11 @@ export * from "./errors.ts";
 export * as T from "./traits.ts";
 export {
   StackitProtocol,
+  StackitPublicProtocol,
   applyRegion,
   type StackitOpError,
   type StackitOpContext,
+  type StackitPublicOpContext,
 } from "./protocol.ts";
 export { paginateByTotalPages } from "./pagination.ts";
 export * as Retry from "./retry.ts";

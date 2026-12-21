@@ -37,7 +37,8 @@ export type HostType =
   | "INFRA"
   | "POSTGRESQL"
   | "EXTERNAL_POSTGRESQL"
-  | "MDB_POSTGRESQL";
+  | "MDB_POSTGRESQL"
+  | (string & {});
 export interface MDBPostgreSQL {
   /** ID of the Managed PostgreSQL cluster */
   clusterId?: string | undefined;
@@ -50,7 +51,7 @@ export interface HostSpec {
   /** Whether the host should get a public IP address on creation. After a host has been created, this setting cannot be changed. To remove an assigned public IP, or to assign a public IP to a host without one, recreate the host with [assign_public_ip] set as needed. Possible values: * false - don't assign a public IP to the host. * true - the host should have a public IP address. */
   assignPublicIp?: boolean | undefined;
   /** Type of the host to be deployed. */
-  type?: HostType | (string & {}) | undefined;
+  type?: HostType | undefined;
   /** Name of the shard that the host belongs to. If empty, host doesn't belong to any shard */
   shardName?: string | undefined;
   mdbPostgresql?: MDBPostgreSQL | undefined;
@@ -186,24 +187,31 @@ export interface BackupClusterResponse {
 }
 export type StringMap = { [key: string]: string | undefined };
 /** Deployment environment. */
-export type ClusterEnvironment = "ENVIRONMENT_UNSPECIFIED" | "PRODUCTION" | "PRESTABLE";
+export type ClusterEnvironment =
+  | "ENVIRONMENT_UNSPECIFIED"
+  | "PRODUCTION"
+  | "PRESTABLE"
+  | (string & {});
 export type DoubleList = Array<number>;
 export type RouterSettingsDefaultRouteBehavior =
   | "DEFAULT_ROUTE_BEHAVIOR_UNSPECIFIED"
   | "BLOCK"
-  | "ALLOW";
+  | "ALLOW"
+  | (string & {});
 export type RouterSettingsTargetSessionAttrs =
   | "TARGET_SESSION_ATTRS_UNSPECIFIED"
   | "READ_WRITE"
   | "SMART_READ_WRITE"
   | "READ_ONLY"
   | "PREFER_STANDBY"
-  | "ANY";
+  | "ANY"
+  | (string & {});
 export type RouterSettingsCommitStrategy =
   | "COMMIT_STRATEGY_UNSPECIFIED"
   | "BEST_EFFORT"
   | "ONE_PC"
-  | "TWO_PC";
+  | "TWO_PC"
+  | (string & {});
 /** Configuration of a SPQR router. */
 export interface RouterSettings {
   /** Enables notice messages. */
@@ -211,15 +219,15 @@ export interface RouterSettings {
   /** Time quantiles for query execution statistics. */
   timeQuantiles?: DoubleList | undefined;
   /** Sets mode for multishard queries. */
-  defaultRouteBehavior?: RouterSettingsDefaultRouteBehavior | (string & {}) | undefined;
+  defaultRouteBehavior?: RouterSettingsDefaultRouteBehavior | undefined;
   /** Prefers hosts in the same availability zone. */
   preferSameAvailabilityZone?: boolean | undefined;
   /** Enables engine V2 with enhanced multishard query processing, */
   enhancedMultishardProcessing?: boolean | undefined;
   /** Default [target_session_attrs](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNECT-TARGET-SESSION-ATTRS) for connections. */
-  defaultTargetSessionAttrs?: RouterSettingsTargetSessionAttrs | (string & {}) | undefined;
+  defaultTargetSessionAttrs?: RouterSettingsTargetSessionAttrs | undefined;
   /** Default commit strategy for distributed transactions */
-  defaultCommitStrategy?: RouterSettingsCommitStrategy | (string & {}) | undefined;
+  defaultCommitStrategy?: RouterSettingsCommitStrategy | undefined;
   /** Enables postprocessing for multishard queries. */
   allowPostprocessing?: boolean | undefined;
   /** Whether to automatically route read-only queries to standby hosts. */
@@ -271,7 +279,14 @@ export interface SpqrSpecInfra {
   /** Coordinator related configuration */
   coordinator?: CoordinatorSettings | undefined;
 }
-export type LogLevel = "LOG_LEVEL_UNSPECIFIED" | "DEBUG" | "INFO" | "WARNING" | "ERROR" | "FATAL";
+export type LogLevel =
+  | "LOG_LEVEL_UNSPECIFIED"
+  | "DEBUG"
+  | "INFO"
+  | "WARNING"
+  | "ERROR"
+  | "FATAL"
+  | (string & {});
 export interface BalancerSettings {
   cpuThreshold?: number | undefined;
   spaceThreshold?: number | undefined;
@@ -290,7 +305,7 @@ export interface SpqrSpec {
   /** Configuration and resource allocation for SPQR Infra (router+coordinator) hosts. */
   infra?: SpqrSpecInfra | undefined;
   /** Sets the message levels that are logged. */
-  logLevel?: LogLevel | (string & {}) | undefined;
+  logLevel?: LogLevel | undefined;
   /** Configuration for SPQR Balancer. */
   balancer?: BalancerSettings | undefined;
   /** Tells SPQR to use spqrguard extension. Extension must be enabled on shards. For details, see [documentation](https://github.com/pg-sharding/spqr/blob/master/docs/deployment/spqrguard.mdx) */
@@ -353,7 +368,7 @@ export interface UserSpec {
   /** Name of the SPQR user. */
   name?: string | undefined;
   /** Password of the SPQR user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Set of permissions to grant to the user. */
   permissions?: PermissionList | undefined;
   /** SPQR Settings for this user */
@@ -373,11 +388,12 @@ export type WeeklyMaintenanceWindowWeekDay =
   | "THU"
   | "FRI"
   | "SAT"
-  | "SUN";
+  | "SUN"
+  | (string & {});
 /** Weelky maintenance window settings. */
 export interface WeeklyMaintenanceWindow {
   /** Day of the week (in `DDD` format). */
-  day?: WeeklyMaintenanceWindowWeekDay | (string & {}) | undefined;
+  day?: WeeklyMaintenanceWindowWeekDay | undefined;
   /** Hour of the day in UTC (in `HH` format). */
   hour?: string | undefined;
 }
@@ -399,10 +415,11 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
+  | "SUNDAY"
+  | (string & {});
 export interface MaintenanceWindowSlot {
   /** Day of the week. */
-  day?: DayOfWeek | (string & {}) | undefined;
+  day?: DayOfWeek | undefined;
   /** Start time in UTC. */
   startTime?: TimeOfDay | undefined;
   /** Slot duration. */
@@ -432,7 +449,7 @@ export interface CreateClusterRequest {
   /** Custom labels for the SPQR cluster as `` key:value `` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the SPQR cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration and resources for hosts that should be created for the SPQR cluster. */
   configSpec?: ConfigSpec | undefined;
   /** Descriptions of databases to be created in the SPQR cluster. */
@@ -619,7 +636,7 @@ export interface ClusterConfig {
   /** Configuration setting which enables/disables SOX audit. */
   soxAudit?: boolean | undefined;
 }
-export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type ClusterHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ClusterStatus =
   | "STATUS_UNKNOWN"
   | "CREATING"
@@ -628,7 +645,8 @@ export type ClusterStatus =
   | "UPDATING"
   | "STOPPING"
   | "STOPPED"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 /** A planned maintenance operation. */
 export interface MaintenanceOperation {
   /** Information about this maintenance operation. */
@@ -728,8 +746,12 @@ export interface ListBackupsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterBackupsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type BackupBackupCreationType = "BACKUP_CREATION_TYPE_UNSPECIFIED" | "AUTOMATED" | "MANUAL";
-export type BackupBackupMethod = "BACKUP_METHOD_UNSPECIFIED" | "BASE" | "FULL";
+export type BackupBackupCreationType =
+  | "BACKUP_CREATION_TYPE_UNSPECIFIED"
+  | "AUTOMATED"
+  | "MANUAL"
+  | (string & {});
+export type BackupBackupMethod = "BACKUP_METHOD_UNSPECIFIED" | "BASE" | "FULL" | (string & {});
 /** A SPQR Backup resource. For more information, see the [Developer's Guide](/docs/managed-spqr/concepts). */
 export interface Backup {
   /** ID of the backup. Required. */
@@ -824,8 +846,14 @@ export interface ListHostsRequest {
   /** Page token. To get the next page of results, set [page_token] to the [ListClusterHostsResponse.next_page_token] returned by the previous list request. */
   pageToken?: string | undefined;
 }
-export type HostRole = "ROLE_UNKNOWN" | "PRIMARY" | "SECONDARY" | "MASTER" | "REPLICA";
-export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED";
+export type HostRole =
+  | "ROLE_UNKNOWN"
+  | "PRIMARY"
+  | "SECONDARY"
+  | "MASTER"
+  | "REPLICA"
+  | (string & {});
+export type HostHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | "DEGRADED" | (string & {});
 export type ServiceType =
   | "TYPE_UNSPECIFIED"
   | "ROUTER"
@@ -833,8 +861,9 @@ export type ServiceType =
   | "INFRA"
   | "POSTGRESQL"
   | "EXTERNAL_POSTGRESQL"
-  | "MDB_POSTGRESQL";
-export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD";
+  | "MDB_POSTGRESQL"
+  | (string & {});
+export type ServiceHealth = "HEALTH_UNKNOWN" | "ALIVE" | "DEAD" | (string & {});
 export interface Service {
   /** Type of the service provided by the host. */
   type: ServiceType;
@@ -899,14 +928,15 @@ export type ListClusterLogsRequestServiceType =
   | "POSTGRESQL"
   | "ROUTER"
   | "COORDINATOR"
-  | "INFRA";
+  | "INFRA"
+  | (string & {});
 export interface ListLogsRequest {
   /** ID of the SPQR cluster to request logs for. To get the SPQR cluster ID use a [ClusterService.List] request. */
   clusterId: string;
   /** Columns from the logs table to request. If no columns are specified, entire log records are returned. */
   columnFilter?: StringList | undefined;
   /** Type of the service to request logs about. */
-  serviceType?: ListClusterLogsRequestServiceType | (string & {}) | undefined;
+  serviceType?: ListClusterLogsRequestServiceType | undefined;
   /** Start timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
   fromTime?: string | undefined;
   /** End timestamp for the logs request, in [RFC3339](https://www.ietf.org/rfc/rfc3339.txt) text format. */
@@ -1021,12 +1051,13 @@ export type RescheduleMaintenanceRequestRescheduleType =
   | "RESCHEDULE_TYPE_UNSPECIFIED"
   | "IMMEDIATE"
   | "NEXT_AVAILABLE_WINDOW"
-  | "SPECIFIC_TIME";
+  | "SPECIFIC_TIME"
+  | (string & {});
 export interface RescheduleMaintenanceRequest {
   /** ID of the SPQR cluster to reschedule the maintenance operation for. */
   clusterId: string;
   /** The type of reschedule request. */
-  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | (string & {}) | undefined;
+  rescheduleType?: RescheduleMaintenanceRequestRescheduleType | undefined;
   /** The time until which this maintenance operation should be delayed. The value should be ahead of the first time when the maintenance operation has been scheduled for no more than two weeks. The value can also point to the past moment of time if [reschedule_type.IMMEDIATE] reschedule type is chosen. */
   delayedUntil?: string | undefined;
 }
@@ -1086,7 +1117,7 @@ export interface RestoreClusterRequest {
   /** Custom labels for the SPQR cluster as `` key:value `` pairs. Maximum 64 per resource. For example, "project": "mvp" or "source": "dictionary". */
   labels?: StringMap | undefined;
   /** Deployment environment of the new SPQR cluster. */
-  environment?: ClusterEnvironment | (string & {}) | undefined;
+  environment?: ClusterEnvironment | undefined;
   /** Configuration for the SPQR cluster to be created. */
   configSpec?: ConfigSpec | undefined;
   /** Configurations for SPQR hosts that should be created for the cluster that is being created from the backup. */
@@ -1200,10 +1231,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

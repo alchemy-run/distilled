@@ -42,7 +42,13 @@ export class GuestNotFound
         },
       },
     ],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export interface DeleteNodesByNodeQemuByVmidRequest {
   "destroy-unreferenced-disks"?: boolean | 0 | 1 | undefined;
@@ -387,7 +393,7 @@ export interface GetNodesByNodeQemuByVmidConfigResult {
   bootdisk?: string | undefined;
   cdrom?: string | undefined;
   cicustom?: string | undefined;
-  cipassword?: string | Redacted.Redacted<string> | undefined;
+  cipassword?: Redacted.Redacted<string> | undefined;
   citype?: GetNodesByNodeQemuByVmidConfigResultCitype | undefined;
   ciupgrade?: boolean | 0 | 1 | undefined;
   ciuser?: string | undefined;
@@ -727,7 +733,7 @@ export type GetNodesByNodeQemuByVmidMigrateResponse = GetNodesByNodeQemuByVmidMi
 export interface GetNodesByNodeQemuByVmidMtunnelwebsocketRequest {
   node: string;
   socket: string;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   vmid: number;
 }
 export interface GetNodesByNodeQemuByVmidMtunnelwebsocketResult {
@@ -870,7 +876,7 @@ export interface GetNodesByNodeQemuByVmidVncwebsocketRequest {
   node: string;
   port: number;
   vmid: number;
-  vncticket: string | Redacted.Redacted<string>;
+  vncticket: Redacted.Redacted<string>;
 }
 export interface GetNodesByNodeQemuByVmidVncwebsocketResult {
   port: string;
@@ -958,7 +964,7 @@ export interface PostNodesByNodeQemuRequest {
   bwlimit?: number | undefined;
   cdrom?: string | undefined;
   cicustom?: string | undefined;
-  cipassword?: string | Redacted.Redacted<string> | undefined;
+  cipassword?: Redacted.Redacted<string> | undefined;
   citype?: PostNodesByNodeQemuRequestCitype | (string & {}) | undefined;
   ciupgrade?: boolean | 0 | 1 | undefined;
   ciuser?: string | undefined;
@@ -1130,7 +1136,7 @@ export type PostNodesByNodeQemuByVmidAgentPingResponse = PostNodesByNodeQemuByVm
 export interface PostNodesByNodeQemuByVmidAgentSetUserPasswordRequest {
   crypted?: boolean | 0 | 1 | undefined;
   node: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   username: string;
   vmid: number;
 }
@@ -1269,7 +1275,7 @@ export interface PostNodesByNodeQemuByVmidConfigRequest {
   bootdisk?: string | undefined;
   cdrom?: string | undefined;
   cicustom?: string | undefined;
-  cipassword?: string | Redacted.Redacted<string> | undefined;
+  cipassword?: Redacted.Redacted<string> | undefined;
   citype?: PostNodesByNodeQemuByVmidConfigRequestCitype | (string & {}) | undefined;
   ciupgrade?: boolean | 0 | 1 | undefined;
   ciuser?: string | undefined;
@@ -2086,7 +2092,7 @@ export interface PostNodesByNodeQemuByVmidMtunnelRequest {
 }
 export interface PostNodesByNodeQemuByVmidMtunnelResult {
   socket: string;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
 }
 export type PostNodesByNodeQemuByVmidMtunnelResponse = PostNodesByNodeQemuByVmidMtunnelResult;
@@ -2126,7 +2132,7 @@ export interface PostNodesByNodeQemuByVmidSpiceproxyRequest {
 }
 export interface PostNodesByNodeQemuByVmidSpiceproxyResult {
   host: string;
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
   proxy: string;
   "tls-port": number;
   type: string;
@@ -2278,7 +2284,7 @@ export interface PostNodesByNodeQemuByVmidTermproxyRequest {
 }
 export interface PostNodesByNodeQemuByVmidTermproxyResult {
   port: number;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
   user: string;
 }
@@ -2291,9 +2297,9 @@ export interface PostNodesByNodeQemuByVmidVncproxyRequest {
 }
 export interface PostNodesByNodeQemuByVmidVncproxyResult {
   cert: string;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   port: number;
-  ticket: string | Redacted.Redacted<string>;
+  ticket: Redacted.Redacted<string>;
   upid: string;
   user: string;
 }
@@ -2381,7 +2387,7 @@ export interface PutNodesByNodeQemuByVmidConfigRequest {
   bootdisk?: string | undefined;
   cdrom?: string | undefined;
   cicustom?: string | undefined;
-  cipassword?: string | Redacted.Redacted<string> | undefined;
+  cipassword?: Redacted.Redacted<string> | undefined;
   citype?: PutNodesByNodeQemuByVmidConfigRequestCitype | (string & {}) | undefined;
   ciupgrade?: boolean | 0 | 1 | undefined;
   ciuser?: string | undefined;

@@ -70,9 +70,10 @@ export type PolicySettingsCompression =
   | "NORMAL"
   | "HIGH"
   | "MAX"
-  | "OFF";
+  | "OFF"
+  | (string & {});
 /** Format of the backup in policy. For backup locations that can be browsed with a file manager, the backup format determines the number of files and their extension. */
-export type Format = "FORMAT_UNSPECIFIED" | "VERSION_11" | "VERSION_12" | "AUTO";
+export type Format = "FORMAT_UNSPECIFIED" | "VERSION_11" | "VERSION_12" | "AUTO" | (string & {});
 export type PolicySettingsIntervalType =
   | "TYPE_UNSPECIFIED"
   | "SECONDS"
@@ -80,10 +81,11 @@ export type PolicySettingsIntervalType =
   | "HOURS"
   | "DAYS"
   | "WEEKS"
-  | "MONTHS";
+  | "MONTHS"
+  | (string & {});
 export interface PolicySettingsInterval {
   /** A type of the interval. */
-  type?: PolicySettingsIntervalType | (string & {}) | undefined;
+  type?: PolicySettingsIntervalType | undefined;
   /** The amount of value specified in `Interval.Type`. */
   count?: string | undefined;
 }
@@ -102,13 +104,14 @@ export interface PolicySettingsSplitting {
 export type PolicySettingsVolumeShadowCopyServiceSettingsVSSProvider =
   | "VSS_PROVIDER_UNSPECIFIED"
   | "NATIVE"
-  | "TARGET_SYSTEM_DEFINED";
+  | "TARGET_SYSTEM_DEFINED"
+  | (string & {});
 /** Settings for Volume Shadow Copy Services which allows to notify VSS-aware applications that backup is about to start. This will ensure the consistent state of all data used by the applications. */
 export interface PolicySettingsVolumeShadowCopyServiceSettings {
   /** If true, the VSS will be enabled. */
   enabled?: boolean | undefined;
   /** A type of VSS provider to use in backup. */
-  provider?: PolicySettingsVolumeShadowCopyServiceSettingsVSSProvider | (string & {}) | undefined;
+  provider?: PolicySettingsVolumeShadowCopyServiceSettingsVSSProvider | undefined;
 }
 export interface PolicySettingsArchiveProperties {
   /** The name of the generated archive. The name may use the following variables: `[Machine Name]`, `[Plan ID]`, `[Plan Name]`, `[Unique ID]`, `[Virtualization Server Type]`. Default value: `[Machine Name]-[Plan ID]-[Unique ID]A`. */
@@ -123,8 +126,9 @@ export type PolicySettingsRepeatePeriod =
   | "HOURLY"
   | "DAILY"
   | "WEEKLY"
-  | "MONTHLY";
-export type PolicySettingsRepeatePeriodList = Array<PolicySettingsRepeatePeriod | (string & {})>;
+  | "MONTHLY"
+  | (string & {});
+export type PolicySettingsRepeatePeriodList = Array<PolicySettingsRepeatePeriod>;
 export interface PolicySettingsRetentionRetentionRule {
   maxAge?: PolicySettingsInterval | undefined;
   maxCount?: string | undefined;
@@ -146,8 +150,9 @@ export type PolicySettingsDay =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
-export type PolicySettingsDayList = Array<PolicySettingsDay | (string & {})>;
+  | "SUNDAY"
+  | (string & {});
+export type PolicySettingsDayList = Array<PolicySettingsDay>;
 export interface PolicySettingsTimeOfDay {
   /** Hours. */
   hour?: string | undefined;
@@ -174,7 +179,7 @@ export interface PolicySettingsSchedulingBackupSetTime {
   /** Set of values. Allowed values form 1 to 12. */
   months?: StringList | undefined;
   /** Possible types: `REPEATE_PERIOD_UNSPECIFIED`, `HOURLY`, `DAILY`, `WEEKLY`, `MONTHLY`. */
-  type?: PolicySettingsRepeatePeriod | (string & {}) | undefined;
+  type?: PolicySettingsRepeatePeriod | undefined;
   /** If the machine is off, launch missed tasks on boot up. */
   runLater?: boolean | undefined;
 }
@@ -187,12 +192,13 @@ export type PolicySettingsSchedulingBackupSetType =
   | "TYPE_AUTO"
   | "TYPE_FULL"
   | "TYPE_INCREMENTAL"
-  | "TYPE_DIFFERENTIAL";
+  | "TYPE_DIFFERENTIAL"
+  | (string & {});
 export interface PolicySettingsSchedulingBackupSet {
   time?: PolicySettingsSchedulingBackupSetTime | undefined;
   sinceLastExecTime?: PolicySettingsSchedulingBackupSetSinceLastExecTime | undefined;
   /** BackupSet type -- one of incr, full, differential or auto. if custom scheme is used the BackupSet type should be specified */
-  type?: PolicySettingsSchedulingBackupSetType | (string & {}) | undefined;
+  type?: PolicySettingsSchedulingBackupSetType | undefined;
 }
 export type PolicySettingsSchedulingBackupSetList = Array<PolicySettingsSchedulingBackupSet>;
 /** Scheme of backups. */
@@ -204,7 +210,8 @@ export type PolicySettingsSchedulingScheme =
   | "WEEKLY_INCREMENTAL"
   | "WEEKLY_FULL_DAILY_INCREMENTAL"
   | "CUSTOM"
-  | "CDP";
+  | "CDP"
+  | (string & {});
 export interface PolicySettingsScheduling {
   /** A list of schedules with backup sets that compose the whole scheme. */
   backupSets?: PolicySettingsSchedulingBackupSetList | undefined;
@@ -215,9 +222,9 @@ export interface PolicySettingsScheduling {
   /** Configuration of the random delay between the execution of parallel tasks. */
   randMaxDelay?: PolicySettingsInterval | undefined;
   /** A backup scheme. Available values: `simple`, `always_full`, `always_incremental`, `weekly_incremental`, `weekly_full_daily_incremental`, `custom`, `cdp`. */
-  scheme?: PolicySettingsSchedulingScheme | (string & {}) | undefined;
+  scheme?: PolicySettingsSchedulingScheme | undefined;
   /** A day of week to start weekly backups. */
-  weeklyBackupDay?: PolicySettingsDay | (string & {}) | undefined;
+  weeklyBackupDay?: PolicySettingsDay | undefined;
   /** Task failure settings in case of failure of scheduled task, not applicable to manually launched tasks */
   taskFailure?: PolicySettingsRetriesConfiguration | undefined;
 }
@@ -225,7 +232,8 @@ export type PolicySettingsChangedBlockTracking =
   | "CHANGED_BLOCK_TRACKING_UNSPECIFIED"
   | "USE_IF_ENABLED"
   | "ENABLE_AND_USE"
-  | "DO_NOT_USE";
+  | "DO_NOT_USE"
+  | (string & {});
 export interface PolicySettingsFileFilters {
   /** Do not backup files that match the following criteria */
   exclusionMasks?: StringList | undefined;
@@ -237,7 +245,8 @@ export type PolicySettingsCommandType =
   | "PRE_COMMAND"
   | "POST_COMMAND"
   | "PRE_DATA_COMMAND"
-  | "POST_DATA_COMMAND";
+  | "POST_DATA_COMMAND"
+  | (string & {});
 export interface PolicySettingsPrePostCommand {
   /** Command to execute */
   cmd?: string | undefined;
@@ -248,7 +257,7 @@ export interface PolicySettingsPrePostCommand {
   /** Stop backup execution on error */
   stopOnError?: boolean | undefined;
   /** Type of command: pre or post */
-  type?: PolicySettingsCommandType | (string & {}) | undefined;
+  type?: PolicySettingsCommandType | undefined;
   /** Wait command finish before launching backup */
   wait?: boolean | undefined;
   /** Workdir for command execution */
@@ -258,9 +267,9 @@ export type PolicySettingsPrePostCommandList = Array<PolicySettingsPrePostComman
 /** Set of policy settings */
 export interface PolicySettings {
   /** Archive compression level. */
-  compression?: PolicySettingsCompression | (string & {}) | undefined;
+  compression?: PolicySettingsCompression | undefined;
   /** Format of the Acronis backup archive. */
-  format?: Format | (string & {}) | undefined;
+  format?: Format | undefined;
   /** If true, snapshots of multiple volumes will be taken simultaneously. */
   multiVolumeSnapshottingEnabled?: boolean | undefined;
   /** If true, the file security settings will be preserved. Deprecated. */
@@ -284,7 +293,7 @@ export interface PolicySettings {
   /** Configuration of the backup schedule. */
   scheduling?: PolicySettingsScheduling | undefined;
   /** A configuration of Changed Block Tracking (CBT). */
-  cbt?: PolicySettingsChangedBlockTracking | (string & {}) | undefined;
+  cbt?: PolicySettingsChangedBlockTracking | undefined;
   /** If true, determines whether a file has changed by the file size and timestamp. Otherwise, the entire file contents are compared to those stored in the backup. */
   fastBackupEnabled?: boolean | undefined;
   /** If true, a quiesced snapshot of the virtual machine will be taken. Deprecated. */
@@ -405,7 +414,12 @@ export interface ListApplicationsRequest {
   /** If true, also returns applications that in the process of binding. */
   showProcessing?: boolean | undefined;
 }
-export type PolicyApplicationStatus = "STATUS_UNSPECIFIED" | "OK" | "RUNNING" | "DISABLED";
+export type PolicyApplicationStatus =
+  | "STATUS_UNSPECIFIED"
+  | "OK"
+  | "RUNNING"
+  | "DISABLED"
+  | (string & {});
 export interface PolicyApplication {
   /** Policy ID. */
   policyId: string;

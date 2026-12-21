@@ -1,4 +1,3 @@
-import { fromBase64Url } from "@distilled.cloud/core/base64";
 /**
  * Modal auth tokens -- hand-written.
  *
@@ -8,6 +7,8 @@ import { fromBase64Url } from "@distilled.cloud/core/base64";
  * lifetime has passed; {@link withAuthToken} does the same for any
  * `Credentials`.
  */
+
+import { fromBase64Url } from "@distilled.cloud/core/base64";
 import { reveal } from "@distilled.cloud/core/redacted";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Effect from "effect/Effect";
@@ -48,7 +49,7 @@ const expiryOf = (jwt: string): number | undefined => {
  * `HttpClient`) already in context. The token is fetched once with the
  * token pair (or as the container, inside one), then refreshed when half
  * its lifetime has passed. Requests to a task command router (a bearer
- * token) and anonymous requests are left as they are.
+ * token) are left as they are.
  *
  * @example
  * ```ts
@@ -109,12 +110,7 @@ export const withAuthToken: Layer.Layer<Credentials, never, Credentials | HttpCl
 
       return Effect.gen(function* () {
         const config = yield* base;
-        if (
-          config.bearerToken !== undefined ||
-          (Redacted.value(config.tokenId) === "" && !config.container)
-        ) {
-          return config;
-        }
+        if (config.bearerToken !== undefined) return config;
         if (current === undefined || current.identity.id !== identityOf(config)) {
           current = cacheFor(config);
         } else {

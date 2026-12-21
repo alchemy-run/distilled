@@ -24,6 +24,7 @@
  * A missing value inside the tree is a plain marker; the tagged error is
  * only built if the whole tree fails.
  */
+
 import type { SourceError } from "effect/ConfigProvider";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -139,6 +140,17 @@ const required = (name: string): Effect.Effect<string, ConfigError | SourceError
         value === undefined ? Effect.fail(missingError(new Missing(name))) : Effect.succeed(value),
       ),
   }) as Effect.Effect<string, ConfigError | SourceError>;
+
+/**
+ * The value of `name`, or `undefined` when it is unset. A provided
+ * `ConfigProvider` that cannot read its source fails with {@link ConfigError}.
+ */
+export const get = (name: string): Effect.Effect<string | undefined, ConfigError> =>
+  Effect.mapError(
+    lookup(name),
+    (cause) =>
+      new ConfigError({ key: name, message: `${name} could not be read: ${cause.message}` }),
+  );
 
 /** The string value of environment variable `name`. */
 export const String = (name: string): Effect.Effect<string, ConfigError | SourceError> =>

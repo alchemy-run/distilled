@@ -29,7 +29,7 @@ export interface CheckLoginMFAOTPRequest {
   /** The ID of the login object for which to check MFA OTP. */
   login_id: string;
   /** Either a one time password or a recovery code for the OTP method registered. */
-  one_time_password?: string | Redacted.Redacted<string> | undefined;
+  one_time_password?: Redacted.Redacted<string> | undefined;
 }
 export interface CheckLoginMFAOTPResponse {}
 export interface CommitLoginRequest {
@@ -60,9 +60,9 @@ export interface CommitLoginResponse {
   /** A JWT authenticating the user. */
   jwt?: JWT | undefined;
   /** The plain text content of the JWT. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** A token that can be used to renew the JWT. */
-  renew_token?: string | Redacted.Redacted<string> | undefined;
+  renew_token?: Redacted.Redacted<string> | undefined;
 }
 export interface CreateMagicCodeLoginRequest {
   /** The UUID of the organization on which to login. */
@@ -95,7 +95,7 @@ export interface CreatePasswordLoginRequest {
   /** The username of the user that logs in. */
   username?: string | undefined;
   /** The password of the user. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 export type ScalewayStdHeaderValuesValuesList = Array<string>;
 export interface ScalewayStdHeaderValues {
@@ -166,7 +166,7 @@ export interface InitiateOAuth2LoginResponse {
   /** URL to redirect the user to. */
   url?: string | undefined;
   /** Security token to check when receiving a code from the identity provider. */
-  security_token?: string | Redacted.Redacted<string> | undefined;
+  security_token?: Redacted.Redacted<string> | undefined;
 }
 export interface LoginInitiateSamlRequest {
   /** The UUID of the organization on which to login. */
@@ -186,15 +186,15 @@ export interface RenewJWTRequest {
   /** The JWT ID of the JWT to renew. */
   jti: string;
   /** The renew token associated to the JWT to renew. */
-  renew_token?: string | Redacted.Redacted<string> | undefined;
+  renew_token?: Redacted.Redacted<string> | undefined;
 }
 export interface EncodedJWT {
   /** The renewed JWT. */
   jwt?: JWT | undefined;
   /** The encoded token of the renewed JWT. */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   /** The encoded renew token. This token is necessary to renew the JWT. */
-  renew_token?: string | Redacted.Redacted<string> | undefined;
+  renew_token?: Redacted.Redacted<string> | undefined;
 }
 export interface SearchOrganizationRequest {
   /** Search for an organization using its ID. One of organization_id, organization_alias is required. */

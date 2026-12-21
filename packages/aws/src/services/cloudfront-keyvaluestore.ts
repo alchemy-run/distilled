@@ -282,10 +282,10 @@ export interface GetKeyRequest {
   KvsARN: string;
   Key: string;
 }
-export type Value = string | redacted.Redacted<string>;
+export type Value = redacted.Redacted<string>;
 export interface GetKeyResponse {
   Key: string;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
   ItemCount: number;
   TotalSizeInBytes: number;
 }
@@ -296,7 +296,7 @@ export interface ListKeysRequest {
 }
 export interface ListKeysResponseListItem {
   Key: string;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type ListKeysResponseList = ListKeysResponseListItem[];
 export interface ListKeysResponse {
@@ -305,7 +305,7 @@ export interface ListKeysResponse {
 }
 export interface PutKeyRequest {
   Key: string;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
   KvsARN: string;
   IfMatch: string;
 }
@@ -316,7 +316,7 @@ export interface PutKeyResponse {
 }
 export interface PutKeyRequestListItem {
   Key: string;
-  Value: string | redacted.Redacted<string>;
+  Value: redacted.Redacted<string>;
 }
 export type PutKeyRequestsList = PutKeyRequestListItem[];
 export interface DeleteKeyRequestListItem {

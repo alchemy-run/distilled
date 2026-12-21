@@ -386,11 +386,11 @@ export interface AggregationSummary {
   additionalSummarizationDimensions?: SummarizationDimensionOverview[] | undefined;
 }
 export type AttachmentDisplayName = string;
-export type SensitiveUrl = string | redacted.Redacted<string>;
+export type SensitiveUrl = redacted.Redacted<string>;
 export type AttachmentContentType = string;
 export interface NotificationEventAttachment {
   displayName: string;
-  attachmentDownloadUrl?: string | redacted.Redacted<string> | undefined;
+  attachmentDownloadUrl?: redacted.Redacted<string> | undefined;
   contentType: string;
 }
 export type NotificationEventAttachmentList = NotificationEventAttachment[];

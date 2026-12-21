@@ -6,7 +6,9 @@
       "path": "/shapes/com.cloudflare.zero_trust#CreateGatewayProxyEndpointRequestIpsList",
       "value": {
         "type": "list",
-        "member": { "target": "smithy.api#String" }
+        "member": {
+          "target": "smithy.api#String"
+        }
       }
     },
     {

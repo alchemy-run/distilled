@@ -1,0 +1,155 @@
+{
+  "description": "Operation names the spec does not give: 30 share one SDK name with another operation of the module (brand-protection.alerts.edit, brand-protection.brands.get, brand-protection.brands.create, brand-protection.brands.delete, brand-protection.logo-matches.get, brand-protection.logos.create, brand-protection.logos.get, brand-protection.logos.delete, brand-protection.matches.get, brand-protection.queries.get, brand-protection.queries.create, brand-protection.queries.dismiss, brand-protection.queries.undismiss). Convert names each such operation PascalCase(operationId) and fails until a patch names it; these moves name them. Account / zone twins of one route take ForAccount / ForZone. Source: Cloudflare's openapi.json (spec mirror), 2026-12-14.",
+  "patches": [
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PatchAccountsAccountIdBrandProtectionAlerts",
+      "path": "/shapes/com.cloudflare.brand_protection#EditAlerts"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PatchAccountsAccountIdBrandProtectionAlertsClear",
+      "path": "/shapes/com.cloudflare.brand_protection#ClearAlerts"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PatchAccountsAccountIdBrandProtectionAlertsRefute",
+      "path": "/shapes/com.cloudflare.brand_protection#RefuteAlerts"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PatchAccountsAccountIdBrandProtectionAlertsVerify",
+      "path": "/shapes/com.cloudflare.brand_protection#VerifyAlerts"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#DeleteAccountsAccountIdBrandProtectionBrands",
+      "path": "/shapes/com.cloudflare.brand_protection#DeleteBrands"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetAccountsAccountIdBrandProtectionBrands",
+      "path": "/shapes/com.cloudflare.brand_protection#ListBrands"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionBrands",
+      "path": "/shapes/com.cloudflare.brand_protection#CreateBrand"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#DeleteAccountsAccountIdBrandProtectionBrandsPatterns",
+      "path": "/shapes/com.cloudflare.brand_protection#DeleteBrandPatterns"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetAccountsAccountIdBrandProtectionBrandsPatterns",
+      "path": "/shapes/com.cloudflare.brand_protection#ListBrandPatterns"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionBrandsPatterns",
+      "path": "/shapes/com.cloudflare.brand_protection#CreateBrandPattern"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetAccountsAccountIdBrandProtectionLogoMatches",
+      "path": "/shapes/com.cloudflare.brand_protection#ListLogoMatches"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetAccountsAccountIdBrandProtectionLogoMatchesDownload",
+      "path": "/shapes/com.cloudflare.brand_protection#DownloadLogoMatches"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionLogos",
+      "path": "/shapes/com.cloudflare.brand_protection#CreateLogo"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#DeleteAccountsAccountIdBrandProtectionLogosLogoId",
+      "path": "/shapes/com.cloudflare.brand_protection#DeleteLogo"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetAccountsAccountIdBrandProtectionLogosLogoId",
+      "path": "/shapes/com.cloudflare.brand_protection#GetLogo"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetAccountsAccountIdBrandProtectionMatches",
+      "path": "/shapes/com.cloudflare.brand_protection#ListMatches"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetAccountsAccountIdBrandProtectionMatchesDownload",
+      "path": "/shapes/com.cloudflare.brand_protection#DownloadMatches"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetAccountsAccountIdBrandProtectionQueries",
+      "path": "/shapes/com.cloudflare.brand_protection#ListQueries"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionQueries",
+      "path": "/shapes/com.cloudflare.brand_protection#CreateQuery"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionQueriesQueryIdMatchesDomainIdDismiss",
+      "path": "/shapes/com.cloudflare.brand_protection#DismissQueryMatch"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionQueriesQueryIdMatchesDomainIdUndismiss",
+      "path": "/shapes/com.cloudflare.brand_protection#UndismissQueryMatch"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PostAccountsAccountIdBrandProtectionQueriesBulk",
+      "path": "/shapes/com.cloudflare.brand_protection#BulkCreateQueries"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetDomainMatchList",
+      "path": "/shapes/com.cloudflare.brand_protection#ListDomainMatches"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetGetDomainQueries",
+      "path": "/shapes/com.cloudflare.brand_protection#ListDomainQueries"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetLogoMatchList",
+      "path": "/shapes/com.cloudflare.brand_protection#ListLogoMatchesV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#GetGetLogoQueries",
+      "path": "/shapes/com.cloudflare.brand_protection#ListLogoQueries"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PostInsertLogoQuery",
+      "path": "/shapes/com.cloudflare.brand_protection#CreateLogoQuery"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#DeleteDeleteLogoQuery",
+      "path": "/shapes/com.cloudflare.brand_protection#DeleteLogoQuery"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PostDismissMatch",
+      "path": "/shapes/com.cloudflare.brand_protection#DismissQueryMatchV2"
+    },
+    {
+      "op": "move",
+      "from": "/shapes/com.cloudflare.brand_protection#PostUndismissMatch",
+      "path": "/shapes/com.cloudflare.brand_protection#UndismissQueryMatchV2"
+    }
+  ]
+}

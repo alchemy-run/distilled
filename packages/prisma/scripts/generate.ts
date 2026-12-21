@@ -1,5 +1,4 @@
 #!/usr/bin/env -S node --conditions=bun
-import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 /**
  * generate — turn the Smithy JSON model in .generated-specs into an Effect SDK.
  *
@@ -17,6 +16,8 @@ import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
  * variants: the cursor-paginated list ops are emitted as plain operations
  * and callers loop manually.
  */
+
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
 
 const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
@@ -41,13 +42,11 @@ const spec: SdkSpec = {
   ],
 
   // `smithy.api#sensitive` members (connection strings, API keys, …): the
-  // REST protocol wraps decoded values in `Redacted` and unwraps them on the
-  // way in, so the TS surface is `string | Redacted.Redacted<string>`.
+  // REST protocol wraps decoded values in `Redacted` and unwraps the
+  // `Redacted` values a caller sends, so both ways they are `Redacted`.
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
-  memberTsType: (m) =>
-    SENSITIVE_TRAIT in m.traits ? "string | Redacted.Redacted<string>" : undefined,
   postProcess: (code) =>
     code.includes("Redacted.Redacted<")
       ? code.replace(
@@ -92,6 +91,7 @@ const spec: SdkSpec = {
     serviceErrors: "PrismaServiceErrors",
     protocol: "PrismaProtocol",
     retry: "Retry.Retry",
+    noAuth: { protocol: "PrismaPublicProtocol", contextType: "PrismaPublicOpContext" },
   },
 };
 

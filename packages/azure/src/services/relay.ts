@@ -697,9 +697,9 @@ export interface ListHybridConnectionKeysRequest {
 /** Namespace/Relay Connection String */
 export interface AccessKeys {
   /** Primary connection string of the created namespace authorization rule. */
-  primaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  primaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** Secondary connection string of the created namespace authorization rule. */
-  secondaryConnectionString?: string | Redacted.Redacted<string> | undefined;
+  secondaryConnectionString?: Redacted.Redacted<string> | undefined;
   /** A base64-encoded 256-bit primary key for signing and validating the SAS token. */
   primaryKey?: string | undefined;
   /** A base64-encoded 256-bit secondary key for signing and validating the SAS token. */

@@ -1194,7 +1194,7 @@ export interface InputInvoiceMessageContent {
   /** Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes. */
   payload: string;
   /** *Optional*. Payment provider token, obtained via [@BotFather](https://t.me/botfather). Pass an empty string for payments in [Telegram Stars](https://t.me/BotNews/90). */
-  provider_token?: string | Redacted.Redacted<string> | undefined;
+  provider_token?: Redacted.Redacted<string> | undefined;
   /** Three-letter ISO 4217 currency code, see [more on currencies](https://core.telegram.org/bots/payments#supported-currencies). Pass "XTR" for payments in [Telegram Stars](https://t.me/BotNews/90). */
   currency: string;
   /** Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in [Telegram Stars](https://t.me/BotNews/90). */
@@ -2395,7 +2395,7 @@ export interface CreateInvoiceLinkRequest {
   /** Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes. */
   payload: string;
   /** Payment provider token, obtained via [@BotFather](https://t.me/botfather). Pass an empty string for payments in [Telegram Stars](https://t.me/BotNews/90). */
-  provider_token?: string | Redacted.Redacted<string> | undefined;
+  provider_token?: Redacted.Redacted<string> | undefined;
   /** Three-letter ISO 4217 currency code, see [more on currencies](https://core.telegram.org/bots/payments#supported-currencies). Pass "XTR" for payments in [Telegram Stars](https://t.me/BotNews/90). */
   currency: string;
   /** Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in [Telegram Stars](https://t.me/BotNews/90). */
@@ -4267,11 +4267,11 @@ export type PassportDataDataList = Array<EncryptedPassportElement>;
 /** Describes data required for decrypting and authenticating [EncryptedPassportElement](https://core.telegram.org/bots/api#encryptedpassportelement). See the [Telegram Passport Documentation](https://core.telegram.org/passport#receiving-information) for a complete description of the data decryption and authentication processes. */
 export interface EncryptedCredentials {
   /** Base64-encoded encrypted JSON-serialized data with unique user's payload, data hashes and secrets required for [EncryptedPassportElement](https://core.telegram.org/bots/api#encryptedpassportelement) decryption and authentication */
-  data: string | Redacted.Redacted<string>;
+  data: Redacted.Redacted<string>;
   /** Base64-encoded data hash for data authentication */
   hash: string;
   /** Base64-encoded secret, encrypted with the bot's public RSA key, required for data decryption */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
 }
 /** Describes Telegram Passport data shared with the bot by the user. */
 export interface PassportData {
@@ -6039,7 +6039,7 @@ export interface GetManagedBotTokenRequest {
   /** User identifier of the managed bot whose token will be returned */
   user_id: number;
 }
-export type GetManagedBotTokenResponse = string | Redacted.Redacted<string>;
+export type GetManagedBotTokenResponse = Redacted.Redacted<string>;
 export interface GetMeRequest {}
 /** *Optional*. If non-empty, the list of all [active usernames](https://telegram.org/blog/topics-in-groups-collectible-usernames#collectible-usernames) of the bot */
 export type BotFullInfoActiveUsernamesList = Array<string>;
@@ -7026,7 +7026,7 @@ export interface ReplaceManagedBotTokenRequest {
   /** User identifier of the managed bot whose token will be replaced */
   user_id: number;
 }
-export type ReplaceManagedBotTokenResponse = string | Redacted.Redacted<string>;
+export type ReplaceManagedBotTokenResponse = Redacted.Redacted<string>;
 export interface ReplaceStickerInSetRequest {
   /** User identifier of the sticker set owner */
   user_id: number;
@@ -7465,7 +7465,7 @@ export interface SendInvoiceRequest {
   /** Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes. */
   payload: string;
   /** Payment provider token, obtained via [@BotFather](https://t.me/botfather). Pass an empty string for payments in [Telegram Stars](https://t.me/BotNews/90). */
-  provider_token?: string | Redacted.Redacted<string> | undefined;
+  provider_token?: Redacted.Redacted<string> | undefined;
   /** Three-letter ISO 4217 currency code, see [more on currencies](https://core.telegram.org/bots/payments#supported-currencies). Pass "XTR" for payments in [Telegram Stars](https://t.me/BotNews/90). */
   currency: string;
   /** Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in [Telegram Stars](https://t.me/BotNews/90). */
@@ -8934,7 +8934,7 @@ export interface SetWebhookRequest {
   /** Pass *True* to drop all pending updates */
   drop_pending_updates?: boolean | undefined;
   /** A secret token to be sent in a header "X-Telegram-Bot-Api-Secret-Token" in every webhook request, 1-256 characters. Only characters `A-Z`, `a-z`, `0-9`, `_` and `-` are allowed. The header is useful to ensure that the request comes from a webhook set by you. */
-  secret_token?: string | Redacted.Redacted<string> | undefined;
+  secret_token?: Redacted.Redacted<string> | undefined;
 }
 export type SetWebhookResponse = boolean;
 /** Required if *inline_message_id* is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. */

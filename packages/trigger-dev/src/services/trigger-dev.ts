@@ -7,6 +7,8 @@ import type * as Redacted from "effect/Redacted";
 import { TriggerDevServiceErrors } from "../errors.ts";
 import {
   TriggerDevProtocol,
+  TriggerDevPublicProtocol,
+  type TriggerDevPublicOpContext,
   type TriggerDevOpError,
   type TriggerDevOpContext,
 } from "../protocol.ts";
@@ -55,6 +57,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error403Body
     | ErrorResponse
@@ -67,6 +71,7 @@ export class BadRequest
     | Error400Body
     | Error400Body2
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -87,7 +92,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body | ErrorResponse | SkewProtectionThresholdError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -107,7 +115,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | Error403Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -119,7 +130,7 @@ export class NotFound
         /*@__PURE__*/ S.Union([
           /*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)),
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
-          /*@__PURE__*/ S.suspend(() => __S(264, __c33, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(272, __c34, 0)),
           /*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)),
           /*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)),
           /*@__PURE__*/ S.suspend(() => __S(8, __c1, 0)),
@@ -133,6 +144,8 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error404Body
     | Error403Body
@@ -143,6 +156,7 @@ export class NotFound
     | SkewProtectionThresholdError
     | Error404Body3
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -155,7 +169,7 @@ export class UnprocessableEntity
           /*@__PURE__*/ S.suspend(() => __S(0, __c0, 0)),
           /*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)),
           /*@__PURE__*/ S.suspend(() => __S(26, __c3, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(264, __c33, 0)),
+          /*@__PURE__*/ S.suspend(() => __S(272, __c34, 0)),
           S.String,
         ]),
       ),
@@ -164,12 +178,15 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error422Body
     | ErrorResponse
     | ErrorWithDetailsResponse
     | WebhookWaiterErrorResponse
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface ActivateScheduleV1Request {
@@ -463,27 +480,31 @@ export type CreateBulkActionRequestBodyCase0Action = "cancel";
 export type BulkActionFilterStatusCase0 =
   | "PENDING_VERSION"
   | "QUEUED"
+  | "DEQUEUED"
   | "EXECUTING"
-  | "REATTEMPTING"
-  | "FROZEN"
+  | "WAITING"
   | "COMPLETED"
   | "CANCELED"
   | "FAILED"
   | "CRASHED"
-  | "INTERRUPTED"
-  | "SYSTEM_FAILURE";
+  | "SYSTEM_FAILURE"
+  | "DELAYED"
+  | "EXPIRED"
+  | "TIMED_OUT";
 export type BulkActionFilterStatusCase1Item =
   | "PENDING_VERSION"
   | "QUEUED"
+  | "DEQUEUED"
   | "EXECUTING"
-  | "REATTEMPTING"
-  | "FROZEN"
+  | "WAITING"
   | "COMPLETED"
   | "CANCELED"
   | "FAILED"
   | "CRASHED"
-  | "INTERRUPTED"
-  | "SYSTEM_FAILURE";
+  | "SYSTEM_FAILURE"
+  | "DELAYED"
+  | "EXPIRED"
+  | "TIMED_OUT";
 export type BulkActionFilterStatusCase1List = Array<
   BulkActionFilterStatusCase1Item | (string & {})
 >;
@@ -601,6 +622,13 @@ export interface CreateDashboardV1Request {
   widgets?: CreateDashboardV1RequestWidgetsList | undefined;
 }
 export type CreateProjectEnvvarV1RequestEnv = "dev" | "staging" | "prod";
+/** Where the value is available: in runs, in builds, or both. A write needs at least one of them `true`. Runs get only values available in runs. Builds honor the setting for deploys made with a CLI that supports it; builds from older CLIs read every value. When you create or import a variable without it, a new value is available in runs and builds (a new Preview branch value takes its Preview value's setting), and an existing value keeps its setting. When you update a variable without it, the value keeps its setting; an update that creates the value in this environment gets the same default as a create. Some values are always available in runs only, and the field is ignored for them. List and retrieve return such a value as available in runs only. A Development value must be available in runs: a write that sets one to builds only gets a 400, and reads never report one as available in builds. A key that can only read build variables cannot set it: a create, update or import that sends it with such a key gets a 403 and changes nothing. */
+export interface EnvVarAvailability {
+  /** Whether runs get the value. */
+  runs: boolean;
+  /** Whether builds read the value, for deploys made with a CLI that supports it. */
+  builds: boolean;
+}
 export interface CreateProjectEnvvarV1Request {
   /** The external ref of the project. You can find this in the project settings. Starts with `proj_`. */
   projectRef: string;
@@ -608,6 +636,7 @@ export interface CreateProjectEnvvarV1Request {
   env: CreateProjectEnvvarV1RequestEnv | (string & {});
   name: string;
   value: string;
+  availability?: EnvVarAvailability | undefined;
 }
 export interface SucceedResponse {
   success: boolean;
@@ -1203,6 +1232,7 @@ export interface GetProjectEnvvarV1Request {
 export interface EnvVarValue {
   /** The value to store. An empty string is valid and is stored as-is, not treated as a deletion. */
   value: string;
+  availability?: EnvVarAvailability | undefined;
 }
 export interface GetQuerySchemaV1Request {}
 /** Allowed values for enum-like columns */
@@ -1605,6 +1635,11 @@ export interface GetRunV1ResponseSchedule {
   deduplicationKey?: string | undefined;
   generator: GetRunV1ResponseScheduleGenerator;
 }
+export interface SerializedError {
+  message: string;
+  name?: string | undefined;
+  stackTrace?: string | undefined;
+}
 export type GetRunV1ResponseAttemptsItemStatus =
   | "PENDING"
   | "EXECUTING"
@@ -1612,11 +1647,6 @@ export type GetRunV1ResponseAttemptsItemStatus =
   | "COMPLETED"
   | "FAILED"
   | "CANCELED";
-export interface SerializedError {
-  message: string;
-  name?: string | undefined;
-  stackTrace?: string | undefined;
-}
 export interface GetRunV1ResponseAttemptsItem {
   /** The unique ID of the attempt, prefixed with `attempt_` */
   id: string;
@@ -1627,6 +1657,7 @@ export interface GetRunV1ResponseAttemptsItem {
   startedAt?: string | undefined;
   completedAt?: string | undefined;
 }
+/** Always an empty array. Use `attemptCount` and `error` instead. */
 export type GetRunV1ResponseAttemptsList = Array<GetRunV1ResponseAttemptsItem>;
 export interface GetRunV1Response {
   /** The unique ID of the run, prefixed with `run_` */
@@ -1679,6 +1710,11 @@ export interface GetRunV1Response {
   relatedRuns?: GetRunV1ResponseRelatedRuns | undefined;
   /** The schedule that triggered the run. Will be omitted if the run was not triggered by a schedule */
   schedule?: GetRunV1ResponseSchedule | undefined;
+  /** The number of attempts the run has made. */
+  attemptCount: number;
+  /** The error from the run, if it failed. */
+  error?: SerializedError | undefined;
+  /** Always an empty array. Use `attemptCount` and `error` instead. */
   attempts: GetRunV1ResponseAttemptsList;
 }
 export interface GetScheduleV1Request {
@@ -2078,6 +2114,7 @@ export interface ListProjectEnvvarsV1Request {
 export interface EnvVar {
   name: string;
   value: string;
+  availability?: EnvVarAvailability | undefined;
 }
 export type ListEnvironmentVariablesResponse = Array<EnvVar>;
 export type ListProjectEnvvarsV1Response = ListEnvironmentVariablesResponse;
@@ -2340,10 +2377,10 @@ export type SessionsFilterStatusItem = "ACTIVE" | "CLOSED" | "EXPIRED";
 /** The lifecycle status(es) to filter by. */
 export type SessionsFilterStatusList = Array<SessionsFilterStatusItem | (string & {})>;
 export interface SessionsFilterCreatedAt {
-  /** The start date to filter the sessions by. */
-  from?: string | undefined;
-  /** The end date to filter the sessions by. */
-  to?: string | undefined;
+  /** The start of the window, as a Unix timestamp in milliseconds. */
+  from?: number | undefined;
+  /** The end of the window, as a Unix timestamp in milliseconds. */
+  to?: number | undefined;
   /** The period to filter the sessions by. */
   period?: string | undefined;
 }
@@ -2639,7 +2676,7 @@ export interface RotateWebhookEndpointSecretResponse {
   id: string;
   secretSet: boolean;
   /** The new signing secret. It is returned only in this response and can't be read again. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** When the replaced secret stops verifying deliveries. Absent when it was replaced immediately. */
   previousSecretExpiresAt?: string | undefined;
 }
@@ -2770,6 +2807,7 @@ export interface RunRescheduleV1ResponseAttemptsItem {
   startedAt?: string | undefined;
   completedAt?: string | undefined;
 }
+/** Always an empty array. Use `attemptCount` and `error` instead. */
 export type RunRescheduleV1ResponseAttemptsList = Array<RunRescheduleV1ResponseAttemptsItem>;
 export interface RunRescheduleV1Response {
   /** The unique ID of the run, prefixed with `run_` */
@@ -2822,6 +2860,11 @@ export interface RunRescheduleV1Response {
   relatedRuns?: RunRescheduleV1ResponseRelatedRuns | undefined;
   /** The schedule that triggered the run. Will be omitted if the run was not triggered by a schedule */
   schedule?: RunRescheduleV1ResponseSchedule | undefined;
+  /** The number of attempts the run has made. */
+  attemptCount: number;
+  /** The error from the run, if it failed. */
+  error?: SerializedError | undefined;
+  /** Always an empty array. Use `attemptCount` and `error` instead. */
   attempts: RunRescheduleV1ResponseAttemptsList;
 }
 export interface SetSkewProtectionThresholdV1Request {
@@ -2834,7 +2877,7 @@ export interface SetWebhookEndpointSecretV1Request {
   /** The endpoint's declared id (the `id` passed to `webhooks.endpoint.define`) or its `wh_` id. A value starting with `wh_` is always a generated id, since declared ids can't start with `wh_`. A declared id names the endpoint's declared instance in the key's environment. */
   endpointId: string;
   /** The signing secret or public key. Leading and trailing whitespace is trimmed. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   previousSecretTtlSeconds?: number | undefined;
 }
 export interface SetWebhookEndpointSecretResponse {
@@ -2847,8 +2890,6 @@ export interface SetWebhookEndpointSecretResponse {
 export interface QueueOptions {
   /** You can define a shared queue and then pass the name in to your task. */
   name?: string | undefined;
-  /** An optional property that specifies the maximum number of concurrent run executions. If this property is omitted, the task can potentially use up the full concurrency of an environment. */
-  concurrencyLimit?: number | undefined;
 }
 /** The machine preset to use for this run. This will override the task's machine preset and any defaults. */
 export type TriggerTaskRequestBodyOptionsMachine =
@@ -2879,12 +2920,12 @@ export interface TriggerTaskRequestBody {
   context?: unknown | undefined;
   options?: TriggerTaskRequestBodyOptions | undefined;
 }
-/** An array of payloads to trigger the task with (max 1,000 items). */
+/** An array of payloads to trigger the task with (max 100 items). */
 export type TriggerBatchTaskByIdV1RequestItemsList = Array<TriggerTaskRequestBody>;
 export interface TriggerBatchTaskByIdV1Request {
   /** The id of a task. If the id contains characters that are reserved in a URL path, such as a slash (`/`), percent-encode it when building the request path (e.g. `types/zod` becomes `types%2Fzod`). */
   taskIdentifier: string;
-  /** An array of payloads to trigger the task with (max 1,000 items). */
+  /** An array of payloads to trigger the task with (max 100 items). */
   items: TriggerBatchTaskByIdV1RequestItemsList;
 }
 /** An array of run IDs that were triggered */
@@ -3000,6 +3041,7 @@ export interface UpdateProjectEnvvarV1Request {
   name: string;
   /** The value to store. An empty string is valid and is stored as-is, not treated as a deletion. */
   value: string;
+  availability?: EnvVarAvailability | undefined;
 }
 export interface UpdateRunMetadataV1Request {
   /** The ID of an run, starts with `run_`. The run ID will be returned when you trigger a run on a task. */
@@ -3035,15 +3077,18 @@ export interface UpdateSessionV1Request {
   externalId?: string | null | undefined;
 }
 export type UploadProjectEnvvarsV1RequestEnv = "dev" | "staging" | "prod";
-export type UploadProjectEnvvarsV1RequestVariablesList = Array<EnvVar>;
+/** The variables to import, as a map of name to value. */
+export type UploadProjectEnvvarsV1RequestVariablesMap = { [key: string]: string | undefined };
 export interface UploadProjectEnvvarsV1Request {
   /** The external ref of the project. You can find this in the project settings. Starts with `proj_`. */
   projectRef: string;
   /** The environment of the project to list variables for. */
   env: UploadProjectEnvvarsV1RequestEnv | (string & {});
-  variables: UploadProjectEnvvarsV1RequestVariablesList;
+  /** The variables to import, as a map of name to value. */
+  variables: UploadProjectEnvvarsV1RequestVariablesMap;
   /** Whether to override existing variables or not */
   override?: boolean | undefined;
+  availability?: EnvVarAvailability | undefined;
 }
 export interface Error403Body {
   error?: string | undefined;
@@ -3139,8 +3184,8 @@ export const activateScheduleV1: API.OperationMethod<
   ActivateScheduleV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<ActivateScheduleV1Request>,
-  output: __S(498, __c62, 2) as any as S.Schema<ScheduleObject>,
+  input: __S(488, __c61, 0) as any as S.Schema<ActivateScheduleV1Request>,
+  output: __S(506, __c63, 2) as any as S.Schema<ScheduleObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3352,7 +3397,12 @@ export const createDashboardV1: API.OperationMethod<
   span: "CreateDashboardV1",
 }));
 
-export type CreateProjectEnvvarV1Error = BadRequest | NotFound | Conflict | TriggerDevOpError;
+export type CreateProjectEnvvarV1Error =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | TriggerDevOpError;
 /** Create environment variable Create a new environment variable for a specific project and environment. */
 export const createProjectEnvvarV1: API.OperationMethod<
   CreateProjectEnvvarV1Request,
@@ -3362,7 +3412,7 @@ export const createProjectEnvvarV1: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(152, __c19, 0) as any as S.Schema<CreateProjectEnvvarV1Request>,
   output: __S(104, __c13, 0) as any as S.Schema<SucceedResponse>,
-  errors: [BadRequest, NotFound, Conflict],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
   retry: Retry.Retry,
@@ -3378,8 +3428,8 @@ export const createScheduleV1: API.OperationMethod<
   CreateScheduleV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<CreateScheduleV1Request>,
-  output: __S(498, __c62, 2) as any as S.Schema<ScheduleObject>,
+  input: __S(168, __c21, 0) as any as S.Schema<CreateScheduleV1Request>,
+  output: __S(506, __c63, 2) as any as S.Schema<ScheduleObject>,
   errors: [BadRequest, UnprocessableEntity],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3396,8 +3446,8 @@ export const createSessionV1: API.OperationMethod<
   CreateSessionV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<CreateSessionV1Request>,
-  output: __S(169, __c21, 1) as any as S.Schema<CreateSessionV1Response>,
+  input: __S(176, __c22, 0) as any as S.Schema<CreateSessionV1Request>,
+  output: __S(177, __c22, 1) as any as S.Schema<CreateSessionV1Response>,
   errors: [Conflict, UnprocessableEntity],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3414,8 +3464,8 @@ export const createWaitpointTokenV1: API.OperationMethod<
   CreateWaitpointTokenV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<CreateWaitpointTokenV1Request>,
-  output: __S(177, __c22, 1) as any as S.Schema<CreateWaitpointTokenResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<CreateWaitpointTokenV1Request>,
+  output: __S(185, __c23, 1) as any as S.Schema<CreateWaitpointTokenResponse>,
   errors: [UnprocessableEntity],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3432,8 +3482,8 @@ export const createWebhookWaiterV1: API.OperationMethod<
   CreateWebhookWaiterV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(185, __c23, 1) as any as S.Schema<CreateWebhookWaiterV1Request>,
-  output: __S(186, __c23, 2) as any as S.Schema<CreateWebhookWaiterResponse>,
+  input: __S(193, __c24, 1) as any as S.Schema<CreateWebhookWaiterV1Request>,
+  output: __S(194, __c24, 2) as any as S.Schema<CreateWebhookWaiterResponse>,
   errors: [NotFound, UnprocessableEntity],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3450,8 +3500,8 @@ export const deactivateScheduleV1: API.OperationMethod<
   DeactivateScheduleV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DeactivateScheduleV1Request>,
-  output: __S(498, __c62, 2) as any as S.Schema<ScheduleObject>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeactivateScheduleV1Request>,
+  output: __S(506, __c63, 2) as any as S.Schema<ScheduleObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3468,7 +3518,7 @@ export const deleteDashboardV1: API.OperationMethod<
   DeleteDashboardV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DeleteDashboardV1Request>,
+  input: __S(208, __c26, 0) as any as S.Schema<DeleteDashboardV1Request>,
   output: __S(952, __c119, 0) as any as S.Schema<DeleteDashboardV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
@@ -3486,7 +3536,7 @@ export const deleteDashboardWidgetV1: API.OperationMethod<
   DeleteDashboardWidgetV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DeleteDashboardWidgetV1Request>,
+  input: __S(216, __c27, 0) as any as S.Schema<DeleteDashboardWidgetV1Request>,
   output: __S(667, __c83, 3) as any as S.Schema<DashboardObject>,
   errors: [NotFound, Conflict],
   serviceErrors: TriggerDevServiceErrors,
@@ -3504,7 +3554,7 @@ export const deleteProjectEnvvarV1: API.OperationMethod<
   DeleteProjectEnvvarV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DeleteProjectEnvvarV1Request>,
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteProjectEnvvarV1Request>,
   output: __S(104, __c13, 0) as any as S.Schema<SucceedResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: TriggerDevServiceErrors,
@@ -3522,7 +3572,7 @@ export const deleteScheduleV1: API.OperationMethod<
   DeleteScheduleV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DeleteScheduleV1Request>,
+  input: __S(232, __c29, 0) as any as S.Schema<DeleteScheduleV1Request>,
   output: __S(128, __c16, 0) as any as S.Schema<DeleteScheduleV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
@@ -3540,8 +3590,8 @@ export const disableWebhookEndpointV1: API.OperationMethod<
   DisableWebhookEndpointV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DisableWebhookEndpointV1Request>,
-  output: __S(242, __c30, 2) as any as S.Schema<DisableWebhookEndpointV1Response>,
+  input: __S(240, __c30, 0) as any as S.Schema<DisableWebhookEndpointV1Request>,
+  output: __S(250, __c31, 2) as any as S.Schema<DisableWebhookEndpointV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3558,8 +3608,8 @@ export const enableWebhookEndpointV1: API.OperationMethod<
   EnableWebhookEndpointV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<EnableWebhookEndpointV1Request>,
-  output: __S(242, __c30, 2) as any as S.Schema<EnableWebhookEndpointV1Response>,
+  input: __S(256, __c32, 0) as any as S.Schema<EnableWebhookEndpointV1Request>,
+  output: __S(250, __c31, 2) as any as S.Schema<EnableWebhookEndpointV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3576,8 +3626,8 @@ export const executeQueryV1: API.OperationMethod<
   ExecuteQueryV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<ExecuteQueryV1Request>,
-  output: __S(257, __c32, 1) as any as S.Schema<ExecuteQueryV1Response>,
+  input: __S(264, __c33, 0) as any as S.Schema<ExecuteQueryV1Request>,
+  output: __S(265, __c33, 1) as any as S.Schema<ExecuteQueryV1Response>,
   errors: [BadRequest],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3594,8 +3644,8 @@ export const getBatchResultsV1: API.OperationMethod<
   GetBatchResultsV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetBatchResultsV1Request>,
-  output: __S(274, __c34, 2) as any as S.Schema<GetBatchResultsV1Response>,
+  input: __S(280, __c35, 0) as any as S.Schema<GetBatchResultsV1Request>,
+  output: __S(282, __c35, 2) as any as S.Schema<GetBatchResultsV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3612,8 +3662,8 @@ export const getBatchV1: API.OperationMethod<
   GetBatchV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c36, 0) as any as S.Schema<GetBatchV1Request>,
-  output: __S(291, __c36, 3) as any as S.Schema<GetBatchV1Response>,
+  input: __S(296, __c37, 0) as any as S.Schema<GetBatchV1Request>,
+  output: __S(299, __c37, 3) as any as S.Schema<GetBatchV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3630,8 +3680,8 @@ export const getBulkActionV1: API.OperationMethod<
   GetBulkActionV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GetBulkActionV1Request>,
-  output: __S(305, __c38, 1) as any as S.Schema<BulkActionObject>,
+  input: __S(304, __c38, 0) as any as S.Schema<GetBulkActionV1Request>,
+  output: __S(313, __c39, 1) as any as S.Schema<BulkActionObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3648,8 +3698,8 @@ export const getConcurrencyLimitV1: API.OperationMethod<
   GetConcurrencyLimitV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(312, __c39, 0) as any as S.Schema<GetConcurrencyLimitV1Request>,
-  output: __S(313, __c39, 1) as any as S.Schema<GetConcurrencyLimitV1Response>,
+  input: __S(320, __c40, 0) as any as S.Schema<GetConcurrencyLimitV1Request>,
+  output: __S(321, __c40, 1) as any as S.Schema<GetConcurrencyLimitV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3666,7 +3716,7 @@ export const getDashboardV1: API.OperationMethod<
   GetDashboardV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<GetDashboardV1Request>,
+  input: __S(328, __c41, 0) as any as S.Schema<GetDashboardV1Request>,
   output: __S(667, __c83, 3) as any as S.Schema<DashboardObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
@@ -3684,8 +3734,8 @@ export const getDeploymentV1: API.OperationMethod<
   GetDeploymentV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(328, __c41, 0) as any as S.Schema<GetDeploymentV1Request>,
-  output: __S(332, __c41, 4) as any as S.Schema<GetDeploymentV1Response>,
+  input: __S(336, __c42, 0) as any as S.Schema<GetDeploymentV1Request>,
+  output: __S(340, __c42, 4) as any as S.Schema<GetDeploymentV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3702,8 +3752,8 @@ export const getErrorV1: API.OperationMethod<
   GetErrorV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<GetErrorV1Request>,
-  output: __S(344, __c43, 0) as any as S.Schema<ErrorObject>,
+  input: __S(344, __c43, 0) as any as S.Schema<GetErrorV1Request>,
+  output: __S(352, __c44, 0) as any as S.Schema<ErrorObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3720,8 +3770,8 @@ export const getLatestDeploymentV1: API.OperationMethod<
   GetLatestDeploymentV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<GetLatestDeploymentV1Request>,
-  output: __S(353, __c44, 1) as any as S.Schema<GetLatestDeploymentV1Response>,
+  input: __S(360, __c45, 0) as any as S.Schema<GetLatestDeploymentV1Request>,
+  output: __S(361, __c45, 1) as any as S.Schema<GetLatestDeploymentV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3738,8 +3788,8 @@ export const getProjectEnvvarV1: API.OperationMethod<
   GetProjectEnvvarV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<GetProjectEnvvarV1Request>,
-  output: __S(361, __c45, 1) as any as S.Schema<EnvVarValue>,
+  input: __S(368, __c46, 0) as any as S.Schema<GetProjectEnvvarV1Request>,
+  output: __S(369, __c46, 1) as any as S.Schema<EnvVarValue>,
   errors: [BadRequest, NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3756,8 +3806,8 @@ export const getQuerySchemaV1: API.OperationMethod<
   GetQuerySchemaV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c46, 0) as any as S.Schema<GetQuerySchemaV1Request>,
-  output: __S(373, __c46, 5) as any as S.Schema<GetQuerySchemaV1Response>,
+  input: __S(376, __c47, 0) as any as S.Schema<GetQuerySchemaV1Request>,
+  output: __S(381, __c47, 5) as any as S.Schema<GetQuerySchemaV1Response>,
   errors: [],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3774,8 +3824,8 @@ export const getQueueV1: API.OperationMethod<
   GetQueueV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<GetQueueV1Request>,
-  output: __S(385, __c48, 1) as any as S.Schema<QueueObject>,
+  input: __S(384, __c48, 0) as any as S.Schema<GetQueueV1Request>,
+  output: __S(393, __c49, 1) as any as S.Schema<QueueObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3792,8 +3842,8 @@ export const getRunEventsV1: API.OperationMethod<
   GetRunEventsV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<GetRunEventsV1Request>,
-  output: __S(399, __c49, 7) as any as S.Schema<GetRunEventsV1Response>,
+  input: __S(400, __c50, 0) as any as S.Schema<GetRunEventsV1Request>,
+  output: __S(407, __c50, 7) as any as S.Schema<GetRunEventsV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3810,8 +3860,8 @@ export const getRunResultV1: API.OperationMethod<
   GetRunResultV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<GetRunResultV1Request>,
-  output: __S(281, __c35, 1) as any as S.Schema<GetRunResultV1Response>,
+  input: __S(408, __c51, 0) as any as S.Schema<GetRunResultV1Request>,
+  output: __S(289, __c36, 1) as any as S.Schema<GetRunResultV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3828,8 +3878,8 @@ export const getRunTraceV1: API.OperationMethod<
   GetRunTraceV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<GetRunTraceV1Request>,
-  output: __S(409, __c51, 1) as any as S.Schema<GetRunTraceV1Response>,
+  input: __S(416, __c52, 0) as any as S.Schema<GetRunTraceV1Request>,
+  output: __S(417, __c52, 1) as any as S.Schema<GetRunTraceV1Response>,
   errors: [BadRequest, NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3846,8 +3896,8 @@ export const getRunV1: API.OperationMethod<
   GetRunV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<GetRunV1Request>,
-  output: __S(431, __c53, 7) as any as S.Schema<GetRunV1Response>,
+  input: __S(424, __c53, 0) as any as S.Schema<GetRunV1Request>,
+  output: __S(439, __c54, 7) as any as S.Schema<GetRunV1Response>,
   errors: [BadRequest, NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3864,8 +3914,8 @@ export const getScheduleV1: API.OperationMethod<
   GetScheduleV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<GetScheduleV1Request>,
-  output: __S(498, __c62, 2) as any as S.Schema<ScheduleObject>,
+  input: __S(440, __c55, 0) as any as S.Schema<GetScheduleV1Request>,
+  output: __S(506, __c63, 2) as any as S.Schema<ScheduleObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3882,7 +3932,7 @@ export const getSessionV1: API.OperationMethod<
   GetSessionV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<GetSessionV1Request>,
+  input: __S(448, __c56, 0) as any as S.Schema<GetSessionV1Request>,
   output: __S(88, __c11, 0) as any as S.Schema<SessionObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
@@ -3900,7 +3950,7 @@ export const getSkewProtectionThresholdV1: API.OperationMethod<
   GetSkewProtectionThresholdV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c56, 0) as any as S.Schema<GetSkewProtectionThresholdV1Request>,
+  input: __S(456, __c57, 0) as any as S.Schema<GetSkewProtectionThresholdV1Request>,
   output: __S(59, __c7, 3) as any as S.Schema<SkewProtectionThresholdState>,
   errors: [Forbidden],
   serviceErrors: TriggerDevServiceErrors,
@@ -3916,13 +3966,13 @@ export const getTimezonesV1: API.OperationMethod<
   GetTimezonesV1Request,
   GetTimezonesResult,
   GetTimezonesV1Error,
-  TriggerDevOpContext
+  TriggerDevPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<GetTimezonesV1Request>,
-  output: __S(457, __c57, 1) as any as S.Schema<GetTimezonesResult>,
+  input: __S(464, __c58, 0) as any as S.Schema<GetTimezonesV1Request>,
+  output: __S(465, __c58, 1) as any as S.Schema<GetTimezonesResult>,
   errors: [],
   serviceErrors: TriggerDevServiceErrors,
-  protocol: TriggerDevProtocol,
+  protocol: TriggerDevPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTimezonesV1",
@@ -3936,8 +3986,8 @@ export const getWaitpointTokenV1: API.OperationMethod<
   GetWaitpointTokenV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<GetWaitpointTokenV1Request>,
-  output: __S(472, __c59, 0) as any as S.Schema<WaitpointTokenObject>,
+  input: __S(472, __c59, 0) as any as S.Schema<GetWaitpointTokenV1Request>,
+  output: __S(480, __c60, 0) as any as S.Schema<WaitpointTokenObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3954,8 +4004,8 @@ export const getWebhookDeliveryV1: API.OperationMethod<
   GetWebhookDeliveryV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(505, __c63, 1) as any as S.Schema<GetWebhookDeliveryV1Request>,
-  output: __S(509, __c63, 5) as any as S.Schema<GetWebhookDeliveryV1Response>,
+  input: __S(512, __c64, 0) as any as S.Schema<GetWebhookDeliveryV1Request>,
+  output: __S(516, __c64, 4) as any as S.Schema<GetWebhookDeliveryV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3972,8 +4022,8 @@ export const getWebhookEndpointV1: API.OperationMethod<
   GetWebhookEndpointV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<GetWebhookEndpointV1Request>,
-  output: __S(242, __c30, 2) as any as S.Schema<GetWebhookEndpointV1Response>,
+  input: __S(536, __c67, 0) as any as S.Schema<GetWebhookEndpointV1Request>,
+  output: __S(250, __c31, 2) as any as S.Schema<GetWebhookEndpointV1Response>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -3990,8 +4040,8 @@ export const ignoreErrorV1: API.OperationMethod<
   IgnoreErrorV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<IgnoreErrorV1Request>,
-  output: __S(344, __c43, 0) as any as S.Schema<ErrorObject>,
+  input: __S(544, __c68, 0) as any as S.Schema<IgnoreErrorV1Request>,
+  output: __S(352, __c44, 0) as any as S.Schema<ErrorObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4008,8 +4058,8 @@ export const listBulkActionsV1: API.OperationMethod<
   ListBulkActionsV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(536, __c67, 0) as any as S.Schema<ListBulkActionsV1Request>,
-  output: __S(538, __c67, 2) as any as S.Schema<ListBulkActionsResult>,
+  input: __S(552, __c69, 0) as any as S.Schema<ListBulkActionsV1Request>,
+  output: __S(554, __c69, 2) as any as S.Schema<ListBulkActionsResult>,
   errors: [BadRequest],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4026,8 +4076,8 @@ export const listConcurrencyLimitsV1: API.OperationMethod<
   ListConcurrencyLimitsV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(560, __c70, 0) as any as S.Schema<ListConcurrencyLimitsV1Request>,
-  output: __S(562, __c70, 2) as any as S.Schema<ListConcurrencyLimitsV1Response>,
+  input: __S(576, __c72, 0) as any as S.Schema<ListConcurrencyLimitsV1Request>,
+  output: __S(578, __c72, 2) as any as S.Schema<ListConcurrencyLimitsV1Response>,
   errors: [],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4044,8 +4094,8 @@ export const listDashboardsV1: API.OperationMethod<
   ListDashboardsV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(584, __c73, 0) as any as S.Schema<ListDashboardsV1Request>,
-  output: __S(589, __c73, 5) as any as S.Schema<ListDashboardsV1Response>,
+  input: __S(600, __c75, 0) as any as S.Schema<ListDashboardsV1Request>,
+  output: __S(605, __c75, 5) as any as S.Schema<ListDashboardsV1Response>,
   errors: [],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4062,8 +4112,8 @@ export const listDeploymentsV1: API.OperationMethod<
   ListDeploymentsV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c74, 0) as any as S.Schema<ListDeploymentsV1Request>,
-  output: __S(596, __c74, 4) as any as S.Schema<ListDeploymentsV1Response>,
+  input: __S(608, __c76, 0) as any as S.Schema<ListDeploymentsV1Request>,
+  output: __S(612, __c76, 4) as any as S.Schema<ListDeploymentsV1Response>,
   errors: [],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4080,8 +4130,8 @@ export const listErrorsV1: API.OperationMethod<
   ListErrorsV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(601, __c75, 1) as any as S.Schema<ListErrorsV1Request>,
-  output: __S(604, __c75, 4) as any as S.Schema<ListErrorsResult>,
+  input: __S(617, __c77, 1) as any as S.Schema<ListErrorsV1Request>,
+  output: __S(620, __c77, 4) as any as S.Schema<ListErrorsResult>,
   errors: [BadRequest],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4098,8 +4148,8 @@ export const listProjectEnvvarsV1: API.OperationMethod<
   ListProjectEnvvarsV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(616, __c77, 0) as any as S.Schema<ListProjectEnvvarsV1Request>,
-  output: __S(617, __c77, 1) as any as S.Schema<ListProjectEnvvarsV1Response>,
+  input: __S(632, __c79, 0) as any as S.Schema<ListProjectEnvvarsV1Request>,
+  output: __S(635, __c79, 3) as any as S.Schema<ListProjectEnvvarsV1Response>,
   errors: [BadRequest, NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4116,8 +4166,8 @@ export const listProjectRunsV1: API.OperationMethod<
   ListProjectRunsV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(633, __c79, 1) as any as S.Schema<ListProjectRunsV1Request>,
-  output: __S(645, __c80, 5) as any as S.Schema<ListRunsResult>,
+  input: __S(641, __c80, 1) as any as S.Schema<ListProjectRunsV1Request>,
+  output: __S(654, __c81, 6) as any as S.Schema<ListRunsResult>,
   errors: [BadRequest],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4153,7 +4203,7 @@ export const listRunsV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(681, __c85, 1) as any as S.Schema<ListRunsV1Request>,
-  output: __S(645, __c80, 5) as any as S.Schema<ListRunsResult>,
+  output: __S(654, __c81, 6) as any as S.Schema<ListRunsResult>,
   errors: [BadRequest],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4188,8 +4238,8 @@ export const listSessionsV1: API.OperationMethod<
   ListSessionsV1Error,
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(697, __c87, 1) as any as S.Schema<ListSessionsV1Request>,
-  output: __S(699, __c87, 3) as any as S.Schema<ListSessionsResult>,
+  input: __S(698, __c87, 2) as any as S.Schema<ListSessionsV1Request>,
+  output: __S(700, __c87, 4) as any as S.Schema<ListSessionsResult>,
   errors: [BadRequest],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4279,7 +4329,7 @@ export const overrideQueueConcurrencyV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(736, __c92, 0) as any as S.Schema<OverrideQueueConcurrencyV1Request>,
-  output: __S(385, __c48, 1) as any as S.Schema<QueueObject>,
+  output: __S(393, __c49, 1) as any as S.Schema<QueueObject>,
   errors: [BadRequest, NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4297,7 +4347,7 @@ export const pauseConcurrencyLimitV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(744, __c93, 0) as any as S.Schema<PauseConcurrencyLimitV1Request>,
-  output: __S(577, __c72, 1) as any as S.Schema<ConcurrencyLimitObject>,
+  output: __S(593, __c74, 1) as any as S.Schema<ConcurrencyLimitObject>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4315,7 +4365,7 @@ export const pauseQueueV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(760, __c95, 0) as any as S.Schema<PauseQueueV1Request>,
-  output: __S(385, __c48, 1) as any as S.Schema<QueueObject>,
+  output: __S(393, __c49, 1) as any as S.Schema<QueueObject>,
   errors: [BadRequest, NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4410,7 +4460,7 @@ export const resetQueueConcurrencyV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c100, 0) as any as S.Schema<ResetQueueConcurrencyV1Request>,
-  output: __S(385, __c48, 1) as any as S.Schema<QueueObject>,
+  output: __S(393, __c49, 1) as any as S.Schema<QueueObject>,
   errors: [BadRequest, NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4428,7 +4478,7 @@ export const resolveErrorV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(808, __c101, 0) as any as S.Schema<ResolveErrorV1Request>,
-  output: __S(344, __c43, 0) as any as S.Schema<ErrorObject>,
+  output: __S(352, __c44, 0) as any as S.Schema<ErrorObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4482,7 +4532,7 @@ export const runRescheduleV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(832, __c104, 0) as any as S.Schema<RunRescheduleV1Request>,
-  output: __S(431, __c53, 7) as any as S.Schema<RunRescheduleV1Response>,
+  output: __S(439, __c54, 7) as any as S.Schema<RunRescheduleV1Response>,
   errors: [BadRequest, NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4533,7 +4583,7 @@ export const setWebhookEndpointSecretV1: API.OperationMethod<
 }));
 
 export type TriggerBatchTaskByIdV1Error = BadRequest | NotFound | TriggerDevOpError;
-/** Batch trigger a specific task Batch trigger a specific task with up to 1,000 payloads. All items in the batch run the same task. */
+/** Batch trigger a specific task Batch trigger a specific task with up to 100 payloads. All items in the batch run the same task. The request body can be at most 3MB. To trigger up to 1,000 items, use `batchTrigger()` in SDK 4.3.1+. */
 export const triggerBatchTaskByIdV1: API.OperationMethod<
   TriggerBatchTaskByIdV1Request,
   BatchTriggerTaskResponse,
@@ -4595,7 +4645,7 @@ export const unresolveErrorV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(904, __c113, 0) as any as S.Schema<UnresolveErrorV1Request>,
-  output: __S(344, __c43, 0) as any as S.Schema<ErrorObject>,
+  output: __S(352, __c44, 0) as any as S.Schema<ErrorObject>,
   errors: [NotFound],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4640,7 +4690,12 @@ export const updateDashboardWidgetV1: API.OperationMethod<
   span: "UpdateDashboardWidgetV1",
 }));
 
-export type UpdateProjectEnvvarV1Error = BadRequest | NotFound | Conflict | TriggerDevOpError;
+export type UpdateProjectEnvvarV1Error =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | TriggerDevOpError;
 /** Update environment variable Update a specific environment variable for a specific project and environment. */
 export const updateProjectEnvvarV1: API.OperationMethod<
   UpdateProjectEnvvarV1Request,
@@ -4650,7 +4705,7 @@ export const updateProjectEnvvarV1: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(928, __c116, 0) as any as S.Schema<UpdateProjectEnvvarV1Request>,
   output: __S(104, __c13, 0) as any as S.Schema<SucceedResponse>,
-  errors: [BadRequest, NotFound, Conflict],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
   retry: Retry.Retry,
@@ -4685,7 +4740,7 @@ export const updateScheduleV1: API.OperationMethod<
   TriggerDevOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(960, __c120, 0) as any as S.Schema<UpdateScheduleV1Request>,
-  output: __S(498, __c62, 2) as any as S.Schema<ScheduleObject>,
+  output: __S(506, __c63, 2) as any as S.Schema<ScheduleObject>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
@@ -4712,7 +4767,12 @@ export const updateSessionV1: API.OperationMethod<
   span: "UpdateSessionV1",
 }));
 
-export type UploadProjectEnvvarsV1Error = BadRequest | NotFound | Conflict | TriggerDevOpError;
+export type UploadProjectEnvvarsV1Error =
+  | BadRequest
+  | Forbidden
+  | NotFound
+  | Conflict
+  | TriggerDevOpError;
 /** Upload environment variables Upload mulitple environment variables for a specific project and environment. */
 export const uploadProjectEnvvarsV1: API.OperationMethod<
   UploadProjectEnvvarsV1Request,
@@ -4722,7 +4782,7 @@ export const uploadProjectEnvvarsV1: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(976, __c122, 0) as any as S.Schema<UploadProjectEnvvarsV1Request>,
   output: __S(104, __c13, 0) as any as S.Schema<SucceedResponse>,
-  errors: [BadRequest, NotFound, Conflict],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: TriggerDevServiceErrors,
   protocol: TriggerDevProtocol,
   retry: Retry.Retry,
@@ -5018,6 +5078,7 @@ function __c19(j: number): any {
           env: S.String.pipe(T.Label()),
           name: S.String,
           value: S.String,
+          availability: S.optional(__S(160, __c20, 0)),
         }).pipe(
           T.Http({ method: "POST", uri: "/api/v1/projects/{projectRef}/envvars/{env}", code: 200 }),
         ),
@@ -5025,6 +5086,17 @@ function __c19(j: number): any {
   }
 }
 function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          runs: S.Boolean,
+          builds: S.Boolean,
+        }),
+      ).annotate({ identifier: "EnvVarAvailability" });
+  }
+}
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5038,7 +5110,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "CreateScheduleV1Request" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5075,7 +5147,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "CreateSessionV1Response" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5096,7 +5168,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "CreateWaitpointTokenResponse" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
@@ -5104,7 +5176,7 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endpointId: S.String.pipe(T.Label()),
-          match: S.optional(__S(184, __c23, 0)),
+          match: S.optional(__S(192, __c24, 0)),
           filter: S.optional(S.String),
           timeout: S.optional(S.String),
           tags: S.optional(S.Unknown),
@@ -5129,7 +5201,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "CreateWebhookWaiterResponse" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5141,7 +5213,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeactivateScheduleV1Request" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5153,7 +5225,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteDashboardV1Request" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5171,7 +5243,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteDashboardWidgetV1Request" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5189,7 +5261,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteProjectEnvvarV1Request" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5199,7 +5271,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteScheduleV1Request" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5215,7 +5287,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DisableWebhookEndpointV1Request" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5227,7 +5299,7 @@ function __c30(j: number): any {
         }),
       ).annotate({ identifier: "DisableWebhookEndpointV1ResponseSubscribersItem" });
     case 1:
-      return S.Array(__S(240, __c30, 0));
+      return S.Array(__S(248, __c31, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5242,13 +5314,13 @@ function __c30(j: number): any {
           url: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          subscribers: __S(241, __c30, 1),
+          subscribers: __S(249, __c31, 1),
           setupPrompt: S.String,
         }),
       ).annotate({ identifier: "DisableWebhookEndpointV1Response" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5264,7 +5336,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "EnableWebhookEndpointV1Request" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5283,7 +5355,7 @@ function __c32(j: number): any {
       });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5295,7 +5367,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "WebhookWaiterErrorResponse" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5304,17 +5376,17 @@ function __c34(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/batches/{batchId}/results", code: 200 })),
       ).annotate({ identifier: "GetBatchResultsV1Request" });
     case 1:
-      return S.Array(__S(281, __c35, 1));
+      return S.Array(__S(289, __c36, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          items: S.optional(__S(273, __c34, 1)),
+          items: S.optional(__S(281, __c35, 1)),
         }),
       ).annotate({ identifier: "GetBatchResultsV1Response" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5330,13 +5402,13 @@ function __c35(j: number): any {
           output: S.optional(S.String),
           outputType: S.optional(S.String),
           error: S.optional(S.Unknown),
-          usage: S.optional(__S(280, __c35, 0)),
+          usage: S.optional(__S(288, __c36, 0)),
           taskIdentifier: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetBatchResultsV1ResponseItemsItem" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5354,7 +5426,7 @@ function __c36(j: number): any {
         }),
       ).annotate({ identifier: "GetBatchV1ResponseErrorsItem" });
     case 2:
-      return S.Array(__S(289, __c36, 1));
+      return S.Array(__S(297, __c37, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5367,12 +5439,12 @@ function __c36(j: number): any {
           runs: S.optional(__S(16, __c2, 0)),
           successfulRunCount: S.optional(S.NullOr(S.Number)),
           failedRunCount: S.optional(S.NullOr(S.Number)),
-          errors: S.optional(S.NullOr(__S(290, __c36, 2))),
+          errors: S.optional(S.NullOr(__S(298, __c37, 2))),
         }),
       ).annotate({ identifier: "GetBatchV1Response" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5382,7 +5454,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "GetBulkActionV1Request" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5399,14 +5471,14 @@ function __c38(j: number): any {
           name: S.optional(S.String),
           type: S.String,
           status: S.String,
-          counts: __S(304, __c38, 0),
+          counts: __S(312, __c39, 0),
           createdAt: S.String,
           completedAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "BulkActionObject" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5421,7 +5493,7 @@ function __c39(j: number): any {
       });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5433,7 +5505,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetDashboardV1Request" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5451,13 +5523,13 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "GetDeploymentV1ResponseWorkerTasksItem" });
     case 2:
-      return S.Array(__S(329, __c41, 1));
+      return S.Array(__S(337, __c42, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
           version: S.optional(S.String),
-          tasks: S.optional(__S(330, __c41, 2)),
+          tasks: S.optional(__S(338, __c42, 2)),
         }),
       ).annotate({ identifier: "GetDeploymentV1ResponseWorker" });
     case 4:
@@ -5473,12 +5545,12 @@ function __c41(j: number): any {
           externalId: S.optional(S.String),
           externalBuildData: S.optional(S.NullOr(S.Unknown)),
           errorData: S.optional(S.NullOr(S.Unknown)),
-          worker: S.optional(S.NullOr(__S(331, __c41, 3))),
+          worker: S.optional(S.NullOr(__S(339, __c42, 3))),
         }),
       ).annotate({ identifier: "GetDeploymentV1Response" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5488,7 +5560,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetErrorV1Request" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5516,7 +5588,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "ErrorObject" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5536,7 +5608,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetLatestDeploymentV1Response" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5556,11 +5628,12 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           value: S.String,
+          availability: S.optional(__S(160, __c20, 0)),
         }),
       ).annotate({ identifier: "EnvVarValue" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5578,27 +5651,27 @@ function __c46(j: number): any {
         }),
       ).annotate({ identifier: "GetQuerySchemaV1ResponseTablesItemColumnsItem" });
     case 2:
-      return S.Array(__S(369, __c46, 1));
+      return S.Array(__S(377, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
           description: S.optional(S.String),
           timeColumn: S.optional(S.String),
-          columns: S.optional(__S(370, __c46, 2)),
+          columns: S.optional(__S(378, __c47, 2)),
         }),
       ).annotate({ identifier: "GetQuerySchemaV1ResponseTablesItem" });
     case 4:
-      return S.Array(__S(371, __c46, 3));
+      return S.Array(__S(379, __c47, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          tables: S.optional(__S(372, __c46, 4)),
+          tables: S.optional(__S(380, __c47, 4)),
         }),
       ).annotate({ identifier: "GetQuerySchemaV1Response" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5609,7 +5682,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetQueueV1Request" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5632,12 +5705,12 @@ function __c48(j: number): any {
           queued: S.Number,
           paused: S.Boolean,
           concurrencyLimit: S.optional(S.NullOr(S.Number)),
-          concurrency: S.optional(__S(384, __c48, 0)),
+          concurrency: S.optional(__S(392, __c49, 0)),
         }),
       ).annotate({ identifier: "QueueObject" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5654,7 +5727,7 @@ function __c49(j: number): any {
         }),
       ).annotate({ identifier: "GetRunEventsV1ResponseEventsItemEventsItem" });
     case 2:
-      return S.Array(__S(393, __c49, 1));
+      return S.Array(__S(401, __c50, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5667,7 +5740,7 @@ function __c49(j: number): any {
         S.Struct({
           icon: S.optional(S.String),
           variant: S.optional(S.String),
-          accessory: S.optional(__S(395, __c49, 3)),
+          accessory: S.optional(__S(403, __c50, 3)),
         }),
       ).annotate({ identifier: "GetRunEventsV1ResponseEventsItemStyle" });
     case 5:
@@ -5686,21 +5759,21 @@ function __c49(j: number): any {
           kind: S.optional(S.String),
           attemptNumber: S.optional(S.NullOr(S.Number)),
           taskSlug: S.optional(S.String),
-          events: S.optional(__S(394, __c49, 2)),
-          style: S.optional(__S(396, __c49, 4)),
+          events: S.optional(__S(402, __c50, 2)),
+          style: S.optional(__S(404, __c50, 4)),
         }),
       ).annotate({ identifier: "GetRunEventsV1ResponseEventsItem" });
     case 6:
-      return S.Array(__S(397, __c49, 5));
+      return S.Array(__S(405, __c50, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          events: S.optional(__S(398, __c49, 6)),
+          events: S.optional(__S(406, __c50, 6)),
         }),
       ).annotate({ identifier: "GetRunEventsV1Response" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5710,7 +5783,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetRunResultV1Request" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5726,7 +5799,7 @@ function __c51(j: number): any {
       });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5736,7 +5809,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetRunV1Request" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5765,13 +5838,13 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "CommonRunObject" });
     case 1:
-      return S.Array(__S(424, __c53, 0));
+      return S.Array(__S(432, __c54, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          root: S.optional(__S(424, __c53, 0)),
-          parent: S.optional(__S(424, __c53, 0)),
-          children: S.optional(__S(425, __c53, 1)),
+          root: S.optional(__S(432, __c54, 0)),
+          parent: S.optional(__S(432, __c54, 0)),
+          children: S.optional(__S(433, __c54, 1)),
         }),
       ).annotate({ identifier: "GetRunV1ResponseRelatedRuns" });
     case 3:
@@ -5780,7 +5853,7 @@ function __c53(j: number): any {
           id: S.String,
           externalId: S.optional(S.String),
           deduplicationKey: S.optional(S.String),
-          generator: __S(488, __c61, 0),
+          generator: __S(496, __c62, 0),
         }),
       ).annotate({ identifier: "GetRunV1ResponseSchedule" });
     case 4:
@@ -5796,7 +5869,7 @@ function __c53(j: number): any {
         S.Struct({
           id: S.String,
           status: S.String,
-          error: S.optional(__S(428, __c53, 4)),
+          error: S.optional(__S(436, __c54, 4)),
           createdAt: S.String,
           updatedAt: S.String,
           startedAt: S.optional(S.String),
@@ -5804,7 +5877,7 @@ function __c53(j: number): any {
         }),
       ).annotate({ identifier: "GetRunV1ResponseAttemptsItem" });
     case 6:
-      return S.Array(__S(429, __c53, 5));
+      return S.Array(__S(437, __c54, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -5833,14 +5906,16 @@ function __c53(j: number): any {
           payloadPresignedUrl: S.optional(S.String),
           output: S.optional(S.Unknown),
           outputPresignedUrl: S.optional(S.String),
-          relatedRuns: S.optional(__S(426, __c53, 2)),
-          schedule: S.optional(__S(427, __c53, 3)),
-          attempts: __S(430, __c53, 6),
+          relatedRuns: S.optional(__S(434, __c54, 2)),
+          schedule: S.optional(__S(435, __c54, 3)),
+          attemptCount: S.Number,
+          error: S.optional(__S(436, __c54, 4)),
+          attempts: __S(438, __c54, 6),
         }),
       ).annotate({ identifier: "GetRunV1Response" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5850,7 +5925,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetScheduleV1Request" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5860,7 +5935,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetSessionV1Request" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5874,7 +5949,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetSkewProtectionThresholdV1Request" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5890,7 +5965,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "GetTimezonesResult" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5902,7 +5977,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetWaitpointTokenV1Request" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5923,7 +5998,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "WaitpointTokenObject" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5935,7 +6010,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ActivateScheduleV1Request" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5947,7 +6022,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "ScheduleObjectGenerator" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5958,7 +6033,7 @@ function __c62(j: number): any {
         }),
       ).annotate({ identifier: "ScheduleEnvironment" });
     case 1:
-      return S.Array(__S(496, __c62, 0));
+      return S.Array(__S(504, __c63, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -5968,19 +6043,17 @@ function __c62(j: number): any {
           active: S.optional(S.Boolean),
           deduplicationKey: S.optional(S.String),
           externalId: S.optional(S.String),
-          generator: S.optional(__S(488, __c61, 0)),
+          generator: S.optional(__S(496, __c62, 0)),
           timezone: S.optional(S.String),
           nextRun: S.optional(S.String),
-          environments: S.optional(__S(497, __c62, 1)),
+          environments: S.optional(__S(505, __c63, 1)),
         }),
       ).annotate({ identifier: "ScheduleObject" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, S.String);
-    case 1:
       return S.suspend(() =>
         S.Struct({
           deliveryId: S.String.pipe(T.Label()),
@@ -5988,7 +6061,7 @@ function __c63(j: number): any {
           T.Http({ method: "GET", uri: "/api/v1/webhooks/deliveries/{deliveryId}", code: 200 }),
         ),
       ).annotate({ identifier: "GetWebhookDeliveryV1Request" });
-    case 2:
+    case 1:
       return S.suspend(() =>
         S.Struct({
           matched: S.Number,
@@ -5996,7 +6069,7 @@ function __c63(j: number): any {
           failed: S.Number,
         }),
       ).annotate({ identifier: "WebhookDeliveryTargetWaiters" });
-    case 3:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
@@ -6006,16 +6079,16 @@ function __c63(j: number): any {
           error: S.NullOr(S.String),
           runId: S.NullOr(S.String),
           sessionId: S.NullOr(S.String),
-          waiters: S.NullOr(__S(506, __c63, 2)),
+          waiters: S.NullOr(__S(513, __c64, 1)),
         }),
       ).annotate({ identifier: "WebhookDeliveryTarget" });
+    case 3:
+      return S.Array(__S(514, __c64, 2));
     case 4:
-      return S.Array(__S(507, __c63, 3));
-    case 5:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          endpoint: S.NullOr(__S(512, __c64, 0)),
+          endpoint: S.NullOr(__S(520, __c65, 0)),
           status: S.String,
           externalDeliveryId: S.String,
           isTest: S.Boolean,
@@ -6023,17 +6096,17 @@ function __c63(j: number): any {
           processedAt: S.NullOr(S.String),
           idempotencyKey: S.String,
           event: S.Unknown,
-          headers: S.NullOr(__S(504, __c63, 0)),
+          headers: S.NullOr(__S(528, __c66, 0)),
           rawBodyHash: S.NullOr(S.String),
           error: S.NullOr(S.String),
           filterReason: S.NullOr(S.String),
-          targets: __S(508, __c63, 4),
+          targets: __S(515, __c64, 3),
           updatedAt: S.String,
         }),
       ).annotate({ identifier: "GetWebhookDeliveryV1Response" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6044,7 +6117,13 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetWebhookDeliveryV1ResponseEndpoint" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Record(S.String, S.String);
+  }
+}
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6056,7 +6135,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetWebhookEndpointV1Request" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6070,26 +6149,26 @@ function __c66(j: number): any {
       ).annotate({ identifier: "IgnoreErrorV1Request" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(544, __c68, 0).pipe(T.Query())),
+          page: S.optional(__S(560, __c70, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/bulk-actions", code: 200 })),
       ).annotate({ identifier: "ListBulkActionsV1Request" });
     case 1:
-      return S.Array(__S(305, __c38, 1));
+      return S.Array(__S(313, __c39, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(537, __c67, 1),
-          pagination: __S(552, __c69, 0),
+          data: __S(553, __c69, 1),
+          pagination: __S(568, __c71, 0),
         }),
       ).annotate({ identifier: "ListBulkActionsResult" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6101,7 +6180,7 @@ function __c68(j: number): any {
       ).annotate({ identifier: "ListBulkActionsV1RequestPage" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6112,7 +6191,7 @@ function __c69(j: number): any {
       ).annotate({ identifier: "ListBulkActionsResultPagination" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6122,17 +6201,17 @@ function __c70(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/concurrency-limits", code: 200 })),
       ).annotate({ identifier: "ListConcurrencyLimitsV1Request" });
     case 1:
-      return S.Array(__S(577, __c72, 1));
+      return S.Array(__S(593, __c74, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(561, __c70, 1)),
-          pagination: S.optional(__S(568, __c71, 0)),
+          data: S.optional(__S(577, __c72, 1)),
+          pagination: S.optional(__S(584, __c73, 0)),
         }),
       ).annotate({ identifier: "ListConcurrencyLimitsV1Response" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6144,7 +6223,7 @@ function __c71(j: number): any {
       ).annotate({ identifier: "ListConcurrencyLimitsV1ResponsePagination" });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6160,8 +6239,8 @@ function __c72(j: number): any {
         S.Struct({
           id: S.String,
           name: S.String,
-          perKey: __S(576, __c72, 0),
-          total: __S(576, __c72, 0),
+          perKey: __S(592, __c74, 0),
+          total: __S(592, __c74, 0),
           running: S.Number,
           queued: S.Number,
           paused: S.optional(S.Boolean),
@@ -6169,7 +6248,7 @@ function __c72(j: number): any {
       ).annotate({ identifier: "ConcurrencyLimitObject" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6185,7 +6264,7 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "ListDashboardsV1ResponseDashboardsItemWidgetsItem" });
     case 2:
-      return S.Array(__S(585, __c73, 1));
+      return S.Array(__S(601, __c75, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6193,20 +6272,20 @@ function __c73(j: number): any {
           title: S.optional(S.String),
           type: S.optional(S.String),
           description: S.optional(S.String),
-          widgets: S.optional(__S(586, __c73, 2)),
+          widgets: S.optional(__S(602, __c75, 2)),
         }),
       ).annotate({ identifier: "ListDashboardsV1ResponseDashboardsItem" });
     case 4:
-      return S.Array(__S(587, __c73, 3));
+      return S.Array(__S(603, __c75, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          dashboards: S.optional(__S(588, __c73, 4)),
+          dashboards: S.optional(__S(604, __c75, 4)),
         }),
       ).annotate({ identifier: "ListDashboardsV1Response" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6236,7 +6315,7 @@ function __c74(j: number): any {
         }),
       ).annotate({ identifier: "ListDeploymentsV1ResponseDataItem" });
     case 2:
-      return S.Array(__S(593, __c74, 1));
+      return S.Array(__S(609, __c76, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6246,20 +6325,20 @@ function __c74(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(594, __c74, 2)),
-          pagination: S.optional(__S(595, __c74, 3)),
+          data: S.optional(__S(610, __c76, 2)),
+          pagination: S.optional(__S(611, __c76, 3)),
         }),
       ).annotate({ identifier: "ListDeploymentsV1Response" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           taskIdentifier: S.optional(__S(16, __c2, 0)),
           version: S.optional(__S(16, __c2, 0)),
-          status: S.optional(__S(608, __c76, 0)),
+          status: S.optional(__S(624, __c78, 0)),
           search: S.optional(S.String),
           from: S.optional(S.String),
           to: S.optional(S.String),
@@ -6269,8 +6348,8 @@ function __c75(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(544, __c68, 0).pipe(T.Query())),
-          filter: S.optional(__S(600, __c75, 0).pipe(T.Query())),
+          page: S.optional(__S(560, __c70, 0).pipe(T.Query(), T.DeepObject())),
+          filter: S.optional(__S(616, __c77, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/errors", code: 200 })),
       ).annotate({ identifier: "ListErrorsV1Request" });
     case 2:
@@ -6290,23 +6369,23 @@ function __c75(j: number): any {
         }),
       ).annotate({ identifier: "ErrorListItem" });
     case 3:
-      return S.Array(__S(602, __c75, 2));
+      return S.Array(__S(618, __c77, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(603, __c75, 3)),
-          pagination: S.optional(__S(552, __c69, 0)),
+          data: S.optional(__S(619, __c77, 3)),
+          pagination: S.optional(__S(568, __c71, 0)),
         }),
       ).annotate({ identifier: "ListErrorsResult" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6318,49 +6397,19 @@ function __c77(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectEnvvarsV1Request" });
     case 1:
-      return S.suspend(() => __S(625, __c78, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListProjectEnvvarsV1Response",
-      });
-  }
-}
-function __c78(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           value: S.String,
+          availability: S.optional(__S(160, __c20, 0)),
         }),
       ).annotate({ identifier: "EnvVar" });
-    case 1:
-      return S.Array(__S(624, __c78, 0));
-  }
-}
-function __c79(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.optional(__S(648, __c81, 0)),
-          status: S.optional(__S(608, __c76, 0)),
-          taskIdentifier: S.optional(__S(16, __c2, 0)),
-          version: S.optional(__S(16, __c2, 0)),
-          bulkAction: S.optional(S.String),
-          schedule: S.optional(S.String),
-          isTest: S.optional(S.Boolean),
-          tag: S.optional(__S(16, __c2, 0)),
-          error: S.optional(S.String),
-          env: S.optional(__S(608, __c76, 0)),
-        }),
-      ).annotate({ identifier: "ListProjectRunsV1RequestFilter" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          projectRef: S.String.pipe(T.Label()),
-          page: S.optional(__S(544, __c68, 0).pipe(T.Query())),
-          filter: S.optional(__S(632, __c79, 0).pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/api/v1/projects/{projectRef}/runs", code: 200 })),
-      ).annotate({ identifier: "ListProjectRunsV1Request" });
+    case 2:
+      return S.Array(__S(633, __c79, 1));
+    case 3:
+      return S.suspend(() => __S(634, __c79, 2).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListProjectEnvvarsV1Response",
+      });
   }
 }
 function __c80(j: number): any {
@@ -6368,19 +6417,54 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          createdAt: S.optional(__S(648, __c81, 0)),
+          status: S.optional(__S(624, __c78, 0)),
+          taskIdentifier: S.optional(__S(16, __c2, 0)),
+          version: S.optional(__S(16, __c2, 0)),
+          bulkAction: S.optional(S.String),
+          schedule: S.optional(S.String),
+          isTest: S.optional(S.Boolean),
+          tag: S.optional(__S(16, __c2, 0)),
+          error: S.optional(S.String),
+          env: S.optional(__S(624, __c78, 0)),
+        }),
+      ).annotate({ identifier: "ListProjectRunsV1RequestFilter" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          projectRef: S.String.pipe(T.Label()),
+          page: S.optional(__S(560, __c70, 0).pipe(T.Query(), T.DeepObject())),
+          filter: S.optional(__S(640, __c80, 0).pipe(T.Query(), T.DeepObject())),
+        }).pipe(T.Http({ method: "GET", uri: "/api/v1/projects/{projectRef}/runs", code: 200 })),
+      ).annotate({ identifier: "ListProjectRunsV1Request" });
+  }
+}
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          from: S.optional(S.String),
+          to: S.optional(S.String),
+          period: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ListProjectRunsV1RequestFilterCreatedAt" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String,
           name: S.String,
           user: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListRunItemEnv" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           status: S.String,
           taskIdentifier: S.String,
           version: S.optional(S.String),
-          env: __S(640, __c80, 0),
+          env: __S(649, __c81, 1),
           idempotencyKey: S.optional(S.String),
           isTest: S.Boolean,
           createdAt: S.String,
@@ -6396,9 +6480,9 @@ function __c80(j: number): any {
           durationMs: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListRunItem" });
-    case 2:
-      return S.Array(__S(641, __c80, 1));
     case 3:
+      return S.Array(__S(650, __c81, 2));
+    case 4:
       return S.suspend(() =>
         S.Struct({
           period: S.optional(S.String),
@@ -6407,32 +6491,20 @@ function __c80(j: number): any {
           isDefault: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ListRunsResultAppliedFiltersCreatedAt" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.optional(__S(643, __c80, 3)),
-        }),
-      ).annotate({ identifier: "ListRunsResultAppliedFilters" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(642, __c80, 2)),
-          pagination: S.optional(__S(552, __c69, 0)),
-          appliedFilters: S.optional(__S(644, __c80, 4)),
+          createdAt: S.optional(__S(652, __c81, 4)),
         }),
-      ).annotate({ identifier: "ListRunsResult" });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
+      ).annotate({ identifier: "ListRunsResultAppliedFilters" });
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          from: S.optional(S.String),
-          to: S.optional(S.String),
-          period: S.optional(S.String),
+          data: S.optional(__S(651, __c81, 3)),
+          pagination: S.optional(__S(568, __c71, 0)),
+          appliedFilters: S.optional(__S(653, __c81, 5)),
         }),
-      ).annotate({ identifier: "ListProjectRunsV1RequestFilterCreatedAt" });
+      ).annotate({ identifier: "ListRunsResult" });
   }
 }
 function __c82(j: number): any {
@@ -6513,12 +6585,12 @@ function __c84(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/queues", code: 200 })),
       ).annotate({ identifier: "ListQueuesV1Request" });
     case 1:
-      return S.Array(__S(385, __c48, 1));
+      return S.Array(__S(393, __c49, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: __S(673, __c84, 1),
-          pagination: __S(568, __c71, 0),
+          pagination: __S(584, __c73, 0),
         }),
       ).annotate({ identifier: "ListQueuesResult" });
   }
@@ -6529,7 +6601,7 @@ function __c85(j: number): any {
       return S.suspend(() =>
         S.Struct({
           createdAt: S.optional(__S(648, __c81, 0)),
-          status: S.optional(__S(608, __c76, 0)),
+          status: S.optional(__S(624, __c78, 0)),
           taskIdentifier: S.optional(__S(16, __c2, 0)),
           version: S.optional(__S(16, __c2, 0)),
           bulkAction: S.optional(S.String),
@@ -6542,8 +6614,8 @@ function __c85(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(544, __c68, 0).pipe(T.Query())),
-          filter: S.optional(__S(680, __c85, 0).pipe(T.Query())),
+          page: S.optional(__S(560, __c70, 0).pipe(T.Query(), T.DeepObject())),
+          filter: S.optional(__S(680, __c85, 0).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/runs", code: 200 })),
       ).annotate({ identifier: "ListRunsV1Request" });
   }
@@ -6558,12 +6630,12 @@ function __c86(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/schedules", code: 200 })),
       ).annotate({ identifier: "ListSchedulesV1Request" });
     case 1:
-      return S.Array(__S(498, __c62, 2));
+      return S.Array(__S(506, __c63, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           data: S.optional(__S(689, __c86, 1)),
-          pagination: S.optional(__S(568, __c71, 0)),
+          pagination: S.optional(__S(584, __c73, 0)),
         }),
       ).annotate({ identifier: "ListSchedulesResult" });
   }
@@ -6573,28 +6645,36 @@ function __c87(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          from: S.optional(S.Number),
+          to: S.optional(S.Number),
+          period: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SessionsFilterCreatedAt" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
           type: S.optional(__S(16, __c2, 0)),
           tags: S.optional(__S(16, __c2, 0)),
           taskIdentifier: S.optional(__S(16, __c2, 0)),
           externalId: S.optional(S.String),
-          status: S.optional(__S(608, __c76, 0)),
-          createdAt: S.optional(__S(648, __c81, 0)),
+          status: S.optional(__S(624, __c78, 0)),
+          createdAt: S.optional(__S(696, __c87, 0)),
         }),
       ).annotate({ identifier: "SessionsFilter" });
-    case 1:
+    case 2:
       return S.suspend(() =>
         S.Struct({
-          page: S.optional(__S(544, __c68, 0).pipe(T.Query())),
-          filter: S.optional(__S(696, __c87, 0).pipe(T.Query())),
+          page: S.optional(__S(560, __c70, 0).pipe(T.Query(), T.DeepObject())),
+          filter: S.optional(__S(697, __c87, 1).pipe(T.Query(), T.DeepObject())),
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/sessions", code: 200 })),
       ).annotate({ identifier: "ListSessionsV1Request" });
-    case 2:
-      return S.Array(__S(88, __c11, 0));
     case 3:
+      return S.Array(__S(88, __c11, 0));
+    case 4:
       return S.suspend(() =>
         S.Struct({
-          data: S.optional(__S(698, __c87, 2)),
-          pagination: S.optional(__S(552, __c69, 0)),
+          data: S.optional(__S(699, __c87, 3)),
+          pagination: S.optional(__S(568, __c71, 0)),
         }),
       ).annotate({ identifier: "ListSessionsResult" });
   }
@@ -6618,7 +6698,7 @@ function __c88(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/api/v1/waitpoints/tokens", code: 200 })),
       ).annotate({ identifier: "ListWaitpointTokensV1Request" });
     case 1:
-      return S.Array(__S(472, __c59, 0));
+      return S.Array(__S(480, __c60, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -6654,7 +6734,7 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
-          endpoint: S.NullOr(__S(512, __c64, 0)),
+          endpoint: S.NullOr(__S(520, __c65, 0)),
           status: S.String,
           externalDeliveryId: S.String,
           isTest: S.Boolean,
@@ -6668,7 +6748,7 @@ function __c89(j: number): any {
       return S.suspend(() =>
         S.Struct({
           data: __S(714, __c89, 2),
-          pagination: __S(552, __c69, 0),
+          pagination: __S(568, __c71, 0),
         }),
       ).annotate({ identifier: "ListWebhookDeliveriesResult" });
   }
@@ -7069,7 +7149,6 @@ function __c110(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          concurrencyLimit: S.optional(S.Number),
         }),
       ).annotate({ identifier: "QueueOptions" });
     case 1:
@@ -7179,6 +7258,7 @@ function __c116(j: number): any {
           env: S.String.pipe(T.Label()),
           name: S.String.pipe(T.Label()),
           value: S.String,
+          availability: S.optional(__S(160, __c20, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -7260,8 +7340,9 @@ function __c122(j: number): any {
         S.Struct({
           projectRef: S.String.pipe(T.Label()),
           env: S.String.pipe(T.Label()),
-          variables: __S(625, __c78, 1),
+          variables: __S(528, __c66, 0),
           override: S.optional(S.Boolean),
+          availability: S.optional(__S(160, __c20, 0)),
         }).pipe(
           T.Http({
             method: "POST",

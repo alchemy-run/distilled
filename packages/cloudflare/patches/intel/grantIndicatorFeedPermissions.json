@@ -1,0 +1,17 @@
+{
+  "description": "Align intel#IndicatorFeedsPermissionsCreate with distilled cloudflare/intel createIndicatorFeedPermission",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.intel#GrantIndicatorFeedPermissions/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.intel#IndicatorFeedNotFound"
+        },
+        {
+          "target": "com.cloudflare.intel#Forbidden"
+        }
+      ]
+    }
+  ]
+}

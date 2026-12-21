@@ -261,7 +261,7 @@ export interface CancelChannelHandshakeResponse {
   channelHandshakeDetail?: CancelChannelHandshakeDetail | undefined;
 }
 export type ChannelContractType = "MANAGED_SERVICES_ATTESTATION" | (string & {});
-export type ChannelContractLegalEntityName = string | redacted.Redacted<string>;
+export type ChannelContractLegalEntityName = redacted.Redacted<string>;
 export type RelationshipIdentifier = string;
 export type ProgramManagementAccountIdentifier = string;
 export type AccountId = string;
@@ -290,18 +290,18 @@ export interface Address {
   addressLine: string;
   addressLine2?: string | undefined;
 }
-export type ChannelContractSignatoryName = string | redacted.Redacted<string>;
-export type ChannelContractSignatoryEmail = string | redacted.Redacted<string>;
+export type ChannelContractSignatoryName = redacted.Redacted<string>;
+export type ChannelContractSignatoryEmail = redacted.Redacted<string>;
 export interface ManagedServicesAttestationPayload {
-  legalEntityName: string | redacted.Redacted<string>;
+  legalEntityName: redacted.Redacted<string>;
   relationshipIdentifier: string;
   programManagementAccountIdentifier: string;
   memberAccountIds?: string[] | undefined;
   endDate: Date;
   supportedServices: ManagedServicesSupportedService[];
   legalEntityAddress: Address;
-  signatoryName: string | redacted.Redacted<string>;
-  signatoryEmail: string | redacted.Redacted<string>;
+  signatoryName: redacted.Redacted<string>;
+  signatoryEmail: redacted.Redacted<string>;
 }
 export type ChannelContractPayload = {
   managedServicesAttestationPayload: ManagedServicesAttestationPayload;
@@ -483,14 +483,14 @@ export interface GetChannelContractRequest {
   identifier: string;
 }
 export interface ManagedServicesAttestationDetails {
-  legalEntityName: string | redacted.Redacted<string>;
+  legalEntityName: redacted.Redacted<string>;
   relationshipIdentifier: string;
   programManagementAccountIdentifier: string;
   memberAccountIds?: string[] | undefined;
   endDate: Date;
   supportedServices: ManagedServicesSupportedService[];
-  signatoryName: string | redacted.Redacted<string>;
-  signatoryEmail: string | redacted.Redacted<string>;
+  signatoryName: redacted.Redacted<string>;
+  signatoryEmail: redacted.Redacted<string>;
   legalEntityAddress?: Address | undefined;
 }
 export type ChannelContractDetails = {
@@ -540,10 +540,10 @@ export interface GetRelationshipResponse {
 }
 export type ChannelContractStatusFilterList = ChannelContractStatus[];
 export type RelationshipIdentifierFilterList = string[];
-export type ChannelContractLegalEntityNameFilterList = (string | redacted.Redacted<string>)[];
+export type ChannelContractLegalEntityNameFilterList = redacted.Redacted<string>[];
 export interface ManagedServicesAttestationTypeFilters {
   relationshipIdentifiers?: string[] | undefined;
-  legalEntityNames?: (string | redacted.Redacted<string>)[] | undefined;
+  legalEntityNames?: redacted.Redacted<string>[] | undefined;
 }
 export type ListChannelContractsTypeFilters = {
   managedServicesAttestationTypeFilters: ManagedServicesAttestationTypeFilters;
@@ -568,7 +568,7 @@ export interface ListChannelContractsRequest {
   nextToken?: string | undefined;
 }
 export interface ManagedServicesAttestationSummaryDetails {
-  legalEntityName: string | redacted.Redacted<string>;
+  legalEntityName: redacted.Redacted<string>;
   relationshipIdentifier: string;
   programManagementAccountIdentifier: string;
   memberAccountIds?: string[] | undefined;

@@ -1028,8 +1028,8 @@ export interface GenerateTmpKeyRequest {
 }
 export interface PtsCredentials {
   TmpSecretId?: string | undefined;
-  TmpSecretKey?: string | Redacted.Redacted<string> | undefined;
-  Token?: string | Redacted.Redacted<string> | undefined;
+  TmpSecretKey?: Redacted.Redacted<string> | undefined;
+  Token?: Redacted.Redacted<string> | undefined;
 }
 export interface GenerateTmpKeyResponse {
   StartTime?: number | undefined;

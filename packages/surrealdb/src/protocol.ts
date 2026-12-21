@@ -1,5 +1,3 @@
-import type { ErrorOf } from "@distilled.cloud/core/protocol";
-import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 /**
  * SurrealdbProtocol -- hand-written.
  *
@@ -8,7 +6,7 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  * `core/protocol-rest`:
  *
  *   request:  credentials -> `Authorization: Bearer <apiKey>` +
- *             `Accept: application/json` + base URL (default
+ *             base URL (default
  *             http://127.0.0.1:8000), resolved from the calling fiber on
  *             every request. Namespace/database selection is per-call via
  *             the `NS` / `DB` headers on the generated operations.
@@ -18,6 +16,9 @@ import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-
  *             operation's typed error classes by status, then the shared
  *             HTTP-status classes, then {@link UnknownSurrealdbError}.
  */
+
+import type { ErrorOf } from "@distilled.cloud/core/protocol";
+import { restProtocol, unknownErrorProps } from "@distilled.cloud/core/protocol-rest";
 import * as Effect from "effect/Effect";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as Redacted from "effect/Redacted";
@@ -46,7 +47,6 @@ export const SurrealdbProtocol = /*@__PURE__*/ restProtocol({
   credentials: /*@__PURE__*/ Effect.flatten(Credentials),
   baseUrl: (creds) => creds.apiBaseUrl,
   headers: (creds) => ({
-    Accept: "application/json",
     Authorization: `Bearer ${Redacted.value(creds.apiKey)}`,
   }),
   // SurrealDB's error body is `{ code?: string, details?: string,

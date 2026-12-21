@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -49,7 +55,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: OutboundError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -61,7 +70,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -72,7 +87,13 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class UnprocessableEntity
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -87,7 +108,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: OutboundError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AcceptInformationRequestEvidenceRequest {
@@ -307,7 +331,8 @@ export type ControlDomain =
   | "TECHNICAL"
   | "BASIC"
   | "DERIVED";
-export type FrameworkId =
+/** The framework's id, such as `soc2` or the id of a custom framework. The `FrameworkId` enum values are deprecated aliases that are still accepted. */
+export type FrameworkSectionFrameworkId =
   | "AU_E_8"
   | "AWS_FTR"
   | "CCPA"
@@ -343,9 +368,8 @@ export type FrameworkId =
   | "SOC_2"
   | "SOX_ITGC"
   | "UK_CYBER_ESSENTIALS"
-  | "US_DATA_PRIVACY";
-/** The framework's id, such as `soc2` or the id of a custom framework. The `FrameworkId` enum values are deprecated aliases that are still accepted. */
-export type FrameworkSectionFrameworkId = FrameworkId | string;
+  | "US_DATA_PRIVACY"
+  | (string & {});
 export interface FrameworkSection {
   /** The framework's id, such as `soc2` or the id of a custom framework. The `FrameworkId` enum values are deprecated aliases that are still accepted. */
   frameworkId: FrameworkSectionFrameworkId;
@@ -1768,6 +1792,7 @@ export type AuditIntegrationTag =
   | "VULNERABILITIES";
 export type ListIntegrationsRequestTagsMatchesAnyList = Array<AuditIntegrationTag | (string & {})>;
 export type AuditIntegrationCategory =
+  | "ARTIFICIAL_INTELLIGENCE"
   | "ATS_MERGE_ACCOUNT"
   | "BACKGROUND_CHECK_SERVICE"
   | "CLOUD_PROVIDER"
@@ -3325,7 +3350,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          frameworkId: S.Unknown,
+          frameworkId: S.String,
           sectionId: S.String,
         }),
       ).annotate({ identifier: "FrameworkSection" });

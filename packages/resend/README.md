@@ -85,8 +85,10 @@ yield* Resend.createAutomation({
 ## Webhooks
 
 `Resend.Webhooks.constructEvent` checks a delivery's Svix signature with
-core's `Crypto` service (Node, Bun and workerd) and returns the event typed
-from the spec, narrowed on `type`:
+`@distilled.cloud/core/standard-webhooks` (Node, Bun and workerd) and returns
+the event typed from the spec, narrowed on `type`. It compares signatures with
+the `TimingSafeEqual` service; provide `node:crypto`'s with
+`@distilled.cloud/core/timing-safe-equal-node`:
 
 ```ts
 const event = yield* Resend.Webhooks.constructEvent({
@@ -95,6 +97,9 @@ const event = yield* Resend.Webhooks.constructEvent({
   secret: signingSecret, // whsec_..., from createWebhook or getWebhook
 });
 if (event.type === "email.bounced") console.log(event.data.bounce.type);
+
+// once, where you run the program:
+program.pipe(Effect.provide(TimingSafeEqualNode.layer));
 ```
 
 ## Spec

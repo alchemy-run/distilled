@@ -473,7 +473,7 @@ export interface NullableMinimalRepository {
   permissions?: NullableMinimalRepositoryPermissions | undefined;
   role_name?: string | undefined;
   /** When present and non-empty, a temporary credential for read-only Git access to this repository. It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and avoid recording it in logs. */
-  temp_clone_token?: string | Redacted.Redacted<string> | undefined;
+  temp_clone_token?: Redacted.Redacted<string> | undefined;
   delete_branch_on_merge?: boolean | undefined;
   subscribers_count?: number | undefined;
   network_count?: number | undefined;
@@ -681,7 +681,7 @@ export interface RestorePackageForAuthenticatedUserRequest {
   /** The name of the package. */
   package_name: string;
   /** package token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RestorePackageForAuthenticatedUserResponse {}
 export type RestorePackageForOrgRequestPackageType =
@@ -699,7 +699,7 @@ export interface RestorePackageForOrgRequest {
   /** The name of the package. */
   package_name: string;
   /** package token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RestorePackageForOrgResponse {}
 export type RestorePackageForUserRequestPackageType =
@@ -717,7 +717,7 @@ export interface RestorePackageForUserRequest {
   /** The name of the package. */
   package_name: string;
   /** package token */
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
 }
 export interface RestorePackageForUserResponse {}
 export type RestorePackageVersionForAuthenticatedUserRequestPackageType =

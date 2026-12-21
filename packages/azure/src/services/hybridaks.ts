@@ -925,7 +925,7 @@ export interface CredentialResult {
   /** The name of the credential. */
   name?: string | undefined;
   /** Base64-encoded Kubernetes configuration file. */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** Base64-encoded Kubernetes configuration file. */
 export type ListCredentialResponsePropertiesKubeconfigsList = Array<CredentialResult>;

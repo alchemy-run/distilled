@@ -34,7 +34,13 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -45,7 +51,13 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -56,14 +68,20 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** List of insight IDs from the dashboard to include. Required for dashboard subscriptions, max 20. */
 export type CreateSubscriptionRequestDashboardExportInsightsList = Array<number>;
 /** * `since_last_sent` - Since last report * `last_n_days` - Last N days * `days_ago_range` - Between X and Y days ago */
 export type SubscriptionAIWindowModeEnum = "since_last_sent" | "last_n_days" | "days_ago_range";
 export interface AIWindowConfig {
-  /** What the report analyzes each run: * `since_last_sent` (default) -- everything since the previous successful scheduled delivery (gap-free; test/manual sends don't move the anchor) * `last_n_days` -- a fixed trailing window of start_days_ago days * `days_ago_range` -- the explicit range from start_days_ago to end_days_ago days ago * `since_last_sent` - Since last report * `last_n_days` - Last N days * `days_ago_range` - Between X and Y days ago */
+  /** What the report analyzes each run: * `since_last_sent` (default) -- everything since the previous successful scheduled delivery (test/manual sends don't move the anchor), unless the prompt names a period, such as 'last 7 days', 'last month' or 'March 2026', which then sets the window * `last_n_days` -- a fixed trailing window of start_days_ago days * `days_ago_range` -- the explicit range from start_days_ago to end_days_ago days ago * `since_last_sent` - Since last report * `last_n_days` - Last N days * `days_ago_range` - Between X and Y days ago */
   mode?: SubscriptionAIWindowModeEnum | (string & {}) | undefined;
   /** Lower bound of the analysis window, in days before the run. Required for 'last_n_days' (the N) and 'days_ago_range'; ignored for 'since_last_sent'. 1-365. */
   start_days_ago?: number | null | undefined;
@@ -71,7 +89,7 @@ export interface AIWindowConfig {
   end_days_ago?: number | null | undefined;
 }
 export interface AIPromptConfig {
-  /** Analysis window for the report. Omitted = 'since_last_sent' (everything since the previous scheduled delivery). */
+  /** Analysis window for the report. Omitted = 'since_last_sent' (everything since the previous scheduled delivery, unless the prompt names a period, such as 'last 7 days', 'last month' or 'March 2026'). 'last_n_days' and 'days_ago_range' always win over the prompt. */
   window?: AIWindowConfig | undefined;
 }
 export interface CreateSubscriptionRequestContextsItemCase0 {

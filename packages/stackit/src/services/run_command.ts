@@ -4,7 +4,13 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { StackitServiceErrors } from "../errors.ts";
-import { StackitProtocol, type StackitOpError, type StackitOpContext } from "../protocol.ts";
+import {
+  StackitProtocol,
+  StackitPublicProtocol,
+  type StackitPublicOpContext,
+  type StackitOpError,
+  type StackitOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -38,7 +44,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -54,7 +63,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export type CreateCommandRequestParametersMap = { [key: string]: string | undefined };
@@ -251,13 +263,13 @@ export const listCommandTemplates: API.OperationMethod<
   ListCommandTemplatesRequest,
   CommandTemplateResponse,
   ListCommandTemplatesError,
-  StackitOpContext
+  StackitPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c6, 0) as any as S.Schema<ListCommandTemplatesRequest>,
   output: __S(51, __c6, 3) as any as S.Schema<CommandTemplateResponse>,
   errors: [BadRequest],
   serviceErrors: StackitServiceErrors,
-  protocol: StackitProtocol,
+  protocol: StackitPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "ListCommandTemplates",

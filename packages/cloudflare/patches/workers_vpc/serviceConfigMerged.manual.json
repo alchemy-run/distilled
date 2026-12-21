@@ -1,0 +1,143 @@
+{
+  "description": "TCP/HTTP service configs are ONE wire shape (the API returns all keys; the docs oneOf split is not discriminable by key-set) — merged struct with all ports optional and type: tcp|http (v0 parity)",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_vpc#DirectoryServicesCreateResultType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "TCP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "tcp"
+            }
+          },
+          "HTTP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "http"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_vpc#DirectoryServicesGetResultType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "TCP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "tcp"
+            }
+          },
+          "HTTP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "http"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_vpc#DirectoryServicesListResultItemType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "TCP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "tcp"
+            }
+          },
+          "HTTP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "http"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.workers_vpc#DirectoryServicesUpdateResultType",
+      "value": {
+        "type": "enum",
+        "members": {
+          "TCP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "tcp"
+            }
+          },
+          "HTTP": {
+            "target": "smithy.api#Unit",
+            "traits": {
+              "smithy.api#enumValue": "http"
+            }
+          }
+        }
+      }
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.cloudflare.workers_vpc#InfraServiceConfig",
+      "value": {
+        "type": "structure",
+        "members": {
+          "host": {
+            "target": "com.cloudflare.workers_vpc#InfraServiceHost",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "name": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "type": {
+            "target": "com.cloudflare.workers_vpc#DirectoryServicesUpdateResultType",
+            "traits": {
+              "smithy.api#required": {}
+            }
+          },
+          "created_at": {
+            "target": "smithy.api#String"
+          },
+          "http_port": {
+            "target": "smithy.api#Double"
+          },
+          "https_port": {
+            "target": "smithy.api#Double"
+          },
+          "service_id": {
+            "target": "smithy.api#String"
+          },
+          "tls_settings": {
+            "target": "com.cloudflare.workers_vpc#InfraApiTlsSettings",
+            "traits": {
+              "smithy.api#documentation": "TLS settings for a connectivity service."
+            }
+          },
+          "updated_at": {
+            "target": "smithy.api#String"
+          },
+          "app_protocol": {
+            "target": "com.cloudflare.workers_vpc#InfraTcpServiceConfigAppProtocol"
+          },
+          "tcp_port": {
+            "target": "smithy.api#Double"
+          }
+        }
+      }
+    }
+  ]
+}

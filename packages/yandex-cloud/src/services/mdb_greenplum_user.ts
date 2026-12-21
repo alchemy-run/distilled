@@ -29,10 +29,14 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-export type UserSettingsConfigPoolMode = "POOL_MODE_UNSPECIFIED" | "SESSION" | "TRANSACTION";
+export type UserSettingsConfigPoolMode =
+  | "POOL_MODE_UNSPECIFIED"
+  | "SESSION"
+  | "TRANSACTION"
+  | (string & {});
 export interface UserSettingsConfig {
   /** Odyssey® route [server pool mode](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool). When POOL_MODE_UNSPECIFIED, uses the cluster-level pool.mode setting. */
-  poolMode?: UserSettingsConfigPoolMode | (string & {}) | undefined;
+  poolMode?: UserSettingsConfigPoolMode | undefined;
   /** Odyssey® server [pool size](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_size). The number of servers in the server pool. Clients are placed in a wait queue when all servers are busy. Set to zero to disable the limit. If not set, uses the cluster-level pool.size setting. */
   poolSize?: string | undefined;
   /** Odyssey® [client pool idle timeout](https://github.com/yandex/odyssey/blob/master/docs/configuration/rules.md#pool_client_idle_timeout), in seconds. Drop stale client connection after this much seconds of idleness, which is not in transaction. Set to zero to disable. If not set, uses the cluster-level pool.client_idle_timeout setting. */
@@ -46,7 +50,7 @@ export interface User {
   /** User name */
   name?: string | undefined;
   /** User password. Used only in create and update requests */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   /** Is user allowed to login. Corresponds LOGIN user privilege. Default value: True */
   login?: boolean | undefined;
   /** Resource group for user's queries */

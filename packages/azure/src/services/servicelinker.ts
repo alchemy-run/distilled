@@ -113,7 +113,7 @@ export interface ValueSecretInfo {
   /** The secret type. */
   secretType: ValueSecretInfoSecretType;
   /** The actual value of the secret. */
-  value?: string | Redacted.Redacted<string> | null | undefined;
+  value?: Redacted.Redacted<string> | null | undefined;
 }
 /** The secret type. */
 export type KeyVaultSecretReferenceSecretInfoSecretType = "keyVaultSecretReference";
@@ -133,7 +133,7 @@ export interface KeyVaultSecretUriSecretInfo {
   /** The secret type. */
   secretType: KeyVaultSecretUriSecretInfoSecretType;
   /** URI to the keyvault secret */
-  value?: string | Redacted.Redacted<string> | undefined;
+  value?: Redacted.Redacted<string> | undefined;
 }
 /** The secret info */
 export type SecretInfoBase =
@@ -208,7 +208,7 @@ export interface ServicePrincipalSecretAuthInfo {
   /** Principal Id for servicePrincipal auth. */
   principalId: string;
   /** Secret for servicePrincipal auth. */
-  secret: string | Redacted.Redacted<string>;
+  secret: Redacted.Redacted<string>;
   /** Indicates whether to clean up previous operation when Linker is updating or deleting */
   deleteOrUpdateBehavior?: DeleteOrUpdateBehavior | (string & {}) | undefined;
   /** Optional, this value specifies the Azure roles to be assigned. Automatically */
@@ -229,7 +229,7 @@ export interface ServicePrincipalCertificateAuthInfo {
   /** Principal Id for servicePrincipal auth. */
   principalId: string;
   /** ServicePrincipal certificate for servicePrincipal auth. */
-  certificate: string | Redacted.Redacted<string>;
+  certificate: Redacted.Redacted<string>;
   /** Indicates whether to clean up previous operation when Linker is updating or deleting */
   deleteOrUpdateBehavior?: DeleteOrUpdateBehavior | (string & {}) | undefined;
   /** Optional, this value specifies the Azure roles to be assigned. Automatically */
@@ -265,7 +265,7 @@ export interface EasyAuthMicrosoftEntraIDAuthInfo {
   /** Application clientId for EasyAuth Microsoft Entra ID. */
   clientId?: string | undefined;
   /** Application Secret for EasyAuth Microsoft Entra ID. */
-  secret?: string | Redacted.Redacted<string> | undefined;
+  secret?: Redacted.Redacted<string> | undefined;
   /** Indicates whether to clean up previous operation when Linker is updating or deleting */
   deleteOrUpdateBehavior?: DeleteOrUpdateBehavior | (string & {}) | undefined;
 }

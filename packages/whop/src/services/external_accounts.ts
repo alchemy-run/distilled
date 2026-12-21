@@ -40,7 +40,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -56,7 +59,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -72,7 +78,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -88,21 +97,27 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `quickbooks` to connect the account's QuickBooks Online company: pass `account_id`, and the user picks the company in QuickBooks. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. It requires the `payout:account:update` scope instead of `social_account:create`. */
+/** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. Use `square` to let Whop read the past payments of the account's Square account: pass `account_id`, and the user approves Whop's app in Square. Use `paypal` to let Whop read the history of the account's PayPal business account: pass `account_id`, and the user approves Whop in PayPal. A `paypal` connection needs a user credential. `stripe`, `square` and `paypal` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`. */
 export type ConnectExternalAccountRequestPlatform =
   | "tiktok"
   | "linkedin"
   | "youtube"
   | "x"
   | "quickbooks"
-  | "stripe";
+  | "stripe"
+  | "square"
+  | "paypal"
+  | "slack";
 export interface ConnectExternalAccountRequest {
   /** The Account (biz_ identifier) to connect the external account for. An account-scoped API key may omit this to default to its own account. Omit for user profile connections. */
   account_id?: string | undefined;
-  /** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `quickbooks` to connect the account's QuickBooks Online company: pass `account_id`, and the user picks the company in QuickBooks. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. It requires the `payout:account:update` scope instead of `social_account:create`. */
+  /** The platform to connect the external account on. Use `tiktok` to connect the authenticated user's TikTok profile, `linkedin` for their LinkedIn profile, `youtube` for their YouTube channel, or `x` for their X profile. Use `stripe` to let Whop read the past payments of the account's Stripe account: pass `account_id`, and the user installs Whop's app in Stripe. Use `square` to let Whop read the past payments of the account's Square account: pass `account_id`, and the user approves Whop's app in Square. Use `paypal` to let Whop read the history of the account's PayPal business account: pass `account_id`, and the user approves Whop in PayPal. A `paypal` connection needs a user credential. `stripe`, `square` and `paypal` require the `payout:account:update` scope instead of `social_account:create`. Use `slack` to connect the authenticated user's Slack account to the account: pass `account_id`. */
   platform: ConnectExternalAccountRequestPlatform | (string & {});
   /** Where to send the user once they finish connecting their accounts. Must be an `https` URL on whop.com; any other host is rejected. On success, the user is redirected with an `external_account_connected` query param naming the platform; if the connection fails, with an `external_account_error` query param instead. The same values also arrive as `social_account_connected` / `social_account_error`. */
   redirect_url: string;
@@ -138,7 +153,7 @@ export interface CreateKlaviyoExternalAccount {
   /** The account ID, prefixed `biz_`. For an account-scoped API key, omit this field to use its account. */
   account_id?: string | undefined;
   /** A private Klaviyo API key with read access to Accounts. Whop checks the key with Klaviyo before connecting and never returns it. Connecting again replaces the saved key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The platform to create the external account on. */
   platform: CreateKlaviyoExternalAccountPlatform;
 }
@@ -149,7 +164,7 @@ export interface CreateAimerceExternalAccount {
   /** The account ID, prefixed `biz_`. For an account-scoped API key, omit this field to use its account. */
   account_id?: string | undefined;
   /** The account's Aimerce API key. Whop checks the key with Aimerce before connecting and never returns it. Connecting again replaces the saved key. */
-  api_key: string | Redacted.Redacted<string>;
+  api_key: Redacted.Redacted<string>;
   /** The platform to create the external account on. */
   platform: CreateAimerceExternalAccountPlatform;
 }
@@ -162,7 +177,7 @@ export interface CreateShopifyExternalAccount {
   /** The client ID of the merchant's Shopify app. */
   client_id: string;
   /** The client secret of the merchant's Shopify app. Whop checks it with Shopify before connecting and never returns it. Connecting again replaces the saved secret. */
-  client_secret: string | Redacted.Redacted<string>;
+  client_secret: Redacted.Redacted<string>;
   /** The platform to create the external account on. */
   platform: CreateShopifyExternalAccountPlatform;
   /** The store's URL, admin URL or myshopify.com handle. */
@@ -194,7 +209,10 @@ export type ExternalAccountParentPlatform =
   | "quickbooks"
   | "aimerce"
   | "stripe"
-  | "shopify";
+  | "shopify"
+  | "square"
+  | "paypal"
+  | "slack";
 export interface ExternalAccountParent {
   /** The platform-specific ID for the parent external account. */
   external_id: string | null;
@@ -224,7 +242,10 @@ export type ExternalAccountPlatform =
   | "quickbooks"
   | "aimerce"
   | "stripe"
-  | "shopify";
+  | "shopify"
+  | "square"
+  | "paypal"
+  | "slack";
 export type ExternalAccountScopesList = Array<string>;
 export interface ExternalAccount {
   /** Connection health of the external account. `reconnect_required` means the platform refused Whop's access, and the owner must connect the account again. `active` means Whop has not seen a refusal. Whop checks only Stripe connections for a refusal. `null` when Whop holds no access for the account, for example a claimed profile. */
@@ -265,6 +286,36 @@ export interface DeleteExternalAccountResponse {
   /** ID of the disconnected external account. */
   id: string;
 }
+export type ListExternalAccountResourcesRequestType = "chat";
+export interface ListExternalAccountResourcesRequest {
+  /** The connected Slack account, prefixed `sacc_`. */
+  id: string;
+  /** The account the external account is connected to, prefixed `biz_`. */
+  account_id: string;
+  /** Only list resources of this type. Optional when the account's platform has one type. */
+  type?: ListExternalAccountResourcesRequestType | (string & {}) | undefined;
+  /** Number of results to return from the start of the range. */
+  first?: number | undefined;
+  /** Return results after this cursor. Use `page_info.end_cursor` from the previous response to fetch the next page. */
+  after?: string | undefined;
+}
+/** What the resource is. `chat` is a channel or group chat, such as a Slack channel. */
+export type ExternalAccountResourceType = "chat";
+export interface ExternalAccountResource {
+  /** The platform's ID for the resource, such as Slack's channel ID `C0123ABCD`. Pass it with `type` and the account's ID in `external_resources` on `PATCH /members/{id}` to link a customer to it. */
+  external_id: string;
+  /** The resource's name, such as the Slack channel's name without the `#`. */
+  name: string | null;
+  /** For a `chat`, whether the Slack channel is shared with another Slack workspace (Slack Connect). Only a shared channel can be linked to a customer. `null` for other types. */
+  shared: boolean | null;
+  /** What the resource is. `chat` is a channel or group chat, such as a Slack channel. */
+  type: ExternalAccountResourceType;
+}
+export type ListExternalAccountResourcesResponseDataList = Array<ExternalAccountResource>;
+export interface ListExternalAccountResourcesResponse {
+  data: ListExternalAccountResourcesResponseDataList;
+  page_info: unknown;
+}
 export type ListExternalAccountsRequestPlatform =
   | "x"
   | "instagram"
@@ -279,7 +330,10 @@ export type ListExternalAccountsRequestPlatform =
   | "quickbooks"
   | "aimerce"
   | "stripe"
-  | "shopify";
+  | "shopify"
+  | "square"
+  | "paypal"
+  | "slack";
 export type ListExternalAccountsRequestTrustLevel =
   | "oauth"
   | "api_key"
@@ -298,7 +352,7 @@ export interface ListExternalAccountsRequest {
   account_id?: string | undefined;
   /** The User that the external accounts are connected to. Provide either this or account_id. */
   user_id?: string | undefined;
-  /** Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe` or `shopify` account is also returned only with this filter, which requires the `payout:account:update` scope. */
+  /** Only return external accounts for the platform that is specified. An `aimerce` account is returned only with this filter, which requires the `company:manage_checkout` scope instead of `social_account:read`. A `stripe`, `shopify` or `paypal` account is also returned only with this filter, which requires the `payout:account:update` scope. */
   platform?: ListExternalAccountsRequestPlatform | (string & {}) | undefined;
   /** Only return external accounts linked with this trust level, such as `oauth` for accounts connected through OAuth. */
   trust_level?: ListExternalAccountsRequestTrustLevel | (string & {}) | undefined;
@@ -395,6 +449,24 @@ export const deleteExternalAccount: API.OperationMethod<
   span: "DeleteExternalAccount",
 }));
 
+export type ListExternalAccountResourcesError = Forbidden | WhopOpError;
+/** List External Account Resources Lists what a connected account can link to a customer with `external_resources` on `PATCH /members/{id}`. For Slack, the `chat` resources are the channels the teammate who connected it is in. Only that teammate can list them. */
+export const listExternalAccountResources: API.OperationMethod<
+  ListExternalAccountResourcesRequest,
+  ListExternalAccountResourcesResponse,
+  ListExternalAccountResourcesError,
+  WhopOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(40, __c5, 0) as any as S.Schema<ListExternalAccountResourcesRequest>,
+  output: __S(43, __c5, 3) as any as S.Schema<ListExternalAccountResourcesResponse>,
+  errors: [Forbidden],
+  serviceErrors: WhopServiceErrors,
+  protocol: WhopProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ListExternalAccountResources",
+}));
+
 export type ListExternalAccountsError = BadRequest | WhopOpError;
 /** List External Accounts Lists the external accounts linked to an account or user. */
 export const listExternalAccounts: API.PaginatedOperationMethod<
@@ -405,8 +477,8 @@ export const listExternalAccounts: API.PaginatedOperationMethod<
   ExternalAccount
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(41, __c5, 1) as any as S.Schema<ListExternalAccountsRequest>,
-    output: __S(44, __c5, 4) as any as S.Schema<ListExternalAccountsResponse>,
+    input: __S(49, __c6, 1) as any as S.Schema<ListExternalAccountsRequest>,
+    output: __S(52, __c6, 4) as any as S.Schema<ListExternalAccountsResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -535,6 +607,38 @@ function __c4(j: number): any {
 function __c5(j: number): any {
   switch (j) {
     case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          account_id: S.String.pipe(T.Query()),
+          type: S.optional(S.String.pipe(T.Query())),
+          first: S.optional(S.Number.pipe(T.Query())),
+          after: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/external_accounts/{id}/resources", code: 200 })),
+      ).annotate({ identifier: "ListExternalAccountResourcesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          external_id: S.String,
+          name: S.NullOr(S.String),
+          shared: S.NullOr(S.Boolean),
+          type: S.String,
+        }),
+      ).annotate({ identifier: "ExternalAccountResource" });
+    case 2:
+      return S.Array(__S(41, __c5, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          data: __S(42, __c5, 2),
+          page_info: S.Unknown,
+        }),
+      ).annotate({ identifier: "ListExternalAccountResourcesResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
       return S.Array(S.String);
     case 1:
       return S.suspend(() =>
@@ -544,7 +648,7 @@ function __c5(j: number): any {
           platform: S.optional(S.String.pipe(T.Query())),
           trust_level: S.optional(S.String.pipe(T.Query())),
           verified: S.optional(S.Boolean.pipe(T.Query())),
-          scopes: S.optional(__S(40, __c5, 0).pipe(T.Query())),
+          scopes: S.optional(__S(48, __c6, 0).pipe(T.Query())),
           first: S.optional(S.Number.pipe(T.Query())),
           after: S.optional(S.String.pipe(T.Query())),
           last: S.optional(S.Number.pipe(T.Query())),
@@ -567,8 +671,8 @@ function __c5(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(42, __c5, 2),
-          page_info: __S(43, __c5, 3),
+          data: __S(50, __c6, 2),
+          page_info: __S(51, __c6, 3),
         }),
       ).annotate({ identifier: "ListExternalAccountsResponse" });
   }

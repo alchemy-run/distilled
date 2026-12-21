@@ -4,7 +4,13 @@ import * as C from "@distilled.cloud/core/category";
 import * as S from "@distilled.cloud/core/schema-lite";
 import * as __L from "@distilled.cloud/core/schema-lite";
 import { VercelServiceErrors } from "../errors.ts";
-import { VercelProtocol, type VercelOpError, type VercelOpContext } from "../protocol.ts";
+import {
+  VercelProtocol,
+  VercelPublicProtocol,
+  type VercelPublicOpContext,
+  type VercelOpError,
+  type VercelOpContext,
+} from "../protocol.ts";
 import * as Retry from "../retry.ts";
 import * as T from "../traits.ts";
 // Schema table, filled on first reach (see __S at the end).
@@ -52,6 +58,8 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?:
     | Error400Body6
     | Error400Body5
@@ -65,6 +73,7 @@ export class BadRequest
     | Error400Body7
     | Error400Body9
     | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -80,7 +89,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: DomainCannotBeTransferedOutUntil | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -101,7 +113,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error403Body | NotAuthorizedForScope | Error403Body2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -121,7 +136,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: DomainNotFound | NotFound2 | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface BuyDomainsRequestDomainsItem {
@@ -622,46 +640,51 @@ export interface GetOrderResponseErrorCase0Case0 {
   code: GetOrderResponseErrorCase0Case0Code;
   details?: GetOrderResponseErrorCase0Case0Details | undefined;
 }
-export type GetOrderResponseErrorCase0Case1Code = "tld-outage";
-export interface GetOrderResponseErrorCase0Case1DetailsTldsItem {
+export type GetOrderResponseErrorCase0Case1Code = "retry-later";
+/** The order could not be processed right now. Wait a few seconds, then place the order again. */
+export interface GetOrderResponseErrorCase0Case1 {
+  code: GetOrderResponseErrorCase0Case1Code;
+}
+export type GetOrderResponseErrorCase0Case2Code = "tld-outage";
+export interface GetOrderResponseErrorCase0Case2DetailsTldsItem {
   tldName: string;
   endsAt: string;
 }
-export type GetOrderResponseErrorCase0Case1DetailsTldsList =
-  Array<GetOrderResponseErrorCase0Case1DetailsTldsItem>;
-export interface GetOrderResponseErrorCase0Case1Details {
-  tlds: GetOrderResponseErrorCase0Case1DetailsTldsList;
-}
-export interface GetOrderResponseErrorCase0Case1 {
-  code: GetOrderResponseErrorCase0Case1Code;
-  details: GetOrderResponseErrorCase0Case1Details;
-}
-export type GetOrderResponseErrorCase0Case2Code = "price-mismatch";
+export type GetOrderResponseErrorCase0Case2DetailsTldsList =
+  Array<GetOrderResponseErrorCase0Case2DetailsTldsItem>;
 export interface GetOrderResponseErrorCase0Case2Details {
-  expectedPrice: number;
-  actualPrice?: number | undefined;
+  tlds: GetOrderResponseErrorCase0Case2DetailsTldsList;
 }
 export interface GetOrderResponseErrorCase0Case2 {
   code: GetOrderResponseErrorCase0Case2Code;
   details: GetOrderResponseErrorCase0Case2Details;
 }
-export type GetOrderResponseErrorCase0Case3Code = "unexpected-error";
+export type GetOrderResponseErrorCase0Case3Code = "price-mismatch";
+export interface GetOrderResponseErrorCase0Case3Details {
+  expectedPrice: number;
+  actualPrice?: number | undefined;
+}
 export interface GetOrderResponseErrorCase0Case3 {
   code: GetOrderResponseErrorCase0Case3Code;
+  details: GetOrderResponseErrorCase0Case3Details;
 }
-export type GetOrderResponseErrorCase0Case4Code = "claims-required";
-export type GetOrderResponseErrorCase0Case4DetailsDomainNamesList = Array<string>;
-export interface GetOrderResponseErrorCase0Case4Details {
-  message: string;
-  domainNames: GetOrderResponseErrorCase0Case4DetailsDomainNamesList;
-}
+export type GetOrderResponseErrorCase0Case4Code = "unexpected-error";
 export interface GetOrderResponseErrorCase0Case4 {
   code: GetOrderResponseErrorCase0Case4Code;
-  details: GetOrderResponseErrorCase0Case4Details;
 }
-export type GetOrderResponseErrorCase0Case5Code = "domain-mismatch";
+export type GetOrderResponseErrorCase0Case5Code = "claims-required";
+export type GetOrderResponseErrorCase0Case5DetailsDomainNamesList = Array<string>;
+export interface GetOrderResponseErrorCase0Case5Details {
+  message: string;
+  domainNames: GetOrderResponseErrorCase0Case5DetailsDomainNamesList;
+}
 export interface GetOrderResponseErrorCase0Case5 {
   code: GetOrderResponseErrorCase0Case5Code;
+  details: GetOrderResponseErrorCase0Case5Details;
+}
+export type GetOrderResponseErrorCase0Case6Code = "domain-mismatch";
+export interface GetOrderResponseErrorCase0Case6 {
+  code: GetOrderResponseErrorCase0Case6Code;
 }
 export type GetOrderResponseErrorCase0 =
   | GetOrderResponseErrorCase0Case0
@@ -669,7 +692,8 @@ export type GetOrderResponseErrorCase0 =
   | GetOrderResponseErrorCase0Case2
   | GetOrderResponseErrorCase0Case3
   | GetOrderResponseErrorCase0Case4
-  | GetOrderResponseErrorCase0Case5;
+  | GetOrderResponseErrorCase0Case5
+  | GetOrderResponseErrorCase0Case6;
 export type GetOrderResponseErrorCase1 = GetOrderResponseDomainsItemCase0ErrorCase1;
 export type GetOrderResponseError =
   | GetOrderResponseErrorCase0
@@ -1108,13 +1132,13 @@ export const getBulkAvailability: API.OperationMethod<
   GetBulkAvailabilityRequest,
   GetBulkAvailabilityResponse,
   GetBulkAvailabilityError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(84, __c21, 0) as any as S.Schema<GetBulkAvailabilityRequest>,
   output: __S(87, __c21, 3) as any as S.Schema<GetBulkAvailabilityResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBulkAvailability",
@@ -1126,13 +1150,13 @@ export const getBulkPrice: API.OperationMethod<
   GetBulkPriceRequest,
   GetBulkPriceResponse,
   GetBulkPriceError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(92, __c23, 0) as any as S.Schema<GetBulkPriceRequest>,
   output: __S(95, __c23, 3) as any as S.Schema<GetBulkPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetBulkPrice",
@@ -1144,13 +1168,13 @@ export const getContactInfoSchema: API.OperationMethod<
   GetContactInfoSchemaRequest,
   GetContactInfoSchemaResponse,
   GetContactInfoSchemaError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(96, __c24, 0) as any as S.Schema<GetContactInfoSchemaRequest>,
   output: __S(97, __c24, 1) as any as S.Schema<GetContactInfoSchemaResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetContactInfoSchema",
@@ -1180,13 +1204,13 @@ export const getDomainAvailability: API.OperationMethod<
   GetDomainAvailabilityRequest,
   GetDomainAvailabilityResponse,
   GetDomainAvailabilityError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8, __c2, 0) as any as S.Schema<GetDomainAvailabilityRequest>,
   output: __S(9, __c2, 1) as any as S.Schema<GetDomainAvailabilityResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDomainAvailability",
@@ -1216,13 +1240,13 @@ export const getDomainPrice: API.OperationMethod<
   GetDomainPriceRequest,
   GetDomainPriceResponse,
   GetDomainPriceError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(16, __c4, 0) as any as S.Schema<GetDomainPriceRequest>,
   output: __S(17, __c4, 1) as any as S.Schema<GetDomainPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetDomainPrice",
@@ -1270,13 +1294,13 @@ export const getSupportedTlds: API.OperationMethod<
   GetSupportedTldsRequest,
   GetSupportedTldsResponse,
   GetSupportedTldsError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(28, __c7, 0) as any as S.Schema<GetSupportedTldsRequest>,
   output: __S(29, __c7, 1) as any as S.Schema<GetSupportedTldsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetSupportedTlds",
@@ -1288,13 +1312,13 @@ export const getTld: API.OperationMethod<
   GetTldRequest,
   GetTldResponse,
   GetTldError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(32, __c8, 0) as any as S.Schema<GetTldRequest>,
   output: __S(34, __c8, 2) as any as S.Schema<GetTldResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTld",
@@ -1306,13 +1330,13 @@ export const getTldPrice: API.OperationMethod<
   GetTldPriceRequest,
   GetTldPriceResponse,
   GetTldPriceError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(36, __c9, 0) as any as S.Schema<GetTldPriceRequest>,
   output: __S(37, __c9, 1) as any as S.Schema<GetTldPriceResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetTldPrice",
@@ -1342,13 +1366,13 @@ export const searchDomains: API.OperationMethod<
   SearchDomainsRequest,
   SearchDomainsResponse,
   SearchDomainsError,
-  VercelOpContext
+  VercelPublicOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(48, __c12, 0) as any as S.Schema<SearchDomainsRequest>,
   output: __S(50, __c12, 2) as any as S.Schema<SearchDomainsResponse>,
   errors: [BadRequest, Forbidden],
   serviceErrors: VercelServiceErrors,
-  protocol: VercelProtocol,
+  protocol: VercelPublicProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "SearchDomains",

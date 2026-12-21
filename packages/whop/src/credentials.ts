@@ -17,6 +17,7 @@
  *
  * @see https://docs.whop.com/developer/api/getting-started
  */
+
 import * as EffectConfig from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as Context from "effect/Context";
@@ -57,6 +58,24 @@ export interface Config {
 export class Credentials
   extends /*@__PURE__*/ Context.Service<Credentials, Effect.Effect<Config>>()("WhopCredentials") {}
 
+/** Base URL and version pin of the operations that send no credentials; every credentials layer sets it. */
+export const ApiEndpoint = /*@__PURE__*/ Context.Reference<Effect.Effect<Omit<Config, "apiKey">>>(
+  "WhopApiEndpoint",
+  {
+    defaultValue: () =>
+      Effect.succeed({ apiBaseUrl: DEFAULT_API_BASE_URL, apiVersionDate: API_VERSION_DATE }),
+  },
+);
+
+const layer = (config: Config): Layer.Layer<Credentials> =>
+  Layer.mergeAll(
+    Layer.succeed(Credentials, Effect.succeed(config)),
+    Layer.succeed(
+      ApiEndpoint,
+      Effect.succeed({ apiBaseUrl: config.apiBaseUrl, apiVersionDate: config.apiVersionDate }),
+    ),
+  );
+
 const envConfig = /*@__PURE__*/ EffectConfig.all({
   // `WHOP_API_KEY` is what Whop's dashboard, CLI and app templates emit.
   apiKey: /*@__PURE__*/ EffectConfig.String("WHOP_API_KEY"),
@@ -72,8 +91,7 @@ const envConfig = /*@__PURE__*/ EffectConfig.all({
  * Its configuration is read and checked once, when the layer is built: a
  * problem there fails the layer with `ConfigError`.
  */
-export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
-  Credentials,
+export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ Layer.unwrap(
   /*@__PURE__*/ Effect.map(
     /*@__PURE__*/ envConfig.pipe(
       /*@__PURE__*/ Effect.mapError(
@@ -88,7 +106,7 @@ export const CredentialsFromEnv = /*@__PURE__*/ Layer.effect(
         apiVersionDate,
       })),
     ),
-    (config) => Effect.succeed(config),
+    layer,
   ),
 );
 
@@ -98,11 +116,8 @@ export const credentials = (config: {
   readonly apiBaseUrl?: string;
   readonly apiVersionDate?: string;
 }): Layer.Layer<Credentials> =>
-  Layer.succeed(
-    Credentials,
-    Effect.succeed({
-      apiKey: config.apiKey,
-      apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
-      apiVersionDate: config.apiVersionDate ?? API_VERSION_DATE,
-    }),
-  );
+  layer({
+    apiKey: config.apiKey,
+    apiBaseUrl: config.apiBaseUrl ?? DEFAULT_API_BASE_URL,
+    apiVersionDate: config.apiVersionDate ?? API_VERSION_DATE,
+  });

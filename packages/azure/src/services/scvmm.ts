@@ -226,7 +226,7 @@ export interface GuestCredential {
   /** Gets or sets username to connect with the guest. */
   username: string;
   /** Gets or sets the password to connect with the guest. */
-  password: string | Redacted.Redacted<string>;
+  password: Redacted.Redacted<string>;
 }
 /** HTTP Proxy configuration for the VM. */
 export interface HttpProxyConfiguration {
@@ -718,7 +718,7 @@ export interface OsProfileForVmInstance {
   /** Gets or sets the admin username. */
   adminUsername?: string | undefined;
   /** Admin password of the virtual machine. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets computer name. */
   computerName?: string | undefined;
   /** Gets the type of the os. */
@@ -732,11 +732,11 @@ export interface OsProfileForVmInstance {
   /** Gets or sets the domain username. */
   domainUsername?: string | undefined;
   /** Password of the domain the VM has to join. */
-  domainPassword?: string | Redacted.Redacted<string> | undefined;
+  domainPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the workgroup. */
   workgroup?: string | undefined;
   /** Gets or sets the product key.Input format xxxxx-xxxxx-xxxxx-xxxxx-xxxxx */
-  productKey?: string | Redacted.Redacted<string> | undefined;
+  productKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the index value of the timezone. */
   timezone?: number | undefined;
   /** Get or sets the commands to be run once at the time of creation separated by semicolons. */
@@ -1075,7 +1075,7 @@ export interface VmmCredential {
   /** Username to use to connect to VmmServer. */
   username?: string | undefined;
   /** Password to use to connect to VmmServer. */
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
 }
 /** Defines the resource properties. */
 export interface VmmServerProperties {
@@ -1849,7 +1849,7 @@ export interface OsProfileForVmInstanceInput {
   /** Gets or sets the admin username. */
   adminUsername?: string | undefined;
   /** Admin password of the virtual machine. */
-  adminPassword?: string | Redacted.Redacted<string> | undefined;
+  adminPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets computer name. */
   computerName?: string | undefined;
   /** Gets or sets the domain name. */
@@ -1857,11 +1857,11 @@ export interface OsProfileForVmInstanceInput {
   /** Gets or sets the domain username. */
   domainUsername?: string | undefined;
   /** Password of the domain the VM has to join. */
-  domainPassword?: string | Redacted.Redacted<string> | undefined;
+  domainPassword?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the workgroup. */
   workgroup?: string | undefined;
   /** Gets or sets the product key.Input format xxxxx-xxxxx-xxxxx-xxxxx-xxxxx */
-  productKey?: string | Redacted.Redacted<string> | undefined;
+  productKey?: Redacted.Redacted<string> | undefined;
   /** Gets or sets the index value of the timezone. */
   timezone?: number | undefined;
   /** Get or sets the commands to be run once at the time of creation separated by semicolons. */

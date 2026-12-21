@@ -12,7 +12,8 @@
  * - an OAuth 2.0 (3LO) access token, sent as `Bearer <token>`
  *   (https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/);
  * - an OAuth 2.0 (3LO) refresh token, exchanged for access tokens at
- *   `https://auth.atlassian.com/oauth/token`.
+ *   `https://auth.atlassian.com/oauth/token` by the `exchangeOAuthToken`
+ *   operation.
  *
  * And two kinds of base URL. The site URL (`https://acme.atlassian.net`, the
  * spec's server) takes an unscoped API token. OAuth tokens and scoped API
@@ -25,27 +26,42 @@
  * and no call fails for it. A refresh-token exchange that fails at run time
  * fails the call with {@link TokenRequestFailed}.
  */
+
 import { toBase64 } from "@distilled.cloud/core/base64";
 import * as EffectConfig from "@distilled.cloud/core/config";
 import type { Checked } from "@distilled.cloud/core/config";
 import { ConfigError } from "@distilled.cloud/core/errors";
+import { reveal } from "@distilled.cloud/core/redacted";
+import { responseStatusOf } from "@distilled.cloud/core/response-status";
+import { lenient } from "@distilled.cloud/core/response-validation";
+import { loadModule } from "@distilled.cloud/core/sdk-error";
 import { refreshing } from "@distilled.cloud/core/token-cache";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
-import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
-import * as Schema from "effect/Schema";
 import { TokenRequestFailed } from "./errors.ts";
 
 /** The Atlassian API gateway that OAuth tokens and scoped API tokens call. */
 export const GATEWAY_URL = "https://api.atlassian.com";
 
+/** Atlassian's OAuth 2.0 authorization server, where the token endpoint is. */
+export const AUTH_BASE_URL = "https://auth.atlassian.com";
+
+const TOKEN_PATH = "/oauth/token";
+
 /** Atlassian's OAuth 2.0 token endpoint. */
-export const TOKEN_URL = "https://auth.atlassian.com/oauth/token";
+export const TOKEN_URL = `${AUTH_BASE_URL}${TOKEN_PATH}`;
+
+/**
+ * The authorization server the operations that take no credentials call
+ * (`exchangeOAuthToken`). Default {@link AUTH_BASE_URL}.
+ */
+export const AuthServer = /*@__PURE__*/ Context.Reference<
+  Effect.Effect<{ readonly baseUrl: string }>
+>("JiraAuthServer", { defaultValue: () => Effect.succeed({ baseUrl: AUTH_BASE_URL }) });
 
 /** Exchange the refresh token again this long before the access token expires. */
 const REFRESH_WINDOW_MS = 60_000;
@@ -181,15 +197,9 @@ export interface RefreshTokenConfig {
   readonly cloudId: string;
   /** Called with every exchange, to store `tokens.refreshToken`. */
   readonly onRefresh?: (tokens: Tokens) => Effect.Effect<void>;
-  /** Default {@link TOKEN_URL}. */
+  /** Default {@link TOKEN_URL}. Its path must be `/oauth/token`. */
   readonly tokenUrl?: string;
 }
-
-const TokenResponse = /*@__PURE__*/ Schema.Struct({
-  access_token: Schema.String,
-  refresh_token: /*@__PURE__*/ Schema.optional(Schema.String),
-  expires_in: /*@__PURE__*/ Schema.optional(Schema.Number),
-});
 
 const exchangeFailed = (reason: string, status?: number) =>
   new TokenRequestFailed({
@@ -197,12 +207,27 @@ const exchangeFailed = (reason: string, status?: number) =>
     status,
   });
 
+const authBaseUrlOf = (tokenUrl: string): Effect.Effect<string, ConfigError> => {
+  const trimmed = tokenUrl.replace(/\/+$/, "");
+  const url = URL.parse(trimmed);
+  return url !== null &&
+    (url.protocol === "https:" || url.protocol === "http:") &&
+    trimmed.endsWith(TOKEN_PATH)
+    ? Effect.succeed(trimmed.slice(0, -TOKEN_PATH.length))
+    : Effect.fail(
+        new ConfigError({
+          message: `Jira OAuth token URL is not an http(s) URL ending in ${TOKEN_PATH}: ${tokenUrl}`,
+        }),
+      );
+};
+
 /**
  * Builds the refresh-token cache. The returned effect exchanges the refresh
- * token through the captured `HttpClient` on first use, reuses the access
- * token until 60 seconds before it expires, then exchanges the refresh token
- * the last exchange returned. Concurrent calls on a cold or stale cache
- * share one exchange (core `refreshing`), so no refresh token is spent twice.
+ * token with the `exchangeOAuthToken` operation, through the captured
+ * `HttpClient`, on first use, reuses the access token until 60 seconds
+ * before it expires, then exchanges the refresh token the last exchange
+ * returned. Concurrent calls on a cold or stale cache share one exchange
+ * (core `refreshing`), so no refresh token is spent twice.
  */
 export const makeRefreshToken = (
   config: RefreshTokenConfig,
@@ -217,31 +242,39 @@ export const makeRefreshToken = (
       return yield* new ConfigError({ message: "Jira OAuth credentials need a clientId" });
     }
     const baseUrl = yield* siteBaseUrl({ cloudId: config.cloudId });
+    const authServer = { baseUrl: yield* authBaseUrlOf(config.tokenUrl ?? TOKEN_URL) };
     let next = config.refreshToken;
     const exchange = Effect.gen(function* () {
-      const response = yield* client
-        .execute(
-          HttpClientRequest.post(config.tokenUrl ?? TOKEN_URL).pipe(
-            HttpClientRequest.bodyJsonUnsafe({
-              grant_type: "refresh_token",
-              client_id: config.clientId,
-              client_secret: Redacted.value(config.clientSecret),
-              refresh_token: Redacted.value(next),
-            }),
+      const body = yield* loadModule(() => import("./token-operation.ts")).pipe(
+        Effect.flatMap(({ exchangeOAuthToken }) =>
+          exchangeOAuthToken({
+            grant_type: "refresh_token",
+            client_id: config.clientId,
+            client_secret: config.clientSecret,
+            refresh_token: next,
+          }).pipe(
+            Effect.provide(lenient),
+            Effect.provideService(AuthServer, Effect.succeed(authServer)),
+            Effect.provideService(HttpClient.HttpClient, client),
           ),
-        )
-        .pipe(
-          Effect.flatMap(HttpClientResponse.filterStatusOk),
-          Effect.mapError((cause) => exchangeFailed(cause.message, cause.response?.status)),
-        );
-      const body = yield* HttpClientResponse.schemaBodyJson(TokenResponse)(response).pipe(
-        Effect.mapError(() => exchangeFailed("the answer has no access_token", response.status)),
+        ),
+        Effect.mapError((cause) =>
+          exchangeFailed(cause.message || cause._tag, responseStatusOf(cause)),
+        ),
       );
+      const accessToken = reveal(body?.access_token);
+      if (typeof accessToken !== "string" || accessToken === "") {
+        return yield* exchangeFailed("the answer has no access_token");
+      }
+      const refreshToken = reveal(body.refresh_token);
       const tokens: Tokens = {
-        accessToken: Redacted.make(body.access_token),
-        refreshToken: body.refresh_token === undefined ? next : Redacted.make(body.refresh_token),
+        accessToken: Redacted.make(accessToken),
+        refreshToken:
+          typeof refreshToken === "string" && refreshToken !== ""
+            ? Redacted.make(refreshToken)
+            : next,
         expiresInSeconds:
-          body.expires_in !== undefined && body.expires_in > 0 ? body.expires_in : 3600,
+          typeof body.expires_in === "number" && body.expires_in > 0 ? body.expires_in : 3600,
       };
       next = tokens.refreshToken;
       if (config.onRefresh) yield* config.onRefresh(tokens);

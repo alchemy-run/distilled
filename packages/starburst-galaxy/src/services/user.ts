@@ -38,7 +38,12 @@ export class BadRequest
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 400 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Conflict
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -48,7 +53,12 @@ export class Conflict
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
     [{ status: 409 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class Forbidden
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -58,7 +68,12 @@ export class Forbidden
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
     [{ status: 403 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
@@ -68,7 +83,12 @@ export class NotFound
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
     [{ status: 404 }],
-  ) {}
+  )
+{
+  declare readonly message: string;
+  declare readonly body: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
 
 /** Role IDs (read only) */
 export type CreateUserRequestRoleIdsList = Array<string>;
@@ -157,6 +177,8 @@ export interface UpdateUserRequest {
   roleId?: string | undefined;
   /** Directly granted roles */
   directlyGrantedRoles?: UpdateUserRequestDirectlyGrantedRolesList | undefined;
+  /** Email address. Changing it keeps the user's id, roles and history */
+  email?: string | undefined;
 }
 /** Any fields/values that are invalid or incorrect */
 export type BadRequestFieldsList = Array<string>;
@@ -250,7 +272,7 @@ export const listUsers: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateUserError = BadRequest | Forbidden | NotFound | Conflict | StarburstGalaxyOpError;
-/** Update user role grants and default role Only include fields you wish to update. Missing or unrecognized fields are ignored. */
+/** Update user email, role grants and default role Only include fields you wish to update. Missing or unrecognized fields are ignored. */
 export const updateUser: API.OperationMethod<
   UpdateUserRequest,
   User,
@@ -365,6 +387,7 @@ function __c4(j: number): any {
           userId: S.String.pipe(T.Label()),
           roleId: S.optional(S.String),
           directlyGrantedRoles: S.optional(__S(17, __c4, 1)),
+          email: S.optional(S.String),
         }).pipe(T.Http({ method: "PATCH", uri: "/public/api/v1/user/{userId}", code: 200 })),
       ).annotate({ identifier: "UpdateUserRequest" });
   }

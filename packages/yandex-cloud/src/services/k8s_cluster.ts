@@ -97,8 +97,9 @@ export type DayOfWeek =
   | "THURSDAY"
   | "FRIDAY"
   | "SATURDAY"
-  | "SUNDAY";
-export type DayOfWeekList = Array<DayOfWeek | (string & {})>;
+  | "SUNDAY"
+  | (string & {});
+export type DayOfWeekList = Array<DayOfWeek>;
 export interface DaysOfWeekMaintenanceWindow {
   /** Days of the week when automatic updates are allowed. */
   days?: DayOfWeekList | undefined;
@@ -191,18 +192,23 @@ export interface IPAllocationPolicy {
   /** IPv6 ranges for allocating pod addresses (multiple CIDRs). If set, takes precedence over cluster_ipv6_cidr_block. */
   clusterIpv6CidrBlocks?: StringList | undefined;
 }
-export type ReleaseChannel = "RELEASE_CHANNEL_UNSPECIFIED" | "RAPID" | "REGULAR" | "STABLE";
-export type NetworkPolicyProvider = "PROVIDER_UNSPECIFIED" | "CALICO";
+export type ReleaseChannel =
+  | "RELEASE_CHANNEL_UNSPECIFIED"
+  | "RAPID"
+  | "REGULAR"
+  | "STABLE"
+  | (string & {});
+export type NetworkPolicyProvider = "PROVIDER_UNSPECIFIED" | "CALICO" | (string & {});
 export interface NetworkPolicy {
-  provider?: NetworkPolicyProvider | (string & {}) | undefined;
+  provider?: NetworkPolicyProvider | undefined;
 }
 export interface KMSProvider {
   /** KMS key ID for secrets encryption. To obtain a KMS key ID use a [yandex.cloud.kms.v1.SymmetricKeyService.List] request. */
   keyId?: string | undefined;
 }
-export type CiliumRoutingMode = "ROUTING_MODE_UNSPECIFIED" | "TUNNEL";
+export type CiliumRoutingMode = "ROUTING_MODE_UNSPECIFIED" | "TUNNEL" | (string & {});
 export interface Cilium {
-  routingMode?: CiliumRoutingMode | (string & {}) | undefined;
+  routingMode?: CiliumRoutingMode | undefined;
 }
 export interface WorkloadIdentityFederationSpec {
   /** Identifies whether Workload Identity Federation is enabled. */
@@ -230,7 +236,7 @@ export interface CreateClusterRequest {
   /** Service account to be used by the worker nodes of the Kubernetes cluster to access Container Registry or to push node logs and metrics. */
   nodeServiceAccountId?: string | undefined;
   /** Release channel for the master. */
-  releaseChannel?: ReleaseChannel | (string & {}) | undefined;
+  releaseChannel?: ReleaseChannel | undefined;
   networkPolicy?: NetworkPolicy | undefined;
   /** KMS provider configuration. */
   kmsProvider?: KMSProvider | undefined;
@@ -303,8 +309,9 @@ export type ClusterStatus =
   | "STOPPING"
   | "STOPPED"
   | "DELETING"
-  | "STARTING";
-export type ClusterHealth = "HEALTH_UNSPECIFIED" | "HEALTHY" | "UNHEALTHY";
+  | "STARTING"
+  | (string & {});
+export type ClusterHealth = "HEALTH_UNSPECIFIED" | "HEALTHY" | "UNHEALTHY" | (string & {});
 export interface ZonalMaster {
   /** ID of the availability zone where the master resides. */
   zoneId: string;
@@ -567,7 +574,8 @@ export type NodeGroupStatus =
   | "STOPPING"
   | "STOPPED"
   | "DELETING"
-  | "STARTING";
+  | "STARTING"
+  | (string & {});
 export interface ResourcesSpec {
   /** Amount of memory available to the node, specified in bytes. */
   memory: string;
@@ -584,7 +592,7 @@ export interface DiskSpec {
   /** Size of the disk, specified in bytes. */
   diskSize: string;
 }
-export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6";
+export type IpVersion = "IP_VERSION_UNSPECIFIED" | "IPV4" | "IPV6" | (string & {});
 export interface OneToOneNatSpec {
   /** IP version for the public IP address. */
   ipVersion: IpVersion;
@@ -628,12 +636,17 @@ export interface PlacementPolicy {
 export type NodeTemplateNetworkSettingsType =
   | "TYPE_UNSPECIFIED"
   | "STANDARD"
-  | "SOFTWARE_ACCELERATED";
+  | "SOFTWARE_ACCELERATED"
+  | (string & {});
 export interface NodeTemplateNetworkSettings {
   /** Network type that specifies the network configuration for the node group instances. */
   type: NodeTemplateNetworkSettingsType;
 }
-export type NodeTemplateContainerRuntimeSettingsType = "TYPE_UNSPECIFIED" | "DOCKER" | "CONTAINERD";
+export type NodeTemplateContainerRuntimeSettingsType =
+  | "TYPE_UNSPECIFIED"
+  | "DOCKER"
+  | "CONTAINERD"
+  | (string & {});
 export interface NodeTemplateContainerRuntimeSettings {
   /** Type of container runtime. */
   type: NodeTemplateContainerRuntimeSettingsType;
@@ -645,7 +658,8 @@ export interface NodeTemplateContainerNetworkSettings {
 export type GpuSettingsGpuEnvironment =
   | "GPU_ENVIRONMENT_UNSPECIFIED"
   | "RUNC_DRIVERS_CUDA"
-  | "RUNC";
+  | "RUNC"
+  | (string & {});
 export interface GpuSettings {
   /** GPU cluster id, that mk8s node will join. */
   gpuClusterId: string;
@@ -731,7 +745,8 @@ export type TaintEffect =
   | "EFFECT_UNSPECIFIED"
   | "NO_SCHEDULE"
   | "PREFER_NO_SCHEDULE"
-  | "NO_EXECUTE";
+  | "NO_EXECUTE"
+  | (string & {});
 export interface Taint {
   /** The taint key to be applied to a node. */
   key: string;
@@ -820,7 +835,8 @@ export type NodeStatus =
   | "READY"
   | "MISSING"
   | "STOPPED"
-  | "UNKNOWN";
+  | "UNKNOWN"
+  | (string & {});
 /** Node specification. */
 export interface NodeSpec {
   /** Node group specified resources. */
@@ -1024,10 +1040,14 @@ export interface StopClusterResponse {
   /** The normal response of the operation in case of success. If the original method returns no data on success, such as Delete, the response is [google.protobuf.Empty]. If the original method is the standard Create/Update, the response should be the target resource of the operation. Any method that returns a long-running operation should document the response type, if any. */
   response?: unknown | undefined;
 }
-export type AccessBindingAction = "ACCESS_BINDING_ACTION_UNSPECIFIED" | "ADD" | "REMOVE";
+export type AccessBindingAction =
+  | "ACCESS_BINDING_ACTION_UNSPECIFIED"
+  | "ADD"
+  | "REMOVE"
+  | (string & {});
 export interface AccessBindingDelta {
   /** The action that is being performed on an access binding. */
-  action?: AccessBindingAction | (string & {}) | undefined;
+  action?: AccessBindingAction | undefined;
   /** Access binding. For more information, see [Access Bindings](/docs/iam/concepts/access-control/#access-bindings). */
   accessBinding?: AccessBinding | undefined;
 }

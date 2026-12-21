@@ -39,7 +39,10 @@ export class BadRequest
     [{ status: 400 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Conflict
@@ -55,7 +58,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class Forbidden
@@ -71,7 +77,10 @@ export class Forbidden
     [{ status: 403 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIForbiddenError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class NotFound
@@ -87,7 +96,10 @@ export class NotFound
     [{ status: 404 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APINotFound | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export class UnprocessableEntity
@@ -107,7 +119,10 @@ export class UnprocessableEntity
     [{ status: 422 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: APIValidationError | APIError | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 export interface AdminAddRuleToQuotaGroupRequest {
@@ -492,7 +507,7 @@ export interface AdminCreateUserRequest {
   full_name?: string | undefined;
   login_name?: string | undefined;
   must_change_password?: boolean | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   restricted?: boolean | undefined;
   send_notify?: boolean | undefined;
   source_id?: number | undefined;
@@ -533,7 +548,7 @@ export interface AccessToken {
   /** Indicates that an access token only has access to the specified repositories. Will be null if the access token is not limited to a set of specified repositories. */
   repositories?: AccessTokenRepositoriesList | undefined;
   scopes?: AccessTokenScopesList | undefined;
-  sha1?: string | Redacted.Redacted<string> | undefined;
+  sha1?: Redacted.Redacted<string> | undefined;
   token_last_eight: string;
 }
 export interface AdminDeleteHookRequest {
@@ -625,7 +640,7 @@ export interface AdminEditUserRequest {
   login_name?: string | undefined;
   max_repo_creation?: number | undefined;
   must_change_password?: boolean | undefined;
-  password?: string | Redacted.Redacted<string> | undefined;
+  password?: Redacted.Redacted<string> | undefined;
   prohibit_login?: boolean | undefined;
   pronouns?: string | undefined;
   restricted?: boolean | undefined;
@@ -936,7 +951,7 @@ export interface RegisterAdminRunnerRequest {
 }
 export interface RegisterRunnerResponse {
   id?: number | undefined;
-  token?: string | Redacted.Redacted<string> | undefined;
+  token?: Redacted.Redacted<string> | undefined;
   uuid?: string | undefined;
 }
 export interface RunAdminCronRequest {

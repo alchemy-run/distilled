@@ -29,6 +29,7 @@
  * );
  * ```
  */
+
 import { invalidHostLabel, type InvalidInput } from "@distilled.cloud/core/protocol-http";
 import { Credentials as S3Keys, type ResolvedCredentials } from "@distilled.cloud/s3/Credentials";
 import { Endpoint } from "@distilled.cloud/s3/Endpoint";

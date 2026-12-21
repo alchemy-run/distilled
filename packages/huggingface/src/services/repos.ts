@@ -43,7 +43,10 @@ export class Conflict
     [{ status: 409 }],
   )
 {
+  declare readonly code: number;
+  declare readonly message: string;
   declare readonly body?: Error409Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
 }
 
 /** The region where the repository is hosted. */
@@ -133,6 +136,7 @@ export type CreateRepositoryRequestBodyCase0License =
   | "gemma"
   | "unknown"
   | "other";
+export type CreateRepositoryRequestBodyCase0LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
 /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
 export type CreateRepositoryRequestBodyCase0Visibility = "private" | "public" | "protected";
 export type CreateRepositoryRequestBodyCase0FilesItemEncoding = "utf-8" | "base64";
@@ -151,7 +155,7 @@ export interface CreateRepositoryRequestBodyCase0 {
   /** The license of the repository. You can select 'Other' if your license is not in the list */
   license?: CreateRepositoryRequestBodyCase0License | (string & {}) | undefined;
   license_name?: string | undefined;
-  license_link?: string | undefined;
+  license_link?: CreateRepositoryRequestBodyCase0LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
   /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
@@ -247,6 +251,7 @@ export type CreateRepositoryRequestBodyCase1License =
   | "gemma"
   | "unknown"
   | "other";
+export type CreateRepositoryRequestBodyCase1LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
 /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
 export type CreateRepositoryRequestBodyCase1Visibility = "private" | "public" | "protected";
 export type CreateRepositoryRequestBodyCase1FilesItemEncoding = "utf-8" | "base64";
@@ -265,7 +270,7 @@ export interface CreateRepositoryRequestBodyCase1 {
   /** The license of the repository. You can select 'Other' if your license is not in the list */
   license?: CreateRepositoryRequestBodyCase1License | (string & {}) | undefined;
   license_name?: string | undefined;
-  license_link?: string | undefined;
+  license_link?: CreateRepositoryRequestBodyCase1LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
   /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
@@ -361,6 +366,7 @@ export type CreateRepositoryRequestBodyCase2License =
   | "gemma"
   | "unknown"
   | "other";
+export type CreateRepositoryRequestBodyCase2LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
 /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
 export type CreateRepositoryRequestBodyCase2Visibility = "private" | "public" | "protected";
 export type CreateRepositoryRequestBodyCase2FilesItemEncoding = "utf-8" | "base64";
@@ -379,7 +385,7 @@ export interface CreateRepositoryRequestBodyCase2 {
   /** The license of the repository. You can select 'Other' if your license is not in the list */
   license?: CreateRepositoryRequestBodyCase2License | (string & {}) | undefined;
   license_name?: string | undefined;
-  license_link?: string | undefined;
+  license_link?: CreateRepositoryRequestBodyCase2LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
   /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
@@ -475,6 +481,7 @@ export type CreateRepositoryRequestBodyCase3License =
   | "gemma"
   | "unknown"
   | "other";
+export type CreateRepositoryRequestBodyCase3LicenseLink = "LICENSE" | "LICENSE.md" | (string & {});
 /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
 export type CreateRepositoryRequestBodyCase3Visibility = "private" | "public" | "protected";
 export type CreateRepositoryRequestBodyCase3FilesItemEncoding = "utf-8" | "base64";
@@ -520,7 +527,7 @@ export type CreateRepositoryRequestBodyCase3Hardware =
 export interface CreateRepositoryRequestBodyCase3SecretsItem {
   key: string;
   description?: string | undefined;
-  value: string | Redacted.Redacted<string>;
+  value: Redacted.Redacted<string>;
 }
 export type CreateRepositoryRequestBodyCase3SecretsList =
   Array<CreateRepositoryRequestBodyCase3SecretsItem>;
@@ -545,7 +552,7 @@ export interface CreateRepositoryRequestBodyCase3VolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount (true for repos, false default for buckets) */
+  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;
@@ -563,7 +570,7 @@ export interface CreateRepositoryRequestBodyCase3 {
   /** The license of the repository. You can select 'Other' if your license is not in the list */
   license?: CreateRepositoryRequestBodyCase3License | (string & {}) | undefined;
   license_name?: string | undefined;
-  license_link?: string | undefined;
+  license_link?: CreateRepositoryRequestBodyCase3LicenseLink | undefined;
   /** Repository visibility. Defaults to public. Cannot be specified along with visibility. */
   private?: boolean | null | undefined;
   /** Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private. */
@@ -800,7 +807,7 @@ export interface DuplicateRepositoryRequestVolumesItem {
   mountPath: string;
   /** Git revision (only for repos, defaults to 'main') */
   revision?: string | undefined;
-  /** Read-only mount (true for repos, false default for buckets) */
+  /** Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets. */
   readOnly?: boolean | undefined;
   /** Subfolder prefix inside the bucket/repo to mount, e.g. 'path/to/dir' */
   path?: string | undefined;

@@ -1,0 +1,14 @@
+{
+  "description": "Align zero_trust#DevicesSettingsDelete with distilled cloudflare/zero-trust deleteDeviceSetting",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.zero_trust#DeleteDeviceSettings/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.zero_trust#Forbidden"
+        }
+      ]
+    }
+  ]
+}

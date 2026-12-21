@@ -1,5 +1,3 @@
-import { ConfigError } from "@distilled.cloud/core/errors";
-import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 /**
  * Chronosphere credentials -- hand-written.
  *
@@ -15,6 +13,10 @@ import { originFromConfig } from "@distilled.cloud/core/protocol-http";
  * missing variable or an instance that is more than a host is a
  * `ConfigError` at setup, and no call fails for it.
  */
+
+import * as EffectConfig from "@distilled.cloud/core/config";
+import { ConfigError } from "@distilled.cloud/core/errors";
+import { originFromConfig } from "@distilled.cloud/core/protocol-http";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -83,8 +85,10 @@ export const fromApiKey = (config: {
  */
 export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PURE__*/ layer(
   /*@__PURE__*/ Effect.gen(function* () {
-    const apiKey = process.env.CHRONOSPHERE_API_TOKEN;
-    const domain = process.env.CHRONOSPHERE_API_BASE_URL ?? process.env.CHRONOSPHERE_DOMAIN;
+    const apiKey = yield* EffectConfig.get("CHRONOSPHERE_API_TOKEN");
+    const domain =
+      (yield* EffectConfig.get("CHRONOSPHERE_API_BASE_URL")) ??
+      (yield* EffectConfig.get("CHRONOSPHERE_DOMAIN"));
 
     if (!apiKey) {
       return yield* new ConfigError({
@@ -101,7 +105,7 @@ export const CredentialsFromEnv: Layer.Layer<Credentials, ConfigError> = /*@__PU
     return {
       apiKey: Redacted.make(apiKey),
       apiBaseUrl: yield* originFrom(domain),
-      actor: process.env.CHRONOSPHERE_ACTOR,
+      actor: yield* EffectConfig.get("CHRONOSPHERE_ACTOR"),
     };
   }),
 );
