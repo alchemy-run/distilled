@@ -32,6 +32,129 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
+export class InvalidRepoName
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidRepoName>()("InvalidRepoName", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10101 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class InvalidTokenTtl
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<InvalidTokenTtl>()("InvalidTokenTtl", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10103 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class NamespaceAlreadyExists
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespaceAlreadyExists>()("NamespaceAlreadyExists", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(59, __c14, 3)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 409, message: { includes: "Namespace already exists" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class NamespaceNotActive
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespaceNotActive>()("NamespaceNotActive", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 404, message: { includes: "Namespace is not active" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class NamespaceNotEmpty
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<NamespaceNotEmpty>()("NamespaceNotEmpty", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(59, __c14, 3)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ status: 409, message: { includes: "Namespace is not empty" } }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: Error400Body | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class RepoAlreadyExists
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RepoAlreadyExists>()("RepoAlreadyExists", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10201 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
+export class RepoNotFound
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<RepoNotFound>()("RepoNotFound", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(S.Unknown),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }),
+    [{ code: 10200 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: unknown;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export type CreateNamespaceRequestJurisdiction = "unrestricted" | "us" | "eu" | "fedramp";
 export interface CreateNamespaceRequest {
   /** Cloudflare account ID. */
@@ -417,7 +540,26 @@ export interface ShallowNamespaceRepoForkResponse {
   /** 40-character hexadecimal SHA-1 of the copied root tree. */
   tree: string;
 }
-export type CreateNamespaceError = CloudflareOpError;
+export interface Error400BodyErrorSource {
+  pointer?: string | undefined;
+}
+export interface Error400BodyError {
+  code: number;
+  documentationUrl?: string | undefined;
+  message: string;
+  source?: Error400BodyErrorSource | undefined;
+}
+export type Error400BodyErrors = Array<Error400BodyError>;
+export type Error400BodyMessageSource = Error400BodyErrorSource;
+export type Error400BodyMessage = Error400BodyError;
+export type Error400BodyMessages = Array<Error400BodyError>;
+export interface Error400Body {
+  errors: Error400BodyErrors;
+  messages: Error400BodyMessages;
+  result: unknown | null;
+  success: boolean;
+}
+export type CreateNamespaceError = NamespaceAlreadyExists | CloudflareOpError;
 /** Create a namespace Creates an empty Artifacts namespace for an account. */
 export const createNamespace: API.OperationMethod<
   CreateNamespaceRequest,
@@ -425,9 +567,9 @@ export const createNamespace: API.OperationMethod<
   CreateNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(0, __c0, 0) as any as S.Schema<CreateNamespaceRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<CreateNamespaceResponse>,
-  errors: [],
+  input: __S(88, __c22, 0) as any as S.Schema<CreateNamespaceRequest>,
+  output: __S(92, __c23, 0) as any as S.Schema<CreateNamespaceResponse>,
+  errors: [NamespaceAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -435,7 +577,11 @@ export const createNamespace: API.OperationMethod<
   span: "CreateNamespace",
 }));
 
-export type CreateNamespaceRepoError = CloudflareOpError;
+export type CreateNamespaceRepoError =
+  | InvalidRepoName
+  | NamespaceNotActive
+  | RepoAlreadyExists
+  | CloudflareOpError;
 /** Create a repository Creates a Git-compatible Artifacts repository in a namespace. */
 export const createNamespaceRepo: API.OperationMethod<
   CreateNamespaceRepoRequest,
@@ -443,9 +589,9 @@ export const createNamespaceRepo: API.OperationMethod<
   CreateNamespaceRepoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8, __c2, 0) as any as S.Schema<CreateNamespaceRepoRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<CreateNamespaceRepoResponse>,
-  errors: [],
+  input: __S(96, __c24, 0) as any as S.Schema<CreateNamespaceRepoRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<CreateNamespaceRepoResponse>,
+  errors: [InvalidRepoName, NamespaceNotActive, RepoAlreadyExists],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -453,7 +599,7 @@ export const createNamespaceRepo: API.OperationMethod<
   span: "CreateNamespaceRepo",
 }));
 
-export type CreateNamespaceTokenError = CloudflareOpError;
+export type CreateNamespaceTokenError = InvalidTokenTtl | RepoNotFound | CloudflareOpError;
 /** Create a repository token Creates a scoped Git token for a repository. */
 export const createNamespaceToken: API.OperationMethod<
   CreateNamespaceTokenRequest,
@@ -461,9 +607,9 @@ export const createNamespaceToken: API.OperationMethod<
   CreateNamespaceTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c14, 0) as any as S.Schema<CreateNamespaceTokenRequest>,
-  output: __S(57, __c14, 1) as any as S.Schema<CreateNamespaceTokenResponse>,
-  errors: [],
+  input: __S(104, __c26, 0) as any as S.Schema<CreateNamespaceTokenRequest>,
+  output: __S(105, __c26, 1) as any as S.Schema<CreateNamespaceTokenResponse>,
+  errors: [InvalidTokenTtl, RepoNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -471,7 +617,7 @@ export const createNamespaceToken: API.OperationMethod<
   span: "CreateNamespaceToken",
 }));
 
-export type DeleteNamespaceError = CloudflareOpError;
+export type DeleteNamespaceError = NamespaceNotEmpty | CloudflareOpError;
 /** Delete a namespace Deletes an empty Artifacts namespace. */
 export const deleteNamespace: API.OperationMethod<
   DeleteNamespaceRequest,
@@ -479,9 +625,9 @@ export const deleteNamespace: API.OperationMethod<
   DeleteNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(60, __c15, 0) as any as S.Schema<DeleteNamespaceRequest>,
-  output: __S(61, __c15, 1) as any as S.Schema<DeleteNamespaceResponse>,
-  errors: [],
+  input: __S(0, __c0, 0) as any as S.Schema<DeleteNamespaceRequest>,
+  output: __S(1, __c0, 1) as any as S.Schema<DeleteNamespaceResponse>,
+  errors: [NamespaceNotEmpty],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -489,7 +635,7 @@ export const deleteNamespace: API.OperationMethod<
   span: "DeleteNamespace",
 }));
 
-export type DeleteNamespaceRepoError = CloudflareOpError;
+export type DeleteNamespaceRepoError = RepoNotFound | CloudflareOpError;
 /** Delete a repository Deletes a repository and schedules cleanup of its backing data. */
 export const deleteNamespaceRepo: API.OperationMethod<
   DeleteNamespaceRepoRequest,
@@ -497,9 +643,9 @@ export const deleteNamespaceRepo: API.OperationMethod<
   DeleteNamespaceRepoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c16, 0) as any as S.Schema<DeleteNamespaceRepoRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<DeleteNamespaceRepoResponse>,
-  errors: [],
+  input: __S(4, __c1, 0) as any as S.Schema<DeleteNamespaceRepoRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<DeleteNamespaceRepoResponse>,
+  errors: [RepoNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -515,8 +661,8 @@ export const forkNamespaceRepo: API.OperationMethod<
   ForkNamespaceRepoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(72, __c18, 0) as any as S.Schema<ForkNamespaceRepoRequest>,
-  output: __S(73, __c18, 1) as any as S.Schema<ForkNamespaceRepoResponse>,
+  input: __S(12, __c3, 0) as any as S.Schema<ForkNamespaceRepoRequest>,
+  output: __S(13, __c3, 1) as any as S.Schema<ForkNamespaceRepoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -533,8 +679,8 @@ export const getNamespace: API.OperationMethod<
   GetNamespaceError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(76, __c19, 0) as any as S.Schema<GetNamespaceRequest>,
-  output: __S(4, __c1, 0) as any as S.Schema<GetNamespaceResponse>,
+  input: __S(16, __c4, 0) as any as S.Schema<GetNamespaceRequest>,
+  output: __S(92, __c23, 0) as any as S.Schema<GetNamespaceResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -543,7 +689,7 @@ export const getNamespace: API.OperationMethod<
   span: "GetNamespace",
 }));
 
-export type GetNamespaceRepoError = CloudflareOpError;
+export type GetNamespaceRepoError = RepoNotFound | CloudflareOpError;
 /** Get a repository Returns repository metadata. */
 export const getNamespaceRepo: API.OperationMethod<
   GetNamespaceRepoRequest,
@@ -551,9 +697,9 @@ export const getNamespaceRepo: API.OperationMethod<
   GetNamespaceRepoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c20, 0) as any as S.Schema<GetNamespaceRepoRequest>,
-  output: __S(84, __c21, 0) as any as S.Schema<GetNamespaceRepoResponse>,
-  errors: [],
+  input: __S(20, __c5, 0) as any as S.Schema<GetNamespaceRepoRequest>,
+  output: __S(24, __c6, 0) as any as S.Schema<GetNamespaceRepoResponse>,
+  errors: [RepoNotFound],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
   retry: Retry.Retry,
@@ -569,8 +715,8 @@ export const getNamespaceRepoBlob: API.OperationMethod<
   GetNamespaceRepoBlobError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(88, __c22, 0) as any as S.Schema<GetNamespaceRepoBlobRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<GetNamespaceRepoBlobResponse>,
+  input: __S(28, __c7, 0) as any as S.Schema<GetNamespaceRepoBlobRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetNamespaceRepoBlobResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -587,8 +733,8 @@ export const getNamespaceRepoCommit: API.OperationMethod<
   GetNamespaceRepoCommitError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c24, 0) as any as S.Schema<GetNamespaceRepoCommitRequest>,
-  output: __S(102, __c25, 2) as any as S.Schema<GetNamespaceRepoCommitResponse>,
+  input: __S(36, __c9, 0) as any as S.Schema<GetNamespaceRepoCommitRequest>,
+  output: __S(42, __c10, 2) as any as S.Schema<GetNamespaceRepoCommitResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -605,8 +751,8 @@ export const getNamespaceRepoFile: API.OperationMethod<
   GetNamespaceRepoFileError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c4, 0) as any as S.Schema<GetNamespaceRepoFileRequest>,
-  output: __S(92, __c23, 0) as any as S.Schema<GetNamespaceRepoFileResponse>,
+  input: __S(44, __c11, 0) as any as S.Schema<GetNamespaceRepoFileRequest>,
+  output: __S(32, __c8, 0) as any as S.Schema<GetNamespaceRepoFileResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -623,8 +769,8 @@ export const getNamespaceRepoLog: API.OperationMethod<
   GetNamespaceRepoLogError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(20, __c5, 0) as any as S.Schema<GetNamespaceRepoLogRequest>,
-  output: __S(22, __c5, 2) as any as S.Schema<GetNamespaceRepoLogResponse>,
+  input: __S(48, __c12, 0) as any as S.Schema<GetNamespaceRepoLogRequest>,
+  output: __S(50, __c12, 2) as any as S.Schema<GetNamespaceRepoLogResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -641,8 +787,8 @@ export const getNamespaceRepoRaw: API.OperationMethod<
   GetNamespaceRepoRawError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(24, __c6, 0) as any as S.Schema<GetNamespaceRepoRawRequest>,
-  output: __S(25, __c6, 1) as any as S.Schema<GetNamespaceRepoRawResponse>,
+  input: __S(52, __c13, 0) as any as S.Schema<GetNamespaceRepoRawRequest>,
+  output: __S(53, __c13, 1) as any as S.Schema<GetNamespaceRepoRawResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -659,8 +805,8 @@ export const getNamespaceRepoTree: API.OperationMethod<
   GetNamespaceRepoTreeError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(28, __c7, 0) as any as S.Schema<GetNamespaceRepoTreeRequest>,
-  output: __S(31, __c7, 3) as any as S.Schema<GetNamespaceRepoTreeResponse>,
+  input: __S(60, __c15, 0) as any as S.Schema<GetNamespaceRepoTreeRequest>,
+  output: __S(63, __c15, 3) as any as S.Schema<GetNamespaceRepoTreeResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -677,8 +823,8 @@ export const importNamespaceRepo: API.OperationMethod<
   ImportNamespaceRepoError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c8, 0) as any as S.Schema<ImportNamespaceRepoRequest>,
-  output: __S(12, __c3, 0) as any as S.Schema<ImportNamespaceRepoResponse>,
+  input: __S(64, __c16, 0) as any as S.Schema<ImportNamespaceRepoRequest>,
+  output: __S(100, __c25, 0) as any as S.Schema<ImportNamespaceRepoResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -697,8 +843,8 @@ export const listNamespaceRepos: API.PaginatedOperationMethod<
   ListNamespaceReposResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(36, __c9, 0) as any as S.Schema<ListNamespaceReposRequest>,
-    output: __S(38, __c9, 2) as any as S.Schema<ListNamespaceReposResponse>,
+    input: __S(68, __c17, 0) as any as S.Schema<ListNamespaceReposRequest>,
+    output: __S(70, __c17, 2) as any as S.Schema<ListNamespaceReposResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -726,8 +872,8 @@ export const listNamespaceRepoTokens: API.PaginatedOperationMethod<
   ListNamespaceRepoTokensResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(40, __c10, 0) as any as S.Schema<ListNamespaceRepoTokensRequest>,
-    output: __S(43, __c10, 3) as any as S.Schema<ListNamespaceRepoTokensResponse>,
+    input: __S(72, __c18, 0) as any as S.Schema<ListNamespaceRepoTokensRequest>,
+    output: __S(75, __c18, 3) as any as S.Schema<ListNamespaceRepoTokensResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -755,8 +901,8 @@ export const listNamespaces: API.PaginatedOperationMethod<
   ListNamespacesResponseResultItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(44, __c11, 0) as any as S.Schema<ListNamespacesRequest>,
-    output: __S(46, __c11, 2) as any as S.Schema<ListNamespacesResponse>,
+    input: __S(76, __c19, 0) as any as S.Schema<ListNamespacesRequest>,
+    output: __S(78, __c19, 2) as any as S.Schema<ListNamespacesResponse>,
     errors: [],
     serviceErrors: CloudflareServiceErrors,
     protocol: CloudflarePaginatedProtocol,
@@ -782,8 +928,8 @@ export const revokeNamespaceToken: API.OperationMethod<
   RevokeNamespaceTokenError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c12, 0) as any as S.Schema<RevokeNamespaceTokenRequest>,
-  output: __S(68, __c17, 0) as any as S.Schema<RevokeNamespaceTokenResponse>,
+  input: __S(80, __c20, 0) as any as S.Schema<RevokeNamespaceTokenRequest>,
+  output: __S(8, __c2, 0) as any as S.Schema<RevokeNamespaceTokenResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -800,8 +946,8 @@ export const shallowNamespaceRepoFork: API.OperationMethod<
   ShallowNamespaceRepoForkError,
   CloudflareOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(53, __c13, 1) as any as S.Schema<ShallowNamespaceRepoForkRequest>,
-  output: __S(54, __c13, 2) as any as S.Schema<ShallowNamespaceRepoForkResponse>,
+  input: __S(85, __c21, 1) as any as S.Schema<ShallowNamespaceRepoForkRequest>,
+  output: __S(86, __c21, 2) as any as S.Schema<ShallowNamespaceRepoForkResponse>,
   errors: [],
   serviceErrors: CloudflareServiceErrors,
   protocol: CloudflareProtocol,
@@ -812,375 +958,6 @@ export const shallowNamespaceRepoFork: API.OperationMethod<
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
 function __c0(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          jurisdiction: S.optional(S.String),
-          namespace: S.String,
-        }).pipe(
-          T.Http({ method: "POST", uri: "/accounts/{account_id}/artifacts/namespaces", code: 200 }),
-        ),
-      ).annotate({ identifier: "CreateNamespaceRequest" });
-  }
-}
-function __c1(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.String.pipe(T.Body("created_at")),
-          jurisdiction: S.String,
-          namespace: S.String,
-          repoCount: S.Number.pipe(T.Body("repo_count")),
-          updatedAt: S.String.pipe(T.Body("updated_at")),
-        }),
-      ).annotate({ identifier: "CreateNamespaceResponse" });
-  }
-}
-function __c2(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          defaultBranch: S.optional(S.String.pipe(T.Body("default_branch"))),
-          description: S.optional(S.String),
-          name: S.String,
-          readOnly: S.optional(S.Boolean.pipe(T.Body("read_only"))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateNamespaceRepoRequest" });
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          defaultBranch: S.String.pipe(T.Body("default_branch")),
-          description: S.NullOr(S.String),
-          id: S.String,
-          name: S.String,
-          remote: S.String,
-          token: S.String.pipe(T.SensitiveValue({})),
-        }),
-      ).annotate({ identifier: "CreateNamespaceRepoResponse" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
-          ref: S.String.pipe(T.Query()),
-          path: S.String.pipe(T.Query()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/file",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetNamespaceRepoFileRequest" });
-  }
-}
-function __c5(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
-          ref: S.optional(S.String.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/log",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetNamespaceRepoLogRequest" });
-    case 1:
-      return S.Array(__S(102, __c25, 2));
-    case 2:
-      return S.suspend(() => __S(21, __c5, 1).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "GetNamespaceRepoLogResponse",
-      });
-  }
-}
-function __c6(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
-          ref: S.String.pipe(T.Label()),
-          path: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetNamespaceRepoRawRequest" });
-    case 1:
-      return S.suspend(() => S.String.pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "GetNamespaceRepoRawResponse",
-      });
-  }
-}
-function __c7(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
-          hash: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "GetNamespaceRepoTreeRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          hash: S.String,
-          mode: S.String,
-          name: S.String,
-          type: S.String,
-        }),
-      ).annotate({ identifier: "GetNamespaceRepoTreeResponseResultItem" });
-    case 2:
-      return S.Array(__S(29, __c7, 1));
-    case 3:
-      return S.suspend(() => __S(30, __c7, 2).pipe(T.EnvelopePayloadRoot())).annotate({
-        identifier: "GetNamespaceRepoTreeResponse",
-      });
-  }
-}
-function __c8(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
-          branch: S.optional(S.String),
-          depth: S.optional(S.Number),
-          readOnly: S.optional(S.Boolean.pipe(T.Body("read_only"))),
-          url: S.String,
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/import",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ImportNamespaceRepoRequest" });
-  }
-}
-function __c9(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-          sort: S.optional(S.String.pipe(T.Query())),
-          direction: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListNamespaceReposRequest" });
-    case 1:
-      return S.Array(__S(84, __c21, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(37, __c9, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }),
-      ).annotate({ identifier: "ListNamespaceReposResponse" });
-  }
-}
-function __c10(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
-          state: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tokens",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListNamespaceRepoTokensRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          createdAt: S.String.pipe(T.Body("created_at")),
-          expiresAt: S.String.pipe(T.Body("expires_at")),
-          id: S.String,
-          scope: S.String,
-          state: S.String,
-        }),
-      ).annotate({ identifier: "ListNamespaceRepoTokensResponseResultItem" });
-    case 2:
-      return S.Array(__S(41, __c10, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(42, __c10, 2).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }),
-      ).annotate({ identifier: "ListNamespaceRepoTokensResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          cursor: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({ method: "GET", uri: "/accounts/{account_id}/artifacts/namespaces", code: 200 }),
-        ),
-      ).annotate({ identifier: "ListNamespacesRequest" });
-    case 1:
-      return S.Array(__S(4, __c1, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          result: __S(45, __c11, 1).pipe(T.EnvelopePayload()),
-          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
-        }),
-      ).annotate({ identifier: "ListNamespacesResponse" });
-  }
-}
-function __c12(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
-        }).pipe(
-          T.Http({
-            method: "DELETE",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/tokens/{id}",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "RevokeNamespaceTokenRequest" });
-  }
-}
-function __c13(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.String,
-          namespace: S.String,
-        }),
-      ).annotate({ identifier: "ShallowNamespaceRepoForkRequestSource" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          name: S.String.pipe(T.Label()),
-          commit: S.String,
-          message: S.optional(S.String),
-          source: __S(52, __c13, 0),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ShallowNamespaceRepoForkRequest" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          head: S.String,
-          objects: S.Number,
-          sourceCommit: S.String.pipe(T.Body("source_commit")),
-          tree: S.String,
-        }),
-      ).annotate({ identifier: "ShallowNamespaceRepoForkResponse" });
-  }
-}
-function __c14(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          accountId: S.String.pipe(T.Label("account_id")),
-          namespace: S.String.pipe(T.Label()),
-          repo: S.String,
-          scope: S.optional(S.String),
-          ttl: S.optional(S.Number),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/tokens",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "CreateNamespaceTokenRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          expiresAt: S.String.pipe(T.Body("expires_at")),
-          id: S.String,
-          plaintext: S.String.pipe(T.SensitiveValue({})),
-          scope: S.String,
-        }),
-      ).annotate({ identifier: "CreateNamespaceTokenResponse" });
-  }
-}
-function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1199,7 +976,7 @@ function __c15(j: number): any {
       return S.suspend(() => S.Struct({})).annotate({ identifier: "DeleteNamespaceResponse" });
   }
 }
-function __c16(j: number): any {
+function __c1(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1217,7 +994,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceRepoRequest" });
   }
 }
-function __c17(j: number): any {
+function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1227,7 +1004,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteNamespaceRepoResponse" });
   }
 }
-function __c18(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1260,7 +1037,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "ForkNamespaceRepoResponse" });
   }
 }
-function __c19(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1277,7 +1054,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetNamespaceRequest" });
   }
 }
-function __c20(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1295,7 +1072,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "GetNamespaceRepoRequest" });
   }
 }
-function __c21(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1314,7 +1091,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetNamespaceRepoResponse" });
   }
 }
-function __c22(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1333,7 +1110,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetNamespaceRepoBlobRequest" });
   }
 }
-function __c23(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1343,7 +1120,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "GetNamespaceRepoBlobResponse" });
   }
 }
-function __c24(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1362,7 +1139,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetNamespaceRepoCommitRequest" });
   }
 }
-function __c25(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1376,16 +1153,415 @@ function __c25(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          author: __S(100, __c25, 0),
+          author: __S(40, __c10, 0),
           authoredAt: S.Number,
           committedAt: S.Number,
-          committer: __S(100, __c25, 0),
+          committer: __S(40, __c10, 0),
           hash: S.String,
           message: S.String,
-          parents: __S(101, __c25, 1),
+          parents: __S(41, __c10, 1),
           treeHash: S.String,
         }),
       ).annotate({ identifier: "GetNamespaceRepoCommitResponse" });
+  }
+}
+function __c11(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          ref: S.String.pipe(T.Query()),
+          path: S.String.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/file",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetNamespaceRepoFileRequest" });
+  }
+}
+function __c12(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          ref: S.optional(S.String.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/log",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetNamespaceRepoLogRequest" });
+    case 1:
+      return S.Array(__S(42, __c10, 2));
+    case 2:
+      return S.suspend(() => __S(49, __c12, 1).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "GetNamespaceRepoLogResponse",
+      });
+  }
+}
+function __c13(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          ref: S.String.pipe(T.Label()),
+          path: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetNamespaceRepoRawRequest" });
+    case 1:
+      return S.suspend(() => S.String.pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "GetNamespaceRepoRawResponse",
+      });
+  }
+}
+function __c14(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          pointer: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Error400BodyErrorSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          code: S.Number,
+          documentationUrl: S.optional(S.String.pipe(T.Body("documentation_url"))),
+          message: S.String,
+          source: S.optional(__S(56, __c14, 0)),
+        }),
+      ).annotate({ identifier: "Error400BodyError" });
+    case 2:
+      return S.Array(__S(57, __c14, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          errors: __S(58, __c14, 2),
+          messages: __S(58, __c14, 2),
+          result: S.NullOr(S.Unknown),
+          success: S.Boolean,
+        }),
+      ).annotate({ identifier: "Error400Body" });
+  }
+}
+function __c15(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          hash: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetNamespaceRepoTreeRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          hash: S.String,
+          mode: S.String,
+          name: S.String,
+          type: S.String,
+        }),
+      ).annotate({ identifier: "GetNamespaceRepoTreeResponseResultItem" });
+    case 2:
+      return S.Array(__S(61, __c15, 1));
+    case 3:
+      return S.suspend(() => __S(62, __c15, 2).pipe(T.EnvelopePayloadRoot())).annotate({
+        identifier: "GetNamespaceRepoTreeResponse",
+      });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          branch: S.optional(S.String),
+          depth: S.optional(S.Number),
+          readOnly: S.optional(S.Boolean.pipe(T.Body("read_only"))),
+          url: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/import",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ImportNamespaceRepoRequest" });
+  }
+}
+function __c17(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+          sort: S.optional(S.String.pipe(T.Query())),
+          direction: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListNamespaceReposRequest" });
+    case 1:
+      return S.Array(__S(24, __c6, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(69, __c17, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }),
+      ).annotate({ identifier: "ListNamespaceReposResponse" });
+  }
+}
+function __c18(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          state: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          perPage: S.optional(S.Number.pipe(T.Query("per_page"))),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tokens",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListNamespaceRepoTokensRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          expiresAt: S.String.pipe(T.Body("expires_at")),
+          id: S.String,
+          scope: S.String,
+          state: S.String,
+        }),
+      ).annotate({ identifier: "ListNamespaceRepoTokensResponseResultItem" });
+    case 2:
+      return S.Array(__S(73, __c18, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(74, __c18, 2).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }),
+      ).annotate({ identifier: "ListNamespaceRepoTokensResponse" });
+  }
+}
+function __c19(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          cursor: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({ method: "GET", uri: "/accounts/{account_id}/artifacts/namespaces", code: 200 }),
+        ),
+      ).annotate({ identifier: "ListNamespacesRequest" });
+    case 1:
+      return S.Array(__S(92, __c23, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          result: __S(77, __c19, 1).pipe(T.EnvelopePayload()),
+          resultInfo: S.optional(S.NullOr(ResultInfo).pipe(T.ResultInfo())),
+        }),
+      ).annotate({ identifier: "ListNamespacesResponse" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "DELETE",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/tokens/{id}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "RevokeNamespaceTokenRequest" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          namespace: S.String,
+        }),
+      ).annotate({ identifier: "ShallowNamespaceRepoForkRequestSource" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          name: S.String.pipe(T.Label()),
+          commit: S.String,
+          message: S.optional(S.String),
+          source: __S(84, __c21, 0),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ShallowNamespaceRepoForkRequest" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          head: S.String,
+          objects: S.Number,
+          sourceCommit: S.String.pipe(T.Body("source_commit")),
+          tree: S.String,
+        }),
+      ).annotate({ identifier: "ShallowNamespaceRepoForkResponse" });
+  }
+}
+function __c22(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          jurisdiction: S.optional(S.String),
+          namespace: S.String,
+        }).pipe(
+          T.Http({ method: "POST", uri: "/accounts/{account_id}/artifacts/namespaces", code: 200 }),
+        ),
+      ).annotate({ identifier: "CreateNamespaceRequest" });
+  }
+}
+function __c23(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          createdAt: S.String.pipe(T.Body("created_at")),
+          jurisdiction: S.String,
+          namespace: S.String,
+          repoCount: S.Number.pipe(T.Body("repo_count")),
+          updatedAt: S.String.pipe(T.Body("updated_at")),
+        }),
+      ).annotate({ identifier: "CreateNamespaceResponse" });
+  }
+}
+function __c24(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          defaultBranch: S.optional(S.String.pipe(T.Body("default_branch"))),
+          description: S.optional(S.String),
+          name: S.String,
+          readOnly: S.optional(S.Boolean.pipe(T.Body("read_only"))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/repos",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateNamespaceRepoRequest" });
+  }
+}
+function __c25(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          defaultBranch: S.String.pipe(T.Body("default_branch")),
+          description: S.NullOr(S.String),
+          id: S.String,
+          name: S.String,
+          remote: S.String,
+          token: S.String.pipe(T.SensitiveValue({})),
+        }),
+      ).annotate({ identifier: "CreateNamespaceRepoResponse" });
+  }
+}
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          accountId: S.String.pipe(T.Label("account_id")),
+          namespace: S.String.pipe(T.Label()),
+          repo: S.String,
+          scope: S.optional(S.String),
+          ttl: S.optional(S.Number),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/accounts/{account_id}/artifacts/namespaces/{namespace}/tokens",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateNamespaceTokenRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          expiresAt: S.String.pipe(T.Body("expires_at")),
+          id: S.String,
+          plaintext: S.String.pipe(T.SensitiveValue({})),
+          scope: S.String,
+        }),
+      ).annotate({ identifier: "CreateNamespaceTokenResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

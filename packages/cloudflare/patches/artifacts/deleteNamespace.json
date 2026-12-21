@@ -1,0 +1,14 @@
+{
+  "description": "Type the errors DeleteNamespace returns",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.cloudflare.artifacts#DeleteNamespace/errors",
+      "value": [
+        {
+          "target": "com.cloudflare.artifacts#NamespaceNotEmpty"
+        }
+      ]
+    }
+  ]
+}
