@@ -447,6 +447,8 @@ export interface AgentCostDollars {
   emails: number;
   phoneNumbers: number;
   dataSources?: AgentDataSourceCost | undefined;
+  /** USD billed for the Agent's browser use, included in `total`. Present only when the run recorded browser spend, which can include a failed or timed-out browser attempt. */
+  browse?: number | undefined;
 }
 export interface AgentRun {
   id: string;
@@ -884,6 +886,8 @@ export interface CreateAgentRunRequest {
   budget?: AgentBudgetOutput | undefined;
   /** An opaque ID your platform assigns to the end user this request is made for, such as a UUID. Lets Exa attribute usage to that end user rather than your whole team. Must not contain personal information such as an email address, phone number, username, or name. Hash such values before sending them. 1 to 64 characters: letters, digits, underscores, and hyphens. Retained even when your team has Zero Data Retention enabled. Does not affect results. */
   userIdentifier?: string | null | undefined;
+  /** Lets the Agent use a cloud browser during the run when search and page contents can't answer. Only used with `auto` and `ultra` effort. Off by default. */
+  browse?: boolean | undefined;
 }
 /** The file format. The CSV must include a column that identifies each entity, or the import fails. */
 export type CreateImportParametersFormat = "csv";
@@ -5264,6 +5268,7 @@ function __c4(j: number): any {
           dataSources: S.optional(__S(2179, __c68, 3)),
           budget: S.optional(__S(2180, __c68, 4)),
           userIdentifier: S.optional(S.NullOr(S.String)),
+          browse: S.optional(S.Boolean),
         }).pipe(T.Http({ method: "POST", uri: "/agent/runs", code: 200 })),
       ).annotate({ identifier: "CreateAgentRunRequest" });
   }
@@ -6733,6 +6738,7 @@ function __c68(j: number): any {
           emails: S.Number,
           phoneNumbers: S.Number,
           dataSources: S.optional(__S(2187, __c68, 11)),
+          browse: S.optional(S.Number),
         }),
       ).annotate({ identifier: "AgentCostDollars" });
     case 14:
