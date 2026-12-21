@@ -201,6 +201,8 @@ export type BillingStatus =
 
 /** Possible certificate validation error codes */
 export type CertificateValidationErrorCodeEnum =
+  | "HTTP_HOSTNAME_MISMATCH"
+  | "DNS_VALIDATION_FAILED"
   | "ACME_DNS_TXT_CONFLICT"
   | "ACME_DNS_TXT_CONFLICT_CLOUDFLARE"
   | "DNS_TIMEOUT"
@@ -217,9 +219,7 @@ export type CertificateValidationErrorCodeEnum =
   | "CAA_RECORD_INVALID"
   | "CAA_RECORD_MISSING_FLY"
   | "HTTP_IPV6_REQUIRED"
-  | "OWNERSHIP_VERIFICATION_REQUIRED"
-  | "HTTP_HOSTNAME_MISMATCH"
-  | "DNS_VALIDATION_FAILED";
+  | "OWNERSHIP_VERIFICATION_REQUIRED";
 
 /** All available http checks verbs */
 export type CheckHTTPVerb = "GET" | "HEAD";
@@ -1142,6 +1142,8 @@ export interface AppCertificateEdge {
 
 export interface AppCertificateValidationError {
   readonly errorCode:
+    | "HTTP_HOSTNAME_MISMATCH"
+    | "DNS_VALIDATION_FAILED"
     | "ACME_DNS_TXT_CONFLICT"
     | "ACME_DNS_TXT_CONFLICT_CLOUDFLARE"
     | "DNS_TIMEOUT"
@@ -1159,8 +1161,6 @@ export interface AppCertificateValidationError {
     | "CAA_RECORD_MISSING_FLY"
     | "HTTP_IPV6_REQUIRED"
     | "OWNERSHIP_VERIFICATION_REQUIRED"
-    | "HTTP_HOSTNAME_MISMATCH"
-    | "DNS_VALIDATION_FAILED"
     | null;
   readonly message: string;
   readonly remediation: string | null;
