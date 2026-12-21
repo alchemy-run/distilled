@@ -882,14 +882,14 @@ export interface CreateAutoresearchTrainingRunsCompleteRequest {
   /** Optional: in how many days the next research run is worth starting. A suggestion the backend clamps; a value below 1 is dropped and one above 365 is cut. Ignored without a verdict. */
   verdict_next_run_in_days?: number | null | undefined;
 }
-/** Transforms the bundle applies to the feature columns; null or absent means none, and the in-process path accepts none. */
+/** Transforms the bundle applies to the feature columns; null or absent means none. */
 export type CreateAutoresearchTrainingRunsIterationRequestRecipeSnapshotFeatureTransformsList =
   Array<unknown>;
 /** Compact recipe for this iteration: feature_sql (HogQL SELECT keyed on person_id) and transforms. */
 export interface CreateAutoresearchTrainingRunsIterationRequestRecipeSnapshot {
   /** A read-only HogQL SELECT from {anchors}, one row per person, keyed on person_id. */
   feature_sql: string;
-  /** Transforms the bundle applies to the feature columns; null or absent means none, and the in-process path accepts none. */
+  /** Transforms the bundle applies to the feature columns; null or absent means none. */
   feature_transforms?:
     | CreateAutoresearchTrainingRunsIterationRequestRecipeSnapshotFeatureTransformsList
     | null
@@ -899,7 +899,7 @@ export interface CreateAutoresearchTrainingRunsIterationRequestRecipeSnapshot {
 export type CreateAutoresearchTrainingRunsIterationRequestModelSpecModelParamsMap = {
   [key: string]: unknown | undefined;
 };
-/** model_class and model_params tried this iteration. Any class is accepted here; the sklearn/xgboost allowlist applies at completion, to a run that uploaded no bundle. */
+/** model_class and model_params tried this iteration. Any class is accepted; they are metadata, and the uploaded bundle is the model that fits and scores. */
 export interface CreateAutoresearchTrainingRunsIterationRequestModelSpec {
   /** Dotted path of the estimator class. */
   model_class: string;
@@ -921,7 +921,7 @@ export interface CreateAutoresearchTrainingRunsIterationRequest {
   iteration_number: number;
   /** Compact recipe for this iteration: feature_sql (HogQL SELECT keyed on person_id) and transforms. */
   recipe_snapshot: CreateAutoresearchTrainingRunsIterationRequestRecipeSnapshot;
-  /** model_class and model_params tried this iteration. Any class is accepted here; the sklearn/xgboost allowlist applies at completion, to a run that uploaded no bundle. */
+  /** model_class and model_params tried this iteration. Any class is accepted; they are metadata, and the uploaded bundle is the model that fits and scores. */
   model_spec: CreateAutoresearchTrainingRunsIterationRequestModelSpec;
   /** 'kept' if this iteration improved on the best score, 'discarded' otherwise, 'crashed' on failure. * `kept` - kept * `discarded` - discarded * `crashed` - crashed */
   status: RecordIterationStatusEnum | (string & {});
@@ -942,13 +942,13 @@ export interface CreateAutoresearchTrainingRunsIterationRequest {
   /** UUID of the current champion when this iteration refits the champion's recipe, unchanged, on this run's materialization. Completion compares every other iteration with this iteration's holdout_score instead of the champion's stored score. Only the current champion is accepted, and only one iteration per run. Omit it on every other iteration. */
   baseline_of_model?: string | null | undefined;
 }
-/** Transforms the bundle applies to the feature columns; null or absent means none, and the in-process path accepts none. */
+/** Transforms the bundle applies to the feature columns; null or absent means none. */
 export type AutoresearchIterationRecipeSnapshotFeatureTransformsList = Array<unknown>;
 /** Compact recipe snapshot at time of iteration. Full artifact lives in the model row. */
 export interface AutoresearchIterationRecipeSnapshot {
   /** A read-only HogQL SELECT from {anchors}, one row per person, keyed on person_id. */
   feature_sql: string;
-  /** Transforms the bundle applies to the feature columns; null or absent means none, and the in-process path accepts none. */
+  /** Transforms the bundle applies to the feature columns; null or absent means none. */
   feature_transforms?: AutoresearchIterationRecipeSnapshotFeatureTransformsList | null | undefined;
 }
 /** Keyword arguments for the estimator's constructor; null or absent means the defaults. */
@@ -1330,13 +1330,13 @@ export interface IterationTrailWithRecipeModelSpec {
   /** Keyword arguments for the estimator's constructor; null or absent means the defaults. */
   model_params?: IterationTrailWithRecipeModelSpecModelParamsMap | null | undefined;
 }
-/** Transforms the bundle applies to the feature columns; null or absent means none, and the in-process path accepts none. */
+/** Transforms the bundle applies to the feature columns; null or absent means none. */
 export type IterationTrailWithRecipeRecipeSnapshotFeatureTransformsList = Array<unknown>;
 /** The recipe this iteration tried: its feature_sql and transforms, so a later run can reuse them. */
 export interface IterationTrailWithRecipeRecipeSnapshot {
   /** A read-only HogQL SELECT from {anchors}, one row per person, keyed on person_id. */
   feature_sql: string;
-  /** Transforms the bundle applies to the feature columns; null or absent means none, and the in-process path accepts none. */
+  /** Transforms the bundle applies to the feature columns; null or absent means none. */
   feature_transforms?:
     | IterationTrailWithRecipeRecipeSnapshotFeatureTransformsList
     | null
@@ -1947,7 +1947,7 @@ export const createAutoresearchTrainingRun: API.OperationMethod<
 }));
 
 export type CreateAutoresearchTrainingRunsCompleteError = BadRequest | PosthogOpError;
-/** Complete a training run Finalize a training run. The backend selects the kept iteration with the highest holdout score, decides champion vs challenger via the promotion ladder, and persists the model. best_iteration_id is advisory: it breaks a tie at the top score and is otherwise logged and ignored. Agents cannot set the champion directly, because promotion is server-side. */
+/** Complete a training run Finalize a training run. The backend selects the kept iteration with the highest holdout score, decides champion vs challenger via the promotion ladder, and persists the model. best_iteration_id is advisory: it breaks a tie at the top score and is otherwise logged and ignored. The run must have uploaded a complete bundle whose features.sql matches the selected iteration, or completion fails and the current champion keeps serving. Agents cannot set the champion directly, because promotion is server-side. */
 export const createAutoresearchTrainingRunsComplete: API.OperationMethod<
   CreateAutoresearchTrainingRunsCompleteRequest,
   AutoresearchTrainingRun,
@@ -1965,7 +1965,7 @@ export const createAutoresearchTrainingRunsComplete: API.OperationMethod<
 }));
 
 export type CreateAutoresearchTrainingRunsIterationError = BadRequest | PosthogOpError;
-/** Record a training iteration Record one iteration of an open training run. Idempotent on iteration_number: re-sending the same number updates that iteration. A new iteration_number is refused once the run's iteration_budget is used. The recipe is validated server-side: feature_sql must be a read-only SELECT from {anchors} keyed on person_id, and model_class must be set. The class allowlist applies only at completion, to a run that uploaded no bundle. baseline_of_model marks the one iteration that refits the current champion's recipe on this run's data. */
+/** Record a training iteration Record one iteration of an open training run. Idempotent on iteration_number: re-sending the same number updates that iteration. A new iteration_number is refused once the run's iteration_budget is used. The recipe is validated server-side: feature_sql must be a read-only SELECT from {anchors} keyed on person_id, and model_class must be set. model_class and model_params are metadata: the uploaded bundle is the model that fits and scores. baseline_of_model marks the one iteration that refits the current champion's recipe on this run's data. */
 export const createAutoresearchTrainingRunsIteration: API.OperationMethod<
   CreateAutoresearchTrainingRunsIterationRequest,
   AutoresearchIteration,
