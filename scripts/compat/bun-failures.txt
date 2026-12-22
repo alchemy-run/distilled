@@ -19,3 +19,17 @@ packages/core/test/send-redirect.test.ts > undici client a 303 turns a POST into
 packages/core/test/send-redirect.test.ts > undici client a 307 keeps the method and the body
 packages/core/test/send-redirect.test.ts > undici client a 307 with a spent stream body is the response
 packages/core/test/send-redirect.test.ts > undici client after 5 hops the last 3xx is the response
+packages/core/test/send-credentials.test.ts > undici client a successful request sends the real credentials
+packages/core/test/send-credentials.test.ts > undici client a dropped body read as text fails without the credentials
+packages/core/test/send-credentials.test.ts > undici client a dropped body read as json fails without the credentials
+packages/core/test/send-credentials.test.ts > undici client a dropped body read as arrayBuffer fails without the credentials
+packages/core/test/send-credentials.test.ts > undici client a dropped body read as stream fails without the credentials
+packages/core/test/send-credentials.test.ts > undici client a retry sends the original JSON body again
+packages/core/test/send-credentials.test.ts > undici client a retry sends the original form body again
+packages/core/test/send-credentials.test.ts > undici client a retry sends the original text body again
+packages/core/test/send-credentials.test.ts > undici client a retry sends the original raw body again
+
+# The fixture runs under `process.execPath`, and Bun prints an uncaught error
+# as a source excerpt, without the error's request headers.
+packages/core/test/send-credentials.test.ts > Node prints a refused connection left unhandled without the credentials
+packages/core/test/send-credentials.test.ts > Node prints a dropped body left unhandled without the credentials
