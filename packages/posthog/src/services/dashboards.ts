@@ -276,6 +276,8 @@ export interface CreateDashboardsSharingPasswordRequest {
   enabled?: boolean | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export interface SharePassword {
   id?: number | undefined;
@@ -297,6 +299,8 @@ export interface SharingConfiguration {
   user_access_level?: string | null | undefined;
   /** Whether the project has configured access controls for shared content or its underlying data. */
   has_relevant_access_controls: boolean;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export type CreateDashboardsWidgetsBatchRequestFormat = "json" | "txt";
 export interface TileLayoutBoxOpenApi {
@@ -5884,6 +5888,7 @@ export type ExperimentVariantResultFrequentistStepSessionsList =
 export type ExperimentVariantResultFrequentistValidationFailuresList =
   Array<ExperimentStatsValidationFailure>;
 export interface ExperimentVariantResultFrequentist {
+  /** The two-sided confidence interval of the variant's difference from the baseline at the response's `interval_level`, as [lower, upper]. The difference is relative (0.05 is +5%) unless the experiment sets an absolute difference. With sequential testing, it is the confidence sequence at the current sample. */
   confidence_interval?: ExperimentVariantResultFrequentistConfidenceIntervalList | null | undefined;
   covariate_sum?: number | null | undefined;
   covariate_sum_product?: number | null | undefined;
@@ -5894,9 +5899,11 @@ export interface ExperimentVariantResultFrequentist {
   method?: string | undefined;
   number_of_samples?: number | undefined;
   numerator_denominator_sum_product?: number | null | undefined;
+  /** The two-sided p-value of the variant's difference from the baseline. With sequential testing, it is the always-valid p-value. */
   p_value?: number | null | undefined;
   /** For quantile metrics: the quantile, then the lower and upper bound for each reference sample size. */
   quantile_grid?: ExperimentVariantResultFrequentistQuantileGridList | null | undefined;
+  /** Whether `p_value` is below the experiment's alpha, which is 1 minus the response's `interval_level`. */
   significant?: boolean | null | undefined;
   step_counts?: ExperimentVariantResultFrequentistStepCountsList | null | undefined;
   step_sessions?: ExperimentVariantResultFrequentistStepSessionsList | null | undefined;
@@ -5914,10 +5921,12 @@ export type ExperimentVariantResultBayesianStepSessionsList =
 export type ExperimentVariantResultBayesianValidationFailuresList =
   Array<ExperimentStatsValidationFailure>;
 export interface ExperimentVariantResultBayesian {
+  /** The probability that the variant's true value is above the baseline's, from 0 to 1. It does not use the metric's goal, so for a metric with a decrease goal, a low value favors the variant. */
   chance_to_win?: number | null | undefined;
   covariate_sum?: number | null | undefined;
   covariate_sum_product?: number | null | undefined;
   covariate_sum_squares?: number | null | undefined;
+  /** The equal-tailed credible interval of the variant's difference from the baseline at the response's `interval_level`, as [lower, upper]. The difference is relative (0.05 is +5%) unless the experiment sets an absolute difference. */
   credible_interval?: ExperimentVariantResultBayesianCredibleIntervalList | null | undefined;
   denominator_sum?: number | null | undefined;
   denominator_sum_squares?: number | null | undefined;
@@ -5927,6 +5936,7 @@ export interface ExperimentVariantResultBayesian {
   numerator_denominator_sum_product?: number | null | undefined;
   /** For quantile metrics: the quantile, then the lower and upper bound for each reference sample size. */
   quantile_grid?: ExperimentVariantResultBayesianQuantileGridList | null | undefined;
+  /** Whether `chance_to_win` is above the response's `chance_to_win_threshold` or below one minus it. */
   significant?: boolean | null | undefined;
   step_counts?: ExperimentVariantResultBayesianStepCountsList | null | undefined;
   step_sessions?: ExperimentVariantResultBayesianStepSessionsList | null | undefined;
@@ -5978,8 +5988,12 @@ export interface ExperimentQueryResponse {
   baseline?: ExperimentStatsBaseValidated | null | undefined;
   /** Results grouped by breakdown value. When present, baseline and variant_results contain aggregated data. */
   breakdown_results?: ExperimentQueryResponseBreakdownResultsList | null | undefined;
+  /** The chance-to-win threshold that the Bayesian method decides `significant` against, as a fraction such as 0.95. It can differ from `interval_level`. Left out for the frequentist method, and for results stored before responses carried it. */
+  chance_to_win_threshold?: number | null | undefined;
   clickhouse_sql?: string | null | undefined;
   hogql?: string | null | undefined;
+  /** The central coverage of the intervals that this response returns, as a fraction such as 0.95: of the credible intervals for the Bayesian method, and of the confidence intervals, or the confidence sequences with sequential testing, for the frequentist method. The breakdown results use the same level. Null for a Bayesian result stored before responses carried the level, when that level can't be established. Servers older than this field leave it out. */
+  interval_level?: number | null | undefined;
   /** Whether exposures were served from the precomputation system */
   is_precomputed?: boolean | null | undefined;
   kind?: string | undefined;
@@ -9598,6 +9612,8 @@ export interface DashboardsSharingRefreshCreateRequest {
   enabled?: boolean | undefined;
   settings?: unknown | undefined;
   password_required?: boolean | undefined;
+  /** When the public link stops working, as an ISO 8601 datetime in the future. Null means the link never expires. A request that turns sharing on without this field gets a link that expires 30 days later. */
+  link_expires_at?: string | null | undefined;
 }
 export type DashboardsSubscribeNudgeCreateRequestFormat = "json" | "txt";
 export interface DashboardsSubscribeNudgeCreateRequest {
@@ -11024,6 +11040,7 @@ function __c6(j: number): any {
           enabled: S.optional(S.Boolean),
           settings: S.optional(S.Unknown),
           password_required: S.optional(S.Boolean),
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11811,6 +11828,7 @@ function __c30(j: number): any {
           enabled: S.optional(S.Boolean),
           settings: S.optional(S.Unknown),
           password_required: S.optional(S.Boolean),
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -11846,6 +11864,7 @@ function __c31(j: number): any {
           share_passwords: S.optional(__S(497, __c31, 1)),
           user_access_level: S.optional(S.NullOr(S.String)),
           has_relevant_access_controls: S.Boolean,
+          link_expires_at: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "SharingConfiguration" });
   }

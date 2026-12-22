@@ -124,6 +124,16 @@ export class UnprocessableEntity
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+/** IDs of the projects this flag replicates to, at most 50. Each one must receive flags from this project. The name, the key, the variants and the parts in replicated_parts replicate. On/off and rollout percentages stay per project, a new replica starts off, and a new condition arrives in a replica at 0%, or at 100% for a remote config flag. Send the full list: a project left out stops receiving changes, and its replica becomes a normal flag. */
+export type CreateFeatureFlagRequestReplicateToList = Array<number>;
+/** * `conditions` - Release conditions * `payloads` - Payloads */
+export type FeatureFlagReplicatedPartEnum = "conditions" | "payloads";
+/** The parts of this flag that its replicas keep in sync: conditions (the release conditions) and payloads. A part left out arrives only when the sync creates a replica, and after that each project keeps its own. A variant that is new to a replica still brings its payload. Defaults to every part when the flag starts replicating, and to the parts it keeps in sync after that. */
+export type CreateFeatureFlagRequestReplicatedPartsList = Array<
+  FeatureFlagReplicatedPartEnum | (string & {})
+>;
+/** Only for a flag that replicates or is a replica: one ID per release condition, in the order of filters.groups, so each project keeps its rollout of a condition after an edit. Send back the IDs you read here, in the order of the conditions you send, and null for a new condition. Without them, a save may change only one condition at a time. Null on a flag that doesn't replicate. */
+export type CreateFeatureFlagRequestReplicationConditionIdsList = Array<string | null>;
 /** * `cohort` - cohort * `person` - person * `group` - group * `account_custom_property` - account_custom_property */
 export type PropertyGroupTypeEnum = "cohort" | "person" | "group" | "account_custom_property";
 /** * `exact` - exact * `is_not` - is_not * `icontains` - icontains * `not_icontains` - not_icontains * `starts_with` - starts_with * `not_starts_with` - not_starts_with * `ends_with` - ends_with * `not_ends_with` - not_ends_with * `regex` - regex * `not_regex` - not_regex * `gt` - gt * `gte` - gte * `lt` - lt * `lte` - lte */
@@ -338,6 +348,17 @@ export type BucketingIdentifierEnum = "distinct_id" | "device_id";
 export interface CreateFeatureFlagRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
+  /** IDs of the projects this flag replicates to, at most 50. Each one must receive flags from this project. The name, the key, the variants and the parts in replicated_parts replicate. On/off and rollout percentages stay per project, a new replica starts off, and a new condition arrives in a replica at 0%, or at 100% for a remote config flag. Send the full list: a project left out stops receiving changes, and its replica becomes a normal flag. */
+  replicate_to?: CreateFeatureFlagRequestReplicateToList | undefined;
+  /** The parts of this flag that its replicas keep in sync: conditions (the release conditions) and payloads. A part left out arrives only when the sync creates a replica, and after that each project keeps its own. A variant that is new to a replica still brings its payload. Defaults to every part when the flag starts replicating, and to the parts it keeps in sync after that. */
+  replicated_parts?: CreateFeatureFlagRequestReplicatedPartsList | undefined;
+  /** Confirm that a flag with the same key in a project in replicate_to becomes a replica. It keeps its on/off state, and only its conditions identical to this flag's keep their rollout. */
+  take_over_existing_flags?: boolean | undefined;
+  /** Only for a flag that replicates or is a replica: one ID per release condition, in the order of filters.groups, so each project keeps its rollout of a condition after an edit. Send back the IDs you read here, in the order of the conditions you send, and null for a new condition. Without them, a save may change only one condition at a time. Null on a flag that doesn't replicate. */
+  replication_condition_ids?:
+    | CreateFeatureFlagRequestReplicationConditionIdsList
+    | null
+    | undefined;
   /** Feature flag key. */
   key?: string | undefined;
   /** Feature flag description (stored in the `name` field for backwards compatibility). */
@@ -411,6 +432,40 @@ export type FeatureFlagOutputAnalyticsDashboardsList = Array<number>;
 export type FeatureFlagOutputEvaluationRuntime = EvaluationRuntimeEnum | BlankEnum;
 /** Identifier used for bucketing users into rollout and variants * `distinct_id` - User ID (default) * `device_id` - Device ID */
 export type FeatureFlagOutputBucketingIdentifier = BucketingIdentifierEnum | BlankEnum;
+/** Only for a flag that replicates or is a replica: one ID per release condition, in the order of filters.groups, so each project keeps its rollout of a condition after an edit. Send back the IDs you read here, in the order of the conditions you send, and null for a new condition. Without them, a save may change only one condition at a time. Null on a flag that doesn't replicate. */
+export type FeatureFlagOutputReplicationConditionIdsList = Array<string | null>;
+/** * `pending` - Pending * `synced` - Synced * `failed` - Failed * `detached` - Detached */
+export type FeatureFlagReplicaStatusEnum = "pending" | "synced" | "failed" | "detached";
+/** The parts of the flag that the replica in that project keeps in sync. */
+export type FeatureFlagReplicationTargetReplicatedPartsList = Array<FeatureFlagReplicatedPartEnum>;
+export interface FeatureFlagReplicationTarget {
+  /** ID of the project the flag replicates to. */
+  project_id: number;
+  /** Name of that project. Null when you can't access it. */
+  project_name: string | null;
+  /** pending until the first sync, synced, failed (last_error says why), or detached (the source no longer writes the replica). An edit to the replica in that project doesn't detach it: the next sync overwrites what replicates, and keeps that project's on/off and rollout. * `pending` - Pending * `synced` - Synced * `failed` - Failed * `detached` - Detached */
+  status: FeatureFlagReplicaStatusEnum;
+  /** ID of the replica in that project, once the sync created it. Null when you can't access it. */
+  replica_flag_id: number | null;
+  /** When the replica last received this flag. */
+  last_synced_at: string | null;
+  /** Why the last sync to that project failed. Null when you can't access it. */
+  last_error: string | null;
+  /** The parts of the flag that the replica in that project keeps in sync. */
+  replicated_parts: FeatureFlagReplicationTargetReplicatedPartsList;
+}
+/** The projects you can access that this flag replicates to, with the state of each replica. */
+export type FeatureFlagOutputReplicationList = Array<FeatureFlagReplicationTarget>;
+export interface FeatureFlagReplicaSource {
+  /** ID of the flag this replica replicates. Null when you can't access its project. */
+  flag_id: number | null;
+  /** Key of that flag. Null when you can't access its project. */
+  flag_key: string | null;
+  /** ID of the project that flag is in. Null when you can't access it. */
+  project_id: number | null;
+  /** Name of that project. Null when you can't access it. */
+  project_name: string | null;
+}
 /** Serializer mixin that handles tags for objects. */
 export interface FeatureFlagOutput {
   id?: number | undefined;
@@ -454,6 +509,12 @@ export interface FeatureFlagOutput {
   is_used_in_replay_settings?: boolean | undefined;
   /** Whether this flag can back an experiment: multivariate with 2 to 20 variants, or, for a flag with rules, an experiment rule with 2 to 20 variants. */
   is_eligible_for_experiment?: boolean | undefined;
+  /** Only for a flag that replicates or is a replica: one ID per release condition, in the order of filters.groups, so each project keeps its rollout of a condition after an edit. Send back the IDs you read here, in the order of the conditions you send, and null for a new condition. Without them, a save may change only one condition at a time. Null on a flag that doesn't replicate. */
+  replication_condition_ids?: FeatureFlagOutputReplicationConditionIdsList | null | undefined;
+  /** The projects you can access that this flag replicates to, with the state of each replica. */
+  replication: FeatureFlagOutputReplicationList;
+  /** The flag this flag replicates in another project, or null when it isn't a replica. */
+  replica_of: FeatureFlagReplicaSource | null;
 }
 export interface CreateFeatureFlagsAnalyzeCodeRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
@@ -591,6 +652,14 @@ export interface CreateFeatureFlagsSetReleaseConditionRolloutRequest {
   /** The `version` from your most recent read of this flag. The change is refused with 409 if anyone else changed the flag after that version. A flag written before versioning reads as `null`; send that back unchanged and it is read as 0, so the value a read returns is always one this accepts. */
   version: number | null;
 }
+export interface CreateFeatureFlagsSyncReplicasRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** A unique integer value identifying this feature flag. */
+  id: number;
+}
+export type CreateFeatureFlagsSyncReplicasResponseBodyList = Array<FeatureFlagReplicationTarget>;
+export type CreateFeatureFlagsSyncReplicasResponse = CreateFeatureFlagsSyncReplicasResponseBodyList;
 export interface CreateFeatureFlagsTestEvaluationRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -998,6 +1067,7 @@ export interface CohortOutput {
   last_import_total_count: number | null;
   /** How many of the IDs in the most recent static cohort import matched no person, and so were not added to the cohort. */
   last_import_unmatched_count: number | null;
+  /** Whether the cohort is static: a fixed list of persons, instead of one that `filters` recalculate. Set it when you create the cohort. An update can't change a static cohort to dynamic. */
   is_static?: boolean | undefined;
   /** Type of cohort based on filter complexity * `static` - static * `person_property` - person_property * `behavioral` - behavioral * `realtime` - realtime * `analytical` - analytical */
   cohort_type?: CohortOutputCohortType | null | undefined;
@@ -1231,6 +1301,59 @@ export interface GetFeatureFlagsRemoteConfigRequest {
   id: number;
 }
 export interface GetFeatureFlagsRemoteConfigResponse {}
+/** * `conditions` - Release conditions * `payloads` - Payloads */
+export type GetFeatureFlagsReplicationPreviewRequestReplicatedPartsItem = "conditions" | "payloads";
+export type GetFeatureFlagsReplicationPreviewRequestReplicatedPartsList = Array<
+  GetFeatureFlagsReplicationPreviewRequestReplicatedPartsItem | (string & {})
+>;
+export interface GetFeatureFlagsReplicationPreviewRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+  /** A unique integer value identifying this feature flag. */
+  id: number;
+  /** The parts to preview the replication with, before you save them in replicated_parts. Defaults to the parts the flag keeps in sync now. */
+  replicated_parts?: GetFeatureFlagsReplicationPreviewRequestReplicatedPartsList | undefined;
+  /** ID of the project to preview the replication to. */
+  target_project_id: number;
+}
+/** Release conditions, variants and payloads. */
+export type FeatureFlagReplicationPreviewExistingFiltersMap = {
+  [key: string]: unknown | undefined;
+};
+export interface FeatureFlagReplicationPreviewExisting {
+  /** Description of the flag. */
+  name: string;
+  /** Release conditions, variants and payloads. */
+  filters: FeatureFlagReplicationPreviewExistingFiltersMap;
+  /** Whether the payloads of this flag are encrypted. */
+  has_encrypted_payloads: boolean;
+  /** ID of the flag with the same key in that project. */
+  id: number;
+  /** Whether that flag is on. Replication keeps it as it is. */
+  active: boolean;
+}
+/** Release conditions, variants and payloads. */
+export type FeatureFlagReplicationPreviewFlagFiltersMap = { [key: string]: unknown | undefined };
+export interface FeatureFlagReplicationPreviewFlag {
+  /** Description of the flag. */
+  name: string;
+  /** Release conditions, variants and payloads. */
+  filters: FeatureFlagReplicationPreviewFlagFiltersMap;
+  /** Whether the payloads of this flag are encrypted. */
+  has_encrypted_payloads: boolean;
+}
+/** Why the existing flag can't become a replica, if it can't. */
+export type FeatureFlagReplicationPreviewBlockersList = Array<string>;
+export interface FeatureFlagReplicationPreview {
+  /** ID of the project. */
+  project_id: number;
+  /** The flag with the same key in that project now, or null when there is none. */
+  existing_flag: FeatureFlagReplicationPreviewExisting | null;
+  /** The flag in that project after the replication. Its conditions keep that project's rollout. */
+  replicated: FeatureFlagReplicationPreviewFlag;
+  /** Why the existing flag can't become a replica, if it can't. */
+  blockers: FeatureFlagReplicationPreviewBlockersList;
+}
 export interface GetFeatureFlagsStatusRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1383,6 +1506,14 @@ export type CreationContextEnum =
 export type UpdateFeatureFlagRequestEvaluationRuntime = EvaluationRuntimeEnum | BlankEnum;
 /** Identifier used for bucketing users into rollout and variants * `distinct_id` - User ID (default) * `device_id` - Device ID */
 export type UpdateFeatureFlagRequestBucketingIdentifier = BucketingIdentifierEnum | BlankEnum;
+/** IDs of the projects this flag replicates to, at most 50. Each one must receive flags from this project. The name, the key, the variants and the parts in replicated_parts replicate. On/off and rollout percentages stay per project, a new replica starts off, and a new condition arrives in a replica at 0%, or at 100% for a remote config flag. Send the full list: a project left out stops receiving changes, and its replica becomes a normal flag. */
+export type UpdateFeatureFlagRequestReplicateToList = Array<number>;
+/** The parts of this flag that its replicas keep in sync: conditions (the release conditions) and payloads. A part left out arrives only when the sync creates a replica, and after that each project keeps its own. A variant that is new to a replica still brings its payload. Defaults to every part when the flag starts replicating, and to the parts it keeps in sync after that. */
+export type UpdateFeatureFlagRequestReplicatedPartsList = Array<
+  FeatureFlagReplicatedPartEnum | (string & {})
+>;
+/** Only for a flag that replicates or is a replica: one ID per release condition, in the order of filters.groups, so each project keeps its rollout of a condition after an edit. Send back the IDs you read here, in the order of the conditions you send, and null for a new condition. Without them, a save may change only one condition at a time. Null on a flag that doesn't replicate. */
+export type UpdateFeatureFlagRequestReplicationConditionIdsList = Array<string | null>;
 export interface UpdateFeatureFlagRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1411,7 +1542,26 @@ export interface UpdateFeatureFlagRequest {
   /** Identifier used for bucketing users into rollout and variants * `distinct_id` - User ID (default) * `device_id` - Device ID */
   bucketing_identifier?: UpdateFeatureFlagRequestBucketingIdentifier | null | undefined;
   _create_in_folder?: string | undefined;
+  /** IDs of the projects this flag replicates to, at most 50. Each one must receive flags from this project. The name, the key, the variants and the parts in replicated_parts replicate. On/off and rollout percentages stay per project, a new replica starts off, and a new condition arrives in a replica at 0%, or at 100% for a remote config flag. Send the full list: a project left out stops receiving changes, and its replica becomes a normal flag. */
+  replicate_to?: UpdateFeatureFlagRequestReplicateToList | undefined;
+  /** The parts of this flag that its replicas keep in sync: conditions (the release conditions) and payloads. A part left out arrives only when the sync creates a replica, and after that each project keeps its own. A variant that is new to a replica still brings its payload. Defaults to every part when the flag starts replicating, and to the parts it keeps in sync after that. */
+  replicated_parts?: UpdateFeatureFlagRequestReplicatedPartsList | undefined;
+  /** Confirm that a flag with the same key in a project in replicate_to becomes a replica. It keeps its on/off state, and only its conditions identical to this flag's keep their rollout. */
+  take_over_existing_flags?: boolean | undefined;
+  /** Only for a flag that replicates or is a replica: one ID per release condition, in the order of filters.groups, so each project keeps its rollout of a condition after an edit. Send back the IDs you read here, in the order of the conditions you send, and null for a new condition. Without them, a save may change only one condition at a time. Null on a flag that doesn't replicate. */
+  replication_condition_ids?:
+    | UpdateFeatureFlagRequestReplicationConditionIdsList
+    | null
+    | undefined;
 }
+/** IDs of the projects this flag replicates to, at most 50. Each one must receive flags from this project. The name, the key, the variants and the parts in replicated_parts replicate. On/off and rollout percentages stay per project, a new replica starts off, and a new condition arrives in a replica at 0%, or at 100% for a remote config flag. Send the full list: a project left out stops receiving changes, and its replica becomes a normal flag. */
+export type UpdateFeatureFlagsPartialRequestReplicateToList = Array<number>;
+/** The parts of this flag that its replicas keep in sync: conditions (the release conditions) and payloads. A part left out arrives only when the sync creates a replica, and after that each project keeps its own. A variant that is new to a replica still brings its payload. Defaults to every part when the flag starts replicating, and to the parts it keeps in sync after that. */
+export type UpdateFeatureFlagsPartialRequestReplicatedPartsList = Array<
+  FeatureFlagReplicatedPartEnum | (string & {})
+>;
+/** Only for a flag that replicates or is a replica: one ID per release condition, in the order of filters.groups, so each project keeps its rollout of a condition after an edit. Send back the IDs you read here, in the order of the conditions you send, and null for a new condition. Without them, a save may change only one condition at a time. Null on a flag that doesn't replicate. */
+export type UpdateFeatureFlagsPartialRequestReplicationConditionIdsList = Array<string | null>;
 /** Organizational tags for this feature flag. */
 export type UpdateFeatureFlagsPartialRequestTagsList = Array<string>;
 /** Evaluation contexts that control where this flag evaluates at runtime. */
@@ -1427,6 +1577,17 @@ export interface UpdateFeatureFlagsPartialRequest {
   rollback_reason?: RollbackReasonEnum | (string & {}) | null | undefined;
   /** A free-text note for `rollback_reason`. Requires `rollback_reason`. */
   rollback_reason_note?: string | null | undefined;
+  /** IDs of the projects this flag replicates to, at most 50. Each one must receive flags from this project. The name, the key, the variants and the parts in replicated_parts replicate. On/off and rollout percentages stay per project, a new replica starts off, and a new condition arrives in a replica at 0%, or at 100% for a remote config flag. Send the full list: a project left out stops receiving changes, and its replica becomes a normal flag. */
+  replicate_to?: UpdateFeatureFlagsPartialRequestReplicateToList | undefined;
+  /** The parts of this flag that its replicas keep in sync: conditions (the release conditions) and payloads. A part left out arrives only when the sync creates a replica, and after that each project keeps its own. A variant that is new to a replica still brings its payload. Defaults to every part when the flag starts replicating, and to the parts it keeps in sync after that. */
+  replicated_parts?: UpdateFeatureFlagsPartialRequestReplicatedPartsList | undefined;
+  /** Confirm that a flag with the same key in a project in replicate_to becomes a replica. It keeps its on/off state, and only its conditions identical to this flag's keep their rollout. */
+  take_over_existing_flags?: boolean | undefined;
+  /** Only for a flag that replicates or is a replica: one ID per release condition, in the order of filters.groups, so each project keeps its rollout of a condition after an edit. Send back the IDs you read here, in the order of the conditions you send, and null for a new condition. Without them, a save may change only one condition at a time. Null on a flag that doesn't replicate. */
+  replication_condition_ids?:
+    | UpdateFeatureFlagsPartialRequestReplicationConditionIdsList
+    | null
+    | undefined;
   /** Feature flag key. */
   key?: string | undefined;
   /** Feature flag description (stored in the `name` field for backwards compatibility). */
@@ -1519,8 +1680,8 @@ export const createFeatureFlag: API.OperationMethod<
   CreateFeatureFlagError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c31, 0) as any as S.Schema<CreateFeatureFlagRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(528, __c33, 0) as any as S.Schema<CreateFeatureFlagRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1537,8 +1698,8 @@ export const createFeatureFlagsAnalyzeCode: API.OperationMethod<
   CreateFeatureFlagsAnalyzeCodeError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c40, 0) as any as S.Schema<CreateFeatureFlagsAnalyzeCodeRequest>,
-  output: __S(663, __c41, 7) as any as S.Schema<FeatureFlagCodeAnalysis>,
+  input: __S(704, __c44, 0) as any as S.Schema<CreateFeatureFlagsAnalyzeCodeRequest>,
+  output: __S(727, __c45, 7) as any as S.Schema<FeatureFlagCodeAnalysis>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1555,8 +1716,8 @@ export const createFeatureFlagsOpenCleanupPr: API.OperationMethod<
   CreateFeatureFlagsOpenCleanupPrError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(672, __c42, 0) as any as S.Schema<CreateFeatureFlagsOpenCleanupPrRequest>,
-  output: __S(663, __c41, 7) as any as S.Schema<FeatureFlagCodeAnalysis>,
+  input: __S(736, __c46, 0) as any as S.Schema<CreateFeatureFlagsOpenCleanupPrRequest>,
+  output: __S(727, __c45, 7) as any as S.Schema<FeatureFlagCodeAnalysis>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1573,8 +1734,8 @@ export const createFeatureFlagsRollOutToEveryone: API.OperationMethod<
   CreateFeatureFlagsRollOutToEveryoneError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<CreateFeatureFlagsRollOutToEveryoneRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(752, __c47, 0) as any as S.Schema<CreateFeatureFlagsRollOutToEveryoneRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1594,14 +1755,32 @@ export const createFeatureFlagsSetReleaseConditionRollout: API.OperationMethod<
   CreateFeatureFlagsSetReleaseConditionRolloutError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c44, 0) as any as S.Schema<CreateFeatureFlagsSetReleaseConditionRolloutRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(768, __c48, 0) as any as S.Schema<CreateFeatureFlagsSetReleaseConditionRolloutRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "CreateFeatureFlagsSetReleaseConditionRollout",
+}));
+
+export type CreateFeatureFlagsSyncReplicasError = PosthogOpError;
+/** Sync a flag to the projects it replicates to Write this flag again to every project it replicates to. You must be able to edit the flag in each of them. The sync runs in the background. Read `replication` on the flag for the result: each project shows synced, or failed with the reason. */
+export const createFeatureFlagsSyncReplicas: API.OperationMethod<
+  CreateFeatureFlagsSyncReplicasRequest,
+  CreateFeatureFlagsSyncReplicasResponse,
+  CreateFeatureFlagsSyncReplicasError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(32, __c2, 0) as any as S.Schema<CreateFeatureFlagsSyncReplicasRequest>,
+  output: __S(33, __c2, 1) as any as S.Schema<CreateFeatureFlagsSyncReplicasResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "CreateFeatureFlagsSyncReplicas",
 }));
 
 export type CreateFeatureFlagsTestEvaluationError = BadRequest | NotFound | PosthogOpError;
@@ -1612,8 +1791,8 @@ export const createFeatureFlagsTestEvaluation: API.OperationMethod<
   CreateFeatureFlagsTestEvaluationError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<CreateFeatureFlagsTestEvaluationRequest>,
-  output: __S(37, __c2, 5) as any as S.Schema<FeatureFlagTestEvaluationResponse>,
+  input: __S(48, __c3, 0) as any as S.Schema<CreateFeatureFlagsTestEvaluationRequest>,
+  output: __S(53, __c3, 5) as any as S.Schema<FeatureFlagTestEvaluationResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1634,8 +1813,8 @@ export const createFeatureFlagsUserBlastRadius: API.OperationMethod<
   CreateFeatureFlagsUserBlastRadiusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<CreateFeatureFlagsUserBlastRadiusRequest>,
-  output: __S(49, __c3, 1) as any as S.Schema<UserBlastRadiusResponse>,
+  input: __S(64, __c4, 0) as any as S.Schema<CreateFeatureFlagsUserBlastRadiusRequest>,
+  output: __S(65, __c4, 1) as any as S.Schema<UserBlastRadiusResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1652,8 +1831,8 @@ export const featureFlagsArchiveCreate: API.OperationMethod<
   FeatureFlagsArchiveCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(64, __c4, 0) as any as S.Schema<FeatureFlagsArchiveCreateRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(80, __c5, 0) as any as S.Schema<FeatureFlagsArchiveCreateRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1670,8 +1849,8 @@ export const featureFlagsBulkDeleteCreate: API.OperationMethod<
   FeatureFlagsBulkDeleteCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(81, __c5, 1) as any as S.Schema<FeatureFlagsBulkDeleteCreateRequest>,
-  output: __S(86, __c5, 6) as any as S.Schema<BulkDeleteResponse>,
+  input: __S(97, __c6, 1) as any as S.Schema<FeatureFlagsBulkDeleteCreateRequest>,
+  output: __S(102, __c6, 6) as any as S.Schema<BulkDeleteResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1688,8 +1867,8 @@ export const featureFlagsBulkKeysRetrieve: API.OperationMethod<
   FeatureFlagsBulkKeysRetrieveError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<FeatureFlagsBulkKeysRetrieveRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<BulkKeysResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<FeatureFlagsBulkKeysRetrieveRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<BulkKeysResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1710,8 +1889,8 @@ export const featureFlagsBulkUpdateTagsCreate: API.OperationMethod<
   FeatureFlagsBulkUpdateTagsCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<FeatureFlagsBulkUpdateTagsCreateRequest>,
-  output: __S(117, __c7, 5) as any as S.Schema<BulkUpdateTagsResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<FeatureFlagsBulkUpdateTagsCreateRequest>,
+  output: __S(133, __c8, 5) as any as S.Schema<BulkUpdateTagsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1732,8 +1911,8 @@ export const featureFlagsCreateStaticCohortForFlagCreate: API.OperationMethod<
   FeatureFlagsCreateStaticCohortForFlagCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<FeatureFlagsCreateStaticCohortForFlagCreateRequest>,
-  output: __S(136, __c8, 8) as any as S.Schema<CreateStaticCohortForFlagResponseOutput>,
+  input: __S(144, __c9, 0) as any as S.Schema<FeatureFlagsCreateStaticCohortForFlagCreateRequest>,
+  output: __S(152, __c9, 8) as any as S.Schema<CreateStaticCohortForFlagResponseOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1750,8 +1929,8 @@ export const featureFlagsDestroy: API.OperationMethod<
   FeatureFlagsDestroyError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<FeatureFlagsDestroyRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<FeatureFlagsDestroyResponse>,
+  input: __S(160, __c10, 0) as any as S.Schema<FeatureFlagsDestroyRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<FeatureFlagsDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1768,8 +1947,8 @@ export const featureFlagsDisableCreate: API.OperationMethod<
   FeatureFlagsDisableCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<FeatureFlagsDisableCreateRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(192, __c12, 0) as any as S.Schema<FeatureFlagsDisableCreateRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1786,8 +1965,8 @@ export const featureFlagsEnableCreate: API.OperationMethod<
   FeatureFlagsEnableCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<FeatureFlagsEnableCreateRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(208, __c13, 0) as any as S.Schema<FeatureFlagsEnableCreateRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [BadRequest, Conflict],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1804,8 +1983,8 @@ export const featureFlagsUnarchiveCreate: API.OperationMethod<
   FeatureFlagsUnarchiveCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<FeatureFlagsUnarchiveCreateRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(224, __c14, 0) as any as S.Schema<FeatureFlagsUnarchiveCreateRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [BadRequest],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1827,8 +2006,8 @@ export const featureFlagsVersionsRestoreCreate: API.OperationMethod<
   FeatureFlagsVersionsRestoreCreateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<FeatureFlagsVersionsRestoreCreateRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(240, __c15, 0) as any as S.Schema<FeatureFlagsVersionsRestoreCreateRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [BadRequest, NotFound, Conflict, UnprocessableEntity],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1845,8 +2024,8 @@ export const getFeatureFlag: API.OperationMethod<
   GetFeatureFlagError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c15, 0) as any as S.Schema<GetFeatureFlagRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(256, __c16, 0) as any as S.Schema<GetFeatureFlagRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1863,8 +2042,8 @@ export const getFeatureFlagsActivity: API.OperationMethod<
   GetFeatureFlagsActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c16, 0) as any as S.Schema<GetFeatureFlagsActivityRequest>,
-  output: __S(279, __c17, 7) as any as S.Schema<ActivityLogPaginatedResponse>,
+  input: __S(272, __c17, 0) as any as S.Schema<GetFeatureFlagsActivityRequest>,
+  output: __S(295, __c18, 7) as any as S.Schema<ActivityLogPaginatedResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1881,8 +2060,8 @@ export const getFeatureFlagsAllActivity: API.OperationMethod<
   GetFeatureFlagsAllActivityError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(288, __c18, 0) as any as S.Schema<GetFeatureFlagsAllActivityRequest>,
-  output: __S(279, __c17, 7) as any as S.Schema<ActivityLogPaginatedResponse>,
+  input: __S(304, __c19, 0) as any as S.Schema<GetFeatureFlagsAllActivityRequest>,
+  output: __S(295, __c18, 7) as any as S.Schema<ActivityLogPaginatedResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1899,8 +2078,8 @@ export const getFeatureFlagsCodeAnalysis: API.OperationMethod<
   GetFeatureFlagsCodeAnalysisError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c19, 0) as any as S.Schema<GetFeatureFlagsCodeAnalysisRequest>,
-  output: __S(663, __c41, 7) as any as S.Schema<FeatureFlagCodeAnalysis>,
+  input: __S(320, __c20, 0) as any as S.Schema<GetFeatureFlagsCodeAnalysisRequest>,
+  output: __S(727, __c45, 7) as any as S.Schema<FeatureFlagCodeAnalysis>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1917,8 +2096,8 @@ export const getFeatureFlagsCodeAnalysisTarget: API.OperationMethod<
   GetFeatureFlagsCodeAnalysisTargetError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<GetFeatureFlagsCodeAnalysisTargetRequest>,
-  output: __S(321, __c20, 1) as any as S.Schema<FeatureFlagCodeAnalysisTarget>,
+  input: __S(336, __c21, 0) as any as S.Schema<GetFeatureFlagsCodeAnalysisTargetRequest>,
+  output: __S(337, __c21, 1) as any as S.Schema<FeatureFlagCodeAnalysisTarget>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1939,8 +2118,8 @@ export const getFeatureFlagsEvaluationReason: API.OperationMethod<
   GetFeatureFlagsEvaluationReasonError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c21, 0) as any as S.Schema<GetFeatureFlagsEvaluationReasonRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<GetFeatureFlagsEvaluationReasonResponse>,
+  input: __S(352, __c22, 0) as any as S.Schema<GetFeatureFlagsEvaluationReasonRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<GetFeatureFlagsEvaluationReasonResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1957,8 +2136,8 @@ export const getFeatureFlagsMatchingIds: API.OperationMethod<
   GetFeatureFlagsMatchingIdsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c22, 0) as any as S.Schema<GetFeatureFlagsMatchingIdsRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<GetFeatureFlagsMatchingIdsResponse>,
+  input: __S(368, __c23, 0) as any as S.Schema<GetFeatureFlagsMatchingIdsRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<GetFeatureFlagsMatchingIdsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1975,8 +2154,8 @@ export const getFeatureFlagsMyFlag: API.OperationMethod<
   GetFeatureFlagsMyFlagError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<GetFeatureFlagsMyFlagRequest>,
-  output: __S(372, __c23, 4) as any as S.Schema<GetFeatureFlagsMyFlagResponse>,
+  input: __S(384, __c24, 0) as any as S.Schema<GetFeatureFlagsMyFlagRequest>,
+  output: __S(388, __c24, 4) as any as S.Schema<GetFeatureFlagsMyFlagResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1993,14 +2172,32 @@ export const getFeatureFlagsRemoteConfig: API.OperationMethod<
   GetFeatureFlagsRemoteConfigError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<GetFeatureFlagsRemoteConfigRequest>,
-  output: __S(160, __c10, 0) as any as S.Schema<GetFeatureFlagsRemoteConfigResponse>,
+  input: __S(400, __c25, 0) as any as S.Schema<GetFeatureFlagsRemoteConfigRequest>,
+  output: __S(176, __c11, 0) as any as S.Schema<GetFeatureFlagsRemoteConfigResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetFeatureFlagsRemoteConfig",
+}));
+
+export type GetFeatureFlagsReplicationPreviewError = PosthogOpError;
+/** Preview the replication of a flag to a project Show what replicating this flag to a project writes there, next to the flag with the same key that is there now, if any. Use it before taking over an existing flag. */
+export const getFeatureFlagsReplicationPreview: API.OperationMethod<
+  GetFeatureFlagsReplicationPreviewRequest,
+  FeatureFlagReplicationPreview,
+  GetFeatureFlagsReplicationPreviewError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(416, __c26, 0) as any as S.Schema<GetFeatureFlagsReplicationPreviewRequest>,
+  output: __S(419, __c26, 3) as any as S.Schema<FeatureFlagReplicationPreview>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetFeatureFlagsReplicationPreview",
 }));
 
 export type GetFeatureFlagsStatusError = Forbidden | NotFound | PosthogOpError;
@@ -2011,8 +2208,8 @@ export const getFeatureFlagsStatus: API.OperationMethod<
   GetFeatureFlagsStatusError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c25, 0) as any as S.Schema<GetFeatureFlagsStatusRequest>,
-  output: __S(402, __c25, 2) as any as S.Schema<FeatureFlagStatusResponse>,
+  input: __S(432, __c27, 0) as any as S.Schema<GetFeatureFlagsStatusRequest>,
+  output: __S(434, __c27, 2) as any as S.Schema<FeatureFlagStatusResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2034,8 +2231,8 @@ export const getFeatureFlagsVersion: API.OperationMethod<
   GetFeatureFlagsVersionError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c26, 0) as any as S.Schema<GetFeatureFlagsVersionRequest>,
-  output: __S(417, __c26, 1) as any as S.Schema<FeatureFlagVersionResponse>,
+  input: __S(448, __c28, 0) as any as S.Schema<GetFeatureFlagsVersionRequest>,
+  output: __S(449, __c28, 1) as any as S.Schema<FeatureFlagVersionResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2052,8 +2249,8 @@ export const listFeatureFlags: API.OperationMethod<
   ListFeatureFlagsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<ListFeatureFlagsRequest>,
-  output: __S(434, __c27, 2) as any as S.Schema<PaginatedFeatureFlagListOutput>,
+  input: __S(464, __c29, 0) as any as S.Schema<ListFeatureFlagsRequest>,
+  output: __S(466, __c29, 2) as any as S.Schema<PaginatedFeatureFlagListOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2070,8 +2267,8 @@ export const listFeatureFlagsDependentFlags: API.OperationMethod<
   ListFeatureFlagsDependentFlagsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(448, __c28, 0) as any as S.Schema<ListFeatureFlagsDependentFlagsRequest>,
-  output: __S(451, __c28, 3) as any as S.Schema<ListFeatureFlagsDependentFlagsResponse>,
+  input: __S(480, __c30, 0) as any as S.Schema<ListFeatureFlagsDependentFlagsRequest>,
+  output: __S(483, __c30, 3) as any as S.Schema<ListFeatureFlagsDependentFlagsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2088,8 +2285,8 @@ export const updateFeatureFlag: API.OperationMethod<
   UpdateFeatureFlagError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c29, 0) as any as S.Schema<UpdateFeatureFlagRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(496, __c31, 0) as any as S.Schema<UpdateFeatureFlagRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2106,8 +2303,8 @@ export const updateFeatureFlagsPartial: API.OperationMethod<
   UpdateFeatureFlagsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c30, 0) as any as S.Schema<UpdateFeatureFlagsPartialRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<FeatureFlagOutput>,
+  input: __S(512, __c32, 0) as any as S.Schema<UpdateFeatureFlagsPartialRequest>,
+  output: __S(692, __c43, 4) as any as S.Schema<FeatureFlagOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2152,6 +2349,27 @@ function __c2(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/api/projects/{project_id}/feature_flags/{id}/sync_replicas/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "CreateFeatureFlagsSyncReplicasRequest" });
+    case 1:
+      return S.suspend(() => __S(609, __c38, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "CreateFeatureFlagsSyncReplicasResponse",
+      });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.Number.pipe(T.Label()),
           distinct_id: S.optional(S.String),
           person_id: S.optional(S.String),
           timestamp: S.optional(S.NullOr(S.String)),
@@ -2177,7 +2395,7 @@ function __c2(j: number): any {
         }),
       ).annotate({ identifier: "FeatureFlagConditionPropertyAnalysis" });
     case 2:
-      return S.Array(__S(33, __c2, 1));
+      return S.Array(__S(49, __c3, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2188,11 +2406,11 @@ function __c2(j: number): any {
           rollout_percentage: S.Number,
           rollout_excluded: S.NullOr(S.Boolean),
           variant: S.NullOr(S.String),
-          properties: __S(34, __c2, 2),
+          properties: __S(50, __c3, 2),
         }),
       ).annotate({ identifier: "FeatureFlagConditionAnalysis" });
     case 4:
-      return S.Array(__S(35, __c2, 3));
+      return S.Array(__S(51, __c3, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -2202,21 +2420,21 @@ function __c2(j: number): any {
           reason_description: S.optional(S.NullOr(S.String)),
           condition_index: S.NullOr(S.Number),
           payload: S.Unknown,
-          person_properties: __S(560, __c35, 0),
+          person_properties: __S(624, __c39, 0),
           evaluation_distinct_id: S.NullOr(S.String),
-          conditions: __S(36, __c2, 4),
+          conditions: __S(52, __c3, 4),
           conditions_unavailable_reason: S.optional(S.String),
         }),
       ).annotate({ identifier: "FeatureFlagTestEvaluationResponse" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          condition: S.optional(__S(560, __c35, 0)),
+          condition: S.optional(__S(624, __c39, 0)),
           group_type_index: S.optional(S.NullOr(S.Number)),
         }).pipe(
           T.Http({
@@ -2235,7 +2453,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "UserBlastRadiusResponse" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2252,7 +2470,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "FeatureFlagsArchiveCreateRequest" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2263,8 +2481,8 @@ function __c5(j: number): any {
           type: S.optional(S.String),
           evaluation_runtime: S.optional(S.String),
           excluded_properties: S.optional(S.String),
-          tags: S.optional(__S(544, __c34, 0)),
-          excluded_tags: S.optional(__S(544, __c34, 0)),
+          tags: S.optional(__S(576, __c36, 0)),
+          excluded_tags: S.optional(__S(576, __c36, 0)),
           has_evaluation_contexts: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
         }),
@@ -2273,8 +2491,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          filters: S.optional(__S(80, __c5, 0)),
-          ids: S.optional(__S(576, __c36, 0)),
+          filters: S.optional(__S(96, __c6, 0)),
+          ids: S.optional(__S(640, __c40, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2293,7 +2511,7 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "BulkDeleteDeletedItem" });
     case 3:
-      return S.Array(__S(82, __c5, 2));
+      return S.Array(__S(98, __c6, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -2303,23 +2521,23 @@ function __c5(j: number): any {
         }),
       ).annotate({ identifier: "BulkDeleteErrorItem" });
     case 5:
-      return S.Array(__S(84, __c5, 4));
+      return S.Array(__S(100, __c6, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          deleted: __S(83, __c5, 3),
-          errors: __S(85, __c5, 5),
+          deleted: __S(99, __c6, 3),
+          errors: __S(101, __c6, 5),
         }),
       ).annotate({ identifier: "BulkDeleteResponse" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: S.optional(__S(592, __c37, 0)),
+          ids: S.optional(__S(656, __c41, 0)),
           include_deleted: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -2332,21 +2550,21 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          keys: __S(512, __c32, 0),
+          keys: __S(544, __c34, 0),
           warning: S.optional(S.String),
         }),
       ).annotate({ identifier: "BulkKeysResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          ids: S.optional(__S(576, __c36, 0)),
+          ids: S.optional(__S(640, __c40, 0)),
           action: S.optional(S.String),
-          tags: S.optional(__S(544, __c34, 0)),
+          tags: S.optional(__S(576, __c36, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2359,11 +2577,11 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
-          tags: S.optional(__S(544, __c34, 0)),
+          tags: S.optional(__S(576, __c36, 0)),
         }),
       ).annotate({ identifier: "BulkUpdateTagsItem" });
     case 2:
-      return S.Array(__S(113, __c7, 1));
+      return S.Array(__S(129, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -2372,17 +2590,17 @@ function __c7(j: number): any {
         }),
       ).annotate({ identifier: "BulkUpdateTagsError" });
     case 4:
-      return S.Array(__S(115, __c7, 3));
+      return S.Array(__S(131, __c8, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          updated: S.optional(__S(114, __c7, 2)),
-          skipped: S.optional(__S(116, __c7, 4)),
+          updated: S.optional(__S(130, __c8, 2)),
+          skipped: S.optional(__S(132, __c8, 4)),
         }),
       ).annotate({ identifier: "BulkUpdateTagsResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2403,13 +2621,13 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           type: S.String,
-          values: __S(129, __c8, 1),
+          values: __S(145, __c9, 1),
         }),
       ).annotate({ identifier: "CohortFilterGroup" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          properties: __S(130, __c8, 2),
+          properties: __S(146, __c9, 2),
           filterTestAccounts: S.optional(S.NullOr(S.Boolean)),
         }),
       ).annotate({ identifier: "CohortFilters" });
@@ -2435,7 +2653,7 @@ function __c8(j: number): any {
         S.Struct({
           state: S.String,
           ready_at: S.NullOr(S.String),
-          build: S.NullOr(__S(133, __c8, 5)),
+          build: S.NullOr(__S(149, __c9, 5)),
           reason: S.NullOr(S.String),
           history_limit_days: S.NullOr(S.Number),
         }),
@@ -2448,12 +2666,12 @@ function __c8(j: number): any {
           description: S.optional(S.String),
           groups: S.optional(S.Unknown),
           deleted: S.optional(S.Boolean),
-          filters: S.optional(S.NullOr(__S(131, __c8, 3))),
+          filters: S.optional(S.NullOr(__S(147, __c9, 3))),
           query: S.optional(S.Unknown),
           version: S.NullOr(S.Number),
           pending_version: S.NullOr(S.Number),
           is_calculating: S.Boolean,
-          created_by: __S(608, __c38, 0),
+          created_by: __S(672, __c42, 0),
           created_at: S.NullOr(S.String),
           last_calculation: S.NullOr(S.String),
           last_backfill_person_properties_at: S.NullOr(S.String),
@@ -2464,22 +2682,22 @@ function __c8(j: number): any {
           last_import_unmatched_count: S.NullOr(S.Number),
           is_static: S.optional(S.Boolean),
           cohort_type: S.optional(S.NullOr(S.Unknown)),
-          condition_type: S.NullOr(__S(132, __c8, 4)),
-          realtime: S.NullOr(__S(134, __c8, 6)),
+          condition_type: S.NullOr(__S(148, __c9, 4)),
+          realtime: S.NullOr(__S(150, __c9, 6)),
           realtime_enabled: S.optional(S.Boolean),
-          experiment_set: __S(576, __c36, 0),
+          experiment_set: __S(640, __c40, 0),
           search_match_type: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "CohortOutput" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          cohort: __S(135, __c8, 7),
+          cohort: __S(151, __c9, 7),
         }),
       ).annotate({ identifier: "CreateStaticCohortForFlagResponseOutput" });
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2496,13 +2714,13 @@ function __c9(j: number): any {
       ).annotate({ identifier: "FeatureFlagsDestroyRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({ identifier: "FeatureFlagsDestroyResponse" });
   }
 }
-function __c11(j: number): any {
+function __c12(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2520,7 +2738,7 @@ function __c11(j: number): any {
       ).annotate({ identifier: "FeatureFlagsDisableCreateRequest" });
   }
 }
-function __c12(j: number): any {
+function __c13(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2538,7 +2756,7 @@ function __c12(j: number): any {
       ).annotate({ identifier: "FeatureFlagsEnableCreateRequest" });
   }
 }
-function __c13(j: number): any {
+function __c14(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2555,7 +2773,7 @@ function __c13(j: number): any {
       ).annotate({ identifier: "FeatureFlagsUnarchiveCreateRequest" });
   }
 }
-function __c14(j: number): any {
+function __c15(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2577,7 +2795,7 @@ function __c14(j: number): any {
       ).annotate({ identifier: "FeatureFlagsVersionsRestoreCreateRequest" });
   }
 }
-function __c15(j: number): any {
+function __c16(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2594,7 +2812,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "GetFeatureFlagRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2613,7 +2831,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "GetFeatureFlagsActivityRequest" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2626,7 +2844,7 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "Change" });
     case 1:
-      return S.Array(__S(272, __c17, 0));
+      return S.Array(__S(288, __c18, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -2647,9 +2865,9 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          changes: S.optional(__S(273, __c17, 1)),
-          merge: S.optional(__S(274, __c17, 2)),
-          trigger: S.optional(__S(275, __c17, 3)),
+          changes: S.optional(__S(289, __c18, 1)),
+          merge: S.optional(__S(290, __c18, 2)),
+          trigger: S.optional(__S(291, __c18, 3)),
           name: S.optional(S.String),
           short_id: S.optional(S.String),
           type: S.optional(S.String),
@@ -2664,7 +2882,7 @@ function __c17(j: number): any {
           activity: S.optional(S.String),
           scope: S.optional(S.String),
           item_id: S.optional(S.String),
-          detail: S.optional(__S(276, __c17, 4)),
+          detail: S.optional(__S(292, __c18, 4)),
           created_at: S.optional(S.String),
           is_system: S.optional(S.Boolean),
           was_impersonated: S.optional(S.Boolean),
@@ -2672,11 +2890,11 @@ function __c17(j: number): any {
         }),
       ).annotate({ identifier: "ActivityLogEntry" });
     case 6:
-      return S.Array(__S(277, __c17, 5));
+      return S.Array(__S(293, __c18, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          results: S.optional(__S(278, __c17, 6)),
+          results: S.optional(__S(294, __c18, 6)),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
           total_count: S.optional(S.Number),
@@ -2684,7 +2902,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "ActivityLogPaginatedResponse" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2702,7 +2920,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "GetFeatureFlagsAllActivityRequest" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2719,7 +2937,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetFeatureFlagsCodeAnalysisRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2740,19 +2958,19 @@ function __c20(j: number): any {
         S.Struct({
           repository: S.NullOr(S.String),
           source: S.String,
-          candidates: __S(544, __c34, 0),
+          candidates: __S(576, __c36, 0),
         }),
       ).annotate({ identifier: "FeatureFlagCodeAnalysisTarget" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           distinct_id: S.String.pipe(T.Query()),
-          flag_keys: S.optional(__S(544, __c34, 0).pipe(T.Query())),
+          flag_keys: S.optional(__S(576, __c36, 0).pipe(T.Query())),
           groups: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2764,7 +2982,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "GetFeatureFlagsEvaluationReasonRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2780,13 +2998,13 @@ function __c22(j: number): any {
       ).annotate({ identifier: "GetFeatureFlagsMatchingIdsRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          flag_keys: S.optional(__S(544, __c34, 0).pipe(T.Query())),
+          flag_keys: S.optional(__S(576, __c36, 0).pipe(T.Query())),
           groups: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -2803,32 +3021,32 @@ function __c23(j: number): any {
           team_id: S.optional(S.Number),
           name: S.optional(S.String),
           key: S.optional(S.String),
-          filters: S.optional(__S(560, __c35, 0)),
+          filters: S.optional(__S(624, __c39, 0)),
           deleted: S.optional(S.Boolean),
           active: S.optional(S.Boolean),
           ensure_experience_continuity: S.optional(S.NullOr(S.Boolean)),
           version: S.optional(S.NullOr(S.Number)),
           evaluation_runtime: S.optional(S.NullOr(S.Unknown)),
           bucketing_identifier: S.optional(S.NullOr(S.Unknown)),
-          evaluation_contexts: S.optional(__S(544, __c34, 0)),
+          evaluation_contexts: S.optional(__S(576, __c36, 0)),
         }),
       ).annotate({ identifier: "MinimalFeatureFlag" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          feature_flag: S.optional(__S(369, __c23, 1)),
+          feature_flag: S.optional(__S(385, __c24, 1)),
           value: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "MyFlagsResponse" });
     case 3:
-      return S.Array(__S(370, __c23, 2));
+      return S.Array(__S(386, __c24, 2));
     case 4:
-      return S.suspend(() => __S(371, __c23, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(387, __c24, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetFeatureFlagsMyFlagResponse",
       });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2845,7 +3063,53 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetFeatureFlagsRemoteConfigRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+          id: S.Number.pipe(T.Label()),
+          replicated_parts: S.optional(__S(592, __c37, 0).pipe(T.Query())),
+          target_project_id: S.Number.pipe(T.Query()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/feature_flags/{id}/replication_preview/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetFeatureFlagsReplicationPreviewRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          filters: __S(624, __c39, 0),
+          has_encrypted_payloads: S.Boolean,
+          id: S.Number,
+          active: S.Boolean,
+        }),
+      ).annotate({ identifier: "FeatureFlagReplicationPreviewExisting" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.String,
+          filters: __S(624, __c39, 0),
+          has_encrypted_payloads: S.Boolean,
+        }),
+      ).annotate({ identifier: "FeatureFlagReplicationPreviewFlag" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.Number,
+          existing_flag: S.NullOr(__S(417, __c26, 1)),
+          replicated: __S(418, __c26, 2),
+          blockers: __S(576, __c36, 0),
+        }),
+      ).annotate({ identifier: "FeatureFlagReplicationPreview" });
+  }
+}
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2875,12 +3139,12 @@ function __c25(j: number): any {
           status: S.optional(S.String),
           reason: S.optional(S.String),
           reason_states_rollout: S.optional(S.Boolean),
-          rollout: S.optional(__S(401, __c25, 1)),
+          rollout: S.optional(__S(433, __c27, 1)),
         }),
       ).annotate({ identifier: "FeatureFlagStatusResponse" });
   }
 }
-function __c26(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2902,7 +3166,7 @@ function __c26(j: number): any {
           id: S.optional(S.Number),
           key: S.optional(S.String),
           name: S.optional(S.String),
-          filters: S.optional(__S(560, __c35, 0)),
+          filters: S.optional(__S(624, __c39, 0)),
           active: S.optional(S.Boolean),
           deleted: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
@@ -2923,7 +3187,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "FeatureFlagVersionResponse" });
   }
 }
-function __c27(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2950,19 +3214,19 @@ function __c27(j: number): any {
         ),
       ).annotate({ identifier: "ListFeatureFlagsRequest" });
     case 1:
-      return S.Array(__S(626, __c39, 2));
+      return S.Array(__S(692, __c43, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
           count: S.optional(S.Number),
           next: S.optional(S.NullOr(S.String)),
           previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(433, __c27, 1)),
+          results: S.optional(__S(465, __c29, 1)),
         }),
       ).annotate({ identifier: "PaginatedFeatureFlagListOutput" });
   }
 }
-function __c28(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -2986,14 +3250,14 @@ function __c28(j: number): any {
         }),
       ).annotate({ identifier: "DependentFlag" });
     case 2:
-      return S.Array(__S(449, __c28, 1));
+      return S.Array(__S(481, __c30, 1));
     case 3:
-      return S.suspend(() => __S(450, __c28, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(482, __c30, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListFeatureFlagsDependentFlagsResponse",
       });
   }
 }
-function __c29(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3002,15 +3266,15 @@ function __c29(j: number): any {
           id: S.Number.pipe(T.Label()),
           name: S.optional(S.String),
           key: S.optional(S.String),
-          filters: S.optional(__S(560, __c35, 0)),
+          filters: S.optional(__S(624, __c39, 0)),
           deleted: S.optional(S.Boolean),
           active: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
           version: S.optional(S.Number),
           ensure_experience_continuity: S.optional(S.NullOr(S.Boolean)),
-          tags: S.optional(__S(592, __c37, 0)),
-          evaluation_contexts: S.optional(__S(592, __c37, 0)),
-          analytics_dashboards: S.optional(__S(576, __c36, 0)),
+          tags: S.optional(__S(656, __c41, 0)),
+          evaluation_contexts: S.optional(__S(656, __c41, 0)),
+          analytics_dashboards: S.optional(__S(640, __c40, 0)),
           has_enriched_analytics: S.optional(S.NullOr(S.Boolean)),
           creation_context: S.optional(S.String),
           is_remote_configuration: S.optional(S.NullOr(S.Boolean)),
@@ -3018,6 +3282,10 @@ function __c29(j: number): any {
           evaluation_runtime: S.optional(S.NullOr(S.Unknown)),
           bucketing_identifier: S.optional(S.NullOr(S.Unknown)),
           _create_in_folder: S.optional(S.String),
+          replicate_to: S.optional(__S(640, __c40, 0)),
+          replicated_parts: S.optional(__S(592, __c37, 0)),
+          take_over_existing_flags: S.optional(S.Boolean),
+          replication_condition_ids: S.optional(S.NullOr(__S(688, __c43, 0))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -3028,7 +3296,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "UpdateFeatureFlagRequest" });
   }
 }
-function __c30(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3038,13 +3306,17 @@ function __c30(j: number): any {
           ask_rollback_reason: S.optional(S.Boolean),
           rollback_reason: S.optional(S.NullOr(S.String)),
           rollback_reason_note: S.optional(S.NullOr(S.String)),
+          replicate_to: S.optional(__S(640, __c40, 0)),
+          replicated_parts: S.optional(__S(592, __c37, 0)),
+          take_over_existing_flags: S.optional(S.Boolean),
+          replication_condition_ids: S.optional(S.NullOr(__S(688, __c43, 0))),
           key: S.optional(S.String),
           name: S.optional(S.String),
-          filters: S.optional(__S(534, __c33, 6)),
+          filters: S.optional(__S(566, __c35, 6)),
           active: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
-          tags: S.optional(__S(544, __c34, 0)),
-          evaluation_contexts: S.optional(__S(544, __c34, 0)),
+          tags: S.optional(__S(576, __c36, 0)),
+          evaluation_contexts: S.optional(__S(576, __c36, 0)),
           is_remote_configuration: S.optional(S.NullOr(S.Boolean)),
           ensure_experience_continuity: S.optional(S.NullOr(S.Boolean)),
           evaluation_runtime: S.optional(S.NullOr(S.String)),
@@ -3060,19 +3332,23 @@ function __c30(j: number): any {
       ).annotate({ identifier: "UpdateFeatureFlagsPartialRequest" });
   }
 }
-function __c31(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          replicate_to: S.optional(__S(640, __c40, 0)),
+          replicated_parts: S.optional(__S(592, __c37, 0)),
+          take_over_existing_flags: S.optional(S.Boolean),
+          replication_condition_ids: S.optional(S.NullOr(__S(688, __c43, 0))),
           key: S.optional(S.String),
           name: S.optional(S.String),
-          filters: S.optional(__S(534, __c33, 6)),
+          filters: S.optional(__S(566, __c35, 6)),
           active: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
-          tags: S.optional(__S(544, __c34, 0)),
-          evaluation_contexts: S.optional(__S(544, __c34, 0)),
+          tags: S.optional(__S(576, __c36, 0)),
+          evaluation_contexts: S.optional(__S(576, __c36, 0)),
           is_remote_configuration: S.optional(S.NullOr(S.Boolean)),
           ensure_experience_continuity: S.optional(S.NullOr(S.Boolean)),
           evaluation_runtime: S.optional(S.NullOr(S.String)),
@@ -3083,20 +3359,20 @@ function __c31(j: number): any {
       ).annotate({ identifier: "CreateFeatureFlagRequest" });
   }
 }
-function __c32(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.String);
   }
 }
-function __c33(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
     case 1:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(528, __c33, 0)),
+          properties: S.optional(__S(560, __c35, 0)),
           rollout_percentage: S.optional(S.Number),
           variant: S.optional(S.NullOr(S.String)),
           aggregation_group_type_index: S.optional(S.NullOr(S.Number)),
@@ -3104,7 +3380,7 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "FeatureFlagConditionGroupSchema" });
     case 2:
-      return S.Array(__S(529, __c33, 1));
+      return S.Array(__S(561, __c35, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3114,51 +3390,75 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "FeatureFlagMultivariateVariantSchema" });
     case 4:
-      return S.Array(__S(531, __c33, 3));
+      return S.Array(__S(563, __c35, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
-          variants: S.optional(__S(532, __c33, 4)),
+          variants: S.optional(__S(564, __c35, 4)),
         }),
       ).annotate({ identifier: "FeatureFlagMultivariateSchema" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          groups: S.optional(__S(530, __c33, 2)),
-          multivariate: S.optional(S.NullOr(__S(533, __c33, 5))),
+          groups: S.optional(__S(562, __c35, 2)),
+          multivariate: S.optional(S.NullOr(__S(565, __c35, 5))),
           aggregation_group_type_index: S.optional(S.NullOr(S.Number)),
-          payloads: S.optional(__S(512, __c32, 0)),
+          payloads: S.optional(__S(544, __c34, 0)),
           feature_enrollment: S.optional(S.NullOr(S.Boolean)),
           early_exit: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "FeatureFlagFiltersSchema" });
   }
 }
-function __c34(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.Number,
+          project_name: S.NullOr(S.String),
+          status: S.String,
+          replica_flag_id: S.NullOr(S.Number),
+          last_synced_at: S.NullOr(S.String),
+          last_error: S.NullOr(S.String),
+          replicated_parts: __S(592, __c37, 0),
+        }),
+      ).annotate({ identifier: "FeatureFlagReplicationTarget" });
+    case 1:
+      return S.Array(__S(608, __c38, 0));
+  }
+}
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Unknown);
   }
 }
-function __c36(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Number);
   }
 }
-function __c37(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.Unknown);
   }
 }
-function __c38(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3171,15 +3471,17 @@ function __c38(j: number): any {
           last_name: S.optional(S.String),
           email: S.optional(S.String),
           is_email_verified: S.optional(S.NullOr(S.Boolean)),
-          hedgehog_config: S.optional(S.NullOr(__S(560, __c35, 0))),
+          hedgehog_config: S.optional(S.NullOr(__S(624, __c39, 0))),
           role_at_organization: S.optional(S.NullOr(S.Unknown)),
         }),
       ).annotate({ identifier: "UserBasic" });
   }
 }
-function __c39(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.String));
+    case 1:
       return S.suspend(() =>
         S.Struct({
           id: S.Number,
@@ -3188,32 +3490,41 @@ function __c39(j: number): any {
           feature_flag_rule_id: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "FeatureFlagExperimentSetMetadata" });
-    case 1:
-      return S.Array(__S(624, __c39, 0));
     case 2:
+      return S.Array(__S(689, __c43, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          flag_id: S.NullOr(S.Number),
+          flag_key: S.NullOr(S.String),
+          project_id: S.NullOr(S.Number),
+          project_name: S.NullOr(S.String),
+        }),
+      ).annotate({ identifier: "FeatureFlagReplicaSource" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.Number),
           name: S.optional(S.String),
           key: S.optional(S.String),
-          filters: S.optional(__S(560, __c35, 0)),
+          filters: S.optional(__S(624, __c39, 0)),
           deleted: S.optional(S.Boolean),
           active: S.optional(S.Boolean),
           archived: S.optional(S.Boolean),
-          created_by: S.optional(S.NullOr(__S(608, __c38, 0))),
+          created_by: S.optional(S.NullOr(__S(672, __c42, 0))),
           created_at: S.optional(S.String),
           updated_at: S.optional(S.NullOr(S.String)),
           version: S.optional(S.Number),
-          last_modified_by: S.optional(S.NullOr(__S(608, __c38, 0))),
+          last_modified_by: S.optional(S.NullOr(__S(672, __c42, 0))),
           ensure_experience_continuity: S.optional(S.NullOr(S.Boolean)),
-          experiment_set: S.optional(__S(576, __c36, 0)),
-          experiment_set_metadata: S.optional(__S(625, __c39, 1)),
-          surveys: S.optional(__S(560, __c35, 0)),
-          features: S.optional(__S(560, __c35, 0)),
+          experiment_set: S.optional(__S(640, __c40, 0)),
+          experiment_set_metadata: S.optional(__S(690, __c43, 2)),
+          surveys: S.optional(__S(624, __c39, 0)),
+          features: S.optional(__S(624, __c39, 0)),
           can_edit: S.optional(S.Boolean),
-          tags: S.optional(__S(592, __c37, 0)),
+          tags: S.optional(__S(656, __c41, 0)),
           usage_dashboard: S.optional(S.NullOr(S.Number)),
-          analytics_dashboards: S.optional(__S(576, __c36, 0)),
+          analytics_dashboards: S.optional(__S(640, __c40, 0)),
           has_enriched_analytics: S.optional(S.NullOr(S.Boolean)),
           user_access_level: S.optional(S.NullOr(S.String)),
           is_remote_configuration: S.optional(S.NullOr(S.Boolean)),
@@ -3224,11 +3535,14 @@ function __c39(j: number): any {
           last_called_at: S.optional(S.NullOr(S.String)),
           is_used_in_replay_settings: S.optional(S.Boolean),
           is_eligible_for_experiment: S.optional(S.Boolean),
+          replication_condition_ids: S.optional(S.NullOr(__S(688, __c43, 0))),
+          replication: __S(609, __c38, 1),
+          replica_of: S.NullOr(__S(691, __c43, 3)),
         }),
       ).annotate({ identifier: "FeatureFlagOutput" });
   }
 }
-function __c40(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3246,7 +3560,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "CreateFeatureFlagsAnalyzeCodeRequest" });
   }
 }
-function __c41(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3258,7 +3572,7 @@ function __c41(j: number): any {
         }),
       ).annotate({ identifier: "FeatureFlagCodeBranch" });
     case 1:
-      return S.Array(__S(656, __c41, 0));
+      return S.Array(__S(720, __c45, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -3266,17 +3580,17 @@ function __c41(j: number): any {
           check_line: S.Number,
           method: S.String,
           summary: S.String,
-          branches: __S(657, __c41, 1),
+          branches: __S(721, __c45, 1),
         }),
       ).annotate({ identifier: "FeatureFlagCodeReference" });
     case 3:
-      return S.Array(__S(658, __c41, 2));
+      return S.Array(__S(722, __c45, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
           repository: S.String,
           commit_sha: S.String,
-          references: __S(659, __c41, 3),
+          references: __S(723, __c45, 3),
           notes: S.String,
         }),
       ).annotate({ identifier: "FeatureFlagCodeAnalysisResult" });
@@ -3296,9 +3610,9 @@ function __c41(j: number): any {
         S.Struct({
           unavailable_reason: S.NullOr(S.String),
           suggested_outcome: S.NullOr(S.String),
-          outcome_options: __S(544, __c34, 0),
+          outcome_options: __S(576, __c36, 0),
           can_request: S.Boolean,
-          run: S.NullOr(__S(661, __c41, 5)),
+          run: S.NullOr(__S(725, __c45, 5)),
         }),
       ).annotate({ identifier: "FeatureFlagCodeCleanup" });
     case 7:
@@ -3311,13 +3625,13 @@ function __c41(j: number): any {
           is_terminal: S.Boolean,
           error_message: S.NullOr(S.String),
           can_view_task: S.Boolean,
-          result: S.NullOr(__S(660, __c41, 4)),
-          cleanup: __S(662, __c41, 6),
+          result: S.NullOr(__S(724, __c45, 4)),
+          cleanup: __S(726, __c45, 6),
         }),
       ).annotate({ identifier: "FeatureFlagCodeAnalysis" });
   }
 }
-function __c42(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3335,7 +3649,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "CreateFeatureFlagsOpenCleanupPrRequest" });
   }
 }
-function __c43(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3354,7 +3668,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "CreateFeatureFlagsRollOutToEveryoneRequest" });
   }
 }
-function __c44(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
