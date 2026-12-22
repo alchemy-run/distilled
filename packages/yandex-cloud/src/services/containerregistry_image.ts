@@ -225,20 +225,20 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(1, __c0, 1),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(2, __c0, 2)),
           response: S.optional(S.Unknown),
@@ -270,10 +270,10 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          digest: S.String,
-          size: S.String,
-          urls: __S(8, __c2, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          digest: S.String.pipe(S.withDecodingDefaultKey("")),
+          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          urls: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Blob" });
     case 2:
@@ -281,13 +281,13 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          digest: S.String,
-          compressedSize: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          digest: S.String.pipe(S.withDecodingDefaultKey("")),
+          compressedSize: S.String.pipe(S.withDecodingDefaultKey("0")),
           config: S.optional(__S(9, __c2, 1)),
-          layers: __S(10, __c2, 2),
-          tags: __S(8, __c2, 0),
+          layers: __S(10, __c2, 2).pipe(S.withDecodingDefaultKey([])),
+          tags: __S(8, __c2, 0).pipe(S.withDecodingDefaultKey([])),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetImageResponse" });
@@ -319,8 +319,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          images: __S(13, __c3, 1),
-          nextPageToken: S.String,
+          images: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListImagesResponse" });
   }

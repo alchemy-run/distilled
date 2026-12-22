@@ -1786,20 +1786,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1814,32 +1814,32 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          x: S.optional(S.String),
-          y: S.optional(S.String),
-          w: S.optional(S.String),
-          h: S.optional(S.String),
+          x: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          y: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          w: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          h: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WidgetLayoutPosition" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(S.String),
+          text: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TextWidget" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          text: S.optional(S.String),
-          size: S.optional(S.String),
+          text: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          size: S.optional(S.String).pipe(S.withDecodingDefaultKey("TITLE_SIZE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "TitleWidget" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-          textMode: S.optional(S.Boolean),
-          hidden: S.optional(S.Boolean),
-          name: S.optional(S.String),
+          query: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          textMode: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          hidden: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ChartWidgetQueriesTarget" });
     case 5:
@@ -1850,14 +1850,18 @@ function __c2(j: number): any {
           maxPoints: S.optional(S.String),
           gridInterval: S.optional(S.String),
           disabled: S.optional(S.Boolean),
-          gridAggregation: S.optional(S.String),
-          gapFilling: S.optional(S.String),
+          gridAggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GRID_AGGREGATION_UNSPECIFIED"),
+          ),
+          gapFilling: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("GAP_FILLING_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "Downsampling" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          targets: S.optional(__S(69, __c2, 5)),
+          targets: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
           downsampling: S.optional(__S(70, __c2, 6)),
         }),
       ).annotate({ identifier: "ChartWidgetQueries" });
@@ -1868,10 +1872,10 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          greenValue: S.optional(S.String),
-          yellowValue: S.optional(S.String),
-          redValue: S.optional(S.String),
-          violetValue: S.optional(S.String),
+          greenValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          yellowValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          redValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          violetValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({
         identifier: "ChartWidgetVisualizationSettingsColorSchemeSettingsGradientColorScheme",
@@ -1879,7 +1883,9 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          aggregation: S.optional(S.String),
+          aggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AGGREGATION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({
         identifier: "ChartWidgetVisualizationSettingsColorSchemeSettingsThresholdsColorScheme",
@@ -1887,7 +1893,7 @@ function __c2(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          color: S.optional(S.String),
+          color: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({
         identifier: "ChartWidgetVisualizationSettingsColorSchemeSettingsConstantColorScheme",
@@ -1906,11 +1912,13 @@ function __c2(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          title: S.optional(S.String),
-          min: S.optional(S.String),
-          max: S.optional(S.String),
-          unitFormat: S.optional(S.String),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("YAXIS_TYPE_UNSPECIFIED")),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          min: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          max: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          unitFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
+          ),
           precision: S.optional(S.String),
         }),
       ).annotate({ identifier: "ChartWidgetVisualizationSettingsYaxis" });
@@ -1924,26 +1932,34 @@ function __c2(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          sortOrder: S.optional(S.String),
-          sortField: S.optional(S.String),
-          showTitle: S.optional(S.Boolean),
-          showValue: S.optional(S.Boolean),
-          showSparkline: S.optional(S.Boolean),
+          sortOrder: S.optional(S.String).pipe(S.withDecodingDefaultKey("SORT_ORDER_UNSPECIFIED")),
+          sortField: S.optional(S.String).pipe(S.withDecodingDefaultKey("SORT_FIELD_UNSPECIFIED")),
+          showTitle: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          showValue: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          showSparkline: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ChartWidgetVisualizationSettingsTilesSettings" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          category: S.optional(S.String),
-          bar: S.optional(S.String),
-          orientation: S.optional(S.String),
-          stacking: S.optional(S.String),
-          showValues: S.optional(S.String),
+          category: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          bar: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          orientation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("ORIENTATION_UNSPECIFIED"),
+          ),
+          stacking: S.optional(S.String).pipe(S.withDecodingDefaultKey("STACKING_UNSPECIFIED")),
+          showValues: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SHOW_VALUES_UNSPECIFIED"),
+          ),
           barWidth: S.optional(S.Number),
           labelRotation: S.optional(S.String),
-          labelSpacing: S.optional(S.String),
-          sort: S.optional(S.String),
-          aggregation: S.optional(S.String),
+          labelSpacing: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LABEL_SPACING_UNSPECIFIED"),
+          ),
+          sort: S.optional(S.String).pipe(S.withDecodingDefaultKey("SORT_UNSPECIFIED")),
+          aggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AGGREGATION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "BarChartSettings" });
     case 17:
@@ -1951,8 +1967,10 @@ function __c2(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          query: S.optional(S.String),
-          aggregation: S.optional(S.String),
+          query: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          aggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AGGREGATION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "TableSettingsValueColumn" });
     case 19:
@@ -1968,7 +1986,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           column: S.optional(__S(83, __c2, 19)),
-          direction: S.optional(S.String),
+          direction: S.optional(S.String).pipe(S.withDecodingDefaultKey("SORT_ORDER_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "TableSettingsSort" });
     case 22:
@@ -1978,35 +1996,45 @@ function __c2(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          valueColumns: S.optional(__S(81, __c2, 17)),
-          columns: S.optional(__S(84, __c2, 20)),
-          sorts: S.optional(__S(86, __c2, 22)),
-          hideHeader: S.optional(S.Boolean),
-          freezeHeader: S.optional(S.Boolean),
-          showFooter: S.optional(S.Boolean),
-          footerAggregations: S.optional(__S(81, __c2, 17)),
-          freezeFooter: S.optional(S.Boolean),
-          cellDisplayMode: S.optional(S.String),
-          groupBy: S.optional(__S(87, __c2, 23)),
-          crossSeriesAggregation: S.optional(S.String),
+          valueColumns: S.optional(__S(81, __c2, 17)).pipe(S.withDecodingDefaultKey([])),
+          columns: S.optional(__S(84, __c2, 20)).pipe(S.withDecodingDefaultKey([])),
+          sorts: S.optional(__S(86, __c2, 22)).pipe(S.withDecodingDefaultKey([])),
+          hideHeader: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          freezeHeader: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          showFooter: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          footerAggregations: S.optional(__S(81, __c2, 17)).pipe(S.withDecodingDefaultKey([])),
+          freezeFooter: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          cellDisplayMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CELL_DISPLAY_MODE_UNSPECIFIED"),
+          ),
+          groupBy: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
+          crossSeriesAggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AGGREGATION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "TableSettings" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          normalize: S.optional(S.Boolean),
-          interpolate: S.optional(S.String),
-          aggregation: S.optional(S.String),
+          type: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("VISUALIZATION_TYPE_UNSPECIFIED"),
+          ),
+          normalize: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          interpolate: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INTERPOLATE_UNSPECIFIED"),
+          ),
+          aggregation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SERIES_AGGREGATION_UNSPECIFIED"),
+          ),
           colorSchemeSettings: S.optional(__S(76, __c2, 12)),
           heatmapSettings: S.optional(__S(73, __c2, 9)),
           yaxisSettings: S.optional(__S(78, __c2, 14)),
-          title: S.optional(S.String),
-          showLabels: S.optional(S.Boolean),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          showLabels: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           tilesSettings: S.optional(__S(79, __c2, 15)),
-          hidePartialData: S.optional(S.Boolean),
+          hidePartialData: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           barChartSettings: S.optional(__S(80, __c2, 16)),
-          fill: S.optional(S.String),
+          fill: S.optional(S.String).pipe(S.withDecodingDefaultKey("FILL_UNSPECIFIED")),
           fillOpacity: S.optional(S.String),
           tableSettings: S.optional(__S(88, __c2, 24)),
         }),
@@ -2014,7 +2042,7 @@ function __c2(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          color: S.optional(S.String),
+          color: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ThresholdsItem" });
@@ -2023,46 +2051,62 @@ function __c2(j: number): any {
     case 28:
       return S.suspend(() =>
         S.Struct({
-          items: S.optional(__S(91, __c2, 27)),
-          showMode: S.optional(S.String),
+          items: S.optional(__S(91, __c2, 27)).pipe(S.withDecodingDefaultKey([])),
+          showMode: S.optional(S.String).pipe(S.withDecodingDefaultKey("SHOW_MODE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Thresholds" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          color: S.optional(S.String),
-          type: S.optional(S.String),
-          stackName: S.optional(S.String),
-          growDown: S.optional(S.Boolean),
-          yaxisPosition: S.optional(S.String),
-          lineWidth: S.optional(S.String),
-          lineStyle: S.optional(S.String),
-          lineHidingType: S.optional(S.String),
-          lineHidingInLegend: S.optional(S.Boolean),
-          lineHidingInTooltip: S.optional(S.Boolean),
-          lineHidingInChart: S.optional(S.Boolean),
-          lineVisibilityInLegend: S.optional(S.String),
-          lineVisibilityInTooltip: S.optional(S.String),
-          lineVisibilityInChart: S.optional(S.String),
-          fill: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          color: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SERIES_VISUALIZATION_TYPE_UNSPECIFIED"),
+          ),
+          stackName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          growDown: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          yaxisPosition: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("YAXIS_POSITION_UNSPECIFIED"),
+          ),
+          lineWidth: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          lineStyle: S.optional(S.String).pipe(S.withDecodingDefaultKey("LINE_STYLE_UNSPECIFIED")),
+          lineHidingType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LINE_HIDING_TYPE_UNSPECIFIED"),
+          ),
+          lineHidingInLegend: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          lineHidingInTooltip: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          lineHidingInChart: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          lineVisibilityInLegend: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"),
+          ),
+          lineVisibilityInTooltip: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"),
+          ),
+          lineVisibilityInChart: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LINE_OVERRIDE_VISIBILITY_SETTINGS_UNSPECIFIED"),
+          ),
+          fill: S.optional(S.String).pipe(S.withDecodingDefaultKey("FILL_UNSPECIFIED")),
           fillOpacity: S.optional(S.String),
-          unitFormat: S.optional(S.String),
+          unitFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
+          ),
           colorSchemeSettings: S.optional(__S(76, __c2, 12)),
           thresholds: S.optional(__S(92, __c2, 28)),
-          cellDisplayMode: S.optional(S.String),
+          cellDisplayMode: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CELL_DISPLAY_MODE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "ChartWidgetSeriesOverridesSeriesOverrideSettings" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          names: S.optional(__S(87, __c2, 23)),
+          names: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ChartWidgetQueryMatcher" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          lineIds: S.optional(__S(87, __c2, 23)),
+          lineIds: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ChartWidgetLineMatcher" });
   }
@@ -2072,19 +2116,19 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          regExp: S.optional(S.String),
+          regExp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ChartWidgetRegExpMatcher" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          valueType: S.optional(S.String),
+          valueType: S.optional(S.String).pipe(S.withDecodingDefaultKey("VALUES_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "ChartWidgetValueMatcher" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          columns: S.optional(__S(84, __c2, 20)),
+          columns: S.optional(__S(84, __c2, 20)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ChartWidgetColumnMatcher" });
     case 3:
@@ -2103,7 +2147,7 @@ function __c3(j: number): any {
           name: S.optional(S.String),
           targetIndex: S.optional(S.String),
           settings: S.optional(__S(93, __c2, 29)),
-          overrideName: S.optional(S.String),
+          overrideName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           matcher: S.optional(__S(99, __c3, 3)),
         }),
       ).annotate({ identifier: "ChartWidgetSeriesOverrides" });
@@ -2112,29 +2156,31 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          positive: S.optional(S.Boolean),
-          names: S.optional(__S(87, __c2, 23)),
+          positive: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          names: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ChartWidgetNameHidingSettings" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          repeatBy: S.optional(__S(87, __c2, 23)),
-          maxChartsInRow: S.optional(S.String),
+          repeatBy: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
+          maxChartsInRow: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ChartWidgetRepeatSettings" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           queries: S.optional(__S(71, __c2, 7)),
           visualizationSettings: S.optional(__S(89, __c2, 25)),
-          seriesOverrides: S.optional(__S(101, __c3, 5)),
+          seriesOverrides: S.optional(__S(101, __c3, 5)).pipe(S.withDecodingDefaultKey([])),
           nameHidingSettings: S.optional(__S(102, __c3, 6)),
-          description: S.optional(S.String),
-          title: S.optional(S.String),
-          displayLegend: S.optional(S.Boolean),
-          freeze: S.optional(S.String),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          displayLegend: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          freeze: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FREEZE_DURATION_UNSPECIFIED"),
+          ),
           repeat: S.optional(__S(103, __c3, 7)),
           thresholds: S.optional(__S(92, __c2, 28)),
         }),
@@ -2142,23 +2188,23 @@ function __c3(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          dataSourceId: S.optional(S.String),
-          query: S.optional(S.String),
-          textMode: S.optional(S.Boolean),
-          hidden: S.optional(S.Boolean),
-          name: S.optional(S.String),
+          dataSourceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          query: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          textMode: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          hidden: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MultiSourceChartWidgetTargetMonitoringTarget" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          dataSourceId: S.optional(S.String),
-          workspaceId: S.optional(S.String),
-          query: S.optional(S.String),
-          textMode: S.optional(S.Boolean),
-          hidden: S.optional(S.Boolean),
-          name: S.optional(S.String),
-          step: S.optional(S.String),
+          dataSourceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          workspaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          query: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          textMode: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          hidden: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          step: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MultiSourceChartWidgetTargetPrometheusTarget" });
     case 11:
@@ -2173,15 +2219,15 @@ function __c3(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           downsampling: S.optional(__S(70, __c2, 6)),
         }),
       ).annotate({ identifier: "MultiSourceChartWidgetDataSourceMonitoringDataSource" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          step: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          step: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "MultiSourceChartWidgetDataSourcePrometheusDataSource" });
     case 15:
@@ -2196,16 +2242,18 @@ function __c3(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          targets: S.optional(__S(108, __c3, 12)),
-          dataSources: S.optional(__S(112, __c3, 16)),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          targets: S.optional(__S(108, __c3, 12)).pipe(S.withDecodingDefaultKey([])),
+          dataSources: S.optional(__S(112, __c3, 16)).pipe(S.withDecodingDefaultKey([])),
           visualizationSettings: S.optional(__S(89, __c2, 25)),
-          seriesOverrides: S.optional(__S(101, __c3, 5)),
+          seriesOverrides: S.optional(__S(101, __c3, 5)).pipe(S.withDecodingDefaultKey([])),
           nameHidingSettings: S.optional(__S(102, __c3, 6)),
-          description: S.optional(S.String),
-          title: S.optional(S.String),
-          displayLegend: S.optional(S.Boolean),
-          freeze: S.optional(S.String),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          displayLegend: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          freeze: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("FREEZE_DURATION_UNSPECIFIED"),
+          ),
           repeat: S.optional(__S(103, __c3, 7)),
           thresholds: S.optional(__S(92, __c2, 28)),
         }),
@@ -2215,16 +2263,16 @@ function __c3(j: number): any {
         S.Struct({
           projectId: S.optional(S.String),
           folderId: S.optional(S.String),
-          dashboardName: S.optional(S.String),
-          applyTimeRange: S.optional(S.Boolean),
-          parameters: S.optional(__S(64, __c2, 0)),
+          dashboardName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          applyTimeRange: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          parameters: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LinkDashboard" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          openInNewTab: S.optional(S.Boolean),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          openInNewTab: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           url: S.optional(S.String),
           dashboard: S.optional(__S(114, __c3, 18)),
         }),
@@ -2232,8 +2280,8 @@ function __c3(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          items: S.optional(S.suspend(() => __S(118, __c3, 22))),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          items: S.optional(S.suspend(() => __S(118, __c3, 22))).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "LinkItemLinkGroup" });
     case 21:
@@ -2248,8 +2296,8 @@ function __c3(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          links: S.optional(__S(118, __c3, 22)),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          links: S.optional(__S(118, __c3, 22)).pipe(S.withDecodingDefaultKey([])),
           position: S.optional(__S(65, __c2, 1)),
           text: S.optional(__S(66, __c2, 2)),
           title: S.optional(__S(67, __c2, 3)),
@@ -2262,16 +2310,16 @@ function __c3(j: number): any {
     case 25:
       return S.suspend(() =>
         S.Struct({
-          repeatBy: S.optional(__S(87, __c2, 23)),
+          repeatBy: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GroupWidgetRepeatSettings" });
     case 26:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          title: S.optional(S.String),
-          collapsed: S.optional(S.Boolean),
-          widgets: S.optional(__S(120, __c3, 24)),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collapsed: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          widgets: S.optional(__S(120, __c3, 24)).pipe(S.withDecodingDefaultKey([])),
           repeatSettings: S.optional(__S(121, __c3, 25)),
         }),
       ).annotate({ identifier: "GroupWidget" });
@@ -2284,7 +2332,7 @@ function __c3(j: number): any {
           chart: S.optional(__S(104, __c3, 8)),
           multiSourceChart: S.optional(__S(113, __c3, 17)),
           group: S.optional(__S(122, __c3, 26)),
-          links: S.optional(__S(118, __c3, 22)),
+          links: S.optional(__S(118, __c3, 22)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Widget" });
     case 28:
@@ -2293,24 +2341,24 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           folderId: S.optional(S.String),
-          selectors: S.optional(S.String),
-          labelKey: S.optional(S.String),
-          multiselectable: S.optional(S.Boolean),
-          defaultValues: S.optional(__S(87, __c2, 23)),
+          selectors: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          labelKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          multiselectable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          defaultValues: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "LabelValuesParameter" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(87, __c2, 23)),
-          multiselectable: S.optional(S.Boolean),
-          defaultValues: S.optional(__S(87, __c2, 23)),
+          values: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
+          multiselectable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          defaultValues: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CustomParameter" });
     case 31:
       return S.suspend(() =>
         S.Struct({
-          defaultValue: S.optional(S.String),
+          defaultValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TextParameter" });
   }
@@ -2320,21 +2368,25 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          defaultValue: S.optional(S.String),
-          unitFormat: S.optional(S.String),
+          defaultValue: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          unitFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "IntegerParameter" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          defaultValue: S.optional(S.Number),
-          unitFormat: S.optional(S.String),
+          defaultValue: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          unitFormat: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("UNIT_FORMAT_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "DoubleParameter" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          defaultValues: S.optional(__S(87, __c2, 23)),
+          defaultValues: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TextValuesParameter" });
     case 3:
@@ -2342,14 +2394,14 @@ function __c4(j: number): any {
         S.Struct({
           projectId: S.optional(S.String),
           folderId: S.optional(S.String),
-          defaultWorkspaceId: S.optional(S.String),
+          defaultWorkspaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "WorkspaceParameter" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.String),
-          key: S.optional(S.String),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "QueryParameterCustomItem" });
     case 5:
@@ -2357,8 +2409,8 @@ function __c4(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          find: S.optional(S.String),
-          replace: S.optional(S.String),
+          find: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          replace: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RelabelItem" });
     case 7:
@@ -2366,26 +2418,26 @@ function __c4(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          projectId: S.optional(S.String),
-          selectors: S.optional(S.String),
-          labelKey: S.optional(S.String),
+          projectId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          selectors: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          labelKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MonitoringQuerySource" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          match: S.optional(__S(87, __c2, 23)),
-          labelKey: S.optional(S.String),
-          workspaceId: S.optional(S.String),
+          match: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
+          labelKey: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          workspaceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PrometheusQuerySource" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          multiselectable: S.optional(S.Boolean),
-          defaultValues: S.optional(__S(87, __c2, 23)),
-          customItems: S.optional(__S(133, __c4, 5)),
-          relabelItems: S.optional(__S(135, __c4, 7)),
+          multiselectable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          defaultValues: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
+          customItems: S.optional(__S(133, __c4, 5)).pipe(S.withDecodingDefaultKey([])),
+          relabelItems: S.optional(__S(135, __c4, 7)).pipe(S.withDecodingDefaultKey([])),
           monitoring: S.optional(__S(136, __c4, 8)),
           prometheus: S.optional(__S(137, __c4, 9)),
         }),
@@ -2393,8 +2445,8 @@ function __c4(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          title: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           labelValues: S.optional(__S(125, __c3, 29)),
           custom: S.optional(__S(126, __c3, 30)),
           text: S.optional(__S(127, __c3, 31)),
@@ -2403,9 +2455,9 @@ function __c4(j: number): any {
           textValues: S.optional(__S(130, __c4, 2)),
           workspaceParameter: S.optional(__S(131, __c4, 3)),
           query: S.optional(__S(138, __c4, 10)),
-          hidden: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          grouped: S.optional(S.Boolean),
+          hidden: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          grouped: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Parameter" });
     case 12:
@@ -2413,21 +2465,21 @@ function __c4(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(140, __c4, 12)),
-          selectors: S.optional(S.String),
+          parameters: S.optional(__S(140, __c4, 12)).pipe(S.withDecodingDefaultKey([])),
+          selectors: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Parametrization" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          period: S.optional(S.String),
+          period: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           refreshInterval: S.optional(S.String),
         }),
       ).annotate({ identifier: "Timeline" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          serviceId: S.optional(S.String),
+          serviceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "InfraPresetValue" });
     case 16:
@@ -2435,8 +2487,8 @@ function __c4(j: number): any {
     case 17:
       return S.suspend(() =>
         S.Struct({
-          parameterName: S.optional(S.String),
-          value: S.optional(__S(87, __c2, 23)),
+          parameterName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(__S(87, __c2, 23)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ParameterPresetValue" });
     case 18:
@@ -2444,7 +2496,7 @@ function __c4(j: number): any {
     case 19:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LogsOverlayPresetValue" });
     case 20:
@@ -2452,13 +2504,13 @@ function __c4(j: number): any {
     case 21:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          infraValues: S.optional(__S(144, __c4, 16)),
-          infraValuesExist: S.optional(S.Boolean),
-          parameterValues: S.optional(__S(146, __c4, 18)),
-          parameterValuesExist: S.optional(S.Boolean),
-          logsOverlayValues: S.optional(__S(148, __c4, 20)),
-          logsOverlayValuesExist: S.optional(S.Boolean),
+          title: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          infraValues: S.optional(__S(144, __c4, 16)).pipe(S.withDecodingDefaultKey([])),
+          infraValuesExist: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          parameterValues: S.optional(__S(146, __c4, 18)).pipe(S.withDecodingDefaultKey([])),
+          parameterValuesExist: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          logsOverlayValues: S.optional(__S(148, __c4, 20)).pipe(S.withDecodingDefaultKey([])),
+          logsOverlayValuesExist: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "PresetItem" });
     case 22:
@@ -2466,7 +2518,7 @@ function __c4(j: number): any {
     case 23:
       return S.suspend(() =>
         S.Struct({
-          visible: S.optional(S.Boolean),
+          visible: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "AnnotationsSettings" });
   }
@@ -2511,25 +2563,25 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
           folderId: S.optional(S.String),
           createdAt: S.optional(S.String),
           modifiedAt: S.optional(S.String),
-          createdBy: S.String,
-          modifiedBy: S.String,
-          name: S.String,
-          description: S.String,
-          labels: __S(64, __c2, 0),
-          title: S.String,
-          widgets: __S(124, __c3, 28),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          modifiedBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
+          widgets: __S(124, __c3, 28).pipe(S.withDecodingDefaultKey([])),
           parametrization: S.optional(__S(141, __c4, 13)),
-          etag: S.String,
-          managedBy: S.String,
-          managedLink: S.String,
+          etag: S.String.pipe(S.withDecodingDefaultKey("")),
+          managedBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          managedLink: S.String.pipe(S.withDecodingDefaultKey("")),
           timeline: S.optional(__S(142, __c4, 14)),
-          links: __S(118, __c3, 22),
-          presetItems: __S(150, __c4, 22),
-          defaultPresetTitle: S.String,
+          links: __S(118, __c3, 22).pipe(S.withDecodingDefaultKey([])),
+          presetItems: __S(150, __c4, 22).pipe(S.withDecodingDefaultKey([])),
+          defaultPresetTitle: S.String.pipe(S.withDecodingDefaultKey("")),
           annotationsSettings: S.optional(__S(151, __c4, 23)),
         }),
       ).annotate({ identifier: "GetDashboardResponse" });
@@ -2560,8 +2612,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dashboards: __S(257, __c8, 1),
-          nextPageToken: S.String,
+          dashboards: __S(257, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListDashboardsResponse" });
   }
@@ -2588,8 +2640,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(289, __c9, 1),
-          nextPageToken: S.String,
+          operations: __S(289, __c9, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

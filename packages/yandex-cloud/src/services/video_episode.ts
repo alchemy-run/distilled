@@ -587,20 +587,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -669,7 +669,7 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          episodes: __S(28, __c7, 0),
+          episodes: __S(28, __c7, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetBatchResponse" });
   }
@@ -679,17 +679,19 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          streamId: S.String,
-          lineId: S.String,
-          title: S.String,
-          description: S.String,
-          thumbnailId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          streamId: S.String.pipe(S.withDecodingDefaultKey("")),
+          lineId: S.String.pipe(S.withDecodingDefaultKey("")),
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          thumbnailId: S.String.pipe(S.withDecodingDefaultKey("")),
           startTime: S.optional(S.String),
           finishTime: S.optional(S.String),
-          dvrSeconds: S.String,
-          visibilityStatus: S.String,
-          stylePresetId: S.String,
+          dvrSeconds: S.String.pipe(S.withDecodingDefaultKey("0")),
+          visibilityStatus: S.String.pipe(
+            S.withDecodingDefaultKey("VISIBILITY_STATUS_UNSPECIFIED"),
+          ),
+          stylePresetId: S.String.pipe(S.withDecodingDefaultKey("")),
           publicAccess: S.optional(__S(8, __c2, 0)),
           signUrlAccess: S.optional(__S(8, __c2, 0)),
           createdAt: S.optional(S.String),
@@ -739,8 +741,8 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
-          type: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("MANIFEST_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Manifest" });
     case 2:
@@ -748,7 +750,7 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          manifests: __S(38, __c9, 2),
+          manifests: __S(38, __c9, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetManifestsResponse" });
   }
@@ -781,8 +783,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          playerUrl: S.String,
-          html: S.String,
+          playerUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          html: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetPlayerURLResponse" });
   }
@@ -810,8 +812,8 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          episodes: __S(28, __c7, 0),
-          nextPageToken: S.String,
+          episodes: __S(28, __c7, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListEpisodesResponse" });
   }

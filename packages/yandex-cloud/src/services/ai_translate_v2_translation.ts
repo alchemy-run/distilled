@@ -177,7 +177,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          languageCode: S.String,
+          languageCode: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DetectLanguageResponse" });
   }
@@ -206,8 +206,8 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.String,
-          name: S.String,
+          code: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Language" });
     case 2:
@@ -215,7 +215,7 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          languages: __S(18, __c2, 2),
+          languages: __S(18, __c2, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListLanguagesResponse" });
   }
@@ -267,8 +267,8 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          text: S.String,
-          detectedLanguageCode: S.String,
+          text: S.String.pipe(S.withDecodingDefaultKey("")),
+          detectedLanguageCode: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TranslatedText" });
     case 6:
@@ -276,7 +276,7 @@ function __c3(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          translations: __S(30, __c3, 6),
+          translations: __S(30, __c3, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "TranslateTranslationResponse" });
   }

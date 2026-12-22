@@ -2782,20 +2782,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -2865,7 +2865,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(544, __c17, 0),
+          message: __S(544, __c17, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -2873,8 +2873,8 @@ function __c4(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(130, __c4, 2),
-          nextPageToken: S.String,
+          logs: __S(130, __c4, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -2901,8 +2901,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(161, __c5, 1),
-          nextPageToken: S.String,
+          operations: __S(161, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -3224,21 +3224,25 @@ function __c18(j: number): any {
           longQueryTime: S.optional(S.Number),
           generalLog: S.optional(S.Boolean),
           auditLog: S.optional(S.Boolean),
-          sqlMode: S.optional(__S(576, __c18, 0)),
+          sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           maxAllowedPacket: S.optional(S.String),
-          defaultAuthenticationPlugin: S.optional(S.String),
+          defaultAuthenticationPlugin: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTH_PLUGIN_UNSPECIFIED"),
+          ),
           innodbFlushLogAtTrxCommit: S.optional(S.String),
           innodbLockWaitTimeout: S.optional(S.String),
-          transactionIsolation: S.optional(S.String),
+          transactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
           netReadTimeout: S.optional(S.String),
           netWriteTimeout: S.optional(S.String),
           groupConcatMaxLen: S.optional(S.String),
           tmpTableSize: S.optional(S.String),
           maxHeapTableSize: S.optional(S.String),
-          defaultTimeZone: S.optional(S.String),
-          characterSetServer: S.optional(S.String),
-          collationServer: S.optional(S.String),
+          defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
           innodbLogBufferSize: S.optional(S.String),
@@ -3263,10 +3267,14 @@ function __c18(j: number): any {
           syncBinlog: S.optional(S.String),
           binlogCacheSize: S.optional(S.String),
           binlogGroupCommitSyncDelay: S.optional(S.String),
-          binlogRowImage: S.optional(S.String),
+          binlogRowImage: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
+          ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
           rplSemiSyncMasterWaitForSlaveCount: S.optional(S.String),
-          slaveParallelType: S.optional(S.String),
+          slaveParallelType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SLAVE_PARALLEL_TYPE_UNSPECIFIED"),
+          ),
           slaveParallelWorkers: S.optional(S.String),
           mdbPreserveBinlogBytes: S.optional(S.String),
           interactiveTimeout: S.optional(S.String),
@@ -3281,15 +3289,19 @@ function __c18(j: number): any {
           showCompatibility56: S.optional(S.Boolean.pipe(T.Body("showCompatibility_56"))),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
-          logSlowRateType: S.optional(S.String),
+          logSlowRateType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
+          ),
           logSlowRateLimit: S.optional(S.String),
           logSlowSpStatements: S.optional(S.Boolean),
-          logSlowFilter: S.optional(__S(576, __c18, 0)),
+          logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           mdbPriorityChoiceMaxLag: S.optional(S.String),
           innodbPageSize: S.optional(S.String),
           maxSpRecursionDepth: S.optional(S.String),
           innodbCompressionLevel: S.optional(S.String),
-          binlogTransactionDependencyTracking: S.optional(S.String),
+          binlogTransactionDependencyTracking: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_TRANSACTION_DEPENDENCY_TRACKING_UNSPECIFIED"),
+          ),
           autocommit: S.optional(S.Boolean),
           innodbStatusOutput: S.optional(S.Boolean),
           innodbStrictMode: S.optional(S.Boolean),
@@ -3301,15 +3313,19 @@ function __c18(j: number): any {
           queryCacheType: S.optional(S.String),
           lockWaitTimeout: S.optional(S.String),
           maxPreparedStmtCount: S.optional(S.String),
-          optimizerSwitch: S.optional(S.String),
+          optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           optimizerSearchDepth: S.optional(S.String),
           queryResponseTimeStats: S.optional(S.Boolean),
           userstat: S.optional(S.Boolean),
           maxExecutionTime: S.optional(S.String),
-          auditLogPolicy: S.optional(S.String),
+          auditLogPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
+          ),
           innodbLruScanDepth: S.optional(S.String),
           mdbForceSsl: S.optional(S.Boolean),
-          innodbChangeBuffering: S.optional(S.String),
+          innodbChangeBuffering: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
+          ),
           maxWriteLockCount: S.optional(S.String),
           innodbAdaptiveHashIndexParts: S.optional(S.String),
         }),
@@ -3322,21 +3338,25 @@ function __c18(j: number): any {
           longQueryTime: S.optional(S.Number),
           generalLog: S.optional(S.Boolean),
           auditLog: S.optional(S.Boolean),
-          sqlMode: S.optional(__S(576, __c18, 0)),
+          sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           maxAllowedPacket: S.optional(S.String),
-          defaultAuthenticationPlugin: S.optional(S.String),
+          defaultAuthenticationPlugin: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUTH_PLUGIN_UNSPECIFIED"),
+          ),
           innodbFlushLogAtTrxCommit: S.optional(S.String),
           innodbLockWaitTimeout: S.optional(S.String),
-          transactionIsolation: S.optional(S.String),
+          transactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
           netReadTimeout: S.optional(S.String),
           netWriteTimeout: S.optional(S.String),
           groupConcatMaxLen: S.optional(S.String),
           tmpTableSize: S.optional(S.String),
           maxHeapTableSize: S.optional(S.String),
-          defaultTimeZone: S.optional(S.String),
-          characterSetServer: S.optional(S.String),
-          collationServer: S.optional(S.String),
+          defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
           innodbLogBufferSize: S.optional(S.String),
@@ -3361,10 +3381,14 @@ function __c18(j: number): any {
           syncBinlog: S.optional(S.String),
           binlogCacheSize: S.optional(S.String),
           binlogGroupCommitSyncDelay: S.optional(S.String),
-          binlogRowImage: S.optional(S.String),
+          binlogRowImage: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
+          ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
           rplSemiSyncMasterWaitForSlaveCount: S.optional(S.String),
-          slaveParallelType: S.optional(S.String),
+          slaveParallelType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SLAVE_PARALLEL_TYPE_UNSPECIFIED"),
+          ),
           slaveParallelWorkers: S.optional(S.String),
           regexpTimeLimit: S.optional(S.String),
           mdbPreserveBinlogBytes: S.optional(S.String),
@@ -3379,15 +3403,19 @@ function __c18(j: number): any {
           lowerCaseTableNames: S.optional(S.String),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
-          logSlowRateType: S.optional(S.String),
+          logSlowRateType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
+          ),
           logSlowRateLimit: S.optional(S.String),
           logSlowSpStatements: S.optional(S.Boolean),
-          logSlowFilter: S.optional(__S(576, __c18, 0)),
+          logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           mdbPriorityChoiceMaxLag: S.optional(S.String),
           innodbPageSize: S.optional(S.String),
           maxSpRecursionDepth: S.optional(S.String),
           innodbCompressionLevel: S.optional(S.String),
-          binlogTransactionDependencyTracking: S.optional(S.String),
+          binlogTransactionDependencyTracking: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_TRANSACTION_DEPENDENCY_TRACKING_UNSPECIFIED"),
+          ),
           autocommit: S.optional(S.Boolean),
           innodbStatusOutput: S.optional(S.Boolean),
           innodbStrictMode: S.optional(S.Boolean),
@@ -3396,17 +3424,21 @@ function __c18(j: number): any {
           maxDigestLength: S.optional(S.String),
           lockWaitTimeout: S.optional(S.String),
           maxPreparedStmtCount: S.optional(S.String),
-          optimizerSwitch: S.optional(S.String),
+          optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           optimizerSearchDepth: S.optional(S.String),
           userstat: S.optional(S.Boolean),
           maxExecutionTime: S.optional(S.String),
-          auditLogPolicy: S.optional(S.String),
+          auditLogPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
+          ),
           replicationSenderObserveCommitOnly: S.optional(S.Boolean),
           replicationOptimizeForStaticPluginConfig: S.optional(S.Boolean),
           innodbLruScanDepth: S.optional(S.String),
           sqlRequirePrimaryKey: S.optional(S.Boolean),
           mdbForceSsl: S.optional(S.Boolean),
-          innodbChangeBuffering: S.optional(S.String),
+          innodbChangeBuffering: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
+          ),
           maxWriteLockCount: S.optional(S.String),
           innodbAdaptiveHashIndexParts: S.optional(S.String),
         }),
@@ -3418,20 +3450,22 @@ function __c18(j: number): any {
           maxConnections: S.optional(S.String),
           longQueryTime: S.optional(S.Number),
           auditLog: S.optional(S.Boolean),
-          sqlMode: S.optional(__S(576, __c18, 0)),
+          sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           maxAllowedPacket: S.optional(S.String),
           innodbFlushLogAtTrxCommit: S.optional(S.String),
           innodbLockWaitTimeout: S.optional(S.String),
-          transactionIsolation: S.optional(S.String),
+          transactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
           netReadTimeout: S.optional(S.String),
           netWriteTimeout: S.optional(S.String),
           groupConcatMaxLen: S.optional(S.String),
           tmpTableSize: S.optional(S.String),
           maxHeapTableSize: S.optional(S.String),
-          defaultTimeZone: S.optional(S.String),
-          characterSetServer: S.optional(S.String),
-          collationServer: S.optional(S.String),
+          defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
           innodbLogBufferSize: S.optional(S.String),
@@ -3456,10 +3490,14 @@ function __c18(j: number): any {
           syncBinlog: S.optional(S.String),
           binlogCacheSize: S.optional(S.String),
           binlogGroupCommitSyncDelay: S.optional(S.String),
-          binlogRowImage: S.optional(S.String),
+          binlogRowImage: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
+          ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
           rplSemiSyncMasterWaitForSlaveCount: S.optional(S.String),
-          slaveParallelType: S.optional(S.String),
+          slaveParallelType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("SLAVE_PARALLEL_TYPE_UNSPECIFIED"),
+          ),
           slaveParallelWorkers: S.optional(S.String),
           regexpTimeLimit: S.optional(S.String),
           mdbPreserveBinlogBytes: S.optional(S.String),
@@ -3474,10 +3512,12 @@ function __c18(j: number): any {
           lowerCaseTableNames: S.optional(S.String),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
-          logSlowRateType: S.optional(S.String),
+          logSlowRateType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
+          ),
           logSlowRateLimit: S.optional(S.String),
           logSlowSpStatements: S.optional(S.Boolean),
-          logSlowFilter: S.optional(__S(576, __c18, 0)),
+          logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           mdbPriorityChoiceMaxLag: S.optional(S.String),
           innodbPageSize: S.optional(S.String),
           maxSpRecursionDepth: S.optional(S.String),
@@ -3490,11 +3530,13 @@ function __c18(j: number): any {
           maxDigestLength: S.optional(S.String),
           lockWaitTimeout: S.optional(S.String),
           maxPreparedStmtCount: S.optional(S.String),
-          optimizerSwitch: S.optional(S.String),
+          optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           optimizerSearchDepth: S.optional(S.String),
           userstat: S.optional(S.Boolean),
           maxExecutionTime: S.optional(S.String),
-          auditLogPolicy: S.optional(S.String),
+          auditLogPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
+          ),
           replicationSenderObserveCommitOnly: S.optional(S.Boolean),
           replicationOptimizeForStaticPluginConfig: S.optional(S.Boolean),
           innodbLruScanDepth: S.optional(S.String),
@@ -3502,7 +3544,9 @@ function __c18(j: number): any {
           mdbUseAsyncReplication: S.optional(S.Boolean),
           mdbAsyncAllowedLag: S.optional(S.String),
           mdbForceSsl: S.optional(S.Boolean),
-          innodbChangeBuffering: S.optional(S.String),
+          innodbChangeBuffering: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
+          ),
           maxWriteLockCount: S.optional(S.String),
           innodbAdaptiveHashIndexParts: S.optional(S.String),
         }),
@@ -3514,20 +3558,22 @@ function __c18(j: number): any {
           maxConnections: S.optional(S.String),
           longQueryTime: S.optional(S.Number),
           auditLog: S.optional(S.Boolean),
-          sqlMode: S.optional(__S(576, __c18, 0)),
+          sqlMode: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           maxAllowedPacket: S.optional(S.String),
           innodbFlushLogAtTrxCommit: S.optional(S.String),
           innodbLockWaitTimeout: S.optional(S.String),
-          transactionIsolation: S.optional(S.String),
+          transactionIsolation: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TRANSACTION_ISOLATION_UNSPECIFIED"),
+          ),
           innodbPrintAllDeadlocks: S.optional(S.Boolean),
           netReadTimeout: S.optional(S.String),
           netWriteTimeout: S.optional(S.String),
           groupConcatMaxLen: S.optional(S.String),
           tmpTableSize: S.optional(S.String),
           maxHeapTableSize: S.optional(S.String),
-          defaultTimeZone: S.optional(S.String),
-          characterSetServer: S.optional(S.String),
-          collationServer: S.optional(S.String),
+          defaultTimeZone: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          characterSetServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          collationServer: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           innodbAdaptiveHashIndex: S.optional(S.Boolean),
           innodbNumaInterleave: S.optional(S.Boolean),
           innodbLogBufferSize: S.optional(S.String),
@@ -3551,7 +3597,9 @@ function __c18(j: number): any {
           syncBinlog: S.optional(S.String),
           binlogCacheSize: S.optional(S.String),
           binlogGroupCommitSyncDelay: S.optional(S.String),
-          binlogRowImage: S.optional(S.String),
+          binlogRowImage: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("BINLOG_ROW_IMAGE_UNSPECIFIED"),
+          ),
           binlogRowsQueryLogEvents: S.optional(S.Boolean),
           rplSemiSyncSourceWaitForReplicaCount: S.optional(S.String),
           replicaParallelWorkers: S.optional(S.String),
@@ -3568,10 +3616,12 @@ function __c18(j: number): any {
           lowerCaseTableNames: S.optional(S.String),
           slowQueryLog: S.optional(S.Boolean),
           slowQueryLogAlwaysWriteTime: S.optional(S.Number),
-          logSlowRateType: S.optional(S.String),
+          logSlowRateType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("LOG_SLOW_RATE_TYPE_UNSPECIFIED"),
+          ),
           logSlowRateLimit: S.optional(S.String),
           logSlowSpStatements: S.optional(S.Boolean),
-          logSlowFilter: S.optional(__S(576, __c18, 0)),
+          logSlowFilter: S.optional(__S(576, __c18, 0)).pipe(S.withDecodingDefaultKey([])),
           mdbPriorityChoiceMaxLag: S.optional(S.String),
           innodbPageSize: S.optional(S.String),
           maxSpRecursionDepth: S.optional(S.String),
@@ -3584,11 +3634,13 @@ function __c18(j: number): any {
           maxDigestLength: S.optional(S.String),
           lockWaitTimeout: S.optional(S.String),
           maxPreparedStmtCount: S.optional(S.String),
-          optimizerSwitch: S.optional(S.String),
+          optimizerSwitch: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           optimizerSearchDepth: S.optional(S.String),
           userstat: S.optional(S.Boolean),
           maxExecutionTime: S.optional(S.String),
-          auditLogPolicy: S.optional(S.String),
+          auditLogPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("AUDIT_LOG_POLICY_UNSPECIFIED"),
+          ),
           replicationSenderObserveCommitOnly: S.optional(S.Boolean),
           replicationOptimizeForStaticPluginConfig: S.optional(S.Boolean),
           innodbLruScanDepth: S.optional(S.String),
@@ -3596,7 +3648,9 @@ function __c18(j: number): any {
           mdbUseAsyncReplication: S.optional(S.Boolean),
           mdbAsyncAllowedLag: S.optional(S.String),
           mdbForceSsl: S.optional(S.Boolean),
-          innodbChangeBuffering: S.optional(S.String),
+          innodbChangeBuffering: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("INNODB_CHANGE_BUFFERING_UNSPECIFIED"),
+          ),
           maxWriteLockCount: S.optional(S.String),
           innodbAdaptiveHashIndexParts: S.optional(S.String),
           innodbRedoLogCapacity: S.optional(S.String),
@@ -3605,43 +3659,43 @@ function __c18(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dataLens: S.optional(S.Boolean),
-          webSql: S.optional(S.Boolean),
-          dataTransfer: S.optional(S.Boolean),
-          yandexQuery: S.optional(S.Boolean),
+          dataLens: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          webSql: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          dataTransfer: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          yandexQuery: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          sessionsSamplingInterval: S.optional(S.String),
-          statementsSamplingInterval: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          sessionsSamplingInterval: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          statementsSamplingInterval: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PerformanceDiagnostics" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          plannedUsageThreshold: S.optional(S.String),
-          emergencyUsageThreshold: S.optional(S.String),
-          diskSizeLimit: S.optional(S.String),
+          plannedUsageThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          emergencyUsageThreshold: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskSizeLimit: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DiskSizeAutoscaling" });
     case 9:
       return S.suspend(() =>
         S.Struct({
           enabled: S.optional(S.Boolean),
-          connectionsFolderId: S.optional(S.String),
-          secretsFolderId: S.optional(S.String),
+          connectionsFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          secretsFolderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ClusterConnectionManager" });
     case 10:
@@ -3649,8 +3703,8 @@ function __c18(j: number): any {
     case 11:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 12:
@@ -3663,10 +3717,10 @@ function __c18(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(581, __c18, 5)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 14:
@@ -3674,7 +3728,7 @@ function __c18(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(590, __c18, 14)),
+          slots: S.optional(__S(590, __c18, 14)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 16:
@@ -3691,9 +3745,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -3813,9 +3867,9 @@ function __c25(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -3855,7 +3909,7 @@ function __c25(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          version: S.String,
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
           mysqlConfig57: S.optional(__S(802, __c25, 2).pipe(T.Body("mysqlConfig_5_7"))),
           mysqlConfig80: S.optional(__S(803, __c25, 3).pipe(T.Body("mysqlConfig_8_0"))),
           mysqlConfig84: S.optional(__S(804, __c25, 4).pipe(T.Body("mysqlConfig_8_4"))),
@@ -3866,39 +3920,39 @@ function __c25(j: number): any {
           performanceDiagnostics: S.optional(__S(583, __c18, 7)),
           backupRetainPeriodDays: S.optional(S.String),
           diskSizeAutoscaling: S.optional(__S(584, __c18, 8)),
-          fullVersion: S.String,
+          fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
           connectionManager: S.optional(__S(585, __c18, 9)),
         }),
       ).annotate({ identifier: "ClusterConfig" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
         }),
       ).annotate({ identifier: "MaintenanceOperation" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(544, __c17, 0),
-          environment: S.String,
-          monitoring: __S(801, __c25, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(544, __c17, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(801, __c25, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(806, __c25, 6)),
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
           maintenanceWindow: S.optional(__S(588, __c18, 12)),
           plannedOperation: S.optional(__S(807, __c25, 7)),
-          securityGroupIds: __S(512, __c16, 0),
-          deletionProtection: S.Boolean,
-          hostGroupIds: __S(512, __c16, 0),
+          securityGroupIds: __S(512, __c16, 0).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          hostGroupIds: __S(512, __c16, 0).pipe(S.withDecodingDefaultKey([])),
           diskEncryptionKeyId: S.optional(S.String),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           maintenanceWindows: S.optional(__S(592, __c18, 16)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
@@ -3924,8 +3978,8 @@ function __c26(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(864, __c27, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(864, __c27, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -3941,16 +3995,16 @@ function __c28(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(896, __c28, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -3975,15 +4029,15 @@ function __c29(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          sourceClusterId: S.String,
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          size: S.String,
-          type: S.String,
-          status: S.String,
-          journalSize: S.String,
+          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_CREATION_TYPE_UNSPECIFIED")),
+          status: S.String.pipe(S.withDecodingDefaultKey("BACKUP_STATUS_UNSPECIFIED")),
+          journalSize: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
@@ -3991,8 +4045,8 @@ function __c29(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(930, __c29, 2),
-          nextPageToken: S.String,
+          backups: __S(930, __c29, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -4020,8 +4074,8 @@ function __c30(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(961, __c30, 1),
-          nextPageToken: S.String,
+          clusters: __S(961, __c30, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -4046,8 +4100,8 @@ function __c31(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          health: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
         }),
       ).annotate({ identifier: "Service" });
     case 2:
@@ -4055,18 +4109,18 @@ function __c31(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(608, __c19, 0)),
-          role: S.String,
-          health: S.String,
-          services: __S(994, __c31, 2),
-          subnetId: S.String,
-          assignPublicIp: S.Boolean,
-          replicationSource: S.String,
-          backupPriority: S.String,
-          priority: S.String,
+          role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNKNOWN")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          services: __S(994, __c31, 2).pipe(S.withDecodingDefaultKey([])),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          replicationSource: S.String.pipe(S.withDecodingDefaultKey("")),
+          backupPriority: S.String.pipe(S.withDecodingDefaultKey("0")),
+          priority: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Host" });
     case 4:
@@ -4074,8 +4128,8 @@ function __c31(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(996, __c31, 4),
-          nextPageToken: S.String,
+          hosts: __S(996, __c31, 4).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }

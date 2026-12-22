@@ -435,20 +435,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -510,23 +510,23 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          channelId: S.String,
-          title: S.String,
-          backgroundColor: S.String,
-          widgetTextColorPrimary: S.String,
-          widgetTextColorSecondary: S.String,
-          widgetAccentColor: S.String,
-          widgetBlockGap: S.String,
-          widgetBlockSeparatorColor: S.String,
-          playerBorderRadius: S.String,
-          playerColor: S.String,
-          playlistSelectedItemBackgroundColor: S.String,
-          playlistItemBorderRadius: S.String,
-          playlistItemGap: S.String,
-          playlistLocation: S.String,
-          rightWidgets: __S(10, __c2, 2),
-          bottomWidgets: __S(10, __c2, 2),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          channelId: S.String.pipe(S.withDecodingDefaultKey("")),
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
+          backgroundColor: S.String.pipe(S.withDecodingDefaultKey("")),
+          widgetTextColorPrimary: S.String.pipe(S.withDecodingDefaultKey("")),
+          widgetTextColorSecondary: S.String.pipe(S.withDecodingDefaultKey("")),
+          widgetAccentColor: S.String.pipe(S.withDecodingDefaultKey("")),
+          widgetBlockGap: S.String.pipe(S.withDecodingDefaultKey("0")),
+          widgetBlockSeparatorColor: S.String.pipe(S.withDecodingDefaultKey("")),
+          playerBorderRadius: S.String.pipe(S.withDecodingDefaultKey("0")),
+          playerColor: S.String.pipe(S.withDecodingDefaultKey("")),
+          playlistSelectedItemBackgroundColor: S.String.pipe(S.withDecodingDefaultKey("")),
+          playlistItemBorderRadius: S.String.pipe(S.withDecodingDefaultKey("0")),
+          playlistItemGap: S.String.pipe(S.withDecodingDefaultKey("0")),
+          playlistLocation: S.String.pipe(S.withDecodingDefaultKey("WIDGET_LOCATION_UNSPECIFIED")),
+          rightWidgets: __S(10, __c2, 2).pipe(S.withDecodingDefaultKey([])),
+          bottomWidgets: __S(10, __c2, 2).pipe(S.withDecodingDefaultKey([])),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
         }),
@@ -557,8 +557,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          stylePresets: __S(25, __c6, 1),
-          nextPageToken: S.String,
+          stylePresets: __S(25, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListStylePresetsResponse" });
   }

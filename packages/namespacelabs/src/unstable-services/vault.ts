@@ -443,7 +443,7 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          objects: __S(24, __c6, 0),
+          objects: __S(24, __c6, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListObjectsResponse" });
   }
@@ -490,8 +490,8 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Label" });
     case 1:
@@ -499,12 +499,12 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          objectId: S.String,
-          description: S.String,
-          version: S.String,
+          objectId: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           deletedAt: S.optional(S.String),
-          labels: __S(13, __c3, 1),
+          labels: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "CreateObjectResponse" });
   }
@@ -546,8 +546,8 @@ function __c5(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metadata: S.optional(__S(14, __c3, 2)),
-          value: S.String.pipe(T.SensitiveValue({})),
-          previous: __S(24, __c6, 0),
+          value: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
+          previous: __S(24, __c6, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "DescribeObjectResponse" });
   }

@@ -1974,20 +1974,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -2071,8 +2071,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(112, __c7, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(112, __c7, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -2088,16 +2088,16 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(128, __c8, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -2122,15 +2122,15 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          sourceClusterId: S.String,
+          sourceClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startedAt: S.optional(S.String),
-          sourceShardNames: __S(496, __c31, 0),
-          size: S.String,
-          type: S.String,
-          method: S.String,
+          sourceShardNames: __S(496, __c31, 0).pipe(S.withDecodingDefaultKey([])),
+          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          type: S.String.pipe(S.withDecodingDefaultKey("BACKUP_CREATION_TYPE_UNSPECIFIED")),
+          method: S.String.pipe(S.withDecodingDefaultKey("BACKUP_METHOD_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Backup" });
     case 2:
@@ -2138,8 +2138,8 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backups: __S(146, __c9, 2),
-          nextPageToken: S.String,
+          backups: __S(146, __c9, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListBackupsResponse" });
   }
@@ -2167,8 +2167,8 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(161, __c10, 1),
-          nextPageToken: S.String,
+          clusters: __S(161, __c10, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -2193,8 +2193,8 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          health: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
         }),
       ).annotate({ identifier: "Service" });
     case 2:
@@ -2202,16 +2202,16 @@ function __c11(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          timestamp: S.String,
-          used: S.Number,
+          timestamp: S.String.pipe(S.withDecodingDefaultKey("0")),
+          used: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "HostCPUMetric" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          timestamp: S.String,
-          used: S.String,
-          total: S.String,
+          timestamp: S.String.pipe(S.withDecodingDefaultKey("0")),
+          used: S.String.pipe(S.withDecodingDefaultKey("0")),
+          total: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "HostMemoryMetric" });
     case 5:
@@ -2225,20 +2225,20 @@ function __c11(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
-          zoneId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
           resources: S.optional(__S(304, __c19, 0)),
-          role: S.String,
-          health: S.String,
-          services: __S(178, __c11, 2),
-          subnetId: S.String,
-          assignPublicIp: S.Boolean,
-          type: S.String,
-          walleLink: S.String,
-          stateReason: S.String,
+          role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNKNOWN")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          services: __S(178, __c11, 2).pipe(S.withDecodingDefaultKey([])),
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          assignPublicIp: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          walleLink: S.String.pipe(S.withDecodingDefaultKey("")),
+          stateReason: S.String.pipe(S.withDecodingDefaultKey("")),
           system: S.optional(__S(181, __c11, 5)),
-          shardName: S.String,
+          shardName: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Host" });
     case 7:
@@ -2246,8 +2246,8 @@ function __c11(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(183, __c11, 7),
-          nextPageToken: S.String,
+          hosts: __S(183, __c11, 7).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }
@@ -2280,7 +2280,7 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          message: __S(512, __c32, 0),
+          message: __S(512, __c32, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "LogRecord" });
     case 2:
@@ -2288,8 +2288,8 @@ function __c12(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(194, __c12, 2),
-          nextPageToken: S.String,
+          logs: __S(194, __c12, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogsResponse" });
   }
@@ -2316,8 +2316,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(209, __c13, 1),
-          nextPageToken: S.String,
+          operations: __S(209, __c13, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -2344,8 +2344,8 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          shards: __S(225, __c14, 1),
-          nextPageToken: S.String,
+          shards: __S(225, __c14, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListShardsResponse" });
   }
@@ -2429,9 +2429,9 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          resourcePresetId: S.optional(S.String),
-          diskSize: S.optional(S.String),
-          diskTypeId: S.optional(S.String),
+          resourcePresetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          diskSize: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          diskTypeId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Resources" });
   }
@@ -2752,12 +2752,18 @@ function __c33(j: number): any {
       return S.suspend(() =>
         S.Struct({
           showNoticeMessages: S.optional(S.Boolean),
-          timeQuantiles: S.optional(__S(528, __c33, 0)),
-          defaultRouteBehavior: S.optional(S.String),
+          timeQuantiles: S.optional(__S(528, __c33, 0)).pipe(S.withDecodingDefaultKey([])),
+          defaultRouteBehavior: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("DEFAULT_ROUTE_BEHAVIOR_UNSPECIFIED"),
+          ),
           preferSameAvailabilityZone: S.optional(S.Boolean),
           enhancedMultishardProcessing: S.optional(S.Boolean),
-          defaultTargetSessionAttrs: S.optional(S.String),
-          defaultCommitStrategy: S.optional(S.String),
+          defaultTargetSessionAttrs: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("TARGET_SESSION_ATTRS_UNSPECIFIED"),
+          ),
+          defaultCommitStrategy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("COMMIT_STRATEGY_UNSPECIFIED"),
+          ),
           allowPostprocessing: S.optional(S.Boolean),
           autoRouteRoOnStandby: S.optional(S.Boolean),
           allowTwoPhaseCommit: S.optional(S.Boolean),
@@ -2820,28 +2826,28 @@ function __c33(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          minutes: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          nanos: S.optional(S.Number),
+          hours: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          minutes: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          seconds: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          nanos: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          dataLens: S.optional(S.Boolean),
-          webSql: S.optional(S.Boolean),
-          dataTransfer: S.optional(S.Boolean),
-          serverless: S.optional(S.Boolean),
+          dataLens: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          webSql: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          dataTransfer: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          serverless: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "Access" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("DAY_OF_WEEK_UNSPECIFIED")),
           startTime: S.optional(__S(537, __c33, 9)),
           duration: S.optional(S.String),
-          allowTemporaryUnavailability: S.optional(S.Boolean),
+          allowTemporaryUnavailability: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "MaintenanceWindowSlot" });
     case 12:
@@ -2849,7 +2855,7 @@ function __c33(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          slots: S.optional(__S(540, __c33, 12)),
+          slots: S.optional(__S(540, __c33, 12)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceSchedule" });
     case 14:
@@ -2866,8 +2872,8 @@ function __c34(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          day: S.optional(S.String),
-          hour: S.optional(S.String),
+          day: S.optional(S.String).pipe(S.withDecodingDefaultKey("WEEK_DAY_UNSPECIFIED")),
+          hour: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "WeeklyMaintenanceWindow" });
     case 1:
@@ -2954,9 +2960,9 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -2969,7 +2975,7 @@ function __c39(j: number): any {
           postgresql: S.optional(__S(534, __c33, 6)),
           infra: S.optional(__S(535, __c33, 7)),
           balancer: S.optional(__S(536, __c33, 8)),
-          logLevel: S.String,
+          logLevel: S.String.pipe(S.withDecodingDefaultKey("LOG_LEVEL_UNSPECIFIED")),
           useSpqrguard: S.optional(S.Boolean),
           forbidDirectShardQueries: S.optional(S.Boolean),
         }),
@@ -2987,7 +2993,7 @@ function __c39(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          info: S.String,
+          info: S.String.pipe(S.withDecodingDefaultKey("")),
           delayedUntil: S.optional(S.String),
           latestMaintenanceTime: S.optional(S.String),
           nextMaintenanceWindowTime: S.optional(S.String),
@@ -2996,25 +3002,25 @@ function __c39(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(512, __c32, 0),
-          environment: S.String,
-          monitoring: __S(625, __c39, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(512, __c32, 0).pipe(S.withDecodingDefaultKey({})),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          monitoring: __S(625, __c39, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(627, __c39, 3)),
-          networkId: S.String,
-          health: S.String,
-          status: S.String,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
           maintenanceWindow: S.optional(__S(545, __c34, 1)),
           plannedOperation: S.optional(__S(628, __c39, 4)),
-          securityGroupIds: __S(496, __c31, 0),
-          deletionProtection: S.Boolean,
-          hostGroupIds: __S(496, __c31, 0),
+          securityGroupIds: __S(496, __c31, 0).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          hostGroupIds: __S(496, __c31, 0).pipe(S.withDecodingDefaultKey([])),
           maintenanceWindows: S.optional(__S(542, __c33, 14)),
-          isHa: S.Boolean,
+          isHa: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
   }
@@ -3042,8 +3048,8 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetShardResponse" });
   }

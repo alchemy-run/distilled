@@ -853,20 +853,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -909,17 +909,17 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          networkId: S.optional(S.String),
-          subnetId: S.optional(__S(25, __c3, 1)),
+          networkId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          subnetId: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Connectivity" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          disabled: S.optional(S.Boolean),
+          disabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
           logGroupId: S.optional(S.String),
           folderId: S.optional(S.String),
-          minLevel: S.optional(S.String),
+          minLevel: S.optional(S.String).pipe(S.withDecodingDefaultKey("LEVEL_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "LogOptions" });
     case 4:
@@ -936,8 +936,8 @@ function __c3(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          weight: S.optional(S.String),
-          variables: S.optional(__S(29, __c3, 5)),
+          weight: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          variables: S.optional(__S(29, __c3, 5)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "Canary" });
   }
@@ -1070,10 +1070,10 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domainId: S.String,
-          certificateId: S.String,
-          enabled: S.Boolean,
-          domain: S.String,
+          domainId: S.String.pipe(S.withDecodingDefaultKey("")),
+          certificateId: S.String.pipe(S.withDecodingDefaultKey("")),
+          enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          domain: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AttachedDomain" });
     case 1:
@@ -1081,19 +1081,19 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(24, __c3, 0),
-          status: S.String,
-          domain: S.String,
-          logGroupId: S.String,
-          attachedDomains: __S(81, __c10, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(24, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          domain: S.String.pipe(S.withDecodingDefaultKey("")),
+          logGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
+          attachedDomains: __S(81, __c10, 1).pipe(S.withDecodingDefaultKey([])),
           connectivity: S.optional(__S(26, __c3, 2)),
           logOptions: S.optional(__S(27, __c3, 3)),
-          variables: __S(29, __c3, 5),
+          variables: __S(29, __c3, 5).pipe(S.withDecodingDefaultKey({})),
           canary: S.optional(__S(30, __c3, 6)),
           executionTimeout: S.optional(S.String),
         }),
@@ -1119,8 +1119,8 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          apiGatewayId: S.String,
-          openapiSpec: S.String,
+          apiGatewayId: S.String.pipe(S.withDecodingDefaultKey("")),
+          openapiSpec: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetOpenapiSpecResponse" });
   }
@@ -1145,8 +1145,8 @@ function __c12(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(104, __c13, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(104, __c13, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1162,16 +1162,16 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(112, __c14, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1199,8 +1199,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          apiGateways: __S(121, __c15, 1),
-          nextPageToken: S.String,
+          apiGateways: __S(121, __c15, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListApiGatewayResponse" });
   }
@@ -1228,8 +1228,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(129, __c16, 1),
-          nextPageToken: S.String,
+          operations: __S(129, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }

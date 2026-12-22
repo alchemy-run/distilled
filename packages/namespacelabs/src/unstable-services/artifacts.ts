@@ -584,15 +584,15 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          path: S.String,
-          namespace: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          path: S.String.pipe(S.withDecodingDefaultKey("")),
+          namespace: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
-          labels: __S(49, __c6, 1),
-          size: S.String,
-          webUrl: S.String,
-          status: S.String,
+          labels: __S(49, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          size: S.String.pipe(S.withDecodingDefaultKey("0")),
+          webUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATE_UNKNOWN")),
         }),
       ).annotate({ identifier: "Artifact" });
   }
@@ -649,8 +649,8 @@ function __c2(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          artifacts: __S(22, __c2, 6),
-          paginationCursor: S.String,
+          artifacts: __S(22, __c2, 6).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListArtifactsResponse" });
   }
@@ -670,8 +670,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          kind: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          kind: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Namespace" });
     case 2:
@@ -679,7 +679,7 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          namespaces: __S(26, __c3, 2),
+          namespaces: __S(26, __c3, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListNamespacesResponse" });
   }
@@ -705,7 +705,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           description: S.optional(__S(8, __c1, 0)),
-          signedDownloadUrl: S.String,
+          signedDownloadUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResolveArtifactResponse" });
@@ -741,8 +741,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          signedUploadUrl: S.String,
-          uploadId: S.String,
+          signedUploadUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          uploadId: S.String.pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateArtifactResponse" });
@@ -753,8 +753,8 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Label" });
     case 1:

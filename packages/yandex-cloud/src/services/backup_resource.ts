@@ -342,20 +342,20 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(1, __c0, 1),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(2, __c0, 2)),
           response: S.optional(S.Unknown),
@@ -392,37 +392,37 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          folderId: S.String,
-          personalTenantId: S.String,
-          userId: S.String,
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          personalTenantId: S.String.pipe(S.withDecodingDefaultKey("")),
+          userId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "TenantInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          currentVersion: S.String,
-          latestVersion: S.String,
-          canUpdate: S.Boolean,
+          currentVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          latestVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          canUpdate: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "AgentInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          computeInstanceId: S.String,
+          computeInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          online: S.Boolean,
-          enabled: S.Boolean,
-          status: S.String,
-          statusDetails: S.String,
-          statusProgress: S.String,
+          online: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          statusDetails: S.String.pipe(S.withDecodingDefaultKey("")),
+          statusProgress: S.String.pipe(S.withDecodingDefaultKey("0")),
           lastBackupTime: S.optional(S.String),
           nextBackupTime: S.optional(S.String),
-          resourceId: S.String,
-          isActive: S.Boolean,
-          initStatus: S.String,
-          metadata: S.String,
-          type: S.String,
+          resourceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          isActive: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          initStatus: S.String.pipe(S.withDecodingDefaultKey("INIT_STATUS_UNSPECIFIED")),
+          metadata: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("RESOURCE_TYPE_UNSPECIFIED")),
           tenantInfo: S.optional(__S(16, __c2, 0)),
           agentInfo: S.optional(__S(17, __c2, 1)),
         }),
@@ -452,8 +452,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(25, __c3, 1),
-          nextPageToken: S.String,
+          resources: __S(25, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListResourcesResponse" });
   }
@@ -478,26 +478,26 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          current: S.String,
-          total: S.String,
+          current: S.String.pipe(S.withDecodingDefaultKey("0")),
+          total: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Progress" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cancellable: S.Boolean,
-          policyId: S.String,
-          type: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("0")),
+          cancellable: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          policyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
           progress: S.optional(__S(33, __c4, 1)),
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           enqueuedAt: S.optional(S.String),
           startedAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
-          computeInstanceId: S.String,
-          resultCode: S.String,
-          error: S.String,
+          computeInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          resultCode: S.String.pipe(S.withDecodingDefaultKey("CODE_UNSPECIFIED")),
+          error: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Task" });
     case 3:
@@ -505,8 +505,8 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          tasks: __S(35, __c4, 3),
-          nextPageToken: S.String,
+          tasks: __S(35, __c4, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListTasksResponse" });
   }

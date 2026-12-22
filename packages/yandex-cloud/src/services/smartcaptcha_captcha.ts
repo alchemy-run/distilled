@@ -569,20 +569,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(32, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(33, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -610,14 +610,14 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hosts: S.optional(__S(66, __c2, 2)),
+          hosts: S.optional(__S(66, __c2, 2)).pipe(S.withDecodingDefaultKey([])),
           hostMatcher: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "ConditionHostMatcher" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          key: S.optional(S.String),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "ConditionQueryMatcher" });
@@ -627,13 +627,13 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           path: S.optional(__S(65, __c2, 1)),
-          queries: S.optional(__S(69, __c2, 5)),
+          queries: S.optional(__S(69, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionUriMatcher" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           value: S.optional(__S(65, __c2, 1)),
         }),
       ).annotate({ identifier: "ConditionHeaderMatcher" });
@@ -642,13 +642,13 @@ function __c2(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          ipRanges: S.optional(__S(64, __c2, 0)),
+          ipRanges: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionIpRangesMatcher" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          locations: S.optional(__S(64, __c2, 0)),
+          locations: S.optional(__S(64, __c2, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ConditionGeoIpMatcher" });
     case 11:
@@ -665,18 +665,18 @@ function __c2(j: number): any {
         S.Struct({
           host: S.optional(__S(67, __c2, 3)),
           uri: S.optional(__S(70, __c2, 6)),
-          headers: S.optional(__S(72, __c2, 8)),
+          headers: S.optional(__S(72, __c2, 8)).pipe(S.withDecodingDefaultKey([])),
           sourceIp: S.optional(__S(75, __c2, 11)),
         }),
       ).annotate({ identifier: "Condition" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          priority: S.optional(S.String),
-          description: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          priority: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           condition: S.optional(__S(76, __c2, 12)),
-          overrideVariantUuid: S.optional(S.String),
+          overrideVariantUuid: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SecurityRule" });
     case 14:
@@ -684,11 +684,17 @@ function __c2(j: number): any {
     case 15:
       return S.suspend(() =>
         S.Struct({
-          uuid: S.optional(S.String),
-          description: S.optional(S.String),
-          complexity: S.optional(S.String),
-          preCheckType: S.optional(S.String),
-          challengeType: S.optional(S.String),
+          uuid: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          complexity: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CAPTCHA_COMPLEXITY_UNSPECIFIED"),
+          ),
+          preCheckType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CAPTCHA_PRE_CHECK_TYPE_UNSPECIFIED"),
+          ),
+          challengeType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CAPTCHA_CHALLENGE_TYPE_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "OverrideVariant" });
     case 16:
@@ -736,25 +742,29 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          folderId: S.String,
-          clientKey: S.String,
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          clientKey: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          allowedSites: __S(64, __c2, 0),
-          complexity: S.String,
-          styleJson: S.String,
-          cloudId: S.String,
-          suspend: S.Boolean,
-          turnOffHostnameCheck: S.Boolean,
-          preCheckType: S.String,
-          challengeType: S.String,
-          securityRules: __S(78, __c2, 14),
-          id: S.String,
-          deletionProtection: S.Boolean,
-          overrideVariants: __S(80, __c2, 16),
-          disallowDataProcessing: S.Boolean,
-          description: S.String,
-          labels: __S(81, __c2, 17),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          allowedSites: __S(64, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          complexity: S.String.pipe(S.withDecodingDefaultKey("CAPTCHA_COMPLEXITY_UNSPECIFIED")),
+          styleJson: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          suspend: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          turnOffHostnameCheck: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          preCheckType: S.String.pipe(
+            S.withDecodingDefaultKey("CAPTCHA_PRE_CHECK_TYPE_UNSPECIFIED"),
+          ),
+          challengeType: S.String.pipe(
+            S.withDecodingDefaultKey("CAPTCHA_CHALLENGE_TYPE_UNSPECIFIED"),
+          ),
+          securityRules: __S(78, __c2, 14).pipe(S.withDecodingDefaultKey([])),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          overrideVariants: __S(80, __c2, 16).pipe(S.withDecodingDefaultKey([])),
+          disallowDataProcessing: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(81, __c2, 17).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetCaptchaResponse" });
   }
@@ -777,8 +787,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clientKey: S.String,
-          serverKey: S.String,
+          clientKey: S.String.pipe(S.withDecodingDefaultKey("")),
+          serverKey: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetKeysResponse" });
   }
@@ -801,7 +811,7 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          serverKey: S.String,
+          serverKey: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetSecretKeyResponse" });
   }
@@ -826,7 +836,7 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(257, __c8, 1),
+          resources: __S(257, __c8, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListCaptchasResponse" });
   }

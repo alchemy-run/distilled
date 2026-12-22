@@ -55,6 +55,7 @@ const result = convertProtoToSmithy({
   skipStreaming: true,
   collectServerStreams: true,
   skipDeprecated: true,
+  binary: true,
 });
 writeModel(path.join(OUT_DIR, "boxd.json"), result.model);
 console.log(

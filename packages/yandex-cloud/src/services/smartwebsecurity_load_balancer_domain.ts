@@ -415,20 +415,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -441,9 +441,9 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipAddress: S.optional(S.String),
-          description: S.optional(S.String),
-          port: S.optional(S.String),
+          ipAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Target" });
     case 1:
@@ -451,21 +451,21 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sourceIp: S.optional(S.Boolean),
+          sourceIp: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "SessionAffinityConnectionSessionAffinity" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          headerName: S.optional(S.String),
+          headerName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SessionAffinityHeaderSessionAffinity" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           ttl: S.optional(S.String),
-          path: S.optional(S.String),
+          path: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SessionAffinityCookieSessionAffinity" });
     case 5:
@@ -479,11 +479,11 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          targets: S.optional(__S(33, __c2, 1)),
-          useHttp2: S.optional(S.Boolean),
-          useTls: S.optional(S.Boolean),
-          sni: S.optional(S.String),
-          trustedCaBytes: S.optional(S.String),
+          targets: S.optional(__S(33, __c2, 1)).pipe(S.withDecodingDefaultKey([])),
+          useHttp2: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          useTls: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          sni: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          trustedCaBytes: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           timeout: S.optional(S.String),
           idleTimeout: S.optional(S.String),
           sessionAffinity: S.optional(__S(37, __c2, 5)),
@@ -492,34 +492,34 @@ function __c2(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          certificateId: S.optional(S.String),
-          port: S.optional(S.String),
-          enableHttp1: S.optional(S.Boolean),
-          doNotRewriteRequestId: S.optional(S.Boolean),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          certificateId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          enableHttp1: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          doNotRewriteRequestId: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "TlsListener" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.optional(S.Boolean),
-          redirectToHttps: S.optional(S.Boolean),
-          port: S.optional(S.String),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          redirectToHttps: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          port: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "HttpListener" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          solidWafProfileId: S.optional(S.String),
+          solidWafProfileId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           sessionAffinity: S.optional(__S(37, __c2, 5)),
-          webAppId: S.optional(S.String),
+          webAppId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SolidWafSettings" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          allRequestsPerSecond: S.optional(S.String),
-          requestsPerIpPerSecond: S.optional(S.String),
+          allRequestsPerSecond: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          requestsPerIpPerSecond: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "RateLimit" });
   }
@@ -565,10 +565,10 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          serverName: S.String,
-          description: S.String,
-          securityProfileId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          serverName: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          securityProfileId: S.String.pipe(S.withDecodingDefaultKey("")),
           httpBackend: S.optional(__S(38, __c2, 6)),
           tlsListener: S.optional(__S(39, __c2, 7)),
           httpListener: S.optional(__S(40, __c2, 8)),
@@ -598,7 +598,7 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          domains: __S(97, __c6, 1),
+          domains: __S(97, __c6, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListDomainsResponse" });
   }

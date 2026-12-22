@@ -354,13 +354,13 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          imageId: S.String,
-          folderId: S.String,
-          name: S.String,
-          family: S.String,
-          state: S.String,
+          imageId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          family: S.String.pipe(S.withDecodingDefaultKey("")),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           publishTime: S.optional(S.String),
-          cloudId: S.String,
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetImageResponse" });
   }
@@ -459,8 +459,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          images: __S(48, __c3, 0),
-          nextPageToken: S.String,
+          images: __S(48, __c3, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListCompatibleImagesResponse" });
   }

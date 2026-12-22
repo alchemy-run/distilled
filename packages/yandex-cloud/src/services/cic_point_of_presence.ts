@@ -141,10 +141,10 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          locationAddress: S.String,
-          connectionPoints: __S(4, __c1, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          locationAddress: S.String.pipe(S.withDecodingDefaultKey("")),
+          connectionPoints: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetPointOfPresenceResponse" });
   }
@@ -171,8 +171,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          pointOfPresences: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          pointOfPresences: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPointOfPresencesResponse" });
   }

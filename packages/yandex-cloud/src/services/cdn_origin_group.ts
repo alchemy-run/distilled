@@ -371,20 +371,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -397,13 +397,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "OriginNamedMeta" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "OriginBalancerMeta" });
     case 2:
@@ -473,13 +473,13 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          originGroupId: S.String,
-          source: S.String,
-          enabled: S.Boolean,
-          backup: S.Boolean,
+          id: S.String.pipe(S.withDecodingDefaultKey("0")),
+          originGroupId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          source: S.String.pipe(S.withDecodingDefaultKey("")),
+          enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          backup: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           meta: S.optional(__S(18, __c2, 2)),
-          providerType: S.String,
+          providerType: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Origin" });
     case 1:
@@ -487,8 +487,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          cname: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          cname: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ResourceMetadata" });
     case 3:
@@ -496,13 +496,13 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          useNext: S.Boolean,
-          origins: __S(49, __c6, 1),
-          providerType: S.String,
-          resourcesMetadata: __S(51, __c6, 3),
+          id: S.String.pipe(S.withDecodingDefaultKey("0")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          useNext: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          origins: __S(49, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          providerType: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourcesMetadata: __S(51, __c6, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetOriginGroupResponse" });
   }
@@ -529,8 +529,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          originGroups: __S(57, __c7, 1),
-          nextPageToken: S.String,
+          originGroups: __S(57, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOriginGroupsResponse" });
   }
