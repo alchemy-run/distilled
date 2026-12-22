@@ -116,10 +116,10 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          status: S.String,
-          updatableTo: __S(1, __c0, 1),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          updatableTo: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
           deprecatedAt: S.optional(S.String),
           eolAt: S.optional(S.String),
         }),
@@ -129,8 +129,8 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          version: __S(3, __c0, 3),
-          nextPageToken: S.String,
+          version: __S(3, __c0, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }

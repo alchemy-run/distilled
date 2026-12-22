@@ -121,13 +121,13 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          deprecated: S.Boolean,
-          updatableTo: __S(1, __c0, 1),
-          lts: S.Boolean,
-          fullVersion: S.String,
-          status: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          deprecated: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          updatableTo: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
+          lts: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          fullVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           deprecatedAt: S.optional(S.String),
           eolAt: S.optional(S.String),
         }),
@@ -137,8 +137,8 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          version: __S(3, __c0, 3),
-          nextPageToken: S.String,
+          version: __S(3, __c0, 3).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }

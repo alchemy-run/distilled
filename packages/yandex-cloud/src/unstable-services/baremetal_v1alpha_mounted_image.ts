@@ -164,7 +164,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          imageId: S.String,
+          imageId: S.String.pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetMountedImageResponse" });

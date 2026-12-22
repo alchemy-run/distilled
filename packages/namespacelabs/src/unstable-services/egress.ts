@@ -440,7 +440,7 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          policies: __S(1, __c0, 1),
+          policies: __S(1, __c0, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListEgressPoliciesResponse" });
   }
@@ -483,7 +483,7 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          revision: S.String,
+          revision: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "CreateEgressPolicyResponse" });
   }
@@ -501,27 +501,27 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          matchDomains: S.optional(__S(80, __c5, 0)),
+          matchDomains: S.optional(__S(80, __c5, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "EgressPolicySpecMatcher" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          viaDomain: S.optional(S.String),
+          viaDomain: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "EgressPolicySpecProxyOpts" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          static: S.optional(S.String),
-          fromSecretId: S.optional(S.String),
+          static: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          fromSecretId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ResolvableValue" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           valueFrom: S.optional(__S(83, __c5, 3)),
         }),
       ).annotate({ identifier: "HttpHeader" });
@@ -530,24 +530,26 @@ function __c5(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(S.String),
-          headers: S.optional(__S(85, __c5, 5)),
+          url: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          headers: S.optional(__S(85, __c5, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "EgressPolicySpecInjectOptsFromEndpoint" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          headerName: S.optional(S.String),
-          fromSecretId: S.optional(S.String),
-          value: S.optional(S.String),
+          headerName: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          fromSecretId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           fromEndpoint: S.optional(__S(86, __c5, 6)),
-          resolutionPolicy: S.optional(S.String),
+          resolutionPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("RESOLUTION_POLICY_UNKNOWN"),
+          ),
         }),
       ).annotate({ identifier: "EgressPolicySpecInjectOpts" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          op: S.optional(S.String),
+          op: S.optional(S.String).pipe(S.withDecodingDefaultKey("RULE_OP_UNKNOWN")),
           matcher: S.optional(__S(81, __c5, 1)),
           allow: S.optional(__S(64, __c4, 0)),
           proxy: S.optional(__S(82, __c5, 2)),
@@ -559,18 +561,18 @@ function __c5(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          mode: S.optional(S.String),
-          deepPacketInspection: S.optional(S.Boolean),
-          rules: S.optional(__S(89, __c5, 9)),
-          additionalRulesets: S.optional(__S(80, __c5, 0)),
-          allowedEgressDomains: S.optional(__S(80, __c5, 0)),
+          mode: S.optional(S.String).pipe(S.withDecodingDefaultKey("MODE_UNKNOWN")),
+          deepPacketInspection: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          rules: S.optional(__S(89, __c5, 9)).pipe(S.withDecodingDefaultKey([])),
+          additionalRulesets: S.optional(__S(80, __c5, 0)).pipe(S.withDecodingDefaultKey([])),
+          allowedEgressDomains: S.optional(__S(80, __c5, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "EgressPolicySpec" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          tag: S.optional(S.String),
-          description: S.optional(S.String),
+          tag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           spec: S.optional(__S(90, __c5, 10)),
         }),
       ).annotate({ identifier: "EgressPolicy" });
@@ -615,7 +617,7 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           policy: S.optional(__S(91, __c5, 11)),
-          revision: S.String,
+          revision: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetEgressPolicyResponse" });
   }

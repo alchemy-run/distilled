@@ -297,28 +297,28 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          userId: S.String,
-          email: S.String,
-          githubUsername: S.String,
-          provider: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          userId: S.String.pipe(S.withDecodingDefaultKey("")),
+          email: S.String.pipe(S.withDecodingDefaultKey("")),
+          githubUsername: S.String.pipe(S.withDecodingDefaultKey("")),
+          provider: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AuditActor" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          type: S.String,
-          instanceId: S.String,
-          userId: S.String,
-          email: S.String,
-          githubUsername: S.String,
-          githubProfileId: S.String,
-          githubInstallationId: S.String,
-          networkSegmentTag: S.String,
-          secretId: S.String,
-          imageRef: S.String,
-          devboxId: S.String,
-          egressPolicyTag: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          userId: S.String.pipe(S.withDecodingDefaultKey("")),
+          email: S.String.pipe(S.withDecodingDefaultKey("")),
+          githubUsername: S.String.pipe(S.withDecodingDefaultKey("")),
+          githubProfileId: S.String.pipe(S.withDecodingDefaultKey("")),
+          githubInstallationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          networkSegmentTag: S.String.pipe(S.withDecodingDefaultKey("")),
+          secretId: S.String.pipe(S.withDecodingDefaultKey("")),
+          imageRef: S.String.pipe(S.withDecodingDefaultKey("")),
+          devboxId: S.String.pipe(S.withDecodingDefaultKey("")),
+          egressPolicyTag: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AuditTarget" });
     case 7:
@@ -326,12 +326,12 @@ function __c0(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          eventId: S.String,
-          tenantId: S.String,
+          eventId: S.String.pipe(S.withDecodingDefaultKey("")),
+          tenantId: S.String.pipe(S.withDecodingDefaultKey("")),
           occurredAt: S.optional(S.String),
-          action: S.String,
+          action: S.String.pipe(S.withDecodingDefaultKey("")),
           actor: S.optional(__S(5, __c0, 5)),
-          targets: __S(7, __c0, 7),
+          targets: __S(7, __c0, 7).pipe(S.withDecodingDefaultKey([])),
           attributes: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "AuditEntry" });
@@ -340,15 +340,15 @@ function __c0(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          retentionDays: S.Number,
+          retentionDays: S.Number.pipe(S.withDecodingDefaultKey(0)),
           effectiveAfter: S.optional(S.String),
         }),
       ).annotate({ identifier: "AuditAccess" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          entries: __S(9, __c0, 9),
-          paginationCursor: S.String,
+          entries: __S(9, __c0, 9).pipe(S.withDecodingDefaultKey([])),
+          paginationCursor: S.String.pipe(S.withDecodingDefaultKey("")),
           access: S.optional(__S(10, __c0, 10)),
         }),
       ).annotate({ identifier: "ListEntriesResponse" });

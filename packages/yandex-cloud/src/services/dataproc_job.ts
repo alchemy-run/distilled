@@ -424,20 +424,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -476,11 +476,11 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(24, __c3, 0)),
-          jarFileUris: S.optional(__S(24, __c3, 0)),
-          fileUris: S.optional(__S(24, __c3, 0)),
-          archiveUris: S.optional(__S(24, __c3, 0)),
-          properties: S.optional(__S(25, __c3, 1)),
+          args: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          jarFileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          fileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          archiveUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          properties: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey({})),
           mainJarFileUri: S.optional(S.String),
           mainClass: S.optional(S.String),
         }),
@@ -488,46 +488,46 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(24, __c3, 0)),
-          jarFileUris: S.optional(__S(24, __c3, 0)),
-          fileUris: S.optional(__S(24, __c3, 0)),
-          archiveUris: S.optional(__S(24, __c3, 0)),
-          properties: S.optional(__S(25, __c3, 1)),
-          mainJarFileUri: S.optional(S.String),
-          mainClass: S.optional(S.String),
-          packages: S.optional(__S(24, __c3, 0)),
-          repositories: S.optional(__S(24, __c3, 0)),
-          excludePackages: S.optional(__S(24, __c3, 0)),
+          args: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          jarFileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          fileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          archiveUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          properties: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey({})),
+          mainJarFileUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          mainClass: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          packages: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          repositories: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          excludePackages: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "SparkJob" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          args: S.optional(__S(24, __c3, 0)),
-          jarFileUris: S.optional(__S(24, __c3, 0)),
-          fileUris: S.optional(__S(24, __c3, 0)),
-          archiveUris: S.optional(__S(24, __c3, 0)),
-          properties: S.optional(__S(25, __c3, 1)),
-          mainPythonFileUri: S.optional(S.String),
-          pythonFileUris: S.optional(__S(24, __c3, 0)),
-          packages: S.optional(__S(24, __c3, 0)),
-          repositories: S.optional(__S(24, __c3, 0)),
-          excludePackages: S.optional(__S(24, __c3, 0)),
+          args: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          jarFileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          fileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          archiveUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          properties: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey({})),
+          mainPythonFileUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          pythonFileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          packages: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          repositories: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          excludePackages: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PysparkJob" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          queries: S.optional(__S(24, __c3, 0)),
+          queries: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "QueryList" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(25, __c3, 1)),
-          continueOnFailure: S.optional(S.Boolean),
-          scriptVariables: S.optional(__S(25, __c3, 1)),
-          jarFileUris: S.optional(__S(24, __c3, 0)),
+          properties: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey({})),
+          continueOnFailure: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          scriptVariables: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey({})),
+          jarFileUris: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
           queryFileUri: S.optional(S.String),
           queryList: S.optional(__S(29, __c3, 5)),
         }),
@@ -557,8 +557,8 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          amContainerId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          amContainerId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ApplicationAttempt" });
     case 1:
@@ -566,21 +566,21 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          applicationAttempts: __S(41, __c5, 1),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          applicationAttempts: __S(41, __c5, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ApplicationInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          clusterId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           startedAt: S.optional(S.String),
           finishedAt: S.optional(S.String),
-          name: S.String,
-          createdBy: S.String,
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           mapreduceJob: S.optional(__S(26, __c3, 2)),
           sparkJob: S.optional(__S(27, __c3, 3)),
           pysparkJob: S.optional(__S(28, __c3, 4)),
@@ -613,8 +613,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobs: __S(49, __c6, 1),
-          nextPageToken: S.String,
+          jobs: __S(49, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListJobsResponse" });
   }
@@ -640,8 +640,8 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          content: S.String,
-          nextPageToken: S.String,
+          content: S.String.pipe(S.withDecodingDefaultKey("")),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLogResponse" });
   }

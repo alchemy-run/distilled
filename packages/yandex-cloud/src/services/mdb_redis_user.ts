@@ -357,20 +357,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -440,19 +440,19 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connectionId: S.String,
+          connectionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ConnectionManager" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          clusterId: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           permissions: S.optional(__S(8, __c2, 0)),
-          enabled: S.Boolean,
-          aclOptions: S.String,
+          enabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          aclOptions: S.String.pipe(S.withDecodingDefaultKey("")),
           connectionManager: S.optional(__S(24, __c6, 0)),
-          authType: S.String,
+          authType: S.String.pipe(S.withDecodingDefaultKey("AUTH_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "GetUserResponse" });
   }
@@ -479,8 +479,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: __S(29, __c7, 1),
-          nextPageToken: S.String,
+          users: __S(29, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }

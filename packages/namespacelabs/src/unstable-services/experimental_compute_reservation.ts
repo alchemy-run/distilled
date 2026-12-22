@@ -1451,7 +1451,7 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          reservationId: S.String,
+          reservationId: S.String.pipe(S.withDecodingDefaultKey("")),
           metadata: S.optional(__S(256, __c8, 0)),
         }),
       ).annotate({ identifier: "ReserveInstanceResponse" });
@@ -1522,20 +1522,20 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           timestamp: S.optional(S.String),
-          instanceId: S.String,
-          error: S.String,
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          error: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CreationAttempt" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          reservationId: S.String,
+          reservationId: S.String.pipe(S.withDecodingDefaultKey("")),
           reservationMetadata: S.optional(__S(256, __c8, 0)),
-          instanceId: S.String,
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
           fulfillmentTime: S.optional(S.String),
           lastAttempt: S.optional(__S(224, __c7, 0)),
-          status: S.String,
-          priority: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("UNKNOWN")),
+          priority: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "DescribeReservationResponse" });
   }
@@ -1573,7 +1573,7 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          reservations: __S(289, __c9, 1),
+          reservations: __S(289, __c9, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListReservationsResponse" });
   }

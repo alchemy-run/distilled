@@ -133,8 +133,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hardwarePoolId: S.String,
-          zoneId: S.String,
+          hardwarePoolId: S.String.pipe(S.withDecodingDefaultKey("")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetHardwarePoolResponse" });
   }
@@ -161,8 +161,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          hardwarePools: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          hardwarePools: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHardwarePoolsResponse" });
   }

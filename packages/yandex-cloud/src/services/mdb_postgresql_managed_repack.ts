@@ -185,9 +185,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          clusterId: S.String,
-          exitCode: S.String,
-          launchId: S.String,
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          exitCode: S.String.pipe(S.withDecodingDefaultKey("0")),
+          launchId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "FinishedRepack" });
     case 2:
@@ -204,7 +204,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          schema: S.optional(S.String),
+          schema: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           name: S.optional(S.String),
           allInSchema: S.optional(S.Boolean),
         }),
@@ -214,20 +214,20 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
-          dbname: S.optional(S.String),
-          targets: S.optional(__S(5, __c1, 1)),
-          waitTimeout: S.optional(S.String),
-          jobs: S.optional(S.String),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("REPACK_TYPE_UNSPECIFIED")),
+          dbname: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          targets: S.optional(__S(5, __c1, 1)).pipe(S.withDecodingDefaultKey([])),
+          waitTimeout: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          jobs: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "RepackSpec" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          clusterId: S.String,
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           startTime: S.optional(S.String),
           spec: S.optional(__S(6, __c1, 2)),
-          launchId: S.String,
+          launchId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RunningRepack" });
   }
@@ -252,7 +252,7 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          repacks: __S(9, __c2, 1),
+          repacks: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListRunningRepacksResponse" });
   }

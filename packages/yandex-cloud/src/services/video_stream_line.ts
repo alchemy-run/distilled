@@ -696,20 +696,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -728,9 +728,9 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          trackIndex: S.optional(S.String),
-          label: S.optional(S.String),
-          lang: S.optional(S.String),
+          trackIndex: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          label: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          lang: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StreamLineAudioSettingsAudioTrack" });
     case 1:
@@ -738,14 +738,14 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          audioTracks: S.optional(__S(49, __c3, 1)),
+          audioTracks: S.optional(__S(49, __c3, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "StreamLineAudioSettings" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          trackIndex: S.optional(S.String),
-          srcLang: S.optional(S.String),
+          trackIndex: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          srcLang: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StreamLineProcessingSettingsInputTrack" });
     case 4:
@@ -753,14 +753,14 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          enable: S.optional(S.Boolean),
-          tracks: S.optional(__S(52, __c3, 4)),
+          enable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          tracks: S.optional(__S(52, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "StreamLineProcessingSettingsSummarization" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dstLang: S.optional(S.String),
+          dstLang: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StreamLineProcessingSettingsSubtitleTrack" });
     case 7:
@@ -769,8 +769,8 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           inputTrack: S.optional(__S(51, __c3, 3)),
-          subtitles: S.optional(__S(55, __c3, 7)),
-          audios: S.optional(__S(55, __c3, 7)),
+          subtitles: S.optional(__S(55, __c3, 7)).pipe(S.withDecodingDefaultKey([])),
+          audios: S.optional(__S(55, __c3, 7)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "StreamLineProcessingSettingsTranslationTrack" });
     case 9:
@@ -778,8 +778,8 @@ function __c3(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          enable: S.optional(S.Boolean),
-          tracks: S.optional(__S(57, __c3, 9)),
+          enable: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          tracks: S.optional(__S(57, __c3, 9)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "StreamLineProcessingSettingsTranslation" });
     case 11:
@@ -864,7 +864,7 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          streamLines: __S(160, __c10, 0),
+          streamLines: __S(160, __c10, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetBatchResponse" });
   }
@@ -874,23 +874,23 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
-          backupUrl: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
+          backupUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RTMPPushInput" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("AUTO_LINE_STATUS_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "AutoLine" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          channelId: S.String,
-          title: S.String,
-          inputSource: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          channelId: S.String.pipe(S.withDecodingDefaultKey("")),
+          title: S.String.pipe(S.withDecodingDefaultKey("")),
+          inputSource: S.String.pipe(S.withDecodingDefaultKey("LINE_INPUT_SOURCE_UNSPECIFIED")),
           rtmpPush: S.optional(__S(144, __c9, 0)),
           srtPush: S.optional(__S(144, __c9, 0)),
           rtmpPull: S.optional(__S(144, __c9, 0)),
@@ -901,7 +901,7 @@ function __c9(j: number): any {
           processingSettings: S.optional(__S(59, __c3, 11)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          labels: __S(60, __c3, 12),
+          labels: __S(60, __c3, 12).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "StreamLine" });
   }
@@ -930,8 +930,8 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          backupKey: S.String,
+          key: S.String.pipe(S.withDecodingDefaultKey("")),
+          backupKey: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetStreamKeyResponse" });
   }
@@ -975,8 +975,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          streamLines: __S(160, __c10, 0),
-          nextPageToken: S.String,
+          streamLines: __S(160, __c10, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListStreamLinesResponse" });
   }

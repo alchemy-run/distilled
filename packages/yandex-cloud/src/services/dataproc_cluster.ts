@@ -972,20 +972,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1028,9 +1028,9 @@ function __c3(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          uri: S.optional(S.String),
-          args: S.optional(__S(26, __c3, 2)),
-          timeout: S.optional(S.String),
+          uri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          args: S.optional(__S(26, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
+          timeout: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "InitializationAction" });
     case 4:
@@ -1038,11 +1038,11 @@ function __c3(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          services: S.optional(__S(25, __c3, 1)),
-          properties: S.optional(__S(24, __c3, 0)),
-          sshPublicKeys: S.optional(__S(26, __c3, 2)),
-          initializationActions: S.optional(__S(28, __c3, 4)),
-          osloginEnabled: S.optional(S.Boolean),
+          services: S.optional(__S(25, __c3, 1)).pipe(S.withDecodingDefaultKey([])),
+          properties: S.optional(__S(24, __c3, 0)).pipe(S.withDecodingDefaultKey({})),
+          sshPublicKeys: S.optional(__S(26, __c3, 2)).pipe(S.withDecodingDefaultKey([])),
+          initializationActions: S.optional(__S(28, __c3, 4)).pipe(S.withDecodingDefaultKey([])),
+          osloginEnabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "HadoopConfig" });
   }
@@ -1181,9 +1181,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          description: S.String,
-          link: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          link: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Monitoring" });
     case 1:
@@ -1191,33 +1191,33 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versionId: S.String,
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
           hadoop: S.optional(__S(29, __c3, 5)),
         }),
       ).annotate({ identifier: "ClusterConfig" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(24, __c3, 0),
-          monitoring: __S(73, __c9, 1),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(24, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          monitoring: __S(73, __c9, 1).pipe(S.withDecodingDefaultKey([])),
           config: S.optional(__S(74, __c9, 2)),
-          health: S.String,
-          status: S.String,
-          zoneId: S.String,
-          serviceAccountId: S.String,
-          bucket: S.String,
-          uiProxy: S.Boolean,
-          securityGroupIds: __S(26, __c3, 2),
-          hostGroupIds: __S(26, __c3, 2),
-          deletionProtection: S.Boolean,
-          logGroupId: S.String,
-          environment: S.String,
-          autoscalingServiceAccountId: S.String,
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
+          zoneId: S.String.pipe(S.withDecodingDefaultKey("")),
+          serviceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
+          bucket: S.String.pipe(S.withDecodingDefaultKey("")),
+          uiProxy: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          securityGroupIds: __S(26, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+          hostGroupIds: __S(26, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          logGroupId: S.String.pipe(S.withDecodingDefaultKey("")),
+          environment: S.String.pipe(S.withDecodingDefaultKey("ENVIRONMENT_UNSPECIFIED")),
+          autoscalingServiceAccountId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetClusterResponse" });
   }
@@ -1242,8 +1242,8 @@ function __c10(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(88, __c11, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(88, __c11, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1259,16 +1259,16 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(96, __c12, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1296,8 +1296,8 @@ function __c13(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(105, __c13, 1),
-          nextPageToken: S.String,
+          clusters: __S(105, __c13, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListClustersResponse" });
   }
@@ -1323,11 +1323,11 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          subclusterId: S.String,
-          health: S.String,
-          computeInstanceId: S.String,
-          role: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          subclusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          computeInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          role: S.String.pipe(S.withDecodingDefaultKey("ROLE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Host" });
     case 2:
@@ -1335,8 +1335,8 @@ function __c14(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          hosts: __S(114, __c14, 2),
-          nextPageToken: S.String,
+          hosts: __S(114, __c14, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHostsResponse" });
   }
@@ -1363,8 +1363,8 @@ function __c15(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(121, __c15, 1),
-          nextPageToken: S.String,
+          operations: __S(121, __c15, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1387,8 +1387,8 @@ function __c16(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          url: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "UILink" });
     case 2:
@@ -1396,7 +1396,7 @@ function __c16(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          links: __S(130, __c16, 2),
+          links: __S(130, __c16, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListUILinksResponse" });
   }

@@ -333,16 +333,16 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          clusterId: S.String,
-          appName: S.String,
-          appNamespace: S.String,
-          productId: S.String,
-          productName: S.String,
-          productVersion: S.String,
-          status: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          appName: S.String.pipe(S.withDecodingDefaultKey("")),
+          appNamespace: S.String.pipe(S.withDecodingDefaultKey("")),
+          productId: S.String.pipe(S.withDecodingDefaultKey("")),
+          productName: S.String.pipe(S.withDecodingDefaultKey("")),
+          productVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           createdAt: S.optional(S.String),
-          federationId: S.String,
+          federationId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetHelmReleaseResponse" });
   }
@@ -374,20 +374,20 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(12, __c3, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(12, __c3, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(13, __c3, 1)),
           response: S.optional(S.Unknown),
@@ -436,8 +436,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          helmReleases: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          helmReleases: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListHelmReleasesResponse" });
   }

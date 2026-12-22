@@ -244,9 +244,9 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          stdout: S.String,
-          stderr: S.String,
-          exitCode: S.Number,
+          stdout: S.String.pipe(S.withDecodingDefaultKey("")),
+          stderr: S.String.pipe(S.withDecodingDefaultKey("")),
+          exitCode: S.Number.pipe(S.withDecodingDefaultKey(0)),
         }),
       ).annotate({ identifier: "RunCommandSyncResponse" });
   }

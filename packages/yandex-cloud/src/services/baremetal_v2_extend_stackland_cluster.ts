@@ -578,20 +578,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -606,10 +606,10 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          serverId: S.optional(S.String),
-          configurationId: S.optional(S.String),
-          managementIpAddress: S.optional(S.String),
-          hostname: S.optional(S.String),
+          serverId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          configurationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          managementIpAddress: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          hostname: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Node" });
     case 2:
@@ -619,10 +619,10 @@ function __c2(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          configurationId: S.optional(S.String),
-          nodeCount: S.optional(S.String),
-          nodes: S.optional(__S(34, __c2, 2)),
-          serverIds: S.optional(__S(35, __c2, 3)),
+          configurationId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          nodeCount: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          nodes: S.optional(__S(34, __c2, 2)).pipe(S.withDecodingDefaultKey([])),
+          serverIds: S.optional(__S(35, __c2, 3)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "NodeGroup" });
     case 5:
@@ -630,27 +630,27 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          controlplane: S.optional(__S(37, __c2, 5)),
-          combined: S.optional(__S(37, __c2, 5)),
-          worker: S.optional(__S(37, __c2, 5)),
+          controlplane: S.optional(__S(37, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
+          combined: S.optional(__S(37, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
+          worker: S.optional(__S(37, __c2, 5)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "StacklandHostRoles" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          console: S.optional(S.String),
-          dashboard: S.optional(S.String),
-          grafana: S.optional(S.String),
-          prometheus: S.optional(S.String),
-          alertmanager: S.optional(S.String),
+          console: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          dashboard: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          grafana: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          prometheus: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          alertmanager: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StacklandSubdomains" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          secretId: S.optional(S.String),
-          versionId: S.optional(S.String),
-          key: S.optional(S.String),
+          secretId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          versionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          key: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "LockboxSecret" });
     case 9:
@@ -665,8 +665,8 @@ function __c2(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          component: S.optional(S.String),
-          enabled: S.optional(S.Boolean),
+          component: S.optional(S.String).pipe(S.withDecodingDefaultKey("COMPONENT_UNSPECIFIED")),
+          enabled: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "StacklandComponentSettings" });
     case 11:
@@ -674,8 +674,10 @@ function __c2(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          publicNetworkAccess: S.optional(S.String),
-          components: S.optional(__S(43, __c2, 11)),
+          publicNetworkAccess: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PUBLIC_NETWORK_ACCESS_UNSPECIFIED"),
+          ),
+          components: S.optional(__S(43, __c2, 11)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "StacklandClusterSettings" });
   }
@@ -685,27 +687,29 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          stacklandClusterId: S.optional(S.String),
-          cloudId: S.optional(S.String),
-          folderId: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          state: S.optional(S.String),
+          stacklandClusterId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          folderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          state: S.optional(S.String).pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: S.optional(__S(32, __c2, 0)),
-          hardwarePoolId: S.optional(S.String),
-          preset: S.optional(S.String),
+          annotations: S.optional(__S(32, __c2, 0)).pipe(S.withDecodingDefaultKey({})),
+          hardwarePoolId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          preset: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("STACKLAND_PRESET_UNSPECIFIED"),
+          ),
           hostRoles: S.optional(__S(38, __c2, 6)),
           bastionNode: S.optional(__S(33, __c2, 1)),
-          subnetId: S.optional(S.String),
-          cidr: S.optional(S.String),
-          version: S.optional(S.String),
-          license: S.optional(S.String),
-          credentialsLockboxSecretId: S.optional(S.String),
-          configurationUrl: S.optional(S.String),
-          virtualIp: S.optional(S.String),
-          clusterDomain: S.optional(S.String),
+          subnetId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          cidr: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          version: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          license: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          credentialsLockboxSecretId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          configurationUrl: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          virtualIp: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          clusterDomain: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subdomains: S.optional(__S(39, __c2, 7)),
           bastionSpec: S.optional(__S(41, __c2, 9)),
           settings: S.optional(__S(44, __c2, 12)),
@@ -752,27 +756,27 @@ function __c5(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stacklandClusterId: S.String,
-          cloudId: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          state: S.String,
+          stacklandClusterId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: __S(32, __c2, 0),
-          hardwarePoolId: S.String,
-          preset: S.String,
+          annotations: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          hardwarePoolId: S.String.pipe(S.withDecodingDefaultKey("")),
+          preset: S.String.pipe(S.withDecodingDefaultKey("STACKLAND_PRESET_UNSPECIFIED")),
           hostRoles: S.optional(__S(38, __c2, 6)),
           bastionNode: S.optional(__S(33, __c2, 1)),
-          subnetId: S.String,
-          cidr: S.String,
-          version: S.String,
-          license: S.String,
-          credentialsLockboxSecretId: S.String,
-          configurationUrl: S.String,
-          virtualIp: S.String,
-          clusterDomain: S.String,
+          subnetId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cidr: S.String.pipe(S.withDecodingDefaultKey("")),
+          version: S.String.pipe(S.withDecodingDefaultKey("")),
+          license: S.String.pipe(S.withDecodingDefaultKey("")),
+          credentialsLockboxSecretId: S.String.pipe(S.withDecodingDefaultKey("")),
+          configurationUrl: S.String.pipe(S.withDecodingDefaultKey("")),
+          virtualIp: S.String.pipe(S.withDecodingDefaultKey("")),
+          clusterDomain: S.String.pipe(S.withDecodingDefaultKey("")),
           subdomains: S.optional(__S(39, __c2, 7)),
           bastionSpec: S.optional(__S(41, __c2, 9)),
           settings: S.optional(__S(44, __c2, 12)),
@@ -800,8 +804,8 @@ function __c6(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          filename: S.String,
-          content: S.String,
+          filename: S.String.pipe(S.withDecodingDefaultKey("")),
+          content: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetStacklandClusterConfigsResponse" });
   }
@@ -830,8 +834,8 @@ function __c7(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(113, __c7, 1),
-          nextPageToken: S.String,
+          operations: __S(113, __c7, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListStacklandClusterOperationsResponse" });
   }
@@ -861,8 +865,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          clusters: __S(129, __c8, 1),
-          nextPageToken: S.String,
+          clusters: __S(129, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListStacklandClustersResponse" });
   }
@@ -886,7 +890,7 @@ function __c9(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          stacklandVersionId: S.String,
+          stacklandVersionId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StacklandVersion" });
     case 2:
@@ -894,8 +898,8 @@ function __c9(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          stacklandVersions: __S(146, __c9, 2),
-          nextPageToken: S.String,
+          stacklandVersions: __S(146, __c9, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListStacklandVersionsResponse" });
   }

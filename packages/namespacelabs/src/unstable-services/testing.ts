@@ -336,15 +336,15 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          totalTargets: S.optional(S.Number),
-          passedTargets: S.optional(S.Number),
-          failedTargets: S.optional(S.Number),
-          skippedTargets: S.optional(S.Number),
-          errorTargets: S.optional(S.Number),
-          totalTestCases: S.optional(S.Number),
-          passedTestCases: S.optional(S.Number),
-          failedTestCases: S.optional(S.Number),
-          skippedTestCases: S.optional(S.Number),
+          totalTargets: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          passedTargets: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          failedTargets: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          skippedTargets: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          errorTargets: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          totalTestCases: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          passedTestCases: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          failedTestCases: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
+          skippedTestCases: S.optional(S.Number).pipe(S.withDecodingDefaultKey(0)),
           totalDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "TestRunSummary" });
@@ -378,7 +378,7 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          runId: S.String,
+          runId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CreateTestRunResponse" });
   }
@@ -390,9 +390,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          platform: S.optional(S.String),
-          runtimeVersion: S.optional(S.String),
-          properties: S.optional(__S(12, __c3, 0)),
+          platform: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          runtimeVersion: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          properties: S.optional(__S(12, __c3, 0)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "TestEnvironment" });
   }
@@ -414,14 +414,14 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          runId: S.String,
-          runIdentifier: S.String,
-          status: S.String,
+          runId: S.String.pipe(S.withDecodingDefaultKey("")),
+          runIdentifier: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("TEST_RUN_STATUS_UNKNOWN")),
           createdAt: S.optional(S.String),
           completedAt: S.optional(S.String),
           environment: S.optional(__S(13, __c3, 1)),
           summary: S.optional(__S(4, __c1, 0)),
-          metadata: __S(12, __c3, 0),
+          metadata: __S(12, __c3, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetTestRunResponse" });
   }

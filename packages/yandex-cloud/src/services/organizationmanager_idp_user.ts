@@ -883,20 +883,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -1075,8 +1075,10 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          password: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          generationProof: S.optional(S.String),
+          password: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          generationProof: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PasswordSpec" });
   }
@@ -1136,14 +1138,14 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           usedAt: S.optional(S.String),
-          ipAddress: S.String,
+          ipAddress: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PasswordMetadataPasswordUsage" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          type: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("PASSWORD_TYPE_UNSPECIFIED")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           lastUsage: S.optional(__S(105, __c13, 1)),
@@ -1173,22 +1175,22 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          userpoolId: S.String,
-          status: S.String,
-          username: S.String,
-          fullName: S.String,
-          givenName: S.String,
-          familyName: S.String,
-          email: S.String,
-          phoneNumber: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          userpoolId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          username: S.String.pipe(S.withDecodingDefaultKey("")),
+          fullName: S.String.pipe(S.withDecodingDefaultKey("")),
+          givenName: S.String.pipe(S.withDecodingDefaultKey("")),
+          familyName: S.String.pipe(S.withDecodingDefaultKey("")),
+          email: S.String.pipe(S.withDecodingDefaultKey("")),
+          phoneNumber: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          externalId: S.String,
-          companyName: S.String,
-          department: S.String,
-          jobTitle: S.String,
-          employeeId: S.String,
+          externalId: S.String.pipe(S.withDecodingDefaultKey("")),
+          companyName: S.String.pipe(S.withDecodingDefaultKey("")),
+          department: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobTitle: S.String.pipe(S.withDecodingDefaultKey("")),
+          employeeId: S.String.pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
           passwordCreatedAt: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
@@ -1218,8 +1220,8 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          users: __S(129, __c16, 1),
-          nextPageToken: S.String,
+          users: __S(129, __c16, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListUsersResponse" });
   }
@@ -1262,9 +1264,9 @@ function __c18(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          userId: S.String,
-          externalId: S.String,
-          userpoolId: S.String,
+          userId: S.String.pipe(S.withDecodingDefaultKey("")),
+          externalId: S.String.pipe(S.withDecodingDefaultKey("")),
+          userpoolId: S.String.pipe(S.withDecodingDefaultKey("")),
           passwordCreatedAt: S.optional(S.String.pipe(T.SensitiveValue({}))),
         }),
       ).annotate({ identifier: "ResolvedUser" });
@@ -1273,7 +1275,7 @@ function __c18(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          resolvedUsers: __S(147, __c18, 3),
+          resolvedUsers: __S(147, __c18, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ResolveExternalIdsResponse" });
   }

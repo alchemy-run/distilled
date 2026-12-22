@@ -231,26 +231,26 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          instanceId: S.String,
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RunnerInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          jobId: S.String,
-          repository: S.String,
-          buildId: S.String,
-          buildNumber: S.String,
-          pipelineSlug: S.String,
-          jobName: S.String,
-          jobState: S.String,
-          jobUrl: S.String,
+          jobId: S.String.pipe(S.withDecodingDefaultKey("")),
+          repository: S.String.pipe(S.withDecodingDefaultKey("")),
+          buildId: S.String.pipe(S.withDecodingDefaultKey("")),
+          buildNumber: S.String.pipe(S.withDecodingDefaultKey("0")),
+          pipelineSlug: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobName: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobState: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobUrl: S.String.pipe(S.withDecodingDefaultKey("")),
           scheduledAt: S.optional(S.String),
           startedAt: S.optional(S.String),
           completedAt: S.optional(S.String),
           runner: S.optional(__S(1, __c0, 1)),
-          branch: S.String,
-          commitSha: S.String,
+          branch: S.String.pipe(S.withDecodingDefaultKey("")),
+          commitSha: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Job" });
     case 3:

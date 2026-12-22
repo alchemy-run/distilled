@@ -221,7 +221,7 @@ function __c0(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          rawData: S.String,
+          rawData: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SearchWebSearchResponse" });
   }

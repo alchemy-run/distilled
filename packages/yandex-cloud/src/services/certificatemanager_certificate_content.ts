@@ -119,9 +119,9 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          certificateId: S.String,
-          certificateChain: __S(4, __c1, 0),
-          privateKey: S.String.pipe(T.SensitiveValue({})),
+          certificateId: S.String.pipe(S.withDecodingDefaultKey("")),
+          certificateChain: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          privateKey: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetCertificateContentResponse" });
   }
@@ -160,10 +160,10 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          certificateId: S.String,
-          versionId: S.String,
-          certificateChain: __S(4, __c1, 0),
-          privateKey: S.String.pipe(T.SensitiveValue({})),
+          certificateId: S.String.pipe(S.withDecodingDefaultKey("")),
+          versionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          certificateChain: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
+          privateKey: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GetExResponse" });
   }

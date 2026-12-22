@@ -97,7 +97,7 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RentalPeriod" });
     case 2:
@@ -105,8 +105,8 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rentalPeriods: __S(2, __c0, 2),
-          nextPageToken: S.String,
+          rentalPeriods: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRentalPeriodsResponse" });
   }

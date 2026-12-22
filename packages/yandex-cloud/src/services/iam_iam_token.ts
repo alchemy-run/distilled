@@ -134,7 +134,7 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          iamToken: S.String.pipe(T.SensitiveValue({})),
+          iamToken: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
           expiresAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateForServiceAccountResponse" });
@@ -176,7 +176,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subjectId: S.String,
+          subjectId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RevokeIamTokenResponse" });
   }

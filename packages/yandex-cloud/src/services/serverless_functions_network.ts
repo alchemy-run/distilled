@@ -245,12 +245,12 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          networkId: S.String,
-          cloudId: S.String,
-          folderId: S.String,
-          status: S.String,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           willBeCleanedUpAt: S.optional(S.String),
-          connectionsCount: S.String,
+          connectionsCount: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "GetUsedResponse" });
   }
@@ -277,13 +277,13 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          networkId: S.String,
-          resourceType: S.String,
-          resourceId: S.String,
-          subresourceType: S.String,
-          subresourceId: S.String,
-          resourceCloudId: S.String,
-          resourceFolderId: S.String,
+          networkId: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourceType: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          subresourceType: S.String.pipe(S.withDecodingDefaultKey("")),
+          subresourceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourceCloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourceFolderId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListConnectedResourcesResponseConnectedResource" });
     case 2:
@@ -291,8 +291,8 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          resources: __S(10, __c2, 2),
-          nextPageToken: S.String,
+          resources: __S(10, __c2, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListConnectedResourcesResponse" });
   }
@@ -320,8 +320,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          networks: __S(13, __c3, 1),
-          nextPageToken: S.String,
+          networks: __S(13, __c3, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListUsedResponse" });
   }

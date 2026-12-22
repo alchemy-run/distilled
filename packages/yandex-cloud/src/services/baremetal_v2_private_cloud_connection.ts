@@ -283,20 +283,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -309,13 +309,13 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          privateCloudConnectionId: S.optional(S.String),
-          cloudId: S.optional(S.String),
-          folderId: S.optional(S.String),
-          vrfId: S.optional(S.String),
-          routingInstanceId: S.optional(S.String),
-          state: S.optional(S.String),
-          name: S.optional(S.String),
+          privateCloudConnectionId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          folderId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          vrfId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          routingInstanceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          state: S.optional(S.String).pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
@@ -361,13 +361,13 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          privateCloudConnectionId: S.String,
-          cloudId: S.String,
-          folderId: S.String,
-          vrfId: S.String,
-          routingInstanceId: S.String,
-          state: S.String,
-          name: S.String,
+          privateCloudConnectionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          vrfId: S.String.pipe(S.withDecodingDefaultKey("")),
+          routingInstanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
         }),
@@ -399,8 +399,8 @@ function __c5(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          privateCloudConnections: __S(21, __c5, 1),
-          nextPageToken: S.String,
+          privateCloudConnections: __S(21, __c5, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPrivateCloudConnectionsResponse" });
   }

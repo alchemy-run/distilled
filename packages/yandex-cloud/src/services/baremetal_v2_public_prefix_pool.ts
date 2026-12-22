@@ -176,16 +176,16 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          publicPrefixPoolId: S.String,
-          cloudId: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          cidr: S.String,
+          publicPrefixPoolId: S.String.pipe(S.withDecodingDefaultKey("")),
+          cloudId: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          cidr: S.String.pipe(S.withDecodingDefaultKey("")),
           minAvailablePrefix: S.optional(S.String),
           createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          annotations: __S(4, __c1, 0),
+          annotations: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetPublicPrefixPoolResponse" });
   }
@@ -215,8 +215,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          publicPrefixPools: __S(9, __c2, 1),
-          nextPageToken: S.String,
+          publicPrefixPools: __S(9, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListPublicPrefixPoolsResponse" });
   }
