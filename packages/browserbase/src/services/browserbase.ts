@@ -85,7 +85,7 @@ export class Forbidden
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(144, __c18, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(152, __c19, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
@@ -146,7 +146,7 @@ export class PaymentRequired
       code: S.Number,
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(144, __c18, 0)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(152, __c19, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withQuotaError),
@@ -731,6 +731,8 @@ export interface NavigationPolicy {
   domainOverrides: NavigationPolicyDomainOverridesList;
   createdAt: string;
   updatedAt: string;
+  /** Counts the policy's contents: one more each time you update it. Version 1 is the policy when you created it, or as it stood when versions began for older policies. A session records the version it ran under, which you can read back with Get a Navigation Policy Version. */
+  version?: number | undefined;
 }
 export interface CreateSecretRequest {
   /** The name to store the secret value under. */
@@ -772,7 +774,7 @@ export type CreateSessionRequestBrowserSettingsOs =
   | "linux"
   | "mobile"
   | "tablet";
-/** Size of the browser. Larger sizes provide more resources to improve performance for intensive tasks. Defaults to `regular`. */
+/** Size of the browser. Larger sizes provide more resources to improve performance for intensive tasks. Defaults to `regular`. Browserbase records `large` and `xlarge` sessions as a single video of all tabs; see [Large and xlarge sessions](https://docs.browserbase.com/platform/browser/observability/session-replay#large-and-xlarge-sessions). */
 export type CreateSessionRequestBrowserSettingsSize = "regular" | "large" | "xlarge";
 /** An optional list of allowed domains for the session. If you pass one or more domains, Browserbase restricts top-level (main-frame) page navigations to the listed domains and their subdomains. For example, `example.com` also permits `www.example.com` and `a.b.example.com`, but not `notexample.com`. Matching is domain-based, not full-URL. An empty list (the default) disables the restriction entirely. Browserbase enforces only main-frame navigations; it does not block iframe/subframe loads or other in-page resource requests (images, scripts, XHR, etc.). */
 export type CreateSessionRequestBrowserSettingsAllowedDomainsList = Array<string>;
@@ -800,7 +802,7 @@ export interface CreateSessionRequestBrowserSettings {
   captchaInputSelector?: string | undefined;
   /** Operating system for stealth mode. Valid values: windows, mac, linux, mobile, tablet */
   os?: CreateSessionRequestBrowserSettingsOs | (string & {}) | undefined;
-  /** Size of the browser. Larger sizes provide more resources to improve performance for intensive tasks. Defaults to `regular`. */
+  /** Size of the browser. Larger sizes provide more resources to improve performance for intensive tasks. Defaults to `regular`. Browserbase records `large` and `xlarge` sessions as a single video of all tabs; see [Large and xlarge sessions](https://docs.browserbase.com/platform/browser/observability/session-replay#large-and-xlarge-sessions). */
   size?: CreateSessionRequestBrowserSettingsSize | (string & {}) | undefined;
   /** An optional list of allowed domains for the session. If you pass one or more domains, Browserbase restricts top-level (main-frame) page navigations to the listed domains and their subdomains. For example, `example.com` also permits `www.example.com` and `a.b.example.com`, but not `notexample.com`. Matching is domain-based, not full-URL. An empty list (the default) disables the restriction entirely. Browserbase enforces only main-frame navigations; it does not block iframe/subframe loads or other in-page resource requests (images, scripts, XHR, etc.). */
   allowedDomains?: CreateSessionRequestBrowserSettingsAllowedDomainsList | undefined;
@@ -868,6 +870,13 @@ export type CreateSessionResponseRegion =
   | "ap-southeast-1";
 /** Arbitrary user metadata to attach to the session. To learn more about user metadata, see [User Metadata](/features/sessions#user-metadata). */
 export type CreateSessionResponseUserMetadataMap = { [key: string]: unknown | undefined };
+/** The navigation policy the Session ran under. Absent when the Session ran without a navigation policy. */
+export interface CreateSessionResponseRiskPolicy {
+  /** The navigation policy's ID: the `browserSettings.riskPolicyId` you sent, or your project's default if you sent none. */
+  id: string;
+  /** The version of the policy the Session ran under. A policy starts at version 1 and each update makes the next one. A Session that recorded no version reports 1. */
+  version: number;
+}
 export interface CreateSessionResponse {
   id: string;
   createdAt: string;
@@ -890,6 +899,8 @@ export interface CreateSessionResponse {
   region: CreateSessionResponseRegion;
   /** Arbitrary user metadata to attach to the session. To learn more about user metadata, see [User Metadata](/features/sessions#user-metadata). */
   userMetadata?: CreateSessionResponseUserMetadataMap | undefined;
+  /** The navigation policy the Session ran under. Absent when the Session ran without a navigation policy. */
+  riskPolicy?: CreateSessionResponseRiskPolicy | undefined;
   /** WebSocket URL to connect to the Session. */
   connectUrl: string;
   /** HTTP URL to connect to the Session. */
@@ -910,6 +921,7 @@ export type CreateWebhookRequestEventTypesItem =
   | "functions.invocations.running"
   | "functions.invocations.completed"
   | "functions.invocations.failed"
+  | "sessions.navigations.allowed"
   | "sessions.navigations.blocked";
 /** Event types this webhook subscribes to. Unknown types are rejected. */
 export type CreateWebhookRequestEventTypesList = Array<
@@ -929,6 +941,7 @@ export type CreateWebhookResponseEventTypesItem =
   | "functions.invocations.running"
   | "functions.invocations.completed"
   | "functions.invocations.failed"
+  | "sessions.navigations.allowed"
   | "sessions.navigations.blocked";
 /** Event types this webhook subscribes to. */
 export type CreateWebhookResponseEventTypesList = Array<CreateWebhookResponseEventTypesItem>;
@@ -1265,6 +1278,12 @@ export interface GetNavigationPolicyRequest {
   /** The navigation policy ID. */
   id: string;
 }
+export interface GetNavigationPolicyVersionRequest {
+  /** The navigation policy ID. */
+  id: string;
+  /** The version to read, as a session's `riskPolicy.version`. */
+  version: number;
+}
 export interface GetProjectRequest {
   id: string;
 }
@@ -1312,6 +1331,8 @@ export type GetSessionResponseRegion =
   | "ap-southeast-1";
 /** Arbitrary user metadata to attach to the session. To learn more about user metadata, see [User Metadata](/features/sessions#user-metadata). */
 export type GetSessionResponseUserMetadataMap = { [key: string]: unknown | undefined };
+/** The navigation policy the Session ran under. Absent when the Session ran without a navigation policy. */
+export type GetSessionResponseRiskPolicy = CreateSessionResponseRiskPolicy;
 /** A project-owned session label. */
 export interface GetSessionResponseLabelsItem {
   /** Stable identifier of the label. */
@@ -1343,6 +1364,8 @@ export interface GetSessionResponse {
   region: GetSessionResponseRegion;
   /** Arbitrary user metadata to attach to the session. To learn more about user metadata, see [User Metadata](/features/sessions#user-metadata). */
   userMetadata?: GetSessionResponseUserMetadataMap | undefined;
+  /** The navigation policy the Session ran under. Absent when the Session ran without a navigation policy. */
+  riskPolicy?: CreateSessionResponseRiskPolicy | undefined;
   /** Browserbase returns label IDs and current names only when includeLabels is true. An empty array means the session has no labels. */
   labels?: GetSessionResponseLabelsList | undefined;
   /** WebSocket URL to connect to the Session. */
@@ -1435,6 +1458,7 @@ export type WebhookEventTypesItem =
   | "functions.invocations.running"
   | "functions.invocations.completed"
   | "functions.invocations.failed"
+  | "sessions.navigations.allowed"
   | "sessions.navigations.blocked";
 /** Event types this webhook subscribes to. */
 export type WebhookEventTypesList = Array<WebhookEventTypesItem>;
@@ -1471,7 +1495,7 @@ export type InvokeFunctionRequestSessionCreateParamsBrowserSettingsOs =
   | "linux"
   | "mobile"
   | "tablet";
-/** Size of the browser. Larger sizes provide more resources to improve performance for intensive tasks. Defaults to `regular`. */
+/** Size of the browser. Larger sizes provide more resources to improve performance for intensive tasks. Defaults to `regular`. Browserbase records `large` and `xlarge` sessions as a single video of all tabs; see [Large and xlarge sessions](https://docs.browserbase.com/platform/browser/observability/session-replay#large-and-xlarge-sessions). */
 export type InvokeFunctionRequestSessionCreateParamsBrowserSettingsSize =
   | "regular"
   | "large"
@@ -1503,7 +1527,7 @@ export interface InvokeFunctionRequestSessionCreateParamsBrowserSettings {
   captchaInputSelector?: string | undefined;
   /** Operating system for stealth mode. Valid values: windows, mac, linux, mobile, tablet */
   os?: InvokeFunctionRequestSessionCreateParamsBrowserSettingsOs | (string & {}) | undefined;
-  /** Size of the browser. Larger sizes provide more resources to improve performance for intensive tasks. Defaults to `regular`. */
+  /** Size of the browser. Larger sizes provide more resources to improve performance for intensive tasks. Defaults to `regular`. Browserbase records `large` and `xlarge` sessions as a single video of all tabs; see [Large and xlarge sessions](https://docs.browserbase.com/platform/browser/observability/session-replay#large-and-xlarge-sessions). */
   size?: InvokeFunctionRequestSessionCreateParamsBrowserSettingsSize | (string & {}) | undefined;
   /** An optional list of allowed domains for the session. If you pass one or more domains, Browserbase restricts top-level (main-frame) page navigations to the listed domains and their subdomains. For example, `example.com` also permits `www.example.com` and `a.b.example.com`, but not `notexample.com`. Matching is domain-based, not full-URL. An empty list (the default) disables the restriction entirely. Browserbase enforces only main-frame navigations; it does not block iframe/subframe loads or other in-page resource requests (images, scripts, XHR, etc.). */
   allowedDomains?:
@@ -1980,6 +2004,8 @@ export type SessionSize = "regular" | "large" | "xlarge";
 export type SessionRegion = "us-west-2" | "us-east-1" | "eu-central-1" | "ap-southeast-1";
 /** Arbitrary user metadata to attach to the session. To learn more about user metadata, see [User Metadata](/features/sessions#user-metadata). */
 export type SessionUserMetadataMap = { [key: string]: unknown | undefined };
+/** The navigation policy the Session ran under. Absent when the Session ran without a navigation policy. */
+export type SessionRiskPolicy = CreateSessionResponseRiskPolicy;
 export interface Session {
   id: string;
   createdAt: string;
@@ -2002,6 +2028,8 @@ export interface Session {
   region: SessionRegion;
   /** Arbitrary user metadata to attach to the session. To learn more about user metadata, see [User Metadata](/features/sessions#user-metadata). */
   userMetadata?: SessionUserMetadataMap | undefined;
+  /** The navigation policy the Session ran under. Absent when the Session ran without a navigation policy. */
+  riskPolicy?: CreateSessionResponseRiskPolicy | undefined;
 }
 export type ListSessionsResponseBodyList = Array<Session>;
 export type ListSessionsResponse = ListSessionsResponseBodyList;
@@ -2356,6 +2384,7 @@ export type UpdateWebhookRequestEventTypesItem =
   | "functions.invocations.running"
   | "functions.invocations.completed"
   | "functions.invocations.failed"
+  | "sessions.navigations.allowed"
   | "sessions.navigations.blocked";
 /** Event types this webhook subscribes to. Unknown types are rejected. */
 export type UpdateWebhookRequestEventTypesList = Array<
@@ -2431,8 +2460,8 @@ export const attachFunctionSecret: API.OperationMethod<
   AttachFunctionSecretError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(640, __c80, 0) as any as S.Schema<AttachFunctionSecretRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<AttachFunctionSecretResponse>,
+  input: __S(648, __c81, 0) as any as S.Schema<AttachFunctionSecretRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<AttachFunctionSecretResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2467,8 +2496,8 @@ export const createAgentRun: API.OperationMethod<
   CreateAgentRunError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(849, __c106, 1) as any as S.Schema<CreateAgentRunRequest>,
-  output: __S(873, __c109, 1) as any as S.Schema<AgentRun>,
+  input: __S(857, __c107, 1) as any as S.Schema<CreateAgentRunRequest>,
+  output: __S(881, __c110, 1) as any as S.Schema<AgentRun>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2614,8 +2643,8 @@ export const createSessionRecordingDownloads: API.OperationMethod<
   CreateSessionRecordingDownloadsError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(120, __c15, 0) as any as S.Schema<CreateSessionRecordingDownloadsRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<CreateSessionRecordingDownloadsResponse>,
+  input: __S(128, __c16, 0) as any as S.Schema<CreateSessionRecordingDownloadsRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<CreateSessionRecordingDownloadsResponse>,
   errors: [NotFound, Conflict, Gone, UnprocessableEntity],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2632,8 +2661,8 @@ export const createWebhook: API.OperationMethod<
   CreateWebhookError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(128, __c16, 0) as any as S.Schema<CreateWebhookRequest>,
-  output: __S(129, __c16, 1) as any as S.Schema<CreateWebhookResponse>,
+  input: __S(136, __c17, 0) as any as S.Schema<CreateWebhookRequest>,
+  output: __S(137, __c17, 1) as any as S.Schema<CreateWebhookResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2650,8 +2679,8 @@ export const deleteAgent: API.OperationMethod<
   DeleteAgentError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(136, __c17, 0) as any as S.Schema<DeleteAgentRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteAgentResponse>,
+  input: __S(144, __c18, 0) as any as S.Schema<DeleteAgentRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteAgentResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2668,8 +2697,8 @@ export const deleteCertificate: API.OperationMethod<
   DeleteCertificateError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<DeleteCertificateRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteCertificateResponse>,
+  input: __S(160, __c20, 0) as any as S.Schema<DeleteCertificateRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteCertificateResponse>,
   errors: [BadRequest],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2686,8 +2715,8 @@ export const deleteContext: API.OperationMethod<
   DeleteContextError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<DeleteContextRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteContextResponse>,
+  input: __S(168, __c21, 0) as any as S.Schema<DeleteContextRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteContextResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2704,8 +2733,8 @@ export const deleteDownload: API.OperationMethod<
   DeleteDownloadError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(168, __c21, 0) as any as S.Schema<DeleteDownloadRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteDownloadResponse>,
+  input: __S(176, __c22, 0) as any as S.Schema<DeleteDownloadRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteDownloadResponse>,
   errors: [BadRequest],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2722,8 +2751,8 @@ export const deleteExtension: API.OperationMethod<
   DeleteExtensionError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c22, 0) as any as S.Schema<DeleteExtensionRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteExtensionResponse>,
+  input: __S(184, __c23, 0) as any as S.Schema<DeleteExtensionRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteExtensionResponse>,
   errors: [BadRequest],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2740,8 +2769,8 @@ export const deleteFunction: API.OperationMethod<
   DeleteFunctionError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(184, __c23, 0) as any as S.Schema<DeleteFunctionRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteFunctionResponse>,
+  input: __S(192, __c24, 0) as any as S.Schema<DeleteFunctionRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteFunctionResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2757,8 +2786,8 @@ export const deleteInbox: API.OperationMethod<
   DeleteInboxError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<DeleteInboxRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteInboxResponse>,
+  input: __S(200, __c25, 0) as any as S.Schema<DeleteInboxRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteInboxResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2774,8 +2803,8 @@ export const deleteInboxDomain: API.OperationMethod<
   DeleteInboxDomainError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<DeleteInboxDomainRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteInboxDomainResponse>,
+  input: __S(208, __c26, 0) as any as S.Schema<DeleteInboxDomainRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteInboxDomainResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2792,8 +2821,8 @@ export const deleteLabel: API.OperationMethod<
   DeleteLabelError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(208, __c26, 0) as any as S.Schema<DeleteLabelRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteLabelResponse>,
+  input: __S(216, __c27, 0) as any as S.Schema<DeleteLabelRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteLabelResponse>,
   errors: [BadRequest],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2810,8 +2839,8 @@ export const deleteNavigationPolicy: API.OperationMethod<
   DeleteNavigationPolicyError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(216, __c27, 0) as any as S.Schema<DeleteNavigationPolicyRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteNavigationPolicyResponse>,
+  input: __S(224, __c28, 0) as any as S.Schema<DeleteNavigationPolicyRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteNavigationPolicyResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2828,8 +2857,8 @@ export const deleteSecret: API.OperationMethod<
   DeleteSecretError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<DeleteSecretRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteSecretResponse>,
+  input: __S(232, __c29, 0) as any as S.Schema<DeleteSecretRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteSecretResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2846,8 +2875,8 @@ export const deleteSessionArtifacts: API.OperationMethod<
   DeleteSessionArtifactsError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<DeleteSessionArtifactsRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteSessionArtifactsResponse>,
+  input: __S(240, __c30, 0) as any as S.Schema<DeleteSessionArtifactsRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteSessionArtifactsResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2864,8 +2893,8 @@ export const deleteWebhook: API.OperationMethod<
   DeleteWebhookError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(240, __c30, 0) as any as S.Schema<DeleteWebhookRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DeleteWebhookResponse>,
+  input: __S(248, __c31, 0) as any as S.Schema<DeleteWebhookRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DeleteWebhookResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2882,8 +2911,8 @@ export const detachFunctionSecret: API.OperationMethod<
   DetachFunctionSecretError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(248, __c31, 0) as any as S.Schema<DetachFunctionSecretRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<DetachFunctionSecretResponse>,
+  input: __S(256, __c32, 0) as any as S.Schema<DetachFunctionSecretRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<DetachFunctionSecretResponse>,
   errors: [BadRequest, NotFound],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2900,8 +2929,8 @@ export const fetchPage: API.OperationMethod<
   FetchPageError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(256, __c32, 0) as any as S.Schema<FetchPageRequest>,
-  output: __S(258, __c32, 2) as any as S.Schema<FetchPageResponse>,
+  input: __S(264, __c33, 0) as any as S.Schema<FetchPageRequest>,
+  output: __S(266, __c33, 2) as any as S.Schema<FetchPageResponse>,
   errors: [BadRequest, PaymentRequired, Forbidden],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2918,7 +2947,7 @@ export const getAgent: API.OperationMethod<
   GetAgentError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(264, __c33, 0) as any as S.Schema<GetAgentRequest>,
+  input: __S(272, __c34, 0) as any as S.Schema<GetAgentRequest>,
   output: __S(752, __c94, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
@@ -2936,8 +2965,8 @@ export const getAgentRun: API.OperationMethod<
   GetAgentRunError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(272, __c34, 0) as any as S.Schema<GetAgentRunRequest>,
-  output: __S(873, __c109, 1) as any as S.Schema<AgentRun>,
+  input: __S(280, __c35, 0) as any as S.Schema<GetAgentRunRequest>,
+  output: __S(881, __c110, 1) as any as S.Schema<AgentRun>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2954,8 +2983,8 @@ export const getCertificate: API.OperationMethod<
   GetCertificateError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<GetCertificateRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<Certificate>,
+  input: __S(288, __c36, 0) as any as S.Schema<GetCertificateRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<Certificate>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2972,8 +3001,8 @@ export const getContext: API.OperationMethod<
   GetContextError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(296, __c37, 0) as any as S.Schema<GetContextRequest>,
-  output: __S(297, __c37, 1) as any as S.Schema<Context>,
+  input: __S(304, __c38, 0) as any as S.Schema<GetContextRequest>,
+  output: __S(305, __c38, 1) as any as S.Schema<Context>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -2982,7 +3011,7 @@ export const getContext: API.OperationMethod<
   span: "GetContext",
 }));
 
-export type GetDownloadError = BrowserbaseOpError;
+export type GetDownloadError = BadRequest | BrowserbaseOpError;
 /** Get a Download Get download metadata (Accept: application/json) or file content (Accept: application/octet-stream). */
 export const getDownload: API.OperationMethod<
   GetDownloadRequest,
@@ -2990,9 +3019,9 @@ export const getDownload: API.OperationMethod<
   GetDownloadError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(304, __c38, 0) as any as S.Schema<GetDownloadRequest>,
-  output: __S(312, __c39, 0) as any as S.Schema<Download>,
-  errors: [],
+  input: __S(312, __c39, 0) as any as S.Schema<GetDownloadRequest>,
+  output: __S(320, __c40, 0) as any as S.Schema<Download>,
+  errors: [BadRequest],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
   retry: Retry.Retry,
@@ -3008,8 +3037,8 @@ export const getExtension: API.OperationMethod<
   GetExtensionError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c40, 0) as any as S.Schema<GetExtensionRequest>,
-  output: __S(328, __c41, 0) as any as S.Schema<Extension>,
+  input: __S(328, __c41, 0) as any as S.Schema<GetExtensionRequest>,
+  output: __S(336, __c42, 0) as any as S.Schema<Extension>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3026,7 +3055,7 @@ export const getFunction: API.OperationMethod<
   GetFunctionError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(336, __c42, 0) as any as S.Schema<GetFunctionRequest>,
+  input: __S(344, __c43, 0) as any as S.Schema<GetFunctionRequest>,
   output: __S(64, __c8, 0) as any as S.Schema<Function>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
@@ -3044,8 +3073,8 @@ export const getFunctionBuild: API.OperationMethod<
   GetFunctionBuildError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<GetFunctionBuildRequest>,
-  output: __S(371, __c46, 3) as any as S.Schema<FunctionBuild>,
+  input: __S(352, __c44, 0) as any as S.Schema<GetFunctionBuildRequest>,
+  output: __S(379, __c47, 3) as any as S.Schema<FunctionBuild>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3062,8 +3091,8 @@ export const getFunctionBuildLogs: API.OperationMethod<
   GetFunctionBuildLogsError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(376, __c47, 0) as any as S.Schema<GetFunctionBuildLogsRequest>,
-  output: __S(386, __c48, 2) as any as S.Schema<GetFunctionBuildLogsResponse>,
+  input: __S(384, __c48, 0) as any as S.Schema<GetFunctionBuildLogsRequest>,
+  output: __S(394, __c49, 2) as any as S.Schema<GetFunctionBuildLogsResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3080,8 +3109,8 @@ export const getFunctionVersion: API.OperationMethod<
   GetFunctionVersionError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<GetFunctionVersionRequest>,
-  output: __S(352, __c44, 0) as any as S.Schema<FunctionVersion>,
+  input: __S(400, __c50, 0) as any as S.Schema<GetFunctionVersionRequest>,
+  output: __S(360, __c45, 0) as any as S.Schema<FunctionVersion>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3097,7 +3126,7 @@ export const getInbox: API.OperationMethod<
   GetInboxError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<GetInboxRequest>,
+  input: __S(408, __c51, 0) as any as S.Schema<GetInboxRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<Inbox>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
@@ -3114,7 +3143,7 @@ export const getInboxDomain: API.OperationMethod<
   GetInboxDomainError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<GetInboxDomainRequest>,
+  input: __S(416, __c52, 0) as any as S.Schema<GetInboxDomainRequest>,
   output: __S(50, __c6, 2) as any as S.Schema<EmailDomain>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
@@ -3132,8 +3161,8 @@ export const getInvocation: API.OperationMethod<
   GetInvocationError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<GetInvocationRequest>,
-  output: __S(417, __c52, 1) as any as S.Schema<GetInvocationResponse>,
+  input: __S(424, __c53, 0) as any as S.Schema<GetInvocationRequest>,
+  output: __S(425, __c53, 1) as any as S.Schema<GetInvocationResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3150,8 +3179,8 @@ export const getInvocationLogs: API.OperationMethod<
   GetInvocationLogsError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<GetInvocationLogsRequest>,
-  output: __S(386, __c48, 2) as any as S.Schema<GetInvocationLogsResponse>,
+  input: __S(432, __c54, 0) as any as S.Schema<GetInvocationLogsRequest>,
+  output: __S(394, __c49, 2) as any as S.Schema<GetInvocationLogsResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3168,7 +3197,7 @@ export const getNavigationPolicy: API.OperationMethod<
   GetNavigationPolicyError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<GetNavigationPolicyRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<GetNavigationPolicyRequest>,
   output: __S(90, __c11, 2) as any as S.Schema<NavigationPolicy>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
@@ -3176,6 +3205,24 @@ export const getNavigationPolicy: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetNavigationPolicy",
+}));
+
+export type GetNavigationPolicyVersionError = BrowserbaseOpError;
+/** Get a Navigation Policy Version Retrieve a navigation policy as one of its versions left it. Use the `riskPolicy` of a session to see the rules that session ran under, even after you update or delete the policy. `updatedAt` is the time you made the change that created that version. Version 1 is the policy when you created it, or as it stood when versions began for older policies. */
+export const getNavigationPolicyVersion: API.OperationMethod<
+  GetNavigationPolicyVersionRequest,
+  NavigationPolicy,
+  GetNavigationPolicyVersionError,
+  BrowserbaseOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(448, __c56, 0) as any as S.Schema<GetNavigationPolicyVersionRequest>,
+  output: __S(90, __c11, 2) as any as S.Schema<NavigationPolicy>,
+  errors: [],
+  serviceErrors: BrowserbaseServiceErrors,
+  protocol: BrowserbaseProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetNavigationPolicyVersion",
 }));
 
 export type GetProjectError = BrowserbaseOpError;
@@ -3186,8 +3233,8 @@ export const getProject: API.OperationMethod<
   GetProjectError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<GetProjectRequest>,
-  output: __S(448, __c56, 0) as any as S.Schema<Project>,
+  input: __S(456, __c57, 0) as any as S.Schema<GetProjectRequest>,
+  output: __S(464, __c58, 0) as any as S.Schema<Project>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3204,8 +3251,8 @@ export const getProjectUsage: API.OperationMethod<
   GetProjectUsageError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<GetProjectUsageRequest>,
-  output: __S(457, __c57, 1) as any as S.Schema<ProjectUsage>,
+  input: __S(472, __c59, 0) as any as S.Schema<GetProjectUsageRequest>,
+  output: __S(473, __c59, 1) as any as S.Schema<ProjectUsage>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3222,7 +3269,7 @@ export const getSecret: API.OperationMethod<
   GetSecretError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(464, __c58, 0) as any as S.Schema<GetSecretRequest>,
+  input: __S(480, __c60, 0) as any as S.Schema<GetSecretRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<Secret>,
   errors: [BadRequest, NotFound],
   serviceErrors: BrowserbaseServiceErrors,
@@ -3240,8 +3287,8 @@ export const getSecretKeypair: API.OperationMethod<
   GetSecretKeypairError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(472, __c59, 0) as any as S.Schema<GetSecretKeypairRequest>,
-  output: __S(473, __c59, 1) as any as S.Schema<SecretsKeypair>,
+  input: __S(488, __c61, 0) as any as S.Schema<GetSecretKeypairRequest>,
+  output: __S(489, __c61, 1) as any as S.Schema<SecretsKeypair>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3258,8 +3305,8 @@ export const getSession: API.OperationMethod<
   GetSessionError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<GetSessionRequest>,
-  output: __S(483, __c60, 3) as any as S.Schema<GetSessionResponse>,
+  input: __S(496, __c62, 0) as any as S.Schema<GetSessionRequest>,
+  output: __S(499, __c62, 3) as any as S.Schema<GetSessionResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3276,8 +3323,8 @@ export const getSessionDebug: API.OperationMethod<
   GetSessionDebugError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<GetSessionDebugRequest>,
-  output: __S(491, __c61, 3) as any as S.Schema<SessionLiveUrls>,
+  input: __S(504, __c63, 0) as any as S.Schema<GetSessionDebugRequest>,
+  output: __S(507, __c63, 3) as any as S.Schema<SessionLiveUrls>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3294,8 +3341,8 @@ export const getSessionLogs: API.OperationMethod<
   GetSessionLogsError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(496, __c62, 0) as any as S.Schema<GetSessionLogsRequest>,
-  output: __S(501, __c62, 5) as any as S.Schema<GetSessionLogsResponse>,
+  input: __S(512, __c64, 0) as any as S.Schema<GetSessionLogsRequest>,
+  output: __S(517, __c64, 5) as any as S.Schema<GetSessionLogsResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3312,8 +3359,8 @@ export const getSessionReplay: API.OperationMethod<
   GetSessionReplayError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(504, __c63, 0) as any as S.Schema<GetSessionReplayRequest>,
-  output: __S(507, __c63, 3) as any as S.Schema<GetSessionReplayResponse>,
+  input: __S(520, __c65, 0) as any as S.Schema<GetSessionReplayRequest>,
+  output: __S(523, __c65, 3) as any as S.Schema<GetSessionReplayResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3330,8 +3377,8 @@ export const getSessionReplayPage: API.OperationMethod<
   GetSessionReplayPageError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<GetSessionReplayPageRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<GetSessionReplayPageResponse>,
+  input: __S(528, __c66, 0) as any as S.Schema<GetSessionReplayPageRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<GetSessionReplayPageResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3348,8 +3395,8 @@ export const getWebhook: API.OperationMethod<
   GetWebhookError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(520, __c65, 0) as any as S.Schema<GetWebhookRequest>,
-  output: __S(528, __c66, 0) as any as S.Schema<Webhook>,
+  input: __S(536, __c67, 0) as any as S.Schema<GetWebhookRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Webhook>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3366,8 +3413,8 @@ export const invokeFunction: API.OperationMethod<
   InvokeFunctionError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(539, __c67, 3) as any as S.Schema<InvokeFunctionRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<InvokeFunctionResponse>,
+  input: __S(555, __c69, 3) as any as S.Schema<InvokeFunctionRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<InvokeFunctionResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3386,8 +3433,8 @@ export const listAgentRunMessages: API.PaginatedOperationMethod<
   ListAgentRunMessagesResponseDataItem
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(544, __c68, 0) as any as S.Schema<ListAgentRunMessagesRequest>,
-    output: __S(548, __c68, 4) as any as S.Schema<ListAgentRunMessagesResponse>,
+    input: __S(560, __c70, 0) as any as S.Schema<ListAgentRunMessagesRequest>,
+    output: __S(564, __c70, 4) as any as S.Schema<ListAgentRunMessagesResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3415,8 +3462,8 @@ export const listAgentRuns: API.PaginatedOperationMethod<
   AgentRun
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(552, __c69, 0) as any as S.Schema<ListAgentRunsRequest>,
-    output: __S(554, __c69, 2) as any as S.Schema<ListAgentRunsResponse>,
+    input: __S(568, __c71, 0) as any as S.Schema<ListAgentRunsRequest>,
+    output: __S(570, __c71, 2) as any as S.Schema<ListAgentRunsResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3444,8 +3491,8 @@ export const listAgents: API.PaginatedOperationMethod<
   Agent
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(560, __c70, 0) as any as S.Schema<ListAgentsRequest>,
-    output: __S(562, __c70, 2) as any as S.Schema<ListAgentsResponse>,
+    input: __S(576, __c72, 0) as any as S.Schema<ListAgentsRequest>,
+    output: __S(578, __c72, 2) as any as S.Schema<ListAgentsResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3471,8 +3518,8 @@ export const listCertificates: API.OperationMethod<
   ListCertificatesError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(568, __c71, 0) as any as S.Schema<ListCertificatesRequest>,
-  output: __S(570, __c71, 2) as any as S.Schema<ListCertificatesResponse>,
+  input: __S(584, __c73, 0) as any as S.Schema<ListCertificatesRequest>,
+  output: __S(586, __c73, 2) as any as S.Schema<ListCertificatesResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3489,8 +3536,8 @@ export const listContextCookies: API.OperationMethod<
   ListContextCookiesError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c72, 0) as any as S.Schema<ListContextCookiesRequest>,
-  output: __S(579, __c72, 3) as any as S.Schema<ListContextCookiesResponse>,
+  input: __S(592, __c74, 0) as any as S.Schema<ListContextCookiesRequest>,
+  output: __S(595, __c74, 3) as any as S.Schema<ListContextCookiesResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3509,8 +3556,8 @@ export const listDownloads: API.PaginatedOperationMethod<
   Download
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(584, __c73, 0) as any as S.Schema<ListDownloadsRequest>,
-    output: __S(586, __c73, 2) as any as S.Schema<ListDownloadsResponse>,
+    input: __S(600, __c75, 0) as any as S.Schema<ListDownloadsRequest>,
+    output: __S(602, __c75, 2) as any as S.Schema<ListDownloadsResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3537,8 +3584,8 @@ export const listFunctionBuilds: API.PaginatedOperationMethod<
   FunctionBuild
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(592, __c74, 0) as any as S.Schema<ListFunctionBuildsRequest>,
-    output: __S(594, __c74, 2) as any as S.Schema<ListFunctionBuildsResponse>,
+    input: __S(608, __c76, 0) as any as S.Schema<ListFunctionBuildsRequest>,
+    output: __S(610, __c76, 2) as any as S.Schema<ListFunctionBuildsResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3565,8 +3612,8 @@ export const listFunctions: API.PaginatedOperationMethod<
   Function
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(600, __c75, 0) as any as S.Schema<ListFunctionsRequest>,
-    output: __S(601, __c75, 1) as any as S.Schema<ListFunctionsResponse>,
+    input: __S(616, __c77, 0) as any as S.Schema<ListFunctionsRequest>,
+    output: __S(617, __c77, 1) as any as S.Schema<ListFunctionsResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3593,8 +3640,8 @@ export const listFunctionSecrets: API.PaginatedOperationMethod<
   Secret
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(616, __c77, 0) as any as S.Schema<ListFunctionSecretsRequest>,
-    output: __S(625, __c78, 1) as any as S.Schema<ListFunctionSecretsResponse>,
+    input: __S(632, __c79, 0) as any as S.Schema<ListFunctionSecretsRequest>,
+    output: __S(641, __c80, 1) as any as S.Schema<ListFunctionSecretsResponse>,
     errors: [BadRequest, NotFound],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3622,8 +3669,8 @@ export const listFunctionVersionInvocations: API.PaginatedOperationMethod<
   Invocation
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(632, __c79, 0) as any as S.Schema<ListFunctionVersionInvocationsRequest>,
-    output: __S(635, __c79, 3) as any as S.Schema<ListFunctionVersionInvocationsResponse>,
+    input: __S(664, __c83, 0) as any as S.Schema<ListFunctionVersionInvocationsRequest>,
+    output: __S(667, __c83, 3) as any as S.Schema<ListFunctionVersionInvocationsResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3650,8 +3697,8 @@ export const listFunctionVersions: API.PaginatedOperationMethod<
   FunctionVersion
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(656, __c82, 0) as any as S.Schema<ListFunctionVersionsRequest>,
-    output: __S(658, __c82, 2) as any as S.Schema<ListFunctionVersionsResponse>,
+    input: __S(672, __c84, 0) as any as S.Schema<ListFunctionVersionsRequest>,
+    output: __S(674, __c84, 2) as any as S.Schema<ListFunctionVersionsResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3677,8 +3724,8 @@ export const listInboxDomains: API.PaginatedOperationMethod<
   ListedEmailDomain
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(664, __c83, 0) as any as S.Schema<ListInboxDomainsRequest>,
-    output: __S(667, __c83, 3) as any as S.Schema<ListInboxDomainsResponse>,
+    input: __S(680, __c85, 0) as any as S.Schema<ListInboxDomainsRequest>,
+    output: __S(683, __c85, 3) as any as S.Schema<ListInboxDomainsResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3705,8 +3752,8 @@ export const listInboxes: API.PaginatedOperationMethod<
   Inbox
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(672, __c84, 0) as any as S.Schema<ListInboxesRequest>,
-    output: __S(674, __c84, 2) as any as S.Schema<ListInboxesResponse>,
+    input: __S(688, __c86, 0) as any as S.Schema<ListInboxesRequest>,
+    output: __S(690, __c86, 2) as any as S.Schema<ListInboxesResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3733,8 +3780,8 @@ export const listInboxMessages: API.PaginatedOperationMethod<
   InboxMessage
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(680, __c85, 0) as any as S.Schema<ListInboxMessagesRequest>,
-    output: __S(683, __c85, 3) as any as S.Schema<ListInboxMessagesResponse>,
+    input: __S(696, __c87, 0) as any as S.Schema<ListInboxMessagesRequest>,
+    output: __S(699, __c87, 3) as any as S.Schema<ListInboxMessagesResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3762,8 +3809,8 @@ export const listLabels: API.PaginatedOperationMethod<
   Label
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(688, __c86, 0) as any as S.Schema<ListLabelsRequest>,
-    output: __S(689, __c86, 1) as any as S.Schema<ListLabelsResponse>,
+    input: __S(704, __c88, 0) as any as S.Schema<ListLabelsRequest>,
+    output: __S(705, __c88, 1) as any as S.Schema<ListLabelsResponse>,
     errors: [BadRequest],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3789,8 +3836,8 @@ export const listNavigationPolicies: API.OperationMethod<
   ListNavigationPoliciesError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(696, __c87, 0) as any as S.Schema<ListNavigationPoliciesRequest>,
-  output: __S(698, __c87, 2) as any as S.Schema<ListNavigationPoliciesResponse>,
+  input: __S(712, __c89, 0) as any as S.Schema<ListNavigationPoliciesRequest>,
+  output: __S(714, __c89, 2) as any as S.Schema<ListNavigationPoliciesResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3807,8 +3854,8 @@ export const listProjects: API.OperationMethod<
   ListProjectsError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(704, __c88, 0) as any as S.Schema<ListProjectsRequest>,
-  output: __S(706, __c88, 2) as any as S.Schema<ListProjectsResponse>,
+  input: __S(720, __c90, 0) as any as S.Schema<ListProjectsRequest>,
+  output: __S(722, __c90, 2) as any as S.Schema<ListProjectsResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3827,8 +3874,8 @@ export const listSecrets: API.PaginatedOperationMethod<
   Secret
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(712, __c89, 0) as any as S.Schema<ListSecretsRequest>,
-    output: __S(625, __c78, 1) as any as S.Schema<ListSecretsResponse>,
+    input: __S(728, __c91, 0) as any as S.Schema<ListSecretsRequest>,
+    output: __S(641, __c80, 1) as any as S.Schema<ListSecretsResponse>,
     errors: [BadRequest],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3859,8 +3906,8 @@ export const listSessionRecordingDownloads: API.OperationMethod<
   ListSessionRecordingDownloadsError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c90, 0) as any as S.Schema<ListSessionRecordingDownloadsRequest>,
-  output: __S(723, __c90, 3) as any as S.Schema<ListSessionRecordingDownloadsResponse>,
+  input: __S(736, __c92, 0) as any as S.Schema<ListSessionRecordingDownloadsRequest>,
+  output: __S(739, __c92, 3) as any as S.Schema<ListSessionRecordingDownloadsResponse>,
   errors: [NotFound, Conflict, Gone, UnprocessableEntity],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3877,8 +3924,8 @@ export const listSessions: API.OperationMethod<
   ListSessionsError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(728, __c91, 0) as any as S.Schema<ListSessionsRequest>,
-  output: __S(730, __c91, 2) as any as S.Schema<ListSessionsResponse>,
+  input: __S(768, __c96, 0) as any as S.Schema<ListSessionsRequest>,
+  output: __S(770, __c96, 2) as any as S.Schema<ListSessionsResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3895,8 +3942,8 @@ export const listStaticProxies: API.OperationMethod<
   ListStaticProxiesError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c96, 0) as any as S.Schema<ListStaticProxiesRequest>,
-  output: __S(771, __c96, 3) as any as S.Schema<ListStaticProxiesResponse>,
+  input: __S(784, __c98, 0) as any as S.Schema<ListStaticProxiesRequest>,
+  output: __S(787, __c98, 3) as any as S.Schema<ListStaticProxiesResponse>,
   errors: [BadRequest],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3915,8 +3962,8 @@ export const listWebhooks: API.PaginatedOperationMethod<
   Webhook
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(776, __c97, 0) as any as S.Schema<ListWebhooksRequest>,
-    output: __S(778, __c97, 2) as any as S.Schema<ListWebhooksResponse>,
+    input: __S(792, __c99, 0) as any as S.Schema<ListWebhooksRequest>,
+    output: __S(794, __c99, 2) as any as S.Schema<ListWebhooksResponse>,
     errors: [],
     serviceErrors: BrowserbaseServiceErrors,
     protocol: BrowserbaseProtocol,
@@ -3942,7 +3989,7 @@ export const recoverFunction: API.OperationMethod<
   RecoverFunctionError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c98, 0) as any as S.Schema<RecoverFunctionRequest>,
+  input: __S(800, __c100, 0) as any as S.Schema<RecoverFunctionRequest>,
   output: __S(64, __c8, 0) as any as S.Schema<Function>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: BrowserbaseServiceErrors,
@@ -3960,8 +4007,8 @@ export const resumeAgentRun: API.OperationMethod<
   ResumeAgentRunError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(792, __c99, 0) as any as S.Schema<ResumeAgentRunRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<ResumeAgentRunResponse>,
+  input: __S(808, __c101, 0) as any as S.Schema<ResumeAgentRunRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<ResumeAgentRunResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3978,8 +4025,8 @@ export const rotateWebhookSecret: API.OperationMethod<
   RotateWebhookSecretError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(800, __c100, 0) as any as S.Schema<RotateWebhookSecretRequest>,
-  output: __S(801, __c100, 1) as any as S.Schema<RotateWebhookSecretResponse>,
+  input: __S(816, __c102, 0) as any as S.Schema<RotateWebhookSecretRequest>,
+  output: __S(817, __c102, 1) as any as S.Schema<RotateWebhookSecretResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -3996,8 +4043,8 @@ export const searchWeb: API.OperationMethod<
   SearchWebError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(808, __c101, 0) as any as S.Schema<SearchWebRequest>,
-  output: __S(811, __c101, 3) as any as S.Schema<SearchWebResponse>,
+  input: __S(824, __c103, 0) as any as S.Schema<SearchWebRequest>,
+  output: __S(827, __c103, 3) as any as S.Schema<SearchWebResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -4018,8 +4065,8 @@ export const setSessionLabels: API.OperationMethod<
   SetSessionLabelsError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(816, __c102, 0) as any as S.Schema<SetSessionLabelsRequest>,
-  output: __S(817, __c102, 1) as any as S.Schema<SetSessionLabelsResponse>,
+  input: __S(832, __c104, 0) as any as S.Schema<SetSessionLabelsRequest>,
+  output: __S(833, __c104, 1) as any as S.Schema<SetSessionLabelsResponse>,
   errors: [BadRequest, NotFound, UnprocessableEntity],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -4036,8 +4083,8 @@ export const stopAgentRun: API.OperationMethod<
   StopAgentRunError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(824, __c103, 0) as any as S.Schema<StopAgentRunRequest>,
-  output: __S(648, __c81, 0) as any as S.Schema<StopAgentRunResponse>,
+  input: __S(840, __c105, 0) as any as S.Schema<StopAgentRunRequest>,
+  output: __S(656, __c82, 0) as any as S.Schema<StopAgentRunResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -4054,7 +4101,7 @@ export const updateAgent: API.OperationMethod<
   UpdateAgentError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(832, __c104, 0) as any as S.Schema<UpdateAgentRequest>,
+  input: __S(848, __c106, 0) as any as S.Schema<UpdateAgentRequest>,
   output: __S(752, __c94, 0) as any as S.Schema<Agent>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
@@ -4071,7 +4118,7 @@ export const updateInbox: API.OperationMethod<
   UpdateInboxError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(840, __c105, 0) as any as S.Schema<UpdateInboxRequest>,
+  input: __S(896, __c112, 0) as any as S.Schema<UpdateInboxRequest>,
   output: __S(32, __c4, 0) as any as S.Schema<Inbox>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
@@ -4089,7 +4136,7 @@ export const updateLabel: API.OperationMethod<
   UpdateLabelError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(888, __c111, 0) as any as S.Schema<UpdateLabelRequest>,
+  input: __S(904, __c113, 0) as any as S.Schema<UpdateLabelRequest>,
   output: __S(64, __c8, 0) as any as S.Schema<Label>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: BrowserbaseServiceErrors,
@@ -4107,7 +4154,7 @@ export const updateNavigationPolicy: API.OperationMethod<
   UpdateNavigationPolicyError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(896, __c112, 0) as any as S.Schema<UpdateNavigationPolicyRequest>,
+  input: __S(912, __c114, 0) as any as S.Schema<UpdateNavigationPolicyRequest>,
   output: __S(90, __c11, 2) as any as S.Schema<NavigationPolicy>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
@@ -4125,7 +4172,7 @@ export const updateSecret: API.OperationMethod<
   UpdateSecretError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(904, __c113, 0) as any as S.Schema<UpdateSecretRequest>,
+  input: __S(920, __c115, 0) as any as S.Schema<UpdateSecretRequest>,
   output: __S(104, __c13, 0) as any as S.Schema<Secret>,
   errors: [BadRequest, NotFound],
   serviceErrors: BrowserbaseServiceErrors,
@@ -4143,8 +4190,8 @@ export const updateSession: API.OperationMethod<
   UpdateSessionError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(912, __c114, 0) as any as S.Schema<UpdateSessionRequest>,
-  output: __S(736, __c92, 0) as any as S.Schema<Session>,
+  input: __S(928, __c116, 0) as any as S.Schema<UpdateSessionRequest>,
+  output: __S(776, __c97, 0) as any as S.Schema<Session>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -4161,8 +4208,8 @@ export const updateWebhook: API.OperationMethod<
   UpdateWebhookError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(920, __c115, 0) as any as S.Schema<UpdateWebhookRequest>,
-  output: __S(528, __c66, 0) as any as S.Schema<Webhook>,
+  input: __S(936, __c117, 0) as any as S.Schema<UpdateWebhookRequest>,
+  output: __S(544, __c68, 0) as any as S.Schema<Webhook>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -4179,8 +4226,8 @@ export const uploadCertificate: API.OperationMethod<
   UploadCertificateError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c116, 0) as any as S.Schema<UploadCertificateRequest>,
-  output: __S(288, __c36, 0) as any as S.Schema<Certificate>,
+  input: __S(944, __c118, 0) as any as S.Schema<UploadCertificateRequest>,
+  output: __S(296, __c37, 0) as any as S.Schema<Certificate>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -4197,8 +4244,8 @@ export const uploadExtension: API.OperationMethod<
   UploadExtensionError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(936, __c117, 0) as any as S.Schema<UploadExtensionRequest>,
-  output: __S(328, __c41, 0) as any as S.Schema<Extension>,
+  input: __S(952, __c119, 0) as any as S.Schema<UploadExtensionRequest>,
+  output: __S(336, __c42, 0) as any as S.Schema<Extension>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -4215,8 +4262,8 @@ export const uploadSessionFile: API.OperationMethod<
   UploadSessionFileError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c118, 0) as any as S.Schema<UploadSessionFileRequest>,
-  output: __S(945, __c118, 1) as any as S.Schema<UploadSessionFileResponse>,
+  input: __S(960, __c120, 0) as any as S.Schema<UploadSessionFileRequest>,
+  output: __S(961, __c120, 1) as any as S.Schema<UploadSessionFileResponse>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
   protocol: BrowserbaseProtocol,
@@ -4232,7 +4279,7 @@ export const verifyInboxDomain: API.OperationMethod<
   VerifyInboxDomainError,
   BrowserbaseOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(952, __c119, 0) as any as S.Schema<VerifyInboxDomainRequest>,
+  input: __S(968, __c121, 0) as any as S.Schema<VerifyInboxDomainRequest>,
   output: __S(50, __c6, 2) as any as S.Schema<EmailDomain>,
   errors: [],
   serviceErrors: BrowserbaseServiceErrors,
@@ -4429,6 +4476,7 @@ function __c11(j: number): any {
           domainOverrides: __S(89, __c11, 1),
           createdAt: S.String,
           updatedAt: S.String,
+          version: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NavigationPolicy" });
   }
@@ -4470,7 +4518,7 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          context: S.optional(__S(864, __c108, 0)),
+          context: S.optional(__S(872, __c109, 0)),
           extensionId: S.optional(S.String),
           viewport: S.optional(__S(112, __c14, 0)),
           blockAds: S.optional(S.Boolean),
@@ -4483,7 +4531,7 @@ function __c14(j: number): any {
           captchaInputSelector: S.optional(S.String),
           os: S.optional(S.String),
           size: S.optional(S.String),
-          allowedDomains: S.optional(__S(856, __c107, 0)),
+          allowedDomains: S.optional(__S(864, __c108, 0)),
           ignoreCertificateErrors: S.optional(S.Boolean),
           riskPolicyId: S.optional(S.String),
         }),
@@ -4491,14 +4539,14 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(856, __c107, 0)),
+          labels: S.optional(__S(864, __c108, 0)),
           projectId: S.optional(S.String),
           extensionId: S.optional(S.String),
           browserSettings: S.optional(__S(113, __c14, 1)),
           timeout: S.optional(S.Number),
           keepAlive: S.optional(S.Boolean),
           proxies: S.optional(S.Unknown),
-          proxySettings: S.optional(__S(865, __c108, 1)),
+          proxySettings: S.optional(__S(873, __c109, 1)),
           region: S.optional(S.String),
           userMetadata: S.optional(__S(760, __c95, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/sessions", code: 200 })),
@@ -4520,6 +4568,7 @@ function __c14(j: number): any {
           contextId: S.optional(S.String),
           region: S.String,
           userMetadata: S.optional(__S(760, __c95, 0)),
+          riskPolicy: S.optional(__S(120, __c15, 0)),
           connectUrl: S.String,
           seleniumRemoteUrl: S.String,
           signingKey: S.String.pipe(T.SensitiveValue({})),
@@ -4532,6 +4581,17 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.String,
+          version: S.Number,
+        }),
+      ).annotate({ identifier: "CreateSessionResponseRiskPolicy" });
+  }
+}
+function __c16(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({ method: "POST", uri: "/v1/sessions/{id}/recording/downloads", code: 200 }),
@@ -4539,7 +4599,7 @@ function __c15(j: number): any {
       ).annotate({ identifier: "CreateSessionRecordingDownloadsRequest" });
   }
 }
-function __c16(j: number): any {
+function __c17(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4562,7 +4622,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "CreateWebhookResponse" });
   }
 }
-function __c17(j: number): any {
+function __c18(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4572,7 +4632,7 @@ function __c17(j: number): any {
       ).annotate({ identifier: "DeleteAgentRequest" });
   }
 }
-function __c18(j: number): any {
+function __c19(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4585,7 +4645,7 @@ function __c18(j: number): any {
       ).annotate({ identifier: "Error402Body" });
   }
 }
-function __c19(j: number): any {
+function __c20(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4595,7 +4655,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "DeleteCertificateRequest" });
   }
 }
-function __c20(j: number): any {
+function __c21(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4605,7 +4665,7 @@ function __c20(j: number): any {
       ).annotate({ identifier: "DeleteContextRequest" });
   }
 }
-function __c21(j: number): any {
+function __c22(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4615,7 +4675,7 @@ function __c21(j: number): any {
       ).annotate({ identifier: "DeleteDownloadRequest" });
   }
 }
-function __c22(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4625,7 +4685,7 @@ function __c22(j: number): any {
       ).annotate({ identifier: "DeleteExtensionRequest" });
   }
 }
-function __c23(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4635,7 +4695,7 @@ function __c23(j: number): any {
       ).annotate({ identifier: "DeleteFunctionRequest" });
   }
 }
-function __c24(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4645,7 +4705,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "DeleteInboxRequest" });
   }
 }
-function __c25(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4655,7 +4715,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "DeleteInboxDomainRequest" });
   }
 }
-function __c26(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4665,7 +4725,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "DeleteLabelRequest" });
   }
 }
-function __c27(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4675,7 +4735,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "DeleteNavigationPolicyRequest" });
   }
 }
-function __c28(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4685,7 +4745,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "DeleteSecretRequest" });
   }
 }
-function __c29(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4695,7 +4755,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "DeleteSessionArtifactsRequest" });
   }
 }
-function __c30(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4705,7 +4765,7 @@ function __c30(j: number): any {
       ).annotate({ identifier: "DeleteWebhookRequest" });
   }
 }
-function __c31(j: number): any {
+function __c32(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4718,7 +4778,7 @@ function __c31(j: number): any {
       ).annotate({ identifier: "DetachFunctionSecretRequest" });
   }
 }
-function __c32(j: number): any {
+function __c33(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4730,7 +4790,7 @@ function __c32(j: number): any {
           format: S.optional(S.Unknown),
           schema: S.optional(__S(760, __c95, 0)),
           contextId: S.optional(S.String),
-          allowedDomains: S.optional(__S(856, __c107, 0)),
+          allowedDomains: S.optional(__S(864, __c108, 0)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/fetch", code: 200 })),
       ).annotate({ identifier: "FetchPageRequest" });
     case 1:
@@ -4740,7 +4800,7 @@ function __c32(j: number): any {
         S.Struct({
           id: S.String,
           statusCode: S.Number,
-          headers: __S(257, __c32, 1),
+          headers: __S(265, __c33, 1),
           content: S.Unknown,
           contentType: S.String,
           encoding: S.String,
@@ -4748,7 +4808,7 @@ function __c32(j: number): any {
       ).annotate({ identifier: "FetchPageResponse" });
   }
 }
-function __c33(j: number): any {
+function __c34(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4758,7 +4818,7 @@ function __c33(j: number): any {
       ).annotate({ identifier: "GetAgentRequest" });
   }
 }
-function __c34(j: number): any {
+function __c35(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4768,7 +4828,7 @@ function __c34(j: number): any {
       ).annotate({ identifier: "GetAgentRunRequest" });
   }
 }
-function __c35(j: number): any {
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4778,7 +4838,7 @@ function __c35(j: number): any {
       ).annotate({ identifier: "GetCertificateRequest" });
   }
 }
-function __c36(j: number): any {
+function __c37(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4791,7 +4851,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "Certificate" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4811,7 +4871,7 @@ function __c37(j: number): any {
       ).annotate({ identifier: "Context" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4821,7 +4881,7 @@ function __c38(j: number): any {
       ).annotate({ identifier: "GetDownloadRequest" });
   }
 }
-function __c39(j: number): any {
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4837,7 +4897,7 @@ function __c39(j: number): any {
       ).annotate({ identifier: "Download" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4847,7 +4907,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "GetExtensionRequest" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4861,7 +4921,7 @@ function __c41(j: number): any {
       ).annotate({ identifier: "Extension" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4871,7 +4931,7 @@ function __c42(j: number): any {
       ).annotate({ identifier: "GetFunctionRequest" });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4881,7 +4941,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetFunctionBuildRequest" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4898,7 +4958,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "FunctionVersion" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4909,13 +4969,13 @@ function __c45(j: number): any {
       ).annotate({ identifier: "FunctionBuildCause" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           entrypoint: S.String,
-          functionNames: S.optional(__S(856, __c107, 0)),
+          functionNames: S.optional(__S(864, __c108, 0)),
         }),
       ).annotate({ identifier: "FunctionBuildRequest" });
     case 1:
@@ -4926,30 +4986,30 @@ function __c46(j: number): any {
           name: S.String,
           createdAt: S.String,
           updatedAt: S.String,
-          createdVersion: __S(352, __c44, 0),
+          createdVersion: __S(360, __c45, 0),
         }),
       ).annotate({ identifier: "FunctionBuildBuiltFunctionsItem" });
     case 2:
-      return S.Array(__S(369, __c46, 1));
+      return S.Array(__S(377, __c47, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           id: S.String,
           projectId: S.String,
-          request: __S(368, __c46, 0),
+          request: __S(376, __c47, 0),
           status: S.String,
           createdAt: S.String,
           updatedAt: S.String,
           startedAt: S.String,
           endedAt: S.optional(S.String),
           expiresAt: S.String,
-          builtFunctions: S.optional(__S(370, __c46, 2)),
-          cause: S.optional(__S(360, __c45, 0)),
+          builtFunctions: S.optional(__S(378, __c47, 2)),
+          cause: S.optional(__S(368, __c46, 0)),
         }),
       ).annotate({ identifier: "FunctionBuild" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4959,7 +5019,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "GetFunctionBuildLogsRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4969,17 +5029,17 @@ function __c48(j: number): any {
         }),
       ).annotate({ identifier: "FunctionBuildLog" });
     case 1:
-      return S.Array(__S(384, __c48, 0));
+      return S.Array(__S(392, __c49, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          logs: __S(385, __c48, 1),
+          logs: __S(393, __c49, 1),
           total: S.Number,
         }),
       ).annotate({ identifier: "GetFunctionBuildLogsResponse" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4989,7 +5049,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "GetFunctionVersionRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4999,7 +5059,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetInboxRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5009,7 +5069,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetInboxDomainRequest" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5034,12 +5094,12 @@ function __c52(j: number): any {
           startedAt: S.String,
           endedAt: S.optional(S.String),
           expiresAt: S.String,
-          cause: S.optional(__S(360, __c45, 0)),
+          cause: S.optional(__S(368, __c46, 0)),
         }),
       ).annotate({ identifier: "GetInvocationResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5049,7 +5109,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetInvocationLogsRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5059,7 +5119,24 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetNavigationPolicyRequest" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          version: S.Number.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/v1/navigation-policies/{id}/versions/{version}",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetNavigationPolicyVersionRequest" });
+  }
+}
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5069,7 +5146,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetProjectRequest" });
   }
 }
-function __c56(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5085,7 +5162,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "Project" });
   }
 }
-function __c57(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5102,7 +5179,7 @@ function __c57(j: number): any {
       ).annotate({ identifier: "ProjectUsage" });
   }
 }
-function __c58(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5112,7 +5189,7 @@ function __c58(j: number): any {
       ).annotate({ identifier: "GetSecretRequest" });
   }
 }
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5127,7 +5204,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "SecretsKeypair" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5144,7 +5221,7 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "GetSessionResponseLabelsItem" });
     case 2:
-      return S.Array(__S(481, __c60, 1));
+      return S.Array(__S(497, __c62, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -5162,7 +5239,8 @@ function __c60(j: number): any {
           contextId: S.optional(S.String),
           region: S.String,
           userMetadata: S.optional(__S(760, __c95, 0)),
-          labels: S.optional(__S(482, __c60, 2)),
+          riskPolicy: S.optional(__S(120, __c15, 0)),
+          labels: S.optional(__S(498, __c62, 2)),
           connectUrl: S.optional(S.String),
           seleniumRemoteUrl: S.optional(S.String),
           signingKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
@@ -5170,7 +5248,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "GetSessionResponse" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5191,19 +5269,19 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "SessionLiveUrlsPagesItem" });
     case 2:
-      return S.Array(__S(489, __c61, 1));
+      return S.Array(__S(505, __c63, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           debuggerFullscreenUrl: S.String,
           debuggerUrl: S.String,
-          pages: __S(490, __c61, 2),
+          pages: __S(506, __c63, 2),
           wsUrl: S.String,
         }),
       ).annotate({ identifier: "SessionLiveUrls" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5233,22 +5311,22 @@ function __c62(j: number): any {
           method: S.String,
           pageId: S.Number,
           sessionId: S.String,
-          request: S.optional(__S(497, __c62, 1)),
-          response: S.optional(__S(498, __c62, 2)),
+          request: S.optional(__S(513, __c64, 1)),
+          response: S.optional(__S(514, __c64, 2)),
           timestamp: S.optional(S.Number),
           frameId: S.optional(S.String),
           loaderId: S.optional(S.String),
         }),
       ).annotate({ identifier: "SessionLog" });
     case 4:
-      return S.Array(__S(499, __c62, 3));
+      return S.Array(__S(515, __c64, 3));
     case 5:
-      return S.suspend(() => __S(500, __c62, 4).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(516, __c64, 4).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetSessionLogsResponse",
       });
   }
 }
-function __c63(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5266,17 +5344,17 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "ReplayPage" });
     case 2:
-      return S.Array(__S(505, __c63, 1));
+      return S.Array(__S(521, __c65, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pages: __S(506, __c63, 2),
+          pages: __S(522, __c65, 2),
           pageCount: S.Number,
         }),
       ).annotate({ identifier: "GetSessionReplayResponse" });
   }
 }
-function __c64(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5287,7 +5365,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "GetSessionReplayPageRequest" });
   }
 }
-function __c65(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5297,7 +5375,7 @@ function __c65(j: number): any {
       ).annotate({ identifier: "GetWebhookRequest" });
   }
 }
-function __c66(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5312,7 +5390,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "Webhook" });
   }
 }
-function __c67(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5324,9 +5402,9 @@ function __c67(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          context: S.optional(__S(864, __c108, 0)),
+          context: S.optional(__S(872, __c109, 0)),
           extensionId: S.optional(S.String),
-          viewport: S.optional(__S(536, __c67, 0)),
+          viewport: S.optional(__S(552, __c69, 0)),
           blockAds: S.optional(S.Boolean),
           solveCaptchas: S.optional(S.Boolean),
           recordSession: S.optional(S.Boolean),
@@ -5337,7 +5415,7 @@ function __c67(j: number): any {
           captchaInputSelector: S.optional(S.String),
           os: S.optional(S.String),
           size: S.optional(S.String),
-          allowedDomains: S.optional(__S(856, __c107, 0)),
+          allowedDomains: S.optional(__S(864, __c108, 0)),
           ignoreCertificateErrors: S.optional(S.Boolean),
           riskPolicyId: S.optional(S.String),
         }),
@@ -5345,11 +5423,11 @@ function __c67(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          labels: S.optional(__S(856, __c107, 0)),
+          labels: S.optional(__S(864, __c108, 0)),
           extensionId: S.optional(S.String),
-          browserSettings: S.optional(__S(537, __c67, 1)),
+          browserSettings: S.optional(__S(553, __c69, 1)),
           proxies: S.optional(S.Unknown),
-          proxySettings: S.optional(__S(865, __c108, 1)),
+          proxySettings: S.optional(__S(873, __c109, 1)),
           userMetadata: S.optional(__S(760, __c95, 0)),
           timeout: S.optional(S.Number),
         }),
@@ -5359,12 +5437,12 @@ function __c67(j: number): any {
         S.Struct({
           id: S.String.pipe(T.Label()),
           params: S.optional(__S(760, __c95, 0)),
-          sessionCreateParams: S.optional(__S(538, __c67, 2)),
+          sessionCreateParams: S.optional(__S(554, __c69, 2)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/functions/{id}/invoke", code: 200 })),
       ).annotate({ identifier: "InvokeFunctionRequest" });
   }
 }
-function __c68(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5390,21 +5468,21 @@ function __c68(j: number): any {
         S.Struct({
           id: S.String,
           createdAt: S.String,
-          message: __S(545, __c68, 1),
+          message: __S(561, __c70, 1),
         }),
       ).annotate({ identifier: "ListAgentRunMessagesResponseDataItem" });
     case 3:
-      return S.Array(__S(546, __c68, 2));
+      return S.Array(__S(562, __c70, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          data: __S(547, __c68, 3),
+          data: __S(563, __c70, 3),
           nextSince: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListAgentRunMessagesResponse" });
   }
 }
-function __c69(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5418,18 +5496,18 @@ function __c69(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/agents/runs", code: 200 })),
       ).annotate({ identifier: "ListAgentRunsRequest" });
     case 1:
-      return S.Array(__S(873, __c109, 1));
+      return S.Array(__S(881, __c110, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(553, __c69, 1),
+          data: __S(569, __c71, 1),
           limit: S.Number,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListAgentRunsResponse" });
   }
 }
-function __c70(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5445,28 +5523,28 @@ function __c70(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(561, __c70, 1),
+          data: __S(577, __c72, 1),
           limit: S.Number,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListAgentsResponse" });
   }
 }
-function __c71(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/certificates", code: 200 })),
       ).annotate({ identifier: "ListCertificatesRequest" });
     case 1:
-      return S.Array(__S(288, __c36, 0));
+      return S.Array(__S(296, __c37, 0));
     case 2:
-      return S.suspend(() => __S(569, __c71, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(585, __c73, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListCertificatesResponse",
       });
   }
 }
-function __c72(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5488,17 +5566,17 @@ function __c72(j: number): any {
         }),
       ).annotate({ identifier: "ContextCookie" });
     case 2:
-      return S.Array(__S(577, __c72, 1));
+      return S.Array(__S(593, __c74, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          cookies: __S(578, __c72, 2),
+          cookies: __S(594, __c74, 2),
           savedAt: S.String,
         }),
       ).annotate({ identifier: "ListContextCookiesResponse" });
   }
 }
-function __c73(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5515,11 +5593,11 @@ function __c73(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/downloads", code: 200 })),
       ).annotate({ identifier: "ListDownloadsRequest" });
     case 1:
-      return S.Array(__S(312, __c39, 0));
+      return S.Array(__S(320, __c40, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          downloads: __S(585, __c73, 1),
+          downloads: __S(601, __c75, 1),
           total: S.Number,
           limit: S.Number,
           offset: S.Number,
@@ -5527,7 +5605,7 @@ function __c73(j: number): any {
       ).annotate({ identifier: "ListDownloadsResponse" });
   }
 }
-function __c74(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5538,17 +5616,17 @@ function __c74(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/functions/builds", code: 200 })),
       ).annotate({ identifier: "ListFunctionBuildsRequest" });
     case 1:
-      return S.Array(__S(371, __c46, 3));
+      return S.Array(__S(379, __c47, 3));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(593, __c74, 1),
+          data: __S(609, __c76, 1),
           total: S.Number,
         }),
       ).annotate({ identifier: "ListFunctionBuildsResponse" });
   }
 }
-function __c75(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5560,19 +5638,19 @@ function __c75(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(608, __c76, 0),
+          data: __S(624, __c78, 0),
           total: S.Number,
         }),
       ).annotate({ identifier: "ListFunctionsResponse" });
   }
 }
-function __c76(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(64, __c8, 0));
   }
 }
-function __c77(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5586,21 +5664,38 @@ function __c77(j: number): any {
       ).annotate({ identifier: "ListFunctionSecretsRequest" });
   }
 }
-function __c78(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(104, __c13, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(624, __c78, 0),
+          data: __S(640, __c80, 0),
           limit: S.Number,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListFunctionSecretsResponse" });
   }
 }
-function __c79(j: number): any {
+function __c81(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          secretId: S.String,
+        }).pipe(T.Http({ method: "POST", uri: "/v1/functions/{id}/secrets", code: 200 })),
+      ).annotate({ identifier: "AttachFunctionSecretRequest" });
+  }
+}
+function __c82(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "AttachFunctionSecretResponse" });
+  }
+}
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5633,34 +5728,17 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "Invocation" });
     case 2:
-      return S.Array(__S(633, __c79, 1));
+      return S.Array(__S(665, __c83, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          results: __S(634, __c79, 2),
+          results: __S(666, __c83, 2),
           total: S.Number,
         }),
       ).annotate({ identifier: "ListFunctionVersionInvocationsResponse" });
   }
 }
-function __c80(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          secretId: S.String,
-        }).pipe(T.Http({ method: "POST", uri: "/v1/functions/{id}/secrets", code: 200 })),
-      ).annotate({ identifier: "AttachFunctionSecretRequest" });
-  }
-}
-function __c81(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() => S.Struct({})).annotate({ identifier: "AttachFunctionSecretResponse" });
-  }
-}
-function __c82(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5671,17 +5749,17 @@ function __c82(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/functions/{id}/versions", code: 200 })),
       ).annotate({ identifier: "ListFunctionVersionsRequest" });
     case 1:
-      return S.Array(__S(352, __c44, 0));
+      return S.Array(__S(360, __c45, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          results: __S(657, __c82, 1),
+          results: __S(673, __c84, 1),
           total: S.Number,
         }),
       ).annotate({ identifier: "ListFunctionVersionsResponse" });
   }
 }
-function __c83(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5704,18 +5782,18 @@ function __c83(j: number): any {
         }),
       ).annotate({ identifier: "ListedEmailDomain" });
     case 2:
-      return S.Array(__S(665, __c83, 1));
+      return S.Array(__S(681, __c85, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(666, __c83, 2),
+          data: __S(682, __c85, 2),
           limit: S.Number,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListInboxDomainsResponse" });
   }
 }
-function __c84(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5729,14 +5807,14 @@ function __c84(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(673, __c84, 1),
+          data: __S(689, __c86, 1),
           limit: S.Number,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListInboxesResponse" });
   }
 }
-function __c85(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5752,7 +5830,7 @@ function __c85(j: number): any {
         S.Struct({
           id: S.String,
           from: S.String,
-          to: __S(856, __c107, 0),
+          to: __S(864, __c108, 0),
           subject: S.String,
           code: S.NullOr(S.String),
           text: S.NullOr(S.String),
@@ -5763,18 +5841,18 @@ function __c85(j: number): any {
         }),
       ).annotate({ identifier: "InboxMessage" });
     case 2:
-      return S.Array(__S(681, __c85, 1));
+      return S.Array(__S(697, __c87, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(682, __c85, 2),
+          data: __S(698, __c87, 2),
           limit: S.Number,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListInboxMessagesResponse" });
   }
 }
-function __c86(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5786,14 +5864,14 @@ function __c86(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(608, __c76, 0),
+          data: __S(624, __c78, 0),
           limit: S.Number,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListLabelsResponse" });
   }
 }
-function __c87(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5804,26 +5882,26 @@ function __c87(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(697, __c87, 1),
+          data: __S(713, __c89, 1),
         }),
       ).annotate({ identifier: "ListNavigationPoliciesResponse" });
   }
 }
-function __c88(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({}).pipe(T.Http({ method: "GET", uri: "/v1/projects", code: 200 })),
       ).annotate({ identifier: "ListProjectsRequest" });
     case 1:
-      return S.Array(__S(448, __c56, 0));
+      return S.Array(__S(464, __c58, 0));
     case 2:
-      return S.suspend(() => __S(705, __c88, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(721, __c90, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListProjectsResponse",
       });
   }
 }
-function __c89(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5836,7 +5914,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "ListSecretsRequest" });
   }
 }
-function __c90(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5854,53 +5932,13 @@ function __c90(j: number): any {
         }),
       ).annotate({ identifier: "RecordingDownload" });
     case 2:
-      return S.Array(__S(721, __c90, 1));
+      return S.Array(__S(737, __c92, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          downloads: __S(722, __c90, 2),
+          downloads: __S(738, __c92, 2),
         }),
       ).annotate({ identifier: "ListSessionRecordingDownloadsResponse" });
-  }
-}
-function __c91(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          status: S.optional(S.String.pipe(T.Query())),
-          q: S.optional(S.String.pipe(T.Query())),
-        }).pipe(T.Http({ method: "GET", uri: "/v1/sessions", code: 200 })),
-      ).annotate({ identifier: "ListSessionsRequest" });
-    case 1:
-      return S.Array(__S(736, __c92, 0));
-    case 2:
-      return S.suspend(() => __S(729, __c91, 1).pipe(T.RawResponseRoot())).annotate({
-        identifier: "ListSessionsResponse",
-      });
-  }
-}
-function __c92(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String,
-          createdAt: S.String,
-          updatedAt: S.String,
-          projectId: S.String,
-          startedAt: S.String,
-          endedAt: S.optional(S.String),
-          expiresAt: S.String,
-          status: S.String,
-          size: S.optional(S.String),
-          proxyBytes: S.Number,
-          keepAlive: S.Boolean,
-          contextId: S.optional(S.String),
-          region: S.String,
-          userMetadata: S.optional(__S(760, __c95, 0)),
-        }),
-      ).annotate({ identifier: "Session" });
   }
 }
 function __c93(j: number): any {
@@ -5941,6 +5979,47 @@ function __c96(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          status: S.optional(S.String.pipe(T.Query())),
+          q: S.optional(S.String.pipe(T.Query())),
+        }).pipe(T.Http({ method: "GET", uri: "/v1/sessions", code: 200 })),
+      ).annotate({ identifier: "ListSessionsRequest" });
+    case 1:
+      return S.Array(__S(776, __c97, 0));
+    case 2:
+      return S.suspend(() => __S(769, __c96, 1).pipe(T.RawResponseRoot())).annotate({
+        identifier: "ListSessionsResponse",
+      });
+  }
+}
+function __c97(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          createdAt: S.String,
+          updatedAt: S.String,
+          projectId: S.String,
+          startedAt: S.String,
+          endedAt: S.optional(S.String),
+          expiresAt: S.String,
+          status: S.String,
+          size: S.optional(S.String),
+          proxyBytes: S.Number,
+          keepAlive: S.Boolean,
+          contextId: S.optional(S.String),
+          region: S.String,
+          userMetadata: S.optional(__S(760, __c95, 0)),
+          riskPolicy: S.optional(__S(120, __c15, 0)),
+        }),
+      ).annotate({ identifier: "Session" });
+  }
+}
+function __c98(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           limit: S.optional(S.Number.pipe(T.Query())),
           cursor: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/v1/static-proxies", code: 200 })),
@@ -5953,18 +6032,18 @@ function __c96(j: number): any {
         }),
       ).annotate({ identifier: "StaticProxy" });
     case 2:
-      return S.Array(__S(769, __c96, 1));
+      return S.Array(__S(785, __c98, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          data: __S(770, __c96, 2),
+          data: __S(786, __c98, 2),
           limit: S.Number,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListStaticProxiesResponse" });
   }
 }
-function __c97(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5974,18 +6053,18 @@ function __c97(j: number): any {
         }).pipe(T.Http({ method: "GET", uri: "/v1/webhooks", code: 200 })),
       ).annotate({ identifier: "ListWebhooksRequest" });
     case 1:
-      return S.Array(__S(528, __c66, 0));
+      return S.Array(__S(544, __c68, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(777, __c97, 1),
+          data: __S(793, __c99, 1),
           limit: S.Number,
           nextCursor: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "ListWebhooksResponse" });
   }
 }
-function __c98(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -5995,19 +6074,19 @@ function __c98(j: number): any {
       ).annotate({ identifier: "RecoverFunctionRequest" });
   }
 }
-function __c99(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           runId: S.String.pipe(T.Label()),
           task: S.optional(S.String),
-          variables: S.optional(__S(881, __c110, 1)),
+          variables: S.optional(__S(889, __c111, 1)),
         }).pipe(T.Http({ method: "POST", uri: "/v1/agents/runs/{runId}/resume", code: 200 })),
       ).annotate({ identifier: "ResumeAgentRunRequest" });
   }
 }
-function __c100(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6024,15 +6103,15 @@ function __c100(j: number): any {
       ).annotate({ identifier: "RotateWebhookSecretResponse" });
   }
 }
-function __c101(j: number): any {
+function __c103(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           query: S.String,
           numResults: S.optional(S.Number),
-          includeDomains: S.optional(__S(856, __c107, 0)),
-          excludeDomains: S.optional(__S(856, __c107, 0)),
+          includeDomains: S.optional(__S(864, __c108, 0)),
+          excludeDomains: S.optional(__S(864, __c108, 0)),
           startPublishedDate: S.optional(S.String),
           endPublishedDate: S.optional(S.String),
           category: S.optional(S.String),
@@ -6055,11 +6134,11 @@ function __c101(j: number): any {
           publishedDate: S.optional(S.String),
           image: S.optional(S.String),
           favicon: S.optional(S.String),
-          excerpts: S.optional(__S(856, __c107, 0)),
+          excerpts: S.optional(__S(864, __c108, 0)),
         }),
       ).annotate({ identifier: "SearchWebResponseResultsItem" });
     case 2:
-      return S.Array(__S(809, __c101, 1));
+      return S.Array(__S(825, __c103, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6067,29 +6146,29 @@ function __c101(j: number): any {
           query: S.String,
           provider: S.optional(S.String),
           mode: S.optional(S.String),
-          results: __S(810, __c101, 2),
+          results: __S(826, __c103, 2),
         }),
       ).annotate({ identifier: "SearchWebResponse" });
   }
 }
-function __c102(j: number): any {
+function __c104(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.String.pipe(T.Label()),
-          labels: __S(856, __c107, 0),
+          labels: __S(864, __c108, 0),
         }).pipe(T.Http({ method: "PUT", uri: "/v1/sessions/{id}/labels", code: 200 })),
       ).annotate({ identifier: "SetSessionLabelsRequest" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          labels: __S(608, __c76, 0),
+          labels: __S(624, __c78, 0),
         }),
       ).annotate({ identifier: "SetSessionLabelsResponse" });
   }
 }
-function __c103(j: number): any {
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6099,7 +6178,7 @@ function __c103(j: number): any {
       ).annotate({ identifier: "StopAgentRunRequest" });
   }
 }
-function __c104(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6112,26 +6191,15 @@ function __c104(j: number): any {
       ).annotate({ identifier: "UpdateAgentRequest" });
   }
 }
-function __c105(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String.pipe(T.Label()),
-          name: S.NullOr(S.String),
-        }).pipe(T.Http({ method: "PATCH", uri: "/v1/emails/inboxes/{id}", code: 200 })),
-      ).annotate({ identifier: "UpdateInboxRequest" });
-  }
-}
-function __c106(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          context: S.optional(__S(864, __c108, 0)),
+          context: S.optional(__S(872, __c109, 0)),
           proxies: S.optional(S.Unknown),
-          proxySettings: S.optional(__S(865, __c108, 1)),
-          allowedDomains: S.optional(__S(856, __c107, 0)),
+          proxySettings: S.optional(__S(873, __c109, 1)),
+          allowedDomains: S.optional(__S(864, __c108, 0)),
           ignoreCertificateErrors: S.optional(S.Boolean),
           verified: S.optional(S.Boolean),
           recordSession: S.optional(S.Boolean),
@@ -6144,20 +6212,20 @@ function __c106(j: number): any {
           agentId: S.optional(S.String),
           task: S.String,
           resultSchema: S.optional(__S(760, __c95, 0)),
-          browserSettings: S.optional(__S(848, __c106, 0)),
-          variables: S.optional(__S(881, __c110, 1)),
+          browserSettings: S.optional(__S(856, __c107, 0)),
+          variables: S.optional(__S(889, __c111, 1)),
           pauseWhen: S.optional(S.String),
         }).pipe(T.Http({ method: "POST", uri: "/v1/agents/runs", code: 200 })),
       ).annotate({ identifier: "CreateAgentRunRequest" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6169,12 +6237,12 @@ function __c108(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          caCertificates: S.optional(__S(856, __c107, 0)),
+          caCertificates: S.optional(__S(864, __c108, 0)),
         }),
       ).annotate({ identifier: "CreateAgentRunRequestBrowserSettingsProxySettings" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6194,7 +6262,7 @@ function __c109(j: number): any {
           sandboxId: S.optional(S.String),
           resultSchema: S.optional(__S(760, __c95, 0)),
           result: S.optional(__S(760, __c95, 0)),
-          cause: S.optional(__S(872, __c109, 0)),
+          cause: S.optional(__S(880, __c110, 0)),
           startedAt: S.optional(S.String),
           endedAt: S.optional(S.String),
           createdAt: S.String,
@@ -6203,7 +6271,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "AgentRun" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6213,10 +6281,21 @@ function __c110(j: number): any {
         }),
       ).annotate({ identifier: "CreateAgentRunRequestVariablesValue" });
     case 1:
-      return S.Record(S.String, __S(880, __c110, 0));
+      return S.Record(S.String, __S(888, __c111, 0));
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          name: S.NullOr(S.String),
+        }).pipe(T.Http({ method: "PATCH", uri: "/v1/emails/inboxes/{id}", code: 200 })),
+      ).annotate({ identifier: "UpdateInboxRequest" });
+  }
+}
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6227,7 +6306,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UpdateLabelRequest" });
   }
 }
-function __c112(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6245,7 +6324,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "UpdateNavigationPolicyRequest" });
   }
 }
-function __c113(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6257,7 +6336,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "UpdateSecretRequest" });
   }
 }
-function __c114(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6268,7 +6347,7 @@ function __c114(j: number): any {
       ).annotate({ identifier: "UpdateSessionRequest" });
   }
 }
-function __c115(j: number): any {
+function __c117(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6280,7 +6359,7 @@ function __c115(j: number): any {
       ).annotate({ identifier: "UpdateWebhookRequest" });
   }
 }
-function __c116(j: number): any {
+function __c118(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6292,7 +6371,7 @@ function __c116(j: number): any {
       ).annotate({ identifier: "UploadCertificateRequest" });
   }
 }
-function __c117(j: number): any {
+function __c119(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6304,7 +6383,7 @@ function __c117(j: number): any {
       ).annotate({ identifier: "UploadExtensionRequest" });
   }
 }
-function __c118(j: number): any {
+function __c120(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6328,7 +6407,7 @@ function __c118(j: number): any {
       ).annotate({ identifier: "UploadSessionFileResponse" });
   }
 }
-function __c119(j: number): any {
+function __c121(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
