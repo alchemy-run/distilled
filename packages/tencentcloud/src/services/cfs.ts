@@ -153,6 +153,7 @@ export interface CreateCfsFileSystemRequest {
   CfsVersion?: string | undefined;
   MetaType?: string | undefined;
   Scenario?: string | undefined;
+  CacheSize?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -4337,6 +4338,7 @@ function __c69(j: number): any {
           CfsVersion: S.optional(S.String),
           MetaType: S.optional(S.String),
           Scenario: S.optional(S.String),
+          CacheSize: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cfs", version: "2019-07-19", action: "CreateCfsFileSystem" })),
       ).annotate({ identifier: "CreateCfsFileSystemRequest" });

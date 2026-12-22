@@ -434,6 +434,7 @@ export interface CreateVulFixRequest {
   CreateVulFixTaskQuuids: CreateVulFixTaskQuuidsList;
   SaveDays: number;
   SnapshotName?: string | undefined;
+  SnapshotExceptionQuuids?: StringList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -25539,6 +25540,7 @@ function __c204(j: number): any {
           CreateVulFixTaskQuuids: __S(3265, __c204, 1),
           SaveDays: S.Number,
           SnapshotName: S.optional(S.String),
+          SnapshotExceptionQuuids: S.optional(__S(96, __c6, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "cwp", version: "2018-02-28", action: "CreateVulFix" })),
       ).annotate({ identifier: "CreateVulFixRequest" });
