@@ -3790,7 +3790,7 @@ export const deletePostgres: API.OperationMethod<
   span: "DeletePostgres",
 }));
 
-export type DeletePostgresAttachmentError = NotFound | FlyIoOpError;
+export type DeletePostgresAttachmentError = NotFound | Gone | FlyIoOpError;
 /** Detach Cluster from App Detach a specific cluster from a Fly app. */
 export const deletePostgresAttachment: API.OperationMethod<
   DeletePostgresAttachmentRequest,
@@ -3800,7 +3800,7 @@ export const deletePostgresAttachment: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2048, __c64, 0) as any as S.Schema<DeletePostgresAttachmentRequest>,
   output: __S(1408, __c44, 0) as any as S.Schema<DeletePostgresAttachmentResponse>,
-  errors: [NotFound],
+  errors: [NotFound, Gone],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
@@ -3808,7 +3808,7 @@ export const deletePostgresAttachment: API.OperationMethod<
   span: "DeletePostgresAttachment",
 }));
 
-export type DeletePostgresDatabaseError = BadRequest | NotFound | FlyIoOpError;
+export type DeletePostgresDatabaseError = BadRequest | NotFound | Gone | FlyIoOpError;
 /** Drop Database Delete a specific database within a cluster, along with objects that depend on it. */
 export const deletePostgresDatabase: API.OperationMethod<
   DeletePostgresDatabaseRequest,
@@ -3818,7 +3818,7 @@ export const deletePostgresDatabase: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2080, __c65, 0) as any as S.Schema<DeletePostgresDatabaseRequest>,
   output: __S(1472, __c46, 0) as any as S.Schema<PostgresDatabaseResponse>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, Gone],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
@@ -3826,7 +3826,7 @@ export const deletePostgresDatabase: API.OperationMethod<
   span: "DeletePostgresDatabase",
 }));
 
-export type DeletePostgresUserError = BadRequest | NotFound | FlyIoOpError;
+export type DeletePostgresUserError = BadRequest | NotFound | Gone | FlyIoOpError;
 /** Delete User Delete a specific Postgres user within a cluster. */
 export const deletePostgresUser: API.OperationMethod<
   DeletePostgresUserRequest,
@@ -3836,7 +3836,7 @@ export const deletePostgresUser: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2112, __c66, 0) as any as S.Schema<DeletePostgresUserRequest>,
   output: __S(1408, __c44, 0) as any as S.Schema<DeletePostgresUserResponse>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, Gone],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
@@ -3908,6 +3908,7 @@ export type DisablePostgresExtensionError =
   | BadRequest
   | NotFound
   | UnprocessableEntity
+  | Gone
   | FlyIoOpError;
 /** Disable Extension Disable a specific Postgres extension within a database, optionally dropping objects that depend on it. System extensions cannot be disabled. */
 export const disablePostgresExtension: API.OperationMethod<
@@ -3918,7 +3919,7 @@ export const disablePostgresExtension: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2272, __c71, 0) as any as S.Schema<DisablePostgresExtensionRequest>,
   output: __S(1408, __c44, 0) as any as S.Schema<DisablePostgresExtensionResponse>,
-  errors: [BadRequest, NotFound, UnprocessableEntity],
+  errors: [BadRequest, NotFound, UnprocessableEntity, Gone],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
@@ -4512,7 +4513,7 @@ export const listPostgresBackups: API.OperationMethod<
   span: "ListPostgresBackups",
 }));
 
-export type ListPostgresDatabasesError = NotFound | FlyIoOpError;
+export type ListPostgresDatabasesError = NotFound | Gone | FlyIoOpError;
 /** List Databases List all databases within a specific cluster. */
 export const listPostgresDatabases: API.OperationMethod<
   ListPostgresDatabasesRequest,
@@ -4522,7 +4523,7 @@ export const listPostgresDatabases: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3520, __c110, 0) as any as S.Schema<ListPostgresDatabasesRequest>,
   output: __S(3521, __c110, 1) as any as S.Schema<ListPostgresDatabasesResponse>,
-  errors: [NotFound],
+  errors: [NotFound, Gone],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
@@ -4530,7 +4531,7 @@ export const listPostgresDatabases: API.OperationMethod<
   span: "ListPostgresDatabases",
 }));
 
-export type ListPostgresExtensionsError = BadRequest | NotFound | FlyIoOpError;
+export type ListPostgresExtensionsError = BadRequest | NotFound | Gone | FlyIoOpError;
 /** List Extensions List all extensions available within a specific database, indicating which are installed. */
 export const listPostgresExtensions: API.OperationMethod<
   ListPostgresExtensionsRequest,
@@ -4540,7 +4541,7 @@ export const listPostgresExtensions: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3552, __c111, 0) as any as S.Schema<ListPostgresExtensionsRequest>,
   output: __S(3556, __c111, 4) as any as S.Schema<ListPostgresExtensionsResponse>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, Gone],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
@@ -4566,7 +4567,7 @@ export const listPostgresPlans: API.OperationMethod<
   span: "ListPostgresPlans",
 }));
 
-export type ListPostgresUsersError = NotFound | FlyIoOpError;
+export type ListPostgresUsersError = NotFound | Gone | FlyIoOpError;
 /** List Users List all Postgres users within a specific cluster. */
 export const listPostgresUsers: API.OperationMethod<
   ListPostgresUsersRequest,
@@ -4576,7 +4577,7 @@ export const listPostgresUsers: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3616, __c113, 0) as any as S.Schema<ListPostgresUsersRequest>,
   output: __S(3618, __c113, 2) as any as S.Schema<ListPostgresUsersResponse>,
-  errors: [NotFound],
+  errors: [NotFound, Gone],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
@@ -4725,6 +4726,7 @@ export type PostgresDatabasesQueryError =
   | BadRequest
   | NotFound
   | UnprocessableEntity
+  | Gone
   | FlyIoOpError;
 /** Query Database Run read-only SQL against a database and return the final result set. The SQL runs as pg_read_all_data inside a read-only transaction with a statement timeout, so it can read every table but cannot change data or schema. Results over 1000 rows are rejected rather than truncated; add a LIMIT. System databases cannot be queried. Requires only read access to the organization. */
 export const postgresDatabasesQuery: API.OperationMethod<
@@ -4735,7 +4737,7 @@ export const postgresDatabasesQuery: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3904, __c122, 0) as any as S.Schema<PostgresDatabasesQueryRequest>,
   output: __S(3908, __c122, 4) as any as S.Schema<PostgresQueryResponse>,
-  errors: [BadRequest, NotFound, UnprocessableEntity],
+  errors: [BadRequest, NotFound, UnprocessableEntity, Gone],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
@@ -4743,7 +4745,7 @@ export const postgresDatabasesQuery: API.OperationMethod<
   span: "PostgresDatabasesQuery",
 }));
 
-export type PostgresQueriesActiveError = NotFound | UnprocessableEntity | FlyIoOpError;
+export type PostgresQueriesActiveError = NotFound | UnprocessableEntity | Gone | FlyIoOpError;
 /** List Active Queries List active queries in the supplied database. The database query parameter is required and must not be empty or whitespace-only. Returns full query text and durations in seconds. */
 export const postgresQueriesActive: API.OperationMethod<
   PostgresQueriesActiveRequest,
@@ -4753,7 +4755,7 @@ export const postgresQueriesActive: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3936, __c123, 0) as any as S.Schema<PostgresQueriesActiveRequest>,
   output: __S(3939, __c123, 3) as any as S.Schema<ListPostgresActiveQueriesResponse>,
-  errors: [NotFound, UnprocessableEntity],
+  errors: [NotFound, UnprocessableEntity, Gone],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
@@ -4779,7 +4781,7 @@ export const postgresQueriesSlow: API.OperationMethod<
   span: "PostgresQueriesSlow",
 }));
 
-export type PostgresUsersCredentialsError = BadRequest | NotFound | FlyIoOpError;
+export type PostgresUsersCredentialsError = BadRequest | NotFound | Gone | FlyIoOpError;
 /** Get User Credentials Get the connection credentials for a specific Postgres user within a cluster. */
 export const postgresUsersCredentials: API.OperationMethod<
   PostgresUsersCredentialsRequest,
@@ -4789,7 +4791,7 @@ export const postgresUsersCredentials: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4096, __c128, 0) as any as S.Schema<PostgresUsersCredentialsRequest>,
   output: __S(4129, __c129, 1) as any as S.Schema<GetPostgresUserCredentialsResponse>,
-  errors: [BadRequest, NotFound],
+  errors: [BadRequest, NotFound, Gone],
   serviceErrors: FlyIoServiceErrors,
   protocol: FlyIoProtocol,
   retry: Retry.Retry,
