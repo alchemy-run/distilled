@@ -757,6 +757,7 @@ export type PaymentProcessor =
   | "nmi_direct"
   | "mvb"
   | "fifththird"
+  | "worldpaycanada"
   | "natwest"
   | "crb"
   | "highnote"
@@ -3406,6 +3407,7 @@ export type RoutingTarget =
   | "nmi_direct"
   | "mvb"
   | "fifththird"
+  | "worldpaycanada"
   | "natwest"
   | "crb"
   | "highnote"
@@ -3514,6 +3516,10 @@ export interface IPaymentStringCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | null | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  /** The decline came from Coinflow before the charge reached the card network. */
+  declinedBeforeNetwork?: boolean | undefined;
+  /** Mastercard merchant advice code returned with a decline. */
+  merchantAdviceCode?: string | undefined;
   /** Mastercard Transaction Link ID. */
   tlid?: string | undefined;
   /** Merchant that supplied an external `networkTransactionId`. */
@@ -4578,6 +4584,10 @@ export interface IPaymentMongooseTypesObjectIdCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | null | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  /** The decline came from Coinflow before the charge reached the card network. */
+  declinedBeforeNetwork?: boolean | undefined;
+  /** Mastercard merchant advice code returned with a decline. */
+  merchantAdviceCode?: string | undefined;
   /** Mastercard Transaction Link ID. */
   tlid?: string | undefined;
   /** Merchant that supplied an external `networkTransactionId`. */
