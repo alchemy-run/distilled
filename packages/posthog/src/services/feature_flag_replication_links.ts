@@ -49,7 +49,7 @@ export interface FeatureFlagReplicationLink {
 export interface FeatureFlagReplicationLinksDestroyRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
-  id: string;
+  id: number;
 }
 export interface FeatureFlagReplicationLinksDestroyResponse {}
 export interface ListFeatureFlagReplicationLinksRequest {
@@ -157,7 +157,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
-          id: S.String.pipe(T.Label()),
+          id: S.Number.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",

@@ -485,6 +485,8 @@ export interface BoardListItem {
   created_by: UserBasic | null;
   /** When the requesting user last opened the board, or null if never. */
   last_viewed_at: string | null;
+  /** Where the board sits in the project tree, such as `Growth/Checkout health`, or null before it is filed. */
+  file_system_path: string | null;
 }
 export type PaginatedBoardListItemListResultsList = Array<BoardListItem>;
 export interface PaginatedBoardListItemList {
@@ -1354,6 +1356,7 @@ function __c15(j: number): any {
           user_access_level: S.NullOr(S.String),
           created_by: S.NullOr(__S(112, __c14, 0)),
           last_viewed_at: S.NullOr(S.String),
+          file_system_path: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "BoardListItem" });
     case 1:
