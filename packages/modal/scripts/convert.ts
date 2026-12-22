@@ -88,6 +88,7 @@ const convertService = (
     skipStreaming: true,
     collectServerStreams: true,
     skipDeprecated: true,
+    binary: true,
   });
   if (result.converted === 0) {
     totalStreaming += result.skippedStreaming;

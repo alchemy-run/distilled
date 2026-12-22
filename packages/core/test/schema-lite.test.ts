@@ -69,4 +69,48 @@ describe("toEffect", () => {
       expect(EffectSchema.is(schema)(v)).toBe(true);
     }
   });
+
+  test("a decoding default fills a missing key, and leaves members without one absent", () => {
+    const lite = L.Struct({
+      name: L.String.pipe(L.withDecodingDefaultKey("")),
+      ready: L.Boolean.pipe(L.withDecodingDefaultKey(false)),
+      diskBytes: L.String.pipe(L.withDecodingDefaultKey("0")),
+      state: L.String.pipe(L.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+      tags: L.Array(L.String).pipe(L.withDecodingDefaultKey([])),
+      labels: L.Record(L.String, L.String).pipe(L.withDecodingDefaultKey({})),
+      site: L.optional(L.String).pipe(L.withDecodingDefaultKey("")),
+      owner: L.optional(L.Struct({ id: L.String.pipe(L.withDecodingDefaultKey("")) })),
+      note: L.optional(L.String),
+    });
+    const decode = EffectSchema.decodeUnknownSync(
+      L.toEffect(EffectSchema, lite.ast) as EffectSchema.Codec<any>,
+    );
+    expect(decode({})).toEqual({
+      name: "",
+      ready: false,
+      diskBytes: "0",
+      state: "STATE_UNSPECIFIED",
+      tags: [],
+      labels: {},
+      site: "",
+    });
+    expect(decode({ name: "m1", owner: {}, tags: ["a"] })).toMatchObject({
+      name: "m1",
+      owner: { id: "" },
+      tags: ["a"],
+    });
+  });
+
+  test("a decoding default does not fill a null member: the decode reports it", () => {
+    const lite = L.Struct({
+      name: L.String.pipe(L.withDecodingDefaultKey("")),
+      tags: L.Array(L.String).pipe(L.withDecodingDefaultKey([])),
+    });
+    const decode = EffectSchema.decodeUnknownSync(
+      L.toEffect(EffectSchema, lite.ast) as EffectSchema.Codec<any>,
+    );
+    expect(decode({})).toEqual({ name: "", tags: [] });
+    expect(() => decode({ name: null })).toThrow();
+    expect(() => decode({ tags: null })).toThrow();
+  });
 });

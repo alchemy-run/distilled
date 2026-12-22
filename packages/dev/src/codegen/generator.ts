@@ -34,6 +34,7 @@ import {
   DEFAULT_TRAIT,
   OPEN_ENUM_TRAIT,
   memberBases,
+  PROTO3_JSON_METADATA,
   smithyWireName,
   STREAM_WHEN_TRAIT,
   streamMediaTypeOf,
@@ -457,6 +458,8 @@ export interface EmittedMember {
   readonly traits: Record<string, any>;
   /** A binary upload's body: see {@link rawUploadBody}. */
   readonly rawUpload?: boolean;
+  /** The value the member decodes to when a response leaves it out. */
+  readonly decodingDefault?: { readonly value: unknown };
 }
 
 /**
@@ -1102,11 +1105,16 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           ? "header"
           : (extraBindingOf(traits) ?? ("smithy.api#httpPayload" in traits ? "rawBody" : "body"));
 
+  // Proto3 JSON leaves out a member that holds its default, so each such
+  // member of a response carries the default for the decode to fill in.
+  const proto3Json = model.metadata?.[PROTO3_JSON_METADATA] === true;
+
   // Shapes reachable from any response/error root — used to scope the
   // blanket-nullable-optionals rule to reads (the wire returns explicit
-  // nulls; requests only accept null where a nullable trait says so).
+  // nulls; requests only accept null where a nullable trait says so), and
+  // the proto3 defaults.
   const responseReachable =
-    spec.optionalsNullable === true
+    spec.optionalsNullable === true || proto3Json
       ? reachableFrom(
           shapes,
           [...selected.map((op) => op.def.__output), ...collectOpErrorIds(selected, shapes)],
@@ -1135,6 +1143,13 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
             )) ||
           (DEFAULT_TRAIT in traits && ownerId !== undefined && !requestReachable.has(ownerId)),
         binding,
+        decodingDefault:
+          proto3Json &&
+          DEFAULT_TRAIT in traits &&
+          ownerId !== undefined &&
+          responseReachable?.has(ownerId)
+            ? { value: traits[DEFAULT_TRAIT] }
+            : undefined,
         rawUpload:
           binding === "rawBody" &&
           base.target === "smithy.api#Blob" &&
@@ -1147,9 +1162,9 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
           // Blanket-nullable optionals (v0 surface): every optional BODY
           // member of a response-reachable shape accepts/announces null
           // in addition to being omittable.
-          (responseReachable !== undefined &&
+          (spec.optionalsNullable === true &&
             ownerId !== undefined &&
-            responseReachable.has(ownerId) &&
+            responseReachable?.has(ownerId) === true &&
             !base.required &&
             binding === "body"),
       };
@@ -1302,7 +1317,12 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
 
   const emitMember = (info: EmittedMember, selfIdx: number): string => {
     const expr = memberExpr(info, selfIdx);
-    return `  ${q(info.tsName)}: ${info.required ? expr : `S.optional(${expr})`},`;
+    const member = info.required ? expr : `S.optional(${expr})`;
+    const fill =
+      info.decodingDefault === undefined
+        ? ""
+        : `.pipe(S.withDecodingDefaultKey(${JSON.stringify(info.decodingDefault.value)}))`;
+    return `  ${q(info.tsName)}: ${member}${fill},`;
   };
 
   const opIoShapes = new Set<string>();

@@ -21,6 +21,7 @@
 
 import type * as Cause from "effect/Cause";
 import * as Data from "effect/Data";
+import * as Exit from "effect/Exit";
 import { pipeArguments, type Pipeable } from "effect/Pipeable";
 import type * as EffectSchema from "effect/Schema";
 
@@ -53,6 +54,8 @@ export interface Node {
   readonly literal?: unknown;
   /** Declaration */
   readonly typeParameters?: ReadonlyArray<Node>;
+  /** The value a struct member decodes to when the wire leaves its key out. */
+  readonly decodingDefault?: { readonly value: unknown };
 }
 
 export interface PropertySignature {
@@ -132,6 +135,26 @@ export const optional = (s: Lite): Lite => {
     }),
   );
 };
+
+/**
+ * A struct member that decodes to `value` when the wire leaves its key out
+ * (a proto3 field without presence, at its default). Encoding sends nothing
+ * for a missing member. `toEffect` maps it to Effect's
+ * `Schema.withDecodingDefaultKey`.
+ */
+export const withDecodingDefaultKey =
+  (value: unknown) =>
+  (s: Lite): Lite =>
+    make(node({ ...astOf(s), decodingDefault: { value } }), s);
+
+export const hasDecodingDefault = (
+  ast: object,
+): ast is { readonly decodingDefault: { readonly value: unknown } } =>
+  "decodingDefault" in ast && ast.decodingDefault !== undefined;
+
+/** A fresh copy of a default, so one response's list or map is never another's. */
+export const decodingDefaultOf = ({ value }: { readonly value: unknown }): unknown =>
+  typeof value === "object" && value !== null ? structuredClone(value) : value;
 
 export const NullOr = (s: Lite): Lite =>
   make(node({ _tag: "Union", types: [astOf(s), node({ _tag: "Null" })] }));
@@ -494,6 +517,7 @@ export type EffectSchemaApi = Pick<
   | "make"
   | "optional"
   | "suspend"
+  | "withDecodingDefaultKey"
 > &
   /** Built-in declarations; without one, a lite node of that type becomes a plain check. */
   Partial<Pick<typeof import("effect/Schema"), "Date" | "Duration" | "Redacted" | "Uint8Array">>;
@@ -539,6 +563,14 @@ export const toEffect = (S: EffectSchemaApi, ast: Node): unknown => {
   const build = (n: Node): any => {
     const hit = memo.get(n);
     if (hit) return hit;
+    if (n.decodingDefault !== undefined) {
+      const { decodingDefault: _, ...inner } = n;
+      const out = build(inner).pipe(
+        S.withDecodingDefaultKey(Exit.succeed(decodingDefaultOf(n.decodingDefault))),
+      );
+      memo.set(n, out);
+      return out;
+    }
     // A real Effect subtree with nothing lite below keeps its exact schema.
     if (!(n as any)[liteKey] && !hasLite(n)) {
       const real = S.make(n as any);
