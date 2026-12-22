@@ -54,6 +54,23 @@ export const SPRITES_OPERATION_NAMES: Readonly<Record<string, string>> = {
 };
 
 /**
+ * Irregular Sprites 2.0 (`2026-12-01`) operation names. Almost every route in
+ * the 2026-12-01 spec already carries a clean `verb_noun` `operationId`; these
+ * entries fix the handful of non-verbNoun, `PUT`/`PATCH` symmetry, and `OAuth`
+ * casing cases.
+ */
+export const SPRITES_V2_OPERATION_NAMES: Readonly<Record<string, string>> = {
+  "PATCH /service-grants/{service_name}/{id}": "patchServiceGrant",
+  "GET /sprites/{name}/discovery": "discoverSprite",
+  "POST /sprites/{name}/exec/{session_id}/kill": "killExecSession",
+  "GET /sprites/{name}/logs": "getSpriteLogs",
+  "PUT /sprites/{name}/services/{service_name}": "putService",
+  "PATCH /oauth/connections/{id}": "patchConnector",
+  "GET /oauth/{provider}/authorize": "authorizeOAuthConnector",
+  "POST /oauth/{provider}/callback": "completeOAuthConnector",
+};
+
+/**
  * The published spec's paths carry `/v1` and its server is the bare host;
  * the SDK's Sprites base URL is `https://api.sprites.dev/v1`, so routes are
  * written without the prefix.

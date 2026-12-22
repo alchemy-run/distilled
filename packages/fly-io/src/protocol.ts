@@ -83,6 +83,16 @@ export type SpritesOpError =
   | ErrorOf<typeof SpritesProtocol | typeof SpritesExecProtocol>;
 export type SpritesOpContext = SpritesCredentials | HttpClient.HttpClient;
 
+/** API version header sent unconditionally by {@link SpritesV2Protocol}. */
+export const SPRITES_V2_API_VERSION = "2026-12-01";
+
+/**
+ * What every generated Sprites 2.0 (`./sprites-v2`) operation fails with
+ * besides its own errors: the service's errors, the protocol's, and what
+ * resolving {@link SpritesCredentials} fails with.
+ */
+export type SpritesV2OpError = FlyIoServiceError | ErrorOf<typeof SpritesV2Protocol>;
+
 const flyErrorEnvelope = (body: unknown) => {
   if (body === null || typeof body !== "object") return undefined;
   const b = body as Record<string, unknown>;
@@ -97,8 +107,26 @@ const flyErrorEnvelope = (body: unknown) => {
 const str = (value: unknown): string | undefined =>
   typeof value === "string" && value.length > 0 ? value : undefined;
 
+const codeVal = (value: unknown): string | number | undefined =>
+  typeof value === "number" ? (Number.isFinite(value) ? value : undefined) : str(value);
+
+const formatErrorValue = (value: unknown): string | undefined => {
+  if (typeof value === "string") return value.length > 0 ? value : undefined;
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  if (value === null || value === undefined) return undefined;
+  if (typeof value === "object") {
+    try {
+      const serialized = JSON.stringify(value);
+      return serialized && serialized.length > 0 ? serialized : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+  return undefined;
+};
+
 /** Message and code from each Sprites error shape in the spec (MessageError, Error, ErrorList, ChangesetError, Problem). */
-const spritesErrorEnvelope = (body: unknown): { message?: string; code?: string } => {
+const spritesErrorEnvelope = (body: unknown): { message?: string; code?: string | number } => {
   if (body === null || typeof body !== "object") return {};
   const b = body as Record<string, unknown>;
   const nested =
@@ -107,14 +135,29 @@ const spritesErrorEnvelope = (body: unknown): { message?: string; code?: string 
       : undefined;
   const errors = b.errors;
   const listed = Array.isArray(errors)
-    ? errors.filter((e): e is string => typeof e === "string").join("; ")
+    ? errors
+        .map(formatErrorValue)
+        .filter((part): part is string => part !== undefined)
+        .join("; ")
     : errors !== null && typeof errors === "object"
-      ? Object.entries(errors as Record<string, unknown>)
-          .map(
-            ([field, messages]) =>
-              `${field}: ${Array.isArray(messages) ? messages.join(", ") : String(messages)}`,
-          )
-          .join("; ")
+      ? (() => {
+          const record = errors as Record<string, unknown>;
+          const detail = str(record.detail);
+          const fields = Object.entries(record)
+            .filter(([field]) => field !== "detail")
+            .flatMap(([field, messages]) => {
+              const formatted = Array.isArray(messages)
+                ? messages
+                    .map(formatErrorValue)
+                    .filter((part): part is string => part !== undefined)
+                    .join(", ")
+                : formatErrorValue(messages);
+              return formatted !== undefined && formatted.length > 0
+                ? [`${field}: ${formatted}`]
+                : [];
+            });
+          return [detail, ...fields].filter((part): part is string => Boolean(part)).join("; ");
+        })()
       : undefined;
   return {
     message:
@@ -124,7 +167,7 @@ const spritesErrorEnvelope = (body: unknown): { message?: string; code?: string 
       str(listed) ??
       str(b.title) ??
       str(b.error),
-    code: str(nested?.code) ?? str(b.code) ?? (str(b.message) ? str(b.error) : undefined),
+    code: codeVal(nested?.code) ?? codeVal(b.code) ?? (str(b.message) ? str(b.error) : undefined),
   };
 };
 
@@ -264,7 +307,7 @@ const decodeSpritesResponse = ({ response, outputAst, errors: errorClasses }: De
         env.message ?? (nonJson && text.trim() && !isHtml(text) ? text.trim() : `HTTP ${status}`);
       const body = nonJson ? text : json;
       const fields = responseErrorFields(undefined, { body, headers });
-      if (SPRITES_NOT_ENABLED.test(`${message} ${env.code ?? ""}`)) {
+      if (status === 401 && SPRITES_NOT_ENABLED.test(`${message} ${env.code ?? ""}`)) {
         return yield* Effect.fail(new SpritesNotEnabled({ message, ...fields }));
       }
       const typed = matchTypedError(
@@ -330,15 +373,42 @@ const spritesProtocolMethods = {
 /** Sprites REST at `https://api.sprites.dev/v1`, with the {@link SpritesCredentials} token. */
 export const SpritesProtocol: ProtocolOf<typeof spritesProtocolMethods> = spritesProtocolMethods;
 
+const classifySpritesError = ({
+  status,
+  message,
+  code,
+  body,
+  headers,
+}: RestErrorInfo): SpritesNotEnabled | undefined =>
+  status === 401 && SPRITES_NOT_ENABLED.test(`${message} ${code ?? ""}`)
+    ? new SpritesNotEnabled({ message, ...responseErrorFields(undefined, { body, headers }) })
+    : undefined;
+
+const spritesFailures = {
+  errorEnvelope: spritesErrorEnvelope,
+  classifyError: classifySpritesError,
+  unknownError: (info: RestErrorInfo) => new UnknownFlyIoError(unknownErrorProps(info)),
+  parseError: ({ body, cause }: RestParseErrorInfo) => new FlyIoParseError({ body, cause }),
+};
+
 export const SpritesExecProtocol = /*@__PURE__*/ restProtocol({
   credentials: SpritesCredentials,
   baseUrl: () => DEFAULT_SPRITES_API_BASE_URL,
   headers: (creds) => ({ Authorization: `Bearer ${Redacted.value(creds.token)}` }),
-  errorEnvelope: spritesErrorEnvelope,
-  classifyError: ({ message, code, body, headers }) =>
-    SPRITES_NOT_ENABLED.test(`${message} ${code ?? ""}`)
-      ? new SpritesNotEnabled({ message, ...responseErrorFields(undefined, { body, headers }) })
-      : undefined,
-  unknownError: (info) => new UnknownFlyIoError(unknownErrorProps(info)),
-  parseError: ({ body, cause }) => new FlyIoParseError({ body, cause }),
+  ...spritesFailures,
+});
+
+/**
+ * Sprites 2.0 REST and NDJSON streaming at `https://api.sprites.dev/v1` with
+ * `Sprites-Api-Version: 2026-12-01` and the {@link SpritesCredentials} token.
+ */
+export const SpritesV2Protocol = /*@__PURE__*/ restProtocol({
+  credentials: SpritesCredentials,
+  baseUrl: () => DEFAULT_SPRITES_API_BASE_URL,
+  headers: (creds) => ({
+    Authorization: `Bearer ${Redacted.value(creds.token)}`,
+    "Sprites-Api-Version": SPRITES_V2_API_VERSION,
+  }),
+  errorFieldsAt: "/error",
+  ...spritesFailures,
 });

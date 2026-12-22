@@ -1,0 +1,24 @@
+{
+  "description": "POST /v1/sprites/{name}/policy/network returned HTTP 204 No Content with an empty body live (observed 2026-12-18 with Sprites-Api-Version: 2026-12-01), whereas the 2026-12-01 OpenAPI spec declares 200 NetworkPolicy with required rules. Update the HTTP code to 204 and give SetNetworkPolicy its own output shape with optional rules so both empty 204 and 200 NetworkPolicy responses pass ResponseValidation.strict without weakening GetNetworkPolicy.",
+  "patches": [
+    {
+      "op": "replace",
+      "path": "/shapes/com.flyio.spritesV2#SetNetworkPolicy/traits/smithy.api#http/code",
+      "value": 204
+    },
+    {
+      "op": "copy",
+      "from": "/shapes/com.flyio.spritesV2#NetworkPolicy",
+      "path": "/shapes/com.flyio.spritesV2#SetNetworkPolicyResponse"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.flyio.spritesV2#SetNetworkPolicyResponse/members/rules/traits/smithy.api#required"
+    },
+    {
+      "op": "replace",
+      "path": "/shapes/com.flyio.spritesV2#SetNetworkPolicy/output/target",
+      "value": "com.flyio.spritesV2#SetNetworkPolicyResponse"
+    }
+  ]
+}

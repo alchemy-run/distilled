@@ -2,9 +2,10 @@
 /**
  * generate — turn Smithy JSON models in .generated-specs into Effect SDKs.
  *
- *   machines.json  → src/services/machines.ts   FlyIoProtocol (Machines REST)
- *   sprites.json   → src/services/sprites.ts    SpritesProtocol (SpritesCredentials token)
- *   mpg.json       → src/services/mpg.ts        FlyApiProtocol (api.fly.io REST)
+ *   machines.json    → src/services/machines.ts    FlyIoProtocol (Machines REST)
+ *   sprites.json     → src/services/sprites.ts     SpritesProtocol (SpritesCredentials token)
+ *   sprites-v2.json  → src/services/sprites-v2.ts  SpritesV2Protocol (Sprites 2.0 + NDJSON)
+ *   mpg.json         → src/services/mpg.ts         FlyApiProtocol (api.fly.io REST)
  *
  * Patches and model stamps apply in scripts/convert.ts. Generate only
  * compiles the already-patched Smithy models. The GraphQL Query SDK
@@ -13,6 +14,7 @@
 
 import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
 import { errorCategories, type SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import { streamMediaTypeOf } from "@distilled.cloud/dev/codegen/members";
 import {
   ERROR_MATCHERS_TRAIT,
   NULLABLE_TRAIT,
@@ -79,11 +81,13 @@ const restSpec = (opts: {
   pagination?: boolean;
   /** Sprites error bodies are `oneOf` object unions; the rest are primitive. */
   unionStyle?: SdkSpec["unionStyle"];
+  /** Enable core server-streaming (`API.makeStreaming`) with Sprites NDJSON framing. */
+  streams?: boolean;
   traitProtocol?: { trait: string; protocol: string; framing: string };
   noAuth?: { protocol: string; contextType: string };
 }): SdkSpec => ({
   unionStyle: opts.unionStyle ?? "primitive",
-  ...(opts.traitProtocol ? { streams: true } : {}),
+  ...(opts.streams || opts.traitProtocol ? { streams: true } : {}),
   nullableTrait: NULLABLE_TRAIT,
   sourceNote: opts.sourceNote,
   errorMatchersTrait: ERROR_MATCHERS_TRAIT,
@@ -125,10 +129,20 @@ const restSpec = (opts: {
             op.def.traits?.[opts.traitProtocol!.trait] !== undefined
               ? { protocol: opts.traitProtocol!.protocol }
               : undefined,
-          extraConfig: ({ op }) =>
-            op.def.traits?.[opts.traitProtocol!.trait] !== undefined
-              ? [`framing: ${opts.traitProtocol!.framing}`]
-              : [],
+        }
+      : {}),
+    ...(opts.traitProtocol || opts.streams
+      ? {
+          extraConfig: (ctx) => {
+            const extra: string[] = [];
+            if (opts.traitProtocol && ctx.op.def.traits?.[opts.traitProtocol.trait] !== undefined) {
+              extra.push(`framing: ${opts.traitProtocol.framing}`);
+            }
+            if (opts.streams && streamMediaTypeOf(ctx.op.def.traits) === "application/x-ndjson") {
+              extra.push("framing: T.spritesNdjson");
+            }
+            return extra;
+          },
         }
       : {}),
   },
@@ -181,6 +195,8 @@ runGeneratorCli({
   root: `${import.meta.dirname}/..`,
   patchesDir: false,
   prepare: () => Effect.promise(generateGraphQL),
+  barrelExportName: (resource) =>
+    resource.replace(/-([a-z0-9])/gi, (_, c: string) => c.toUpperCase()),
   spec: (model) => {
     const ns = namespaceOf(model);
     if (ns === "com.flyio.sprites") {
@@ -196,6 +212,17 @@ runGeneratorCli({
           protocol: "SpritesExecProtocol",
           framing: "T.execFrames",
         },
+      });
+    }
+    if (ns === "com.flyio.spritesV2") {
+      return restSpec({
+        protocol: "SpritesV2Protocol",
+        contextType: "SpritesOpContext",
+        errorType: "SpritesV2OpError",
+        sourceNote: ".generated-specs (sprites 2.0 OpenAPI)",
+        pagination: true,
+        unionStyle: "untagged",
+        streams: true,
       });
     }
     if (ns === "com.flyio.mpg") {
