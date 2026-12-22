@@ -43,6 +43,11 @@ import {
   ObservabilityDestinationCreateFailed,
 } from "../src/services/observability.ts";
 import { sendStreamRecords } from "../src/services/pipelines.ts";
+import {
+  GlobalRateLimitNotEntitled,
+  InvalidRateLimitCharacteristics,
+  updateEntrypointForZone,
+} from "../src/services/rulesets.ts";
 import { createAssetUpload } from "../src/services/workers.ts";
 import { getZone, InvalidZoneIdentifier } from "../src/services/zones.ts";
 import * as T from "../src/traits.ts";
@@ -486,6 +491,27 @@ describe("status and throttling fallbacks", () => {
       body: errorEnvelope([{ code: 424242, message: "You have been rate limited" }]),
     });
     expect(error).toBeInstanceOf(TooManyRequests);
+  });
+
+  test("a rejected rate limiting rule is a typed error, not throttling", async () => {
+    const update = updateEntrypointForZone({ zoneId: "zone", rulesetPhase: "http_ratelimit" });
+    const invalid = await failWith(update, {
+      status: 400,
+      body: errorEnvelope([
+        {
+          message:
+            "'[ip.src]' is not a valid value for characteristics because characteristics field is missing 'cf.colo.id', this is required as ratelimiting counting is processed at colocation level only",
+        },
+      ]),
+    });
+    expect(invalid).toBeInstanceOf(InvalidRateLimitCharacteristics);
+    const notEntitled = await failWith(update, {
+      status: 400,
+      body: errorEnvelope([
+        { message: "not entitled to use global replication scope for ratelimiting" },
+      ]),
+    });
+    expect(notEntitled).toBeInstanceOf(GlobalRateLimitNotEntitled);
   });
 
   test("429 with a non-JSON body is TooManyRequests with the raw text as message", async () => {
