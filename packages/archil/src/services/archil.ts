@@ -706,11 +706,11 @@ export type CreateSandboxRequestPortsList = Array<number>;
 /** Environment variables applied to every process */
 export type CreateSandboxRequestEnvMap = { [key: string]: string | undefined };
 export type SandboxNetworkAction = "allow" | "deny";
-/** Outbound HTTPS request headers to set, overwriting values supplied by the sandbox. */
+/** Outbound HTTPS request headers to set, overwriting values supplied by the sandbox. Values are write-only; responses return each header name with the value `[REDACTED]`. To change a value, replace the policy with the new value. */
 export type SandboxEgressTransformHeadersMap = { [key: string]: string | undefined };
 /** Optional outbound HTTPS request transformations. An omitted or empty transform leaves the rule as an ordinary allow without request mutations. */
 export interface SandboxEgressTransform {
-  /** Outbound HTTPS request headers to set, overwriting values supplied by the sandbox. */
+  /** Outbound HTTPS request headers to set, overwriting values supplied by the sandbox. Values are write-only; responses return each header name with the value `[REDACTED]`. To change a value, replace the policy with the new value. */
   headers?: SandboxEgressTransformHeadersMap | undefined;
 }
 export interface SandboxEgressRule {
@@ -2448,7 +2448,7 @@ export const getSandboxMount: API.OperationMethod<
 }));
 
 export type GetSandboxNetworkError = NotFound | ArchilOpError;
-/** Get a sandbox's network policy Returns the last committed network policy for a running, paused, or stopped sandbox. */
+/** Get a sandbox's network policy Returns the last committed network policy for a running, paused, or stopped sandbox. Transform header values are redacted as `[REDACTED]`. */
 export const getSandboxNetwork: API.OperationMethod<
   GetSandboxNetworkRequest,
   ApiResponseSandboxNetwork,
@@ -2896,7 +2896,7 @@ export const stopSandbox: API.OperationMethod<
 }));
 
 export type UpdateSandboxNetworkError = BadRequest | Forbidden | NotFound | ArchilOpError;
-/** Replace a running sandbox's network policy Applies the complete replacement policy to a running sandbox, then records it as the current policy. A rejected update leaves the previous policy unchanged. Free-plan accounts cannot update network policies and receive 403 with code sandbox_network_plan_required. For paid accounts, an empty object restores unrestricted egress. Existing network sessions are not terminated; the replacement governs new connections and is retained across later stops and resumes. Sandboxes that are not running, or whose policy changes concurrently, return 409. */
+/** Replace a running sandbox's network policy Applies the complete replacement policy to a running sandbox, then records it as the current policy. A rejected update leaves the previous policy unchanged. Free-plan accounts cannot update network policies and receive 403 with code sandbox_network_plan_required. For paid accounts, an empty object restores unrestricted egress. Existing network sessions are not terminated; the replacement governs new connections and is retained across later stops and resumes. Sandboxes that are not running, or whose policy changes concurrently, return 409. The response is the applied policy with transform header values redacted as `[REDACTED]`. */
 export const updateSandboxNetwork: API.OperationMethod<
   UpdateSandboxNetworkRequest,
   ApiResponseSandboxNetwork,
