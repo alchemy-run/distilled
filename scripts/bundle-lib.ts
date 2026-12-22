@@ -78,6 +78,7 @@ const CORE_GROUPS: Record<string, string[]> = {
     "config",
     "pagination",
     "retry",
+    "retry-after",
     "sdk-error",
     "trait",
     "unknown-error",
@@ -93,7 +94,6 @@ const CORE_GROUPS: Record<string, string[]> = {
     "error-category",
     "protocol-http",
     "protocol-rest",
-    "retry-after",
     "grpc-status",
   ],
   // AWS: real Effect Schema, lazy schema tables, SigV4 crypto.
