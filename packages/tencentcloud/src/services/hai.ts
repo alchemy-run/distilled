@@ -631,6 +631,7 @@ export interface UpdateServiceConfigsRequest {
   ServiceId: string;
   TargetReplicas?: number | undefined;
   DeploymentConfigs?: DeploymentConfigList | undefined;
+  ServiceName?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1761,6 +1762,7 @@ function __c26(j: number): any {
           ServiceId: S.String,
           TargetReplicas: S.optional(S.Number),
           DeploymentConfigs: S.optional(__S(492, __c30, 12)),
+          ServiceName: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "hai", version: "2023-08-12", action: "UpdateServiceConfigs" }),

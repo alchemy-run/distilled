@@ -694,6 +694,7 @@ export interface DeletePreCacheImageRequest {
   ImageDigest?: string | undefined;
   ImageRegistryType?: string | undefined;
   PreCacheImageId?: string | undefined;
+  PreCacheType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -988,6 +989,7 @@ export interface DescribePreCacheImageListRequest {
   NeedTotalCount?: boolean | undefined;
   Limit?: number | undefined;
   Offset?: number | undefined;
+  PreCacheType?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -3791,6 +3793,7 @@ function __c29(j: number): any {
           ImageDigest: S.optional(S.String),
           ImageRegistryType: S.optional(S.String),
           PreCacheImageId: S.optional(S.String),
+          PreCacheType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ags", version: "2025-09-20", action: "DeletePreCacheImage" })),
       ).annotate({ identifier: "DeletePreCacheImageRequest" });
@@ -4359,6 +4362,7 @@ function __c53(j: number): any {
           NeedTotalCount: S.optional(S.Boolean),
           Limit: S.optional(S.Number),
           Offset: S.optional(S.Number),
+          PreCacheType: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ags", version: "2025-09-20", action: "DescribePreCacheImageList" }),

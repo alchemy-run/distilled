@@ -3451,6 +3451,7 @@ export interface SmartRouterComponent {
   ResourceSpec?: SmartRouterResourceSpec | null | undefined;
   BusinessStatus?: string | undefined;
   BillingInfo?: string | undefined;
+  PodInfos?: PodList | null | undefined;
 }
 export type SmartRouterComponentList = Array<SmartRouterComponent>;
 export interface SmartRouter {
@@ -9340,6 +9341,7 @@ function __c21(j: number): any {
           ResourceSpec: S.optional(S.NullOr(__S(674, __c21, 2))),
           BusinessStatus: S.optional(S.String),
           BillingInfo: S.optional(S.String),
+          PodInfos: S.optional(S.NullOr(__S(1463, __c45, 23))),
         }),
       ).annotate({ identifier: "SmartRouterComponent" });
     case 4:
