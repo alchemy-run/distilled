@@ -489,20 +489,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status2" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -543,14 +543,14 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          acrId: S.optional(S.String),
+          acrId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           ttl: S.optional(S.String),
         }),
       ).annotate({ identifier: "StepUpRequired" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requireOnce: S.optional(S.Boolean),
+          requireOnce: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "SkipMfa" });
     case 2:
@@ -631,22 +631,22 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          description: S.String,
-          organizationId: S.String,
-          effect: S.String,
-          obligations: __S(28, __c3, 4),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          organizationId: S.String.pipe(S.withDecodingDefaultKey("")),
+          effect: S.String.pipe(S.withDecodingDefaultKey("EFFECT_UNSPECIFIED")),
+          obligations: __S(28, __c3, 4).pipe(S.withDecodingDefaultKey([])),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          subjectsInclude: __S(29, __c3, 5),
-          subjectsExclude: __S(29, __c3, 5),
-          networksInclude: __S(29, __c3, 5),
-          networksExclude: __S(29, __c3, 5),
-          applicationsExclude: __S(29, __c3, 5),
-          applicationsInclude: __S(29, __c3, 5),
-          status: S.String,
-          labels: __S(30, __c3, 6),
+          subjectsInclude: __S(29, __c3, 5).pipe(S.withDecodingDefaultKey([])),
+          subjectsExclude: __S(29, __c3, 5).pipe(S.withDecodingDefaultKey([])),
+          networksInclude: __S(29, __c3, 5).pipe(S.withDecodingDefaultKey([])),
+          networksExclude: __S(29, __c3, 5).pipe(S.withDecodingDefaultKey([])),
+          applicationsExclude: __S(29, __c3, 5).pipe(S.withDecodingDefaultKey([])),
+          applicationsInclude: __S(29, __c3, 5).pipe(S.withDecodingDefaultKey([])),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          labels: __S(30, __c3, 6).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "GetRuleResponse" });
   }
@@ -674,8 +674,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          authPolicyRules: __S(65, __c8, 1),
-          nextPageToken: S.String,
+          authPolicyRules: __S(65, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRulesResponse" });
   }

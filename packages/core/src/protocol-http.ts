@@ -20,6 +20,7 @@ import * as Category from "./category.ts";
 import { ConfigError } from "./config.ts";
 import { isEffectStream, isOpaqueValue } from "./plain-values.ts";
 import { parseServerRetryHint } from "./retry-after.ts";
+import { decodingDefaultOf, hasDecodingDefault } from "./schema-lite-impl.ts";
 import * as Schema from "./schema-lite-typed.ts";
 import { SdkError } from "./sdk-error.ts";
 import { restoreStack, suppressStack } from "./telemetry.ts";
@@ -280,7 +281,8 @@ export const mapsVerbatim = (root: AST.AST, direction: "encode" | "decode"): boo
       for (const p of (node as any).propertySignatures as readonly AST.PropertySignature[]) {
         if (
           nameOf(p, bodySymbol) !== String(p.name) ||
-          (direction === "encode" && hasPropAnn(p, stringEncodedSymbol))
+          (direction === "encode" && hasPropAnn(p, stringEncodedSymbol)) ||
+          (direction === "decode" && hasDecodingDefault(p.type))
         ) {
           result = false;
           break walk;
@@ -502,7 +504,12 @@ const walkKeys = (
       const from = direction === "encode" ? tsName : wire;
       const to = direction === "encode" ? wire : tsName;
       const v = (value as Record<string, unknown>)[from];
-      if (v === undefined) continue;
+      if (v === undefined) {
+        if (direction === "decode" && hasDecodingDefault(type)) {
+          out[to] = decodingDefaultOf(type.decodingDefault);
+        }
+        continue;
+      }
       // A `StringEncoded()` member nested in a body struct (e.g. Azure's
       // `hardwareProfile.dynamicMemoryEnabled`) stringifies here -- the
       // top-level pass in `buildRequest` only sees the outermost member.

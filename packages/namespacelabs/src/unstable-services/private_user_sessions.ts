@@ -341,27 +341,27 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          requestId: S.String,
-          userAgent: S.String,
-          uaName: S.String,
-          uaVersion: S.String,
-          uaOs: S.String,
-          uaOsVersion: S.String,
-          uaDevice: S.String,
-          uaDeviceKind: S.String,
-          ipAddress: S.String,
-          ipCityId: S.String,
-          ipCityEn: S.String,
-          ipCountryIso: S.String,
-          ipCountryEn: S.String,
+          requestId: S.String.pipe(S.withDecodingDefaultKey("")),
+          userAgent: S.String.pipe(S.withDecodingDefaultKey("")),
+          uaName: S.String.pipe(S.withDecodingDefaultKey("")),
+          uaVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          uaOs: S.String.pipe(S.withDecodingDefaultKey("")),
+          uaOsVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          uaDevice: S.String.pipe(S.withDecodingDefaultKey("")),
+          uaDeviceKind: S.String.pipe(S.withDecodingDefaultKey("UA_DEVICE_KIND_UNKNOWN")),
+          ipAddress: S.String.pipe(S.withDecodingDefaultKey("")),
+          ipCityId: S.String.pipe(S.withDecodingDefaultKey("0")),
+          ipCityEn: S.String.pipe(S.withDecodingDefaultKey("")),
+          ipCountryIso: S.String.pipe(S.withDecodingDefaultKey("")),
+          ipCountryEn: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RequestMetadata" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          ownerId: S.String,
-          tenantId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          ownerId: S.String.pipe(S.withDecodingDefaultKey("")),
+          tenantId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           invalidatedAt: S.optional(S.String),
@@ -375,7 +375,7 @@ function __c0(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          session: __S(3, __c0, 3),
+          session: __S(3, __c0, 3).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListSessionsResponse" });
   }
@@ -397,7 +397,7 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sessionId: __S(9, __c1, 1),
+          sessionId: __S(9, __c1, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "InvalidateAllSessionsResponse" });
   }
@@ -437,7 +437,7 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          tenantToken: S.String.pipe(T.SensitiveValue({})),
+          tenantToken: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IssueTenantTokenFromSessionResponse" });
   }

@@ -1,0 +1,857 @@
+{
+  "description": "OpenCode's spec sets `security: []` on every operation, which the converter turns into `smithy.api#auth: []` (no credentials). The server asks for HTTP basic auth when OPENCODE_SERVER_PASSWORD is set, and its API reference lists a 401 UnauthorizedError on every operation (https://opencode.ai/docs/server/). Removing the mark keeps each operation sending the credentials layer's password.",
+  "patches": [
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#AgentGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#AgentList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#CommandList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ConfigGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ConfigShells/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#CredentialActivate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#CredentialCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#CredentialList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#CredentialRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#CredentialUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#DebugHeapDump/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#DebugLocationEvict/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#DebugLocationList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#EventSubscribe/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalArtifactsCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalArtifactsDelete/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalArtifactsGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalArtifactsList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalArtifactsProviders/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalArtifactsUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalArtifactsView/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalAutomationCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalAutomationDelete/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalAutomationGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalAutomationList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalAutomationPause/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalAutomationResume/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalAutomationRun/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalAutomationUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalBlobContent/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalBlobCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalBlobGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalBlobList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalBlobRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalBlobUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalBrowserTunnel/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalConfigUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalFlagGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalFsUnwatch/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalFsWatch/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalFsWrite/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalGenerateDecisions/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalGenerateImage/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalGenerateSpeech/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalGenerateText/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalGenerateTranscription/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalGenerateVideoCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalGenerateVideoGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalIntegrationWellknownAdd/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalJobCancel/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalJobList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalLocationScratch/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMachineAdd/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMachineFileList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMachineFileRead/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMachineFileTicket/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMachineLink/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMachineList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMachineRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMachineUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMcpAdd/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMcpAppCall/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMcpAppResource/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMcpClient/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMcpClientToken/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMcpConnect/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMcpDisconnect/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMcpRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMediaGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalMigrationV1Status/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyConnect/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyConnectToken/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyHandoff/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyRead/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyShutdown/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtySnapshot/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPersistentPtyUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPushDeviceRegister/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPushDeviceRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPushDeviceSessionRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPushDeviceSessionSet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPushDeviceUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPushGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPushSessionRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPushSessionSet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalPushSettingsSet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionAsset/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionContextRaw/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionContextUsage/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionExport/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionImport/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionInstructionsEntryList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionInstructionsEntryPut/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionInstructionsEntryRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionLog/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionSkill/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionStats/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSessionWait/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSkillFile/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSpaceReset/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSpaceSubscribe/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSpaceSync/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSpaceUnsubscribe/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalSpaceWrite/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalUsageLimits/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalVoiceModels/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ExperimentalVoiceSession/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#FormList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#FsFind/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#FsList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#FsRead/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationCommandCancel/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationCommandConnect/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationCommandStatus/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationConnectExternal/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationConnectKey/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationOauthCancel/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationOauthComplete/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationOauthConnect/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#IntegrationOauthStatus/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#LocationGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#LocationReload/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#McpList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#McpResourceCatalog2/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ModelDefault/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ModelList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PermissionRequestList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PermissionSavedList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PermissionSavedRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PermissionSavedUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PluginCheck/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PluginGui/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PluginList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PluginUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ProjectList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ProjectUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ProviderGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ProviderList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PtyConnect/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PtyConnectToken/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PtyCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PtyGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PtyList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PtyRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#PtyUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ReferenceList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#RpcCall/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ServerConnect/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ServerInfo2/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ServerPair/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionActive/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionBackground/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionCommand/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionCompact/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionContext/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionDiff/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionEnvironment/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionFork/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionFormCancel/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionFormCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionFormGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionFormList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionFormReply/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionGenerate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionInboxCancel/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionInboxList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionInboxUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionInterrupt/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionMessageGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionMessageList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionMove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionPermissionCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionPermissionGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionPermissionList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionPermissionReply/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionPrompt/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionRevertClear/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionRevertCommit/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionRevertStage/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionShell/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionSwitchAgent/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionSwitchModel/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionSynthetic/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionUpdate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SessionView/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ShellCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ShellGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ShellList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ShellOutput/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#ShellRemove/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#SkillList/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#VcsBase2/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#VcsBranchList2/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#VcsDiff/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#VcsGet/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#VcsInit/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#VcsStatus/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#WebsearchProviders/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#WebsearchQuery/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#WorktreeCreate/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#WorktreeList2/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#WorktreeRefresh/traits/smithy.api#auth"
+    },
+    {
+      "op": "remove",
+      "path": "/shapes/com.opencode.api#WorktreeRemove/traits/smithy.api#auth"
+    }
+  ]
+}

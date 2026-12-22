@@ -568,18 +568,18 @@ export interface IPAssignmentNetwork {
 }
 export interface AssignIPResponse {
   /** When the address was assigned to the app, in RFC 3339 format. */
-  created_at?: string | undefined;
+  created_at?: string | null | undefined;
   /** Whether this is an egress address. */
   egress?: boolean | undefined;
   /** The allocated IP address. Null for `egress_pair`; see `ip_pair`. */
-  ip?: string | undefined;
+  ip?: string | null | undefined;
   /** The allocated IPv4 and IPv6 addresses when the `egress_pair` type was requested; null otherwise. */
-  ip_pair?: IPPair | undefined;
+  ip_pair?: IPPair | null | undefined;
   network?: IPAssignmentNetwork | null | undefined;
   /** Region the address is scoped to, or `global` for addresses announced in all regions. */
-  region?: string | undefined;
+  region?: string | null | undefined;
   /** Name of the service the address is scoped to, if any. */
-  service_name?: string | undefined;
+  service_name?: string | null | undefined;
   /** Whether this is the app's shared IPv4 address. */
   shared?: boolean | undefined;
 }
@@ -2252,16 +2252,16 @@ export interface ListAppIPAssignmentsRequest {
 }
 export interface IPAssignment {
   /** When the address was assigned to the app, in RFC 3339 format. Null for the app's shared IPv4 address. */
-  created_at?: string | undefined;
+  created_at?: string | null | undefined;
   /** Whether this is an egress address, used for the app's outbound traffic rather than for receiving requests. */
   egress?: boolean | undefined;
   /** The IP address. */
   ip?: string | undefined;
   network?: IPAssignmentNetwork | null | undefined;
   /** Region the address is scoped to, or `global` for addresses announced in all regions. Empty for the app's shared IPv4 address. */
-  region?: string | undefined;
+  region?: string | null | undefined;
   /** Name of the service the address is scoped to, if any. */
-  service_name?: string | undefined;
+  service_name?: string | null | undefined;
   /** Whether this is the app's shared IPv4 address, which other apps use too. */
   shared?: boolean | undefined;
   type?: string | undefined;
@@ -5974,13 +5974,13 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          created_at: S.optional(S.String),
+          created_at: S.optional(S.NullOr(S.String)),
           egress: S.optional(S.Boolean),
-          ip: S.optional(S.String),
-          ip_pair: S.optional(__S(1025, __c32, 1)),
+          ip: S.optional(S.NullOr(S.String)),
+          ip_pair: S.optional(S.NullOr(__S(1025, __c32, 1))),
           network: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          region: S.optional(S.String),
-          service_name: S.optional(S.String),
+          region: S.optional(S.NullOr(S.String)),
+          service_name: S.optional(S.NullOr(S.String)),
           shared: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "AssignIPResponse" });
@@ -7766,12 +7766,12 @@ function __c105(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          created_at: S.optional(S.String),
+          created_at: S.optional(S.NullOr(S.String)),
           egress: S.optional(S.Boolean),
           ip: S.optional(S.String),
           network: S.optional(S.NullOr(__S(1056, __c33, 0))),
-          region: S.optional(S.String),
-          service_name: S.optional(S.String),
+          region: S.optional(S.NullOr(S.String)),
+          service_name: S.optional(S.NullOr(S.String)),
           shared: S.optional(S.Boolean),
           type: S.optional(S.String),
         }),

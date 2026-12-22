@@ -920,20 +920,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -997,8 +997,8 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          versions: __S(17, __c4, 1),
-          nextPageToken: S.String,
+          versions: __S(17, __c4, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }
@@ -1157,14 +1157,16 @@ function __c12(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          passwordKey: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          length: S.optional(S.String),
+          passwordKey: S.optional(S.String.pipe(T.SensitiveValue({}))).pipe(
+            S.withDecodingDefaultKey(""),
+          ),
+          length: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
           includeUppercase: S.optional(S.Boolean),
           includeLowercase: S.optional(S.Boolean),
           includeDigits: S.optional(S.Boolean),
           includePunctuation: S.optional(S.Boolean),
-          includedPunctuation: S.optional(S.String),
-          excludedPunctuation: S.optional(S.String),
+          includedPunctuation: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          excludedPunctuation: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "PasswordPayloadSpecification" });
   }
@@ -1232,16 +1234,16 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           passwordPayloadSpecification: S.optional(__S(48, __c12, 0).pipe(T.SensitiveValue({}))),
-          id: S.String,
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          name: S.String,
-          description: S.String,
-          labels: __S(52, __c13, 0),
-          kmsKeyId: S.String,
-          status: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(52, __c13, 0).pipe(S.withDecodingDefaultKey({})),
+          kmsKeyId: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           currentVersion: S.optional(__S(73, __c18, 1)),
-          deletionProtection: S.Boolean,
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetSecretResponse" });
   }
@@ -1254,13 +1256,13 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           passwordPayloadSpecification: S.optional(__S(48, __c12, 0).pipe(T.SensitiveValue({}))),
-          id: S.String,
-          secretId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          secretId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           destroyAt: S.optional(S.String),
-          description: S.String,
-          status: S.String,
-          payloadEntryKeys: __S(72, __c18, 0),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          payloadEntryKeys: __S(72, __c18, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Version" });
   }
@@ -1285,8 +1287,8 @@ function __c19(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(80, __c20, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(80, __c20, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1302,16 +1304,16 @@ function __c21(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(84, __c21, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1338,8 +1340,8 @@ function __c22(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(89, __c22, 1),
-          nextPageToken: S.String,
+          operations: __S(89, __c22, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1366,8 +1368,8 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          secrets: __S(93, __c23, 1),
-          nextPageToken: S.String,
+          secrets: __S(93, __c23, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSecretsResponse" });
   }

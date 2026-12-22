@@ -225,14 +225,14 @@ function __c0(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
-          format: S.String,
-          width: S.String,
-          height: S.String,
-          passage: S.String,
-          host: S.String,
-          pageTitle: S.String,
-          pageUrl: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
+          format: S.String.pipe(S.withDecodingDefaultKey("IMAGE_FORMAT_UNSPECIFIED")),
+          width: S.String.pipe(S.withDecodingDefaultKey("0")),
+          height: S.String.pipe(S.withDecodingDefaultKey("0")),
+          passage: S.String.pipe(S.withDecodingDefaultKey("")),
+          host: S.String.pipe(S.withDecodingDefaultKey("")),
+          pageTitle: S.String.pipe(S.withDecodingDefaultKey("")),
+          pageUrl: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ImageSearchByImageResponseImageInfo" });
     case 2:
@@ -240,10 +240,10 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          images: __S(2, __c0, 2),
-          page: S.String,
-          maxPage: S.String,
-          id: S.String,
+          images: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
+          page: S.String.pipe(S.withDecodingDefaultKey("0")),
+          maxPage: S.String.pipe(S.withDecodingDefaultKey("0")),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SearchByImageResponse" });
   }
@@ -290,7 +290,7 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          rawData: S.String,
+          rawData: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "SearchImageSearchResponse" });
   }

@@ -818,20 +818,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -844,7 +844,7 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dedicated: S.optional(S.Boolean),
+          dedicated: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "ConnectorPlacement" });
   }
@@ -982,16 +982,16 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bootstrapServers: S.String,
-          saslUsername: S.String,
-          saslMechanism: S.String,
-          securityProtocol: S.String,
+          bootstrapServers: S.String.pipe(S.withDecodingDefaultKey("")),
+          saslUsername: S.String.pipe(S.withDecodingDefaultKey("")),
+          saslMechanism: S.String.pipe(S.withDecodingDefaultKey("")),
+          securityProtocol: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ExternalClusterConnection" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          alias: S.String,
+          alias: S.String.pipe(S.withDecodingDefaultKey("")),
           thisCluster: S.optional(__S(49, __c3, 1)),
           externalCluster: S.optional(__S(112, __c7, 0)),
         }),
@@ -1001,30 +1001,30 @@ function __c7(j: number): any {
         S.Struct({
           sourceCluster: S.optional(__S(113, __c7, 1)),
           targetCluster: S.optional(__S(113, __c7, 1)),
-          topics: S.String,
+          topics: S.String.pipe(S.withDecodingDefaultKey("")),
           replicationFactor: S.optional(S.String),
         }),
       ).annotate({ identifier: "ConnectorConfigMirrorMaker" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          accessKeyId: S.String.pipe(T.SensitiveValue({})),
-          endpoint: S.String,
-          region: S.String,
+          accessKeyId: S.String.pipe(T.SensitiveValue({})).pipe(S.withDecodingDefaultKey("")),
+          endpoint: S.String.pipe(S.withDecodingDefaultKey("")),
+          region: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ExternalS3Storage" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          bucketName: S.String,
+          bucketName: S.String.pipe(S.withDecodingDefaultKey("")),
           externalS3: S.optional(__S(115, __c7, 3)),
         }),
       ).annotate({ identifier: "S3Connection" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          topics: S.String,
-          fileCompressionType: S.String,
+          topics: S.String.pipe(S.withDecodingDefaultKey("")),
+          fileCompressionType: S.String.pipe(S.withDecodingDefaultKey("")),
           fileMaxRecords: S.optional(S.String),
           s3Connection: S.optional(__S(116, __c7, 4)),
         }),
@@ -1032,8 +1032,8 @@ function __c7(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          catalogUri: S.String,
-          warehouse: S.String,
+          catalogUri: S.String.pipe(S.withDecodingDefaultKey("")),
+          warehouse: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MetastoreConnection" });
     case 7:
@@ -1045,34 +1045,34 @@ function __c7(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          tables: S.String,
+          tables: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "StaticTables" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          routeField: S.String,
+          routeField: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DynamicTables" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          defaultCommitBranch: S.String,
-          defaultIdColumns: S.String,
-          defaultPartitionBy: S.String,
-          evolveSchemaEnabled: S.Boolean,
-          schemaForceOptional: S.Boolean,
-          schemaCaseInsensitive: S.Boolean,
+          defaultCommitBranch: S.String.pipe(S.withDecodingDefaultKey("")),
+          defaultIdColumns: S.String.pipe(S.withDecodingDefaultKey("")),
+          defaultPartitionBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          evolveSchemaEnabled: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          schemaForceOptional: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          schemaCaseInsensitive: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "IcebergTablesConfig" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          groupIdPrefix: S.String,
+          groupIdPrefix: S.String.pipe(S.withDecodingDefaultKey("")),
           commitIntervalMs: S.optional(S.String),
           commitTimeoutMs: S.optional(S.String),
           commitThreads: S.optional(S.String),
-          transactionalPrefix: S.String,
+          transactionalPrefix: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IcebergControl" });
     case 12:
@@ -1080,7 +1080,7 @@ function __c7(j: number): any {
         S.Struct({
           topics: S.optional(S.String),
           topicsRegex: S.optional(S.String),
-          controlTopic: S.String,
+          controlTopic: S.String.pipe(S.withDecodingDefaultKey("")),
           metastoreConnection: S.optional(__S(118, __c7, 6)),
           s3Connection: S.optional(__S(119, __c7, 7)),
           staticTables: S.optional(__S(120, __c7, 8)),
@@ -1092,21 +1092,25 @@ function __c7(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          sourceConnectorName: S.String,
-          groups: __S(50, __c3, 2),
-          replicationPolicy: S.String,
-          offsetSyncsTopicLocation: S.String,
+          sourceConnectorName: S.String.pipe(S.withDecodingDefaultKey("")),
+          groups: __S(50, __c3, 2).pipe(S.withDecodingDefaultKey([])),
+          replicationPolicy: S.String.pipe(
+            S.withDecodingDefaultKey("REPLICATION_POLICY_UNSPECIFIED"),
+          ),
+          offsetSyncsTopicLocation: S.String.pipe(
+            S.withDecodingDefaultKey("OFFSET_SYNCS_TOPIC_LOCATION_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "ConnectorConfigMirrorCheckpoint" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           tasksMax: S.optional(S.String),
-          properties: __S(48, __c3, 0),
-          health: S.String,
-          status: S.String,
-          clusterId: S.String,
+          properties: __S(48, __c3, 0).pipe(S.withDecodingDefaultKey({})),
+          health: S.String.pipe(S.withDecodingDefaultKey("HEALTH_UNKNOWN")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNKNOWN")),
+          clusterId: S.String.pipe(S.withDecodingDefaultKey("")),
           placement: S.optional(__S(32, __c2, 0)),
           connectorConfigMirrormaker: S.optional(__S(114, __c7, 2)),
           connectorConfigS3Sink: S.optional(__S(117, __c7, 5)),
@@ -1138,8 +1142,8 @@ function __c8(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          connectors: __S(129, __c8, 1),
-          nextPageToken: S.String,
+          connectors: __S(129, __c8, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListConnectorsResponse" });
   }

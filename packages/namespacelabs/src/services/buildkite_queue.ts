@@ -361,8 +361,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          orgSlug: S.String,
-          orgUuid: S.String,
+          orgSlug: S.String.pipe(S.withDecodingDefaultKey("")),
+          orgUuid: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Organization" });
     case 1:
@@ -370,9 +370,9 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          resourceType: S.optional(S.String),
-          resourceId: S.optional(S.String),
-          actions: S.optional(__S(17, __c1, 1)),
+          resourceType: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          resourceId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          actions: S.optional(__S(17, __c1, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Permission" });
     case 3:
@@ -380,22 +380,24 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          permissionsType: S.optional(S.String),
-          workloadPermissions: S.optional(__S(19, __c1, 3)),
+          permissionsType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("PERMISSIONS_TYPE_UNKNOWN"),
+          ),
+          workloadPermissions: S.optional(__S(19, __c1, 3)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Permissions" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          static: S.optional(S.String),
-          fromSecretId: S.optional(S.String),
+          static: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          fromSecretId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ResolvableValue" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          value: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          value: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           valueFrom: S.optional(__S(21, __c1, 5)),
         }),
       ).annotate({ identifier: "HttpHeader" });
@@ -406,34 +408,40 @@ function __c1(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          otlpEndpoint: S.optional(S.String),
-          headers: S.optional(__S(23, __c1, 7)),
-          otlpProtocol: S.optional(S.String),
-          resourceAttributes: S.optional(__S(24, __c1, 8)),
+          otlpEndpoint: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          headers: S.optional(__S(23, __c1, 7)).pipe(S.withDecodingDefaultKey([])),
+          otlpProtocol: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("OTLP_PROTOCOL_UNSPECIFIED"),
+          ),
+          resourceAttributes: S.optional(__S(24, __c1, 8)).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "OpenTelemetrySettings" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          commit: S.optional(S.String),
+          commit: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CACHE_VOLUME_COMMIT_UNSPECIFIED"),
+          ),
         }),
       ).annotate({ identifier: "CacheVolumeSettings" });
     case 11:
       return S.suspend(() =>
         S.Struct({
           permissions: S.optional(__S(20, __c1, 4)),
-          egressPolicyTag: S.optional(S.String),
+          egressPolicyTag: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           openTelemetrySettings: S.optional(__S(25, __c1, 9)),
           cacheVolumeSettings: S.optional(__S(26, __c1, 10)),
-          protectedEnvironmentVariables: S.optional(__S(17, __c1, 1)),
+          protectedEnvironmentVariables: S.optional(__S(17, __c1, 1)).pipe(
+            S.withDecodingDefaultKey([]),
+          ),
         }),
       ).annotate({ identifier: "QueueSettings" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          queueName: S.String,
-          cluster: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          queueName: S.String.pipe(S.withDecodingDefaultKey("")),
+          cluster: S.String.pipe(S.withDecodingDefaultKey("")),
           organization: S.optional(__S(16, __c1, 0)),
           settings: S.optional(__S(27, __c1, 11)),
         }),
@@ -467,7 +475,7 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          queues: __S(49, __c3, 1),
+          queues: __S(49, __c3, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListQueuesResponse" });
   }

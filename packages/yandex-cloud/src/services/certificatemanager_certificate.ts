@@ -779,20 +779,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -871,16 +871,16 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          type: S.String,
-          value: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ChallengeDnsRecord" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          url: S.String,
-          content: S.String,
+          url: S.String.pipe(S.withDecodingDefaultKey("")),
+          content: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ChallengeHttpFile" });
     case 2:
@@ -890,11 +890,11 @@ function __c6(j: number): any {
           httpChallenge: S.optional(__S(49, __c6, 1)),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          domain: S.String,
-          type: S.String,
-          status: S.String,
-          message: S.String,
-          error: S.String,
+          domain: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("CHALLENGE_TYPE_UNSPECIFIED")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          error: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Challenge" });
     case 3:
@@ -902,26 +902,26 @@ function __c6(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          labels: __S(16, __c2, 0),
-          folderId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          labels: __S(16, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          type: S.String,
-          domains: __S(56, __c7, 0),
-          issuer: S.String,
+          type: S.String.pipe(S.withDecodingDefaultKey("CERTIFICATE_TYPE_UNSPECIFIED")),
+          domains: __S(56, __c7, 0).pipe(S.withDecodingDefaultKey([])),
+          issuer: S.String.pipe(S.withDecodingDefaultKey("")),
           issuedAt: S.optional(S.String),
           notAfter: S.optional(S.String),
           notBefore: S.optional(S.String),
-          serial: S.String,
-          status: S.String,
-          provider: S.String,
-          challenges: __S(51, __c6, 3),
-          subject: S.String,
-          description: S.String,
-          deletionProtection: S.Boolean,
-          incompleteChain: S.Boolean,
+          serial: S.String.pipe(S.withDecodingDefaultKey("")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          provider: S.String.pipe(S.withDecodingDefaultKey("CERTIFICATE_PROVIDER_UNSPECIFIED")),
+          challenges: __S(51, __c6, 3).pipe(S.withDecodingDefaultKey([])),
+          subject: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          deletionProtection: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
+          incompleteChain: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetCertificateResponse" });
   }
@@ -952,8 +952,8 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(72, __c9, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(72, __c9, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -969,16 +969,16 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(80, __c10, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1006,8 +1006,8 @@ function __c11(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          certificates: __S(89, __c11, 1),
-          nextPageToken: S.String,
+          certificates: __S(89, __c11, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListCertificatesResponse" });
   }
@@ -1034,8 +1034,8 @@ function __c12(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          operations: __S(97, __c12, 1),
-          nextPageToken: S.String,
+          operations: __S(97, __c12, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -1060,8 +1060,8 @@ function __c13(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          certificateId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          certificateId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
         }),
       ).annotate({ identifier: "Version" });
@@ -1070,8 +1070,8 @@ function __c13(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          versions: __S(106, __c13, 2),
-          nextPageToken: S.String,
+          versions: __S(106, __c13, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListVersionsResponse" });
   }

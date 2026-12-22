@@ -303,7 +303,7 @@ function __c0(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          subjects: __S(32, __c2, 0),
+          subjects: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GetBatchResponse" });
   }
@@ -320,9 +320,9 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          type: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("GROUP_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "Group" });
     case 2:
@@ -330,31 +330,31 @@ function __c1(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
-          containerType: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          containerType: S.String.pipe(S.withDecodingDefaultKey("CONTAINER_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "SubjectContainer" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          companyName: S.String,
-          department: S.String,
-          jobTitle: S.String,
-          employeeId: S.String,
+          companyName: S.String.pipe(S.withDecodingDefaultKey("")),
+          department: S.String.pipe(S.withDecodingDefaultKey("")),
+          jobTitle: S.String.pipe(S.withDecodingDefaultKey("")),
+          employeeId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "JobInfo" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          givenName: S.String,
-          familyName: S.String,
-          preferredUsername: S.String,
-          email: S.String,
-          phoneNumber: S.String,
+          givenName: S.String.pipe(S.withDecodingDefaultKey("")),
+          familyName: S.String.pipe(S.withDecodingDefaultKey("")),
+          preferredUsername: S.String.pipe(S.withDecodingDefaultKey("")),
+          email: S.String.pipe(S.withDecodingDefaultKey("")),
+          phoneNumber: S.String.pipe(S.withDecodingDefaultKey("")),
           subjectContainer: S.optional(__S(19, __c1, 3)),
           lastIdProofAt: S.optional(S.String),
-          suspendReason: S.String,
+          suspendReason: S.String.pipe(S.withDecodingDefaultKey("")),
           jobInfo: S.optional(__S(20, __c1, 4)),
           expiresAt: S.optional(S.String),
           modifiedAt: S.optional(S.String),
@@ -363,15 +363,15 @@ function __c1(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          name: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Cloud" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          serviceId: S.String,
-          microserviceId: S.String,
+          serviceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          microserviceId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ServiceAgent" });
     case 8:
@@ -385,25 +385,25 @@ function __c1(j: number): any {
     case 9:
       return S.suspend(() =>
         S.Struct({
-          email: S.String,
-          preferredUsername: S.String,
+          email: S.String.pipe(S.withDecodingDefaultKey("")),
+          preferredUsername: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Invitee" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          sub: S.String,
-          type: S.String,
+          sub: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("SUBJECT_TYPE_UNSPECIFIED")),
           createdAt: S.optional(S.String),
-          status: S.String,
-          name: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("SUBJECT_STATUS_UNSPECIFIED")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           lastAuthenticatedAt: S.optional(S.String),
-          groups: __S(18, __c1, 2),
+          groups: __S(18, __c1, 2).pipe(S.withDecodingDefaultKey([])),
           userAccount: S.optional(__S(21, __c1, 5)),
           serviceAccount: S.optional(__S(24, __c1, 8)),
           group: S.optional(__S(17, __c1, 1)),
           invitee: S.optional(__S(25, __c1, 9)),
-          externalId: S.String,
+          externalId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
   }
@@ -461,8 +461,8 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subjects: __S(32, __c2, 0),
-          nextPageToken: S.String,
+          subjects: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSubjectsResponse" });
   }

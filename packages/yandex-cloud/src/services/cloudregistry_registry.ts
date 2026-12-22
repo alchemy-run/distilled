@@ -850,20 +850,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(16, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(16, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(17, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -884,8 +884,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          includePatterns: S.optional(__S(48, __c3, 0)),
-          excludePatterns: S.optional(__S(48, __c3, 0)),
+          includePatterns: S.optional(__S(48, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
+          excludePatterns: S.optional(__S(48, __c3, 0)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "PatternFilter" });
   }
@@ -1023,15 +1023,15 @@ function __c10(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          kind: S.String,
-          type: S.String,
-          status: S.String,
-          labels: __S(32, __c2, 0),
-          properties: __S(32, __c2, 0),
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          kind: S.String.pipe(S.withDecodingDefaultKey("KIND_UNSPECIFIED")),
+          type: S.String.pipe(S.withDecodingDefaultKey("TYPE_UNSPECIFIED")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
+          labels: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey({})),
+          properties: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey({})),
           createdAt: S.optional(S.String),
           modifiedAt: S.optional(S.String),
           patternFilter: S.optional(__S(49, __c3, 1)),
@@ -1059,8 +1059,8 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          accessBindings: __S(192, __c12, 0),
-          nextPageToken: S.String,
+          accessBindings: __S(192, __c12, 0).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListAccessBindingsResponse" });
   }
@@ -1076,16 +1076,16 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          type: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          type: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Subject" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          roleId: S.optional(S.String),
+          roleId: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           subject: S.optional(__S(208, __c13, 0)),
-          celExpression: S.optional(S.String),
+          celExpression: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "AccessBinding" });
   }
@@ -1111,8 +1111,8 @@ function __c14(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          digest: S.String,
-          size: S.String,
+          digest: S.String.pipe(S.withDecodingDefaultKey("")),
+          size: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "Descriptor" });
     case 2:
@@ -1121,16 +1121,16 @@ function __c14(j: number): any {
       return S.suspend(() =>
         S.Struct({
           config: S.optional(__S(225, __c14, 1)),
-          layers: __S(226, __c14, 2),
+          layers: __S(226, __c14, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ImageManifest" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          architecture: S.String,
-          os: S.String,
-          osVersion: S.String,
-          variant: S.String,
+          architecture: S.String.pipe(S.withDecodingDefaultKey("")),
+          os: S.String.pipe(S.withDecodingDefaultKey("")),
+          osVersion: S.String.pipe(S.withDecodingDefaultKey("")),
+          variant: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Platform" });
     case 5:
@@ -1145,7 +1145,7 @@ function __c14(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          manifests: __S(230, __c14, 6),
+          manifests: __S(230, __c14, 6).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ManifestList" });
     case 8:
@@ -1153,7 +1153,7 @@ function __c14(j: number): any {
         S.Struct({
           imageManifest: S.optional(__S(227, __c14, 3)),
           manifestList: S.optional(__S(231, __c14, 7)),
-          manifestDigest: S.String,
+          manifestDigest: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "DockerContent" });
     case 9:
@@ -1165,18 +1165,18 @@ function __c14(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          path: S.String,
-          name: S.String,
-          kind: S.String,
-          status: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          path: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          kind: S.String.pipe(S.withDecodingDefaultKey("KIND_UNSPECIFIED")),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          modifiedBy: S.String,
-          properties: __S(32, __c2, 0),
+          modifiedBy: S.String.pipe(S.withDecodingDefaultKey("")),
+          properties: __S(32, __c2, 0).pipe(S.withDecodingDefaultKey({})),
           content: S.optional(__S(233, __c14, 9)),
-          registryId: S.String,
+          registryId: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Artifact" });
     case 11:
@@ -1184,8 +1184,8 @@ function __c14(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          artifacts: __S(235, __c14, 11),
-          nextPageToken: S.String,
+          artifacts: __S(235, __c14, 11).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListArtifactsResponse" });
   }
@@ -1208,7 +1208,7 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          permissions: __S(256, __c16, 0),
+          permissions: __S(256, __c16, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ListIpPermissionsResponse" });
   }
@@ -1224,8 +1224,8 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          action: S.optional(S.String),
-          ip: S.optional(S.String),
+          action: S.optional(S.String).pipe(S.withDecodingDefaultKey("ACTION_UNSPECIFIED")),
+          ip: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "IpPermission" });
   }
@@ -1258,8 +1258,8 @@ function __c18(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          registries: __S(290, __c18, 2),
-          nextPageToken: S.String,
+          registries: __S(290, __c18, 2).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRegistriesResponse" });
   }

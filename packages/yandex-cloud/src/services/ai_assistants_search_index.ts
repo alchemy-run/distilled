@@ -437,20 +437,20 @@ function __c0(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(2, __c0, 2),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(2, __c0, 2).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(3, __c0, 3)),
           response: S.optional(S.Unknown),
@@ -469,8 +469,10 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          expirationPolicy: S.optional(S.String),
-          ttlDays: S.optional(S.String),
+          expirationPolicy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("EXPIRATION_POLICY_UNSPECIFIED"),
+          ),
+          ttlDays: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExpirationConfig" });
     case 1:
@@ -478,8 +480,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maxChunkSizeTokens: S.optional(S.String),
-          chunkOverlapTokens: S.optional(S.String),
+          maxChunkSizeTokens: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          chunkOverlapTokens: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "StaticChunkingStrategy" });
     case 3:
@@ -508,8 +510,8 @@ function __c2(j: number): any {
     case 6:
       return S.suspend(() =>
         S.Struct({
-          docEmbedderUri: S.optional(S.String),
-          queryEmbedderUri: S.optional(S.String),
+          docEmbedderUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          queryEmbedderUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           chunkingStrategy: S.optional(__S(35, __c2, 3)),
         }),
       ).annotate({ identifier: "VectorSearchIndex" });
@@ -518,8 +520,10 @@ function __c2(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          meanEvaluationTechnique: S.optional(S.String),
-          weights: S.optional(__S(39, __c2, 7)),
+          meanEvaluationTechnique: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("MEAN_EVALUATION_TECHNIQUE_UNSPECIFIED"),
+          ),
+          weights: S.optional(__S(39, __c2, 7)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MeanCombinationStrategy" });
     case 9:
@@ -541,7 +545,9 @@ function __c2(j: number): any {
           textSearchIndex: S.optional(__S(37, __c2, 5)),
           vectorSearchIndex: S.optional(__S(38, __c2, 6)),
           chunkingStrategy: S.optional(__S(35, __c2, 3)),
-          normalizationStrategy: S.optional(S.String),
+          normalizationStrategy: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("NORMALIZATION_STRATEGY_UNSPECIFIED"),
+          ),
           combinationStrategy: S.optional(__S(42, __c2, 10)),
         }),
       ).annotate({ identifier: "HybridSearchIndex" });
@@ -586,17 +592,17 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          createdBy: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          updatedBy: S.String,
+          updatedBy: S.String.pipe(S.withDecodingDefaultKey("")),
           updatedAt: S.optional(S.String),
           expirationConfig: S.optional(__S(32, __c2, 0)),
           expiresAt: S.optional(S.String),
-          labels: __S(33, __c2, 1),
+          labels: __S(33, __c2, 1).pipe(S.withDecodingDefaultKey({})),
           textSearchIndex: S.optional(__S(37, __c2, 5)),
           vectorSearchIndex: S.optional(__S(38, __c2, 6)),
           hybridSearchIndex: S.optional(__S(43, __c2, 11)),
@@ -626,8 +632,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          indices: __S(97, __c6, 1),
-          nextPageToken: S.String,
+          indices: __S(97, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSearchIndicesResponse" });
   }

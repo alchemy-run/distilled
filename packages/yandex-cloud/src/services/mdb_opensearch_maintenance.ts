@@ -263,8 +263,8 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          type: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          type: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MaintenanceResource" });
     case 1:
@@ -272,8 +272,8 @@ function __c1(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          key: S.String,
-          value: S.String,
+          key: S.String.pipe(S.withDecodingDefaultKey("")),
+          value: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "MaintenanceDetail" });
     case 3:
@@ -281,11 +281,11 @@ function __c1(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          resourcePath: __S(9, __c1, 1),
-          description: S.String,
-          details: __S(11, __c1, 3),
-          status: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourcePath: __S(9, __c1, 1).pipe(S.withDecodingDefaultKey([])),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(11, __c1, 3).pipe(S.withDecodingDefaultKey([])),
+          status: S.String.pipe(S.withDecodingDefaultKey("STATUS_UNSPECIFIED")),
           createdAt: S.optional(S.String),
           startScheduledAt: S.optional(S.String),
           completionScheduledAt: S.optional(S.String),
@@ -293,7 +293,7 @@ function __c1(j: number): any {
           startedAt: S.optional(S.String),
           succeededAt: S.optional(S.String),
           cancelledAt: S.optional(S.String),
-          userControllable: S.Boolean,
+          userControllable: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetMaintenanceResponse" });
   }
@@ -324,8 +324,8 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          maintenances: __S(17, __c2, 1),
-          nextPageToken: S.String,
+          maintenances: __S(17, __c2, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListMaintenancesResponse" });
   }
@@ -352,20 +352,20 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(25, __c3, 1),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(25, __c3, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(26, __c3, 2)),
           response: S.optional(S.Unknown),

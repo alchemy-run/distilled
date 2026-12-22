@@ -392,20 +392,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(4, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(4, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(5, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -441,16 +441,16 @@ function __c3(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sessionId: S.String,
-          agentId: S.String,
+          sessionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          agentId: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           expiresAt: S.optional(S.String),
           closedAt: S.optional(S.String),
-          syncMode: S.String,
-          status: S.String,
-          progressEntries: __S(19, __c4, 3),
-          failReason: S.String,
-          sessionType: S.String,
+          syncMode: S.String.pipe(S.withDecodingDefaultKey("SYNC_MODE_UNSPECIFIED")),
+          status: S.String.pipe(S.withDecodingDefaultKey("SESSION_STATUS_UNSPECIFIED")),
+          progressEntries: __S(19, __c4, 3).pipe(S.withDecodingDefaultKey([])),
+          failReason: S.String.pipe(S.withDecodingDefaultKey("")),
+          sessionType: S.String.pipe(S.withDecodingDefaultKey("SESSION_TYPE_UNSPECIFIED")),
         }),
       ).annotate({ identifier: "SynchronizationSession" });
   }
@@ -460,9 +460,11 @@ function __c4(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          changeType: S.optional(S.String),
-          successful: S.optional(S.String),
-          failed: S.optional(S.String),
+          changeType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("CHANGE_TYPE_UNSPECIFIED"),
+          ),
+          successful: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
+          failed: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ChangeInfo" });
     case 1:
@@ -470,8 +472,10 @@ function __c4(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          objectType: S.optional(S.String),
-          changeInfo: S.optional(__S(17, __c4, 1)),
+          objectType: S.optional(S.String).pipe(
+            S.withDecodingDefaultKey("RELATED_OBJECT_TYPE_UNSPECIFIED"),
+          ),
+          changeInfo: S.optional(__S(17, __c4, 1)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ProgressEntry" });
     case 3:
@@ -518,8 +522,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sessions: __S(25, __c6, 1),
-          nextPageToken: S.String,
+          sessions: __S(25, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListSessionsResponse" });
   }

@@ -773,14 +773,14 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          id: S.optional(S.String),
-          role: S.optional(S.String),
+          id: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          role: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Author" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(S.String),
+          content: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Text" });
     case 3:
@@ -794,13 +794,13 @@ function __c1(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          content: S.optional(__S(36, __c1, 4)),
+          content: S.optional(__S(36, __c1, 4)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MessageContent" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          numMessages: S.optional(S.String),
+          numMessages: S.optional(S.String).pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "PromptTruncationOptionsLastMessagesStrategy" });
     case 7:
@@ -823,14 +823,14 @@ function __c1(j: number): any {
     case 10:
       return S.suspend(() =>
         S.Struct({
-          rephraserUri: S.optional(S.String),
+          rephraserUri: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "RephraserOptions" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          instruction: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          instruction: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "CallStrategyAutoCall" });
     case 12:
@@ -843,7 +843,7 @@ function __c1(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          searchIndexIds: S.optional(__S(41, __c1, 9)),
+          searchIndexIds: S.optional(__S(41, __c1, 9)).pipe(S.withDecodingDefaultKey([])),
           maxNumResults: S.optional(S.String),
           rephraserOptions: S.optional(__S(42, __c1, 10)),
           callStrategy: S.optional(__S(44, __c1, 12)),
@@ -852,27 +852,27 @@ function __c1(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          description: S.optional(S.String),
+          name: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
           parameters: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "FunctionTool" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          site: S.optional(__S(41, __c1, 9)),
+          site: S.optional(__S(41, __c1, 9)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GenSearchOptionsSiteOption" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          host: S.optional(__S(41, __c1, 9)),
+          host: S.optional(__S(41, __c1, 9)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GenSearchOptionsHostOption" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          url: S.optional(__S(41, __c1, 9)),
+          url: S.optional(__S(41, __c1, 9)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GenSearchOptionsUrlOption" });
     case 18:
@@ -891,15 +891,15 @@ function __c1(j: number): any {
           site: S.optional(__S(47, __c1, 15)),
           host: S.optional(__S(48, __c1, 16)),
           url: S.optional(__S(49, __c1, 17)),
-          enableNrfmDocs: S.optional(S.Boolean),
-          searchFilters: S.optional(__S(51, __c1, 19)),
+          enableNrfmDocs: S.optional(S.Boolean).pipe(S.withDecodingDefaultKey(false)),
+          searchFilters: S.optional(__S(51, __c1, 19)).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "GenSearchOptions" });
     case 21:
       return S.suspend(() =>
         S.Struct({
           options: S.optional(__S(52, __c1, 20)),
-          description: S.optional(S.String),
+          description: S.optional(S.String).pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "GenSearchTool" });
     case 22:
@@ -928,22 +928,24 @@ function __c1(j: number): any {
     case 26:
       return S.suspend(() =>
         S.Struct({
-          code: S.String,
-          message: S.String,
+          code: S.String.pipe(S.withDecodingDefaultKey("0")),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "Error" });
     case 27:
       return S.suspend(() =>
         S.Struct({
-          expirationPolicy: S.String,
-          ttlDays: S.String,
+          expirationPolicy: S.String.pipe(
+            S.withDecodingDefaultKey("EXPIRATION_POLICY_UNSPECIFIED"),
+          ),
+          ttlDays: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ExpirationConfig" });
     case 28:
       return S.suspend(() =>
         S.Struct({
-          maxChunkSizeTokens: S.String,
-          chunkOverlapTokens: S.String,
+          maxChunkSizeTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
+          chunkOverlapTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "StaticChunkingStrategy" });
     case 29:
@@ -976,8 +978,8 @@ function __c2(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          docEmbedderUri: S.String,
-          queryEmbedderUri: S.String,
+          docEmbedderUri: S.String.pipe(S.withDecodingDefaultKey("")),
+          queryEmbedderUri: S.String.pipe(S.withDecodingDefaultKey("")),
           chunkingStrategy: S.optional(__S(61, __c1, 29)),
         }),
       ).annotate({ identifier: "VectorSearchIndex" });
@@ -986,8 +988,10 @@ function __c2(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          meanEvaluationTechnique: S.String,
-          weights: __S(65, __c2, 1),
+          meanEvaluationTechnique: S.String.pipe(
+            S.withDecodingDefaultKey("MEAN_EVALUATION_TECHNIQUE_UNSPECIFIED"),
+          ),
+          weights: __S(65, __c2, 1).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "MeanCombinationStrategy" });
     case 3:
@@ -1009,24 +1013,26 @@ function __c2(j: number): any {
           textSearchIndex: S.optional(__S(63, __c1, 31)),
           vectorSearchIndex: S.optional(__S(64, __c2, 0)),
           chunkingStrategy: S.optional(__S(61, __c1, 29)),
-          normalizationStrategy: S.String,
+          normalizationStrategy: S.String.pipe(
+            S.withDecodingDefaultKey("NORMALIZATION_STRATEGY_UNSPECIFIED"),
+          ),
           combinationStrategy: S.optional(__S(68, __c2, 4)),
         }),
       ).annotate({ identifier: "HybridSearchIndex" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          createdBy: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          updatedBy: S.String,
+          updatedBy: S.String.pipe(S.withDecodingDefaultKey("")),
           updatedAt: S.optional(S.String),
           expirationConfig: S.optional(__S(59, __c1, 27)),
           expiresAt: S.optional(S.String),
-          labels: __S(32, __c1, 0),
+          labels: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey({})),
           textSearchIndex: S.optional(__S(63, __c1, 31)),
           vectorSearchIndex: S.optional(__S(64, __c2, 0)),
           hybridSearchIndex: S.optional(__S(69, __c2, 5)),
@@ -1035,24 +1041,24 @@ function __c2(j: number): any {
     case 7:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          folderId: S.String,
-          name: S.String,
-          description: S.String,
-          mimeType: S.String,
-          createdBy: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          folderId: S.String.pipe(S.withDecodingDefaultKey("")),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
+          mimeType: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          updatedBy: S.String,
+          updatedBy: S.String.pipe(S.withDecodingDefaultKey("")),
           updatedAt: S.optional(S.String),
           expirationConfig: S.optional(__S(59, __c1, 27)),
           expiresAt: S.optional(S.String),
-          labels: __S(32, __c1, 0),
+          labels: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey({})),
         }),
       ).annotate({ identifier: "File" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          content: __S(36, __c1, 4),
+          content: __S(36, __c1, 4).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ChunkContent" });
     case 9:
@@ -1074,7 +1080,7 @@ function __c2(j: number): any {
     case 12:
       return S.suspend(() =>
         S.Struct({
-          sources: __S(75, __c2, 11),
+          sources: __S(75, __c2, 11).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Citation" });
     case 13:
@@ -1082,21 +1088,21 @@ function __c2(j: number): any {
     case 14:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          threadId: S.String,
-          createdBy: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          threadId: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
           author: S.optional(__S(33, __c1, 1)),
-          labels: __S(32, __c1, 0),
+          labels: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey({})),
           content: S.optional(__S(37, __c1, 5)),
-          status: S.String,
-          citations: __S(77, __c2, 13),
+          status: S.String.pipe(S.withDecodingDefaultKey("MESSAGE_STATUS_UNSPECIFIED")),
+          citations: __S(77, __c2, 13).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Message" });
     case 15:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
           arguments: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "FunctionCall" });
@@ -1111,13 +1117,13 @@ function __c2(j: number): any {
     case 18:
       return S.suspend(() =>
         S.Struct({
-          toolCalls: __S(81, __c2, 17),
+          toolCalls: __S(81, __c2, 17).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "ToolCallList" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          status: S.String,
+          status: S.String.pipe(S.withDecodingDefaultKey("RUN_STATUS_UNSPECIFIED")),
           error: S.optional(__S(58, __c1, 26)),
           completedMessage: S.optional(__S(78, __c2, 14)),
           toolCallList: S.optional(__S(82, __c2, 18)),
@@ -1126,25 +1132,25 @@ function __c2(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          promptTokens: S.String,
-          completionTokens: S.String,
-          totalTokens: S.String,
+          promptTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
+          completionTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
+          totalTokens: S.String.pipe(S.withDecodingDefaultKey("0")),
         }),
       ).annotate({ identifier: "ContentUsage" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          assistantId: S.String,
-          threadId: S.String,
-          createdBy: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          assistantId: S.String.pipe(S.withDecodingDefaultKey("")),
+          threadId: S.String.pipe(S.withDecodingDefaultKey("")),
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          labels: __S(32, __c1, 0),
+          labels: __S(32, __c1, 0).pipe(S.withDecodingDefaultKey({})),
           state: S.optional(__S(83, __c2, 19)),
           usage: S.optional(__S(84, __c2, 20)),
           customPromptTruncationOptions: S.optional(__S(39, __c1, 7)),
           customCompletionOptions: S.optional(__S(40, __c1, 8)),
-          tools: __S(55, __c1, 23),
+          tools: __S(55, __c1, 23).pipe(S.withDecodingDefaultKey([])),
           customResponseFormat: S.optional(__S(57, __c1, 25)),
         }),
       ).annotate({ identifier: "CreateRunResponse" });
@@ -1214,8 +1220,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          runs: __S(193, __c6, 1),
-          nextPageToken: S.String,
+          runs: __S(193, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListRunsResponse" });
   }

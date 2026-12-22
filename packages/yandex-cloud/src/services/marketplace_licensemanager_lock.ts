@@ -390,20 +390,20 @@ function __c1(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          code: S.Number,
-          message: S.String,
-          details: __S(8, __c1, 0),
+          code: S.Number.pipe(S.withDecodingDefaultKey(0)),
+          message: S.String.pipe(S.withDecodingDefaultKey("")),
+          details: __S(8, __c1, 0).pipe(S.withDecodingDefaultKey([])),
         }),
       ).annotate({ identifier: "Status" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          description: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          description: S.String.pipe(S.withDecodingDefaultKey("")),
           createdAt: S.optional(S.String),
-          createdBy: S.String,
+          createdBy: S.String.pipe(S.withDecodingDefaultKey("")),
           modifiedAt: S.optional(S.String),
-          done: S.Boolean,
+          done: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
           metadata: S.optional(S.Unknown),
           error: S.optional(__S(9, __c1, 1)),
           response: S.optional(S.Unknown),
@@ -453,23 +453,23 @@ function __c4(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          subscriptionId: S.String,
-          licenseId: S.String,
-          activationKey: S.String,
+          subscriptionId: S.String.pipe(S.withDecodingDefaultKey("")),
+          licenseId: S.String.pipe(S.withDecodingDefaultKey("")),
+          activationKey: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ExternalSubscription" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          licenseId: S.String,
-          payload: S.String,
+          licenseId: S.String.pipe(S.withDecodingDefaultKey("")),
+          payload: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ExternalLicense" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          name: S.String,
-          properties: __S(32, __c4, 0),
+          name: S.String.pipe(S.withDecodingDefaultKey("")),
+          properties: __S(32, __c4, 0).pipe(S.withDecodingDefaultKey({})),
           subscription: S.optional(__S(33, __c4, 1)),
           license: S.optional(__S(34, __c4, 2)),
         }),
@@ -477,17 +477,17 @@ function __c4(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          id: S.String,
-          instanceId: S.String,
-          resourceId: S.String,
+          id: S.String.pipe(S.withDecodingDefaultKey("")),
+          instanceId: S.String.pipe(S.withDecodingDefaultKey("")),
+          resourceId: S.String.pipe(S.withDecodingDefaultKey("")),
           startTime: S.optional(S.String),
           endTime: S.optional(S.String),
           createdAt: S.optional(S.String),
           updatedAt: S.optional(S.String),
-          state: S.String,
-          templateId: S.String,
+          state: S.String.pipe(S.withDecodingDefaultKey("STATE_UNSPECIFIED")),
+          templateId: S.String.pipe(S.withDecodingDefaultKey("")),
           externalInstance: S.optional(__S(35, __c4, 3)),
-          instanceProlongation: S.Boolean,
+          instanceProlongation: S.Boolean.pipe(S.withDecodingDefaultKey(false)),
         }),
       ).annotate({ identifier: "GetByInstanceAndResourceResponse" });
   }
@@ -534,8 +534,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          locks: __S(49, __c6, 1),
-          nextPageToken: S.String,
+          locks: __S(49, __c6, 1).pipe(S.withDecodingDefaultKey([])),
+          nextPageToken: S.String.pipe(S.withDecodingDefaultKey("")),
         }),
       ).annotate({ identifier: "ListLocksResponse" });
   }
