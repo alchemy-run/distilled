@@ -87,16 +87,17 @@ export interface WorkflowOutputField {
   description: string;
   /** level only: the levels, lowest first. */
   levels?: WorkflowOutputFieldLevelsList | null | undefined;
+  /** Unique field name in the agent's declared output. */
   name: string;
   /** Only on the score, the one field the Change shows as the step's reading: which values are good. */
   polarity?: WorkflowOutputFieldPolarity | undefined;
   /** level: one of levels. text: a text, cut where it runs over the limit and stored as {text, truncated}. */
   type: WorkflowOutputFieldType;
 }
-/** The fields a workflow step's run reports, as the run pinned them; the one with a polarity is its score, the signal. Absent when there are none. */
+/** The review or write fields pinned by the run. A review field with polarity is its score, the signal; write fields have no polarity. Absent when there are none. */
 export type RunModeFieldsList = Array<WorkflowOutputField>;
 export type RunModeKind = "review" | "write";
-/** Null for a write run, which is given no output schema. */
+/** Null for a legacy v1 write run, which is given no output schema. */
 export type RunModeOutputMode = "claude_json_schema" | "codex_output_schema" | "pi_prompted_json";
 export interface RunModeReviewed {
   /** The base branch's commit at admission. */
@@ -121,12 +122,12 @@ export interface AgentSignal {
 }
 export interface RunMode {
   contract_version: string;
-  /** The fields a workflow step's run reports, as the run pinned them; the one with a polarity is its score, the signal. Absent when there are none. */
+  /** The review or write fields pinned by the run. A review field with polarity is its score, the signal; write fields have no polarity. Absent when there are none. */
   fields?: RunModeFieldsList | null | undefined;
   kind: RunModeKind;
-  /** Null for a write run, which is given no output schema. */
+  /** Null for a legacy v1 write run, which is given no output schema. */
   output_mode: RunModeOutputMode | null;
-  /** SHA-256 of the exact output schema the harness was given (full schema in the snapshot); empty for a write run. */
+  /** SHA-256 of the exact output schema the harness was given (full schema in the snapshot); empty for a legacy v1 write run. */
   output_schema_sha256: string;
   reviewed: RunModeReviewed;
   /** The signal descriptor the run reports, as the run pinned it. A write run shows as boolean, higher_is_better, and reports no reading; null for the run of a workflow step that declares no score. */
@@ -291,11 +292,26 @@ export interface RunWorkflowDetail {
   /** Always [change.closed] for a run on a declared agent (sharing one conversation per Change across steps naming it); empty for a direct Entire catalog reference or an inline step (which get a fresh conversation each run). */
   until: RunWorkflowDetailUntilList | null;
 }
+/** Normalized values of the pinned declared fields. */
+export type RunWriteResultAgentResultFieldsMap = { [key: string]: unknown | undefined };
+/** Agent-declared completion or obstacle, distinct from the branch outcome. */
+export type RunWriteResultAgentResultOutcome = "committed" | "no_change" | "blocked";
+export interface RunWriteResultAgentResult {
+  /** Normalized values of the pinned declared fields. */
+  fields?: RunWriteResultAgentResultFieldsMap | undefined;
+  /** Agent-declared completion or obstacle, distinct from the branch outcome. */
+  outcome: RunWriteResultAgentResultOutcome;
+  /** Null only for committed; an open vocabulary of explicit stop reasons. */
+  stop_code: string | null;
+  /** Factual handoff summary. */
+  summary: string;
+}
 /** committed: the branch's tip is no longer the commit the run started from (head_sha). no_change: it still is. failed: the branch had no tip to read (reason). */
 export type RunWriteResultOutcome = "committed" | "no_change" | "failed";
 /** The files that differ between start_sha and head_sha. Empty unless committed. */
 export type RunWriteResultPathsList = Array<string>;
 export interface RunWriteResult {
+  agent_result: RunWriteResultAgentResult;
   /** The branch's tip when it was read; null when failed. */
   head_sha: string | null;
   /** committed: the branch's tip is no longer the commit the run started from (head_sha). no_change: it still is. failed: the branch had no tip to read (reason). */
@@ -631,7 +647,7 @@ export const cancelProjectRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(0, __c0, 0) as any as S.Schema<CancelProjectRunRequest>,
-  output: __S(57, __c1, 25) as any as S.Schema<Run>,
+  output: __S(58, __c1, 26) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -649,7 +665,7 @@ export const cancelRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(128, __c4, 0) as any as S.Schema<CancelRepoRunRequest>,
-  output: __S(57, __c1, 25) as any as S.Schema<Run>,
+  output: __S(58, __c1, 26) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -667,7 +683,7 @@ export const createProjectAgentRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(224, __c7, 0) as any as S.Schema<CreateProjectAgentRunRequest>,
-  output: __S(57, __c1, 25) as any as S.Schema<Run>,
+  output: __S(58, __c1, 26) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -685,7 +701,7 @@ export const createRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(288, __c9, 0) as any as S.Schema<CreateRepoRunRequest>,
-  output: __S(57, __c1, 25) as any as S.Schema<Run>,
+  output: __S(58, __c1, 26) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -703,7 +719,7 @@ export const getProjectRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c10, 0) as any as S.Schema<GetProjectRunRequest>,
-  output: __S(57, __c1, 25) as any as S.Schema<Run>,
+  output: __S(58, __c1, 26) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -739,7 +755,7 @@ export const getRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c13, 0) as any as S.Schema<GetRepoRunRequest>,
-  output: __S(57, __c1, 25) as any as S.Schema<Run>,
+  output: __S(58, __c1, 26) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -831,7 +847,7 @@ export const retryProjectRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(160, __c5, 0) as any as S.Schema<RetryProjectRunRequest>,
-  output: __S(57, __c1, 25) as any as S.Schema<Run>,
+  output: __S(58, __c1, 26) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -849,7 +865,7 @@ export const retryRepoRun: API.OperationMethod<
   EntireOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(192, __c6, 0) as any as S.Schema<RetryRepoRunRequest>,
-  output: __S(57, __c1, 25) as any as S.Schema<Run>,
+  output: __S(58, __c1, 26) as any as S.Schema<Run>,
   errors: [],
   serviceErrors: EntireServiceErrors,
   protocol: EntireCellProtocol,
@@ -1062,6 +1078,16 @@ function __c1(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
+          fields: S.optional(__S(44, __c1, 12)),
+          outcome: S.String,
+          stop_code: S.NullOr(S.String),
+          summary: S.String,
+        }),
+      ).annotate({ identifier: "RunWriteResultAgentResult" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          agent_result: __S(56, __c1, 24),
           head_sha: S.NullOr(S.String),
           outcome: S.String,
           paths: S.NullOr(__S(35, __c1, 3)),
@@ -1070,7 +1096,7 @@ function __c1(j: number): any {
           start_sha: S.String,
         }),
       ).annotate({ identifier: "RunWriteResult" });
-    case 25:
+    case 26:
       return S.suspend(() =>
         S.Struct({
           _schema: S.optional(S.String.pipe(T.Body("$schema"))),
@@ -1105,7 +1131,7 @@ function __c1(j: number): any {
           usage_by_model: S.NullOr(__S(101, __c3, 5)),
           waiting_for: S.optional(S.String),
           workflow: S.NullOr(__S(55, __c1, 23)),
-          write_result: __S(56, __c1, 24),
+          write_result: __S(57, __c1, 25),
         }),
       ).annotate({ identifier: "Run" });
   }
