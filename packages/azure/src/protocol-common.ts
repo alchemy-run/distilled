@@ -75,30 +75,50 @@ export interface ArmError {
 
 /**
  * Extract `{ code, message, target }` from an ARM error body: the
- * `{ error: { code, message, target } }` envelope first, the flat
- * `{ code, message }` shape as a fallback (v0 parity).
+ * `{ error: { code, message, target } }` envelope first, then OData v3
+ * `{ "odata.error": { code, message: { lang, value } } }`, Docker
+ * `{ errors: [...] }`, and finally the flat `{ code, message }` shape.
  */
 export const parseArmError = (body: unknown): ArmError | undefined => {
   // Some RPs (e.g. Microsoft.GuestConfiguration) return a bare JSON string.
   if (typeof body === "string") return body ? { message: body } : undefined;
   if (body === null || typeof body !== "object") return undefined;
   const b = body as Record<string, unknown>;
+  // Azure Table Storage / Cosmos DB for Table return OData v3 JSON errors:
+  // `{ "odata.error": { code, message: { lang, value } } }`.
+  const odata =
+    b.error === undefined && b["odata.error"] !== null && typeof b["odata.error"] === "object"
+      ? (b["odata.error"] as Record<string, unknown>)
+      : undefined;
   // Container Registry speaks the Docker distribution error shape:
   // `{ errors: [{ code: "MANIFEST_UNKNOWN", message, detail }] }`.
   const first =
-    b.error === undefined && Array.isArray(b.errors) && b.errors[0] !== null
+    b.error === undefined && odata === undefined && Array.isArray(b.errors) && b.errors[0] !== null
       ? b.errors[0]
       : undefined;
   const inner =
     b.error !== null && typeof b.error === "object"
       ? (b.error as Record<string, unknown>)
-      : typeof first === "object"
-        ? (first as Record<string, unknown>)
-        : b;
+      : odata !== undefined
+        ? odata
+        : typeof first === "object"
+          ? (first as Record<string, unknown>)
+          : b;
   // Microsoft.Web (and other legacy RPs) return PascalCase `Code`/`Message`.
+  // OData v3 puts the message text in `{ lang, value }`.
   const field = (name: string) => {
     const value = inner[name] ?? inner[name[0]!.toUpperCase() + name.slice(1)];
-    return typeof value === "string" ? value : undefined;
+    if (typeof value === "string") return value;
+    if (
+      name === "message" &&
+      odata !== undefined &&
+      value !== null &&
+      typeof value === "object" &&
+      typeof (value as { value?: unknown }).value === "string"
+    ) {
+      return (value as { value: string }).value;
+    }
+    return undefined;
   };
   const code = field("code");
   const message = field("message");
