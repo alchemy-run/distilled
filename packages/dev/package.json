@@ -1,7 +1,7 @@
 {
   "name": "@distilled.cloud/dev",
   "version": "1.0.0-rc.24",
-  "description": "Dev-time internals of the distilled SDKs: the code generator and test helpers. No semver guarantees: pin an exact version.",
+  "description": "Dev-time internals of the distilled SDKs: the code generator and test helpers.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
