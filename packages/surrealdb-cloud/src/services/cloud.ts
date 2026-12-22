@@ -31,32 +31,14 @@ const TELEMETRY = {
   propagate: "w3c",
 } as const;
 
-/** A backup of this instance is already queued or running, and only one on-demand backup runs at a time. Wait for it to finish; retrying sooner does not help. */
-export class BackupInProgress
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<BackupInProgress>()("BackupInProgress", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
-      ),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withConflictError),
-    [{ status: 429 }],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: CloudErrorResponse | string;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 export class BadRequest
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<BadRequest>()("BadRequest", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)),
           S.String,
         ]),
       ),
@@ -76,29 +58,11 @@ export class ClusterAlreadyExists
     /*@__PURE__*/ S.TaggedError<ClusterAlreadyExists>()("ClusterAlreadyExists", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError, C.withAlreadyExistsError),
     [{ status: 400, message: { includes: "a cluster with that name already exists" } }],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: CloudV2ErrorResponse | string;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
-/** The cluster is `disabled` and takes no changes, and issues no token, until SurrealDB Cloud enables it again: the organization is over its Earth Free allowance this month, it is frozen, or the cluster is being re-enabled. `disabled_cause` on `getCluster` says which. */
-export class ClusterDisabled
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<ClusterDisabled>()("ClusterDisabled", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)), S.String]),
-      ),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withConflictError),
-    [{ status: 409 }],
   )
 {
   declare readonly message: string;
@@ -111,7 +75,11 @@ export class Conflict
     /*@__PURE__*/ S.TaggedError<Conflict>()("Conflict", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
+        /*@__PURE__*/ S.Union([
+          /*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)),
+          S.String,
+        ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
@@ -119,25 +87,7 @@ export class Conflict
   )
 {
   declare readonly message: string;
-  declare readonly body?: CloudErrorResponse | string;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
-/** The organization is on Earth Free, and it is over this month's allowance or already has the 100 Earth clusters Free allows. Subscribing to Earth Pro lifts either; the month ending lifts the first. `allowance_exceeded_at` on `getEarthSubscription` tells them apart. */
-export class EarthFreeLimitReached
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<EarthFreeLimitReached>()("EarthFreeLimitReached", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)), S.String]),
-      ),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withConflictError, C.withQuotaError),
-    [{ status: 409 }],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: CloudV2ErrorResponse | string;
+  declare readonly body?: CloudV2ErrorResponse | CloudErrorResponse | string;
   declare readonly headers?: { readonly [key: string]: string };
 }
 
@@ -147,8 +97,8 @@ export class Forbidden
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)),
-          /*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)),
           S.String,
         ]),
       ),
@@ -168,7 +118,7 @@ export class InvalidClusterState
     /*@__PURE__*/ S.TaggedError<InvalidClusterState>()("InvalidClusterState", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
@@ -186,7 +136,7 @@ export class InvalidComputeUnits
     /*@__PURE__*/ S.TaggedError<InvalidComputeUnits>()("InvalidComputeUnits", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -204,7 +154,7 @@ export class InvalidInstanceState
     /*@__PURE__*/ S.TaggedError<InvalidInstanceState>()("InvalidInstanceState", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
@@ -222,8 +172,8 @@ export class NotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(
         /*@__PURE__*/ S.Union([
-          /*@__PURE__*/ S.suspend(() => __S(34, __c2, 2)),
-          /*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)),
+          /*@__PURE__*/ S.suspend(() => __S(18, __c1, 2)),
+          /*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)),
           S.String,
         ]),
       ),
@@ -237,31 +187,13 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** The organization is not ready to deploy this instance. `billing_info`, `payment_info`, `state` and `resources_locked` on `getOrganization` say what it lacks. */
-export class OrganizationNotReady
-  extends /*@__PURE__*/ T.applyErrorMatchers(
-    /*@__PURE__*/ S.TaggedError<OrganizationNotReady>()("OrganizationNotReady", {
-      message: S.String,
-      body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
-      ),
-      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withConflictError),
-    [{ status: 412 }],
-  )
-{
-  declare readonly message: string;
-  declare readonly body?: CloudErrorResponse | string;
-  declare readonly headers?: { readonly [key: string]: string };
-}
-
 /** The organization does not have PrivateLink, which the `private` and `dual` access types need. It is not a missing permission. `privatelink_enabled` on `getOrganization` says so. */
 export class PrivateLinkNotEnabled
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<PrivateLinkNotEnabled>()("PrivateLinkNotEnabled", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withAuthError),
@@ -279,7 +211,7 @@ export class StorageCoolingOff
     /*@__PURE__*/ S.TaggedError<StorageCoolingOff>()("StorageCoolingOff", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withConflictError),
@@ -296,7 +228,7 @@ export class UnprocessableEntity
     /*@__PURE__*/ S.TaggedError<UnprocessableEntity>()("UnprocessableEntity", {
       message: S.String,
       body: /*@__PURE__*/ S.optional(
-        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(17, __c1, 1)), S.String]),
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(33, __c2, 1)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
     }).pipe(C.withBadRequestError),
@@ -1753,7 +1685,7 @@ export type CreateClusterError =
   | BadRequest
   | Forbidden
   | NotFound
-  | EarthFreeLimitReached
+  | Conflict
   | ClusterAlreadyExists
   | SurrealdbCloudOpError;
 /** Create a cluster Requests a new dedicated cluster of a product in a region. Answers with the cluster in state `creating` and one resource for every component of the product; it is provisioned afterwards, so read it again to see it reach `ready`. A dedicated Spectron product has no platform keys, so its request carries `ml` with the embeddings key and at least one provider key; an Earth product takes `cloudflare` instead, and refuses `ml`. Forbidden when dedicated clusters are not enabled for the organization. */
@@ -1765,7 +1697,7 @@ export const createCluster: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(86, __c5, 6) as any as S.Schema<CreateClusterRequest>,
   output: __S(131, __c8, 3) as any as S.Schema<CloudCluster>,
-  errors: [BadRequest, Forbidden, NotFound, EarthFreeLimitReached, ClusterAlreadyExists],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, ClusterAlreadyExists],
   serviceErrors: SurrealdbCloudServiceErrors,
   protocol: SurrealdbCloudProtocol,
   retry: Retry.Retry,
@@ -1778,7 +1710,6 @@ export type CreateInstanceError =
   | BadRequest
   | Forbidden
   | UnprocessableEntity
-  | OrganizationNotReady
   | PrivateLinkNotEnabled
   | SurrealdbCloudOpError;
 /** Creates a new instance Creates a new instance of the given type in the specified region and organization */
@@ -1790,7 +1721,7 @@ export const createInstance: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(210, __c13, 2) as any as S.Schema<CreateInstanceRequest>,
   output: __S(242, __c15, 2) as any as S.Schema<CloudInstance>,
-  errors: [BadRequest, Forbidden, UnprocessableEntity, OrganizationNotReady, PrivateLinkNotEnabled],
+  errors: [BadRequest, Forbidden, UnprocessableEntity, PrivateLinkNotEnabled],
   serviceErrors: SurrealdbCloudServiceErrors,
   protocol: SurrealdbCloudProtocol,
   retry: Retry.Retry,
@@ -1849,7 +1780,7 @@ export type DeleteClusterError =
   | BadRequest
   | Forbidden
   | NotFound
-  | ClusterDisabled
+  | Conflict
   | InvalidClusterState
   | SurrealdbCloudOpError;
 /** Delete a cluster Requests deletion of a cluster and all its resources. The cluster is removed asynchronously, so this answers with the cluster in state `deleting`. Refused while the cluster is `creating` or `updating`. Repeating the request for a cluster already `deleting` changes nothing and answers the same way. */
@@ -1861,7 +1792,7 @@ export const deleteCluster: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(352, __c22, 0) as any as S.Schema<DeleteClusterRequest>,
   output: __S(131, __c8, 3) as any as S.Schema<CloudCluster>,
-  errors: [BadRequest, Forbidden, NotFound, ClusterDisabled, InvalidClusterState],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, InvalidClusterState],
   serviceErrors: SurrealdbCloudServiceErrors,
   protocol: SurrealdbCloudProtocol,
   retry: Retry.Retry,
@@ -1931,7 +1862,7 @@ export type GetClusterAuthError =
   | BadRequest
   | Forbidden
   | NotFound
-  | ClusterDisabled
+  | Conflict
   | InvalidClusterState
   | SurrealdbCloudOpError;
 /** Get a token for an Earth cluster's database Returns a token that opens an Earth cluster's database as `Owner` for ten minutes, the way `GET /instances/{instanceID}/auth` does for an instance. Earth clusters have no password: this is how they are opened. Cloud requires the caller's role to be allowed to change the organization's clusters, since Earth cannot enforce a lesser role than `Owner`. It does not need dedicated clusters enabled for the organization, and a cluster that failed while updating, which Earth still serves on its last settings, gets a token too. */
@@ -1943,7 +1874,7 @@ export const getClusterAuth: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(416, __c26, 0) as any as S.Schema<GetClusterAuthRequest>,
   output: __S(432, __c27, 0) as any as S.Schema<CloudClusterAuth>,
-  errors: [BadRequest, Forbidden, NotFound, ClusterDisabled, InvalidClusterState],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, InvalidClusterState],
   serviceErrors: SurrealdbCloudServiceErrors,
   protocol: SurrealdbCloudProtocol,
   retry: Retry.Retry,
@@ -2601,7 +2532,7 @@ export type RenameClusterError =
   | BadRequest
   | Forbidden
   | NotFound
-  | ClusterDisabled
+  | Conflict
   | ClusterAlreadyExists
   | SurrealdbCloudOpError;
 /** Rename a cluster Changes a cluster's name, in any state, and returns the whole cluster. */
@@ -2613,7 +2544,7 @@ export const renameCluster: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1104, __c69, 0) as any as S.Schema<RenameClusterRequest>,
   output: __S(131, __c8, 3) as any as S.Schema<CloudCluster>,
-  errors: [BadRequest, Forbidden, NotFound, ClusterDisabled, ClusterAlreadyExists],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, ClusterAlreadyExists],
   serviceErrors: SurrealdbCloudServiceErrors,
   protocol: SurrealdbCloudProtocol,
   retry: Retry.Retry,
@@ -2625,7 +2556,7 @@ export type ResizeClusterResourceError =
   | BadRequest
   | Forbidden
   | NotFound
-  | ClusterDisabled
+  | Conflict
   | InvalidClusterState
   | SurrealdbCloudOpError;
 /** Resize a cluster resource Gives one resource of a cluster a new node tier, a new replica count, or both; send at least one. Allowed only while the cluster and the resource are both `ready`. The change is applied afterwards: the resource moves to `updated` and the cluster to `updating`, and both return to `ready` when it is done. The tier must be one the resource's component allows and the replicas must be within the component's bounds, as the product catalogue lists them. Returns the whole cluster. */
@@ -2637,7 +2568,7 @@ export const resizeClusterResource: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1120, __c70, 0) as any as S.Schema<ResizeClusterResourceRequest>,
   output: __S(131, __c8, 3) as any as S.Schema<CloudCluster>,
-  errors: [BadRequest, Forbidden, NotFound, ClusterDisabled, InvalidClusterState],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, InvalidClusterState],
   serviceErrors: SurrealdbCloudServiceErrors,
   protocol: SurrealdbCloudProtocol,
   retry: Retry.Retry,
@@ -2685,11 +2616,7 @@ export const signIn: API.OperationMethod<
   span: "SignIn",
 }));
 
-export type TriggerOnDemandBackupError =
-  | BadRequest
-  | Forbidden
-  | BackupInProgress
-  | SurrealdbCloudOpError;
+export type TriggerOnDemandBackupError = BadRequest | Forbidden | SurrealdbCloudOpError;
 /** Trigger an on-demand backup Triggers an on-demand backup for the instance. */
 export const triggerOnDemandBackup: API.OperationMethod<
   TriggerOnDemandBackupRequest,
@@ -2699,7 +2626,7 @@ export const triggerOnDemandBackup: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1168, __c73, 0) as any as S.Schema<TriggerOnDemandBackupRequest>,
   output: __S(64, __c4, 0) as any as S.Schema<TriggerOnDemandBackupResponse>,
-  errors: [BadRequest, Forbidden, BackupInProgress],
+  errors: [BadRequest, Forbidden],
   serviceErrors: SurrealdbCloudServiceErrors,
   protocol: SurrealdbCloudProtocol,
   retry: Retry.Retry,
@@ -2712,7 +2639,7 @@ export type UpdateClusterAccessTypeError =
   | BadRequest
   | Forbidden
   | NotFound
-  | ClusterDisabled
+  | Conflict
   | SurrealdbCloudOpError;
 /** Change which networks reach a cluster's Agent Memory Sets which gateways the Agent Memory user API of a dedicated Agent Memory cluster answers on: `public` the region's internet-facing gateway, `private` AWS PrivateLink only, `dual` both. The management API is unaffected. `private` and `dual` need PrivateLink enabled for the organization and a region that offers it. For a dedicated Agent Memory cluster that is not disabled, the same value again changes nothing and answers with the cluster as it is. A change is allowed while the cluster is `ready`, while it is `failed` after failing to create or update, and while it is `creating` before its ML configuration is set; a `ready` cluster then moves to `updating` until the change is applied. Returns the whole cluster. Forbidden when dedicated clusters are not enabled for the organization. */
 export const updateClusterAccessType: API.OperationMethod<
@@ -2723,7 +2650,7 @@ export const updateClusterAccessType: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1184, __c74, 0) as any as S.Schema<UpdateClusterAccessTypeRequest>,
   output: __S(131, __c8, 3) as any as S.Schema<CloudCluster>,
-  errors: [BadRequest, Forbidden, NotFound, ClusterDisabled],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: SurrealdbCloudServiceErrors,
   protocol: SurrealdbCloudProtocol,
   retry: Retry.Retry,
@@ -2735,7 +2662,7 @@ export type UpdateClusterCloudflareError =
   | BadRequest
   | Forbidden
   | NotFound
-  | ClusterDisabled
+  | Conflict
   | InvalidClusterState
   | SurrealdbCloudOpError;
 /** Change an Earth cluster's settings Replaces the capabilities of an Earth cluster's SurrealDB, and its network when the body has one. The region and location hint cannot change: Earth fixes a deployment's placement when it is created. Allowed while the cluster is `ready`, and while it is `failed` after failing to create or update, which is how a setting Earth refused is corrected. A `ready` cluster then moves to `updating` and its resource to `updated` until the change reaches Earth, a `failed` one back to the state it failed in. Returns the stored settings. Forbidden when dedicated clusters are not enabled for the organization. */
@@ -2747,7 +2674,7 @@ export const updateClusterCloudflare: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1200, __c75, 0) as any as S.Schema<UpdateClusterCloudflareRequest>,
   output: __S(464, __c29, 0) as any as S.Schema<CloudClusterCloudflareSettings>,
-  errors: [BadRequest, Forbidden, NotFound, ClusterDisabled, InvalidClusterState],
+  errors: [BadRequest, Forbidden, NotFound, Conflict, InvalidClusterState],
   serviceErrors: SurrealdbCloudServiceErrors,
   protocol: SurrealdbCloudProtocol,
   retry: Retry.Retry,
@@ -2759,7 +2686,7 @@ export type UpdateClusterMlError =
   | BadRequest
   | Forbidden
   | NotFound
-  | ClusterDisabled
+  | Conflict
   | SurrealdbCloudOpError;
 /** Change a cluster's ML configuration Merges the body onto the cluster's ML configuration and returns the merged configuration as a read shows it. Allowed while the cluster is `ready`, and while it is `failed` after failing to create or update, which is how a configuration Spectron could not start with is corrected. A `ready` cluster then moves to `updating`, a `failed` one back to the state it failed in, and Spectron restarts on the new configuration. Forbidden when dedicated clusters are not enabled for the organization. */
 export const updateClusterMl: API.OperationMethod<
@@ -2770,7 +2697,7 @@ export const updateClusterMl: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(1218, __c76, 2) as any as S.Schema<UpdateClusterMlRequest>,
   output: __S(505, __c31, 9) as any as S.Schema<CloudClusterMlConfig>,
-  errors: [BadRequest, Forbidden, NotFound, ClusterDisabled],
+  errors: [BadRequest, Forbidden, NotFound, Conflict],
   serviceErrors: SurrealdbCloudServiceErrors,
   protocol: SurrealdbCloudProtocol,
   retry: Retry.Retry,
@@ -3030,10 +2957,17 @@ function __c1(j: number): any {
         S.Struct({
           code: S.String,
           message: S.String,
+          trace_id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudError" });
+      ).annotate({ identifier: "CloudV2ErrorError" });
     case 1:
-      return S.Union([__S(16, __c1, 0), __S(0, __c0, 0)]);
+      return S.suspend(() =>
+        S.Struct({
+          error: __S(16, __c1, 0),
+        }),
+      ).annotate({ identifier: "CloudV2Error" });
+    case 2:
+      return S.Union([__S(17, __c1, 1), __S(0, __c0, 0)]);
   }
 }
 function __c2(j: number): any {
@@ -3043,17 +2977,10 @@ function __c2(j: number): any {
         S.Struct({
           code: S.String,
           message: S.String,
-          trace_id: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CloudV2ErrorError" });
+      ).annotate({ identifier: "CloudError" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          error: __S(32, __c2, 0),
-        }),
-      ).annotate({ identifier: "CloudV2Error" });
-    case 2:
-      return S.Union([__S(33, __c2, 1), __S(0, __c0, 0)]);
+      return S.Union([__S(32, __c2, 0), __S(0, __c0, 0)]);
   }
 }
 function __c3(j: number): any {

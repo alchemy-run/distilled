@@ -2,9 +2,8 @@
  * SurrealDB Cloud SDK trait surface -- hand-written.
  *
  * Re-exports the generic protocol traits from core so generated operations
- * import everything from one place. SurrealDB Cloud speaks plain JSON REST;
- * the protocol unwraps the `{ status, requestId, result }` envelope (see
- * `protocol.ts`), so there are no provider-specific traits.
+ * import everything from one place. SurrealDB Cloud speaks plain JSON REST,
+ * so there are no provider-specific traits.
  */
 export {
   Body,

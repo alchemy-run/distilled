@@ -152,16 +152,10 @@ Every operation can fail with core's status classes, so `NotFound` (404) and `Fo
 | --- | --- | --- |
 | `InvalidClusterState` (400) | `deleteCluster`, `resizeClusterResource`, `updateClusterCloudflare`, `getClusterAuth` | the cluster is `creating`, `updating` or `deleting`; wait for it to settle |
 | `ClusterAlreadyExists` (400) | `createCluster`, `renameCluster` | the organization has a cluster with this name |
-| `ClusterDisabled` (409) \* | every change to a cluster, `getClusterAuth` | SurrealDB stopped the cluster; `disabled_cause` says why |
-| `EarthFreeLimitReached` (409) \* | `createCluster` | 100 Earth clusters, or this month's allowance, on Earth Free |
 | `InvalidInstanceState` (409) | `deleteInstance`, `pauseInstance`, `resumeInstance`, `getInstanceAuth` and the instance updates | the instance is busy, paused or deleted, or already in the state asked for |
 | `InvalidComputeUnits` (409) | `updateInstanceComputeUnits` | the instance type does not take this number |
 | `StorageCoolingOff` (400) | `updateInstanceStorageSize` | storage changes once every few hours |
 | `PrivateLinkNotEnabled` (403) | `createInstance`, `updateInstanceAccessType` | the organization has no PrivateLink; not a missing permission |
-| `OrganizationNotReady` (412) \* | `createInstance` | the organization cannot deploy this instance yet |
-| `BackupInProgress` (429) \* | `triggerOnDemandBackup` | a backup is already queued; not a rate limit |
-
-\* From SurrealDB's documentation; not yet seen from the live API.
 
 To ask whether something still exists, read the resource itself: `getCluster`, `getInstance` and `getOrganization` answer `NotFound` for an id that does not exist, and `getInstance` a `deleted` state for an instance that did. Other routes do not say so. `deleteInstance`, `pauseInstance` and the instance updates answer `Forbidden` for a deleted instance, `getInstanceStatus` `Forbidden` for a missing one, `getInstanceUsage`, `getInstanceMetrics` and `getInstanceLogs` a `500`, and the lists under an organization that does not exist `Forbidden`.
 
