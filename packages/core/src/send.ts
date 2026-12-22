@@ -166,7 +166,8 @@ const detachedResponse = (
     remoteAddress: { value: remoteAddress, enumerable: true },
   });
 
-const withoutCredentials = ({
+/** The error with no request body and every header outside {@link CROSS_ORIGIN_HEADERS} redacted. */
+export const withoutCredentials = ({
   reason,
 }: HttpClientError.HttpClientError): HttpClientError.HttpClientError => {
   const { cause, description } = reason;
@@ -204,6 +205,35 @@ const unsendableHeader = (headers: Headers.Headers): string | undefined =>
     /[\0\r\n]/.test(headers[name]!.replace(/^[\t\n\r ]+|[\t\n\r ]+$/g, "")),
   );
 
+const unsendable = (
+  request: HttpClientRequest.HttpClientRequest,
+): HttpClientError.HttpClientError | undefined => {
+  const name = unsendableHeader(request.headers);
+  return name === undefined
+    ? undefined
+    : new HttpClientError.HttpClientError({
+        reason: new HttpClientError.EncodeError({
+          request,
+          description: `the ${name} header has a line break or a null character`,
+        }),
+      });
+};
+
+/** `client.execute(request)` whose errors, and its body's, hold no credentials. */
+export const execute = (
+  client: HttpClient.HttpClient,
+  request: HttpClientRequest.HttpClientRequest,
+): Effect.Effect<HttpClientResponse.HttpClientResponse, HttpClientError.HttpClientError> =>
+  Effect.suspend(() => {
+    const refused = unsendable(request);
+    return refused !== undefined
+      ? Effect.fail(withoutCredentials(refused))
+      : Effect.mapBoth(client.execute(request), {
+          onFailure: withoutCredentials,
+          onSuccess: redactBodyErrors,
+        });
+  });
+
 export const send = (
   context: Context.Context<any>,
   client: HttpClient.HttpClient,
@@ -219,17 +249,8 @@ export const send = (
     // attempt, and each attempt must record its own request.
     Effect.suspend(() => {
       RetryState.recordRequest(request.url, once);
-      const unsendable = unsendableHeader(request.headers);
-      if (unsendable !== undefined) {
-        return Effect.fail(
-          new HttpClientError.HttpClientError({
-            reason: new HttpClientError.EncodeError({
-              request,
-              description: `the ${unsendable} header has a line break or a null character`,
-            }),
-          }),
-        );
-      }
+      const refused = unsendable(request);
+      if (refused !== undefined) return Effect.fail(refused);
       return Effect.flatMap(Telemetry.execute(context, client, request), (response) => {
         const next = redirects < MAX_REDIRECTS ? nextHop(request, response, !once) : undefined;
         if (next !== undefined) return hop(next, redirects + 1);

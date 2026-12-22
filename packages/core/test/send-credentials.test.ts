@@ -239,3 +239,30 @@ test.each([
   expect(printed).toContain("<redacted>");
   expectNoCredentials(printed);
 });
+
+describe.each(clients.slice(0, 2))("Send.execute on the %s client", (_, layer) => {
+  const execute = <A, E>(
+    sent: HttpClientRequest.HttpClientRequest,
+    read: (response: HttpClientResponse.HttpClientResponse) => Effect.Effect<A, E>,
+  ) =>
+    Effect.runPromiseExit(
+      Effect.flatMap(HttpClient.HttpClient, (client) =>
+        Effect.flatMap(Send.execute(client, sent), read),
+      ).pipe(Effect.provide(layer)),
+    );
+
+  test("a refused connection fails without the credentials", async () => {
+    const exit = await execute(request(refusedOrigin), (response) => response.text);
+    expect(failureOf(exit)).toMatchObject({ reason: { _tag: "TransportError" } });
+  });
+
+  test("a dropped body fails without the credentials", async () => {
+    const exit = await execute(request(`${origin}/dropped`), (response) => response.text);
+    expect(failureOf(exit)).toMatchObject({ reason: { _tag: "DecodeError" } });
+  });
+
+  test("a token with a line break fails without the token", async () => {
+    const exit = await execute(request(`${origin}/ok`, `${token}\nx`), (r) => r.text);
+    expect(failureOf(exit)).toMatchObject({ reason: { _tag: "EncodeError" } });
+  });
+});
