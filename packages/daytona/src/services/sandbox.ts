@@ -561,7 +561,7 @@ export interface CreateBuildInfo {
   contextHashes?: CreateBuildInfoContextHashesList | undefined;
 }
 export type CreateSandboxRequestSecretsItemMap = { [key: string]: string | undefined };
-/** Organization Secrets to mount in this sandbox. REST and generated API clients accept an array of single-entry maps from environment variable names to existing stored Secret names. Sandbox processes receive opaque placeholders, not secret values. Substitution is limited to HTTPS request headers sent to allowed hosts, including supported HTTP Basic authentication, not bodies, query parameters, or native database/SSH credentials. */
+/** Secrets to mount in this sandbox. Each entry maps an env var name to a vault secret name. */
 export type CreateSandboxRequestSecretsList = Array<CreateSandboxRequestSecretsItemMap>;
 export interface CreateSandboxRequest {
   /** Use with JWT to specify the organization ID */
@@ -628,7 +628,7 @@ export interface CreateSandboxRequest {
   buildInfo?: CreateBuildInfo | undefined;
   /** ID or name of an existing sandbox to link the new sandbox to. The new sandbox will be scheduled on the same runner as the linked sandbox so a local network can be established between them. Linked sandboxes must be ephemeral (autoDeleteInterval=0) and cannot themselves be linked to another sandbox. GPU sandboxes cannot participate in links in either direction: a GPU sandbox cannot specify linkedSandbox, and cannot be the link target of another sandbox. */
   linkedSandbox?: string | undefined;
-  /** Organization Secrets to mount in this sandbox. REST and generated API clients accept an array of single-entry maps from environment variable names to existing stored Secret names. Sandbox processes receive opaque placeholders, not secret values. Substitution is limited to HTTPS request headers sent to allowed hosts, including supported HTTP Basic authentication, not bodies, query parameters, or native database/SSH credentials. */
+  /** Secrets to mount in this sandbox. Each entry maps an env var name to a vault secret name. */
   secrets?: CreateSandboxRequestSecretsList | undefined;
 }
 export interface CreateSandboxSnapshotRequest {
@@ -719,6 +719,12 @@ export interface OtelConfig {
   endpoint: string;
   /** Headers */
   headers?: OtelConfigHeadersMap | null | undefined;
+  /** Whether metrics reported by the organization's sandboxes are forwarded to the endpoint. Organization-level metrics are forwarded regardless. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxMetricsEnabled?: boolean | undefined;
+  /** Whether traces reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxTracesEnabled?: boolean | undefined;
+  /** Whether logs reported by the organization's sandboxes are forwarded to the endpoint. Defaults to true; when omitted on update, the current value is kept. */
+  sandboxLogsEnabled?: boolean | undefined;
   /** Organization ID the config belongs to */
   organizationId?: string | undefined;
 }
@@ -771,7 +777,7 @@ export interface Organization {
   scimEnabled: boolean;
   /** Default region ID */
   defaultRegionId?: string | undefined;
-  /** ID of the WorkOS organization mirrored from this organization (absent for personal organizations, which are never mirrored) */
+  /** ID of the WorkOS organization mirrored from this organization (absent for personal organizations, which are never mirrored, and while WorkOS has deleted it) */
   workosOrgId?: string | undefined;
   /** Connection state of the WorkOS SCIM directory, as last reported by WorkOS (absent when no directory has ever reported in) */
   directorySyncStatus?: DirectorySyncStatus | undefined;
@@ -1420,7 +1426,7 @@ export interface UpdatePublicStatusRequest {
   xDaytonaOrganizationID?: string | undefined;
 }
 export type UpdateSandboxSecretsRequestSecretsItemMap = { [key: string]: string | undefined };
-/** Organization Secrets to mount in this sandbox, replacing the previously mounted set. REST and generated API clients accept an array of single-entry maps from environment variable names to existing stored Secret names. Pass an empty array to detach all secrets. Sandbox processes receive opaque placeholders, not secret values. Substitution is limited to HTTPS request headers sent to allowed hosts, including supported HTTP Basic authentication, not bodies, query parameters, or native database/SSH credentials. */
+/** Secrets to mount in this sandbox, replacing the previously mounted set. Each entry maps an env var name to a vault secret name. Pass an empty array to detach all secrets. */
 export type UpdateSandboxSecretsRequestSecretsList =
   Array<UpdateSandboxSecretsRequestSecretsItemMap>;
 export interface UpdateSandboxSecretsRequest {
@@ -1428,7 +1434,7 @@ export interface UpdateSandboxSecretsRequest {
   sandboxIdOrName: string;
   /** Use with JWT to specify the organization ID */
   xDaytonaOrganizationID?: string | undefined;
-  /** Organization Secrets to mount in this sandbox, replacing the previously mounted set. REST and generated API clients accept an array of single-entry maps from environment variable names to existing stored Secret names. Pass an empty array to detach all secrets. Sandbox processes receive opaque placeholders, not secret values. Substitution is limited to HTTPS request headers sent to allowed hosts, including supported HTTP Basic authentication, not bodies, query parameters, or native database/SSH credentials. */
+  /** Secrets to mount in this sandbox, replacing the previously mounted set. Each entry maps an env var name to a vault secret name. Pass an empty array to detach all secrets. */
   secrets: UpdateSandboxSecretsRequestSecretsList;
 }
 /** The new state for the sandbox */
@@ -2346,7 +2352,7 @@ export const updatePublicStatus: API.OperationMethod<
 }));
 
 export type UpdateSandboxSecretsError = SandboxNotFound | DaytonaOpError;
-/** Update sandbox secrets Replaces the set of organization Secrets mounted in the sandbox. Changes normally become available for eligible HTTPS request headers to allowed hosts within seconds, including supported HTTP Basic authentication. Live environment updates are best-effort; if the runner cannot apply an update, restart the sandbox to apply the persisted changes. Substitution does not apply to bodies, query parameters, or native database/SSH credentials. New env vars become visible to processes spawned after the update; a sandbox created without any secrets must be restarted for newly attached secrets to work. If another change to the sandbox is still being applied on its runner (for example an outbound proxy URL update), the env vars reach new processes only after the next restart. */
+/** Update sandbox secrets Replaces the set of vault secrets mounted in the sandbox. Attached, detached and rotated secrets take effect for outbound requests within seconds. New env vars become visible to processes spawned after the update; a sandbox created without any secrets must be restarted for newly attached secrets to work. If another change to the sandbox is still being applied on its runner (for example an outbound proxy URL update), the env vars reach new processes only after the next restart. */
 export const updateSandboxSecrets: API.OperationMethod<
   UpdateSandboxSecretsRequest,
   Sandbox2,
@@ -2790,6 +2796,9 @@ function __c18(j: number): any {
         S.Struct({
           endpoint: S.String,
           headers: S.optional(S.NullOr(__S(24, __c3, 0))),
+          sandboxMetricsEnabled: S.optional(S.Boolean),
+          sandboxTracesEnabled: S.optional(S.Boolean),
+          sandboxLogsEnabled: S.optional(S.Boolean),
           organizationId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OtelConfig" });
