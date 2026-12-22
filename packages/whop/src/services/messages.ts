@@ -145,7 +145,7 @@ export interface CreateMessageRequest {
   attachments?: CreateMessageRequestAttachmentsList | undefined;
   /** Generate previews for URLs in content. Mutually exclusive with link_previews. */
   auto_detect_links?: boolean | undefined;
-  /** Public channel ID, or an experience ID for experience chat. */
+  /** Public channel ID, or an experience ID for experience chat. A livestream ID, prefixed `lfeed_`, sends the message to the chat of that livestream. */
   channel_id: string;
   /** Markdown content. May be empty when the message contains media or a poll. */
   content: string;
@@ -385,7 +385,7 @@ export type ChatMessageReactionCountsList = Array<MessageReactionCount>;
 export interface ChatMessage {
   attachments: ChatMessageAttachmentsList;
   author: UserSummary | null;
-  /** `true` if the author is a team member of the account that owns this community channel. `false` for partners, private and support channels, and deleted messages. */
+  /** `true` if the author is a team member of the account that owns this community channel. `false` for partners and deleted messages, and in private, support, and livestream channels. */
   author_is_team_member: boolean;
   author_user_id: string | null;
   /** The automation that sent this message. `null` for a message no automation sent, a deleted message, or a caller without `automation:read` on the automation's account. */
@@ -422,7 +422,7 @@ export interface ChatMessage {
   replying_to_user_id: string | null;
   /** Last message change as an ISO 8601 timestamp. */
   updated_at: string;
-  /** Experience view count. `null` for DM-backed channels. */
+  /** Experience view count. `null` for private, support, and livestream channels. */
   view_count: number | null;
 }
 export interface DeleteMessageRequest {
@@ -474,7 +474,7 @@ export interface ListMessageReactionsResponse {
 export type ListMessagesRequestOrder = "created_at" | "updated_at";
 export type ListMessagesRequestDirection = "asc" | "desc";
 export interface ListMessagesRequest {
-  /** Filter by public channel ID. An experience ID is also accepted for experience chat. */
+  /** Filter by public channel ID. An experience ID is also accepted for experience chat. A livestream ID, prefixed `lfeed_`, returns the chat messages of that livestream. */
   channel_id: string;
   /** Return replies to this message. */
   replying_to_message_id?: string | undefined;

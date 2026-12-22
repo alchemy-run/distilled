@@ -64,6 +64,25 @@ export class Conflict
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export class Forbidden
+  extends /*@__PURE__*/ T.applyErrorMatchers(
+    /*@__PURE__*/ S.TaggedError<Forbidden>()("Forbidden", {
+      code: S.Number,
+      message: S.String,
+      body: /*@__PURE__*/ S.optional(
+        /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1, __c0, 1)), S.String]),
+      ),
+      headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
+    }).pipe(C.withAuthError),
+    [{ status: 403 }],
+  )
+{
+  declare readonly code: number;
+  declare readonly message: string;
+  declare readonly body?: V1ErrorResponse | string;
+  declare readonly headers?: { readonly [key: string]: string };
+}
+
 export class NotFound
   extends /*@__PURE__*/ T.applyErrorMatchers(
     /*@__PURE__*/ S.TaggedError<NotFound>()("NotFound", {
@@ -691,17 +710,17 @@ export interface V1ErrorResponseError {
 export interface V1ErrorResponse {
   error: V1ErrorResponseError;
 }
-export type ClaimAdCampaignError = Conflict | WhopOpError;
-/** Claim an Ad Campaign Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window. */
+export type ClaimAdCampaignError = Forbidden | Conflict | WhopOpError;
+/** Claim an Ad Campaign Claims an ad campaign or the next available budget share of a split campaign for the calling user. Multiple users can hold shares of a split campaign at the same time. Returns the campaign with the caller's held daily budget as `budget_amount`. Requires a user API key with `ad_campaign:update` and active access to the open advertising supply protocol. Returns 404 when the caller lacks access or the campaign is not open to claim. Returns 403 until the caller verifies their identity, signs the Runner Agreement on Whop, and adds a phone number and a social account. Returns 409 when no share is available to claim. Calling again while holding a campaign claims another open share when one is available, or returns the current claim unchanged. Returns 429 when the caller claimed the campaign in the last hour, except during a holder priority window. */
 export const claimAdCampaign: API.OperationMethod<
   ClaimAdCampaignRequest,
   AdCampaign,
   ClaimAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(48, __c3, 0) as any as S.Schema<ClaimAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
-  errors: [Conflict],
+  input: __S(64, __c4, 0) as any as S.Schema<ClaimAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
+  errors: [Forbidden, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
   retry: Retry.Retry,
@@ -717,8 +736,8 @@ export const createAdCampaign: API.OperationMethod<
   CreateAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<CreateAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
+  input: __S(96, __c6, 0) as any as S.Schema<CreateAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
   errors: [BadRequest, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -735,8 +754,8 @@ export const deleteAdCampaign: API.OperationMethod<
   DeleteAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(96, __c6, 0) as any as S.Schema<DeleteAdCampaignRequest>,
-  output: __S(97, __c6, 1) as any as S.Schema<DeleteAdCampaignResponse>,
+  input: __S(112, __c7, 0) as any as S.Schema<DeleteAdCampaignRequest>,
+  output: __S(113, __c7, 1) as any as S.Schema<DeleteAdCampaignResponse>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -753,8 +772,8 @@ export const duplicateAdCampaign: API.OperationMethod<
   DuplicateAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<DuplicateAdCampaignRequest>,
-  output: __S(113, __c7, 1) as any as S.Schema<DuplicateAdCampaignResponse>,
+  input: __S(128, __c8, 0) as any as S.Schema<DuplicateAdCampaignRequest>,
+  output: __S(129, __c8, 1) as any as S.Schema<DuplicateAdCampaignResponse>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -771,8 +790,8 @@ export const getAdCampaign: API.OperationMethod<
   GetAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<GetAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
+  input: __S(160, __c10, 0) as any as S.Schema<GetAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
   errors: [NotFound],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -791,8 +810,8 @@ export const listAdCampaigns: API.PaginatedOperationMethod<
   AdCampaign
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(160, __c10, 0) as any as S.Schema<ListAdCampaignsRequest>,
-    output: __S(162, __c10, 2) as any as S.Schema<ListAdCampaignsResponse>,
+    input: __S(176, __c11, 0) as any as S.Schema<ListAdCampaignsRequest>,
+    output: __S(178, __c11, 2) as any as S.Schema<ListAdCampaignsResponse>,
     errors: [BadRequest],
     serviceErrors: WhopServiceErrors,
     protocol: WhopProtocol,
@@ -819,8 +838,8 @@ export const pauseAdCampaign: API.OperationMethod<
   PauseAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<PauseAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
+  input: __S(16, __c1, 0) as any as S.Schema<PauseAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -837,8 +856,8 @@ export const unpauseAdCampaign: API.OperationMethod<
   UnpauseAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(16, __c1, 0) as any as S.Schema<UnpauseAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
+  input: __S(32, __c2, 0) as any as S.Schema<UnpauseAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
   errors: [Conflict],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -855,8 +874,8 @@ export const updateAdCampaign: API.OperationMethod<
   UpdateAdCampaignError,
   WhopOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(32, __c2, 0) as any as S.Schema<UpdateAdCampaignRequest>,
-  output: __S(74, __c4, 10) as any as S.Schema<AdCampaign>,
+  input: __S(48, __c3, 0) as any as S.Schema<UpdateAdCampaignRequest>,
+  output: __S(90, __c5, 10) as any as S.Schema<AdCampaign>,
   errors: [],
   serviceErrors: WhopServiceErrors,
   protocol: WhopProtocol,
@@ -893,11 +912,24 @@ function __c1(j: number): any {
           idempotency_key: S.optional(
             S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
           ),
+        }).pipe(T.Http({ method: "POST", uri: "/ad_campaigns/{id}/pause", code: 200 })),
+      ).annotate({ identifier: "PauseAdCampaignRequest" });
+  }
+}
+function __c2(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String.pipe(T.Label()),
+          idempotency_key: S.optional(
+            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
+          ),
         }).pipe(T.Http({ method: "POST", uri: "/ad_campaigns/{id}/unpause", code: 200 })),
       ).annotate({ identifier: "UnpauseAdCampaignRequest" });
   }
 }
-function __c2(j: number): any {
+function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -910,10 +942,10 @@ function __c2(j: number): any {
           budget_optimization: S.optional(S.String),
           budget_type: S.optional(S.String),
           campaign_type: S.optional(S.String),
-          delivery_schedule: S.optional(S.NullOr(__S(70, __c4, 6))),
+          delivery_schedule: S.optional(S.NullOr(__S(86, __c5, 6))),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
           ends_at: S.optional(S.String),
-          special_ad_categories: S.optional(__S(73, __c4, 9)),
+          special_ad_categories: S.optional(__S(89, __c5, 9)),
           starts_at: S.optional(S.String),
           status: S.optional(S.String),
           title: S.optional(S.String),
@@ -921,7 +953,7 @@ function __c2(j: number): any {
       ).annotate({ identifier: "UpdateAdCampaignRequest" });
   }
 }
-function __c3(j: number): any {
+function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -934,7 +966,7 @@ function __c3(j: number): any {
       ).annotate({ identifier: "ClaimAdCampaignRequest" });
   }
 }
-function __c4(j: number): any {
+function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -954,12 +986,12 @@ function __c4(j: number): any {
           business_name: S.NullOr(S.String),
           business_type: S.NullOr(S.String),
           certification_type: S.String,
-          countries: __S(65, __c4, 1),
+          countries: __S(81, __c5, 1),
           url: S.NullOr(S.String),
         }),
       ).annotate({ identifier: "AdsCertification" });
     case 3:
-      return S.Array(__S(66, __c4, 2));
+      return S.Array(__S(82, __c5, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -968,17 +1000,17 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "AdGroupDeliveryWindow" });
     case 5:
-      return S.Array(__S(68, __c4, 4));
+      return S.Array(__S(84, __c5, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          friday: S.optional(__S(69, __c4, 5)),
-          monday: S.optional(__S(69, __c4, 5)),
-          saturday: S.optional(__S(69, __c4, 5)),
-          sunday: S.optional(__S(69, __c4, 5)),
-          thursday: S.optional(__S(69, __c4, 5)),
-          tuesday: S.optional(__S(69, __c4, 5)),
-          wednesday: S.optional(__S(69, __c4, 5)),
+          friday: S.optional(__S(85, __c5, 5)),
+          monday: S.optional(__S(85, __c5, 5)),
+          saturday: S.optional(__S(85, __c5, 5)),
+          sunday: S.optional(__S(85, __c5, 5)),
+          thursday: S.optional(__S(85, __c5, 5)),
+          tuesday: S.optional(__S(85, __c5, 5)),
+          wednesday: S.optional(__S(85, __c5, 5)),
         }),
       ).annotate({ identifier: "AdGroupDeliverySchedule" });
     case 7:
@@ -993,14 +1025,14 @@ function __c4(j: number): any {
         }),
       ).annotate({ identifier: "AdPlatformIssue" });
     case 8:
-      return S.Array(__S(71, __c4, 7));
+      return S.Array(__S(87, __c5, 7));
     case 9:
       return S.Array(S.String);
     case 10:
       return S.suspend(() =>
         S.Struct({
-          account: S.NullOr(__S(64, __c4, 0)),
-          account_ads_certifications: __S(67, __c4, 3),
+          account: S.NullOr(__S(80, __c5, 0)),
+          account_ads_certifications: __S(83, __c5, 3),
           added_to_cart_value: S.Number,
           added_to_carts: S.Number,
           allows_optimizations: S.Boolean,
@@ -1033,14 +1065,14 @@ function __c4(j: number): any {
           custom_conversions: S.Number,
           custom_event_counts: S.Unknown,
           custom_event_values: S.Unknown,
-          delivery_schedule: S.NullOr(__S(70, __c4, 6)),
+          delivery_schedule: S.NullOr(__S(86, __c5, 6)),
           delivery_status: S.String,
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
           ends_at: S.NullOr(S.String),
           frequency: S.NullOr(S.Number),
           id: S.String,
           impressions: S.Number,
-          issues: __S(72, __c4, 8),
+          issues: __S(88, __c5, 8),
           lead_value: S.Number,
           leads: S.Number,
           link_clicks: S.Number,
@@ -1055,7 +1087,7 @@ function __c4(j: number): any {
           return_on_ad_spend: S.Number,
           schedule_value: S.Number,
           schedules: S.Number,
-          special_ad_categories: __S(73, __c4, 9),
+          special_ad_categories: __S(89, __c5, 9),
           spend: S.Number,
           spend_currency: S.NullOr(S.String),
           starts_at: S.NullOr(S.String),
@@ -1074,7 +1106,7 @@ function __c4(j: number): any {
       ).annotate({ identifier: "AdCampaign" });
   }
 }
-function __c5(j: number): any {
+function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1087,11 +1119,11 @@ function __c5(j: number): any {
           budget_optimization: S.optional(S.String),
           budget_type: S.optional(S.String),
           campaign_type: S.optional(S.String),
-          delivery_schedule: S.optional(S.NullOr(__S(70, __c4, 6))),
+          delivery_schedule: S.optional(S.NullOr(__S(86, __c5, 6))),
           desired_cost_per_result: S.optional(S.NullOr(S.Number)),
           ends_at: S.optional(S.String),
           objective: S.String,
-          special_ad_categories: S.optional(__S(73, __c4, 9)),
+          special_ad_categories: S.optional(__S(89, __c5, 9)),
           starts_at: S.optional(S.String),
           title: S.String,
           idempotency_key: S.optional(
@@ -1101,7 +1133,7 @@ function __c5(j: number): any {
       ).annotate({ identifier: "CreateAdCampaignRequest" });
   }
 }
-function __c6(j: number): any {
+function __c7(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1118,7 +1150,7 @@ function __c6(j: number): any {
       ).annotate({ identifier: "DeleteAdCampaignResponse" });
   }
 }
-function __c7(j: number): any {
+function __c8(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1133,18 +1165,18 @@ function __c7(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          data: __S(128, __c8, 0),
+          data: __S(144, __c9, 0),
         }),
       ).annotate({ identifier: "DuplicateAdCampaignResponse" });
   }
 }
-function __c8(j: number): any {
+function __c9(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(74, __c4, 10));
+      return S.Array(__S(90, __c5, 10));
   }
 }
-function __c9(j: number): any {
+function __c10(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1158,7 +1190,7 @@ function __c9(j: number): any {
       ).annotate({ identifier: "GetAdCampaignRequest" });
   }
 }
-function __c10(j: number): any {
+function __c11(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -1193,23 +1225,10 @@ function __c10(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          data: __S(128, __c8, 0),
-          page_info: __S(161, __c10, 1),
+          data: __S(144, __c9, 0),
+          page_info: __S(177, __c11, 1),
         }),
       ).annotate({ identifier: "ListAdCampaignsResponse" });
-  }
-}
-function __c11(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.String.pipe(T.Label()),
-          idempotency_key: S.optional(
-            S.String.pipe(T.Header("Idempotency-Key"), T.IdempotencyToken()),
-          ),
-        }).pipe(T.Http({ method: "POST", uri: "/ad_campaigns/{id}/pause", code: 200 })),
-      ).annotate({ identifier: "PauseAdCampaignRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.

@@ -79,7 +79,7 @@ export interface PaymentBillingDetailsPreview {
 export interface PaymentMethodDisplayPreview {
   /** Lowercase card brand, such as `visa` or `mastercard`. */
   brand?: string | undefined;
-  /** Uniquely identifies this particular card number. Matches the `fingerprint` on any payment method saved from this token, so you can recognize a card across attempts. For a wallet, this identifies the network token rather than the underlying card. */
+  /** Identifies the card, so you can recognize it across attempts. For a card, it matches the `fingerprint` on any payment method saved from this token. For an Apple Pay wallet, it identifies the account number Apple Pay supplied, so one card can have more than one value. An Apple Pay value does not match the saved payment method. Absent for a Google Pay wallet, whose card number is not readable before the payment. */
   fingerprint?: string | undefined;
   /** The last four digits of the card. */
   last4?: string | undefined;
