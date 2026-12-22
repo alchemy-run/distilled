@@ -152,9 +152,16 @@ export const hasDecodingDefault = (
 ): ast is { readonly decodingDefault: { readonly value: unknown } } =>
   "decodingDefault" in ast && ast.decodingDefault !== undefined;
 
-/** A fresh copy of a default, so one response's list or map is never another's. */
+/**
+ * A fresh copy of a default, so one response's list or map is never
+ * another's. The copy is shallow: a list or map default is always empty.
+ */
 export const decodingDefaultOf = ({ value }: { readonly value: unknown }): unknown =>
-  typeof value === "object" && value !== null ? structuredClone(value) : value;
+  globalThis.Array.isArray(value)
+    ? [...value]
+    : typeof value === "object" && value !== null
+      ? { ...value }
+      : value;
 
 export const NullOr = (s: Lite): Lite =>
   make(node({ _tag: "Union", types: [astOf(s), node({ _tag: "Null" })] }));
