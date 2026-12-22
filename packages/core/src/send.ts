@@ -27,13 +27,15 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Headers from "effect/http/Headers";
 import * as HttpBody from "effect/http/HttpBody";
 import type * as HttpClient from "effect/http/HttpClient";
-import type * as HttpClientError from "effect/http/HttpClientError";
+import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
-import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Url from "effect/http/Url";
 import * as UrlParams from "effect/http/UrlParams";
 import * as Option from "effect/Option";
+import * as Record from "effect/Record";
 import * as Result from "effect/Result";
+import * as Stream from "effect/Stream";
 import * as RetryState from "./retry-state.ts";
 import * as Telemetry from "./telemetry.ts";
 
@@ -127,6 +129,81 @@ const nextHop = (
   );
 };
 
+const redactRequest = (
+  request: HttpClientRequest.HttpClientRequest,
+): HttpClientRequest.HttpClientRequest => {
+  const sensitive = Object.keys(request.headers).filter((name) => !CROSS_ORIGIN_HEADERS.has(name));
+  return HttpClientRequest.makeWith(
+    request.method,
+    UrlParams.redactUrl(request.url),
+    request.urlParams,
+    request.hash,
+    Headers.fromInput(Record.map(Headers.redact(request.headers, sensitive), String)),
+    HttpBody.empty,
+  );
+};
+
+const requestReasons = {
+  TransportError: HttpClientError.TransportError,
+  EncodeError: HttpClientError.EncodeError,
+  InvalidUrlError: HttpClientError.InvalidUrlError,
+};
+
+const responseReasons = {
+  StatusCodeError: HttpClientError.StatusCodeError,
+  DecodeError: HttpClientError.DecodeError,
+  EmptyBodyError: HttpClientError.EmptyBodyError,
+};
+
+const detachedResponse = (
+  request: HttpClientRequest.HttpClientRequest,
+  { status, headers, cookies, remoteAddress }: HttpClientResponse.HttpClientResponse,
+): HttpClientResponse.HttpClientResponse =>
+  Object.create(HttpClientResponse.fromWeb(request, new Response(null)), {
+    status: { value: status, enumerable: true },
+    headers: { value: headers, enumerable: true },
+    cookies: { value: cookies, enumerable: true },
+    remoteAddress: { value: remoteAddress, enumerable: true },
+  });
+
+const withoutCredentials = ({
+  reason,
+}: HttpClientError.HttpClientError): HttpClientError.HttpClientError => {
+  const { cause, description } = reason;
+  const request = redactRequest(reason.request);
+  const props = {
+    request,
+    ...(cause === undefined ? {} : { cause }),
+    ...(description === undefined ? {} : { description }),
+  };
+  return new HttpClientError.HttpClientError({
+    reason:
+      "response" in reason
+        ? new responseReasons[reason._tag]({
+            ...props,
+            response: detachedResponse(request, reason.response),
+          })
+        : new requestReasons[reason._tag](props),
+  });
+};
+
+const redactBodyErrors = (
+  response: HttpClientResponse.HttpClientResponse,
+): HttpClientResponse.HttpClientResponse =>
+  Object.create(response, {
+    stream: { get: () => Stream.mapError(response.stream, withoutCredentials) },
+    arrayBuffer: { get: () => Effect.mapError(response.arrayBuffer, withoutCredentials) },
+    text: { get: () => Effect.mapError(response.text, withoutCredentials) },
+    json: { get: () => Effect.mapError(response.json, withoutCredentials) },
+    formData: { get: () => Effect.mapError(response.formData, withoutCredentials) },
+    urlParamsBody: { get: () => Effect.mapError(response.urlParamsBody, withoutCredentials) },
+  });
+
+const unsendableHeader = (headers: Headers.Headers): string | undefined =>
+  Object.keys(headers).find((name) =>
+    /[\0\r\n]/.test(headers[name]!.replace(/^[\t\n\r ]+|[\t\n\r ]+$/g, "")),
+  );
+
 export const send = (
   context: Context.Context<any>,
   client: HttpClient.HttpClient,
@@ -142,6 +219,17 @@ export const send = (
     // attempt, and each attempt must record its own request.
     Effect.suspend(() => {
       RetryState.recordRequest(request.url, once);
+      const unsendable = unsendableHeader(request.headers);
+      if (unsendable !== undefined) {
+        return Effect.fail(
+          new HttpClientError.HttpClientError({
+            reason: new HttpClientError.EncodeError({
+              request,
+              description: `the ${unsendable} header has a line break or a null character`,
+            }),
+          }),
+        );
+      }
       return Effect.flatMap(Telemetry.execute(context, client, request), (response) => {
         const next = redirects < MAX_REDIRECTS ? nextHop(request, response, !once) : undefined;
         if (next !== undefined) return hop(next, redirects + 1);
@@ -153,6 +241,9 @@ export const send = (
       });
     });
   const init = manualRedirects(context);
-  const sent = hop(request, 0);
+  const sent = Effect.mapBoth(hop(request, 0), {
+    onFailure: withoutCredentials,
+    onSuccess: redactBodyErrors,
+  });
   return init === undefined ? sent : Effect.provideService(sent, FetchHttpClient.RequestInit, init);
 };
