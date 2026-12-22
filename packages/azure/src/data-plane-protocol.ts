@@ -419,8 +419,15 @@ type AcrCachedEffect = Effect.Effect<
   HttpClient.HttpClient
 >;
 
+interface AcrCacheSlot {
+  readonly entraHash: string;
+  readonly effect: AcrCachedEffect;
+  /** Epoch ms when the cached token goes stale (`0` if uncached/pending, `undefined` if never cached). */
+  expiresAt: number | undefined;
+}
+
 /** One ACR token cache per credentials layer value (keyed by its `Config.token` fn). */
-const acrTokenCaches = /*@__PURE__*/ new WeakMap<Config["token"], Map<string, AcrCachedEffect>>();
+const acrTokenCaches = /*@__PURE__*/ new WeakMap<Config["token"], Map<string, AcrCacheSlot>>();
 
 /** Reuse a registry token until a minute before its JWT `exp`. */
 const ACR_TOKEN_SLACK_MS = 60_000;
@@ -502,15 +509,18 @@ const acrTokenRequest = (
         HttpBody.text(params.toString(), "application/x-www-form-urlencoded"),
       ),
     );
-    // A transient transport error, 429, or 5xx is retried: 0.2 s + 0.4 s + 0.8 s.
+    // One bounded retry loop for transport errors, 429, and 5xx:
+    // at most 4 attempts (0.2 s + 0.4 s + 0.8 s backoff).
     const { response, text } = yield* client.execute(request).pipe(
       Effect.flatMap((response) => Effect.map(response.text, (text) => ({ response, text }))),
+      Effect.flatMap((sent) =>
+        sent.response.status === 429 || sent.response.status >= 500
+          ? Effect.fail({ _tag: "Transient" as const, sent })
+          : Effect.succeed(sent),
+      ),
       Effect.retry({ times: 3, schedule: Schedule.exponential("200 millis") }),
-      Effect.repeat({
-        until: (sent) => sent.response.status !== 429 && sent.response.status < 500,
-        times: 3,
-        schedule: Schedule.exponential("200 millis"),
-      }),
+      // Out of retries on a 429/5xx: decode and report that response.
+      Effect.catch((e) => (e._tag === "Transient" ? Effect.succeed(e.sent) : Effect.fail(e))),
     );
     let json: unknown;
     try {
@@ -538,10 +548,15 @@ const acrTokenRequest = (
     );
   });
 
-/** A per-layer cached registry token, coalescing concurrent misses via core `refreshing`. */
+/**
+ * A per-layer cached registry token, coalescing concurrent misses via core
+ * `refreshing`. Slots are keyed by registry (+ scopes), not by `entraHash`,
+ * so Entra token rotation replaces the slot instead of growing the map.
+ */
 const cachedAcrToken = (
   scopeKey: Config["token"],
-  key: string,
+  slotKey: string,
+  entraHash: string,
   path: "/oauth2/exchange" | "/oauth2/token",
   mint: AcrCachedEffect,
   cacheable: (token: string) => boolean = () => true,
@@ -551,15 +566,27 @@ const cachedAcrToken = (
     cache = new Map();
     acrTokenCaches.set(scopeKey, cache);
   }
-  let entry = cache.get(key);
-  if (entry === undefined) {
-    entry = refreshing(
+  const existing = cache.get(slotKey);
+  if (existing !== undefined && existing.entraHash === entraHash) return existing.effect;
+
+  const now = Date.now();
+  for (const [k, v] of cache) {
+    if (k !== slotKey && v.expiresAt !== undefined && v.expiresAt > 0 && v.expiresAt <= now) {
+      cache.delete(k);
+    }
+  }
+  const slot: AcrCacheSlot = {
+    entraHash,
+    expiresAt: 0,
+    effect: refreshing(
       mint,
       (token) => {
         const value = Redacted.value(token);
-        return cacheable(value)
+        const at = cacheable(value)
           ? jwtExpiresOnMs(value, Date.now()) - ACR_TOKEN_SLACK_MS
           : undefined;
+        slot.expiresAt = at;
+        return at;
       },
       {
         timeoutMs: ACR_MINT_TIMEOUT_MS,
@@ -568,10 +595,10 @@ const cachedAcrToken = (
             message: `${path} timed out after ${timeoutMs / 1000} s`,
           }),
       },
-    );
-    cache.set(key, entry);
-  }
-  return entry;
+    ),
+  };
+  cache.set(slotKey, slot);
+  return slot.effect;
 };
 
 /**
@@ -597,7 +624,8 @@ const acrAccessToken = (
     const entraHash = yield* hashEntraToken(entra);
     const refresh = yield* cachedAcrToken(
       scopeKey,
-      `refresh\0${service}\0${entraHash}`,
+      `refresh\0${service}`,
+      entraHash,
       "/oauth2/exchange",
       acrTokenRequest(
         baseUrl,
@@ -613,7 +641,8 @@ const acrAccessToken = (
     );
     return yield* cachedAcrToken(
       scopeKey,
-      `access\0${service}\0${entraHash}\0${scopes.join(" ")}`,
+      `access\0${service}\0${scopes.join(" ")}`,
+      entraHash,
       "/oauth2/token",
       acrTokenRequest(
         baseUrl,
