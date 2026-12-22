@@ -793,13 +793,7 @@
       "path": "./packages/x/tsconfig.scripts.json"
     },
     {
-      "path": "./packages/x-ads/tsconfig.json"
-    },
-    {
-      "path": "./packages/x-ads/tsconfig.test.json"
-    },
-    {
-      "path": "./packages/x-ads/tsconfig.scripts.json"
+      "path": "./packages/x/tsconfig.test.json"
     },
     { "path": "./packages/multica/tsconfig.json" },
     { "path": "./packages/multica/tsconfig.scripts.json" },

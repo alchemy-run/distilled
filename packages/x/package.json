@@ -58,6 +58,62 @@
       "worker": "./src/traits.ts",
       "default": "./lib/traits.js"
     },
+    "./ads": {
+      "types": "./lib/ads/index.d.ts",
+      "bun": "./src/ads/index.ts",
+      "worker": "./src/ads/index.ts",
+      "distilled-lazy": "./lib/ads/index.lazy.js",
+      "default": "./lib/ads/index.js"
+    },
+    "./ads/Credentials": {
+      "types": "./lib/ads/credentials.d.ts",
+      "bun": "./src/ads/credentials.ts",
+      "worker": "./src/ads/credentials.ts",
+      "default": "./lib/ads/credentials.js"
+    },
+    "./ads/Errors": {
+      "types": "./lib/ads/errors.d.ts",
+      "bun": "./src/ads/errors.ts",
+      "worker": "./src/ads/errors.ts",
+      "default": "./lib/ads/errors.js"
+    },
+    "./ads/OAuth1a": {
+      "types": "./lib/ads/oauth1a.d.ts",
+      "bun": "./src/ads/oauth1a.ts",
+      "worker": "./src/ads/oauth1a.ts",
+      "default": "./lib/ads/oauth1a.js"
+    },
+    "./ads/Pagination": {
+      "types": "./lib/ads/pagination.d.ts",
+      "bun": "./src/ads/pagination.ts",
+      "worker": "./src/ads/pagination.ts",
+      "default": "./lib/ads/pagination.js"
+    },
+    "./ads/Protocol": {
+      "types": "./lib/ads/protocol.d.ts",
+      "bun": "./src/ads/protocol.ts",
+      "worker": "./src/ads/protocol.ts",
+      "default": "./lib/ads/protocol.js"
+    },
+    "./ads/Retry": {
+      "types": "./lib/ads/retry.d.ts",
+      "bun": "./src/ads/retry.ts",
+      "worker": "./src/ads/retry.ts",
+      "default": "./lib/ads/retry.js"
+    },
+    "./ads/Traits": {
+      "types": "./lib/ads/traits.d.ts",
+      "bun": "./src/ads/traits.ts",
+      "worker": "./src/ads/traits.ts",
+      "default": "./lib/ads/traits.js"
+    },
+    "./ads/*": {
+      "types": "./lib/ads/services/*.d.ts",
+      "bun": "./src/ads/services/*.ts",
+      "worker": "./src/ads/services/*.ts",
+      "distilled-lazy": "./lib/ads/services.lazy/*.js",
+      "default": "./lib/ads/services/*.js"
+    },
     "./*": {
       "types": "./lib/services/*.d.ts",
       "bun": "./src/services/*.ts",
@@ -68,8 +124,8 @@
   },
   "scripts": {
     "build": "tsrs -b",
-    "convert": "node --conditions=bun scripts/convert.ts",
-    "generate": "node --conditions=bun scripts/generate.ts",
+    "convert": "node --conditions=bun scripts/convert.ts && node --conditions=bun scripts/ads/convert.ts",
+    "generate": "node --conditions=bun scripts/generate.ts && node --conditions=bun scripts/ads/generate.ts",
     "typecheck": "tsrs -p tsconfig.json",
     "specs:fetch": "git submodule update --force --init --depth=1 specs/spec-mirror-x",
     "specs:update": "git submodule update --remote --force --depth=1 specs/spec-mirror-x"

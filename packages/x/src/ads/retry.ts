@@ -6,7 +6,7 @@
  *
  * @example
  * ```ts
- * import * as XAds from "@distilled.cloud/x-ads";
+ * import * as XAds from "@distilled.cloud/x/ads";
  *
  * myEffect.pipe(XAds.Retry.throttling);
  * ```
