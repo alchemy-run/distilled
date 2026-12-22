@@ -1238,7 +1238,7 @@ const dirs = (
     ? args.map((p) => join(ROOT, p))
     : readdirSync(join(ROOT, "packages")).map((p) => join(ROOT, "packages", p))
 )
-  // core has its own plan; dev (the unpublished generator) ships no lib to bundle.
+  // core has its own plan; dev (the generator) ships tsc's per-file lib.
   .filter(
     (d) =>
       !d.endsWith(join("packages", "core")) &&
