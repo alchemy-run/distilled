@@ -227,7 +227,9 @@ export type ExportType =
   | "StatementLineItems"
   | "Chargebacks"
   | "AccruingInvoices"
-  | "Withdraws";
+  | "Withdraws"
+  | "Customers"
+  | "Withdrawers";
 export type ExportFormat = "Simple" | "Raw";
 export interface ExportFilters {
   since?: string | undefined;
@@ -264,6 +266,8 @@ export interface ExportFilters {
   bankSettlementsOnly?: string | undefined;
   /** Withdraw payout provider; admin exports only. */
   provider?: string | undefined;
+  /** `'true'` for blocked customers or withdrawers only, `'false'` for the rest. */
+  blocked?: string | undefined;
 }
 export interface CreateExportRequest {
   type: ExportType | (string & {});
@@ -885,6 +889,7 @@ export type PaymentProcessor =
   | "nmi_direct"
   | "mvb"
   | "fifththird"
+  | "worldpaycanada"
   | "natwest"
   | "crb"
   | "highnote"
@@ -3167,6 +3172,20 @@ export interface PaymentListResponseUserLocation {
 export interface AnyObject {
   example?: string | undefined;
 }
+export type AvailabilitySource = "duplicate_identity";
+export interface PaymentListResponseCustomerAvailability {
+  source?: AvailabilitySource | undefined;
+  updatedAt: string;
+  editor: string;
+  reason: string;
+  status: AvailabilityStatus;
+}
+export interface PaymentListResponseCustomer {
+  availability: PaymentListResponseCustomerAvailability;
+  blockchain?: Blockchain | undefined;
+  customerId: string;
+  _id: string;
+}
 export type PaymentListResponseTotalsInvoicedRebate = PaymentListResponseOutstanding;
 export type PaymentListResponseTotalsRebate = PaymentListResponseOutstanding;
 export type PaymentListResponseTotalsInvoicedNetworkFees = PaymentListResponseOutstanding;
@@ -3212,20 +3231,6 @@ export interface PaymentListResponseTotals {
   chargebackProtectionFees: PaymentListResponseOutstanding;
   creditCardFees: PaymentListResponseOutstanding;
   subtotal: PaymentListResponseOutstanding;
-}
-export type AvailabilitySource = "duplicate_identity";
-export interface PaymentListResponseCustomerAvailability {
-  source?: AvailabilitySource | undefined;
-  updatedAt: string;
-  editor: string;
-  reason: string;
-  status: AvailabilityStatus;
-}
-export interface PaymentListResponseCustomer {
-  availability: PaymentListResponseCustomerAvailability;
-  blockchain?: Blockchain | undefined;
-  customerId: string;
-  _id: string;
 }
 export type ChargebackProtectionDecision =
   | "approved"
@@ -4245,6 +4250,7 @@ export interface PaymentListResponseCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  merchantAdviceCode?: string | undefined;
   tlid?: string | undefined;
   networkTransactionIdSource?: NetworkTransactionIdSource | undefined;
   networkTransactionId?: string | undefined;
@@ -4285,10 +4291,10 @@ export interface PaymentListResponse {
   signature?: string | undefined;
   error?: string | undefined;
   webhookInfo?: AnyObject | undefined;
+  customer: PaymentListResponseCustomer;
   paymentId: string;
   paymentIntentId?: string | undefined;
   totals: PaymentListResponseTotals;
-  customer: PaymentListResponseCustomer;
   chargebackProtectionDecision: ChargebackProtectionDecision;
   liabilityOwner?: LiabilityOwner | undefined;
   overrideChargebackProtectionDecision: boolean;
@@ -4881,6 +4887,7 @@ export type RoutingTarget =
   | "nmi_direct"
   | "mvb"
   | "fifththird"
+  | "worldpaycanada"
   | "natwest"
   | "crb"
   | "highnote"
@@ -4979,6 +4986,10 @@ export interface IPaymentCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | null | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  /** The decline came from Coinflow before the charge reached the card network. */
+  declinedBeforeNetwork?: boolean | undefined;
+  /** Mastercard merchant advice code returned with a decline. */
+  merchantAdviceCode?: string | undefined;
   /** Mastercard Transaction Link ID. */
   tlid?: string | undefined;
   /** Merchant that supplied an external `networkTransactionId`. */
@@ -5525,6 +5536,10 @@ export interface IPaymentStringCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | null | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  /** The decline came from Coinflow before the charge reached the card network. */
+  declinedBeforeNetwork?: boolean | undefined;
+  /** Mastercard merchant advice code returned with a decline. */
+  merchantAdviceCode?: string | undefined;
   /** Mastercard Transaction Link ID. */
   tlid?: string | undefined;
   /** Merchant that supplied an external `networkTransactionId`. */
@@ -5752,9 +5767,9 @@ export interface AllChargebackResponse {
   updatedAt: string;
   movementSeq?: number | undefined;
   chargebackFeeCents?: number | undefined;
+  payment: IPayment;
   reasonCode: string;
   reasonDescription: string;
-  payment: IPayment;
   chargebackId: string;
   arn?: string | undefined;
   respondByDate: string;
@@ -7047,6 +7062,7 @@ export interface SubjectPaymentResponseCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  merchantAdviceCode?: string | undefined;
   tlid?: string | undefined;
   networkTransactionIdSource?: NetworkTransactionIdSource | undefined;
   networkTransactionId?: string | undefined;
@@ -7372,6 +7388,10 @@ export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantOutstanding =
   PaymentListResponseOutstanding;
 export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantUserLocation =
   PaymentListResponseUserLocation;
+export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantCustomerAvailability =
+  PaymentListResponseCustomerAvailability;
+export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantCustomer =
+  PaymentListResponseCustomer;
 export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfoFraudReport =
   PaymentListResponseCardInfoFraudReport;
 export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfoEnhancedTxInfoDeclineExplanationFailure =
@@ -7440,6 +7460,7 @@ export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfo 
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  merchantAdviceCode?: string | undefined;
   tlid?: string | undefined;
   networkTransactionIdSource?: NetworkTransactionIdSource | undefined;
   networkTransactionId?: string | undefined;
@@ -7514,10 +7535,6 @@ export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantTotalsSubtotal
   PaymentListResponseOutstanding;
 export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantTotals =
   PaymentListResponseTotals;
-export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantCustomerAvailability =
-  PaymentListResponseCustomerAvailability;
-export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantCustomer =
-  PaymentListResponseCustomer;
 export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantCartList =
   Array<CartItemClassOmitted>;
 export type PickPaymentResponseExcludeKeyofPaymentResponseMerchantSessionInfo =
@@ -7730,11 +7747,11 @@ export interface PickPaymentResponseExcludeKeyofPaymentResponseMerchant {
   signature?: string | undefined;
   error?: string | undefined;
   webhookInfo?: AnyObject | undefined;
+  customer: PaymentListResponseCustomer;
   cardInfo?: PickPaymentResponseExcludeKeyofPaymentResponseMerchantCardInfo | undefined;
   paymentId: string;
   paymentIntentId?: string | undefined;
   totals: PaymentListResponseTotals;
-  customer: PaymentListResponseCustomer;
   chargebackProtectionDecision: ChargebackProtectionDecision;
   liabilityOwner?: LiabilityOwner | undefined;
   overrideChargebackProtectionDecision: boolean;
@@ -7924,6 +7941,8 @@ export interface GetCustomerAccountsRequest {
   sortBy?: MerchantCustomersGetParametersSortBy | (string & {}) | undefined;
   sortDirection?: number | undefined;
   protection?: string | undefined;
+  /** Comma-separated merchantIds within the caller's subtree. */
+  merchantId?: string | undefined;
 }
 export type CustomerResponseAvailability = PaymentListResponseCustomerAvailability;
 export type CustomerResponseVerificationRejectionReasonsList = Array<string>;
@@ -8336,6 +8355,7 @@ export interface PaymentWithEnhancedResponseCardInfo {
   smartBinReordered?: SmartBinArm | undefined;
   normalizedIssuer?: string | undefined;
   storedTransactionType?: StoredCardTransactionType | undefined;
+  merchantAdviceCode?: string | undefined;
   tlid?: string | undefined;
   networkTransactionIdSource?: NetworkTransactionIdSource | undefined;
   networkTransactionId?: string | undefined;
@@ -10098,6 +10118,7 @@ function __c2(j: number): any {
           withdrawType: S.optional(S.String),
           bankSettlementsOnly: S.optional(S.String),
           provider: S.optional(S.String),
+          blocked: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExportFilters" });
     case 1:
@@ -11259,6 +11280,7 @@ function __c20(j: number): any {
           smartBinReordered: S.optional(S.String),
           normalizedIssuer: S.optional(S.String),
           storedTransactionType: S.optional(S.String),
+          merchantAdviceCode: S.optional(S.String),
           tlid: S.optional(S.String),
           networkTransactionIdSource: S.optional(S.String),
           networkTransactionId: S.optional(S.String),
@@ -11302,10 +11324,10 @@ function __c20(j: number): any {
           signature: S.optional(S.String),
           error: S.optional(S.String),
           webhookInfo: S.optional(__S(576, __c18, 0)),
+          customer: __S(704, __c22, 0),
           paymentId: S.String,
           paymentIntentId: S.optional(S.String),
           totals: __S(800, __c25, 0),
-          customer: __S(704, __c22, 0),
           chargebackProtectionDecision: S.String,
           liabilityOwner: S.optional(S.String),
           overrideChargebackProtectionDecision: S.Boolean,
@@ -11951,6 +11973,8 @@ function __c27(j: number): any {
           smartBinReordered: S.optional(S.String),
           normalizedIssuer: S.optional(S.NullOr(S.String)),
           storedTransactionType: S.optional(S.String),
+          declinedBeforeNetwork: S.optional(S.Boolean),
+          merchantAdviceCode: S.optional(S.String),
           tlid: S.optional(S.String),
           networkTransactionIdMerchantId: S.optional(S.String),
           networkTransactionIdSource: S.optional(S.String),
@@ -12485,9 +12509,9 @@ function __c28(j: number): any {
           updatedAt: S.String,
           movementSeq: S.optional(S.Number),
           chargebackFeeCents: S.optional(S.Number),
+          payment: __S(907, __c28, 11),
           reasonCode: S.String,
           reasonDescription: S.String,
-          payment: __S(907, __c28, 11),
           chargebackId: S.String,
           arn: S.optional(S.String),
           respondByDate: S.String,
@@ -12928,6 +12952,7 @@ function __c35(j: number): any {
           smartBinReordered: S.optional(S.String),
           normalizedIssuer: S.optional(S.String),
           storedTransactionType: S.optional(S.String),
+          merchantAdviceCode: S.optional(S.String),
           tlid: S.optional(S.String),
           networkTransactionIdSource: S.optional(S.String),
           networkTransactionId: S.optional(S.String),
@@ -13196,6 +13221,7 @@ function __c36(j: number): any {
           smartBinReordered: S.optional(S.String),
           normalizedIssuer: S.optional(S.String),
           storedTransactionType: S.optional(S.String),
+          merchantAdviceCode: S.optional(S.String),
           tlid: S.optional(S.String),
           networkTransactionIdSource: S.optional(S.String),
           networkTransactionId: S.optional(S.String),
@@ -13352,11 +13378,11 @@ function __c36(j: number): any {
           signature: S.optional(S.String),
           error: S.optional(S.String),
           webhookInfo: S.optional(__S(576, __c18, 0)),
+          customer: __S(704, __c22, 0),
           cardInfo: S.optional(__S(1157, __c36, 5)),
           paymentId: S.String,
           paymentIntentId: S.optional(S.String),
           totals: __S(800, __c25, 0),
-          customer: __S(704, __c22, 0),
           chargebackProtectionDecision: S.String,
           liabilityOwner: S.optional(S.String),
           overrideChargebackProtectionDecision: S.Boolean,
@@ -13622,6 +13648,7 @@ function __c40(j: number): any {
           sortBy: S.optional(S.String.pipe(T.Query())),
           sortDirection: S.optional(S.Number.pipe(T.Query())),
           protection: S.optional(S.String.pipe(T.Query())),
+          merchantId: S.optional(S.String.pipe(T.Query())),
         }).pipe(T.Http({ method: "GET", uri: "/merchant/customers", code: 200 })),
       ).annotate({ identifier: "GetCustomerAccountsRequest" });
     case 2:
@@ -14083,6 +14110,7 @@ function __c50(j: number): any {
           smartBinReordered: S.optional(S.String),
           normalizedIssuer: S.optional(S.String),
           storedTransactionType: S.optional(S.String),
+          merchantAdviceCode: S.optional(S.String),
           tlid: S.optional(S.String),
           networkTransactionIdSource: S.optional(S.String),
           networkTransactionId: S.optional(S.String),
