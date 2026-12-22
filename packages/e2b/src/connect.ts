@@ -27,6 +27,7 @@
 import { fromBase64 } from "@distilled.cloud/core/base64";
 import { ConfigError } from "@distilled.cloud/core/errors";
 import * as MaxMessageBytes from "@distilled.cloud/core/max-message-bytes";
+import * as Send from "@distilled.cloud/core/send";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpClientError from "effect/http/HttpClientError";
@@ -357,7 +358,8 @@ export const serverStream = (
         // argument, like the ones envd refuses. No defect boundary runs here.
         return yield* new BadRequest({ message: String(cause) });
       }
-      const response = yield* client.execute(
+      const response = yield* Send.execute(
+        client,
         HttpClientRequest.post(`${envdBaseUrlFor(sandbox)}/${method}`).pipe(
           HttpClientRequest.setHeaders(headers),
           HttpClientRequest.bodyUint8Array(body, "application/connect+json"),
