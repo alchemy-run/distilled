@@ -123,19 +123,9 @@ export interface Container {
 }
 /** Containers to deploy for the application. */
 export type CreateApplicationRequestContainersList = Array<Container>;
-export interface ApplicationInternalNetwork {
-  /** Enable or disable internal networking. */
-  enabled: boolean;
-  /** Port to expose the application internally. */
-  port?: number | undefined;
-}
-/** List of IPv4 CIDR ranges that the application is allowed to communicate with. */
-export type ApplicationAccessControlEgressList = Array<string>;
 /** List of IPv4 CIDR ranges allowed to access the application. */
 export type ApplicationAccessControlIngressList = Array<string>;
 export interface ApplicationAccessControl {
-  /** List of IPv4 CIDR ranges that the application is allowed to communicate with. */
-  egress?: ApplicationAccessControlEgressList | undefined;
   /** List of IPv4 CIDR ranges allowed to access the application. */
   ingress?: ApplicationAccessControlIngressList | undefined;
 }
@@ -148,7 +138,6 @@ export interface ApplicationPublicNetwork {
 }
 /** Network configuration for an application. */
 export interface ApplicationNetwork {
-  internal?: ApplicationInternalNetwork | undefined;
   public?: ApplicationPublicNetwork | undefined;
 }
 /** CustomRuleParameter defines a single scaler parameter from KEDA Scaler metadata configuration. */
@@ -691,7 +680,7 @@ export const createApplication: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(576, __c18, 0) as any as S.Schema<CreateApplicationRequest>,
-  output: __S(660, __c20, 20) as any as S.Schema<Application>,
+  output: __S(659, __c20, 19) as any as S.Schema<Application>,
   errors: [BadRequest, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -727,7 +716,7 @@ export const deleteApplication: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(800, __c25, 0) as any as S.Schema<DeleteApplicationRequest>,
-  output: __S(660, __c20, 20) as any as S.Schema<Application>,
+  output: __S(659, __c20, 19) as any as S.Schema<Application>,
   errors: [NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -763,7 +752,7 @@ export const getApplication: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(864, __c27, 0) as any as S.Schema<GetApplicationRequest>,
-  output: __S(660, __c20, 20) as any as S.Schema<Application>,
+  output: __S(659, __c20, 19) as any as S.Schema<Application>,
   errors: [NotFound],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -979,7 +968,7 @@ export const updateApplication: API.OperationMethod<
   StackitOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(480, __c15, 0) as any as S.Schema<UpdateApplicationRequest>,
-  output: __S(660, __c20, 20) as any as S.Schema<Application>,
+  output: __S(659, __c20, 19) as any as S.Schema<Application>,
   errors: [BadRequest, NotFound, Conflict],
   serviceErrors: StackitServiceErrors,
   protocol: StackitProtocol,
@@ -1339,8 +1328,8 @@ function __c15(j: number): any {
           environmentId: S.String.pipe(T.Label()),
           applicationId: S.String.pipe(T.Label()),
           containers: S.optional(__S(644, __c20, 4)),
-          network: S.optional(__S(648, __c20, 8)),
-          scaling: S.optional(__S(659, __c20, 19)),
+          network: S.optional(__S(647, __c20, 7)),
+          scaling: S.optional(__S(658, __c20, 18)),
           stopped: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -1403,8 +1392,8 @@ function __c18(j: number): any {
           environmentId: S.String.pipe(T.Label()),
           containers: __S(644, __c20, 4),
           displayName: S.String,
-          network: S.optional(__S(648, __c20, 8)),
-          scaling: __S(659, __c20, 19),
+          network: S.optional(__S(647, __c20, 7)),
+          scaling: __S(658, __c20, 18),
           stopped: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -1478,100 +1467,91 @@ function __c20(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          enabled: S.Boolean,
-          port: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ApplicationInternalNetwork" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          egress: S.optional(__S(640, __c20, 0)),
           ingress: S.optional(__S(640, __c20, 0)),
         }),
       ).annotate({ identifier: "ApplicationAccessControl" });
-    case 7:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          accessControl: S.optional(__S(646, __c20, 6)),
+          accessControl: S.optional(__S(645, __c20, 5)),
           enabled: S.Boolean,
           port: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ApplicationPublicNetwork" });
-    case 8:
+    case 7:
       return S.suspend(() =>
         S.Struct({
-          internal: S.optional(__S(645, __c20, 5)),
-          public: S.optional(__S(647, __c20, 7)),
+          public: S.optional(__S(646, __c20, 6)),
         }),
       ).annotate({ identifier: "ApplicationNetwork" });
-    case 9:
+    case 8:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
           value: S.String,
         }),
       ).annotate({ identifier: "ApplicationCustomRuleParameter" });
+    case 9:
+      return S.Array(__S(648, __c20, 8));
     case 10:
-      return S.Array(__S(649, __c20, 9));
-    case 11:
       return S.suspend(() =>
         S.Struct({
           parameter: S.String,
           secret: S.String.pipe(T.SensitiveValue({})),
         }),
       ).annotate({ identifier: "ApplicationCustomRuleSecretMapping" });
+    case 11:
+      return S.Array(__S(650, __c20, 10));
     case 12:
-      return S.Array(__S(651, __c20, 11));
-    case 13:
       return S.suspend(() =>
         S.Struct({
-          parameters: S.optional(__S(650, __c20, 10)),
-          secretsMapping: S.optional(__S(652, __c20, 12)),
+          parameters: S.optional(__S(649, __c20, 9)),
+          secretsMapping: S.optional(__S(651, __c20, 11)),
           type: S.String,
         }),
       ).annotate({ identifier: "ApplicationCustomScaleRule" });
-    case 14:
+    case 13:
       return S.suspend(() =>
         S.Struct({
           concurrency: S.optional(S.Number),
           rps: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ApplicationHttpScaleRule" });
-    case 15:
+    case 14:
       return S.suspend(() =>
         S.Struct({
-          customRule: S.optional(__S(653, __c20, 13)),
-          httpRule: S.optional(__S(654, __c20, 14)),
+          customRule: S.optional(__S(652, __c20, 12)),
+          httpRule: S.optional(__S(653, __c20, 13)),
           name: S.String,
           type: S.String,
         }),
       ).annotate({ identifier: "ApplicationScaleRule" });
+    case 15:
+      return S.Array(__S(654, __c20, 14));
     case 16:
-      return S.Array(__S(655, __c20, 15));
-    case 17:
       return S.suspend(() =>
         S.Struct({
           allowScaleToZero: S.optional(S.Boolean),
           maxInstances: S.Number,
           minInstances: S.Number,
-          rules: __S(656, __c20, 16),
+          rules: __S(655, __c20, 15),
         }),
       ).annotate({ identifier: "ApplicationAutoScaling" });
-    case 18:
+    case 17:
       return S.suspend(() =>
         S.Struct({
           instances: S.Number,
         }),
       ).annotate({ identifier: "ApplicationManualScaling" });
-    case 19:
+    case 18:
       return S.suspend(() =>
         S.Struct({
-          autoScaling: S.optional(__S(657, __c20, 17)),
-          manualScaling: S.optional(__S(658, __c20, 18)),
+          autoScaling: S.optional(__S(656, __c20, 16)),
+          manualScaling: S.optional(__S(657, __c20, 17)),
           type: S.String,
         }),
       ).annotate({ identifier: "ApplicationScaling" });
-    case 20:
+    case 19:
       return S.suspend(() =>
         S.Struct({
           containers: __S(644, __c20, 4),
@@ -1580,9 +1560,9 @@ function __c20(j: number): any {
           environmentId: S.optional(S.String),
           environmentName: S.optional(S.String),
           id: S.optional(S.String),
-          network: S.optional(__S(648, __c20, 8)),
+          network: S.optional(__S(647, __c20, 7)),
           region: S.optional(S.String),
-          scaling: __S(659, __c20, 19),
+          scaling: __S(658, __c20, 18),
           status: S.optional(__S(611, __c19, 3)),
           stopped: S.optional(S.Boolean),
           updatedAt: S.optional(S.String),
