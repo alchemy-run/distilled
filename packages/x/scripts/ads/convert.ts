@@ -1,11 +1,11 @@
 #!/usr/bin/env -S node --conditions=bun
 /**
  * convert -- the X Ads API v12 documentation -> one Smithy JSON model in
- * .generated-specs.
+ * .generated-specs/ads.
  *
- * Input:  specs/spec-mirror-x-ads/specs/_manifest.json (+ the pages beside it)
- *         patches/*.json (RFC-6902 patches to the Smithy model)
- * Output: .generated-specs/x-ads.json
+ * Input:  specs/spec-mirror-x/specs/ads/_manifest.json (+ the pages beside it)
+ *         patches/ads/*.json (RFC-6902 patches to the Smithy model)
+ * Output: .generated-specs/ads/ads.json
  *
  * X publishes no OpenAPI document for the Ads API v12. The spec mirror saves
  * the Markdown twin of every documentation page, and `docs-to-openapi.ts`
@@ -21,9 +21,9 @@ import { finalizeConvert } from "@distilled.cloud/dev/codegen/patches";
 import { resolveSpecPath } from "@distilled.cloud/dev/codegen/spec-path";
 import { docsToOpenApi } from "./docs-to-openapi.ts";
 
-const root = path.resolve(import.meta.dirname, "..");
-const MANIFEST = "specs/spec-mirror-x-ads/specs/_manifest.json";
-const outDir = path.join(root, ".generated-specs");
+const root = path.resolve(import.meta.dirname, "../..");
+const MANIFEST = "specs/spec-mirror-x/specs/ads/_manifest.json";
+const outDir = path.join(root, ".generated-specs", "ads");
 
 /** Trait generate maps to `T.CommaDelimited()` (see src/traits.ts). */
 export const COMMA_DELIMITED_TRAIT = "com.x.ads#commaDelimited";
@@ -59,9 +59,14 @@ for (const shape of Object.values<any>(model.shapes)) {
 }
 
 clearModels(outDir);
-writeModel(path.join(outDir, "x-ads.json"), model);
+writeModel(path.join(outDir, "ads.json"), model);
 const ops = Object.values<any>(model.shapes).filter((s) => s?.type === "operation").length;
-console.log(`x-ads: ${ops} operations, ${marked} comma-separated query lists -> ${outDir}`);
+console.log(`ads: ${ops} operations, ${marked} comma-separated query lists -> ${outDir}`);
 
-// One model, so its patches sit at the root of patches/.
-await finalizeConvert({ root, operationNaming: "as-is" });
+await finalizeConvert({
+  root,
+  outDir: ".generated-specs/ads",
+  patchesDir: "patches/ads",
+  operationNaming: "as-is",
+  telemetry: { system: "x-ads-api", prefix: "XAds", labelNamespace: "x_ads" },
+});

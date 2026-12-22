@@ -3,8 +3,8 @@
  * generate -- turn the Smithy JSON model in .generated-specs into the
  * X Ads API v12 Effect SDK.
  *
- * Input:  .generated-specs/x-ads.json  (written by scripts/convert.ts)
- * Output: src/services/x-ads.ts  +  src/services/index.ts
+ * Input:  .generated-specs/ads/ads.json  (written by scripts/ads/convert.ts)
+ * Output: src/ads/services/ads.ts  +  src/ads/services/index.ts
  *
  * PAGINATION. X Ads list endpoints take `cursor` and `count` query parameters
  * and return `{ data: [...], next_cursor: "..." | null }`. {@link stampPagination}
@@ -108,7 +108,7 @@ const spec: SdkSpec = {
     retry: "Retry.Retry",
   },
 
-  sourceNote: ".generated-specs (specs/spec-mirror-x-ads/specs)",
+  sourceNote: ".generated-specs/ads (specs/spec-mirror-x/specs/ads)",
 
   postProcess: (code) =>
     code.includes("Redacted.Redacted<")
@@ -122,7 +122,9 @@ const spec: SdkSpec = {
 runGeneratorCli({
   description: "Generate the X Ads API v12 Effect SDK from the Smithy model",
   convert: () => import("./convert.ts"),
-  root: `${import.meta.dirname}/..`,
+  root: `${import.meta.dirname}/../..`,
+  smithyDir: ".generated-specs/ads",
+  outDir: "src/ads/services",
   patchesDir: false,
   transformModel: (model) => stampPagination(model),
   barrelExportName: camel,

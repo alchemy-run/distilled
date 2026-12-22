@@ -20,7 +20,7 @@ import {
   SANDBOX_API_BASE_URL,
   fromBearerToken,
   fromOAuth1,
-} from "../src/credentials.ts";
+} from "../src/ads/credentials.ts";
 import {
   ExpiredTimestamp,
   InternalServerError,
@@ -34,7 +34,7 @@ import {
   UnknownXAdsError,
   XAdsParseError,
   XAdsServiceErrors,
-} from "../src/errors.ts";
+} from "../src/ads/errors.ts";
 import {
   buildOAuth1AuthorizationHeader,
   buildSignatureBaseString,
@@ -44,9 +44,9 @@ import {
   normalizeBaseUrl,
   normalizeParameters,
   percentEncode,
-} from "../src/oauth1a.ts";
-import { XAdsProtocol, parseXAdsRetryAfter, xAdsErrorEnvelope } from "../src/protocol.ts";
-import * as T from "../src/traits.ts";
+} from "../src/ads/oauth1a.ts";
+import { XAdsProtocol, parseXAdsRetryAfter, xAdsErrorEnvelope } from "../src/ads/protocol.ts";
+import * as T from "../src/ads/traits.ts";
 
 const makeResponse = (
   status: number,

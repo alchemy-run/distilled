@@ -252,7 +252,6 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "meta-business",
       "tiktok-business",
       "reddit",
-      "x-ads",
       "verified",
       "ticketco",
     ],
@@ -272,9 +271,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   hashnode: "blog publishing articles drafts graphql developer community",
   mastodon: "fediverse activitypub social statuses toots timelines notifications",
   twitch: "helix live streaming chat eventsub clips moderation",
-  x: "twitter tweets posts social media direct messages",
-  "x-ads":
-    "twitter ads marketing api campaigns line items funding instruments analytics creatives cards audiences catalogs lead generation conversions oauth1",
+  x: "twitter tweets posts social media direct messages ads marketing api campaigns line items funding instruments analytics creatives cards audiences catalogs lead generation conversions oauth1",
   pinterest: "pins boards social media ads analytics catalogs",
   snapchat:
     "snap ads marketing api campaigns ad squads creatives audiences public profile stories spotlight conversions capi pixel",

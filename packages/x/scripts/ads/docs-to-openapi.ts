@@ -4,7 +4,7 @@
  *
  * The spec mirror saves the Markdown twin of every Mintlify page listed in
  * https://docs.x.com/x-ads-api/llms.txt (see
- * stacks/distilled-submodules/spec-repos/x-ads/fetch-specs.ts).
+ * stacks/distilled-submodules/spec-repos/x/fetch-specs.ts).
  *
  * This converter reads every documented endpoint across:
  *   - campaign-management/reference.md
