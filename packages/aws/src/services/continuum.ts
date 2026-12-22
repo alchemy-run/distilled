@@ -131,7 +131,7 @@ export class ValidationException
   extends /*@__PURE__*/ S.TaggedError<ValidationException>()("ValidationException", {
     message: /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.ErrorMessage()),
     fieldList: /*@__PURE__*/ S.optional(
-      /*@__PURE__*/ S.suspend(() => __S(2305, __c72, 1)).annotate({
+      /*@__PURE__*/ S.suspend(() => __S(2337, __c73, 1)).annotate({
         identifier: "ValidationExceptionFieldList",
       }),
     ),
@@ -884,9 +884,11 @@ export interface GitHubAuthorizationConfiguration {
   redirectUrl?: redacted.Redacted<string> | undefined;
 }
 export type GitHubOrganizationName = string;
+export type GitHubAccessToken = redacted.Redacted<string>;
 export interface GitHubConfiguration {
   authorization?: GitHubAuthorizationConfiguration | undefined;
   organizationName?: string | undefined;
+  accessToken?: redacted.Redacted<string> | undefined;
 }
 export type GitLabInstanceUrl = string;
 export type GitLabTargetType = "GROUP" | "PROJECT" | (string & {});
@@ -1290,6 +1292,18 @@ export type FindingDiscardReason =
   | "SOURCE_REPO_NOT_FOUND"
   | (string & {});
 export type IssueId = string;
+export type CodeSourceRepositoryProvider = "GITHUB" | "GITLAB" | "S3" | (string & {});
+export type CodeSourceRepositoryName = string;
+export type BuildRepositoryName = string;
+export type DeliveryGitCommitSha = string;
+export interface CodeSourceRepository {
+  integrationId: string;
+  provider: CodeSourceRepositoryProvider;
+  repository: string;
+  workspaceName: string;
+  commitSha?: string | undefined;
+  branch?: string | undefined;
+}
 export type NotPursuedReason = "FOCUS_MODE" | "ISSUE_BUDGET" | (string & {});
 export interface GetCodeFindingOutput {
   type: FindingType;
@@ -1342,6 +1356,7 @@ export interface GetCodeFindingOutput {
   duplicateOfIssueId?: string | undefined;
   createdIssueId?: string | undefined;
   completedAt?: Date | undefined;
+  sourceRepository?: CodeSourceRepository | undefined;
   notPursuedReason?: NotPursuedReason | undefined;
 }
 export interface GetCodeIssueInput {
@@ -1478,6 +1493,7 @@ export interface IssuePatchDelivery {
   skippedReasons?: DeliveryReason[] | undefined;
 }
 export interface GetCodeIssueOutput {
+  sourceRepository?: CodeSourceRepository | undefined;
   issueId: string;
   issueArn: string;
   name: string;
@@ -1779,7 +1795,6 @@ export interface RemediationProposalBody {
   filename?: string | undefined;
   patchSha256?: string | undefined;
 }
-export type BuildRepositoryName = string;
 export type DeliveryStatus =
   | "PENDING"
   | "SUCCEEDED"
@@ -1797,7 +1812,6 @@ export interface S3Target {
 }
 export type DeliveryGitHubName = string;
 export type DeliveryPullRequestNumber = number;
-export type DeliveryGitCommitSha = string;
 export interface GitHubTarget {
   owner: string;
   repository: string;
@@ -2136,6 +2150,7 @@ export interface FindingSummary {
   duplicateOfIssueId?: string | undefined;
   createdIssueId?: string | undefined;
   completedAt?: Date | undefined;
+  sourceRepository?: CodeSourceRepository | undefined;
   type: FindingType;
   title: string;
   severity: FindingSeverityId;
@@ -2174,6 +2189,7 @@ export interface ListCodeIssuesInput {
   nextToken?: string | undefined;
 }
 export interface IssueSummary {
+  sourceRepository?: CodeSourceRepository | undefined;
   issueId: string;
   issueArn: string;
   name: string;
@@ -2891,8 +2907,8 @@ export const associateCollector: API.OperationMethod<
   AssociateCollectorError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2688, __c84, 0) as any as S.Schema<AssociateCollectorInput>,
-  output: __S(2689, __c84, 1) as any as S.Schema<AssociateCollectorOutput>,
+  input: __S(2720, __c85, 0) as any as S.Schema<AssociateCollectorInput>,
+  output: __S(2721, __c85, 1) as any as S.Schema<AssociateCollectorOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -2924,8 +2940,8 @@ export const batchDeletePentests: API.OperationMethod<
   BatchDeletePentestsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3072, __c96, 0) as any as S.Schema<BatchDeletePentestsInput>,
-  output: __S(3075, __c96, 3) as any as S.Schema<BatchDeletePentestsOutput>,
+  input: __S(3104, __c97, 0) as any as S.Schema<BatchDeletePentestsInput>,
+  output: __S(3107, __c97, 3) as any as S.Schema<BatchDeletePentestsOutput>,
   errors: [
     ConflictException,
     ResourceNotFoundException,
@@ -2960,8 +2976,8 @@ export const batchGetPentestFindings: API.OperationMethod<
   BatchGetPentestFindingsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3680, __c115, 0) as any as S.Schema<BatchGetPentestFindingsInput>,
-  output: __S(3687, __c115, 7) as any as S.Schema<BatchGetPentestFindingsOutput>,
+  input: __S(3712, __c116, 0) as any as S.Schema<BatchGetPentestFindingsInput>,
+  output: __S(3719, __c116, 7) as any as S.Schema<BatchGetPentestFindingsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -3773,8 +3789,8 @@ export const getCodeIssue: API.OperationMethod<
   GetCodeIssueError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1248, __c39, 0) as any as S.Schema<GetCodeIssueInput>,
-  output: __S(1250, __c39, 2) as any as S.Schema<GetCodeIssueOutput>,
+  input: __S(1280, __c40, 0) as any as S.Schema<GetCodeIssueInput>,
+  output: __S(1282, __c40, 2) as any as S.Schema<GetCodeIssueOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -3804,8 +3820,8 @@ export const getCodeIssueArtifact: API.OperationMethod<
   GetCodeIssueArtifactError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1280, __c40, 0) as any as S.Schema<GetCodeIssueArtifactInput>,
-  output: __S(1319, __c41, 7) as any as S.Schema<GetCodeIssueArtifactOutput>,
+  input: __S(1312, __c41, 0) as any as S.Schema<GetCodeIssueArtifactInput>,
+  output: __S(1351, __c42, 7) as any as S.Schema<GetCodeIssueArtifactOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -3835,7 +3851,7 @@ export const getCodeScan: API.OperationMethod<
   GetCodeScanError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1376, __c43, 0) as any as S.Schema<GetCodeScanInput>,
+  input: __S(1408, __c44, 0) as any as S.Schema<GetCodeScanInput>,
   output: __S(320, __c10, 0) as any as S.Schema<GetCodeScanOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -3866,8 +3882,8 @@ export const getCollector: API.OperationMethod<
   GetCollectorError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1408, __c44, 0) as any as S.Schema<GetCollectorInput>,
-  output: __S(1409, __c44, 1) as any as S.Schema<GetCollectorOutput>,
+  input: __S(1440, __c45, 0) as any as S.Schema<GetCollectorInput>,
+  output: __S(1441, __c45, 1) as any as S.Schema<GetCollectorOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -3896,7 +3912,7 @@ export const getCollectorDataAccessAuthorization: API.OperationMethod<
   GetCollectorDataAccessAuthorizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1440, __c45, 0) as any as S.Schema<GetCollectorDataAccessAuthorizationInput>,
+  input: __S(1472, __c46, 0) as any as S.Schema<GetCollectorDataAccessAuthorizationInput>,
   output: __S(992, __c31, 0) as any as S.Schema<GetCollectorDataAccessAuthorizationOutput>,
   errors: [ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -3927,8 +3943,8 @@ export const getEnvironment: API.OperationMethod<
   GetEnvironmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1472, __c46, 0) as any as S.Schema<GetEnvironmentInput>,
-  output: __S(1473, __c46, 1) as any as S.Schema<GetEnvironmentOutput>,
+  input: __S(1504, __c47, 0) as any as S.Schema<GetEnvironmentInput>,
+  output: __S(1505, __c47, 1) as any as S.Schema<GetEnvironmentOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -3958,8 +3974,8 @@ export const getIntegration: API.OperationMethod<
   GetIntegrationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1536, __c48, 0) as any as S.Schema<GetIntegrationInput>,
-  output: __S(1537, __c48, 1) as any as S.Schema<GetIntegrationOutput>,
+  input: __S(1568, __c49, 0) as any as S.Schema<GetIntegrationInput>,
+  output: __S(1569, __c49, 1) as any as S.Schema<GetIntegrationOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -3989,8 +4005,8 @@ export const getPackageDecision: API.OperationMethod<
   GetPackageDecisionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1600, __c50, 0) as any as S.Schema<GetPackageDecisionRequest>,
-  output: __S(1632, __c51, 0) as any as S.Schema<GetPackageDecisionResponse>,
+  input: __S(1632, __c51, 0) as any as S.Schema<GetPackageDecisionRequest>,
+  output: __S(1664, __c52, 0) as any as S.Schema<GetPackageDecisionResponse>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4021,8 +4037,8 @@ export const getResourcePolicy: API.OperationMethod<
   GetResourcePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1664, __c52, 0) as any as S.Schema<GetResourcePolicyInput>,
-  output: __S(1696, __c53, 0) as any as S.Schema<GetResourcePolicyOutput>,
+  input: __S(1696, __c53, 0) as any as S.Schema<GetResourcePolicyInput>,
+  output: __S(1728, __c54, 0) as any as S.Schema<GetResourcePolicyOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4052,8 +4068,8 @@ export const getSupplyChainManagedPolicy: API.OperationMethod<
   GetSupplyChainManagedPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1728, __c54, 0) as any as S.Schema<GetSupplyChainManagedPolicyRequest>,
-  output: __S(1729, __c54, 1) as any as S.Schema<GetSupplyChainManagedPolicyResponse>,
+  input: __S(1760, __c55, 0) as any as S.Schema<GetSupplyChainManagedPolicyRequest>,
+  output: __S(1761, __c55, 1) as any as S.Schema<GetSupplyChainManagedPolicyResponse>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4083,7 +4099,7 @@ export const getSupplyChainPolicy: API.OperationMethod<
   GetSupplyChainPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1760, __c55, 0) as any as S.Schema<GetSupplyChainPolicyRequest>,
+  input: __S(1792, __c56, 0) as any as S.Schema<GetSupplyChainPolicyRequest>,
   output: __S(768, __c24, 0) as any as S.Schema<GetSupplyChainPolicyResponse>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -4114,7 +4130,7 @@ export const getSupplyChainPolicyException: API.OperationMethod<
   GetSupplyChainPolicyExceptionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1792, __c56, 0) as any as S.Schema<GetSupplyChainPolicyExceptionRequest>,
+  input: __S(1824, __c57, 0) as any as S.Schema<GetSupplyChainPolicyExceptionRequest>,
   output: __S(832, __c26, 0) as any as S.Schema<GetSupplyChainPolicyExceptionResponse>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -4145,8 +4161,8 @@ export const getVulnerability: API.OperationMethod<
   GetVulnerabilityError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1824, __c57, 0) as any as S.Schema<GetVulnerabilityRequest>,
-  output: __S(1826, __c57, 2) as any as S.Schema<GetVulnerabilityResponse>,
+  input: __S(1856, __c58, 0) as any as S.Schema<GetVulnerabilityRequest>,
+  output: __S(1858, __c58, 2) as any as S.Schema<GetVulnerabilityResponse>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4178,8 +4194,8 @@ export const listAssociatedCollectors: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AssociatedCollector
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1856, __c58, 0) as any as S.Schema<ListAssociatedCollectorsInput>,
-  output: __S(1858, __c58, 2) as any as S.Schema<ListAssociatedCollectorsOutput>,
+  input: __S(1888, __c59, 0) as any as S.Schema<ListAssociatedCollectorsInput>,
+  output: __S(1890, __c59, 2) as any as S.Schema<ListAssociatedCollectorsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4216,8 +4232,8 @@ export const listAssociatedEnvironments: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   AssociatedEnvironment
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1888, __c59, 0) as any as S.Schema<ListAssociatedEnvironmentsInput>,
-  output: __S(1889, __c59, 1) as any as S.Schema<ListAssociatedEnvironmentsOutput>,
+  input: __S(1920, __c60, 0) as any as S.Schema<ListAssociatedEnvironmentsInput>,
+  output: __S(1921, __c60, 1) as any as S.Schema<ListAssociatedEnvironmentsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4254,8 +4270,8 @@ export const listCodeFindings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   FindingSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1952, __c61, 0) as any as S.Schema<ListCodeFindingsInput>,
-  output: __S(1955, __c61, 3) as any as S.Schema<ListCodeFindingsOutput>,
+  input: __S(1984, __c62, 0) as any as S.Schema<ListCodeFindingsInput>,
+  output: __S(1987, __c62, 3) as any as S.Schema<ListCodeFindingsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4292,8 +4308,8 @@ export const listCodeIssueArtifacts: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   IssueArtifactItem
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(1984, __c62, 0) as any as S.Schema<ListCodeIssueArtifactsInput>,
-  output: __S(1987, __c62, 3) as any as S.Schema<ListCodeIssueArtifactsOutput>,
+  input: __S(2016, __c63, 0) as any as S.Schema<ListCodeIssueArtifactsInput>,
+  output: __S(2019, __c63, 3) as any as S.Schema<ListCodeIssueArtifactsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4330,8 +4346,8 @@ export const listCodeIssues: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   IssueSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2016, __c63, 0) as any as S.Schema<ListCodeIssuesInput>,
-  output: __S(2019, __c63, 3) as any as S.Schema<ListCodeIssuesOutput>,
+  input: __S(2048, __c64, 0) as any as S.Schema<ListCodeIssuesInput>,
+  output: __S(2051, __c64, 3) as any as S.Schema<ListCodeIssuesOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4368,8 +4384,8 @@ export const listCodeScans: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   CodeScanSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2048, __c64, 0) as any as S.Schema<ListCodeScansInput>,
-  output: __S(2050, __c64, 2) as any as S.Schema<ListCodeScansOutput>,
+  input: __S(2080, __c65, 0) as any as S.Schema<ListCodeScansInput>,
+  output: __S(2082, __c65, 2) as any as S.Schema<ListCodeScansOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4404,8 +4420,8 @@ export const listCollectors: API.OperationMethod<
   ListCollectorsError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2080, __c65, 0) as any as S.Schema<ListCollectorsInput>,
-  output: __S(2083, __c65, 3) as any as S.Schema<ListCollectorsOutput>,
+  input: __S(2112, __c66, 0) as any as S.Schema<ListCollectorsInput>,
+  output: __S(2115, __c66, 3) as any as S.Schema<ListCollectorsOutput>,
   errors: [ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4436,8 +4452,8 @@ export const listDecisionEvidence: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   DecisionEvidence
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2112, __c66, 0) as any as S.Schema<ListDecisionEvidenceRequest>,
-  output: __S(2118, __c66, 6) as any as S.Schema<ListDecisionEvidenceResponse>,
+  input: __S(2144, __c67, 0) as any as S.Schema<ListDecisionEvidenceRequest>,
+  output: __S(2150, __c67, 6) as any as S.Schema<ListDecisionEvidenceResponse>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4474,8 +4490,8 @@ export const listEnvironments: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   EnvironmentListEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2144, __c67, 0) as any as S.Schema<ListEnvironmentsInput>,
-  output: __S(2145, __c67, 1) as any as S.Schema<ListEnvironmentsOutput>,
+  input: __S(2176, __c68, 0) as any as S.Schema<ListEnvironmentsInput>,
+  output: __S(2177, __c68, 1) as any as S.Schema<ListEnvironmentsOutput>,
   errors: [ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4511,8 +4527,8 @@ export const listIntegrations: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   IntegrationSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2176, __c68, 0) as any as S.Schema<ListIntegrationsInput>,
-  output: __S(2179, __c68, 3) as any as S.Schema<ListIntegrationsOutput>,
+  input: __S(2208, __c69, 0) as any as S.Schema<ListIntegrationsInput>,
+  output: __S(2211, __c69, 3) as any as S.Schema<ListIntegrationsOutput>,
   errors: [ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4548,8 +4564,8 @@ export const listPackageDecisions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PackageDecisionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2208, __c69, 0) as any as S.Schema<ListPackageDecisionsRequest>,
-  output: __S(2210, __c69, 2) as any as S.Schema<ListPackageDecisionsResponse>,
+  input: __S(2240, __c70, 0) as any as S.Schema<ListPackageDecisionsRequest>,
+  output: __S(2242, __c70, 2) as any as S.Schema<ListPackageDecisionsResponse>,
   errors: [ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4587,8 +4603,8 @@ export const listPentestActorMessages: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PentestActorMessage
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2240, __c70, 0) as any as S.Schema<ListPentestActorMessagesInput>,
-  output: __S(2243, __c70, 3) as any as S.Schema<ListPentestActorMessagesOutput>,
+  input: __S(2272, __c71, 0) as any as S.Schema<ListPentestActorMessagesInput>,
+  output: __S(2275, __c71, 3) as any as S.Schema<ListPentestActorMessagesOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4625,8 +4641,8 @@ export const listPentestDiscoveredEndpoints: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PentestDiscoveredEndpoint
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2272, __c71, 0) as any as S.Schema<ListPentestDiscoveredEndpointsInput>,
-  output: __S(2275, __c71, 3) as any as S.Schema<ListPentestDiscoveredEndpointsOutput>,
+  input: __S(2304, __c72, 0) as any as S.Schema<ListPentestDiscoveredEndpointsInput>,
+  output: __S(2307, __c72, 3) as any as S.Schema<ListPentestDiscoveredEndpointsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4663,8 +4679,8 @@ export const listPentestFindings: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PentestFindingSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2336, __c73, 0) as any as S.Schema<ListPentestFindingsInput>,
-  output: __S(2339, __c73, 3) as any as S.Schema<ListPentestFindingsOutput>,
+  input: __S(2368, __c74, 0) as any as S.Schema<ListPentestFindingsInput>,
+  output: __S(2371, __c74, 3) as any as S.Schema<ListPentestFindingsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4701,8 +4717,8 @@ export const listPentestIntegratedResources: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PentestIntegratedResourceSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2368, __c74, 0) as any as S.Schema<ListPentestIntegratedResourcesInput>,
-  output: __S(2374, __c74, 6) as any as S.Schema<ListPentestIntegratedResourcesOutput>,
+  input: __S(2400, __c75, 0) as any as S.Schema<ListPentestIntegratedResourcesInput>,
+  output: __S(2406, __c75, 6) as any as S.Schema<ListPentestIntegratedResourcesOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4739,8 +4755,8 @@ export const listPentestJobs: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PentestJobSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2432, __c76, 0) as any as S.Schema<ListPentestJobsInput>,
-  output: __S(2435, __c76, 3) as any as S.Schema<ListPentestJobsOutput>,
+  input: __S(2464, __c77, 0) as any as S.Schema<ListPentestJobsInput>,
+  output: __S(2467, __c77, 3) as any as S.Schema<ListPentestJobsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4777,8 +4793,8 @@ export const listPentestJobTasks: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PentestTaskSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2464, __c77, 0) as any as S.Schema<ListPentestJobTasksInput>,
-  output: __S(2467, __c77, 3) as any as S.Schema<ListPentestJobTasksOutput>,
+  input: __S(2496, __c78, 0) as any as S.Schema<ListPentestJobTasksInput>,
+  output: __S(2499, __c78, 3) as any as S.Schema<ListPentestJobTasksOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4815,8 +4831,8 @@ export const listPentests: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PentestSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2496, __c78, 0) as any as S.Schema<ListPentestsInput>,
-  output: __S(2499, __c78, 3) as any as S.Schema<ListPentestsOutput>,
+  input: __S(2528, __c79, 0) as any as S.Schema<ListPentestsInput>,
+  output: __S(2531, __c79, 3) as any as S.Schema<ListPentestsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4853,8 +4869,8 @@ export const listPentestThreatModelRuns: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PentestThreatModelRunSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2528, __c79, 0) as any as S.Schema<ListPentestThreatModelRunsInput>,
-  output: __S(2531, __c79, 3) as any as S.Schema<ListPentestThreatModelRunsOutput>,
+  input: __S(2560, __c80, 0) as any as S.Schema<ListPentestThreatModelRunsInput>,
+  output: __S(2563, __c80, 3) as any as S.Schema<ListPentestThreatModelRunsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4891,8 +4907,8 @@ export const listPentestThreats: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PentestThreatSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2560, __c80, 0) as any as S.Schema<ListPentestThreatsInput>,
-  output: __S(2563, __c80, 3) as any as S.Schema<ListPentestThreatsOutput>,
+  input: __S(2592, __c81, 0) as any as S.Schema<ListPentestThreatsInput>,
+  output: __S(2595, __c81, 3) as any as S.Schema<ListPentestThreatsOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4928,8 +4944,8 @@ export const listSupplyChainPolicies: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PolicyListEntry
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2592, __c81, 0) as any as S.Schema<ListSupplyChainPoliciesRequest>,
-  output: __S(2597, __c81, 5) as any as S.Schema<ListSupplyChainPoliciesResponse>,
+  input: __S(2624, __c82, 0) as any as S.Schema<ListSupplyChainPoliciesRequest>,
+  output: __S(2629, __c82, 5) as any as S.Schema<ListSupplyChainPoliciesResponse>,
   errors: [ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -4965,8 +4981,8 @@ export const listSupplyChainPolicyExceptions: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   PolicyExceptionSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2624, __c82, 0) as any as S.Schema<ListSupplyChainPolicyExceptionsRequest>,
-  output: __S(2627, __c82, 3) as any as S.Schema<ListSupplyChainPolicyExceptionsResponse>,
+  input: __S(2656, __c83, 0) as any as S.Schema<ListSupplyChainPolicyExceptionsRequest>,
+  output: __S(2659, __c83, 3) as any as S.Schema<ListSupplyChainPolicyExceptionsResponse>,
   errors: [ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5002,8 +5018,8 @@ export const listTagsForResource: API.OperationMethod<
   ListTagsForResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2656, __c83, 0) as any as S.Schema<ListTagsForResourceInput>,
-  output: __S(2657, __c83, 1) as any as S.Schema<ListTagsForResourceOutput>,
+  input: __S(2688, __c84, 0) as any as S.Schema<ListTagsForResourceInput>,
+  output: __S(2689, __c84, 1) as any as S.Schema<ListTagsForResourceOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5033,8 +5049,8 @@ export const listTargetDomains: API.PaginatedOperationMethod<
   Credentials | HttpClient.HttpClient,
   TargetDomainSummary
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(2752, __c86, 0) as any as S.Schema<ListTargetDomainsInput>,
-  output: __S(2755, __c86, 3) as any as S.Schema<ListTargetDomainsOutput>,
+  input: __S(2784, __c87, 0) as any as S.Schema<ListTargetDomainsInput>,
+  output: __S(2787, __c87, 3) as any as S.Schema<ListTargetDomainsOutput>,
   errors: [ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5071,8 +5087,8 @@ export const putResourcePolicy: API.OperationMethod<
   PutResourcePolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2784, __c87, 0) as any as S.Schema<PutResourcePolicyInput>,
-  output: __S(1696, __c53, 0) as any as S.Schema<PutResourcePolicyOutput>,
+  input: __S(2816, __c88, 0) as any as S.Schema<PutResourcePolicyInput>,
+  output: __S(1728, __c54, 0) as any as S.Schema<PutResourcePolicyOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5103,8 +5119,8 @@ export const startIntegrationAuthorization: API.OperationMethod<
   StartIntegrationAuthorizationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2816, __c88, 0) as any as S.Schema<StartIntegrationAuthorizationInput>,
-  output: __S(2817, __c88, 1) as any as S.Schema<StartIntegrationAuthorizationOutput>,
+  input: __S(2848, __c89, 0) as any as S.Schema<StartIntegrationAuthorizationInput>,
+  output: __S(2849, __c89, 1) as any as S.Schema<StartIntegrationAuthorizationOutput>,
   errors: [ConflictException, ServiceQuotaExceededException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5136,7 +5152,7 @@ export const startPentestCodeRemediation: API.OperationMethod<
   StartPentestCodeRemediationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2848, __c89, 0) as any as S.Schema<StartPentestCodeRemediationInput>,
+  input: __S(2880, __c90, 0) as any as S.Schema<StartPentestCodeRemediationInput>,
   output: __S(992, __c31, 0) as any as S.Schema<StartPentestCodeRemediationOutput>,
   errors: [
     ConflictException,
@@ -5174,8 +5190,8 @@ export const startPentestJob: API.OperationMethod<
   StartPentestJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2880, __c90, 0) as any as S.Schema<StartPentestJobInput>,
-  output: __S(2881, __c90, 1) as any as S.Schema<StartPentestJobOutput>,
+  input: __S(2912, __c91, 0) as any as S.Schema<StartPentestJobInput>,
+  output: __S(2913, __c91, 1) as any as S.Schema<StartPentestJobOutput>,
   errors: [
     ConflictException,
     ResourceNotFoundException,
@@ -5212,8 +5228,8 @@ export const startPentestThreatModelRun: API.OperationMethod<
   StartPentestThreatModelRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2912, __c91, 0) as any as S.Schema<StartPentestThreatModelRunInput>,
-  output: __S(2913, __c91, 1) as any as S.Schema<StartPentestThreatModelRunOutput>,
+  input: __S(2944, __c92, 0) as any as S.Schema<StartPentestThreatModelRunInput>,
+  output: __S(2945, __c92, 1) as any as S.Schema<StartPentestThreatModelRunOutput>,
   errors: [
     ConflictException,
     ResourceNotFoundException,
@@ -5249,7 +5265,7 @@ export const stopPentestJob: API.OperationMethod<
   StopPentestJobError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2944, __c92, 0) as any as S.Schema<StopPentestJobInput>,
+  input: __S(2976, __c93, 0) as any as S.Schema<StopPentestJobInput>,
   output: __S(992, __c31, 0) as any as S.Schema<StopPentestJobOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -5281,7 +5297,7 @@ export const stopPentestThreatModelRun: API.OperationMethod<
   StopPentestThreatModelRunError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(2976, __c93, 0) as any as S.Schema<StopPentestThreatModelRunInput>,
+  input: __S(3008, __c94, 0) as any as S.Schema<StopPentestThreatModelRunInput>,
   output: __S(992, __c31, 0) as any as S.Schema<StopPentestThreatModelRunOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -5312,7 +5328,7 @@ export const tagResource: API.OperationMethod<
   TagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3008, __c94, 0) as any as S.Schema<TagResourceInput>,
+  input: __S(3040, __c95, 0) as any as S.Schema<TagResourceInput>,
   output: __S(992, __c31, 0) as any as S.Schema<TagResourceOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -5343,7 +5359,7 @@ export const untagResource: API.OperationMethod<
   UntagResourceError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3040, __c95, 0) as any as S.Schema<UntagResourceInput>,
+  input: __S(3072, __c96, 0) as any as S.Schema<UntagResourceInput>,
   output: __S(992, __c31, 0) as any as S.Schema<UntagResourceOutput>,
   errors: [ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -5375,8 +5391,8 @@ export const updateCollector: API.OperationMethod<
   UpdateCollectorError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3361, __c105, 1) as any as S.Schema<UpdateCollectorInput>,
-  output: __S(3362, __c105, 2) as any as S.Schema<UpdateCollectorOutput>,
+  input: __S(3393, __c106, 1) as any as S.Schema<UpdateCollectorInput>,
+  output: __S(3394, __c106, 2) as any as S.Schema<UpdateCollectorOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5407,8 +5423,8 @@ export const updateEnvironment: API.OperationMethod<
   UpdateEnvironmentError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3392, __c106, 0) as any as S.Schema<UpdateEnvironmentInput>,
-  output: __S(3393, __c106, 1) as any as S.Schema<UpdateEnvironmentOutput>,
+  input: __S(3424, __c107, 0) as any as S.Schema<UpdateEnvironmentInput>,
+  output: __S(3425, __c107, 1) as any as S.Schema<UpdateEnvironmentOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5441,8 +5457,8 @@ export const updateIntegration: API.OperationMethod<
   UpdateIntegrationError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3425, __c107, 1) as any as S.Schema<UpdateIntegrationInput>,
-  output: __S(3426, __c107, 2) as any as S.Schema<UpdateIntegrationOutput>,
+  input: __S(3457, __c108, 1) as any as S.Schema<UpdateIntegrationInput>,
+  output: __S(3458, __c108, 2) as any as S.Schema<UpdateIntegrationOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5473,8 +5489,8 @@ export const updatePentest: API.OperationMethod<
   UpdatePentestError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3456, __c108, 0) as any as S.Schema<UpdatePentestInput>,
-  output: __S(3457, __c108, 1) as any as S.Schema<UpdatePentestOutput>,
+  input: __S(3488, __c109, 0) as any as S.Schema<UpdatePentestInput>,
+  output: __S(3489, __c109, 1) as any as S.Schema<UpdatePentestOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5505,7 +5521,7 @@ export const updatePentestFinding: API.OperationMethod<
   UpdatePentestFindingError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3488, __c109, 0) as any as S.Schema<UpdatePentestFindingInput>,
+  input: __S(3520, __c110, 0) as any as S.Schema<UpdatePentestFindingInput>,
   output: __S(992, __c31, 0) as any as S.Schema<UpdatePentestFindingOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -5537,7 +5553,7 @@ export const updatePentestIntegratedResources: API.OperationMethod<
   UpdatePentestIntegratedResourcesError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3525, __c110, 5) as any as S.Schema<UpdatePentestIntegratedResourcesInput>,
+  input: __S(3557, __c111, 5) as any as S.Schema<UpdatePentestIntegratedResourcesInput>,
   output: __S(992, __c31, 0) as any as S.Schema<UpdatePentestIntegratedResourcesOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -5569,8 +5585,8 @@ export const updateSupplyChainPolicy: API.OperationMethod<
   UpdateSupplyChainPolicyError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3552, __c111, 0) as any as S.Schema<UpdateSupplyChainPolicyRequest>,
-  output: __S(3553, __c111, 1) as any as S.Schema<UpdateSupplyChainPolicyResponse>,
+  input: __S(3584, __c112, 0) as any as S.Schema<UpdateSupplyChainPolicyRequest>,
+  output: __S(3585, __c112, 1) as any as S.Schema<UpdateSupplyChainPolicyResponse>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5601,8 +5617,8 @@ export const updateSupplyChainPolicyException: API.OperationMethod<
   UpdateSupplyChainPolicyExceptionError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3584, __c112, 0) as any as S.Schema<UpdateSupplyChainPolicyExceptionRequest>,
-  output: __S(3585, __c112, 1) as any as S.Schema<UpdateSupplyChainPolicyExceptionResponse>,
+  input: __S(3616, __c113, 0) as any as S.Schema<UpdateSupplyChainPolicyExceptionRequest>,
+  output: __S(3617, __c113, 1) as any as S.Schema<UpdateSupplyChainPolicyExceptionResponse>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5633,7 +5649,7 @@ export const updateTargetDomain: API.OperationMethod<
   UpdateTargetDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3616, __c113, 0) as any as S.Schema<UpdateTargetDomainInput>,
+  input: __S(3648, __c114, 0) as any as S.Schema<UpdateTargetDomainInput>,
   output: __S(928, __c29, 0) as any as S.Schema<UpdateTargetDomainOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
@@ -5665,8 +5681,8 @@ export const verifyTargetDomain: API.OperationMethod<
   VerifyTargetDomainError,
   Credentials | HttpClient.HttpClient
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3648, __c114, 0) as any as S.Schema<VerifyTargetDomainInput>,
-  output: __S(3649, __c114, 1) as any as S.Schema<VerifyTargetDomainOutput>,
+  input: __S(3680, __c115, 0) as any as S.Schema<VerifyTargetDomainInput>,
+  output: __S(3681, __c115, 1) as any as S.Schema<VerifyTargetDomainOutput>,
   errors: [ConflictException, ResourceNotFoundException, ValidationException],
   serviceErrors: awsServiceErrorsWith(
     AccessDeniedException,
@@ -5685,7 +5701,7 @@ function __c0(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ pentestJobIds: __S(3296, __c103, 0), environmentId: S.String }).pipe(
+        S.Struct({ pentestJobIds: __S(3328, __c104, 0), environmentId: S.String }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/pentest-jobs:batch-get" }),
             svc,
@@ -5720,13 +5736,13 @@ function __c0(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          endpoints: S.optional(__S(3201, __c100, 1)),
-          actors: S.optional(__S(3204, __c100, 4)),
-          documents: S.optional(__S(3137, __c98, 1)),
-          sourceCode: S.optional(__S(3137, __c98, 1)),
+          endpoints: S.optional(__S(3233, __c101, 1)),
+          actors: S.optional(__S(3236, __c101, 4)),
+          documents: S.optional(__S(3169, __c99, 1)),
+          sourceCode: S.optional(__S(3169, __c99, 1)),
           executionContext: S.optional(__S(2, __c0, 2)),
-          trustedCaCertificates: S.optional(__S(3207, __c100, 7)),
-          clientCertificates: S.optional(__S(3209, __c100, 9)),
+          trustedCaCertificates: S.optional(__S(3239, __c101, 7)),
+          clientCertificates: S.optional(__S(3241, __c101, 9)),
           steps: S.optional(__S(4, __c0, 4)),
           pentestJobId: S.optional(S.String),
           pentestId: S.optional(S.String),
@@ -5734,20 +5750,20 @@ function __c0(j: number): any {
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           title: S.optional(S.String),
-          excludeRiskTypes: S.optional(__S(3168, __c99, 0)),
+          excludeRiskTypes: S.optional(__S(3200, __c100, 0)),
           serviceRole: S.optional(S.String),
-          logConfig: S.optional(__S(3104, __c97, 0)),
-          vpcConfig: S.optional(__S(3210, __c100, 10)),
-          networkTrafficConfig: S.optional(__S(3213, __c100, 13)),
+          logConfig: S.optional(__S(3136, __c98, 0)),
+          vpcConfig: S.optional(__S(3242, __c101, 10)),
+          networkTrafficConfig: S.optional(__S(3245, __c101, 13)),
           overview: S.optional(SensitiveString),
           errorInformation: S.optional(__S(32, __c1, 0)),
-          integratedRepositories: S.optional(__S(3139, __c98, 3)),
+          integratedRepositories: S.optional(__S(3171, __c99, 3)),
           codeRemediationStrategy: S.optional(S.String),
           cleanUpStrategy: S.optional(S.String),
           maxTaskHours: S.optional(S.Number),
-          disableManagedSkills: S.optional(__S(3168, __c99, 0)),
+          disableManagedSkills: S.optional(__S(3200, __c100, 0)),
           jobType: S.optional(S.String),
-          selectedFindingIds: S.optional(__S(3296, __c103, 0)),
+          selectedFindingIds: S.optional(__S(3328, __c104, 0)),
           pentestThreatModelRunId: S.optional(S.String),
         }),
       ).annotate({ identifier: "PentestJob" });
@@ -5757,7 +5773,7 @@ function __c0(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pentestJobs: S.optional(__S(6, __c0, 6)),
-          notFound: S.optional(__S(3296, __c103, 0)),
+          notFound: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "BatchGetPentestJobsOutput" });
   }
@@ -5774,7 +5790,7 @@ function __c2(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ environmentId: S.String, taskIds: __S(3296, __c103, 0) }).pipe(
+        S.Struct({ environmentId: S.String, taskIds: __S(3328, __c104, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/pentest-job-tasks:batch-get" }),
             svc,
@@ -5793,7 +5809,7 @@ function __c2(j: number): any {
       return S.Array(__S(65, __c2, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ logType: S.optional(S.String), cloudWatchLog: S.optional(__S(3104, __c97, 0)) }),
+        S.Struct({ logType: S.optional(S.String), cloudWatchLog: S.optional(__S(3136, __c98, 0)) }),
       ).annotate({ identifier: "PentestLogLocation" });
     case 4:
       return S.suspend(() =>
@@ -5819,7 +5835,7 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           tasks: S.optional(__S(69, __c2, 5)),
-          notFound: S.optional(__S(3296, __c103, 0)),
+          notFound: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "BatchGetPentestJobTasksOutput" });
   }
@@ -5828,7 +5844,7 @@ function __c3(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ pentestIds: __S(3296, __c103, 0), environmentId: S.String }).pipe(
+        S.Struct({ pentestIds: __S(3328, __c104, 0), environmentId: S.String }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/pentests:batch-get" }),
             svc,
@@ -5842,8 +5858,8 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          pentests: S.optional(__S(3233, __c101, 1)),
-          notFound: S.optional(__S(3296, __c103, 0)),
+          pentests: S.optional(__S(3265, __c102, 1)),
+          notFound: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "BatchGetPentestsOutput" });
   }
@@ -5852,7 +5868,7 @@ function __c4(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ pentestThreatModelRunIds: __S(3296, __c103, 0), environmentId: S.String }).pipe(
+        S.Struct({ pentestThreatModelRunIds: __S(3328, __c104, 0), environmentId: S.String }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/pentest-threat-model-runs:batch-get" }),
             svc,
@@ -5875,9 +5891,9 @@ function __c4(j: number): any {
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           executionStartTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           executionEndTime: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          sourceCode: S.optional(__S(3137, __c98, 1)),
-          integratedRepositories: S.optional(__S(3139, __c98, 3)),
-          documents: S.optional(__S(3137, __c98, 1)),
+          sourceCode: S.optional(__S(3169, __c99, 1)),
+          integratedRepositories: S.optional(__S(3171, __c99, 3)),
+          documents: S.optional(__S(3169, __c99, 1)),
           errorInformation: S.optional(__S(32, __c1, 0)),
           systemOverview: S.optional(SensitiveString),
         }),
@@ -5888,7 +5904,7 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           pentestThreatModelRuns: __S(130, __c4, 2),
-          notFound: S.optional(__S(3296, __c103, 0)),
+          notFound: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "BatchGetPentestThreatModelRunsOutput" });
   }
@@ -5897,7 +5913,7 @@ function __c5(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ threatIds: __S(3296, __c103, 0), environmentId: S.String }).pipe(
+        S.Struct({ threatIds: __S(3328, __c104, 0), environmentId: S.String }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/pentest-threats:batch-get" }),
             svc,
@@ -5931,10 +5947,10 @@ function __c5(j: number): any {
           prerequisites: S.optional(SensitiveString),
           threatAction: S.optional(SensitiveString),
           threatImpact: S.optional(SensitiveString),
-          impactedAssets: S.optional(__S(3296, __c103, 0)),
+          impactedAssets: S.optional(__S(3328, __c104, 0)),
           anchor: S.optional(__S(161, __c5, 1)),
           evidence: S.optional(__S(163, __c5, 3)),
-          stride: S.optional(__S(3168, __c99, 0)),
+          stride: S.optional(__S(3200, __c100, 0)),
           recommendation: S.optional(SensitiveString),
           createdBy: S.optional(S.String),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
@@ -5945,7 +5961,7 @@ function __c5(j: number): any {
       return S.Array(__S(164, __c5, 4));
     case 6:
       return S.suspend(() =>
-        S.Struct({ threats: __S(165, __c5, 5), notFound: S.optional(__S(3296, __c103, 0)) }),
+        S.Struct({ threats: __S(165, __c5, 5), notFound: S.optional(__S(3328, __c104, 0)) }),
       ).annotate({ identifier: "BatchGetPentestThreatsOutput" });
   }
 }
@@ -5953,7 +5969,7 @@ function __c6(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ targetDomainIds: __S(3296, __c103, 0) }).pipe(
+        S.Struct({ targetDomainIds: __S(3328, __c104, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/target-domains:batch-get" }),
             svc,
@@ -5982,7 +5998,7 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           targetDomains: S.optional(__S(194, __c6, 2)),
-          notFound: S.optional(__S(3296, __c103, 0)),
+          notFound: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "BatchGetTargetDomainsOutput" });
   }
@@ -6183,7 +6199,7 @@ function __c16(j: number): any {
       ).annotate({ identifier: "EnvironmentSourceConfiguration" });
     case 5:
       return S.suspend(() =>
-        S.Struct({ allowedDomains: S.optional(__S(3296, __c103, 0)) }),
+        S.Struct({ allowedDomains: S.optional(__S(3328, __c104, 0)) }),
       ).annotate({ identifier: "EnvironmentNetworkConfiguration" });
     case 6:
       return S.suspend(() => S.Struct({ maxIssuesPerScan: S.Number })).annotate({
@@ -6203,8 +6219,8 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vpcArn: S.String,
-          securityGroupArns: __S(3296, __c103, 0),
-          subnetArns: __S(3296, __c103, 0),
+          securityGroupArns: __S(3328, __c104, 0),
+          subnetArns: __S(3328, __c104, 0),
         }),
       ).annotate({ identifier: "PentestVpc" });
     case 9:
@@ -6213,11 +6229,11 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           vpcs: S.optional(__S(521, __c16, 9)),
-          logGroups: S.optional(__S(3296, __c103, 0)),
-          s3Buckets: S.optional(__S(3296, __c103, 0)),
-          secretArns: S.optional(__S(3296, __c103, 0)),
-          lambdaFunctionArns: S.optional(__S(3296, __c103, 0)),
-          iamRoles: S.optional(__S(3296, __c103, 0)),
+          logGroups: S.optional(__S(3328, __c104, 0)),
+          s3Buckets: S.optional(__S(3328, __c104, 0)),
+          secretArns: S.optional(__S(3328, __c104, 0)),
+          lambdaFunctionArns: S.optional(__S(3328, __c104, 0)),
+          iamRoles: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "PentestAwsResources" });
   }
@@ -6235,7 +6251,7 @@ function __c17(j: number): any {
       return S.suspend(() =>
         S.Struct({
           awsResources: S.optional(__S(522, __c16, 10)),
-          targetDomainIds: S.optional(__S(3296, __c103, 0)),
+          targetDomainIds: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "PentestConfigurationInput" });
     case 2:
@@ -6262,6 +6278,7 @@ function __c18(j: number): any {
         S.Struct({
           authorization: S.optional(__S(576, __c18, 0)),
           organizationName: S.optional(S.String),
+          accessToken: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "GitHubConfiguration" });
     case 2:
@@ -6344,17 +6361,17 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           title: S.String,
-          assets: S.optional(__S(3264, __c102, 0)),
-          excludeRiskTypes: S.optional(__S(3168, __c99, 0)),
+          assets: S.optional(__S(3296, __c103, 0)),
+          excludeRiskTypes: S.optional(__S(3200, __c100, 0)),
           serviceRole: S.optional(S.String),
-          logConfig: S.optional(__S(3104, __c97, 0)),
+          logConfig: S.optional(__S(3136, __c98, 0)),
           environmentId: S.String,
-          networkTrafficConfig: S.optional(__S(3213, __c100, 13)),
+          networkTrafficConfig: S.optional(__S(3245, __c101, 13)),
           codeRemediationStrategy: S.optional(S.String),
           threatModelingStrategy: S.optional(S.String),
           cleanUpStrategy: S.optional(S.String),
-          disableManagedSkills: S.optional(__S(3168, __c99, 0)),
-          vpcConfig: S.optional(__S(3210, __c100, 10)),
+          disableManagedSkills: S.optional(__S(3200, __c100, 0)),
+          vpcConfig: S.optional(__S(3242, __c101, 10)),
           maxTaskHours: S.optional(S.Number),
         }).pipe(T.all(T.Http({ method: "POST", uri: "/pentests" }), svc, auth, proto, ver, rules)),
       ).annotate({ identifier: "CreatePentestInput" });
@@ -6365,9 +6382,9 @@ function __c20(j: number): any {
           title: S.optional(S.String),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          assets: S.optional(__S(3264, __c102, 0)),
-          excludeRiskTypes: S.optional(__S(3168, __c99, 0)),
-          logConfig: S.optional(__S(3104, __c97, 0)),
+          assets: S.optional(__S(3296, __c103, 0)),
+          excludeRiskTypes: S.optional(__S(3200, __c100, 0)),
+          logConfig: S.optional(__S(3136, __c98, 0)),
           serviceRole: S.optional(S.String),
           environmentId: S.optional(S.String),
           cleanUpStrategy: S.optional(S.String),
@@ -6417,7 +6434,7 @@ function __c23(j: number): any {
         /*@__PURE__*/ S.Struct({ packageIdentity: __S(704, __c22, 0) }),
         /*@__PURE__*/ S.Struct({ severity: S.String }),
         /*@__PURE__*/ S.Struct({ stringValue: S.String }),
-        /*@__PURE__*/ S.Struct({ stringSet: __S(3296, __c103, 0) }),
+        /*@__PURE__*/ S.Struct({ stringSet: __S(3328, __c104, 0) }),
       ]);
     case 1:
       return S.suspend(() =>
@@ -6500,7 +6517,7 @@ function __c27(j: number): any {
         S.Struct({
           name: S.String,
           policyArn: S.String,
-          ruleIds: __S(3296, __c103, 0),
+          ruleIds: __S(3328, __c104, 0),
           package: __S(704, __c22, 0),
           justification: S.String,
           expiresAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -6723,8 +6740,8 @@ function __c38(j: number): any {
           confidence: S.optional(S.Number),
           rationale: S.optional(S.String),
           severityAdjustment: S.optional(S.String),
-          mitigatingControls: S.optional(__S(3296, __c103, 0)),
-          preconditions: S.optional(__S(3296, __c103, 0)),
+          mitigatingControls: S.optional(__S(3328, __c104, 0)),
+          preconditions: S.optional(__S(3328, __c104, 0)),
           evidence: S.optional(__S(1220, __c38, 4)),
         }),
       ).annotate({ identifier: "FindingValidation" });
@@ -6745,14 +6762,14 @@ function __c38(j: number): any {
           description: S.optional(S.String),
           cweId: S.optional(S.String),
           cweCaption: S.optional(S.String),
-          additionalCweIds: S.optional(__S(3296, __c103, 0)),
+          additionalCweIds: S.optional(__S(3328, __c104, 0)),
           cveId: S.optional(S.String),
           cvssBaseScore: S.optional(S.Number),
           fixCoverage: S.optional(S.String),
           fixCoverageId: S.optional(S.Number),
           locations: S.optional(__S(1223, __c38, 7)),
           remediation: S.optional(S.String),
-          remediationReferences: S.optional(__S(3296, __c103, 0)),
+          remediationReferences: S.optional(__S(3328, __c104, 0)),
           code: S.optional(S.String),
           details: S.optional(S.String),
           affectedPackages: S.optional(__S(1218, __c38, 2)),
@@ -6789,13 +6806,13 @@ function __c38(j: number): any {
           applicationVersion: S.optional(S.String),
           control: S.optional(S.String),
           description: S.optional(S.String),
-          standards: S.optional(__S(3296, __c103, 0)),
-          requirements: S.optional(__S(3296, __c103, 0)),
+          standards: S.optional(__S(3328, __c104, 0)),
+          requirements: S.optional(__S(3328, __c104, 0)),
           checks: S.optional(__S(1229, __c38, 13)),
           status: S.optional(S.String),
           statusId: S.optional(S.Number),
           remediation: S.optional(S.String),
-          remediationReferences: S.optional(__S(3296, __c103, 0)),
+          remediationReferences: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "FindingPosture" });
     case 15:
@@ -6808,7 +6825,7 @@ function __c38(j: number): any {
           detailedDescription: S.optional(S.String),
           category: S.optional(S.String),
           subCategory: S.optional(S.String),
-          cweIds: S.optional(__S(3296, __c103, 0)),
+          cweIds: S.optional(__S(3328, __c104, 0)),
           owaspCategory: S.optional(S.String),
           mitigation: S.optional(S.String),
           filePath: S.optional(S.String),
@@ -6817,12 +6834,12 @@ function __c38(j: number): any {
           cvssBaseScore: S.optional(S.Number),
           affectedPackages: S.optional(__S(1218, __c38, 2)),
           vulnerableCode: S.optional(S.String),
-          relevantInputs: S.optional(__S(3296, __c103, 0)),
-          stepsToReproduce: S.optional(__S(3296, __c103, 0)),
+          relevantInputs: S.optional(__S(3328, __c104, 0)),
+          stepsToReproduce: S.optional(__S(3328, __c104, 0)),
           validation: S.optional(__S(1221, __c38, 5)),
           endLine: S.optional(S.Number),
-          mitreTechniques: S.optional(__S(3296, __c103, 0)),
-          remediationReferences: S.optional(__S(3296, __c103, 0)),
+          mitreTechniques: S.optional(__S(3328, __c104, 0)),
+          remediationReferences: S.optional(__S(3328, __c104, 0)),
           ocsfClass: S.optional(S.String),
           ocsfSchemaVersion: S.optional(S.String),
           productName: S.optional(S.String),
@@ -6831,7 +6848,7 @@ function __c38(j: number): any {
           sourceStatus: S.optional(S.String),
           sourceStatusId: S.optional(S.Number),
           firstSeenAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          findingTypes: S.optional(__S(3296, __c103, 0)),
+          findingTypes: S.optional(__S(3328, __c104, 0)),
           vulnerabilities: S.optional(__S(1225, __c38, 9)),
           resources: S.optional(__S(1227, __c38, 11)),
           posture: S.optional(__S(1230, __c38, 14)),
@@ -6851,12 +6868,28 @@ function __c38(j: number): any {
           duplicateOfIssueId: S.optional(S.String),
           createdIssueId: S.optional(S.String),
           completedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+          sourceRepository: S.optional(__S(1248, __c39, 0)),
           notPursuedReason: S.optional(S.String),
         }),
       ).annotate({ identifier: "GetCodeFindingOutput" });
   }
 }
 function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          integrationId: S.String,
+          provider: S.String,
+          repository: S.String,
+          workspaceName: S.String,
+          commitSha: S.optional(S.String),
+          branch: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CodeSourceRepository" });
+  }
+}
+function __c40(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6881,13 +6914,14 @@ function __c39(j: number): any {
           patchCount: S.Number,
           succeededCount: S.Number,
           failedCount: S.Number,
-          failureReasons: S.optional(__S(3168, __c99, 0)),
-          skippedReasons: S.optional(__S(3168, __c99, 0)),
+          failureReasons: S.optional(__S(3200, __c100, 0)),
+          skippedReasons: S.optional(__S(3200, __c100, 0)),
         }),
       ).annotate({ identifier: "IssuePatchDelivery" });
     case 2:
       return S.suspend(() =>
         S.Struct({
+          sourceRepository: S.optional(__S(1248, __c39, 0)),
           issueId: S.String,
           issueArn: S.String,
           name: S.String,
@@ -6896,7 +6930,7 @@ function __c39(j: number): any {
           confidence: S.optional(S.Number),
           severityReasoning: S.optional(S.String),
           summary: S.optional(S.String),
-          findingIds: __S(3296, __c103, 0),
+          findingIds: __S(3328, __c104, 0),
           status: S.String,
           phase: S.optional(S.String),
           statusReason: S.optional(S.String),
@@ -6905,12 +6939,12 @@ function __c39(j: number): any {
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           evidenceAvailability: S.optional(S.String),
-          patchDelivery: S.optional(__S(1249, __c39, 1)),
+          patchDelivery: S.optional(__S(1281, __c40, 1)),
         }),
       ).annotate({ identifier: "GetCodeIssueOutput" });
   }
 }
-function __c40(j: number): any {
+function __c41(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -6938,11 +6972,11 @@ function __c40(j: number): any {
           flowId: S.String,
           verdict: S.String,
           confidence: S.optional(S.Number),
-          evidence: S.optional(__S(3296, __c103, 0)),
+          evidence: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "FlowVerdict" });
     case 2:
-      return S.Array(__S(1281, __c40, 1));
+      return S.Array(__S(1313, __c41, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -6960,11 +6994,11 @@ function __c40(j: number): any {
         identifier: "ValidationProofMaterial",
       });
     case 5:
-      return S.Array(__S(1284, __c40, 4));
+      return S.Array(__S(1316, __c41, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          proofCode: __S(1285, __c40, 5),
+          proofCode: __S(1317, __c41, 5),
           command: S.optional(S.String),
           workingDirectory: S.optional(S.String),
         }),
@@ -6977,8 +7011,8 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           testBoundary: S.String,
-          conditions: __S(3296, __c103, 0),
-          substitutions: __S(3296, __c103, 0),
+          conditions: __S(3328, __c104, 0),
+          substitutions: __S(3328, __c104, 0),
         }),
       ).annotate({ identifier: "ValidationProofSetting" });
     case 9:
@@ -6991,15 +7025,15 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "ValidationProofResultMaterial" });
     case 10:
-      return S.Array(__S(1289, __c40, 9));
+      return S.Array(__S(1321, __c41, 9));
     case 11:
       return S.suspend(() =>
         S.Struct({
-          code: __S(1286, __c40, 6),
-          output: S.optional(__S(1287, __c40, 7)),
+          code: __S(1318, __c41, 6),
+          output: S.optional(__S(1319, __c41, 7)),
           observedEffect: S.optional(S.String),
-          setting: S.optional(__S(1288, __c40, 8)),
-          resultMaterials: S.optional(__S(1290, __c40, 10)),
+          setting: S.optional(__S(1320, __c41, 8)),
+          resultMaterials: S.optional(__S(1322, __c41, 10)),
         }),
       ).annotate({ identifier: "ValidationExecutedProof" });
     case 12:
@@ -7013,14 +7047,14 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "ValidationSourceReference" });
     case 13:
-      return S.Array(__S(1292, __c40, 12));
+      return S.Array(__S(1324, __c41, 12));
     case 14:
       return S.suspend(() =>
         S.Struct({
           summary: S.String,
           inferredEffect: S.optional(S.String),
           diagram: S.optional(S.String),
-          references: S.optional(__S(1293, __c40, 13)),
+          references: S.optional(__S(1325, __c41, 13)),
         }),
       ).annotate({ identifier: "ValidationSourceAnalysis" });
     case 15:
@@ -7033,36 +7067,36 @@ function __c40(j: number): any {
         }),
       ).annotate({ identifier: "ReasoningStep" });
     case 16:
-      return S.Array(__S(1295, __c40, 15));
+      return S.Array(__S(1327, __c41, 15));
     case 17:
       return S.suspend(() =>
         S.Struct({
           findingId: S.String,
           exploitable: S.String,
           confidence: S.optional(S.Number),
-          flowVerdicts: S.optional(__S(1282, __c40, 2)),
-          reasoningChain: S.optional(__S(1296, __c40, 16)),
-          exploitArtifact: S.optional(__S(1283, __c40, 3)),
+          flowVerdicts: S.optional(__S(1314, __c41, 2)),
+          reasoningChain: S.optional(__S(1328, __c41, 16)),
+          exploitArtifact: S.optional(__S(1315, __c41, 3)),
         }),
       ).annotate({ identifier: "PerFindingResult" });
     case 18:
-      return S.Array(__S(1297, __c40, 17));
+      return S.Array(__S(1329, __c41, 17));
     case 19:
       return S.suspend(() =>
         S.Struct({
           exploitable: S.String,
           terminalStatus: S.optional(S.String),
-          flowVerdicts: S.optional(__S(1282, __c40, 2)),
-          attackFlowsConfirmed: S.optional(__S(3296, __c103, 0)),
-          exploitArtifact: S.optional(__S(1283, __c40, 3)),
-          executedProof: S.optional(__S(1291, __c40, 11)),
-          sourceAnalysis: S.optional(__S(1294, __c40, 14)),
-          perFindingResults: S.optional(__S(1298, __c40, 18)),
+          flowVerdicts: S.optional(__S(1314, __c41, 2)),
+          attackFlowsConfirmed: S.optional(__S(3328, __c104, 0)),
+          exploitArtifact: S.optional(__S(1315, __c41, 3)),
+          executedProof: S.optional(__S(1323, __c41, 11)),
+          sourceAnalysis: S.optional(__S(1326, __c41, 14)),
+          perFindingResults: S.optional(__S(1330, __c41, 18)),
         }),
       ).annotate({ identifier: "ValidationEvidenceBody" });
     case 20:
       return S.suspend(() =>
-        S.Struct({ summary: S.String, factors: S.optional(__S(3296, __c103, 0)) }),
+        S.Struct({ summary: S.String, factors: S.optional(__S(3328, __c104, 0)) }),
       ).annotate({ identifier: "SignalConfidenceReasoning" });
     case 21:
       return S.suspend(() =>
@@ -7093,18 +7127,18 @@ function __c40(j: number): any {
     case 24:
       return S.suspend(() =>
         S.Struct({
-          reachableFromAttacker: S.optional(__S(1302, __c40, 22)),
-          configurationNeeded: S.optional(__S(1302, __c40, 22)),
-          accessLevel: S.optional(__S(1303, __c40, 23)),
-          userInteractionRequired: S.optional(__S(1302, __c40, 22)),
+          reachableFromAttacker: S.optional(__S(1334, __c41, 22)),
+          configurationNeeded: S.optional(__S(1334, __c41, 22)),
+          accessLevel: S.optional(__S(1335, __c41, 23)),
+          userInteractionRequired: S.optional(__S(1334, __c41, 22)),
         }),
       ).annotate({ identifier: "SignalPreconditions" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          attackerGains: S.optional(__S(1303, __c40, 23)),
-          blastRadius: S.optional(__S(1303, __c40, 23)),
-          targetValue: S.optional(__S(1303, __c40, 23)),
+          attackerGains: S.optional(__S(1335, __c41, 23)),
+          blastRadius: S.optional(__S(1335, __c41, 23)),
+          targetValue: S.optional(__S(1335, __c41, 23)),
         }),
       ).annotate({ identifier: "SignalImpactDimensions" });
     case 26:
@@ -7128,18 +7162,18 @@ function __c40(j: number): any {
           producerId: S.optional(S.String),
           producerVersion: S.optional(S.String),
           confidence: S.optional(S.Number),
-          confidenceReasoning: S.optional(__S(1300, __c40, 20)),
-          computed: S.optional(__S(1301, __c40, 21)),
-          preconditions: S.optional(__S(1304, __c40, 24)),
-          impactDimensions: S.optional(__S(1305, __c40, 25)),
-          exploitability: S.optional(__S(1306, __c40, 26)),
+          confidenceReasoning: S.optional(__S(1332, __c41, 20)),
+          computed: S.optional(__S(1333, __c41, 21)),
+          preconditions: S.optional(__S(1336, __c41, 24)),
+          impactDimensions: S.optional(__S(1337, __c41, 25)),
+          exploitability: S.optional(__S(1338, __c41, 26)),
         }),
       ).annotate({ identifier: "PrevalidationSignal" });
     case 28:
-      return S.Array(__S(1307, __c40, 27));
+      return S.Array(__S(1339, __c41, 27));
     case 29:
       return S.suspend(() =>
-        S.Struct({ producedBy: S.optional(S.String), signals: S.optional(__S(1308, __c40, 28)) }),
+        S.Struct({ producedBy: S.optional(S.String), signals: S.optional(__S(1340, __c41, 28)) }),
       ).annotate({ identifier: "PrevalidationSignalsBody" });
     case 30:
       return S.suspend(() =>
@@ -7156,7 +7190,7 @@ function __c40(j: number): any {
       ).annotate({ identifier: "S3Target" });
   }
 }
-function __c41(j: number): any {
+function __c42(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7178,9 +7212,9 @@ function __c41(j: number): any {
       ).annotate({ identifier: "GitLabTarget" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ s3: __S(1311, __c40, 31) }),
-        /*@__PURE__*/ S.Struct({ github: __S(1312, __c41, 0) }),
-        /*@__PURE__*/ S.Struct({ gitlab: __S(1313, __c41, 1) }),
+        /*@__PURE__*/ S.Struct({ s3: __S(1343, __c41, 31) }),
+        /*@__PURE__*/ S.Struct({ github: __S(1344, __c42, 0) }),
+        /*@__PURE__*/ S.Struct({ gitlab: __S(1345, __c42, 1) }),
       ]);
     case 3:
       return S.suspend(() =>
@@ -7195,9 +7229,9 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           status: S.String,
-          target: S.optional(__S(1314, __c41, 2)),
+          target: S.optional(__S(1346, __c42, 2)),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          changeRequest: S.optional(__S(1315, __c41, 3)),
+          changeRequest: S.optional(__S(1347, __c42, 3)),
         }),
       ).annotate({ identifier: "PatchDelivery" });
     case 5:
@@ -7208,15 +7242,15 @@ function __c41(j: number): any {
           repositoryName: S.optional(S.String),
           patchSha256: S.String,
           sizeBytes: S.Number,
-          delivery: S.optional(__S(1316, __c41, 4)),
+          delivery: S.optional(__S(1348, __c42, 4)),
         }),
       ).annotate({ identifier: "PatchBody" });
     case 6:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ validationEvidence: __S(1299, __c40, 19) }),
-        /*@__PURE__*/ S.Struct({ prevalidationSignals: __S(1309, __c40, 29) }),
-        /*@__PURE__*/ S.Struct({ remediationProposal: __S(1310, __c40, 30) }),
-        /*@__PURE__*/ S.Struct({ patch: __S(1317, __c41, 5) }),
+        /*@__PURE__*/ S.Struct({ validationEvidence: __S(1331, __c41, 19) }),
+        /*@__PURE__*/ S.Struct({ prevalidationSignals: __S(1341, __c41, 29) }),
+        /*@__PURE__*/ S.Struct({ remediationProposal: __S(1342, __c41, 30) }),
+        /*@__PURE__*/ S.Struct({ patch: __S(1349, __c42, 5) }),
         /*@__PURE__*/ S.Struct({ raw: S.String }),
       ]);
     case 7:
@@ -7225,15 +7259,15 @@ function __c41(j: number): any {
           artifactId: S.String,
           artifactType: S.String,
           mediaType: S.String,
-          body: __S(1318, __c41, 6),
+          body: __S(1350, __c42, 6),
           metadata: S.optional(S.Any),
-          producer: __S(1344, __c42, 0),
+          producer: __S(1376, __c43, 0),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
       ).annotate({ identifier: "GetCodeIssueArtifactOutput" });
   }
 }
-function __c42(j: number): any {
+function __c43(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ agent: S.String })).annotate({
@@ -7241,7 +7275,7 @@ function __c42(j: number): any {
       });
   }
 }
-function __c43(j: number): any {
+function __c44(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7261,7 +7295,7 @@ function __c43(j: number): any {
       ).annotate({ identifier: "GetCodeScanInput" });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7292,7 +7326,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "GetCollectorOutput" });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7313,7 +7347,7 @@ function __c45(j: number): any {
       ).annotate({ identifier: "GetCollectorDataAccessAuthorizationInput" });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7339,13 +7373,13 @@ function __c46(j: number): any {
           statusUpdatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          configuration: __S(1507, __c47, 3),
+          configuration: __S(1539, __c48, 3),
           tags: S.optional(__S(416, __c13, 0)),
         }),
       ).annotate({ identifier: "GetEnvironmentOutput" });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7354,7 +7388,7 @@ function __c47(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          collectorDetails: S.optional(__S(1504, __c47, 0)),
+          collectorDetails: S.optional(__S(1536, __c48, 0)),
           sourceConfiguration: S.optional(__S(516, __c16, 4)),
           environmentConfiguration: S.optional(__S(519, __c16, 7)),
           latestScan: S.optional(__S(352, __c11, 0)),
@@ -7364,20 +7398,20 @@ function __c47(j: number): any {
       return S.suspend(() =>
         S.Struct({
           awsResources: S.optional(__S(522, __c16, 10)),
-          targetDomainIds: S.optional(__S(3296, __c103, 0)),
+          targetDomainIds: S.optional(__S(3328, __c104, 0)),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "PentestConfigurationDetails" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          codeConfiguration: S.optional(__S(1505, __c47, 1)),
-          pentestConfiguration: S.optional(__S(1506, __c47, 2)),
+          codeConfiguration: S.optional(__S(1537, __c48, 1)),
+          pentestConfiguration: S.optional(__S(1538, __c48, 2)),
         }),
       ).annotate({ identifier: "EnvironmentConfigurationDetails" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7399,7 +7433,7 @@ function __c48(j: number): any {
           integrationArn: S.String,
           name: S.String,
           integrationType: S.String,
-          providerDetails: __S(1571, __c49, 3),
+          providerDetails: __S(1603, __c50, 3),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           kmsKeyId: S.optional(S.String),
@@ -7408,7 +7442,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "GetIntegrationOutput" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ organizationName: S.optional(S.String) })).annotate({
@@ -7430,13 +7464,13 @@ function __c49(j: number): any {
       });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ github: __S(1568, __c49, 0) }),
-        /*@__PURE__*/ S.Struct({ gitlab: __S(1569, __c49, 1) }),
-        /*@__PURE__*/ S.Struct({ s3: __S(1570, __c49, 2) }),
+        /*@__PURE__*/ S.Struct({ github: __S(1600, __c50, 0) }),
+        /*@__PURE__*/ S.Struct({ gitlab: __S(1601, __c50, 1) }),
+        /*@__PURE__*/ S.Struct({ s3: __S(1602, __c50, 2) }),
       ]);
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7453,7 +7487,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "GetPackageDecisionRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7470,7 +7504,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "GetPackageDecisionResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7480,7 +7514,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "GetResourcePolicyInput" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7488,7 +7522,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "GetResourcePolicyOutput" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7509,7 +7543,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "GetSupplyChainManagedPolicyResponse" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7526,7 +7560,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "GetSupplyChainPolicyRequest" });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7543,7 +7577,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "GetSupplyChainPolicyExceptionRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7568,13 +7602,13 @@ function __c57(j: number): any {
           severity: S.optional(S.String),
           analysisState: S.optional(S.String),
           description: S.optional(S.String),
-          cwes: S.optional(__S(1825, __c57, 1)),
-          advisoryUrls: S.optional(__S(3296, __c103, 0)),
+          cwes: S.optional(__S(1857, __c58, 1)),
+          advisoryUrls: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "GetVulnerabilityResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7594,14 +7628,14 @@ function __c58(j: number): any {
         ),
       ).annotate({ identifier: "ListAssociatedCollectorsInput" });
     case 1:
-      return S.Array(__S(2720, __c85, 0));
+      return S.Array(__S(2752, __c86, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ associatedCollectors: __S(1857, __c58, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ associatedCollectors: __S(1889, __c59, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAssociatedCollectorsOutput" });
   }
 }
-function __c59(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7622,11 +7656,11 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ListAssociatedEnvironmentsInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ associatedEnvironments: __S(1921, __c60, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ associatedEnvironments: __S(1953, __c61, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListAssociatedEnvironmentsOutput" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7639,10 +7673,10 @@ function __c60(j: number): any {
         }),
       ).annotate({ identifier: "AssociatedEnvironment" });
     case 1:
-      return S.Array(__S(1920, __c60, 0));
+      return S.Array(__S(1952, __c61, 0));
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7680,6 +7714,7 @@ function __c61(j: number): any {
           duplicateOfIssueId: S.optional(S.String),
           createdIssueId: S.optional(S.String),
           completedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
+          sourceRepository: S.optional(__S(1248, __c39, 0)),
           type: S.String,
           title: S.String,
           severity: S.String,
@@ -7689,14 +7724,14 @@ function __c61(j: number): any {
         }),
       ).annotate({ identifier: "FindingSummary" });
     case 2:
-      return S.Array(__S(1953, __c61, 1));
+      return S.Array(__S(1985, __c62, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(1954, __c61, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(1986, __c62, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListCodeFindingsOutput" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7726,20 +7761,20 @@ function __c62(j: number): any {
           artifactId: S.String,
           artifactType: S.String,
           mediaType: S.String,
-          producer: __S(1344, __c42, 0),
+          producer: __S(1376, __c43, 0),
           contentSizeBytes: S.Number,
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
       ).annotate({ identifier: "IssueArtifactItem" });
     case 2:
-      return S.Array(__S(1985, __c62, 1));
+      return S.Array(__S(2017, __c63, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(1986, __c62, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2018, __c63, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListCodeIssueArtifactsOutput" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7761,6 +7796,7 @@ function __c63(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          sourceRepository: S.optional(__S(1248, __c39, 0)),
           issueId: S.String,
           issueArn: S.String,
           name: S.String,
@@ -7776,14 +7812,14 @@ function __c63(j: number): any {
         }),
       ).annotate({ identifier: "IssueSummary" });
     case 2:
-      return S.Array(__S(2017, __c63, 1));
+      return S.Array(__S(2049, __c64, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(2018, __c63, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2050, __c64, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListCodeIssuesOutput" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7806,11 +7842,11 @@ function __c64(j: number): any {
       return S.Array(__S(352, __c11, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ scans: __S(2049, __c64, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ scans: __S(2081, __c65, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListCodeScansOutput" });
   }
 }
-function __c65(j: number): any {
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7829,14 +7865,14 @@ function __c65(j: number): any {
         }),
       ).annotate({ identifier: "CollectorSummary" });
     case 2:
-      return S.Array(__S(2081, __c65, 1));
+      return S.Array(__S(2113, __c66, 1));
     case 3:
-      return S.suspend(() => S.Struct({ items: __S(2082, __c65, 2) })).annotate({
+      return S.suspend(() => S.Struct({ items: __S(2114, __c66, 2) })).annotate({
         identifier: "ListCollectorsOutput",
       });
   }
 }
-function __c66(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7857,7 +7893,7 @@ function __c66(j: number): any {
       ).annotate({ identifier: "ListDecisionEvidenceRequest" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ baselineArn: S.String, vulnerabilityIds: S.optional(__S(3296, __c103, 0)) }),
+        S.Struct({ baselineArn: S.String, vulnerabilityIds: S.optional(__S(3328, __c104, 0)) }),
       ).annotate({ identifier: "MandatoryBaselineEvidence" });
     case 2:
       return S.suspend(() =>
@@ -7865,23 +7901,23 @@ function __c66(j: number): any {
       ).annotate({ identifier: "PolicyRuleMatchEvidence" });
     case 3:
       return S.suspend(() =>
-        S.Struct({ exceptionArn: S.String, policyArn: S.String, ruleIds: __S(3296, __c103, 0) }),
+        S.Struct({ exceptionArn: S.String, policyArn: S.String, ruleIds: __S(3328, __c104, 0) }),
       ).annotate({ identifier: "PolicyExceptionEvidence" });
     case 4:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ mandatoryBaseline: __S(2113, __c66, 1) }),
-        /*@__PURE__*/ S.Struct({ policyRuleMatch: __S(2114, __c66, 2) }),
-        /*@__PURE__*/ S.Struct({ policyException: __S(2115, __c66, 3) }),
+        /*@__PURE__*/ S.Struct({ mandatoryBaseline: __S(2145, __c67, 1) }),
+        /*@__PURE__*/ S.Struct({ policyRuleMatch: __S(2146, __c67, 2) }),
+        /*@__PURE__*/ S.Struct({ policyException: __S(2147, __c67, 3) }),
       ]);
     case 5:
-      return S.Array(__S(2116, __c66, 4));
+      return S.Array(__S(2148, __c67, 4));
     case 6:
       return S.suspend(() =>
-        S.Struct({ evidence: __S(2117, __c66, 5), nextToken: S.optional(S.String) }),
+        S.Struct({ evidence: __S(2149, __c67, 5), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListDecisionEvidenceResponse" });
   }
 }
-function __c67(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7894,11 +7930,11 @@ function __c67(j: number): any {
       ).annotate({ identifier: "ListEnvironmentsInput" });
     case 1:
       return S.suspend(() =>
-        S.Struct({ items: __S(1921, __c60, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(1953, __c61, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListEnvironmentsOutput" });
   }
 }
-function __c68(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7916,21 +7952,21 @@ function __c68(j: number): any {
           integrationArn: S.String,
           name: S.String,
           integrationType: S.String,
-          providerDetails: __S(1571, __c49, 3),
+          providerDetails: __S(1603, __c50, 3),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           kmsKeyId: S.optional(S.String),
         }),
       ).annotate({ identifier: "IntegrationSummary" });
     case 2:
-      return S.Array(__S(2177, __c68, 1));
+      return S.Array(__S(2209, __c69, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ items: __S(2178, __c68, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ items: __S(2210, __c69, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListIntegrationsOutput" });
   }
 }
-function __c69(j: number): any {
+function __c70(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7955,14 +7991,14 @@ function __c69(j: number): any {
         ),
       ).annotate({ identifier: "ListPackageDecisionsRequest" });
     case 1:
-      return S.Array(__S(1632, __c51, 0));
+      return S.Array(__S(1664, __c52, 0));
     case 2:
       return S.suspend(() =>
-        S.Struct({ decisions: __S(2209, __c69, 1), nextToken: S.optional(S.String) }),
+        S.Struct({ decisions: __S(2241, __c70, 1), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPackageDecisionsResponse" });
   }
 }
-function __c70(j: number): any {
+function __c71(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -7993,14 +8029,14 @@ function __c70(j: number): any {
         }),
       ).annotate({ identifier: "PentestActorMessage" });
     case 2:
-      return S.Array(__S(2241, __c70, 1));
+      return S.Array(__S(2273, __c71, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ messages: S.optional(__S(2242, __c70, 2)), nextToken: S.optional(S.String) }),
+        S.Struct({ messages: S.optional(__S(2274, __c71, 2)), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPentestActorMessagesOutput" });
   }
 }
-function __c71(j: number): any {
+function __c72(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8034,27 +8070,27 @@ function __c71(j: number): any {
         }),
       ).annotate({ identifier: "PentestDiscoveredEndpoint" });
     case 2:
-      return S.Array(__S(2273, __c71, 1));
+      return S.Array(__S(2305, __c72, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          discoveredEndpoints: S.optional(__S(2274, __c71, 2)),
+          discoveredEndpoints: S.optional(__S(2306, __c72, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPentestDiscoveredEndpointsOutput" });
   }
 }
-function __c72(j: number): any {
+function __c73(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ path: S.String, message: S.String })).annotate({
         identifier: "ValidationExceptionField",
       });
     case 1:
-      return S.Array(__S(2304, __c72, 0));
+      return S.Array(__S(2336, __c73, 0));
   }
 }
-function __c73(j: number): any {
+function __c74(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8090,17 +8126,17 @@ function __c73(j: number): any {
         }),
       ).annotate({ identifier: "PentestFindingSummary" });
     case 2:
-      return S.Array(__S(2337, __c73, 1));
+      return S.Array(__S(2369, __c74, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          findingsSummaries: S.optional(__S(2338, __c73, 2)),
+          findingsSummaries: S.optional(__S(2370, __c74, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPentestFindingsOutput" });
   }
 }
-function __c74(j: number): any {
+function __c75(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8145,29 +8181,29 @@ function __c74(j: number): any {
       ).annotate({ identifier: "PentestGitLabRepositoryMetadata" });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ githubRepository: __S(2369, __c74, 1) }),
-        /*@__PURE__*/ S.Struct({ gitlabRepository: __S(2370, __c74, 2) }),
+        /*@__PURE__*/ S.Struct({ githubRepository: __S(2401, __c75, 1) }),
+        /*@__PURE__*/ S.Struct({ gitlabRepository: __S(2402, __c75, 2) }),
       ]);
     case 4:
       return S.suspend(() =>
         S.Struct({
           integrationId: S.String,
-          resource: __S(2371, __c74, 3),
-          capabilities: S.optional(__S(2401, __c75, 1)),
+          resource: __S(2403, __c75, 3),
+          capabilities: S.optional(__S(2433, __c76, 1)),
         }),
       ).annotate({ identifier: "PentestIntegratedResourceSummary" });
     case 5:
-      return S.Array(__S(2372, __c74, 4));
+      return S.Array(__S(2404, __c75, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          integratedResourceSummaries: __S(2373, __c74, 5),
+          integratedResourceSummaries: __S(2405, __c75, 5),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPentestIntegratedResourcesOutput" });
   }
 }
-function __c75(j: number): any {
+function __c76(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ remediateCode: S.optional(S.Boolean) })).annotate({
@@ -8175,12 +8211,12 @@ function __c75(j: number): any {
       });
     case 1:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ github: __S(2400, __c75, 0) }),
-        /*@__PURE__*/ S.Struct({ gitlab: __S(2400, __c75, 0) }),
+        /*@__PURE__*/ S.Struct({ github: __S(2432, __c76, 0) }),
+        /*@__PURE__*/ S.Struct({ gitlab: __S(2432, __c76, 0) }),
       ]);
   }
 }
-function __c76(j: number): any {
+function __c77(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8207,17 +8243,17 @@ function __c76(j: number): any {
         }),
       ).annotate({ identifier: "PentestJobSummary" });
     case 2:
-      return S.Array(__S(2433, __c76, 1));
+      return S.Array(__S(2465, __c77, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pentestJobSummaries: S.optional(__S(2434, __c76, 2)),
+          pentestJobSummaries: S.optional(__S(2466, __c77, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPentestJobsOutput" });
   }
 }
-function __c77(j: number): any {
+function __c78(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8255,17 +8291,17 @@ function __c77(j: number): any {
         }),
       ).annotate({ identifier: "PentestTaskSummary" });
     case 2:
-      return S.Array(__S(2465, __c77, 1));
+      return S.Array(__S(2497, __c78, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          taskSummaries: S.optional(__S(2466, __c77, 2)),
+          taskSummaries: S.optional(__S(2498, __c78, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPentestJobTasksOutput" });
   }
 }
-function __c78(j: number): any {
+function __c79(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8286,17 +8322,17 @@ function __c78(j: number): any {
         }),
       ).annotate({ identifier: "PentestSummary" });
     case 2:
-      return S.Array(__S(2497, __c78, 1));
+      return S.Array(__S(2529, __c79, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pentestSummaries: S.optional(__S(2498, __c78, 2)),
+          pentestSummaries: S.optional(__S(2530, __c79, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPentestsOutput" });
   }
 }
-function __c79(j: number): any {
+function __c80(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8329,17 +8365,17 @@ function __c79(j: number): any {
         }),
       ).annotate({ identifier: "PentestThreatModelRunSummary" });
     case 2:
-      return S.Array(__S(2529, __c79, 1));
+      return S.Array(__S(2561, __c80, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          pentestThreatModelRunSummaries: __S(2530, __c79, 2),
+          pentestThreatModelRunSummaries: __S(2562, __c80, 2),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPentestThreatModelRunsOutput" });
   }
 }
-function __c80(j: number): any {
+function __c81(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8361,21 +8397,21 @@ function __c80(j: number): any {
           statement: S.optional(SensitiveString),
           severity: S.optional(S.String),
           status: S.optional(S.String),
-          stride: S.optional(__S(3168, __c99, 0)),
+          stride: S.optional(__S(3200, __c100, 0)),
           createdBy: S.optional(S.String),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
         }),
       ).annotate({ identifier: "PentestThreatSummary" });
     case 2:
-      return S.Array(__S(2561, __c80, 1));
+      return S.Array(__S(2593, __c81, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ threats: __S(2562, __c80, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ threats: __S(2594, __c81, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListPentestThreatsOutput" });
   }
 }
-function __c81(j: number): any {
+function __c82(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8417,18 +8453,18 @@ function __c81(j: number): any {
       ).annotate({ identifier: "ManagedPolicySummary" });
     case 3:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ policy: __S(2593, __c81, 1) }),
-        /*@__PURE__*/ S.Struct({ managedPolicy: __S(2594, __c81, 2) }),
+        /*@__PURE__*/ S.Struct({ policy: __S(2625, __c82, 1) }),
+        /*@__PURE__*/ S.Struct({ managedPolicy: __S(2626, __c82, 2) }),
       ]);
     case 4:
-      return S.Array(__S(2595, __c81, 3));
+      return S.Array(__S(2627, __c82, 3));
     case 5:
       return S.suspend(() =>
-        S.Struct({ policies: __S(2596, __c81, 4), nextToken: S.optional(S.String) }),
+        S.Struct({ policies: __S(2628, __c82, 4), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSupplyChainPoliciesResponse" });
   }
 }
-function __c82(j: number): any {
+function __c83(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8453,7 +8489,7 @@ function __c82(j: number): any {
           arn: S.String,
           name: S.String,
           policyArn: S.String,
-          ruleIds: __S(3296, __c103, 0),
+          ruleIds: __S(3328, __c104, 0),
           status: S.String,
           expiresAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
@@ -8461,14 +8497,14 @@ function __c82(j: number): any {
         }),
       ).annotate({ identifier: "PolicyExceptionSummary" });
     case 2:
-      return S.Array(__S(2625, __c82, 1));
+      return S.Array(__S(2657, __c83, 1));
     case 3:
       return S.suspend(() =>
-        S.Struct({ exceptions: __S(2626, __c82, 2), nextToken: S.optional(S.String) }),
+        S.Struct({ exceptions: __S(2658, __c83, 2), nextToken: S.optional(S.String) }),
       ).annotate({ identifier: "ListSupplyChainPolicyExceptionsResponse" });
   }
 }
-function __c83(j: number): any {
+function __c84(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8489,7 +8525,7 @@ function __c83(j: number): any {
       });
   }
 }
-function __c84(j: number): any {
+function __c85(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8514,12 +8550,12 @@ function __c84(j: number): any {
         S.Struct({
           environmentId: S.String,
           environmentArn: S.String,
-          associatedCollector: __S(2720, __c85, 0),
+          associatedCollector: __S(2752, __c86, 0),
         }),
       ).annotate({ identifier: "AssociateCollectorOutput" });
   }
 }
-function __c85(j: number): any {
+function __c86(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ collectorId: S.String, collectorArn: S.String })).annotate({
@@ -8527,7 +8563,7 @@ function __c85(j: number): any {
       });
   }
 }
-function __c86(j: number): any {
+function __c87(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8547,17 +8583,17 @@ function __c86(j: number): any {
         }),
       ).annotate({ identifier: "TargetDomainSummary" });
     case 2:
-      return S.Array(__S(2753, __c86, 1));
+      return S.Array(__S(2785, __c87, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          targetDomainSummaries: S.optional(__S(2754, __c86, 2)),
+          targetDomainSummaries: S.optional(__S(2786, __c87, 2)),
           nextToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListTargetDomainsOutput" });
   }
 }
-function __c87(j: number): any {
+function __c88(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8571,7 +8607,7 @@ function __c87(j: number): any {
       ).annotate({ identifier: "PutResourcePolicyInput" });
   }
 }
-function __c88(j: number): any {
+function __c89(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8597,14 +8633,14 @@ function __c88(j: number): any {
       ).annotate({ identifier: "StartIntegrationAuthorizationOutput" });
   }
 }
-function __c89(j: number): any {
+function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String,
           pentestJobId: S.String,
-          findingIds: __S(3296, __c103, 0),
+          findingIds: __S(3328, __c104, 0),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/pentest-code-remediations" }),
@@ -8618,7 +8654,7 @@ function __c89(j: number): any {
       ).annotate({ identifier: "StartPentestCodeRemediationInput" });
   }
 }
-function __c90(j: number): any {
+function __c91(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8626,7 +8662,7 @@ function __c90(j: number): any {
           environmentId: S.String,
           pentestId: S.String.pipe(T.HttpLabel("pentestId")),
           jobType: S.optional(S.String),
-          selectedFindingIds: S.optional(__S(3296, __c103, 0)),
+          selectedFindingIds: S.optional(__S(3328, __c104, 0)),
         }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/pentests/{pentestId}/jobs" }),
@@ -8652,7 +8688,7 @@ function __c90(j: number): any {
       ).annotate({ identifier: "StartPentestJobOutput" });
   }
 }
-function __c91(j: number): any {
+function __c92(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8684,7 +8720,7 @@ function __c91(j: number): any {
       ).annotate({ identifier: "StartPentestThreatModelRunOutput" });
   }
 }
-function __c92(j: number): any {
+function __c93(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8704,7 +8740,7 @@ function __c92(j: number): any {
       ).annotate({ identifier: "StopPentestJobInput" });
   }
 }
-function __c93(j: number): any {
+function __c94(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8727,7 +8763,7 @@ function __c93(j: number): any {
       ).annotate({ identifier: "StopPentestThreatModelRunInput" });
   }
 }
-function __c94(j: number): any {
+function __c95(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8747,13 +8783,13 @@ function __c94(j: number): any {
       ).annotate({ identifier: "TagResourceInput" });
   }
 }
-function __c95(j: number): any {
+function __c96(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           resourceArn: S.String.pipe(T.HttpLabel("resourceArn")),
-          tagKeys: __S(3296, __c103, 0).pipe(T.HttpQuery("tagKeys")),
+          tagKeys: __S(3328, __c104, 0).pipe(T.HttpQuery("tagKeys")),
         }).pipe(
           T.all(
             T.Http({ method: "DELETE", uri: "/tags/{resourceArn}" }),
@@ -8767,11 +8803,11 @@ function __c95(j: number): any {
       ).annotate({ identifier: "UntagResourceInput" });
   }
 }
-function __c96(j: number): any {
+function __c97(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ pentestIds: __S(3296, __c103, 0), environmentId: S.String }).pipe(
+        S.Struct({ pentestIds: __S(3328, __c104, 0), environmentId: S.String }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/pentests:batch-delete" }),
             svc,
@@ -8787,17 +8823,17 @@ function __c96(j: number): any {
         S.Struct({ pentestId: S.optional(S.String), reason: S.optional(S.String) }),
       ).annotate({ identifier: "DeletePentestFailure" });
     case 2:
-      return S.Array(__S(3073, __c96, 1));
+      return S.Array(__S(3105, __c97, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          deleted: S.optional(__S(3233, __c101, 1)),
-          failed: S.optional(__S(3074, __c96, 2)),
+          deleted: S.optional(__S(3265, __c102, 1)),
+          failed: S.optional(__S(3106, __c97, 2)),
         }),
       ).annotate({ identifier: "BatchDeletePentestsOutput" });
   }
 }
-function __c97(j: number): any {
+function __c98(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8805,14 +8841,14 @@ function __c97(j: number): any {
       ).annotate({ identifier: "PentestCloudWatchLog" });
   }
 }
-function __c98(j: number): any {
+function __c99(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ s3Location: S.optional(S.String) })).annotate({
         identifier: "PentestDocumentInfo",
       });
     case 1:
-      return S.Array(__S(3136, __c98, 0));
+      return S.Array(__S(3168, __c99, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -8822,23 +8858,23 @@ function __c98(j: number): any {
         }),
       ).annotate({ identifier: "PentestIntegratedRepository" });
     case 3:
-      return S.Array(__S(3138, __c98, 2));
+      return S.Array(__S(3170, __c99, 2));
   }
 }
-function __c99(j: number): any {
+function __c100(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c100(j: number): any {
+function __c101(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({ uri: S.optional(S.String) })).annotate({
         identifier: "PentestEndpoint",
       });
     case 1:
-      return S.Array(__S(3200, __c100, 0));
+      return S.Array(__S(3232, __c101, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({ providerType: S.optional(S.String), value: S.optional(SensitiveString) }),
@@ -8847,38 +8883,38 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           identifier: S.optional(S.String),
-          uris: S.optional(__S(3296, __c103, 0)),
-          authentication: S.optional(__S(3202, __c100, 2)),
+          uris: S.optional(__S(3328, __c104, 0)),
+          authentication: S.optional(__S(3234, __c101, 2)),
           description: S.optional(S.String),
           enableEmailMfa: S.optional(S.Boolean),
           mfaForwardingAddress: S.optional(SensitiveString),
         }),
       ).annotate({ identifier: "PentestActor" });
     case 4:
-      return S.Array(__S(3203, __c100, 3));
+      return S.Array(__S(3235, __c101, 3));
     case 5:
       return S.Union([
         /*@__PURE__*/ S.Struct({ inlinePem: SensitiveString }),
         /*@__PURE__*/ S.Struct({ s3Location: S.String }),
       ]);
     case 6:
-      return S.suspend(() => S.Struct({ source: __S(3205, __c100, 5) })).annotate({
+      return S.suspend(() => S.Struct({ source: __S(3237, __c101, 5) })).annotate({
         identifier: "PentestTrustedCaCertificate",
       });
     case 7:
-      return S.Array(__S(3206, __c100, 6));
+      return S.Array(__S(3238, __c101, 6));
     case 8:
       return S.suspend(() =>
-        S.Struct({ name: S.String, secretArn: S.String, origins: __S(3296, __c103, 0) }),
+        S.Struct({ name: S.String, secretArn: S.String, origins: __S(3328, __c104, 0) }),
       ).annotate({ identifier: "PentestClientCertificate" });
     case 9:
-      return S.Array(__S(3208, __c100, 8));
+      return S.Array(__S(3240, __c101, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
           vpcArn: S.optional(S.String),
-          securityGroupArns: S.optional(__S(3296, __c103, 0)),
-          subnetArns: S.optional(__S(3296, __c103, 0)),
+          securityGroupArns: S.optional(__S(3328, __c104, 0)),
+          subnetArns: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "PentestVpcConfig" });
     case 11:
@@ -8890,17 +8926,17 @@ function __c100(j: number): any {
         }),
       ).annotate({ identifier: "PentestNetworkTrafficRule" });
     case 12:
-      return S.Array(__S(3211, __c100, 11));
+      return S.Array(__S(3243, __c101, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(3212, __c100, 12)),
-          customHeaders: S.optional(__S(3329, __c104, 1)),
+          rules: S.optional(__S(3244, __c101, 12)),
+          customHeaders: S.optional(__S(3361, __c105, 1)),
         }),
       ).annotate({ identifier: "PentestNetworkTrafficConfig" });
   }
 }
-function __c101(j: number): any {
+function __c102(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8909,57 +8945,57 @@ function __c101(j: number): any {
           title: S.String,
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          assets: __S(3264, __c102, 0),
-          excludeRiskTypes: S.optional(__S(3168, __c99, 0)),
+          assets: __S(3296, __c103, 0),
+          excludeRiskTypes: S.optional(__S(3200, __c100, 0)),
           serviceRole: S.optional(S.String),
-          logConfig: S.optional(__S(3104, __c97, 0)),
-          vpcConfig: S.optional(__S(3210, __c100, 10)),
+          logConfig: S.optional(__S(3136, __c98, 0)),
+          vpcConfig: S.optional(__S(3242, __c101, 10)),
           environmentId: S.String,
-          networkTrafficConfig: S.optional(__S(3213, __c100, 13)),
+          networkTrafficConfig: S.optional(__S(3245, __c101, 13)),
           codeRemediationStrategy: S.optional(S.String),
           threatModelingStrategy: S.optional(S.String),
           cleanUpStrategy: S.optional(S.String),
-          disableManagedSkills: S.optional(__S(3168, __c99, 0)),
+          disableManagedSkills: S.optional(__S(3200, __c100, 0)),
           maxTaskHours: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Pentest" });
     case 1:
-      return S.Array(__S(3232, __c101, 0));
-  }
-}
-function __c102(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          endpoints: S.optional(__S(3201, __c100, 1)),
-          actors: S.optional(__S(3204, __c100, 4)),
-          documents: S.optional(__S(3137, __c98, 1)),
-          sourceCode: S.optional(__S(3137, __c98, 1)),
-          integratedRepositories: S.optional(__S(3139, __c98, 3)),
-          trustedCaCertificates: S.optional(__S(3207, __c100, 7)),
-          clientCertificates: S.optional(__S(3209, __c100, 9)),
-        }),
-      ).annotate({ identifier: "PentestAssets" });
+      return S.Array(__S(3264, __c102, 0));
   }
 }
 function __c103(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.String);
+      return S.suspend(() =>
+        S.Struct({
+          endpoints: S.optional(__S(3233, __c101, 1)),
+          actors: S.optional(__S(3236, __c101, 4)),
+          documents: S.optional(__S(3169, __c99, 1)),
+          sourceCode: S.optional(__S(3169, __c99, 1)),
+          integratedRepositories: S.optional(__S(3171, __c99, 3)),
+          trustedCaCertificates: S.optional(__S(3239, __c101, 7)),
+          clientCertificates: S.optional(__S(3241, __c101, 9)),
+        }),
+      ).annotate({ identifier: "PentestAssets" });
   }
 }
 function __c104(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.String);
+  }
+}
+function __c105(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({ name: S.optional(S.String), value: S.optional(SensitiveString) }),
       ).annotate({ identifier: "PentestCustomHeader" });
     case 1:
-      return S.Array(__S(3328, __c104, 0));
+      return S.Array(__S(3360, __c105, 0));
   }
 }
-function __c105(j: number): any {
+function __c106(j: number): any {
   switch (j) {
     case 0:
       return S.Union([
@@ -8971,7 +9007,7 @@ function __c105(j: number): any {
         S.Struct({
           collectorId: S.String.pipe(T.HttpLabel("collectorId")),
           name: S.optional(S.String),
-          kubernetesClusterRole: S.optional(__S(3360, __c105, 0)),
+          kubernetesClusterRole: S.optional(__S(3392, __c106, 0)),
         })
           .pipe(S.encodeKeys({ kubernetesClusterRole: "k8ClusterRole" }))
           .pipe(
@@ -9000,7 +9036,7 @@ function __c105(j: number): any {
       ).annotate({ identifier: "UpdateCollectorOutput" });
   }
 }
-function __c106(j: number): any {
+function __c107(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9029,12 +9065,12 @@ function __c106(j: number): any {
           statusMessage: S.optional(S.String),
           statusUpdatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
-          configuration: __S(1507, __c47, 3),
+          configuration: __S(1539, __c48, 3),
         }),
       ).annotate({ identifier: "UpdateEnvironmentOutput" });
   }
 }
-function __c107(j: number): any {
+function __c108(j: number): any {
   switch (j) {
     case 0:
       return S.Union([/*@__PURE__*/ S.Struct({ s3: __S(448, __c14, 0) })]);
@@ -9042,7 +9078,7 @@ function __c107(j: number): any {
       return S.suspend(() =>
         S.Struct({
           integrationId: S.String.pipe(T.HttpLabel("integrationId")),
-          providerConfiguration: __S(3424, __c107, 0),
+          providerConfiguration: __S(3456, __c108, 0),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/integrations/{integrationId}" }),
@@ -9061,31 +9097,31 @@ function __c107(j: number): any {
           integrationArn: S.String,
           name: S.String,
           integrationType: S.String,
-          providerDetails: __S(1571, __c49, 3),
+          providerDetails: __S(1603, __c50, 3),
           createdAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
           updatedAt: T.DateFromString.pipe(T.TimestampFormat("date-time")),
         }),
       ).annotate({ identifier: "UpdateIntegrationOutput" });
   }
 }
-function __c108(j: number): any {
+function __c109(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           pentestId: S.String.pipe(T.HttpLabel("pentestId")),
           title: S.optional(S.String),
-          assets: S.optional(__S(3264, __c102, 0)),
-          excludeRiskTypes: S.optional(__S(3168, __c99, 0)),
+          assets: S.optional(__S(3296, __c103, 0)),
+          excludeRiskTypes: S.optional(__S(3200, __c100, 0)),
           serviceRole: S.optional(S.String),
-          logConfig: S.optional(__S(3104, __c97, 0)),
+          logConfig: S.optional(__S(3136, __c98, 0)),
           environmentId: S.String,
-          networkTrafficConfig: S.optional(__S(3213, __c100, 13)),
+          networkTrafficConfig: S.optional(__S(3245, __c101, 13)),
           codeRemediationStrategy: S.optional(S.String),
           threatModelingStrategy: S.optional(S.String),
           cleanUpStrategy: S.optional(S.String),
-          disableManagedSkills: S.optional(__S(3168, __c99, 0)),
-          vpcConfig: S.optional(__S(3210, __c100, 10)),
+          disableManagedSkills: S.optional(__S(3200, __c100, 0)),
+          vpcConfig: S.optional(__S(3242, __c101, 10)),
           maxTaskHours: S.optional(S.Number),
         }).pipe(
           T.all(
@@ -9105,9 +9141,9 @@ function __c108(j: number): any {
           title: S.optional(S.String),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
-          assets: S.optional(__S(3264, __c102, 0)),
-          excludeRiskTypes: S.optional(__S(3168, __c99, 0)),
-          logConfig: S.optional(__S(3104, __c97, 0)),
+          assets: S.optional(__S(3296, __c103, 0)),
+          excludeRiskTypes: S.optional(__S(3200, __c100, 0)),
+          logConfig: S.optional(__S(3136, __c98, 0)),
           environmentId: S.optional(S.String),
           serviceRole: S.optional(S.String),
           cleanUpStrategy: S.optional(S.String),
@@ -9116,7 +9152,7 @@ function __c108(j: number): any {
       ).annotate({ identifier: "UpdatePentestOutput" });
   }
 }
-function __c109(j: number): any {
+function __c110(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9145,7 +9181,7 @@ function __c109(j: number): any {
       ).annotate({ identifier: "UpdatePentestFindingInput" });
   }
 }
-function __c110(j: number): any {
+function __c111(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9157,21 +9193,21 @@ function __c110(j: number): any {
       ).annotate({ identifier: "PentestGitLabRepositoryResource" });
     case 2:
       return S.Union([
-        /*@__PURE__*/ S.Struct({ githubRepository: __S(3520, __c110, 0) }),
-        /*@__PURE__*/ S.Struct({ gitlabRepository: __S(3521, __c110, 1) }),
+        /*@__PURE__*/ S.Struct({ githubRepository: __S(3552, __c111, 0) }),
+        /*@__PURE__*/ S.Struct({ gitlabRepository: __S(3553, __c111, 1) }),
       ]);
     case 3:
       return S.suspend(() =>
-        S.Struct({ resource: __S(3522, __c110, 2), capabilities: S.optional(__S(2401, __c75, 1)) }),
+        S.Struct({ resource: __S(3554, __c111, 2), capabilities: S.optional(__S(2433, __c76, 1)) }),
       ).annotate({ identifier: "PentestIntegratedResourceInputItem" });
     case 4:
-      return S.Array(__S(3523, __c110, 3));
+      return S.Array(__S(3555, __c111, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
           environmentId: S.String,
           integrationId: S.String,
-          items: __S(3524, __c110, 4),
+          items: __S(3556, __c111, 4),
         }).pipe(
           T.all(
             T.Http({ method: "PATCH", uri: "/pentest-integrated-resources" }),
@@ -9185,7 +9221,7 @@ function __c110(j: number): any {
       ).annotate({ identifier: "UpdatePentestIntegratedResourcesInput" });
   }
 }
-function __c111(j: number): any {
+function __c112(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9212,7 +9248,7 @@ function __c111(j: number): any {
       ).annotate({ identifier: "UpdateSupplyChainPolicyResponse" });
   }
 }
-function __c112(j: number): any {
+function __c113(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9240,7 +9276,7 @@ function __c112(j: number): any {
       ).annotate({ identifier: "UpdateSupplyChainPolicyExceptionResponse" });
   }
 }
-function __c113(j: number): any {
+function __c114(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9260,7 +9296,7 @@ function __c113(j: number): any {
       ).annotate({ identifier: "UpdateTargetDomainInput" });
   }
 }
-function __c114(j: number): any {
+function __c115(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -9289,11 +9325,11 @@ function __c114(j: number): any {
       ).annotate({ identifier: "VerifyTargetDomainOutput" });
   }
 }
-function __c115(j: number): any {
+function __c116(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
-        S.Struct({ environmentId: S.String, findingIds: __S(3296, __c103, 0) }).pipe(
+        S.Struct({ environmentId: S.String, findingIds: __S(3328, __c104, 0) }).pipe(
           T.all(
             T.Http({ method: "POST", uri: "/pentest-findings:batch-get" }),
             svc,
@@ -9316,13 +9352,13 @@ function __c115(j: number): any {
         }),
       ).annotate({ identifier: "PentestCodeRemediationTaskDetails" });
     case 2:
-      return S.Array(__S(3681, __c115, 1));
+      return S.Array(__S(3713, __c116, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
           status: S.String,
           statusReason: S.optional(S.String),
-          taskDetails: S.optional(__S(3682, __c115, 2)),
+          taskDetails: S.optional(__S(3714, __c116, 2)),
         }),
       ).annotate({ identifier: "PentestCodeRemediationTask" });
     case 4:
@@ -9331,7 +9367,7 @@ function __c115(j: number): any {
           scriptType: S.optional(S.String),
           scriptUrl: S.optional(SensitiveString),
           instructions: S.optional(SensitiveString),
-          envVars: S.optional(__S(3329, __c104, 1)),
+          envVars: S.optional(__S(3361, __c105, 1)),
         }),
       ).annotate({ identifier: "PentestVerificationScript" });
     case 5:
@@ -9351,26 +9387,26 @@ function __c115(j: number): any {
           reasoning: S.optional(SensitiveString),
           confidence: S.optional(S.String),
           attackScript: S.optional(SensitiveString),
-          codeRemediationTask: S.optional(__S(3683, __c115, 3)),
+          codeRemediationTask: S.optional(__S(3715, __c116, 3)),
           lastUpdatedBy: S.optional(S.String),
           createdAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           updatedAt: S.optional(T.DateFromString.pipe(T.TimestampFormat("date-time"))),
           remediationCode: S.optional(SensitiveString),
           customerNote: S.optional(SensitiveString),
-          verificationScript: S.optional(__S(3684, __c115, 4)),
+          verificationScript: S.optional(__S(3716, __c116, 4)),
           validationStatus: S.optional(S.String),
           alignmentRationale: S.optional(SensitiveString),
           originalFindingId: S.optional(S.String),
-          revalidationJobIds: S.optional(__S(3296, __c103, 0)),
+          revalidationJobIds: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "PentestFinding" });
     case 6:
-      return S.Array(__S(3685, __c115, 5));
+      return S.Array(__S(3717, __c116, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          findings: S.optional(__S(3686, __c115, 6)),
-          notFound: S.optional(__S(3296, __c103, 0)),
+          findings: S.optional(__S(3718, __c116, 6)),
+          notFound: S.optional(__S(3328, __c104, 0)),
         }),
       ).annotate({ identifier: "BatchGetPentestFindingsOutput" });
   }
