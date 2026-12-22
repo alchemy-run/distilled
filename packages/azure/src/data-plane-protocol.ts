@@ -49,6 +49,7 @@ import {
   resolveNode,
 } from "@distilled.cloud/core/protocol-http";
 import { unwrapRedactedDeep, validateSuccess } from "@distilled.cloud/core/protocol-rest";
+import * as Send from "@distilled.cloud/core/send";
 import { httpSymbol } from "@distilled.cloud/core/trait";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
@@ -460,7 +461,7 @@ const acrTokenRequest = (
       ),
     );
     // A throttled or failing token server is retried: 0.2 s + 0.4 s + 0.8 s.
-    const { response, text } = yield* client.execute(request).pipe(
+    const { response, text } = yield* Send.execute(client, request).pipe(
       Effect.flatMap((response) => Effect.map(response.text, (text) => ({ response, text }))),
       Effect.repeat({
         until: (sent) => sent.response.status !== 429 && sent.response.status < 500,
