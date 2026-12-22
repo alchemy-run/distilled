@@ -1,0 +1,45 @@
+{
+  "description": "Mark nullable wire fields on AssignIPResponse and IPAssignment. Observed live against api.machines.dev on 2026-12-22 under ResponseValidation.strict: POST /v1/apps/{app_name}/ip_assignments (shared_v4) returns created_at: null, ip_pair: null, region: null, and service_name: null, and GET /v1/apps/{app_name}/ip_assignments returns created_at: null, region: null, and service_name: null. AssignIPResponse.ip is documented in Fly's OpenAPI spec as \"Null for `egress_pair`; see `ip_pair`.\" IPAssignment.ip stays non-nullable.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AssignIPResponse/members/created_at/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AssignIPResponse/members/ip/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AssignIPResponse/members/ip_pair/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AssignIPResponse/members/region/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#AssignIPResponse/members/service_name/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#IPAssignment/members/created_at/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#IPAssignment/members/region/traits/com.distilled.openapi#nullable",
+      "value": {}
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.flyio.machines#IPAssignment/members/service_name/traits/com.distilled.openapi#nullable",
+      "value": {}
+    }
+  ]
+}
