@@ -242,7 +242,7 @@ export interface CreateServiceRequest {
   complianceType?: CreateServiceRequestComplianceType | (string & {}) | undefined;
   /** Tags associated with the service. */
   tags?: CreateServiceRequestTagsList | undefined;
-  /** Enables the underlying infra for collecting core dumps. Default is enabled. */
+  /** Enables the underlying infra for collecting core dumps. Defaults to the organization's crash report setting. */
   enableCoreDumps?: boolean | undefined;
   /** When true, the service cannot be deleted: the delete endpoint returns 409 until deletion protection is turned off. Default is false. Setting it to true requires the `control-plane:service:delete` permission granted for all services in the organization (not service by service), in addition to `control-plane:organization:create-service`. */
   deletionProtection?: boolean | undefined;
@@ -491,6 +491,10 @@ export interface Service {
   transparentDataEncryptionAzureKey?: TransparentDataEncryptionAzureKey | undefined;
   /** The ID of the IAM role used for encryption. This is only available if hasTransparentDataEncryption is true. */
   encryptionRoleId?: string | undefined;
+  /** Timestamp of the last password reset for the default user. This is not set until the password is first reset after the service is created. ISO-8601. */
+  passwordLastResetAt?: string | undefined;
+  /** Timestamp the service last switched to a different Transparent Data Encryption key. Automatic key rotation in the KMS does not update it. This is only available if hasTransparentDataEncryption is true. ISO-8601. */
+  dataEncryptionKeyRotatedAt?: string | undefined;
   /** True if remote MCP clients can reach the service. MCP requests to a service with this off return 403. */
   mcpEnabled?: boolean | undefined;
   /** True if Query API endpoints can be managed on the service. When false, requests to create, list, get, update, or delete its Query API endpoints return 403. */
@@ -972,6 +976,10 @@ export interface ServiceScalingPatchResponse {
   transparentDataEncryptionAzureKey?: TransparentDataEncryptionAzureKey | undefined;
   /** The ID of the IAM role used for encryption. This is only available if hasTransparentDataEncryption is true. */
   encryptionRoleId?: string | undefined;
+  /** Timestamp of the last password reset for the default user. This is not set until the password is first reset after the service is created. ISO-8601. */
+  passwordLastResetAt?: string | undefined;
+  /** Timestamp the service last switched to a different Transparent Data Encryption key. Automatic key rotation in the KMS does not update it. This is only available if hasTransparentDataEncryption is true. ISO-8601. */
+  dataEncryptionKeyRotatedAt?: string | undefined;
   /** True if remote MCP clients can reach the service. MCP requests to a service with this off return 403. */
   mcpEnabled?: boolean | undefined;
   /** True if Query API endpoints can be managed on the service. When false, requests to create, list, get, update, or delete its Query API endpoints return 403. */
@@ -1853,6 +1861,8 @@ function __c15(j: number): any {
           transparentDataEncryptionKeyId: S.optional(S.String),
           transparentDataEncryptionAzureKey: S.optional(__S(198, __c24, 6)),
           encryptionRoleId: S.optional(S.String),
+          passwordLastResetAt: S.optional(S.String),
+          dataEncryptionKeyRotatedAt: S.optional(S.String),
           mcpEnabled: S.optional(S.Boolean),
           queryEndpointsEnabled: S.optional(S.Boolean),
           sqlConsoleJwtAuthEnabled: S.optional(S.Boolean),
@@ -2171,6 +2181,8 @@ function __c25(j: number): any {
           transparentDataEncryptionKeyId: S.optional(S.String),
           transparentDataEncryptionAzureKey: S.optional(__S(198, __c24, 6)),
           encryptionRoleId: S.optional(S.String),
+          passwordLastResetAt: S.optional(S.String),
+          dataEncryptionKeyRotatedAt: S.optional(S.String),
           mcpEnabled: S.optional(S.Boolean),
           queryEndpointsEnabled: S.optional(S.Boolean),
           sqlConsoleJwtAuthEnabled: S.optional(S.Boolean),
