@@ -1440,7 +1440,6 @@ export interface ConfigInfoEncodedExperimental {
   model_promotions?: boolean | undefined;
   model_speeds?: boolean | undefined;
   full_codemode?: boolean | undefined;
-  codemode_wait?: boolean | undefined;
   subagent_join?: boolean | undefined;
   codemode_repl?: boolean | undefined;
   codemode_shell_timeout?: boolean | undefined;
@@ -1449,18 +1448,16 @@ export interface ConfigInfoEncodedExperimental {
   home_memory?: boolean | undefined;
   project_overlay?: boolean | undefined;
   opencode_api?: boolean | undefined;
-  idle_compaction?: boolean | undefined;
   compaction_jobs?: boolean | undefined;
   sqlite_fts?: boolean | undefined;
+  litellm_gateways?: boolean | undefined;
   portkey?: boolean | undefined;
   bifrost?: boolean | undefined;
-  identity_status?: boolean | undefined;
   browser_stream_tunnel?: boolean | undefined;
   rich_media?: boolean | undefined;
   mcp_apps?: boolean | undefined;
   no_project?: boolean | undefined;
   sidebar_multi_select?: boolean | undefined;
-  env_secrets?: boolean | undefined;
   video_generate?: ConfigInfoEncodedExperimentalVideoGenerate | undefined;
   part_rows?: boolean | undefined;
   image_generate?: ConfigInfoEncodedExperimentalImageGenerate | undefined;
@@ -3181,7 +3178,6 @@ export type SubscribeEventRequestTypesCase0 =
   | "session.asset.added"
   | "session.asset.updated"
   | "session.asset.removed"
-  | "env_secret.updated"
   | "session.status"
   | "session.idle"
   | "tui.prompt.append"
@@ -3287,7 +3283,6 @@ export type SubscribeEventRequestTypesCase2Item =
   | "session.asset.added"
   | "session.asset.updated"
   | "session.asset.removed"
-  | "env_secret.updated"
   | "session.status"
   | "session.idle"
   | "tui.prompt.append"
@@ -4957,21 +4952,6 @@ export interface SessionAssetRemoved {
   location?: LocationRef | undefined;
   data: SessionAssetRemovedData;
 }
-export type EnvSecretUpdatedType = "env_secret.updated";
-export type EnvSecretScope = "global" | "project";
-export interface EnvSecretUpdatedData {
-  name: string;
-  scope: EnvSecretScope;
-  projectID?: string | undefined;
-}
-export interface EnvSecretUpdated {
-  id: string;
-  created: number;
-  metadata?: unknown | undefined;
-  type: EnvSecretUpdatedType;
-  location?: LocationRef | undefined;
-  data: EnvSecretUpdatedData;
-}
 export type SessionStatusUpdatedType = "session.status";
 export type SessionStatusCase0Type = "idle";
 export interface SessionStatusCase0 {
@@ -5319,7 +5299,6 @@ export type V2Event =
   | SessionAssetAdded
   | SessionAssetUpdated
   | SessionAssetRemoved
-  | EnvSecretUpdated
   | SessionStatusUpdated
   | SessionIdle
   | TuiPromptAppend
