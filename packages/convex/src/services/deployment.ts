@@ -297,17 +297,18 @@ export interface ConfirmImportJobRequest {
   id: string;
 }
 export interface ConfirmImportJobResponse {}
-export type ImportFormatArg = "csv" | "jsonLines" | "jsonArray" | "zip";
+export type ImportFormatArg = "csv" | "jsonLines" | "zip";
 export type CreateImportRequestMode = "append" | "replace" | "replaceAll" | "requireEmpty";
 export interface CreateImportRequest {
-  /** Required for CSV and JSON imports. Omit for ZIP imports. */
+  /** Required for CSV and JSONLines imports. Omit for ZIP imports. */
   tableName?: string | null | undefined;
-  /** Defaults to the root app. */
+  /** Target component path. Defaults to the root app. */
   componentPath?: string | null | undefined;
   format: ImportFormatArg | (string & {});
   mode?: CreateImportRequestMode | (string & {}) | undefined;
 }
 export interface CreateImportResponse {
+  /** Import job ID. */
   importId: string;
 }
 /** The Datadog deployment locations, used to construct URLs */
@@ -670,12 +671,12 @@ export interface BackupCase4 {
   canceledTime: number;
   state: BackupCase4State;
 }
-/** A cloud backup. All times are milliseconds since the Unix epoch. */
+/** A backup. All times are milliseconds since the Unix epoch. */
 export type Backup = BackupCase0 | BackupCase1 | BackupCase2 | BackupCase3 | BackupCase4;
 export type GetBackupResponse = Backup;
 export interface GetBackupScheduleRequest {}
 export type BackupScheduleFrequency = "daily";
-export type BackupScheduleDayOfWeek =
+export type BackupScheduleDay =
   | "sunday"
   | "monday"
   | "tuesday"
@@ -686,7 +687,7 @@ export type BackupScheduleDayOfWeek =
 export interface BackupSchedule {
   frequency?: BackupScheduleFrequency | undefined;
   /** Day of the week in UTC. */
-  dayOfWeek?: BackupScheduleDayOfWeek | undefined;
+  dayOfWeek?: BackupScheduleDay | undefined;
   /** Hour of the day in UTC. */
   hourUtc: number;
   /** Minute of the hour in UTC. */
@@ -761,6 +762,7 @@ export interface GetImportResponse {
   progress?: ImportProgress | undefined;
   result?: ImportResult | undefined;
   error?: ImportError | undefined;
+  /** Import job ID. */
   importId: string;
   createdAt: string;
 }
@@ -1107,14 +1109,14 @@ export interface UpdateEnvVarsResponse {
 }
 export interface PauseDeploymentRequest {}
 export interface PauseDeploymentResponse {}
-export interface RequestCloudBackupRequestBody {
-  /** Whether to include file storage. */
+export interface RequestBackupRequestBody {
+  /** Whether to include file storage. Defaults to `true` when omitted. */
   includeStorage?: boolean | undefined;
 }
-export interface RequestCloudBackupRequest {
-  body?: RequestCloudBackupRequestBody | null | undefined;
+export interface RequestBackupRequest {
+  body?: RequestBackupRequestBody | null | undefined;
 }
-export type RequestCloudBackupResponse = Backup;
+export type RequestBackupResponse = Backup;
 export interface RestoreBackupRequest {
   /** The ID of a completed, unexpired backup. */
   backupId: string;
@@ -1136,18 +1138,10 @@ export interface RotateLogStreamSecretResponse {
 }
 export type RotateIntegrationWebhookSecretResponse = RotateLogStreamSecretResponse;
 export type SetBackupScheduleRequestFrequency = "daily";
-export type SetBackupScheduleRequestDayOfWeek =
-  | "sunday"
-  | "monday"
-  | "tuesday"
-  | "wednesday"
-  | "thursday"
-  | "friday"
-  | "saturday";
 export interface SetBackupScheduleRequest {
   frequency?: SetBackupScheduleRequestFrequency | (string & {}) | undefined;
   /** Day of the week in UTC. */
-  dayOfWeek?: SetBackupScheduleRequestDayOfWeek | (string & {}) | undefined;
+  dayOfWeek?: BackupScheduleDay | (string & {}) | undefined;
   /** Hour of the day in UTC. */
   hourUtc: number;
   /** Minute of the hour in UTC. */
@@ -1158,18 +1152,10 @@ export interface SetBackupScheduleRequest {
   includeStorage?: boolean | undefined;
 }
 export type SetBackupScheduleResponseFrequency = "daily";
-export type SetBackupScheduleResponseDayOfWeek =
-  | "sunday"
-  | "monday"
-  | "tuesday"
-  | "wednesday"
-  | "thursday"
-  | "friday"
-  | "saturday";
 export interface SetBackupScheduleResponse {
   frequency?: SetBackupScheduleResponseFrequency | undefined;
   /** Day of the week in UTC. */
-  dayOfWeek?: SetBackupScheduleResponseDayOfWeek | undefined;
+  dayOfWeek?: BackupScheduleDay | undefined;
   /** Hour of the day in UTC. */
   hourUtc: number;
   /** Minute of the hour in UTC. */
@@ -1389,7 +1375,7 @@ export interface UploadImportPartRequest {
 }
 export interface UploadImportPartResponse {}
 export type CancelBackupError = ConvexOpError;
-/** Cancel a cloud backup Requires `deployment:backups:delete`. */
+/** Cancel a backup Requires `deployment:backups:delete`. */
 export const cancelBackup: API.OperationMethod<
   CancelBackupRequest,
   CancelBackupResponse,
@@ -1407,7 +1393,7 @@ export const cancelBackup: API.OperationMethod<
 }));
 
 export type CancelImportJobError = ConvexOpError;
-/** Cancel an import job */
+/** Cancel import Cancel an unfinished import. [Get import](/deployment-api/get-import) then reports `failed` with the message `Import canceled`. Documents already added by `append` stay in existing tables, and writes can continue after cancellation. Other modes make imported documents visible only on completion. Canceling an already `failed` job returns `200` and keeps its error. A `completed` job returns `409`. */
 export const cancelImportJob: API.OperationMethod<
   CancelImportJobRequest,
   CancelImportJobResponse,
@@ -1425,7 +1411,7 @@ export const cancelImportJob: API.OperationMethod<
 }));
 
 export type CompleteImportUploadError = ConvexOpError;
-/** Complete an import upload and start preparation Upload exactly parts 1 through `partCount` before completing. Each part may be up to 64 MiB, and every part except the last must be at least 5 MiB. */
+/** Complete import upload Complete the upload to start preparing the import. Upload exactly parts 1 through `partCount` before completing. Each part may be up to 64 MiB, and every part except the last must be at least 5 MiB. */
 export const completeImportUpload: API.OperationMethod<
   CompleteImportUploadRequest,
   CompleteImportUploadResponse,
@@ -1443,7 +1429,7 @@ export const completeImportUpload: API.OperationMethod<
 }));
 
 export type ConfirmImportJobError = ConvexOpError;
-/** Confirm an import job */
+/** Confirm import Call this in `awaiting_confirmation` after reviewing the import plan. Confirmation starts the import without waiting for it to finish. Keep polling [Get import](/deployment-api/get-import) for the result. Retrying returns `200` if the job is already `running` or `completed`. An `uploading`, `preparing`, or `failed` job returns `409`. */
 export const confirmImportJob: API.OperationMethod<
   ConfirmImportJobRequest,
   ConfirmImportJobResponse,
@@ -1461,7 +1447,7 @@ export const confirmImportJob: API.OperationMethod<
 }));
 
 export type CreateImportError = ConvexOpError;
-/** Create an import job Send multipart form data to upload a whole file in one request. The entire multipart request body is limited to 64 MiB by default. For larger files, create the job with JSON and upload the file in parts. By default, an import job more than 7 days old is marked failed if it is still uploading, awaiting confirmation, or starting preparation or execution. */
+/** Create import Create an import job and get its `importId` to use in the rest of the flow. Upload the file in one request or in parts. ## Upload the file - **Single request.** Send `multipart/form-data` with the import options as text fields and the `file` field last. The whole request, including the form fields, is limited to 64 MiB by default. The job starts in `preparing`. - **Upload in parts.** For larger files, send the import options as `application/json`. The job starts in `uploading`. 1. [Upload each part](/deployment-api/upload-import-part) as raw bytes with `PUT /api/v1/imports/{id}/parts/{number}`. Number the parts consecutively from 1, up to 10,000. Each part can be up to 64 MiB, and every part except the last must be at least 5 MiB. Retrying a part number replaces any bytes already uploaded for that number. 2. [Complete the upload](/deployment-api/complete-import-upload) with `POST /api/v1/imports/{id}/complete_upload`. Send the part count (`partCount`) and combined size in bytes (`totalBytes`) as JSON to move the job to `preparing`. ## Review and run the import 1. Poll [`GET /api/v1/imports/{id}`](/deployment-api/get-import). When the state reaches `awaiting_confirmation`, review the `plan` for the number of documents to add and delete in each table. 2. Use `POST /api/v1/imports/{id}/confirm` to [confirm the import](/deployment-api/confirm-import-job) and move it to `running`. Keep polling until the job reaches `completed` or `failed`. To abandon the job, [cancel it](/deployment-api/cancel-import-job) with `POST /api/v1/imports/{id}/cancel`. A canceled job reports `failed`. By default, a job older than 7 days fails if it is still uploading, awaiting confirmation, or about to begin preparation or execution. ## Import options Set the required `format` field to match your file. - `csv` for a single table from a CSV file with a header. - `jsonLines` for a single table from a file with one JSON object per line. - `zip` for a Convex backup or export ZIP, which can include multiple tables and files. See the Data Import guide for [single-table file formats](/database/import-export/import#single-table-import) and [backup ZIP files](/database/import-export/import#restore-data-from-a-backup-zip-file). Set `tableName` for `csv` and `jsonLines`. Omit it for `zip`, which supplies the table names. Set `componentPath` to target a component. Omit it to import into the root app. Use `mode` to choose how the import handles existing data. - `requireEmpty` (default) fails if a target table already contains documents. - `append` adds documents to the target tables and keeps existing documents. - `replace` replaces the contents of the target tables. - `replaceAll` replaces the contents of the target tables and removes documents from all other user tables in the deployment. */
 export const createImport: API.OperationMethod<
   CreateImportRequest,
   CreateImportResponse,
@@ -1532,7 +1518,7 @@ export const createUsageLimit: API.OperationMethod<
 }));
 
 export type DeleteBackupError = ConvexOpError;
-/** Delete a completed cloud backup Requires `deployment:backups:delete`. */
+/** Delete a completed backup Requires `deployment:backups:delete`. */
 export const deleteBackup: API.OperationMethod<
   DeleteBackupRequest,
   DeleteBackupResponse,
@@ -1628,7 +1614,7 @@ export const deleteUsageLimit: API.OperationMethod<
 }));
 
 export type DownloadBackupError = ConvexOpError;
-/** Download a cloud backup Streams the ZIP file for a completed, unexpired backup. Requires `deployment:backups:download`. */
+/** Download a backup Streams the ZIP file for a completed, unexpired backup. Requires `deployment:backups:download`. */
 export const downloadBackup: API.OperationMethod<
   DownloadBackupRequest,
   DownloadBackupResponse,
@@ -1669,7 +1655,7 @@ export const getActiveSync: API.OperationMethod<
 }));
 
 export type GetBackupError = ConvexOpError;
-/** Get a cloud backup */
+/** Get a backup Requires `deployment:backups:view`. */
 export const getBackup: API.OperationMethod<
   GetBackupRequest,
   GetBackupResponse,
@@ -1749,7 +1735,7 @@ export const getDeploymentInfo: API.OperationMethod<
 }));
 
 export type GetImportError = ConvexOpError;
-/** Get an import job */
+/** Get import Poll `state` from `uploading` (for uploads in parts) through `preparing`, `awaiting_confirmation`, and `running`. In `awaiting_confirmation`, `plan`, when present, counts existing documents and planned additions and deletions per table. While `running`, see `progress.message`. Stop polling at `completed` (`result.documentsWritten`) or `failed` (`error.message`). Canceled and expired jobs return `200` with state `failed`. An unknown ID returns `404`. */
 export const getImport: API.OperationMethod<
   GetImportRequest,
   GetImportResponse,
@@ -1872,7 +1858,7 @@ export const listAuditLogEvents: API.PaginatedOperationMethod<
 ) as any;
 
 export type ListBackupsError = ConvexOpError;
-/** List cloud backups Backups are returned newest first. Completed backups are visible until they expire. Failed and canceled backups are visible for 30 days by default. */
+/** List backups Backups are returned newest first. Completed backups are visible until they expire. Failed and canceled backups are visible for 30 days by default. Requires `deployment:backups:view`. */
 export const listBackups: API.OperationMethod<
   ListBackupsRequest,
   ListBackupsResponse,
@@ -1995,22 +1981,22 @@ export const pauseDeployment: API.OperationMethod<
   span: "PauseDeployment",
 }));
 
-export type RequestCloudBackupError = ConvexOpError;
-/** Request a cloud backup Requires `deployment:backups:create`. */
-export const requestCloudBackup: API.OperationMethod<
-  RequestCloudBackupRequest,
-  RequestCloudBackupResponse,
-  RequestCloudBackupError,
+export type RequestBackupError = ConvexOpError;
+/** Request a backup Requires `deployment:backups:create`. */
+export const requestBackup: API.OperationMethod<
+  RequestBackupRequest,
+  RequestBackupResponse,
+  RequestBackupError,
   ConvexOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(297, __c37, 1) as any as S.Schema<RequestCloudBackupRequest>,
-  output: __S(152, __c19, 0) as any as S.Schema<RequestCloudBackupResponse>,
+  input: __S(297, __c37, 1) as any as S.Schema<RequestBackupRequest>,
+  output: __S(152, __c19, 0) as any as S.Schema<RequestBackupResponse>,
   errors: [],
   serviceErrors: ConvexServiceErrors,
   protocol: ConvexDeploymentProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
-  span: "RequestCloudBackup",
+  span: "RequestBackup",
 }));
 
 export type RestoreBackupError = ConvexOpError;
@@ -2242,7 +2228,7 @@ export const updateUsageLimit: API.OperationMethod<
 }));
 
 export type UploadImportPartError = ConvexOpError;
-/** Upload or replace a part of an import Different part numbers can upload in parallel. Wait for the response before sending another request for the same part number. */
+/** Upload import part Send one chunk of the import file as raw bytes (`application/octet-stream`). Number the parts consecutively from 1 in file order, up to 10,000. You can send different part numbers in any order or in parallel. Each part can be up to 64 MiB, and every part except the last must be at least 5 MiB. If a part upload fails or times out, retry with the same part number and bytes. Uploading a part number again replaces any bytes already uploaded for that number. Once the upload is complete, further part uploads return `409 Conflict`. */
 export const uploadImportPart: API.OperationMethod<
   UploadImportPartRequest,
   UploadImportPartResponse,
@@ -2810,13 +2796,13 @@ function __c37(j: number): any {
         S.Struct({
           includeStorage: S.optional(S.Boolean),
         }),
-      ).annotate({ identifier: "RequestCloudBackupRequestBody" });
+      ).annotate({ identifier: "RequestBackupRequestBody" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           body: S.optional(S.NullOr(__S(296, __c37, 0)).pipe(T.HttpBody())),
         }).pipe(T.Http({ method: "POST", uri: "/backups/request", code: 200 })),
-      ).annotate({ identifier: "RequestCloudBackupRequest" });
+      ).annotate({ identifier: "RequestBackupRequest" });
   }
 }
 function __c38(j: number): any {
