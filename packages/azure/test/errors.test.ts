@@ -104,7 +104,7 @@ describe("OData error envelopes", () => {
     const notFound = await Effect.runPromise(
       Tables.DeleteTable({
         url: "https://acct.table.core.windows.net",
-        tableName: "doesnotexist",
+        table: "doesnotexist",
       }).pipe(
         Retry.none,
         Effect.provide(TestCredentials),
