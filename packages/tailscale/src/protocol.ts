@@ -1,4 +1,10 @@
-import type { DecodeArgs, ErrorOf, Protocol, ProtocolOf } from "@distilled.cloud/core/protocol";
+import type {
+  DecodeArgs,
+  DeclaredError,
+  ErrorOf,
+  Protocol,
+  ProtocolOf,
+} from "@distilled.cloud/core/protocol";
 import {
   getAnn,
   getProps,
@@ -48,6 +54,16 @@ const isStringAst = (ast: AST.AST): boolean => resolveNode(ast)._tag === "String
 
 const isRawRoot = (outputAst: AST.AST): boolean =>
   getAnn(outputAst, rawResponseRootSymbol) !== undefined;
+
+const isEmptyObject = (outputAst: AST.AST): boolean => {
+  if (isRawRoot(outputAst)) return false;
+  const node = resolveNode(outputAst);
+  return (
+    node._tag === "Objects" &&
+    node.propertySignatures.length === 0 &&
+    node.indexSignatures.length === 0
+  );
+};
 
 /** The output member that receives the whole body as text (a policy file's HuJSON). */
 const rawStringMember = (outputAst: AST.AST): AST.PropertySignature | undefined =>
@@ -129,6 +145,19 @@ const withTailscaleDecode = <E, R>(rest: Protocol<E, R>) => ({
         text.trim() === "null" ? Effect.succeed([]) : rest.decode(args),
       );
     }
+    if (isEmptyObject(outputAst)) {
+      return Effect.flatMap(
+        args.response.text,
+        (text): Effect.Effect<unknown, DeclaredError | E | TailscaleParseError, R> =>
+          text.trim() === "null"
+            ? validateSuccess(
+                outputAst,
+                { value: {}, body: null, nonJson: false },
+                (info) => new TailscaleParseError(info),
+              )
+            : rest.decode(args),
+      );
+    }
     return rest.decode(args);
   },
 });
@@ -137,9 +166,10 @@ const tailscaleProtocolMethods = withTailscaleDecode(TailscaleProtocolRest);
 const tailscalePublicProtocolMethods = withTailscaleDecode(TailscalePublicProtocolRest);
 
 /**
- * Core's REST protocol, plus two things the Tailscale API does differently on
- * a 2xx: policy files are HuJSON text, and an empty list can arrive as the
- * JSON `null` (a Go nil slice), which decodes as `[]`.
+ * Core's REST protocol, plus Tailscale's 2xx quirks: policy files are HuJSON
+ * text, an empty list can arrive as the JSON `null` (a Go nil slice, decoded
+ * as `[]`), and empty-object endpoints can return HTTP 200 with a JSON `null`
+ * body (decoded as `{}`).
  */
 export const TailscaleProtocol: ProtocolOf<typeof tailscaleProtocolMethods> =
   tailscaleProtocolMethods;
