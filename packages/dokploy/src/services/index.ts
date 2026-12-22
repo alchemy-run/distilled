@@ -45,6 +45,7 @@ export * as project from "./project.ts";
 export * as redirects from "./redirects.ts";
 export * as redis from "./redis.ts";
 export * as registry from "./registry.ts";
+export * as resourceLimitProfile from "./resource_limit_profile.ts";
 export * as rollback from "./rollback.ts";
 export * as sandbox from "./sandbox.ts";
 export * as schedule from "./schedule.ts";
