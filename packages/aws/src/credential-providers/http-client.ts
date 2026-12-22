@@ -3,6 +3,7 @@
  * response.
  */
 
+import * as Send from "@distilled.cloud/core/send";
 import * as Effect from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
@@ -56,7 +57,7 @@ export const requestText = (
   request: HttpClientRequest.HttpClientRequest,
   timeoutMs: number,
 ): Effect.Effect<TextResponse, CredentialSourceError> =>
-  HttpClient.execute(request).pipe(
+  Effect.flatMap(HttpClient.HttpClient, (client) => Send.execute(client, request)).pipe(
     Effect.flatMap((response) =>
       Effect.map(response.text, (text) => ({ status: response.status, text })),
     ),
