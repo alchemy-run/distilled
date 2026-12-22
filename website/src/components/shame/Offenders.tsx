@@ -4,6 +4,7 @@ import { n, plural, rate } from "../../lib/format.ts";
 import { npmUrl, patchesUrl } from "../../lib/site.ts";
 import { ProviderMark } from "../ui/BrandMark.tsx";
 import { Bar } from "../ui/Stats.tsx";
+import { UsedBadges } from "../ui/UsedBy.tsx";
 
 const OP_LABELS: Record<string, string> = {
   add: "added",
@@ -16,16 +17,6 @@ const OP_LABELS: Record<string, string> = {
 };
 
 const TIER = ["gold", "silver", "bronze"] as const;
-
-/** Badge for packages imported by Alchemy on `main`. */
-export const UsedBadge = () => (
-  <span
-    class="rounded-full border border-[color-mix(in_oklab,var(--teal)_55%,var(--line-2))] px-2 py-[0.14rem] font-mono text-[0.66rem] tracking-[0.06em] whitespace-nowrap text-teal uppercase"
-    title="Imported by Alchemy resources on main"
-  >
-    used in Alchemy
-  </span>
-);
 
 const OffenderRow = (props: { s: RankedPackage; rank: number; max: number }) => {
   const per100 = () => props.s.per100 ?? 0;
@@ -68,9 +59,7 @@ const OffenderRow = (props: { s: RankedPackage; rank: number; max: number }) => 
           >
             {props.s.short}
           </a>
-          <Show when={props.s.used}>
-            <UsedBadge />
-          </Show>
+          <UsedBadges usedBy={props.s.usedBy} />
           <span class="ml-auto font-mono text-[0.8rem] whitespace-nowrap text-fg-3">
             <b class="text-[1.05rem] text-rose-2 tabular-nums">{rate(per100())}</b> fixes / 100 ops
           </span>

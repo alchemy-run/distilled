@@ -1,5 +1,5 @@
 {
-  "description": "From forbidden-errors.patch.json: Add 403 Forbidden responses to all operations. Discovered via real API testing: the Fly.io API returns {\"error\": \"unauthorized\"} with HTTP 403 for tokens without proper scope/permissions.",
+  "description": "From forbidden-errors.patch.json: Add 403 Forbidden responses to operations whose spec omits 403. Discovered via real API testing: the Fly.io API returns {\"error\": \"unauthorized\"} with HTTP 403 for tokens without proper scope/permissions. The four KMS operations (SecretkeyDecrypt, SecretkeyEncrypt, SecretkeySign, SecretkeyVerify) already declare 403 in the upstream spec and are omitted here to avoid duplicate Forbidden entries.",
   "patches": [
     {
       "op": "add",
@@ -401,35 +401,7 @@
     },
     {
       "op": "add",
-      "path": "/shapes/com.flyio.machines#SecretkeyDecrypt/errors/1",
-      "value": {
-        "target": "com.flyio.machines#Forbidden"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.flyio.machines#SecretkeyEncrypt/errors/1",
-      "value": {
-        "target": "com.flyio.machines#Forbidden"
-      }
-    },
-    {
-      "op": "add",
       "path": "/shapes/com.flyio.machines#SecretkeyGenerate/errors/1",
-      "value": {
-        "target": "com.flyio.machines#Forbidden"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.flyio.machines#SecretkeySign/errors/1",
-      "value": {
-        "target": "com.flyio.machines#Forbidden"
-      }
-    },
-    {
-      "op": "add",
-      "path": "/shapes/com.flyio.machines#SecretkeyVerify/errors/1",
       "value": {
         "target": "com.flyio.machines#Forbidden"
       }

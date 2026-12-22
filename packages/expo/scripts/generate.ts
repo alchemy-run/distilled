@@ -1,34 +1,72 @@
 #!/usr/bin/env -S node --conditions=bun
 /**
- * Generate the EAS Query SDK from the complete GraphQL model.
- *
- * Input:  the GraphQL model scripts/convert.ts converts (in memory)
- * Output: src/graphql.ts — TypeMeta + Eas.account / Eas.app / …
- *         src/graphql-telemetry.ts — the model's span facts (TELEMETRY)
+ * generate — the push Smithy model in .generated-specs → src/services/push.ts
+ * (ExpoPushProtocol). The EAS Query SDK (src/graphql.ts) comes from
+ * scripts/generate-graphql.ts, which runs first.
  */
 
-import * as fs from "node:fs/promises";
-import * as path from "node:path";
-import { stampGeneratedAt } from "../../dev/src/codegen/generated-at.ts";
-import { generateGraphQLClient, type GraphQLModel } from "../../dev/src/codegen/graphql-client.ts";
-import { toLatin1 } from "../../dev/src/codegen/latin1.ts";
-import { collectModels } from "../../dev/src/codegen/models.ts";
-import { generateGraphQLTelemetry } from "../../dev/src/codegen/telemetry.ts";
+import { runGeneratorCli } from "@distilled.cloud/dev/codegen/cli";
+import type { SdkSpec } from "@distilled.cloud/dev/codegen/generator";
+import {
+  ERROR_MATCHERS_TRAIT,
+  NULLABLE_TRAIT,
+  RAW_RESPONSE_TRAIT,
+} from "@distilled.cloud/dev/codegen/openapi";
+import * as Effect from "effect/Effect";
+import { generateGraphQL } from "./generate-graphql.ts";
 
-const root = path.resolve(import.meta.dirname, "..");
-const models = await collectModels(() => import("./convert.ts"));
-const modelText = models.get(path.join(root, ".generated-graphql/expo.json"));
-if (modelText === undefined) throw new Error("convert.ts wrote no .generated-graphql/expo.json");
-const model: GraphQLModel = JSON.parse(modelText);
-const code = generateGraphQLClient(model, {
-  transportImport: "./graphql-transport.ts",
-  requirementsImport: "./graphql-transport.ts",
-  requirementsType: "GraphQLRequirements",
-  sdkName: "Eas",
+const SENSITIVE_TRAIT = "smithy.api#sensitive";
+
+const expoPushSpec: SdkSpec = {
+  nullableTrait: NULLABLE_TRAIT,
+  errorMatchersTrait: ERROR_MATCHERS_TRAIT,
+
+  extraBindings: [
+    {
+      trait: RAW_RESPONSE_TRAIT,
+      binding: "rawResponse",
+      pipe: "T.RawResponse()",
+      rootPipe: "T.RawResponseRoot()",
+    },
+  ],
+
+  memberTraitPipes: {
+    [SENSITIVE_TRAIT]: "T.SensitiveValue",
+  },
+
+  union: ({ name, caseTargets, tsRef }) => [
+    `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
+    `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
+  ],
+
+  errors: {
+    defaultFields: () => [`  message: S.String,`],
+  },
+
+  operationDecl: {
+    contextType: "ExpoPushOpContext",
+    commonErrorType: "ExpoPushOpError",
+    serviceErrors: "ExpoPushServiceErrors",
+    protocol: "ExpoPushProtocol",
+    retry: "Retry.Retry",
+  },
+
+  sourceNote: ".generated-specs (specs/spec-mirror-expo-eas/specs/push)",
+
+  postProcess: (code) =>
+    code.includes("Redacted.Redacted<")
+      ? code.replace(
+          `import * as S from "@distilled.cloud/core/schema-lite";\n`,
+          `import * as S from "@distilled.cloud/core/schema-lite";\nimport type * as Redacted from "effect/Redacted";\n`,
+        )
+      : code,
+};
+
+runGeneratorCli({
+  description: "Generate the Expo Effect SDK: the EAS Query SDK and the push service",
+  convert: () => import("./convert.ts"),
+  root: `${import.meta.dirname}/..`,
+  patchesDir: false,
+  prepare: () => Effect.promise(generateGraphQL),
+  spec: () => expoPushSpec,
 });
-await fs.writeFile(path.join(root, "src/graphql.ts"), toLatin1(code, "graphql.ts"));
-await fs.writeFile(path.join(root, "src/graphql-telemetry.ts"), generateGraphQLTelemetry(model));
-stampGeneratedAt(root);
-console.log(
-  `GraphQL: generated Query SDK (${Object.keys(model.types).length} types) → src/graphql.ts`,
-);

@@ -59,34 +59,34 @@ export class SecretNotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
-/** Allowed hosts this secret may be sent to */
+/** Allowed destination hosts for HTTPS request-header substitution. Omitting hosts, an empty array, or ["*"] allows every destination. A wildcard such as *.example.com matches example.com and its subdomains. Prefer exact hostnames, such as api.anthropic.com. Host restrictions do not limit provider API actions or charges. */
 export type CreateSecretRequestHostsList = Array<string>;
 export interface CreateSecretRequest {
   /** Use with JWT to specify the organization ID */
   xDaytonaOrganizationID?: string | undefined;
-  /** Secret name (alphanumeric, hyphens, underscores) */
+  /** Organization Secret name used when mounting it (alphanumeric, hyphens, underscores) */
   name: string;
-  /** Secret value */
+  /** Secret value supplied by trusted provisioning code. Sandbox processes receive an opaque placeholder for HTTPS request-header authentication, including supported HTTP Basic authentication, not this value. */
   value: Redacted.Redacted<string>;
   /** Optional description of the secret */
   description?: string | undefined;
-  /** Allowed hosts this secret may be sent to */
+  /** Allowed destination hosts for HTTPS request-header substitution. Omitting hosts, an empty array, or ["*"] allows every destination. A wildcard such as *.example.com matches example.com and its subdomains. Prefer exact hostnames, such as api.anthropic.com. Host restrictions do not limit provider API actions or charges. */
   hosts?: CreateSecretRequestHostsList | undefined;
 }
-/** Allowed hosts this secret may be sent to */
+/** Allowed destination hosts for HTTPS request-header substitution. An empty array or ["*"] allows every destination. A wildcard such as *.example.com matches example.com and its subdomains. Prefer exact hostnames, such as api.anthropic.com. Host restrictions do not limit provider API actions or charges. */
 export type SecretHostsList = Array<string>;
 export interface Secret2 {
   /** Secret ID */
   id: string;
-  /** Secret name */
+  /** Organization Secret name used when mounting it */
   name: string;
   /** Optional description of the secret */
   description?: string | undefined;
   /** Creation timestamp */
   createdAt: string;
-  /** Opaque placeholder token injected as env var value in sandboxes */
+  /** Opaque placeholder injected as a sandbox environment variable value instead of the stored secret. Substitution applies only to literal placeholders in HTTPS request headers sent to allowed hosts. Supported HTTP Basic authentication also replaces placeholders within encoded credentials. Request bodies, query parameters, SSH/native database protocols, raw TCP, WebSocket messages, local signing, and inbound verification are unsupported. */
   placeholder: string;
-  /** Allowed hosts this secret may be sent to */
+  /** Allowed destination hosts for HTTPS request-header substitution. An empty array or ["*"] allows every destination. A wildcard such as *.example.com matches example.com and its subdomains. Prefer exact hostnames, such as api.anthropic.com. Host restrictions do not limit provider API actions or charges. */
   hosts: SecretHostsList;
   /** Last update timestamp */
   updatedAt: string;
@@ -130,22 +130,22 @@ export interface ListSecretsResponse {
   /** Cursor for the next page of results */
   nextCursor: string | null;
 }
-/** Allowed hosts this secret may be sent to */
+/** Allowed destination hosts for HTTPS request-header substitution. Omit to keep the current hosts. An empty array or ["*"] allows every destination. A wildcard such as *.example.com matches example.com and its subdomains. Prefer exact hostnames, such as api.anthropic.com. Host restrictions do not limit provider API actions or charges. */
 export type UpdateSecretRequestHostsList = Array<string>;
 export interface UpdateSecretRequest {
   /** ID of the secret */
   secretId: string;
   /** Use with JWT to specify the organization ID */
   xDaytonaOrganizationID?: string | undefined;
-  /** New secret value */
+  /** New secret value supplied by trusted provisioning code. Sandbox processes use the existing placeholder for HTTPS request-header authentication, including supported HTTP Basic authentication. */
   value?: Redacted.Redacted<string> | undefined;
   /** Optional description of the secret */
   description?: string | undefined;
-  /** Allowed hosts this secret may be sent to */
+  /** Allowed destination hosts for HTTPS request-header substitution. Omit to keep the current hosts. An empty array or ["*"] allows every destination. A wildcard such as *.example.com matches example.com and its subdomains. Prefer exact hostnames, such as api.anthropic.com. Host restrictions do not limit provider API actions or charges. */
   hosts?: UpdateSecretRequestHostsList | undefined;
 }
 export type CreateSecretError = SecretAlreadyExists | DaytonaOpError;
-/** Create secret */
+/** Create secret Creates a Secret in the current organization for mounting by name. Supply the value from trusted provisioning code and keep Daytona client credentials on a trusted host. Sandboxes receive opaque placeholders for HTTPS request-header authentication, including supported HTTP Basic authentication, not the stored value. */
 export const createSecret: API.OperationMethod<
   CreateSecretRequest,
   Secret2,
@@ -228,7 +228,7 @@ export const listSecretsPaginated: API.PaginatedOperationMethod<
 ) as any;
 
 export type UpdateSecretError = SecretNotFound | DaytonaOpError;
-/** Update secret */
+/** Update secret Updates a Secret in the current organization. Mounted sandbox processes use its placeholder for HTTPS request-header authentication to allowed hosts, including supported HTTP Basic authentication. Value and host changes take effect on proxy cache refresh, not synchronously with this response. Host restrictions do not limit provider API actions or charges. */
 export const updateSecret: API.OperationMethod<
   UpdateSecretRequest,
   Secret2,

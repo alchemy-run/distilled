@@ -196,6 +196,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "x",
       "meta-threads",
       "linkedin",
+      "tiktok",
       "pinterest",
       "snapchat",
       "line",
@@ -250,6 +251,7 @@ export const GROUPS: ReadonlyArray<readonly [string, ReadonlyArray<string>]> = [
       "meta-business",
       "tiktok-business",
       "reddit",
+      "x-ads",
       "verified",
       "ticketco",
     ],
@@ -270,6 +272,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   mastodon: "fediverse activitypub social statuses toots timelines notifications",
   twitch: "helix live streaming chat eventsub clips moderation",
   x: "twitter tweets posts social media direct messages",
+  "x-ads":
+    "twitter ads marketing api campaigns line items funding instruments analytics creatives cards audiences catalogs lead generation conversions oauth1",
   pinterest: "pins boards social media ads analytics catalogs",
   snapchat:
     "snap ads marketing api campaigns ad squads creatives audiences public profile stories spotlight conversions capi pixel",
@@ -284,6 +288,8 @@ export const SEARCH_HINTS: Record<string, string> = {
   "meta-threads": "threads social posts replies publishing graph api instagram",
   linkedin:
     "social posts pages organizations community management marketing ads campaigns analytics rest.li",
+  tiktok:
+    "tiktok open api v2 content posting video photo upload display api user info oauth login kit data portability research commercial content",
   "tiktok-business":
     "tiktok marketing api ads campaigns reporting business center audiences pixels catalogs",
   reddit:
@@ -400,7 +406,7 @@ export const SEARCH_HINTS: Record<string, string> = {
   clowder: "paas self-hosted deploy docker compose uncloud kubernetes buckets s3",
   kubernetes: "k8s",
   proxmox: "pve virtualization vms lxc qemu kvm containers self-hosted",
-  expo: "eas react native builds",
+  expo: "eas react native builds push notifications",
   notion: "docs wiki pages databases blocks",
   entire: "git forge agents sessions trails checkpoints",
   porkbun: "domains dns",

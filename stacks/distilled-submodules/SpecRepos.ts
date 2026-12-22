@@ -211,6 +211,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // One OpenAPI document per component, listed by the Swagger UI page
   // ticketco.events/docs/api/index.html.
   { package: "ticketco" },
+  // Structured HTML pages from developers.tiktok.com for TikTok Open API v2.
+  { package: "tiktok" },
   { package: "tiktok-business" },
   { package: "tinybird" },
   { package: "trigger-dev" },
@@ -236,6 +238,8 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   { package: "whop" },
   { package: "workos" },
   { package: "x" },
+  // Markdown twins of the docs.x.com/x-ads-api pages.
+  { package: "x-ads" },
   { package: "xata" },
   { package: "yandex-cloud" },
   { package: "zendesk" },

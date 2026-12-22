@@ -9,9 +9,9 @@
  * (`Authorization: Bearer <token>`). The optional `X-Grafana-Org-Id` header
  * selects the organization the action applies to.
  *
- * The published OpenAPI document's server URL is `/api` and every path is
- * relative to that prefix, so the protocol appends `/api` to the instance
- * origin (`apiBaseUrl`).
+ * `apiBaseUrl` is the instance origin. The legacy OpenAPI document's server
+ * URL is `/api` and its paths are relative to that prefix, so the protocol
+ * appends `/api` for those; the `/apis` routes start at the origin.
  */
 
 import * as EffectConfig from "@distilled.cloud/core/config";

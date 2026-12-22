@@ -4,9 +4,12 @@
  * Services:
  * - `eas` -- Expo Application Services (builds, submissions, updates,
  *   channels, ...), a GraphQL Query SDK. Also re-exported here.
+ * - `push` -- the Expo Push Service (`@distilled.cloud/expo/push`): send push
+ *   notifications and read their receipts.
  *
- * Every service authenticates with the same Expo access token
- * ({@link Credentials}, `EXPO_TOKEN`).
+ * Both read the Expo access token from `EXPO_TOKEN`: EAS needs it
+ * ({@link Credentials}); push sends it only when it is set
+ * (`PushCredentials`).
  *
  * @example
  * ```ts

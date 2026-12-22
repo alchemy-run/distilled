@@ -1,10 +1,14 @@
 #!/usr/bin/env -S node --conditions=bun
 /**
- * generate — turn the Smithy JSON model in .generated-specs into the Grafana
+ * generate — turn the Smithy JSON models in .generated-specs into the Grafana
  * Effect SDK.
  *
- * Input:  .generated-specs/grafana.json  (written by scripts/convert.ts)
- * Output: src/services/grafana.ts  +  src/services/index.ts
+ * Input:  .generated-specs/*.json  (written by scripts/convert.ts)
+ * Output: src/services/grafana.ts (the legacy `/api` routes), one
+ *         src/services/<module>_<version>.ts per stable `/apis` group version,
+ *         and src/services/index.ts. What convert marks unstable (alpha and
+ *         beta group versions, and the alpha search and trash operations of
+ *         stable ones) goes to src/unstable-services/<module>_<version>.ts.
  *
  * The smithy→SDK compiler and CLI pipeline live in
  * `@distilled.cloud/dev/codegen`; this script is Grafana's provider spec.
@@ -19,6 +23,39 @@ const NULLABLE_TRAIT = "com.distilled.openapi#nullable";
 const ERROR_MATCHERS_TRAIT = "com.distilled.openapi#errorMatchers";
 const RAW_RESPONSE_TRAIT = "com.distilled.openapi#rawResponse";
 const SENSITIVE_TRAIT = "smithy.api#sensitive";
+/** A resource field added to a patch operation's input (see mergePatchFields). */
+const MERGE_PATCH_TRAIT = "com.distilled.grafana#mergePatch";
+
+/**
+ * The `/apis` update operations take the resource's own fields, as create and
+ * replace do: `updateFolder({ name, contentType, spec: { title: "New" } })`.
+ * The fields come from the operation's output (the patched resource), all
+ * optional and typed `T.MergePatch<…>`, so a partial object type-checks.
+ * patches/<model>/patch-body-and-type.patch.json marks these operations (a
+ * `contentType` of type `PatchType`) and adds the `patch` member a JSON patch
+ * goes in. A path or query parameter wins a name clash. The same as
+ * packages/kubernetes/scripts/generate.ts.
+ */
+const mergePatchFields = (model: { shapes: Record<string, any> }): string | void => {
+  const shapes = model.shapes;
+  let ops = 0;
+  for (const def of Object.values(shapes)) {
+    if (def?.type !== "operation") continue;
+    const input = shapes[def.input?.target];
+    const output = shapes[def.output?.target];
+    if (!String(input?.members?.contentType?.target).endsWith("#PatchType")) continue;
+    if (output?.type !== "structure") {
+      throw new Error(`patch operation output ${def.output?.target} is not a structure`);
+    }
+    for (const [name, m] of Object.entries<any>(output.members ?? {})) {
+      if (name in input.members) continue;
+      const { "smithy.api#required": _required, ...traits } = m.traits ?? {};
+      input.members[name] = { ...m, traits: { ...traits, [MERGE_PATCH_TRAIT]: {} } };
+    }
+    ops++;
+  }
+  return ops ? `added resource fields to ${ops} patch operations` : undefined;
+};
 
 /** Grafana's provider spec for the shared smithy→SDK compiler. */
 const grafanaSpec: SdkSpec = {
@@ -42,6 +79,10 @@ const grafanaSpec: SdkSpec = {
   memberTraitPipes: {
     [SENSITIVE_TRAIT]: "T.SensitiveValue",
   },
+  memberTsType: (m, tsRef) =>
+    MERGE_PATCH_TRAIT in m.traits && !m.target.startsWith("smithy.api#")
+      ? `T.MergePatch<${tsRef(m.target)}>`
+      : undefined,
 
   // Unions surface as TS type unions over an opaque schema — the REST
   // protocol passes union content through verbatim (wire names ARE the TS
@@ -50,6 +91,15 @@ const grafanaSpec: SdkSpec = {
     `export type ${name} = ${caseTargets.map(tsRef).join(" | ") || "unknown"};`,
     `export const ${name} = S.Unknown as any as S.Schema<${name}>;\n`,
   ],
+
+  // patches/<model>/pagination.patch.json: the `/apis` lists page by
+  // `metadata.continue`.
+  paginationProfiles: {
+    cursor: {
+      strategy: "paginateCursor",
+      itemsFallback: "items",
+    },
+  },
 
   operationDecl: {
     contextType: "GrafanaOpContext",
@@ -72,11 +122,12 @@ const grafanaSpec: SdkSpec = {
 };
 
 runGeneratorCli({
-  description: "Generate the Grafana Effect SDK from the Smithy model",
+  description: "Generate the Grafana Effect SDK from the Smithy models",
   convert: () => import("./convert.ts"),
   root: `${import.meta.dirname}/..`,
-  // patches/ holds OpenAPI-document patches consumed by scripts/convert.ts;
-  // there is no smithy-model patch chain.
+  unstableOutDir: "src/unstable-services",
+  // scripts/convert.ts applies patches/<model>/*.patch.json.
   patchesDir: false,
+  transformModel: (model) => mergePatchFields(model),
   spec: () => grafanaSpec,
 });

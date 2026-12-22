@@ -1,0 +1,241 @@
+{
+  "description": "X documents the Conversion API for Web as a guide with one curl example and no parameter table (https://docs.x.com/x-ads-api/measurement/web-conversions.md: `POST: version/measurement/conversions/:pixel_id` with a JSON body of `conversions`). The request and response shapes follow that example.",
+  "patches": [
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#XAds/operations/156",
+      "value": {
+        "target": "com.x.ads#SendWebConversions"
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversionsRequestConversionsItemIdentifiersItem",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "twclid": {
+            "target": "smithy.api#String"
+          },
+          "hashed_email": {
+            "target": "smithy.api#String"
+          },
+          "hashed_phone_number": {
+            "target": "smithy.api#String"
+          },
+          "ip_address": {
+            "target": "smithy.api#String"
+          },
+          "user_agent": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversionsRequestConversionsItemIdentifiersList",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x.ads#SendWebConversionsRequestConversionsItemIdentifiersItem"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversionsRequestConversionsItemContentsItem",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "content_id": {
+            "target": "smithy.api#String"
+          },
+          "content_name": {
+            "target": "smithy.api#String"
+          },
+          "content_type": {
+            "target": "smithy.api#String"
+          },
+          "content_price": {
+            "target": "smithy.api#Double"
+          },
+          "num_items": {
+            "target": "smithy.api#Integer"
+          },
+          "content_group_id": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversionsRequestConversionsItemContentsList",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x.ads#SendWebConversionsRequestConversionsItemContentsItem"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversionsRequestConversionsItem",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "conversion_time": {
+            "target": "smithy.api#String"
+          },
+          "event_id": {
+            "target": "smithy.api#String"
+          },
+          "identifiers": {
+            "target": "com.x.ads#SendWebConversionsRequestConversionsItemIdentifiersList"
+          },
+          "value": {
+            "target": "smithy.api#String"
+          },
+          "number_items": {
+            "target": "smithy.api#Integer"
+          },
+          "conversion_id": {
+            "target": "smithy.api#String"
+          },
+          "description": {
+            "target": "smithy.api#String"
+          },
+          "contents": {
+            "target": "com.x.ads#SendWebConversionsRequestConversionsItemContentsList"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversionsRequestConversionsList",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "list",
+        "member": {
+          "target": "com.x.ads#SendWebConversionsRequestConversionsItem"
+        },
+        "traits": {
+          "smithy.api#documentation": "Array of web conversion event objects to record."
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversionsRequest",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "pixel_id": {
+            "target": "smithy.api#String",
+            "traits": {
+              "smithy.api#httpLabel": {},
+              "smithy.api#required": {},
+              "smithy.api#documentation": "The conversion pixel identifier."
+            }
+          },
+          "conversions": {
+            "target": "com.x.ads#SendWebConversionsRequestConversionsList",
+            "traits": {
+              "smithy.api#documentation": "Array of web conversion event objects to record.",
+              "smithy.api#required": {}
+            }
+          }
+        },
+        "traits": {
+          "smithy.api#input": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversionsResponseRequestMap",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "map",
+        "key": {
+          "target": "smithy.api#String"
+        },
+        "value": {
+          "target": "smithy.api#Document"
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversionsResponseData",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "conversions_processed": {
+            "target": "smithy.api#Integer"
+          },
+          "debug_id": {
+            "target": "smithy.api#String"
+          }
+        },
+        "traits": {}
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversionsResponse",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "structure",
+        "members": {
+          "request": {
+            "target": "com.x.ads#SendWebConversionsResponseRequestMap"
+          },
+          "data": {
+            "target": "com.x.ads#SendWebConversionsResponseData"
+          }
+        },
+        "traits": {
+          "smithy.api#output": {}
+        }
+      }
+    },
+    {
+      "op": "add",
+      "path": "/shapes/com.x.ads#SendWebConversions",
+      "before": "com.x.ads#ListProductCatalogsRequest",
+      "value": {
+        "type": "operation",
+        "input": {
+          "target": "com.x.ads#SendWebConversionsRequest"
+        },
+        "output": {
+          "target": "com.x.ads#SendWebConversionsResponse"
+        },
+        "traits": {
+          "smithy.api#http": {
+            "method": "POST",
+            "uri": "/measurement/conversions/{pixel_id}",
+            "code": 200
+          },
+          "smithy.api#documentation": "Send web conversion events for a pixel.\n\nSend web conversion events for a pixel."
+        }
+      }
+    }
+  ]
+}

@@ -3645,6 +3645,7 @@ export interface ScaleOutClusterRequest {
   Zone?: string | undefined;
   SubnetId?: string | undefined;
   ScaleOutServiceConfGroupsInfo?: ScaleOutServiceConfGroupsInfoList | undefined;
+  FromSharedResourceId?: string | undefined;
   NodeMarks?: NodeMark | undefined;
   WarehouseName?: string | undefined;
   PartitionNumber?: number | undefined;
@@ -11313,6 +11314,7 @@ function __c152(j: number): any {
           Zone: S.optional(S.String),
           SubnetId: S.optional(S.String),
           ScaleOutServiceConfGroupsInfo: S.optional(__S(4870, __c152, 6)),
+          FromSharedResourceId: S.optional(S.String),
           NodeMarks: S.optional(__S(3712, __c116, 0)),
           WarehouseName: S.optional(S.String),
           PartitionNumber: S.optional(S.Number),
