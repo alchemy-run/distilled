@@ -11,6 +11,7 @@ import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
@@ -674,5 +675,234 @@ describe("data-plane protocol details", () => {
     );
     expect(calls).toHaveLength(0);
     expect(error).toMatchObject({ _tag: "InvalidInput", member: "vaultBaseUrl" });
+  });
+});
+
+describe("ACR token cache", () => {
+  const jwt = (claims: Record<string, unknown>) =>
+    `e30.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.sig`;
+
+  const makeAcrHttp = (options?: { readonly failFirstExchange?: boolean }) => {
+    const counts = { exchange: 0, token: 0, catalog: 0 };
+    const layer = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request, url) =>
+        Effect.suspend(() => {
+          const exp = Math.floor(Date.now() / 1000) + 3600;
+          if (url.pathname === "/oauth2/exchange") {
+            counts.exchange++;
+            if (options?.failFirstExchange && counts.exchange === 1) {
+              return Effect.fail(
+                new HttpClientError.HttpClientError({
+                  reason: new HttpClientError.TransportError({
+                    request,
+                    description: "ECONNRESET",
+                  }),
+                }),
+              );
+            }
+            return Effect.succeed(
+              HttpClientResponse.fromWeb(
+                request,
+                new Response(JSON.stringify({ refresh_token: jwt({ exp }) }), {
+                  status: 200,
+                  headers: { "Content-Type": "application/json" },
+                }),
+              ),
+            );
+          }
+          if (url.pathname === "/oauth2/token") {
+            counts.token++;
+            return Effect.succeed(
+              HttpClientResponse.fromWeb(
+                request,
+                new Response(
+                  JSON.stringify({
+                    access_token: jwt({
+                      exp,
+                      access: [{ type: "registry", name: "catalog", actions: ["*"] }],
+                    }),
+                  }),
+                  { status: 200, headers: { "Content-Type": "application/json" } },
+                ),
+              ),
+            );
+          }
+          counts.catalog++;
+          return Effect.succeed(
+            HttpClientResponse.fromWeb(
+              request,
+              new Response(JSON.stringify({ repositories: [] }), {
+                status: 200,
+                headers: { "Content-Type": "application/json" },
+              }),
+            ),
+          );
+        }),
+      ),
+    );
+    return { counts, layer };
+  };
+
+  test("5 concurrent cold-cache calls share one /oauth2/exchange and one /oauth2/token per layer", async () => {
+    const { counts, layer } = makeAcrHttp();
+    const creds = credentials();
+    await Effect.runPromise(
+      Effect.all(
+        Array.from({ length: 5 }, () =>
+          acr.GetContainerRegistryRepositories({ endpoint: "https://my-reg.azurecr.io" }),
+        ),
+        { concurrency: "unbounded" },
+      ).pipe(Retry.none, Effect.provide(creds), Effect.provide(layer)),
+    );
+    expect(counts).toEqual({ exchange: 1, token: 1, catalog: 5 });
+
+    // A distinct credentials layer value keeps its own cache.
+    await Effect.runPromise(
+      acr
+        .GetContainerRegistryRepositories({ endpoint: "https://my-reg.azurecr.io" })
+        .pipe(Retry.none, Effect.provide(credentials()), Effect.provide(layer)),
+    );
+    expect(counts).toEqual({ exchange: 2, token: 2, catalog: 6 });
+  });
+
+  test("transient transport errors on /oauth2/exchange are retried", async () => {
+    const { counts, layer } = makeAcrHttp({ failFirstExchange: true });
+    await Effect.runPromise(
+      acr
+        .GetContainerRegistryRepositories({ endpoint: "https://my-reg.azurecr.io" })
+        .pipe(Retry.none, Effect.provide(credentials()), Effect.provide(layer)),
+    );
+    expect(counts).toEqual({ exchange: 2, token: 1, catalog: 1 });
+  });
+
+  test("alternating transport errors and 500s share one 4-attempt retry budget", async () => {
+    let exchangeAttempts = 0;
+    const layer = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request, url) =>
+        Effect.suspend(() => {
+          if (url.pathname === "/oauth2/exchange") {
+            exchangeAttempts++;
+            if (exchangeAttempts % 2 === 1) {
+              return Effect.fail(
+                new HttpClientError.HttpClientError({
+                  reason: new HttpClientError.TransportError({
+                    request,
+                    description: "ECONNRESET",
+                  }),
+                }),
+              );
+            }
+            return Effect.succeed(
+              HttpClientResponse.fromWeb(
+                request,
+                new Response(JSON.stringify({ errors: [{ code: "INTERNAL", message: "boom" }] }), {
+                  status: 500,
+                  headers: { "Content-Type": "application/json" },
+                }),
+              ),
+            );
+          }
+          throw new Error(`unexpected request: ${url.pathname}`);
+        }),
+      ),
+    );
+    const error = await Effect.runPromise(
+      acr
+        .GetContainerRegistryRepositories({ endpoint: "https://my-reg.azurecr.io" })
+        .pipe(Retry.none, Effect.provide(credentials()), Effect.provide(layer), Effect.flip),
+    );
+    expect(exchangeAttempts).toBe(4);
+    expect(error._tag).toBe("ContainerRegistryTokenExchangeFailed");
+  });
+
+  test("an access token that does not grant every requested scope is not cached", async () => {
+    const counts = { exchange: 0, token: 0, catalog: 0 };
+    const layer = Layer.succeed(
+      HttpClient.HttpClient,
+      HttpClient.make((request, url) =>
+        Effect.suspend(() => {
+          const exp = Math.floor(Date.now() / 1000) + 3600;
+          if (url.pathname === "/oauth2/exchange") {
+            counts.exchange++;
+            return Effect.succeed(
+              HttpClientResponse.fromWeb(
+                request,
+                new Response(JSON.stringify({ refresh_token: jwt({ exp }) }), {
+                  status: 200,
+                  headers: { "Content-Type": "application/json" },
+                }),
+              ),
+            );
+          }
+          if (url.pathname === "/oauth2/token") {
+            counts.token++;
+            // First token grants no actions; second grants catalog access.
+            const access =
+              counts.token === 1 ? [] : [{ type: "registry", name: "catalog", actions: ["*"] }];
+            return Effect.succeed(
+              HttpClientResponse.fromWeb(
+                request,
+                new Response(JSON.stringify({ access_token: jwt({ exp, access }) }), {
+                  status: 200,
+                  headers: { "Content-Type": "application/json" },
+                }),
+              ),
+            );
+          }
+          counts.catalog++;
+          return Effect.succeed(
+            HttpClientResponse.fromWeb(
+              request,
+              new Response(JSON.stringify({ repositories: [] }), {
+                status: 200,
+                headers: { "Content-Type": "application/json" },
+              }),
+            ),
+          );
+        }),
+      ),
+    );
+    const creds = credentials();
+    await Effect.runPromise(
+      acr
+        .GetContainerRegistryRepositories({ endpoint: "https://my-reg.azurecr.io" })
+        .pipe(Retry.none, Effect.provide(creds), Effect.provide(layer)),
+    );
+    await Effect.runPromise(
+      acr
+        .GetContainerRegistryRepositories({ endpoint: "https://my-reg.azurecr.io" })
+        .pipe(Retry.none, Effect.provide(creds), Effect.provide(layer)),
+    );
+    expect(counts).toEqual({ exchange: 1, token: 2, catalog: 2 });
+  });
+
+  test("rotating the Entra token replaces the registry slot instead of reusing a stale token", async () => {
+    const { counts, layer } = makeAcrHttp();
+    let entra = "entra-1";
+    const creds = Layer.effect(
+      Credentials,
+      Effect.map(
+        check({
+          token: () => Effect.succeed(Redacted.make(entra)),
+          subscriptionId: "00000000-0000-0000-0000-000000000001",
+          apiBaseUrl: "https://management.azure.com",
+        }),
+        Effect.succeed,
+      ),
+    );
+    await Effect.runPromise(
+      acr
+        .GetContainerRegistryRepositories({ endpoint: "https://my-reg.azurecr.io" })
+        .pipe(Retry.none, Effect.provide(creds), Effect.provide(layer)),
+    );
+    entra = "entra-2";
+    await Effect.runPromise(
+      acr
+        .GetContainerRegistryRepositories({ endpoint: "https://my-reg.azurecr.io" })
+        .pipe(Retry.none, Effect.provide(creds), Effect.provide(layer)),
+    );
+    expect(counts).toEqual({ exchange: 2, token: 2, catalog: 2 });
   });
 });
