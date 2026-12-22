@@ -118,16 +118,16 @@ export class NotFound
 export type AccountLabelLabelTypeEnum = "LABEL_TYPE_UNSPECIFIED" | "MANUAL" | "AUTOMATIC";
 /** Label assigned by CSS domain or CSS group to one of its sub-accounts. */
 export interface AccountLabel {
-  /** Output only. The type of this label. */
-  labelType?: AccountLabelLabelTypeEnum | (string & {}) | undefined;
-  /** Identifier. The resource name of the label. Format: accounts/{account}/labels/{label} */
-  name?: string | undefined;
-  /** The display name of this label. */
-  displayName?: string | undefined;
   /** The description of this label. */
   description?: string | undefined;
+  /** Identifier. The resource name of the label. Format: accounts/{account}/labels/{label} */
+  name?: string | undefined;
   /** Output only. The ID of account this label belongs to. */
   accountId?: string | undefined;
+  /** Output only. The type of this label. */
+  labelType?: AccountLabelLabelTypeEnum | (string & {}) | undefined;
+  /** The display name of this label. */
+  displayName?: string | undefined;
   /** Output only. The ID of the label. */
   labelId?: string | undefined;
 }
@@ -161,7 +161,6 @@ export interface GetAccountsRequest {
   /** Optional. Only required when retrieving MC account information. The CSS domain that is the parent resource of the MC account. Format: accounts/{account} */
   parent?: string | undefined;
 }
-export type StringList = Array<string>;
 export type AccountAccountTypeEnum =
   | "ACCOUNT_TYPE_UNSPECIFIED"
   | "CSS_GROUP"
@@ -172,24 +171,25 @@ export type AccountAccountTypeEnum =
   | "MC_OTHER_MCA"
   | "MC_STANDALONE"
   | "MC_MCA_SUBACCOUNT";
+export type StringList = Array<string>;
 /** Information about CSS/MC account. */
 export interface Account {
-  /** The CSS/MC account's parent resource. CSS group for CSS domains; CSS domain for MC accounts. Returned only if the user has access to the parent account. Note: For MC sub-accounts, this is also the CSS domain that is the parent resource of the MCA account, since we are effectively flattening the hierarchy." */
-  parent?: string | undefined;
+  /** Output only. The type of this account. */
+  accountType?: AccountAccountTypeEnum | undefined;
   /** Output only. Immutable. The CSS/MC account's full name. */
   fullName?: string | undefined;
-  /** Automatically created label IDs assigned to the MC account by CSS Center. */
-  automaticLabelIds?: StringList | undefined;
-  /** Output only. Immutable. The CSS/MC account's homepage. */
-  homepageUri?: string | undefined;
   /** Manually created label IDs assigned to the CSS/MC account by a CSS parent account. */
   labelIds?: StringList | undefined;
   /** The label resource name. Format: accounts/{account} */
   name?: string | undefined;
+  /** The CSS/MC account's parent resource. CSS group for CSS domains; CSS domain for MC accounts. Returned only if the user has access to the parent account. Note: For MC sub-accounts, this is also the CSS domain that is the parent resource of the MCA account, since we are effectively flattening the hierarchy." */
+  parent?: string | undefined;
+  /** Automatically created label IDs assigned to the MC account by CSS Center. */
+  automaticLabelIds?: StringList | undefined;
   /** The CSS/MC account's short display name. */
   displayName?: string | undefined;
-  /** Output only. The type of this account. */
-  accountType?: AccountAccountTypeEnum | undefined;
+  /** Output only. Immutable. The CSS/MC account's homepage. */
+  homepageUri?: string | undefined;
 }
 export interface GetAccountsCssProductsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -204,10 +204,13 @@ export interface ProductDimension {
   /** Required. The dimension value represented as a number. The value can have a maximum precision of four decimal places. */
   value?: number | undefined;
 }
-export type HeadlineOfferSubscriptionCostPeriodEnum =
-  | "SUBSCRIPTION_PERIOD_UNSPECIFIED"
-  | "MONTH"
-  | "YEAR";
+/** The weight of the product. */
+export interface ProductWeight {
+  /** Required. The weight represented as a number. The weight can have a maximum precision of four decimal places. */
+  value?: number | undefined;
+  /** Required. The weight unit. Acceptable values are: * "`g`" * "`kg`" * "`oz`" * "`lb`" */
+  unit?: string | undefined;
+}
 /** The price represented as a number and currency. */
 export interface Price {
   /** The currency of the price using three-letter acronyms according to [ISO 4217](http://en.wikipedia.org/wiki/ISO_4217). */
@@ -215,14 +218,14 @@ export interface Price {
   /** The price represented as a number in micros (1 million micros is an equivalent to one's currency standard unit, for example, 1 USD = 1000000 micros). */
   amountMicros?: string | undefined;
 }
-/** The SubscriptionCost of the product. */
-export interface HeadlineOfferSubscriptionCost {
-  /** The type of subscription period. Supported values are: * "`month`" * "`year`" */
-  period?: HeadlineOfferSubscriptionCostPeriodEnum | (string & {}) | undefined;
-  /** The amount the buyer has to pay per subscription period. */
+/** A message that represents installment. */
+export interface HeadlineOfferInstallment {
+  /** The amount the buyer has to pay per month. */
   amount?: Price | undefined;
-  /** The number of subscription periods the buyer has to pay. */
-  periodLength?: string | undefined;
+  /** The number of installments the buyer has to pay. */
+  months?: string | undefined;
+  /** The up-front down payment amount the buyer has to pay. */
+  downpayment?: Price | undefined;
 }
 /** The product details. */
 export interface ProductDetail {
@@ -234,15 +237,6 @@ export interface ProductDetail {
   attributeName?: string | undefined;
 }
 export type ProductDetailList = Array<ProductDetail>;
-/** A message that represents installment. */
-export interface HeadlineOfferInstallment {
-  /** The number of installments the buyer has to pay. */
-  months?: string | undefined;
-  /** The up-front down payment amount the buyer has to pay. */
-  downpayment?: Price | undefined;
-  /** The amount the buyer has to pay per month. */
-  amount?: Price | undefined;
-}
 /** The certification for the product. Use the this attribute to describe certifications, such as energy efficiency ratings, associated with a product. */
 export interface Certification {
   /** The name of the certification. At this time, the most common value is "EPREL", which represents energy efficiency certifications in the EU European Registry for Energy Labeling (EPREL) database. */
@@ -253,132 +247,138 @@ export interface Certification {
   code?: string | undefined;
 }
 export type CertificationList = Array<Certification>;
-/** The weight of the product. */
-export interface ProductWeight {
-  /** Required. The weight represented as a number. The weight can have a maximum precision of four decimal places. */
-  value?: number | undefined;
-  /** Required. The weight unit. Acceptable values are: * "`g`" * "`kg`" * "`oz`" * "`lb`" */
-  unit?: string | undefined;
+export type HeadlineOfferSubscriptionCostPeriodEnum =
+  | "SUBSCRIPTION_PERIOD_UNSPECIFIED"
+  | "MONTH"
+  | "YEAR";
+/** The SubscriptionCost of the product. */
+export interface HeadlineOfferSubscriptionCost {
+  /** The number of subscription periods the buyer has to pay. */
+  periodLength?: string | undefined;
+  /** The type of subscription period. Supported values are: * "`month`" * "`year`" */
+  period?: HeadlineOfferSubscriptionCostPeriodEnum | (string & {}) | undefined;
+  /** The amount the buyer has to pay per subscription period. */
+  amount?: Price | undefined;
 }
 /** Attributes for CSS Product. */
 export interface Attributes {
-  /** Categories of the item (formatted as in [products data specification](https://support.google.com/merchants/answer/6324406)). */
-  productTypes?: StringList | undefined;
-  /** Link to the headline offer. */
-  headlineOfferLink?: string | undefined;
-  /** The length of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
-  productLength?: ProductDimension | undefined;
-  /** Maximum rating score of the product. Required if `rating` is provided. */
-  maxRating?: string | undefined;
-  /** Additional URL of images of the item. */
-  additionalImageLinks?: StringList | undefined;
-  /** Number of periods (months or years) and amount of payment per period for an item with an associated subscription contract. */
-  headlineOfferSubscriptionCost?: HeadlineOfferSubscriptionCost | undefined;
-  /** Low Price of the CSS Product. */
-  lowPrice?: Price | undefined;
-  /** URL for the mobile-optimized version of the Product Detail Page of the CSS. */
-  cppMobileLink?: string | undefined;
-  /** Technical specification or additional product details. */
-  productDetails?: ProductDetailList | undefined;
-  /** Global Trade Item Number ([GTIN](https://support.google.com/merchants/answer/188494#gtin)) of the item. */
-  gtin?: string | undefined;
-  /** Bullet points describing the most relevant highlights of a product. */
-  productHighlights?: StringList | undefined;
-  /** Target age group of the item. */
-  ageGroup?: string | undefined;
-  /** Color of the item. */
-  color?: string | undefined;
-  /** The list of destinations to exclude for this target (corresponds to unchecked check boxes in Merchant Center). Supported values are: - `css_ads_experiences` - `css_organic_experiences` */
-  excludedDestinations?: StringList | undefined;
-  /** Publication of this item will be temporarily paused. */
-  pause?: string | undefined;
-  /** Custom label 0 for custom grouping of items in a Shopping campaign. */
-  customLabel0?: string | undefined;
-  /** URL directly linking to your the Product Detail Page of the CSS. */
-  cppLink?: string | undefined;
-  /** High Price of the CSS Product. */
-  highPrice?: Price | undefined;
   /** Whether the item is a merchant-defined bundle. A bundle is a custom grouping of different products sold by a merchant for a single price. */
   isBundle?: boolean | undefined;
-  /** The item's pattern (e.g. polka dots). */
-  pattern?: string | undefined;
-  /** The cut of the item. It can be used to represent combined size types for apparel items. Maximum two of size types can be provided (see [size type](https://support.google.com/merchants/answer/6324497). */
-  sizeTypes?: StringList | undefined;
-  /** Target gender of the item. */
-  gender?: string | undefined;
-  /** Google's category of the item (see [Google product taxonomy](https://support.google.com/merchants/answer/1705911)). When querying products, this field will contain the user provided value. There is currently no way to get back the auto assigned google product categories through the API. */
-  googleProductCategory?: string | undefined;
-  /** Shared identifier for all variants of the same product. */
-  itemGroupId?: string | undefined;
-  /** The number of CSS Products. */
-  numberOfOffers?: string | undefined;
   /** The list of destinations to include for this target (corresponds to checked check boxes in Merchant Center). Default destinations are always included unless provided in `excluded_destinations`. Supported values are: - `css_ads_experiences` - `css_organic_experiences` */
   includedDestinations?: StringList | undefined;
-  /** Custom label 1 for custom grouping of items in a Shopping campaign. */
-  customLabel1?: string | undefined;
-  /** Number of reviews of the product. Required if `rating` is provided. */
-  reviewCount?: string | undefined;
-  /** System in which the size is specified. Recommended for apparel items. */
-  sizeSystem?: string | undefined;
-  /** Custom label 4 for custom grouping of items in a Shopping campaign. */
-  customLabel4?: string | undefined;
-  /** The width of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
-  productWidth?: ProductDimension | undefined;
-  /** Headline Price of the CSS Product. */
-  headlineOfferShippingPrice?: Price | undefined;
-  /** Title of the item. */
-  title?: string | undefined;
-  /** Custom label 3 for custom grouping of items in a Shopping campaign. */
-  customLabel3?: string | undefined;
-  /** Number and amount of installments to pay for an item. */
-  headlineOfferInstallment?: HeadlineOfferInstallment | undefined;
-  /** Product Related Attributes.[14-36] Brand of the item. */
-  brand?: string | undefined;
-  /** A list of certificates claimed by the CSS for the given product. */
-  certifications?: CertificationList | undefined;
+  /** Target age group of the item. */
+  ageGroup?: string | undefined;
+  /** Additional URL of images of the item. */
+  additionalImageLinks?: StringList | undefined;
+  /** The height of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
+  productHeight?: ProductDimension | undefined;
+  /** Publication of this item will be temporarily paused. */
+  pause?: string | undefined;
+  /** The length of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
+  productLength?: ProductDimension | undefined;
+  /** Target gender of the item. */
+  gender?: string | undefined;
+  /** Average rating score of the product. The value must be within the range of [`min_rating`, `max_rating`], inclusive. When displayed on the product page, this rating is normalized to a scale of [1, 5] with one decimal place. If provided, `review_count`, `min_rating`, and `max_rating` are also required. */
+  rating?: number | undefined;
   /** Set to true if the item is targeted towards adults. */
   adult?: boolean | undefined;
+  /** Custom label 3 for custom grouping of items in a Shopping campaign. */
+  customLabel3?: string | undefined;
+  /** System in which the size is specified. Recommended for apparel items. */
+  sizeSystem?: string | undefined;
+  /** URL of an image of the item. */
+  imageLink?: string | undefined;
+  /** The item's pattern (e.g. polka dots). */
+  pattern?: string | undefined;
+  /** The weight of the product in the units provided. The value must be between 0 (exclusive) and 2000 (inclusive). */
+  productWeight?: ProductWeight | undefined;
+  /** Custom label 4 for custom grouping of items in a Shopping campaign. */
+  customLabel4?: string | undefined;
+  /** Date on which the item should expire, as specified upon insertion, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. The actual expiration date is exposed in `productstatuses` as [googleExpirationDate](https://support.google.com/merchants/answer/6324499) and might be earlier if `expirationDate` is too far in the future. Note: It may take 2+ days from the expiration date for the item to actually get deleted. */
+  expirationDate?: string | undefined;
+  /** Title of the item. */
+  title?: string | undefined;
+  /** The list of destinations to exclude for this target (corresponds to unchecked check boxes in Merchant Center). Supported values are: - `css_ads_experiences` - `css_organic_experiences` */
+  excludedDestinations?: StringList | undefined;
+  /** Condition of the headline offer. */
+  headlineOfferCondition?: string | undefined;
+  /** Number and amount of installments to pay for an item. */
+  headlineOfferInstallment?: HeadlineOfferInstallment | undefined;
+  /** Bullet points describing the most relevant highlights of a product. */
+  productHighlights?: StringList | undefined;
+  /** Low Price of the CSS Product. */
+  lowPrice?: Price | undefined;
+  /** Link to the headline offer. */
+  headlineOfferLink?: string | undefined;
+  /** The number of identical products in a merchant-defined multipack. */
+  multipack?: string | undefined;
+  /** Technical specification or additional product details. */
+  productDetails?: ProductDetailList | undefined;
+  /** Number of reviews of the product. Required if `rating` is provided. */
+  reviewCount?: string | undefined;
+  /** A list of certificates claimed by the CSS for the given product. */
+  certifications?: CertificationList | undefined;
+  /** Global Trade Item Number ([GTIN](https://support.google.com/merchants/answer/188494#gtin)) of the item. */
+  gtin?: string | undefined;
+  /** Google's category of the item (see [Google product taxonomy](https://support.google.com/merchants/answer/1705911)). When querying products, this field will contain the user provided value. There is currently no way to get back the auto assigned google product categories through the API. */
+  googleProductCategory?: string | undefined;
+  /** The material of which the item is made. */
+  material?: string | undefined;
+  /** URL for the mobile-optimized version of the Product Detail Page of the CSS. */
+  cppMobileLink?: string | undefined;
+  /** Categories of the item (formatted as in [products data specification](https://support.google.com/merchants/answer/6324406)). */
+  productTypes?: StringList | undefined;
+  /** Maximum rating score of the product. Required if `rating` is provided. */
+  maxRating?: string | undefined;
+  /** Custom label 0 for custom grouping of items in a Shopping campaign. */
+  customLabel0?: string | undefined;
+  /** Allows advertisers to override the item URL when the product is shown within the context of Product Ads. */
+  cppAdsRedirect?: string | undefined;
+  /** The cut of the item. It can be used to represent combined size types for apparel items. Maximum two of size types can be provided (see [size type](https://support.google.com/merchants/answer/6324497). */
+  sizeTypes?: StringList | undefined;
+  /** Minimum rating score of the product. Required if `rating` is provided. */
+  minRating?: string | undefined;
+  /** Headline Price of the CSS Product. */
+  headlineOfferShippingPrice?: Price | undefined;
+  /** URL directly linking to your the Product Detail Page of the CSS. */
+  cppLink?: string | undefined;
+  /** The number of CSS Products. */
+  numberOfOffers?: string | undefined;
+  /** The width of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
+  productWidth?: ProductDimension | undefined;
+  /** Size of the item. Only one value is allowed. For variants with different sizes, insert a separate product for each size with the same `itemGroupId` value (see [https://support.google.com/merchants/answer/6324492](size definition)). */
+  size?: string | undefined;
+  /** Custom label 1 for custom grouping of items in a Shopping campaign. */
+  customLabel1?: string | undefined;
   /** Manufacturer Part Number ([MPN](https://support.google.com/merchants/answer/188494#mpn)) of the item. */
   mpn?: string | undefined;
   /** Mobile Link to the headline offer. */
   headlineOfferMobileLink?: string | undefined;
-  /** Average rating score of the product. The value must be within the range of [`min_rating`, `max_rating`], inclusive. When displayed on the product page, this rating is normalized to a scale of [1, 5] with one decimal place. If provided, `review_count`, `min_rating`, and `max_rating` are also required. */
-  rating?: number | undefined;
-  /** Condition of the headline offer. */
-  headlineOfferCondition?: string | undefined;
-  /** Allows advertisers to override the item URL when the product is shown within the context of Product Ads. */
-  cppAdsRedirect?: string | undefined;
-  /** Date on which the item should expire, as specified upon insertion, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. The actual expiration date is exposed in `productstatuses` as [googleExpirationDate](https://support.google.com/merchants/answer/6324499) and might be earlier if `expirationDate` is too far in the future. Note: It may take 2+ days from the expiration date for the item to actually get deleted. */
-  expirationDate?: string | undefined;
-  /** Size of the item. Only one value is allowed. For variants with different sizes, insert a separate product for each size with the same `itemGroupId` value (see [https://support.google.com/merchants/answer/6324492](size definition)). */
-  size?: string | undefined;
-  /** URL of an image of the item. */
-  imageLink?: string | undefined;
-  /** Custom label 2 for custom grouping of items in a Shopping campaign. */
-  customLabel2?: string | undefined;
-  /** Minimum rating score of the product. Required if `rating` is provided. */
-  minRating?: string | undefined;
-  /** The number of identical products in a merchant-defined multipack. */
-  multipack?: string | undefined;
   /** Headline Price of the CSS Product. */
   headlineOfferPrice?: Price | undefined;
-  /** The height of the product in the units provided. The value must be between 0 (exclusive) and 3000 (inclusive). */
-  productHeight?: ProductDimension | undefined;
+  /** Product Related Attributes.[14-36] Brand of the item. */
+  brand?: string | undefined;
+  /** Color of the item. */
+  color?: string | undefined;
+  /** Shared identifier for all variants of the same product. */
+  itemGroupId?: string | undefined;
+  /** High Price of the CSS Product. */
+  highPrice?: Price | undefined;
+  /** Number of periods (months or years) and amount of payment per period for an item with an associated subscription contract. */
+  headlineOfferSubscriptionCost?: HeadlineOfferSubscriptionCost | undefined;
   /** Description of the item. */
   description?: string | undefined;
-  /** The material of which the item is made. */
-  material?: string | undefined;
-  /** The weight of the product in the units provided. The value must be between 0 (exclusive) and 2000 (inclusive). */
-  productWeight?: ProductWeight | undefined;
+  /** Custom label 2 for custom grouping of items in a Shopping campaign. */
+  customLabel2?: string | undefined;
 }
 /** A message that represents custom attributes. Exactly one of `value` or `group_values` must not be empty. */
 export interface CustomAttribute {
+  /** Subattributes within this attribute group. If `group_values` is not empty, `value` must be empty. */
+  groupValues?: CustomAttributeList | undefined;
   /** The value of the attribute. If `value` is not empty, `group_values` must be empty. */
   value?: string | undefined;
   /** The name of the attribute. */
   name?: string | undefined;
-  /** Subattributes within this attribute group. If `group_values` is not empty, `value` must be empty. */
-  groupValues?: CustomAttributeList | undefined;
 }
 export type CustomAttributeList = Array<CustomAttribute>;
 /** The ItemLevelIssue of the product status. */
@@ -387,82 +387,82 @@ export interface ItemLevelIssue {
   applicableCountries?: StringList | undefined;
   /** The destination the issue applies to. */
   destination?: string | undefined;
-  /** The error code of the issue. */
-  code?: string | undefined;
+  /** The attribute's name, if the issue is caused by a single attribute. */
+  attribute?: string | undefined;
+  /** A detailed issue description in English. */
+  detail?: string | undefined;
+  /** The URL of a web page to help with resolving this issue. */
+  documentation?: string | undefined;
   /** A short issue description in English. */
   description?: string | undefined;
   /** Whether the issue can be resolved by the merchant. */
   resolution?: string | undefined;
-  /** The URL of a web page to help with resolving this issue. */
-  documentation?: string | undefined;
-  /** A detailed issue description in English. */
-  detail?: string | undefined;
-  /** The attribute's name, if the issue is caused by a single attribute. */
-  attribute?: string | undefined;
   /** How this issue affects serving of the CSS Product. */
   servability?: string | undefined;
+  /** The error code of the issue. */
+  code?: string | undefined;
 }
 export type ItemLevelIssueList = Array<ItemLevelIssue>;
 /** The destination status of the product status. */
 export interface DestinationStatus {
-  /** List of country codes (ISO 3166-1 alpha-2) where the CSS Product is approved. */
-  approvedCountries?: StringList | undefined;
-  /** List of country codes (ISO 3166-1 alpha-2) where the CSS Product is pending approval. */
-  pendingCountries?: StringList | undefined;
   /** The name of the destination */
   destination?: string | undefined;
   /** List of country codes (ISO 3166-1 alpha-2) where the CSS Product is disapproved. */
   disapprovedCountries?: StringList | undefined;
+  /** List of country codes (ISO 3166-1 alpha-2) where the CSS Product is approved. */
+  approvedCountries?: StringList | undefined;
+  /** List of country codes (ISO 3166-1 alpha-2) where the CSS Product is pending approval. */
+  pendingCountries?: StringList | undefined;
 }
 export type DestinationStatusList = Array<DestinationStatus>;
 /** The status of the Css Product, data validation issues, that is, information about the Css Product computed asynchronously. */
 export interface CssProductStatus {
-  /** Date on which the item has been last updated, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
-  lastUpdateDate?: string | undefined;
-  /** Date on which the item has been created, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
-  creationDate?: string | undefined;
   /** Date on which the item expires, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
   googleExpirationDate?: string | undefined;
   /** A list of all issues associated with the product. */
   itemLevelIssues?: ItemLevelIssueList | undefined;
   /** The intended destinations for the product. */
   destinationStatuses?: DestinationStatusList | undefined;
+  /** Date on which the item has been last updated, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
+  lastUpdateDate?: string | undefined;
+  /** Date on which the item has been created, in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) format. */
+  creationDate?: string | undefined;
 }
 /** The processed CSS Product. */
 export interface CssProduct {
-  /** Output only. Your unique raw identifier for the product. */
-  rawProvidedId?: string | undefined;
-  /** Output only. A list of product attributes. */
-  attributes?: Attributes | undefined;
-  /** Output only. The feed label for the product. */
-  feedLabel?: string | undefined;
   /** The name of the CSS Product. Format: `"accounts/{account}/cssProducts/{css_product}"` */
   name?: string | undefined;
-  /** Output only. The two-letter [ISO 639-1](http://en.wikipedia.org/wiki/ISO_639-1) language code for the product. */
-  contentLanguage?: string | undefined;
+  /** Output only. A list of product attributes. */
+  attributes?: Attributes | undefined;
+  /** Output only. Your unique raw identifier for the product. */
+  rawProvidedId?: string | undefined;
+  /** Output only. The feed label for the product. */
+  feedLabel?: string | undefined;
   /** Output only. A list of custom (CSS-provided) attributes. It can also be used to submit any attribute of the feed specification in its generic form (for example, `{ "name": "size type", "value": "regular" }`). This is useful for submitting attributes not explicitly exposed by the API, such as additional attributes used for Buy on Google. */
   customAttributes?: CustomAttributeList | undefined;
   /** Output only. The status of a product, data validation issues, that is, information about a product computed asynchronously. */
   cssProductStatus?: CssProductStatus | undefined;
+  /** Output only. The two-letter [ISO 639-1](http://en.wikipedia.org/wiki/ISO_639-1) language code for the product. */
+  contentLanguage?: string | undefined;
 }
 /** This resource represents input data you submit for a CSS Product, not the processed CSS Product that you see in CSS Center, in Shopping Ads, or across Google surfaces. */
 export interface CssProductInput {
-  /** Identifier. The name of the CSS Product input. Format: `accounts/{account}/cssProductInputs/{css_product_input}`, where the last section `css_product_input` consists of 3 parts: contentLanguage~feedLabel~offerId. Example: accounts/123/cssProductInputs/de~DE~rawProvidedId123 */
-  name?: string | undefined;
   /** A list of CSS Product attributes. */
   attributes?: Attributes | undefined;
   /** Required. Your unique identifier for the CSS Product. This is the same for the CSS Product input and processed CSS Product. We only allow ids with alphanumerics, underscores and dashes. See the [products feed specification](https://support.google.com/merchants/answer/188494#id) for details. */
   rawProvidedId?: string | undefined;
-  /** Output only. The name of the processed CSS Product. Format: `accounts/{account}/cssProducts/{css_product}` " */
-  finalName?: string | undefined;
   /** Required. The two-letter [ISO 639-1](http://en.wikipedia.org/wiki/ISO_639-1) language code for the CSS Product. */
   contentLanguage?: string | undefined;
-  /** DEPRECATED. Use expiration_date instead. Represents the existing version (freshness) of the CSS Product, which can be used to preserve the right order when multiple updates are done at the same time. This field must not be set to the future time. If set, the update is prevented if a newer version of the item already exists in our system (that is the last update time of the existing CSS products is later than the freshness time set in the update). If the update happens, the last update time is then set to this freshness time. If not set, the update will not be prevented and the last update time will default to when this request was received by the CSS API. If the operation is prevented, the aborted exception will be thrown. */
-  freshnessTime?: string | undefined;
-  /** A list of custom (CSS-provided) attributes. It can also be used for submitting any attribute of the feed specification in its generic form (for example: `{ "name": "size type", "value": "regular" }`). This is useful for submitting attributes not explicitly exposed by the API, such as additional attributes used for Buy on Google. */
-  customAttributes?: CustomAttributeList | undefined;
   /** Required. The [feed label](https://developers.google.com/shopping-content/guides/products/feed-labels) for the CSS Product. Feed Label is synonymous to "target country" and hence should always be a valid region code. For example: 'DE' for Germany, 'FR' for France. */
   feedLabel?: string | undefined;
+  /** DEPRECATED. Use expiration_date instead. Represents the existing version (freshness) of the CSS Product, which can be used to preserve the right order when multiple updates are done at the same time. This field must not be set to the future time. If set, the update is prevented if a newer version of the item already exists in our system (that is the last update time of the existing CSS products is later than the freshness time set in the update). If the update happens, the last update time is then set to this freshness time. If not set, the update will not be prevented and the last update time will default to when this request was received by the CSS API. If the operation is prevented, the aborted exception will be thrown. */
+  freshnessTime?: string | undefined;
+  /** Output only. The name of the processed CSS Product. Format: `accounts/{account}/cssProducts/{css_product}` " */
+  finalName?: string | undefined;
+  /** A list of custom (CSS-provided) attributes. It can also be used for submitting any attribute of the feed specification in its generic form (for example: `{ "name": "size type", "value": "regular" }`). This is useful for submitting attributes not explicitly exposed by the API, such as additional attributes used for Buy on Google. */
+  customAttributes?: CustomAttributeList | undefined;
+  /** Identifier. The name of the CSS Product input. Format: `accounts/{account}/cssProductInputs/{css_product_input}`, where the last section `css_product_input` consists of 3 parts: contentLanguage~feedLabel~offerId. Example: accounts/123/cssProductInputs/de~DE~rawProvidedId123 */
+  name?: string | undefined;
 }
 export interface InsertAccountsCssProductInputsRequest extends CssProductInput {
   /** Selector specifying which fields to include in a partial response. */
@@ -495,10 +495,10 @@ export interface ListAccountsLabelsRequest {
   fields?: string | undefined;
   /** A page token, received from a previous `ListAccountLabels` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAccountLabels` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. The parent account. Format: accounts/{account} */
-  parent: string;
   /** The maximum number of labels to return. The service may return fewer than this value. If unspecified, at most 50 labels will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
   pageSize?: number | undefined;
+  /** Required. The parent account. Format: accounts/{account} */
+  parent: string;
 }
 export type AccountLabelList = Array<AccountLabel>;
 /** Response message for the `ListAccountLabels` method. */
@@ -520,28 +520,28 @@ export interface ListAccountsQuotasRequest {
 }
 /** The method details per method in the CSS API. */
 export interface MethodDetails {
-  /** Output only. The API version that the method belongs to. */
-  version?: string | undefined;
-  /** Output only. The name of the method for example `cssproductsservice.listcssproducts`. */
-  method?: string | undefined;
   /** Output only. The sub-API that the method belongs to. In the CSS API, this is always `css`. */
   subapi?: string | undefined;
+  /** Output only. The API version that the method belongs to. */
+  version?: string | undefined;
   /** Output only. The path for the method such as `v1/cssproductsservice.listcssproducts`. */
   path?: string | undefined;
+  /** Output only. The name of the method for example `cssproductsservice.listcssproducts`. */
+  method?: string | undefined;
 }
 export type MethodDetailsList = Array<MethodDetails>;
 /** The group information for methods in the CSS API. The quota is shared between all methods in the group. Even if none of the methods within the group have usage the information for the group is returned. */
 export interface QuotaGroup {
+  /** Identifier. The resource name of the quota group. Format: accounts/{account}/quotas/{group} Example: `accounts/12345678/quotas/css-products-insert` Note: The {group} part is not guaranteed to follow a specific pattern. */
+  name?: string | undefined;
   /** Output only. The maximum number of calls allowed per minute for the group. */
   quotaMinuteLimit?: string | undefined;
-  /** Output only. List of all methods group quota applies to. */
-  methodDetails?: MethodDetailsList | undefined;
   /** Output only. The current quota usage, meaning the number of calls already made on a given day to the methods in the group. The daily quota limits reset at 12:00 PM midday UTC. */
   quotaUsage?: string | undefined;
   /** Output only. The maximum number of calls allowed per day for the group. */
   quotaLimit?: string | undefined;
-  /** Identifier. The resource name of the quota group. Format: accounts/{account}/quotas/{group} Example: `accounts/12345678/quotas/css-products-insert` Note: The {group} part is not guaranteed to follow a specific pattern. */
-  name?: string | undefined;
+  /** Output only. List of all methods group quota applies to. */
+  methodDetails?: MethodDetailsList | undefined;
 }
 export type QuotaGroupList = Array<QuotaGroup>;
 /** Response message for the ListMethodGroups method. */
@@ -554,6 +554,8 @@ export interface ListQuotaGroupsResponse {
 export interface ListChildAccountsAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. The maximum number of accounts to return. The service may return fewer than this value. If unspecified, at most 50 accounts will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
+  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListChildAccounts` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListChildAccounts` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The parent account. Must be a CSS group or domain. Format: accounts/{account} */
@@ -562,24 +564,22 @@ export interface ListChildAccountsAccountsRequest {
   labelId?: string | undefined;
   /** If set, only the MC accounts with the given name (case sensitive) will be returned. */
   fullName?: string | undefined;
-  /** Optional. The maximum number of accounts to return. The service may return fewer than this value. If unspecified, at most 50 accounts will be returned. The maximum value is 100; values above 100 will be coerced to 100. */
-  pageSize?: number | undefined;
 }
 export type AccountList = Array<Account>;
 /** Response message for the `ListChildAccounts` method. */
 export interface ListChildAccountsResponse {
-  /** The CSS/MC accounts returned for the specified CSS parent account. */
-  accounts?: AccountList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** The CSS/MC accounts returned for the specified CSS parent account. */
+  accounts?: AccountList | undefined;
 }
 export interface PatchAccountsCssProductInputsRequest extends Omit<CssProductInput, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The list of CSS product attributes to be updated. If the update mask is omitted, then it is treated as implied field mask equivalent to all fields that are populated (have a non-empty value). Attributes specified in the update mask without a value specified in the body will be deleted from the CSS product. Update mask can only be specified for top level fields in attributes and custom attributes. To specify the update mask for custom attributes you need to add the `custom_attribute.` prefix. Providing special "*" value for full CSS product replacement is not supported. */
-  updateMask?: string | undefined;
   /** Identifier. The name of the CSS Product input. Format: `accounts/{account}/cssProductInputs/{css_product_input}`, where the last section `css_product_input` consists of 3 parts: contentLanguage~feedLabel~offerId. Example: accounts/123/cssProductInputs/de~DE~rawProvidedId123 */
   name: string;
+  /** The list of CSS product attributes to be updated. If the update mask is omitted, then it is treated as implied field mask equivalent to all fields that are populated (have a non-empty value). Attributes specified in the update mask without a value specified in the body will be deleted from the CSS product. Update mask can only be specified for top level fields in attributes and custom attributes. To specify the update mask for custom attributes you need to add the `custom_attribute.` prefix. Providing special "*" value for full CSS product replacement is not supported. */
+  updateMask?: string | undefined;
 }
 export interface PatchAccountsLabelsRequest extends Omit<AccountLabel, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -900,8 +900,8 @@ function __c1(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -941,10 +941,10 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          method: S.optional(S.String),
           subapi: S.optional(S.String),
+          version: S.optional(S.String),
           path: S.optional(S.String),
+          method: S.optional(S.String),
         }),
       ).annotate({ identifier: "MethodDetails" });
     case 2:
@@ -952,11 +952,11 @@ function __c2(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
+          name: S.optional(S.String),
           quotaMinuteLimit: S.optional(S.String),
-          methodDetails: S.optional(__S(34, __c2, 2)),
           quotaUsage: S.optional(S.String),
           quotaLimit: S.optional(S.String),
-          name: S.optional(S.String),
+          methodDetails: S.optional(__S(34, __c2, 2)),
         }),
       ).annotate({ identifier: "QuotaGroup" });
     case 4:
@@ -976,11 +976,11 @@ function __c3(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           labelId: S.optional(S.String.pipe(T.Query())),
           fullName: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -994,8 +994,8 @@ function __c3(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accounts: S.optional(__S(49, __c3, 1)),
           nextPageToken: S.optional(S.String),
+          accounts: S.optional(__S(49, __c3, 1)),
         }),
       ).annotate({ identifier: "ListChildAccountsResponse" });
   }
@@ -1008,8 +1008,8 @@ function __c4(j: number): any {
           __S(304, __c19, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({ method: "PATCH", uri: "v1/{+name}", baseUrl: "https://css.googleapis.com/" }),
@@ -1085,11 +1085,11 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          labelType: S.optional(S.String),
-          name: S.optional(S.String),
-          displayName: S.optional(S.String),
           description: S.optional(S.String),
+          name: S.optional(S.String),
           accountId: S.optional(S.String),
+          labelType: S.optional(S.String),
+          displayName: S.optional(S.String),
           labelId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AccountLabel" });
@@ -1147,14 +1147,14 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          parent: S.optional(S.String),
+          accountType: S.optional(S.String),
           fullName: S.optional(S.String),
-          automaticLabelIds: S.optional(__S(224, __c14, 0)),
-          homepageUri: S.optional(S.String),
           labelIds: S.optional(__S(224, __c14, 0)),
           name: S.optional(S.String),
+          parent: S.optional(S.String),
+          automaticLabelIds: S.optional(__S(224, __c14, 0)),
           displayName: S.optional(S.String),
-          accountType: S.optional(S.String),
+          homepageUri: S.optional(S.String),
         }),
       ).annotate({ identifier: "Account" });
   }
@@ -1185,13 +1185,13 @@ function __c16(j: number): any {
         S.Struct({
           applicableCountries: S.optional(__S(224, __c14, 0)),
           destination: S.optional(S.String),
-          code: S.optional(S.String),
+          attribute: S.optional(S.String),
+          detail: S.optional(S.String),
+          documentation: S.optional(S.String),
           description: S.optional(S.String),
           resolution: S.optional(S.String),
-          documentation: S.optional(S.String),
-          detail: S.optional(S.String),
-          attribute: S.optional(S.String),
           servability: S.optional(S.String),
+          code: S.optional(S.String),
         }),
       ).annotate({ identifier: "ItemLevelIssue" });
     case 1:
@@ -1199,10 +1199,10 @@ function __c16(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          approvedCountries: S.optional(__S(224, __c14, 0)),
-          pendingCountries: S.optional(__S(224, __c14, 0)),
           destination: S.optional(S.String),
           disapprovedCountries: S.optional(__S(224, __c14, 0)),
+          approvedCountries: S.optional(__S(224, __c14, 0)),
+          pendingCountries: S.optional(__S(224, __c14, 0)),
         }),
       ).annotate({ identifier: "DestinationStatus" });
     case 3:
@@ -1210,23 +1210,23 @@ function __c16(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          lastUpdateDate: S.optional(S.String),
-          creationDate: S.optional(S.String),
           googleExpirationDate: S.optional(S.String),
           itemLevelIssues: S.optional(__S(257, __c16, 1)),
           destinationStatuses: S.optional(__S(259, __c16, 3)),
+          lastUpdateDate: S.optional(S.String),
+          creationDate: S.optional(S.String),
         }),
       ).annotate({ identifier: "CssProductStatus" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          rawProvidedId: S.optional(S.String),
-          attributes: S.optional(__S(281, __c17, 9)),
-          feedLabel: S.optional(S.String),
           name: S.optional(S.String),
-          contentLanguage: S.optional(S.String),
+          attributes: S.optional(__S(281, __c17, 9)),
+          rawProvidedId: S.optional(S.String),
+          feedLabel: S.optional(S.String),
           customAttributes: S.optional(__S(283, __c17, 11)),
           cssProductStatus: S.optional(__S(260, __c16, 4)),
+          contentLanguage: S.optional(S.String),
         }),
       ).annotate({ identifier: "CssProduct" });
   }
@@ -1243,19 +1243,26 @@ function __c17(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          value: S.optional(S.Number),
+          unit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ProductWeight" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           currencyCode: S.optional(S.String),
           amountMicros: S.optional(S.String),
         }),
       ).annotate({ identifier: "Price" });
-    case 2:
+    case 3:
       return S.suspend(() =>
         S.Struct({
-          period: S.optional(S.String),
-          amount: S.optional(__S(273, __c17, 1)),
-          periodLength: S.optional(S.String),
+          amount: S.optional(__S(274, __c17, 2)),
+          months: S.optional(S.String),
+          downpayment: S.optional(__S(274, __c17, 2)),
         }),
-      ).annotate({ identifier: "HeadlineOfferSubscriptionCost" });
-    case 3:
+      ).annotate({ identifier: "HeadlineOfferInstallment" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           sectionName: S.optional(S.String),
@@ -1263,16 +1270,8 @@ function __c17(j: number): any {
           attributeName: S.optional(S.String),
         }),
       ).annotate({ identifier: "ProductDetail" });
-    case 4:
-      return S.Array(__S(275, __c17, 3));
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          months: S.optional(S.String),
-          downpayment: S.optional(__S(273, __c17, 1)),
-          amount: S.optional(__S(273, __c17, 1)),
-        }),
-      ).annotate({ identifier: "HeadlineOfferInstallment" });
+      return S.Array(__S(276, __c17, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -1286,75 +1285,76 @@ function __c17(j: number): any {
     case 8:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(S.Number),
-          unit: S.optional(S.String),
+          periodLength: S.optional(S.String),
+          period: S.optional(S.String),
+          amount: S.optional(__S(274, __c17, 2)),
         }),
-      ).annotate({ identifier: "ProductWeight" });
+      ).annotate({ identifier: "HeadlineOfferSubscriptionCost" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          productTypes: S.optional(__S(224, __c14, 0)),
-          headlineOfferLink: S.optional(S.String),
-          productLength: S.optional(__S(272, __c17, 0)),
-          maxRating: S.optional(S.String),
-          additionalImageLinks: S.optional(__S(224, __c14, 0)),
-          headlineOfferSubscriptionCost: S.optional(__S(274, __c17, 2)),
-          lowPrice: S.optional(__S(273, __c17, 1)),
-          cppMobileLink: S.optional(S.String),
-          productDetails: S.optional(__S(276, __c17, 4)),
-          gtin: S.optional(S.String),
-          productHighlights: S.optional(__S(224, __c14, 0)),
-          ageGroup: S.optional(S.String),
-          color: S.optional(S.String),
-          excludedDestinations: S.optional(__S(224, __c14, 0)),
-          pause: S.optional(S.String),
-          customLabel0: S.optional(S.String),
-          cppLink: S.optional(S.String),
-          highPrice: S.optional(__S(273, __c17, 1)),
           isBundle: S.optional(S.Boolean),
-          pattern: S.optional(S.String),
-          sizeTypes: S.optional(__S(224, __c14, 0)),
-          gender: S.optional(S.String),
-          googleProductCategory: S.optional(S.String),
-          itemGroupId: S.optional(S.String),
-          numberOfOffers: S.optional(S.String),
           includedDestinations: S.optional(__S(224, __c14, 0)),
-          customLabel1: S.optional(S.String),
-          reviewCount: S.optional(S.String),
-          sizeSystem: S.optional(S.String),
-          customLabel4: S.optional(S.String),
-          productWidth: S.optional(__S(272, __c17, 0)),
-          headlineOfferShippingPrice: S.optional(__S(273, __c17, 1)),
-          title: S.optional(S.String),
-          customLabel3: S.optional(S.String),
-          headlineOfferInstallment: S.optional(__S(277, __c17, 5)),
-          brand: S.optional(S.String),
-          certifications: S.optional(__S(279, __c17, 7)),
+          ageGroup: S.optional(S.String),
+          additionalImageLinks: S.optional(__S(224, __c14, 0)),
+          productHeight: S.optional(__S(272, __c17, 0)),
+          pause: S.optional(S.String),
+          productLength: S.optional(__S(272, __c17, 0)),
+          gender: S.optional(S.String),
+          rating: S.optional(S.Number),
           adult: S.optional(S.Boolean),
+          customLabel3: S.optional(S.String),
+          sizeSystem: S.optional(S.String),
+          imageLink: S.optional(S.String),
+          pattern: S.optional(S.String),
+          productWeight: S.optional(__S(273, __c17, 1)),
+          customLabel4: S.optional(S.String),
+          expirationDate: S.optional(S.String),
+          title: S.optional(S.String),
+          excludedDestinations: S.optional(__S(224, __c14, 0)),
+          headlineOfferCondition: S.optional(S.String),
+          headlineOfferInstallment: S.optional(__S(275, __c17, 3)),
+          productHighlights: S.optional(__S(224, __c14, 0)),
+          lowPrice: S.optional(__S(274, __c17, 2)),
+          headlineOfferLink: S.optional(S.String),
+          multipack: S.optional(S.String),
+          productDetails: S.optional(__S(277, __c17, 5)),
+          reviewCount: S.optional(S.String),
+          certifications: S.optional(__S(279, __c17, 7)),
+          gtin: S.optional(S.String),
+          googleProductCategory: S.optional(S.String),
+          material: S.optional(S.String),
+          cppMobileLink: S.optional(S.String),
+          productTypes: S.optional(__S(224, __c14, 0)),
+          maxRating: S.optional(S.String),
+          customLabel0: S.optional(S.String),
+          cppAdsRedirect: S.optional(S.String),
+          sizeTypes: S.optional(__S(224, __c14, 0)),
+          minRating: S.optional(S.String),
+          headlineOfferShippingPrice: S.optional(__S(274, __c17, 2)),
+          cppLink: S.optional(S.String),
+          numberOfOffers: S.optional(S.String),
+          productWidth: S.optional(__S(272, __c17, 0)),
+          size: S.optional(S.String),
+          customLabel1: S.optional(S.String),
           mpn: S.optional(S.String),
           headlineOfferMobileLink: S.optional(S.String),
-          rating: S.optional(S.Number),
-          headlineOfferCondition: S.optional(S.String),
-          cppAdsRedirect: S.optional(S.String),
-          expirationDate: S.optional(S.String),
-          size: S.optional(S.String),
-          imageLink: S.optional(S.String),
-          customLabel2: S.optional(S.String),
-          minRating: S.optional(S.String),
-          multipack: S.optional(S.String),
-          headlineOfferPrice: S.optional(__S(273, __c17, 1)),
-          productHeight: S.optional(__S(272, __c17, 0)),
+          headlineOfferPrice: S.optional(__S(274, __c17, 2)),
+          brand: S.optional(S.String),
+          color: S.optional(S.String),
+          itemGroupId: S.optional(S.String),
+          highPrice: S.optional(__S(274, __c17, 2)),
+          headlineOfferSubscriptionCost: S.optional(__S(280, __c17, 8)),
           description: S.optional(S.String),
-          material: S.optional(S.String),
-          productWeight: S.optional(__S(280, __c17, 8)),
+          customLabel2: S.optional(S.String),
         }),
       ).annotate({ identifier: "Attributes" });
     case 10:
       return S.suspend(() =>
         S.Struct({
+          groupValues: S.optional(S.suspend(() => __S(283, __c17, 11))),
           value: S.optional(S.String),
           name: S.optional(S.String),
-          groupValues: S.optional(S.suspend(() => __S(283, __c17, 11))),
         }),
       ).annotate({ identifier: "CustomAttribute" });
     case 11:
@@ -1387,14 +1387,14 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           attributes: S.optional(__S(281, __c17, 9)),
           rawProvidedId: S.optional(S.String),
-          finalName: S.optional(S.String),
           contentLanguage: S.optional(S.String),
-          freshnessTime: S.optional(S.String),
-          customAttributes: S.optional(__S(283, __c17, 11)),
           feedLabel: S.optional(S.String),
+          freshnessTime: S.optional(S.String),
+          finalName: S.optional(S.String),
+          customAttributes: S.optional(__S(283, __c17, 11)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CssProductInput" });
   }

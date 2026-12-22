@@ -116,15 +116,23 @@ export class NotFound
   declare readonly headers?: { readonly [key: string]: string };
 }
 
+export type DatastoreStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "CREATING"
+  | "ACTIVE"
+  | "UPDATING"
+  | "DELETING";
 export type StringList = Array<string>;
+/** Volume message captures user inputs for creation of file services managed by GCVE */
+export interface GoogleVmwareFileService {}
 /** Third party file service configuration */
 export interface ThirdPartyFileService {
-  /** Required. Server IP addresses of the NFS file service. NFS v3, provide a single IP address or DNS name. Multiple servers can be supported in future when NFS 4.1 protocol support is enabled. */
-  servers?: StringList | undefined;
   /** Required. Required to identify vpc peering used for NFS access network name of NFS's vpc e.g. projects/project-id/global/networks/my-network_id */
   network?: string | undefined;
   /** Required. Required Mount Folder name */
   fileShare?: string | undefined;
+  /** Required. Server IP addresses of the NFS file service. NFS v3, provide a single IP address or DNS name. Multiple servers can be supported in future when NFS 4.1 protocol support is enabled. */
+  servers?: StringList | undefined;
 }
 /** Google service file service configuration */
 export interface GoogleFileService {
@@ -133,39 +141,31 @@ export interface GoogleFileService {
   /** Google netapp volume resource name e.g. projects/my-project/locations/me-west1-b/volumes/my-volume */
   netappVolume?: string | undefined;
 }
-/** Volume message captures user inputs for creation of file services managed by GCVE */
-export interface GoogleVmwareFileService {}
 /** The NFS datastore configuration. */
 export interface NfsDatastore {
+  /** GCVE file service configuration */
+  googleVmwareFileService?: GoogleVmwareFileService | undefined;
   /** Third party file service configuration */
   thirdPartyFileService?: ThirdPartyFileService | undefined;
   /** Google file service configuration */
   googleFileService?: GoogleFileService | undefined;
-  /** GCVE file service configuration */
-  googleVmwareFileService?: GoogleVmwareFileService | undefined;
 }
-export type DatastoreStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "CREATING"
-  | "ACTIVE"
-  | "UPDATING"
-  | "DELETING";
 /** Represents a datastore resource. */
 export interface Datastore {
-  /** Required. Settings for the NFS datastore. */
-  nfsDatastore?: NfsDatastore | undefined;
+  /** Output only. Creation time of this resource. */
+  createTime?: string | undefined;
   /** Output only. Last update time of this resource. */
   updateTime?: string | undefined;
-  /** Output only. Clusters to which the datastore is attached. */
-  clusters?: StringList | undefined;
   /** Output only. Identifier. The resource name of this datastore. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/datastores/datastore` */
   name?: string | undefined;
   /** Optional. User-provided description for this datastore */
   description?: string | undefined;
-  /** Output only. Creation time of this resource. */
-  createTime?: string | undefined;
   /** Output only. The state of the Datastore. */
   state?: DatastoreStateEnum | (string & {}) | undefined;
+  /** Output only. Clusters to which the datastore is attached. */
+  clusters?: StringList | undefined;
+  /** Required. Settings for the NFS datastore. */
+  nfsDatastore?: NfsDatastore | undefined;
   /** Output only. System-generated unique identifier for the resource. */
   uid?: string | undefined;
   /** Optional. Checksum that may be sent on update and delete requests to ensure that the user-provided value is up to date before the server processes a request. The server computes checksums based on the value of other fields in the request. */
@@ -174,12 +174,12 @@ export interface Datastore {
 export interface CreateProjectsLocationsDatastoresRequest extends Datastore {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. The resource name of the location to create the new datastore in. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
+  parent: string;
   /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The user-provided identifier of the datastore to be created. This identifier must be unique among each `Datastore` within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
   datastoreId?: string | undefined;
-  /** Required. The resource name of the location to create the new datastore in. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
-  parent: string;
 }
 export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
@@ -194,17 +194,23 @@ export interface Status {
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
-  metadata?: DocumentMap | undefined;
   /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
   done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
-  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
-  name?: string | undefined;
   /** The error result of the operation in case of failure or cancellation. */
   error?: Status | undefined;
+  /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
+  name?: string | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
+  metadata?: DocumentMap | undefined;
 }
+export type NetworkPeeringStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "INACTIVE"
+  | "ACTIVE"
+  | "CREATING"
+  | "DELETING";
 export type NetworkPeeringPeerNetworkTypeEnum =
   | "PEER_NETWORK_TYPE_UNSPECIFIED"
   | "STANDARD"
@@ -215,56 +221,50 @@ export type NetworkPeeringPeerNetworkTypeEnum =
   | "DELL_POWERSCALE"
   | "GOOGLE_CLOUD_NETAPP_VOLUMES"
   | "GOOGLE_CLOUD_FILESTORE_INSTANCES";
-export type NetworkPeeringStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "INACTIVE"
-  | "ACTIVE"
-  | "CREATING"
-  | "DELETING";
 /** Details of a network peering. */
 export interface NetworkPeering {
-  /** Output only. Last update time of this resource. */
-  updateTime?: string | undefined;
-  /** Output only. Output Only. Details about the current state of the network peering. */
-  stateDetails?: string | undefined;
-  /** Output only. Identifier. The resource name of the network peering. NetworkPeering is a global resource and location can only be global. Resource names are scheme-less URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global/networkPeerings/my-peering` */
-  name?: string | undefined;
-  /** Optional. True if custom routes are imported from the peered network; false otherwise. The default value is true. */
-  importCustomRoutes?: boolean | undefined;
-  /** Required. The relative resource name of the VMware Engine network. Specify the name in the following form: `projects/{project}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` where `{project}` can either be a project number or a project ID. */
-  vmwareEngineNetwork?: string | undefined;
-  /** Required. The type of the network to peer with the VMware Engine network. */
-  peerNetworkType?: NetworkPeeringPeerNetworkTypeEnum | (string & {}) | undefined;
-  /** Optional. True if custom routes are exported to the peered network; false otherwise. The default value is true. */
-  exportCustomRoutes?: boolean | undefined;
-  /** Output only. System-generated unique identifier for the resource. */
-  uid?: string | undefined;
   /** Optional. Maximum transmission unit (MTU) in bytes. The default value is `1500`. If a value of `0` is provided for this field, VMware Engine uses the default value instead. */
   peerMtu?: number | undefined;
-  /** Optional. True if full mesh connectivity is created and managed automatically between peered networks; false otherwise. Currently this field is always true because Google Compute Engine automatically creates and manages subnetwork routes between two VPC networks when peering state is 'ACTIVE'. */
-  exchangeSubnetRoutes?: boolean | undefined;
-  /** Required. The relative resource name of the network to peer with a standard VMware Engine network. The provided network can be a consumer VPC network or another standard VMware Engine network. If the `peer_network_type` is VMWARE_ENGINE_NETWORK, specify the name in the form: `projects/{project}/locations/global/vmwareEngineNetworks/{vmware_engine_network_id}`. Otherwise specify the name in the form: `projects/{project}/global/networks/{network_id}`, where `{project}` can either be a project number or a project ID. */
-  peerNetwork?: string | undefined;
   /** Optional. User-provided description for this network peering. */
   description?: string | undefined;
-  /** Output only. Creation time of this resource. */
-  createTime?: string | undefined;
+  /** Output only. System-generated unique identifier for the resource. */
+  uid?: string | undefined;
   /** Optional. True if all subnet routes with public IP address range are imported; false otherwise. The default value is true. IPv4 special-use ranges (https://en.wikipedia.org/wiki/IPv4#Special_addresses) are always imported to peers and are not controlled by this field. */
   importCustomRoutesWithPublicIp?: boolean | undefined;
+  /** Output only. Output Only. Details about the current state of the network peering. */
+  stateDetails?: string | undefined;
   /** Optional. True if all subnet routes with a public IP address range are exported; false otherwise. The default value is true. IPv4 special-use ranges (https://en.wikipedia.org/wiki/IPv4#Special_addresses) are always exported to peers and are not controlled by this field. */
   exportCustomRoutesWithPublicIp?: boolean | undefined;
+  /** Required. The relative resource name of the network to peer with a standard VMware Engine network. The provided network can be a consumer VPC network or another standard VMware Engine network. If the `peer_network_type` is VMWARE_ENGINE_NETWORK, specify the name in the form: `projects/{project}/locations/global/vmwareEngineNetworks/{vmware_engine_network_id}`. Otherwise specify the name in the form: `projects/{project}/global/networks/{network_id}`, where `{project}` can either be a project number or a project ID. */
+  peerNetwork?: string | undefined;
+  /** Required. The relative resource name of the VMware Engine network. Specify the name in the following form: `projects/{project}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` where `{project}` can either be a project number or a project ID. */
+  vmwareEngineNetwork?: string | undefined;
   /** Output only. State of the network peering. This field has a value of 'ACTIVE' when there's a matching configuration in the peer network. New values may be added to this enum when appropriate. */
   state?: NetworkPeeringStateEnum | (string & {}) | undefined;
+  /** Output only. Identifier. The resource name of the network peering. NetworkPeering is a global resource and location can only be global. Resource names are scheme-less URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global/networkPeerings/my-peering` */
+  name?: string | undefined;
+  /** Output only. Creation time of this resource. */
+  createTime?: string | undefined;
+  /** Optional. True if custom routes are exported to the peered network; false otherwise. The default value is true. */
+  exportCustomRoutes?: boolean | undefined;
+  /** Optional. True if full mesh connectivity is created and managed automatically between peered networks; false otherwise. Currently this field is always true because Google Compute Engine automatically creates and manages subnetwork routes between two VPC networks when peering state is 'ACTIVE'. */
+  exchangeSubnetRoutes?: boolean | undefined;
+  /** Output only. Last update time of this resource. */
+  updateTime?: string | undefined;
+  /** Required. The type of the network to peer with the VMware Engine network. */
+  peerNetworkType?: NetworkPeeringPeerNetworkTypeEnum | (string & {}) | undefined;
+  /** Optional. True if custom routes are imported from the peered network; false otherwise. The default value is true. */
+  importCustomRoutes?: boolean | undefined;
 }
 export interface CreateProjectsLocationsNetworkPeeringsRequest extends NetworkPeering {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
+  validateOnly?: boolean | undefined;
   /** Required. The resource name of the location to create the new network peering in. This value is always `global`, because `NetworkPeering` is a global resource. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global` */
   parent: string;
   /** Required. The user-provided identifier of the new `NetworkPeering`. This identifier must be unique among `NetworkPeering` resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
   networkPeeringId?: string | undefined;
-  /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
-  validateOnly?: boolean | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
@@ -282,39 +282,49 @@ export interface NetworkService {
 }
 /** Represents a network policy resource. Network policies are regional resources. You can use a network policy to enable or disable internet access and external IP access. Network policies are associated with a VMware Engine network, which might span across regions. For a given region, a network policy applies to all private clouds in the VMware Engine network associated with the policy. */
 export interface NetworkPolicy {
-  /** Optional. The relative resource name of the VMware Engine network. Specify the name in the following form: `projects/{project}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` where `{project}` can either be a project number or a project ID. */
-  vmwareEngineNetwork?: string | undefined;
-  /** Output only. Creation time of this resource. */
-  createTime?: string | undefined;
-  /** Optional. User-provided description for this network policy. */
-  description?: string | undefined;
-  /** Network service that allows External IP addresses to be assigned to VMware workloads. This service can only be enabled when `internet_access` is also enabled. */
-  externalIp?: NetworkService | undefined;
-  /** Required. IP address range in CIDR notation used to create internet access and external IP access. An RFC 1918 CIDR block, with a "/26" prefix, is required. The range cannot overlap with any prefixes either in the consumer VPC network or in use by the private clouds attached to that VPC network. */
-  edgeServicesCidr?: string | undefined;
-  /** Network service that allows VMware workloads to access the internet. */
-  internetAccess?: NetworkService | undefined;
-  /** Output only. The canonical name of the VMware Engine network in the form: `projects/{project_number}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` */
-  vmwareEngineNetworkCanonical?: string | undefined;
   /** Output only. Last update time of this resource. */
   updateTime?: string | undefined;
-  /** Output only. Identifier. The resource name of this network policy. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/networkPolicies/my-network-policy` */
-  name?: string | undefined;
   /** Output only. System-generated unique identifier for the resource. */
   uid?: string | undefined;
+  /** Output only. The canonical name of the VMware Engine network in the form: `projects/{project_number}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` */
+  vmwareEngineNetworkCanonical?: string | undefined;
+  /** Optional. The relative resource name of the VMware Engine network. Specify the name in the following form: `projects/{project}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` where `{project}` can either be a project number or a project ID. */
+  vmwareEngineNetwork?: string | undefined;
+  /** Required. IP address range in CIDR notation used to create internet access and external IP access. An RFC 1918 CIDR block, with a "/26" prefix, is required. The range cannot overlap with any prefixes either in the consumer VPC network or in use by the private clouds attached to that VPC network. */
+  edgeServicesCidr?: string | undefined;
+  /** Network service that allows External IP addresses to be assigned to VMware workloads. This service can only be enabled when `internet_access` is also enabled. */
+  externalIp?: NetworkService | undefined;
+  /** Network service that allows VMware workloads to access the internet. */
+  internetAccess?: NetworkService | undefined;
+  /** Optional. User-provided description for this network policy. */
+  description?: string | undefined;
+  /** Output only. Creation time of this resource. */
+  createTime?: string | undefined;
+  /** Output only. Identifier. The resource name of this network policy. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/networkPolicies/my-network-policy` */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsNetworkPoliciesRequest extends NetworkPolicy {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the location (region) to create the new network policy in. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
-  parent: string;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
+  /** Required. The resource name of the location (region) to create the new network policy in. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
+  parent: string;
   /** Required. The user-provided identifier of the network policy to be created. This identifier must be unique within parent `projects/{my-project}/locations/{us-central1}/networkPolicies` and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
   networkPolicyId?: string | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
+/** An IP range provided in any one of the supported formats. */
+export interface IpRange {
+  /** An IP address range in the CIDR format. For example: `10.0.0.0/24`. */
+  ipAddressRange?: string | undefined;
+  /** The name of an `ExternalAddress` resource. The external address must have been reserved in the scope of this external access rule's parent network policy. Provide the external address name in the form of `projects/{project}/locations/{location}/privateClouds/{private_cloud}/externalAddresses/{external_address}`. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/externalAddresses/my-address`. */
+  externalAddress?: string | undefined;
+  /** A single IP address. For example: `10.0.0.5`. */
+  ipAddress?: string | undefined;
+}
+export type IpRangeList = Array<IpRange>;
 export type ExternalAccessRuleActionEnum = "ACTION_UNSPECIFIED" | "ALLOW" | "DENY";
 export type ExternalAccessRuleStateEnum =
   | "STATE_UNSPECIFIED"
@@ -322,56 +332,76 @@ export type ExternalAccessRuleStateEnum =
   | "CREATING"
   | "UPDATING"
   | "DELETING";
-/** An IP range provided in any one of the supported formats. */
-export interface IpRange {
-  /** A single IP address. For example: `10.0.0.5`. */
-  ipAddress?: string | undefined;
-  /** An IP address range in the CIDR format. For example: `10.0.0.0/24`. */
-  ipAddressRange?: string | undefined;
-  /** The name of an `ExternalAddress` resource. The external address must have been reserved in the scope of this external access rule's parent network policy. Provide the external address name in the form of `projects/{project}/locations/{location}/privateClouds/{private_cloud}/externalAddresses/{external_address}`. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/externalAddresses/my-address`. */
-  externalAddress?: string | undefined;
-}
-export type IpRangeList = Array<IpRange>;
 /** External access firewall rules for filtering incoming traffic destined to `ExternalAddress` resources. */
 export interface ExternalAccessRule {
+  /** A list of source ports to which the external access rule applies. This field is only applicable for the UDP or TCP protocol. Each entry must be either an integer or a range. For example: `["22"]`, `["80","443"]`, or `["12345-12349"]`. To match all source ports, specify `["0-65535"]`. */
+  sourcePorts?: StringList | undefined;
+  /** If destination ranges are specified, the external access rule applies only to the traffic that has a destination IP address in these ranges. The specified IP addresses must have reserved external IP addresses in the scope of the parent network policy. To match all external IP addresses in the scope of the parent network policy, specify `0.0.0.0/0`. To match a specific external IP address, specify it using the `IpRange.external_address` property. */
+  destinationIpRanges?: IpRangeList | undefined;
   /** The IP protocol to which the external access rule applies. This value can be one of the following three protocol strings (not case-sensitive): `tcp`, `udp`, or `icmp`. */
   ipProtocol?: string | undefined;
   /** External access rule priority, which determines the external access rule to use when multiple rules apply. If multiple rules have the same priority, their ordering is non-deterministic. If specific ordering is required, assign unique priorities to enforce such ordering. The external access rule priority is an integer from 100 to 4096, both inclusive. Lower integers indicate higher precedence. For example, a rule with priority `100` has higher precedence than a rule with priority `101`. */
   priority?: number | undefined;
-  /** Output only. Last update time of this resource. */
-  updateTime?: string | undefined;
-  /** User-provided description for this external access rule. */
-  description?: string | undefined;
-  /** A list of destination ports to which the external access rule applies. This field is only applicable for the UDP or TCP protocol. Each entry must be either an integer or a range. For example: `["22"]`, `["80","443"]`, or `["12345-12349"]`. To match all destination ports, specify `["0-65535"]`. */
-  destinationPorts?: StringList | undefined;
-  /** The action that the external access rule performs. */
-  action?: ExternalAccessRuleActionEnum | (string & {}) | undefined;
-  /** Output only. The resource name of this external access rule. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/networkPolicies/my-policy/externalAccessRules/my-rule` */
-  name?: string | undefined;
-  /** Output only. The state of the resource. */
-  state?: ExternalAccessRuleStateEnum | (string & {}) | undefined;
-  /** If destination ranges are specified, the external access rule applies only to the traffic that has a destination IP address in these ranges. The specified IP addresses must have reserved external IP addresses in the scope of the parent network policy. To match all external IP addresses in the scope of the parent network policy, specify `0.0.0.0/0`. To match a specific external IP address, specify it using the `IpRange.external_address` property. */
-  destinationIpRanges?: IpRangeList | undefined;
   /** Output only. System-generated unique identifier for the resource. */
   uid?: string | undefined;
-  /** A list of source ports to which the external access rule applies. This field is only applicable for the UDP or TCP protocol. Each entry must be either an integer or a range. For example: `["22"]`, `["80","443"]`, or `["12345-12349"]`. To match all source ports, specify `["0-65535"]`. */
-  sourcePorts?: StringList | undefined;
-  /** If source ranges are specified, the external access rule applies only to traffic that has a source IP address in these ranges. These ranges can either be expressed in the CIDR format or as an IP address. As only inbound rules are supported, `ExternalAddress` resources cannot be the source IP addresses of an external access rule. To match all source addresses, specify `0.0.0.0/0`. */
-  sourceIpRanges?: IpRangeList | undefined;
+  /** The action that the external access rule performs. */
+  action?: ExternalAccessRuleActionEnum | (string & {}) | undefined;
   /** Output only. Creation time of this resource. */
   createTime?: string | undefined;
+  /** Output only. Last update time of this resource. */
+  updateTime?: string | undefined;
+  /** A list of destination ports to which the external access rule applies. This field is only applicable for the UDP or TCP protocol. Each entry must be either an integer or a range. For example: `["22"]`, `["80","443"]`, or `["12345-12349"]`. To match all destination ports, specify `["0-65535"]`. */
+  destinationPorts?: StringList | undefined;
+  /** Output only. The resource name of this external access rule. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/networkPolicies/my-policy/externalAccessRules/my-rule` */
+  name?: string | undefined;
+  /** If source ranges are specified, the external access rule applies only to traffic that has a source IP address in these ranges. These ranges can either be expressed in the CIDR format or as an IP address. As only inbound rules are supported, `ExternalAddress` resources cannot be the source IP addresses of an external access rule. To match all source addresses, specify `0.0.0.0/0`. */
+  sourceIpRanges?: IpRangeList | undefined;
+  /** Output only. The state of the resource. */
+  state?: ExternalAccessRuleStateEnum | (string & {}) | undefined;
+  /** User-provided description for this external access rule. */
+  description?: string | undefined;
 }
 export interface CreateProjectsLocationsNetworkPoliciesExternalAccessRulesRequest extends ExternalAccessRule {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The user-provided identifier of the `ExternalAccessRule` to be created. This identifier must be unique among `ExternalAccessRule` resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
-  externalAccessRuleId?: string | undefined;
   /** Required. The resource name of the network policy to create a new external access firewall rule in. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/networkPolicies/my-policy` */
   parent: string;
-  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
+  /** Required. The user-provided identifier of the `ExternalAccessRule` to be created. This identifier must be unique among `ExternalAccessRule` resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
+  externalAccessRuleId?: string | undefined;
   /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
+  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+}
+/** Configuration of a stretched cluster. */
+export interface StretchedClusterConfig {
+  /** Optional. The identifier of the placement group for secondary location cluster nodes. A placement group is an internal Google identifier for a group of resources that are physically located within the same fault domain. If provided, nodes for this cluster are placed within the specified placement group. If this field is omitted, the system selects an appropriate placement group. */
+  secondaryLocationPlacementGroup?: string | undefined;
+  /** Optional. The identifier of the placement group for preferred location cluster nodes. A placement group is an internal Google identifier for a group of resources that are physically located within the same fault domain. If provided, nodes for this cluster are placed within the specified placement group. If this field is omitted, the system selects an appropriate placement group. */
+  preferredLocationPlacementGroup?: string | undefined;
+  /** Required. Zone that will remain operational when connection between the two zones is lost. Specify the resource name or ID of a zone that belongs to the region of the private cloud. For example: `projects/{project}/locations/europe-west3-a` or `europe-west3-a`, where `{project}` can either be a project number or a project ID. */
+  preferredLocation?: string | undefined;
+  /** Required. Additional zone for a higher level of availability and load balancing. Specify the resource name or ID of a zone that belongs to the region of the private cloud. For example: `projects/{project}/locations/europe-west3-b` or `europe-west3-b`, where `{project}` can either be a project number or a project ID. */
+  secondaryLocation?: string | undefined;
+}
+/** Information about the type and number of nodes associated with the cluster. */
+export interface NodeTypeConfig {
+  /** Required. The number of nodes of this type in the cluster */
+  nodeCount?: number | undefined;
+  /** Optional. Customized number of cores available to each node of the type. This number must always be one of `nodeType.availableCustomCoreCounts`. If zero is provided max value from `nodeType.availableCustomCoreCounts` will be used. */
+  customCoreCount?: number | undefined;
+}
+export type NodeTypeConfigMap = { [key: string]: NodeTypeConfig | undefined };
+/** Management cluster configuration. */
+export interface ManagementCluster {
+  /** Required. The user-provided identifier of the new `Cluster`. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
+  clusterId?: string | undefined;
+  /** Optional. Configuration of a stretched cluster. Required for STRETCHED private clouds. */
+  stretchedClusterConfig?: StretchedClusterConfig | undefined;
+  /** Optional. The identifier of the placement group for management cluster nodes. A placement group is an internal Google identifier for a group of resources that are physically located within the same fault domain. If provided, nodes for this cluster are placed within the specified placement group. If this field is omitted, the system selects an appropriate placement group. */
+  placementGroup?: string | undefined;
+  /** Required. The map of cluster node types in this cluster, where the key is canonical identifier of the node type (corresponds to the `NodeType`). */
+  nodeTypeConfigs?: NodeTypeConfigMap | undefined;
 }
 export type PrivateCloudStateEnum =
   | "STATE_UNSPECIFIED"
@@ -383,80 +413,18 @@ export type PrivateCloudStateEnum =
   | "PURGING";
 /** Network configuration in the consumer project with which the peering has to be done. */
 export interface NetworkConfig {
-  /** Output only. The canonical name of the VMware Engine network in the form: `projects/{project_number}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` */
-  vmwareEngineNetworkCanonical?: string | undefined;
+  /** Required. Management CIDR used by VMware management appliances. */
+  managementCidr?: string | undefined;
+  /** Output only. DNS Server IP of the Private Cloud. All DNS queries can be forwarded to this address for name resolution of Private Cloud's management entities like vCenter, NSX-T Manager and ESXi hosts. */
+  dnsServerIp?: string | undefined;
   /** Output only. The IP address layout version of the management IP address range. Possible versions include: * `managementIpAddressLayoutVersion=1`: Indicates the legacy IP address layout used by some existing private clouds. This is no longer supported for new private clouds as it does not support all features. * `managementIpAddressLayoutVersion=2`: Indicates the latest IP address layout used by all newly created private clouds. This version supports all current features. */
   managementIpAddressLayoutVersion?: number | undefined;
   /** Optional. The relative resource name of the VMware Engine network attached to the private cloud. Specify the name in the following form: `projects/{project}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` where `{project}` can either be a project number or a project ID. */
   vmwareEngineNetwork?: string | undefined;
-  /** Output only. DNS Server IP of the Private Cloud. All DNS queries can be forwarded to this address for name resolution of Private Cloud's management entities like vCenter, NSX-T Manager and ESXi hosts. */
-  dnsServerIp?: string | undefined;
-  /** Required. Management CIDR used by VMware management appliances. */
-  managementCidr?: string | undefined;
+  /** Output only. The canonical name of the VMware Engine network in the form: `projects/{project_number}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` */
+  vmwareEngineNetworkCanonical?: string | undefined;
 }
 export type PrivateCloudTypeEnum = "STANDARD" | "TIME_LIMITED" | "STRETCHED";
-export type HcxStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "CREATING" | "ACTIVATING";
-/** Details about a HCX Cloud Manager appliance. */
-export interface Hcx {
-  /** Version of the appliance. */
-  version?: string | undefined;
-  /** Output only. The state of the appliance. */
-  state?: HcxStateEnum | (string & {}) | undefined;
-  /** Fully qualified domain name of the appliance. */
-  fqdn?: string | undefined;
-  /** Internal IP address of the appliance. */
-  internalIp?: string | undefined;
-}
-export type VcenterStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "CREATING";
-/** Details about a vCenter Server management appliance. */
-export interface Vcenter {
-  /** Version of the appliance. */
-  version?: string | undefined;
-  /** Fully qualified domain name of the appliance. */
-  fqdn?: string | undefined;
-  /** Output only. The state of the appliance. */
-  state?: VcenterStateEnum | (string & {}) | undefined;
-  /** Internal IP address of the appliance. */
-  internalIp?: string | undefined;
-}
-/** Information about the type and number of nodes associated with the cluster. */
-export interface NodeTypeConfig {
-  /** Optional. Customized number of cores available to each node of the type. This number must always be one of `nodeType.availableCustomCoreCounts`. If zero is provided max value from `nodeType.availableCustomCoreCounts` will be used. */
-  customCoreCount?: number | undefined;
-  /** Required. The number of nodes of this type in the cluster */
-  nodeCount?: number | undefined;
-}
-export type NodeTypeConfigMap = { [key: string]: NodeTypeConfig | undefined };
-/** Configuration of a stretched cluster. */
-export interface StretchedClusterConfig {
-  /** Optional. The identifier of the placement group for preferred location cluster nodes. A placement group is an internal Google identifier for a group of resources that are physically located within the same fault domain. If provided, nodes for this cluster are placed within the specified placement group. If this field is omitted, the system selects an appropriate placement group. */
-  preferredLocationPlacementGroup?: string | undefined;
-  /** Optional. The identifier of the placement group for secondary location cluster nodes. A placement group is an internal Google identifier for a group of resources that are physically located within the same fault domain. If provided, nodes for this cluster are placed within the specified placement group. If this field is omitted, the system selects an appropriate placement group. */
-  secondaryLocationPlacementGroup?: string | undefined;
-  /** Required. Zone that will remain operational when connection between the two zones is lost. Specify the resource name or ID of a zone that belongs to the region of the private cloud. For example: `projects/{project}/locations/europe-west3-a` or `europe-west3-a`, where `{project}` can either be a project number or a project ID. */
-  preferredLocation?: string | undefined;
-  /** Required. Additional zone for a higher level of availability and load balancing. Specify the resource name or ID of a zone that belongs to the region of the private cloud. For example: `projects/{project}/locations/europe-west3-b` or `europe-west3-b`, where `{project}` can either be a project number or a project ID. */
-  secondaryLocation?: string | undefined;
-}
-/** Management cluster configuration. */
-export interface ManagementCluster {
-  /** Required. The map of cluster node types in this cluster, where the key is canonical identifier of the node type (corresponds to the `NodeType`). */
-  nodeTypeConfigs?: NodeTypeConfigMap | undefined;
-  /** Optional. Configuration of a stretched cluster. Required for STRETCHED private clouds. */
-  stretchedClusterConfig?: StretchedClusterConfig | undefined;
-  /** Required. The user-provided identifier of the new `Cluster`. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
-  clusterId?: string | undefined;
-  /** Optional. The identifier of the placement group for management cluster nodes. A placement group is an internal Google identifier for a group of resources that are physically located within the same fault domain. If provided, nodes for this cluster are placed within the specified placement group. If this field is omitted, the system selects an appropriate placement group. */
-  placementGroup?: string | undefined;
-}
-export type EncryptionConfigTypeEnum = "TYPE_UNSPECIFIED" | "CMEK" | "LEGACY_CMEK" | "OTHER";
-/** Encryption configuration for a private cloud. */
-export interface EncryptionConfig {
-  /** Optional. The resource name of the Cloud KMS key to be used for CMEK encryption. The format of this field is `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}`. The key must be in the same region as the private cloud. This key is used for wrapping the key-encrypting key of vSAN clusters. This field must be provided when `type` is `CMEK` or `LEGACY_CMEK`, and must not be set when `type` is `OTHER`. */
-  cryptoKeyName?: string | undefined;
-  /** Required. The encryption type of the private cloud. */
-  type?: EncryptionConfigTypeEnum | (string & {}) | undefined;
-}
 export type NsxStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "CREATING";
 /** Details about a NSX Manager appliance. */
 export interface Nsx {
@@ -469,38 +437,70 @@ export interface Nsx {
   /** Internal IP address of the appliance. */
   internalIp?: string | undefined;
 }
+export type VcenterStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "CREATING";
+/** Details about a vCenter Server management appliance. */
+export interface Vcenter {
+  /** Fully qualified domain name of the appliance. */
+  fqdn?: string | undefined;
+  /** Internal IP address of the appliance. */
+  internalIp?: string | undefined;
+  /** Output only. The state of the appliance. */
+  state?: VcenterStateEnum | (string & {}) | undefined;
+  /** Version of the appliance. */
+  version?: string | undefined;
+}
+export type HcxStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "CREATING" | "ACTIVATING";
+/** Details about a HCX Cloud Manager appliance. */
+export interface Hcx {
+  /** Output only. The state of the appliance. */
+  state?: HcxStateEnum | (string & {}) | undefined;
+  /** Version of the appliance. */
+  version?: string | undefined;
+  /** Fully qualified domain name of the appliance. */
+  fqdn?: string | undefined;
+  /** Internal IP address of the appliance. */
+  internalIp?: string | undefined;
+}
+export type EncryptionConfigTypeEnum = "TYPE_UNSPECIFIED" | "CMEK" | "LEGACY_CMEK" | "OTHER";
+/** Encryption configuration for a private cloud. */
+export interface EncryptionConfig {
+  /** Optional. The resource name of the Cloud KMS key to be used for CMEK encryption. The format of this field is `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}`. The key must be in the same region as the private cloud. This key is used for wrapping the key-encrypting key of vSAN clusters. This field must be provided when `type` is `CMEK` or `LEGACY_CMEK`, and must not be set when `type` is `OTHER`. */
+  cryptoKeyName?: string | undefined;
+  /** Required. The encryption type of the private cloud. */
+  type?: EncryptionConfigTypeEnum | (string & {}) | undefined;
+}
 /** Represents a private cloud resource. Private clouds of type `STANDARD` and `TIME_LIMITED` are zonal resources, `STRETCHED` private clouds are regional. */
 export interface PrivateCloud {
-  /** Output only. State of the resource. New values may be added to this enum when appropriate. */
-  state?: PrivateCloudStateEnum | (string & {}) | undefined;
-  /** Required. Network configuration of the private cloud. */
-  networkConfig?: NetworkConfig | undefined;
-  /** Output only. Creation time of this resource. */
-  createTime?: string | undefined;
-  /** Optional. Type of the private cloud. Defaults to STANDARD. */
-  type?: PrivateCloudTypeEnum | (string & {}) | undefined;
-  /** Output only. Time when the resource will be irreversibly deleted. */
-  expireTime?: string | undefined;
-  /** Output only. Time when the resource was scheduled for deletion. */
-  deleteTime?: string | undefined;
-  /** Output only. HCX appliance. */
-  hcx?: Hcx | undefined;
-  /** User-provided description for this private cloud. */
-  description?: string | undefined;
-  /** Output only. Identifier. The resource name of this private cloud. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
-  name?: string | undefined;
   /** Output only. System-generated unique identifier for the resource. */
   uid?: string | undefined;
-  /** Output only. Vcenter appliance. */
-  vcenter?: Vcenter | undefined;
   /** Required. Input only. The management cluster for this private cloud. This field is required during creation of the private cloud to provide details for the default cluster. The following fields can't be changed after private cloud creation: `ManagementCluster.clusterId`, `ManagementCluster.nodeTypeId`. */
   managementCluster?: ManagementCluster | undefined;
-  /** Optional. Encryption configuration for the private cloud. If this field is left unspecified, Google default encryption is used. */
-  encryptionConfig?: EncryptionConfig | undefined;
+  /** Output only. Time when the resource was scheduled for deletion. */
+  deleteTime?: string | undefined;
+  /** User-provided description for this private cloud. */
+  description?: string | undefined;
+  /** Output only. State of the resource. New values may be added to this enum when appropriate. */
+  state?: PrivateCloudStateEnum | (string & {}) | undefined;
+  /** Output only. Identifier. The resource name of this private cloud. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
+  name?: string | undefined;
+  /** Required. Network configuration of the private cloud. */
+  networkConfig?: NetworkConfig | undefined;
   /** Output only. Last update time of this resource. */
   updateTime?: string | undefined;
+  /** Optional. Type of the private cloud. Defaults to STANDARD. */
+  type?: PrivateCloudTypeEnum | (string & {}) | undefined;
+  /** Output only. Creation time of this resource. */
+  createTime?: string | undefined;
+  /** Output only. Time when the resource will be irreversibly deleted. */
+  expireTime?: string | undefined;
   /** Output only. NSX appliance. */
   nsx?: Nsx | undefined;
+  /** Output only. Vcenter appliance. */
+  vcenter?: Vcenter | undefined;
+  /** Output only. HCX appliance. */
+  hcx?: Hcx | undefined;
+  /** Optional. Encryption configuration for the private cloud. If this field is left unspecified, Google default encryption is used. */
+  encryptionConfig?: EncryptionConfig | undefined;
 }
 export interface CreateProjectsLocationsPrivateCloudsRequest extends PrivateCloud {
   /** Selector specifying which fields to include in a partial response. */
@@ -514,15 +514,24 @@ export interface CreateProjectsLocationsPrivateCloudsRequest extends PrivateClou
   /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
 }
+export type ClusterStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ACTIVE"
+  | "CREATING"
+  | "UPDATING"
+  | "DELETING"
+  | "REPAIRING";
 /** Thresholds define the utilization of resources triggering scale-out and scale-in operations. */
 export interface Thresholds {
-  /** Required. The utilization triggering the scale-in operation in percent. */
-  scaleIn?: number | undefined;
   /** Required. The utilization triggering the scale-out operation in percent. */
   scaleOut?: number | undefined;
+  /** Required. The utilization triggering the scale-in operation in percent. */
+  scaleIn?: number | undefined;
 }
 /** Autoscaling policy describes the behavior of the autoscaling with respect to the resource utilization. The scale-out operation is initiated if the utilization exceeds ANY of the respective thresholds. The scale-in operation is initiated if the utilization is below ALL of the respective thresholds. */
 export interface AutoscalingPolicy {
+  /** Optional. Utilization thresholds pertaining to amount of consumed memory. */
+  consumedMemoryThresholds?: Thresholds | undefined;
   /** Optional. Utilization thresholds pertaining to CPU utilization. */
   cpuThresholds?: Thresholds | undefined;
   /** Required. The canonical identifier of the node type to add or remove. Corresponds to the `NodeType`. */
@@ -531,98 +540,89 @@ export interface AutoscalingPolicy {
   grantedMemoryThresholds?: Thresholds | undefined;
   /** Required. Number of nodes to add to a cluster during a scale-out operation. Must be divisible by 2 for stretched clusters. During a scale-in operation only one node (or 2 for stretched clusters) are removed in a single iteration. */
   scaleOutSize?: number | undefined;
-  /** Optional. Utilization thresholds pertaining to amount of consumed memory. */
-  consumedMemoryThresholds?: Thresholds | undefined;
   /** Optional. Utilization thresholds pertaining to amount of consumed storage. */
   storageThresholds?: Thresholds | undefined;
 }
 export type AutoscalingPolicyMap = { [key: string]: AutoscalingPolicy | undefined };
 /** Autoscaling settings define the rules used by VMware Engine to automatically scale-out and scale-in the clusters in a private cloud. */
 export interface AutoscalingSettings {
-  /** Optional. Minimum number of nodes of any type in a cluster. If not specified the default limits apply. */
-  minClusterNodeCount?: number | undefined;
   /** Optional. The minimum duration between consecutive autoscale operations. It starts once addition or removal of nodes is fully completed. Defaults to 30 minutes if not specified. Cool down period must be in whole minutes (for example, 30, 31, 50, 180 minutes). */
   coolDownPeriod?: string | undefined;
   /** Optional. Maximum number of nodes of any type in a cluster. If not specified the default limits apply. */
   maxClusterNodeCount?: number | undefined;
+  /** Optional. Minimum number of nodes of any type in a cluster. If not specified the default limits apply. */
+  minClusterNodeCount?: number | undefined;
   /** Required. The map with autoscaling policies applied to the cluster. The key is the identifier of the policy. It must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) Currently there map must contain only one element that describes the autoscaling policy for compute nodes. */
   autoscalingPolicies?: AutoscalingPolicyMap | undefined;
 }
+export type DatastoreMountConfigNfsVersionEnum = "NFS_VERSION_UNSPECIFIED" | "NFS_V3";
 /** The network configuration for the datastore. */
 export interface DatastoreNetwork {
-  /** Optional. connection_count is used to set multiple connections from NFS client on ESXi host to NFS server. A higher number of connections results in better performance on datastores. In MountDatastore API by default max 4 connections are configured. User can set value of connection_count between 1 to 4. Connection_count is supported from vsphere 8.0u1 for earlier version 1 connection count is set on the ESXi hosts. */
-  connectionCount?: number | undefined;
-  /** Required. The resource name of the subnet Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. e.g. projects/my-project/locations/us-central1/subnets/my-subnet */
-  subnet?: string | undefined;
-  /** Optional. MTU value is set on the VMKernel adapter for the NFS traffic. By default standard 1500 MTU size is set in MountDatastore API which is good for typical setups. However google VPC networks supports jumbo MTU 8896. We recommend to tune this value based on the NFS traffic performance. Performance can be determined using benchmarking I/O tools like fio (Flexible I/O Tester) utility. */
-  mtu?: number | undefined;
   /** Output only. The resource name of the network peering, used to access the file share by clients on private cloud. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. e.g. projects/my-project/locations/us-central1/networkPeerings/my-network-peering */
   networkPeering?: string | undefined;
+  /** Optional. MTU value is set on the VMKernel adapter for the NFS traffic. By default standard 1500 MTU size is set in MountDatastore API which is good for typical setups. However google VPC networks supports jumbo MTU 8896. We recommend to tune this value based on the NFS traffic performance. Performance can be determined using benchmarking I/O tools like fio (Flexible I/O Tester) utility. */
+  mtu?: number | undefined;
+  /** Required. The resource name of the subnet Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. e.g. projects/my-project/locations/us-central1/subnets/my-subnet */
+  subnet?: string | undefined;
+  /** Optional. connection_count is used to set multiple connections from NFS client on ESXi host to NFS server. A higher number of connections results in better performance on datastores. In MountDatastore API by default max 4 connections are configured. User can set value of connection_count between 1 to 4. Connection_count is supported from vsphere 8.0u1 for earlier version 1 connection count is set on the ESXi hosts. */
+  connectionCount?: number | undefined;
 }
-export type DatastoreMountConfigNfsVersionEnum = "NFS_VERSION_UNSPECIFIED" | "NFS_V3";
 export type DatastoreMountConfigAccessModeEnum =
   | "ACCESS_MODE_UNSPECIFIED"
   | "READ_ONLY"
   | "READ_WRITE";
 /** The Datastore Mount configuration */
 export interface DatastoreMountConfig {
-  /** Output only. File share name. */
-  fileShare?: string | undefined;
-  /** Required. The network configuration for the datastore. */
-  datastoreNetwork?: DatastoreNetwork | undefined;
   /** Optional. The NFS protocol supported by the NFS volume. Default value used will be NFS_V3 */
   nfsVersion?: DatastoreMountConfigNfsVersionEnum | (string & {}) | undefined;
-  /** Required. The resource name of the datastore to mount. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/datastores/my-datastore` */
-  datastore?: string | undefined;
+  /** Output only. File share name. */
+  fileShare?: string | undefined;
   /** Output only. Server IP addresses of the NFS volume. For NFS 3, you can only provide a single server IP address or DNS names. */
   servers?: StringList | undefined;
+  /** Required. The resource name of the datastore to mount. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/datastores/my-datastore` */
+  datastore?: string | undefined;
+  /** Required. The network configuration for the datastore. */
+  datastoreNetwork?: DatastoreNetwork | undefined;
   /** Optional. The access mode of the NFS volume. Optional. Default value used will be READ_WRITE */
   accessMode?: DatastoreMountConfigAccessModeEnum | (string & {}) | undefined;
 }
 export type DatastoreMountConfigList = Array<DatastoreMountConfig>;
-export type ClusterStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ACTIVE"
-  | "CREATING"
-  | "UPDATING"
-  | "DELETING"
-  | "REPAIRING";
 /** A cluster in a private cloud. */
 export interface Cluster {
-  /** Optional. Configuration of the autoscaling applied to this cluster. */
-  autoscalingSettings?: AutoscalingSettings | undefined;
-  /** Optional. Configuration of a stretched cluster. Required for clusters that belong to a STRETCHED private cloud. */
-  stretchedClusterConfig?: StretchedClusterConfig | undefined;
-  /** Output only. Configuration of a mounted datastore. */
-  datastoreMountConfig?: DatastoreMountConfigList | undefined;
   /** Required. The map of cluster node types in this cluster, where the key is canonical identifier of the node type (corresponds to the `NodeType`). */
   nodeTypeConfigs?: NodeTypeConfigMap | undefined;
-  /** Output only. True if the cluster is a management cluster; false otherwise. There can only be one management cluster in a private cloud and it has to be the first one. */
-  management?: boolean | undefined;
-  /** Output only. System-generated unique identifier for the resource. */
-  uid?: string | undefined;
   /** Output only. Last update time of this resource. */
   updateTime?: string | undefined;
-  /** Output only. Identifier. The resource name of this cluster. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster` */
-  name?: string | undefined;
-  /** Optional. The identifier of the placement group for cluster nodes. A placement group is an internal Google identifier for a group of resources that are physically located within the same fault domain. If provided, nodes for this cluster are placed within the specified placement group. If this field is omitted, the system selects an appropriate placement group. */
-  placementGroup?: string | undefined;
+  /** Optional. Configuration of a stretched cluster. Required for clusters that belong to a STRETCHED private cloud. */
+  stretchedClusterConfig?: StretchedClusterConfig | undefined;
+  /** Output only. True if the cluster is a management cluster; false otherwise. There can only be one management cluster in a private cloud and it has to be the first one. */
+  management?: boolean | undefined;
   /** Output only. State of the resource. */
   state?: ClusterStateEnum | (string & {}) | undefined;
+  /** Output only. System-generated unique identifier for the resource. */
+  uid?: string | undefined;
+  /** Optional. Configuration of the autoscaling applied to this cluster. */
+  autoscalingSettings?: AutoscalingSettings | undefined;
   /** Output only. Creation time of this resource. */
   createTime?: string | undefined;
+  /** Output only. Configuration of a mounted datastore. */
+  datastoreMountConfig?: DatastoreMountConfigList | undefined;
+  /** Optional. The identifier of the placement group for cluster nodes. A placement group is an internal Google identifier for a group of resources that are physically located within the same fault domain. If provided, nodes for this cluster are placed within the specified placement group. If this field is omitted, the system selects an appropriate placement group. */
+  placementGroup?: string | undefined;
+  /** Output only. Identifier. The resource name of this cluster. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster` */
+  name?: string | undefined;
 }
 export interface CreateProjectsLocationsPrivateCloudsClustersRequest extends Cluster {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the private cloud to create a new cluster in. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
-  parent: string;
-  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The user-provided identifier of the new `Cluster`. This identifier must be unique among clusters within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
   clusterId?: string | undefined;
   /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
+  /** Required. The resource name of the private cloud to create a new cluster in. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
+  parent: string;
+  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export type ExternalAddressStateEnum =
   | "STATE_UNSPECIFIED"
@@ -632,30 +632,30 @@ export type ExternalAddressStateEnum =
   | "DELETING";
 /** Represents an allocated external IP address and its corresponding internal IP address in a private cloud. */
 export interface ExternalAddress {
-  /** Output only. System-generated unique identifier for the resource. */
-  uid?: string | undefined;
-  /** User-provided description for this resource. */
-  description?: string | undefined;
-  /** Output only. Last update time of this resource. */
-  updateTime?: string | undefined;
-  /** Output only. The external IP address of a workload VM. */
-  externalIp?: string | undefined;
   /** Output only. Creation time of this resource. */
   createTime?: string | undefined;
-  /** The internal IP address of a workload VM. */
-  internalIp?: string | undefined;
+  /** User-provided description for this resource. */
+  description?: string | undefined;
+  /** Output only. System-generated unique identifier for the resource. */
+  uid?: string | undefined;
+  /** Output only. The external IP address of a workload VM. */
+  externalIp?: string | undefined;
   /** Output only. The state of the resource. */
   state?: ExternalAddressStateEnum | (string & {}) | undefined;
   /** Output only. Identifier. The resource name of this external IP address. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/externalAddresses/my-address` */
   name?: string | undefined;
+  /** The internal IP address of a workload VM. */
+  internalIp?: string | undefined;
+  /** Output only. Last update time of this resource. */
+  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsPrivateCloudsExternalAddressesRequest extends ExternalAddress {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The resource name of the private cloud to create a new external IP address in. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
   parent: string;
   /** Required. The user-provided identifier of the `ExternalAddress` to be created. This identifier must be unique among `ExternalAddress` resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
@@ -666,24 +666,24 @@ export type HcxActivationKeyStateEnum = "STATE_UNSPECIFIED" | "AVAILABLE" | "CON
 export interface HcxActivationKey {
   /** Output only. The resource name of this HcxActivationKey. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/privateClouds/my-cloud/hcxActivationKeys/my-key` */
   name?: string | undefined;
-  /** Output only. HCX activation key. */
-  activationKey?: string | undefined;
-  /** Output only. System-generated unique identifier for the resource. */
-  uid?: string | undefined;
   /** Output only. State of HCX activation key. */
   state?: HcxActivationKeyStateEnum | (string & {}) | undefined;
+  /** Output only. System-generated unique identifier for the resource. */
+  uid?: string | undefined;
   /** Output only. Creation time of HCX activation key. */
   createTime?: string | undefined;
+  /** Output only. HCX activation key. */
+  activationKey?: string | undefined;
 }
 export interface CreateProjectsLocationsPrivateCloudsHcxActivationKeysRequest extends HcxActivationKey {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The user-provided identifier of the `HcxActivationKey` to be created. This identifier must be unique among `HcxActivationKey` resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
   hcxActivationKeyId?: string | undefined;
   /** Required. The resource name of the private cloud to create the key for. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/privateClouds/my-cloud` */
   parent: string;
-  /** A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
 }
 export type LoggingServerProtocolEnum =
   | "PROTOCOL_UNSPECIFIED"
@@ -695,30 +695,30 @@ export type LoggingServerProtocolEnum =
 export type LoggingServerSourceTypeEnum = "SOURCE_TYPE_UNSPECIFIED" | "ESXI" | "VCSA";
 /** Logging server to receive vCenter or ESXi logs. */
 export interface LoggingServer {
-  /** Output only. The resource name of this logging server. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/loggingServers/my-logging-server` */
-  name?: string | undefined;
-  /** Required. Fully-qualified domain name (FQDN) or IP Address of the logging server. */
-  hostname?: string | undefined;
-  /** Required. Protocol used by vCenter to send logs to a logging server. */
-  protocol?: LoggingServerProtocolEnum | (string & {}) | undefined;
   /** Required. Port number at which the logging server receives logs. */
   port?: number | undefined;
   /** Output only. Creation time of this resource. */
   createTime?: string | undefined;
+  /** Required. Fully-qualified domain name (FQDN) or IP Address of the logging server. */
+  hostname?: string | undefined;
+  /** Required. Protocol used by vCenter to send logs to a logging server. */
+  protocol?: LoggingServerProtocolEnum | (string & {}) | undefined;
+  /** Output only. The resource name of this logging server. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/loggingServers/my-logging-server` */
+  name?: string | undefined;
+  /** Output only. System-generated unique identifier for the resource. */
+  uid?: string | undefined;
   /** Output only. Last update time of this resource. */
   updateTime?: string | undefined;
   /** Required. The type of component that produces logs that will be forwarded to this logging server. */
   sourceType?: LoggingServerSourceTypeEnum | (string & {}) | undefined;
-  /** Output only. System-generated unique identifier for the resource. */
-  uid?: string | undefined;
 }
 export interface CreateProjectsLocationsPrivateCloudsLoggingServersRequest extends LoggingServer {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The user-provided identifier of the `LoggingServer` to be created. This identifier must be unique among `LoggingServer` resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
-  loggingServerId?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The user-provided identifier of the `LoggingServer` to be created. This identifier must be unique among `LoggingServer` resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
+  loggingServerId?: string | undefined;
   /** Required. The resource name of the private cloud to create a new Logging Server in. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
   parent: string;
 }
@@ -731,44 +731,44 @@ export type ManagementDnsZoneBindingStateEnum =
   | "FAILED";
 /** Represents a binding between a network and the management DNS zone. A management DNS zone is the Cloud DNS cross-project binding zone that VMware Engine creates for each private cloud. It contains FQDNs and corresponding IP addresses for the private cloud's ESXi hosts and management VM appliances like vCenter and NSX Manager. */
 export interface ManagementDnsZoneBinding {
-  /** Output only. The resource name of this binding. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/managementDnsZoneBindings/my-management-dns-zone-binding` */
-  name?: string | undefined;
   /** Network to bind is a standard consumer VPC. Specify the name in the following form for consumer VPC network: `projects/{project}/global/networks/{network_id}`. `{project}` can either be a project number or a project ID. */
   vpcNetwork?: string | undefined;
-  /** Output only. System-generated unique identifier for the resource. */
-  uid?: string | undefined;
-  /** User-provided description for this resource. */
-  description?: string | undefined;
-  /** Output only. Creation time of this resource. */
-  createTime?: string | undefined;
   /** Output only. The state of the resource. */
   state?: ManagementDnsZoneBindingStateEnum | (string & {}) | undefined;
-  /** Network to bind is a VMware Engine network. Specify the name in the following form for VMware engine network: `projects/{project}/locations/global/vmwareEngineNetworks/{vmware_engine_network_id}`. `{project}` can either be a project number or a project ID. */
-  vmwareEngineNetwork?: string | undefined;
   /** Output only. Last update time of this resource. */
   updateTime?: string | undefined;
+  /** Output only. The resource name of this binding. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/managementDnsZoneBindings/my-management-dns-zone-binding` */
+  name?: string | undefined;
+  /** Output only. Creation time of this resource. */
+  createTime?: string | undefined;
+  /** User-provided description for this resource. */
+  description?: string | undefined;
+  /** Network to bind is a VMware Engine network. Specify the name in the following form for VMware engine network: `projects/{project}/locations/global/vmwareEngineNetworks/{vmware_engine_network_id}`. `{project}` can either be a project number or a project ID. */
+  vmwareEngineNetwork?: string | undefined;
+  /** Output only. System-generated unique identifier for the resource. */
+  uid?: string | undefined;
 }
 export interface CreateProjectsLocationsPrivateCloudsManagementDnsZoneBindingsRequest extends ManagementDnsZoneBinding {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The user-provided identifier of the `ManagementDnsZoneBinding` resource to be created. This identifier must be unique among `ManagementDnsZoneBinding` resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
-  managementDnsZoneBindingId?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The resource name of the private cloud to create a new management DNS zone binding for. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
   parent: string;
+  /** Required. The user-provided identifier of the `ManagementDnsZoneBinding` resource to be created. This identifier must be unique among `ManagementDnsZoneBinding` resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
+  managementDnsZoneBindingId?: string | undefined;
 }
 export type PrivateConnectionRoutingModeEnum = "ROUTING_MODE_UNSPECIFIED" | "GLOBAL" | "REGIONAL";
+export type PrivateConnectionPeeringStateEnum =
+  | "PEERING_STATE_UNSPECIFIED"
+  | "PEERING_ACTIVE"
+  | "PEERING_INACTIVE";
 export type PrivateConnectionTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "PRIVATE_SERVICE_ACCESS"
   | "NETAPP_CLOUD_VOLUMES"
   | "DELL_POWERSCALE"
   | "THIRD_PARTY_SERVICE";
-export type PrivateConnectionPeeringStateEnum =
-  | "PEERING_STATE_UNSPECIFIED"
-  | "PEERING_ACTIVE"
-  | "PEERING_INACTIVE";
 export type PrivateConnectionStateEnum =
   | "STATE_UNSPECIFIED"
   | "CREATING"
@@ -779,40 +779,40 @@ export type PrivateConnectionStateEnum =
   | "FAILED";
 /** Private connection resource that provides connectivity for VMware Engine private clouds. */
 export interface PrivateConnection {
-  /** Output only. Creation time of this resource. */
-  createTime?: string | undefined;
-  /** Output only. VPC network peering id between given network VPC and VMwareEngineNetwork. */
-  peeringId?: string | undefined;
-  /** Output only. System-generated unique identifier for the resource. */
-  uid?: string | undefined;
-  /** Optional. User-provided description for this private connection. */
-  description?: string | undefined;
-  /** Optional. Routing Mode. Default value is set to GLOBAL. For type = PRIVATE_SERVICE_ACCESS, this field can be set to GLOBAL or REGIONAL, for other types only GLOBAL is supported. */
-  routingMode?: PrivateConnectionRoutingModeEnum | (string & {}) | undefined;
-  /** Required. Private connection type. */
-  type?: PrivateConnectionTypeEnum | (string & {}) | undefined;
-  /** Output only. Peering state between service network and VMware Engine network. */
-  peeringState?: PrivateConnectionPeeringStateEnum | (string & {}) | undefined;
-  /** Required. Service network to create private connection. Specify the name in the following form: `projects/{project}/global/networks/{network_id}` For type = PRIVATE_SERVICE_ACCESS, this field represents servicenetworking VPC, e.g. projects/project-tp/global/networks/servicenetworking. For type = NETAPP_CLOUD_VOLUME, this field represents NetApp service VPC, e.g. projects/project-tp/global/networks/netapp-tenant-vpc. For type = DELL_POWERSCALE, this field represent Dell service VPC, e.g. projects/project-tp/global/networks/dell-tenant-vpc. For type= THIRD_PARTY_SERVICE, this field could represent a consumer VPC or any other producer VPC to which the VMware Engine Network needs to be connected, e.g. projects/project/global/networks/vpc. */
-  serviceNetwork?: string | undefined;
-  /** Required. The relative resource name of Legacy VMware Engine network. Specify the name in the following form: `projects/{project}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` where `{project}`, `{location}` will be same as specified in private connection resource name and `{vmware_engine_network_id}` will be in the form of `{location}`-default e.g. projects/project/locations/us-central1/vmwareEngineNetworks/us-central1-default. */
-  vmwareEngineNetwork?: string | undefined;
+  /** Output only. Last update time of this resource. */
+  updateTime?: string | undefined;
   /** Output only. The resource name of the private connection. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/privateConnections/my-connection` */
   name?: string | undefined;
   /** Output only. The canonical name of the VMware Engine network in the form: `projects/{project_number}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` */
   vmwareEngineNetworkCanonical?: string | undefined;
+  /** Output only. Creation time of this resource. */
+  createTime?: string | undefined;
+  /** Optional. Routing Mode. Default value is set to GLOBAL. For type = PRIVATE_SERVICE_ACCESS, this field can be set to GLOBAL or REGIONAL, for other types only GLOBAL is supported. */
+  routingMode?: PrivateConnectionRoutingModeEnum | (string & {}) | undefined;
+  /** Output only. VPC network peering id between given network VPC and VMwareEngineNetwork. */
+  peeringId?: string | undefined;
+  /** Output only. Peering state between service network and VMware Engine network. */
+  peeringState?: PrivateConnectionPeeringStateEnum | (string & {}) | undefined;
+  /** Output only. System-generated unique identifier for the resource. */
+  uid?: string | undefined;
+  /** Required. The relative resource name of Legacy VMware Engine network. Specify the name in the following form: `projects/{project}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` where `{project}`, `{location}` will be same as specified in private connection resource name and `{vmware_engine_network_id}` will be in the form of `{location}`-default e.g. projects/project/locations/us-central1/vmwareEngineNetworks/us-central1-default. */
+  vmwareEngineNetwork?: string | undefined;
+  /** Required. Service network to create private connection. Specify the name in the following form: `projects/{project}/global/networks/{network_id}` For type = PRIVATE_SERVICE_ACCESS, this field represents servicenetworking VPC, e.g. projects/project-tp/global/networks/servicenetworking. For type = NETAPP_CLOUD_VOLUME, this field represents NetApp service VPC, e.g. projects/project-tp/global/networks/netapp-tenant-vpc. For type = DELL_POWERSCALE, this field represent Dell service VPC, e.g. projects/project-tp/global/networks/dell-tenant-vpc. For type= THIRD_PARTY_SERVICE, this field could represent a consumer VPC or any other producer VPC to which the VMware Engine Network needs to be connected, e.g. projects/project/global/networks/vpc. */
+  serviceNetwork?: string | undefined;
+  /** Optional. User-provided description for this private connection. */
+  description?: string | undefined;
+  /** Required. Private connection type. */
+  type?: PrivateConnectionTypeEnum | (string & {}) | undefined;
   /** Output only. State of the private connection. */
   state?: PrivateConnectionStateEnum | (string & {}) | undefined;
-  /** Output only. Last update time of this resource. */
-  updateTime?: string | undefined;
 }
 export interface CreateProjectsLocationsPrivateConnectionsRequest extends PrivateConnection {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the location to create the new private connection in. Private connection is a regional resource. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
-  parent: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The resource name of the location to create the new private connection in. Private connection is a regional resource. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
+  parent: string;
   /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
   /** Required. The user-provided identifier of the new private connection. This identifier must be unique among private connection resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
@@ -824,66 +824,66 @@ export type VmwareEngineNetworkStateEnum =
   | "ACTIVE"
   | "UPDATING"
   | "DELETING";
+export type VmwareEngineNetworkTypeEnum = "TYPE_UNSPECIFIED" | "LEGACY" | "STANDARD";
 export type VpcNetworkTypeEnum = "TYPE_UNSPECIFIED" | "INTRANET" | "INTERNET" | "GOOGLE_CLOUD";
 /** Represents a VMware Engine VPC network that is managed by a VMware Engine network resource. */
 export interface VpcNetwork {
-  /** Output only. Type of VPC network (INTRANET, INTERNET, or GOOGLE_CLOUD) */
-  type?: VpcNetworkTypeEnum | (string & {}) | undefined;
   /** Output only. The relative resource name of the service VPC network this VMware Engine network is attached to. For example: `projects/123123/global/networks/my-network` */
   network?: string | undefined;
+  /** Output only. Type of VPC network (INTRANET, INTERNET, or GOOGLE_CLOUD) */
+  type?: VpcNetworkTypeEnum | (string & {}) | undefined;
 }
 export type VpcNetworkList = Array<VpcNetwork>;
-export type VmwareEngineNetworkTypeEnum = "TYPE_UNSPECIFIED" | "LEGACY" | "STANDARD";
 /** VMware Engine network resource that provides connectivity for VMware Engine private clouds. */
 export interface VmwareEngineNetwork {
+  /** Output only. State of the VMware Engine network. */
+  state?: VmwareEngineNetworkStateEnum | (string & {}) | undefined;
+  /** Required. VMware Engine network type. */
+  type?: VmwareEngineNetworkTypeEnum | (string & {}) | undefined;
+  /** Output only. Creation time of this resource. */
+  createTime?: string | undefined;
   /** Checksum that may be sent on update and delete requests to ensure that the user-provided value is up to date before the server processes a request. The server computes checksums based on the value of other fields in the request. */
   etag?: string | undefined;
+  /** Output only. VMware Engine service VPC networks that provide connectivity from a private cloud to customer projects, the internet, and other Google Cloud services. */
+  vpcNetworks?: VpcNetworkList | undefined;
   /** Output only. System-generated unique identifier for the resource. */
   uid?: string | undefined;
   /** User-provided description for this VMware Engine network. */
   description?: string | undefined;
-  /** Output only. State of the VMware Engine network. */
-  state?: VmwareEngineNetworkStateEnum | (string & {}) | undefined;
-  /** Output only. VMware Engine service VPC networks that provide connectivity from a private cloud to customer projects, the internet, and other Google Cloud services. */
-  vpcNetworks?: VpcNetworkList | undefined;
-  /** Output only. Creation time of this resource. */
-  createTime?: string | undefined;
   /** Output only. Identifier. The resource name of the VMware Engine network. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global/vmwareEngineNetworks/my-network` */
   name?: string | undefined;
   /** Output only. Last update time of this resource. */
   updateTime?: string | undefined;
-  /** Required. VMware Engine network type. */
-  type?: VmwareEngineNetworkTypeEnum | (string & {}) | undefined;
 }
 export interface CreateProjectsLocationsVmwareEngineNetworksRequest extends VmwareEngineNetwork {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Required. The resource name of the location to create the new VMware Engine network in. A VMware Engine network of type `LEGACY` is a regional resource, and a VMware Engine network of type `STANDARD` is a global resource. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global` */
-  parent: string;
   /** Required. The user-provided identifier of the new VMware Engine network. This identifier must be unique among VMware Engine network resources within the parent and becomes the final token in the name URI. The identifier must meet the following requirements: * For networks of type LEGACY, adheres to the format: `{region-id}-default`. Replace `{region-id}` with the region where you want to create the VMware Engine network. For example, "us-central1-default". * Only contains 1-63 alphanumeric characters and hyphens * Begins with an alphabetical character * Ends with a non-hyphen character * Not formatted as a UUID * Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5) */
   vmwareEngineNetworkId?: string | undefined;
+  /** Required. The resource name of the location to create the new VMware Engine network in. A VMware Engine network of type `LEGACY` is a regional resource, and a VMware Engine network of type `STANDARD` is a global resource. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global` */
+  parent: string;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsDatastoresRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The resource name of the Datastore to be deleted. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/datastore/my-datastore` */
   name: string;
+  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. Checksum used to ensure that the user-provided value is up to date before the server processes the request. The server compares provided checksum with the current checksum of the resource. If the user-provided value is out of date, this request returns an `ABORTED` error. */
   etag?: string | undefined;
 }
 export interface DeleteProjectsLocationsNetworkPeeringsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The resource name of the network peering to be deleted. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global/networkPeerings/my-peering` */
   name: string;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsNetworkPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -896,10 +896,10 @@ export interface DeleteProjectsLocationsNetworkPoliciesRequest {
 export interface DeleteProjectsLocationsNetworkPoliciesExternalAccessRulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. The resource name of the external access firewall rule to delete. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/networkPolicies/my-policy/externalAccessRules/my-rule` */
   name: string;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface DeleteProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -912,14 +912,14 @@ export interface Empty {}
 export interface DeleteProjectsLocationsPrivateCloudsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the private cloud to delete. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
-  name: string;
   /** Optional. If set to true, cascade delete is enabled and all children of this private cloud resource are also deleted. When this flag is set to false, the private cloud will not be deleted if there are any children other than the management cluster. The management cluster is always deleted. */
   force?: boolean | undefined;
-  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. Time delay of the deletion specified in hours. The default value is `3`. Specifying a non-zero value for this field changes the value of `PrivateCloud.state` to `DELETED` and sets `expire_time` to the planned deletion time. Deletion can be cancelled before `expire_time` elapses using VmwareEngine.UndeletePrivateCloud. Specifying a value of `0` for this field instead begins the deletion process and ceases billing immediately. During the final deletion process, the value of `PrivateCloud.state` becomes `PURGING`. */
   delayHours?: number | undefined;
+  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. The resource name of the private cloud to delete. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
+  name: string;
 }
 export interface DeleteProjectsLocationsPrivateCloudsClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -948,10 +948,10 @@ export interface DeleteProjectsLocationsPrivateCloudsLoggingServersRequest {
 export interface DeleteProjectsLocationsPrivateCloudsManagementDnsZoneBindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the management DNS zone binding to delete. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/managementDnsZoneBindings/my-management-dns-zone-binding` */
-  name: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The resource name of the management DNS zone binding to delete. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/managementDnsZoneBindings/my-management-dns-zone-binding` */
+  name: string;
 }
 export interface DeleteProjectsLocationsPrivateConnectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1005,10 +1005,10 @@ export interface Principal {
 export type PrincipalList = Array<Principal>;
 /** DnsBindPermission resource that contains the accounts having the consumer DNS bind permission on the corresponding intranet VPC of the consumer project. */
 export interface DnsBindPermission {
-  /** Required. Output only. The name of the resource which stores the users/service accounts having the permission to bind to the corresponding intranet VPC of the consumer project. DnsBindPermission is a global resource and location can only be global. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global/dnsBindPermission` */
-  name?: string | undefined;
   /** Output only. Users/Service accounts which have access for binding on the intranet VPC project corresponding to the consumer project. */
   principals?: PrincipalList | undefined;
+  /** Required. Output only. The name of the resource which stores the users/service accounts having the permission to bind to the corresponding intranet VPC of the consumer project. DnsBindPermission is a global resource and location can only be global. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global/dnsBindPermission` */
+  name?: string | undefined;
 }
 export interface GetDnsForwardingProjectsLocationsPrivateCloudsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1018,22 +1018,22 @@ export interface GetDnsForwardingProjectsLocationsPrivateCloudsRequest {
 }
 /** A forwarding rule is a mapping of a `domain` to `name_servers`. This mapping allows VMware Engine to resolve domains for attached private clouds by forwarding DNS requests for a given domain to the specified nameservers. */
 export interface ForwardingRule {
-  /** Required. Domain used to resolve a `name_servers` list. */
-  domain?: string | undefined;
   /** Required. List of DNS servers to use for domain resolution */
   nameServers?: StringList | undefined;
+  /** Required. Domain used to resolve a `name_servers` list. */
+  domain?: string | undefined;
 }
 export type ForwardingRuleList = Array<ForwardingRule>;
 /** DNS forwarding config. This config defines a list of domain to name server mappings, and is attached to the private cloud for custom domain resolution. */
 export interface DnsForwarding {
+  /** Output only. Creation time of this resource. */
+  createTime?: string | undefined;
+  /** Output only. Last update time of this resource. */
+  updateTime?: string | undefined;
   /** Output only. Identifier. The resource name of this DNS profile. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/dnsForwarding` */
   name?: string | undefined;
   /** Required. List of domain mappings to configure */
   forwardingRules?: ForwardingRuleList | undefined;
-  /** Output only. Last update time of this resource. */
-  updateTime?: string | undefined;
-  /** Output only. Creation time of this resource. */
-  createTime?: string | undefined;
 }
 export interface GetIamPolicyProjectsLocationsPrivateCloudsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1045,12 +1045,12 @@ export interface GetIamPolicyProjectsLocationsPrivateCloudsRequest {
 }
 /** Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information. */
 export interface Expr {
+  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
+  title?: string | undefined;
   /** Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. */
   location?: string | undefined;
   /** Textual representation of an expression in Common Expression Language syntax. */
   expression?: string | undefined;
-  /** Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. */
-  title?: string | undefined;
   /** Optional. Description of the expression. This is a longer text which describes the expression, e.g. when hovered over it in a UI. */
   description?: string | undefined;
 }
@@ -1058,10 +1058,10 @@ export interface Expr {
 export interface Binding {
   /** Role that is assigned to the list of `members`, or principals. For example, `roles/viewer`, `roles/editor`, or `roles/owner`. For an overview of the IAM roles and permissions, see the [IAM documentation](https://cloud.google.com/iam/docs/roles-overview). For a list of the available pre-defined roles, see [here](https://cloud.google.com/iam/docs/understanding-roles). */
   role?: string | undefined;
-  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
-  members?: StringList | undefined;
   /** The condition that is associated with this binding. If the condition evaluates to `true`, then this binding applies to the current request. If the condition evaluates to `false`, then this binding does not apply to the current request. However, a different role binding might grant the same role to one or more of the principals in this binding. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   condition?: Expr | undefined;
+  /** Specifies the principals requesting access for a Google Cloud resource. `members` can have the following values: * `allUsers`: A special identifier that represents anyone who is on the internet; with or without a Google account. * `allAuthenticatedUsers`: A special identifier that represents anyone who is authenticated with a Google account or a service account. Does not include identities that come from external identity providers (IdPs) through identity federation. * `user:{emailid}`: An email address that represents a specific Google account. For example, `alice@example.com` . * `serviceAccount:{emailid}`: An email address that represents a Google service account. For example, `my-other-app@appspot.gserviceaccount.com`. * `serviceAccount:{projectid}.svc.id.goog[{namespace}/{kubernetes-sa}]`: An identifier for a [Kubernetes service account](https://cloud.google.com/kubernetes-engine/docs/how-to/kubernetes-service-accounts). For example, `my-project.svc.id.goog[my-namespace/my-kubernetes-sa]`. * `group:{emailid}`: An email address that represents a Google group. For example, `admins@example.com`. * `domain:{domain}`: The G Suite domain (primary) that represents all the users of that domain. For example, `google.com` or `example.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workforce identity pool. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/group/{group_id}`: All workforce identities in a group. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All workforce identities with a specific attribute value. * `principalSet://iam.googleapis.com/locations/global/workforcePools/{pool_id}/*`: All identities in a workforce identity pool. * `principal://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/subject/{subject_attribute_value}`: A single identity in a workload identity pool. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/group/{group_id}`: A workload identity pool group. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/attribute.{attribute_name}/{attribute_value}`: All identities in a workload identity pool with a certain attribute. * `principalSet://iam.googleapis.com/projects/{project_number}/locations/global/workloadIdentityPools/{pool_id}/*`: All identities in a workload identity pool. * `deleted:user:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a user that has been recently deleted. For example, `alice@example.com?uid=123456789012345678901`. If the user is recovered, this value reverts to `user:{emailid}` and the recovered user retains the role in the binding. * `deleted:serviceAccount:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a service account that has been recently deleted. For example, `my-other-app@appspot.gserviceaccount.com?uid=123456789012345678901`. If the service account is undeleted, this value reverts to `serviceAccount:{emailid}` and the undeleted service account retains the role in the binding. * `deleted:group:{emailid}?uid={uniqueid}`: An email address (plus unique identifier) representing a Google group that has been recently deleted. For example, `admins@example.com?uid=123456789012345678901`. If the group is recovered, this value reverts to `group:{emailid}` and the recovered group retains the role in the binding. * `deleted:principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: Deleted single identity in a workforce identity pool. For example, `deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value`. */
+  members?: StringList | undefined;
 }
 export type BindingList = Array<Binding>;
 export type AuditLogConfigLogTypeEnum =
@@ -1071,10 +1071,10 @@ export type AuditLogConfigLogTypeEnum =
   | "DATA_READ";
 /** Provides the configuration for logging a type of permissions. Example: { "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] } This enables 'DATA_READ' and 'DATA_WRITE' logging, while exempting jose@example.com from DATA_READ logging. */
 export interface AuditLogConfig {
-  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
-  exemptedMembers?: StringList | undefined;
   /** The log type that this config enables. */
   logType?: AuditLogConfigLogTypeEnum | (string & {}) | undefined;
+  /** Specifies the identities that do not cause logging for this type of permission. Follows the same format of Binding.members. */
+  exemptedMembers?: StringList | undefined;
 }
 export type AuditLogConfigList = Array<AuditLogConfig>;
 /** Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" }, { "log_type": "ADMIN_READ" } ] }, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" }, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] } ] } ] } For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging. */
@@ -1099,18 +1099,18 @@ export interface Policy {
 export interface GetIamPolicyProjectsLocationsPrivateCloudsClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetIamPolicyProjectsLocationsPrivateCloudsHcxActivationKeysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
-  resource: string;
   /** Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). */
   "options.requestedPolicyVersion"?: number | undefined;
+  /** REQUIRED: The resource for which the policy is being requested. See [Resource names](https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. */
+  resource: string;
 }
 export interface GetNsxCredentialsProjectsLocationsPrivateCloudsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1120,10 +1120,10 @@ export interface GetNsxCredentialsProjectsLocationsPrivateCloudsRequest {
 }
 /** Credentials for a private cloud. */
 export interface Vmwareengine_Credentials {
-  /** Initial username. */
-  username?: string | undefined;
   /** Initial password. */
   password?: Redacted.Redacted<string> | undefined;
+  /** Initial username. */
+  username?: string | undefined;
 }
 export interface GetProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1134,16 +1134,16 @@ export interface GetProjectsLocationsRequest {
 export type StringMap = { [key: string]: string | undefined };
 /** A resource that represents a Google Cloud location. */
 export interface Location {
-  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
-  displayName?: string | undefined;
-  /** The canonical id for this location. For example: `"us-east1"`. */
-  locationId?: string | undefined;
   /** Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} */
   labels?: StringMap | undefined;
-  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
-  name?: string | undefined;
+  /** The friendly name for this location, typically a nearby city name. For example, "Tokyo". */
+  displayName?: string | undefined;
   /** Service-specific metadata. For example the available capacity at the given location. */
   metadata?: DocumentMap | undefined;
+  /** The canonical id for this location. For example: `"us-east1"`. */
+  locationId?: string | undefined;
+  /** Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsAnnouncementsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1159,28 +1159,28 @@ export type AnnouncementStateEnum =
   | "CREATING";
 /** Announcement for the resources of Vmware Engine. */
 export interface Announcement {
-  /** Required. Code of the announcement. Indicates the presence of a VMware Engine related announcement and corresponds to a related message in the `description` field. */
-  code?: string | undefined;
   /** Output only. Last update time of this resource. */
   updateTime?: string | undefined;
-  /** A Private Cloud resource name. */
-  privateCloud?: string | undefined;
-  /** Output only. State of the resource. New values may be added to this enum when appropriate. */
-  state?: AnnouncementStateEnum | undefined;
-  /** A Cluster resource name. */
-  cluster?: string | undefined;
-  /** Optional. Activity type of the announcement There can be only one active announcement for a given activity type and target resource. */
-  activityType?: string | undefined;
-  /** Output only. Description of the announcement. */
-  description?: string | undefined;
   /** Output only. Target Resource Type defines the type of the target for the announcement */
   targetResourceType?: string | undefined;
-  /** Output only. The resource name of the announcement. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1-a/announcements/my-announcement-id` */
-  name?: string | undefined;
+  /** Output only. Description of the announcement. */
+  description?: string | undefined;
+  /** Required. Code of the announcement. Indicates the presence of a VMware Engine related announcement and corresponds to a related message in the `description` field. */
+  code?: string | undefined;
+  /** A Private Cloud resource name. */
+  privateCloud?: string | undefined;
   /** Output only. Creation time of this resource. It also serves as start time of notification. */
   createTime?: string | undefined;
+  /** A Cluster resource name. */
+  cluster?: string | undefined;
+  /** Output only. State of the resource. New values may be added to this enum when appropriate. */
+  state?: AnnouncementStateEnum | undefined;
   /** Output only. Additional structured details about this announcement. */
   metadata?: StringMap | undefined;
+  /** Optional. Activity type of the announcement There can be only one active announcement for a given activity type and target resource. */
+  activityType?: string | undefined;
+  /** Output only. The resource name of the announcement. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1-a/announcements/my-announcement-id` */
+  name?: string | undefined;
 }
 export interface GetProjectsLocationsDatastoresRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1212,34 +1212,34 @@ export interface GetProjectsLocationsNodeTypesRequest {
   /** Required. The resource name of the node type to retrieve. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-proj/locations/us-central1-a/nodeTypes/standard-72` */
   name: string;
 }
-export type IntegerList = Array<number>;
 export type NodeTypeKindEnum = "KIND_UNSPECIFIED" | "STANDARD" | "STORAGE_ONLY";
 export type NodeTypeCapabilitiesItemEnum = "CAPABILITY_UNSPECIFIED" | "STRETCHED_CLUSTERS";
 export type NodeTypeCapabilitiesItemEnumList = Array<NodeTypeCapabilitiesItemEnum>;
+export type IntegerList = Array<number>;
 /** Describes node type. */
 export interface NodeType {
-  /** Output only. The resource name of this node type. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-proj/locations/us-central1-a/nodeTypes/standard-72` */
-  name?: string | undefined;
-  /** Output only. The amount of physical memory available, defined in GB. */
-  memoryGb?: number | undefined;
-  /** Output only. The friendly name for this node type. For example: ve1-standard-72 */
-  displayName?: string | undefined;
-  /** Output only. List of possible values of custom core count. */
-  availableCustomCoreCounts?: IntegerList | undefined;
-  /** Output only. The total number of CPU cores in a single node. */
-  totalCoreCount?: number | undefined;
-  /** Output only. Families of the node type. For node types to be in the same cluster they must share at least one element in the `families`. */
-  families?: StringList | undefined;
-  /** Output only. The total number of virtual CPUs in a single node. */
-  virtualCpuCount?: number | undefined;
   /** Output only. The type of the resource. */
   kind?: NodeTypeKindEnum | undefined;
-  /** Output only. The canonical identifier of the node type (corresponds to the `NodeType`). For example: standard-72. */
-  nodeTypeId?: string | undefined;
+  /** Output only. The resource name of this node type. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-proj/locations/us-central1-a/nodeTypes/standard-72` */
+  name?: string | undefined;
+  /** Output only. The friendly name for this node type. For example: ve1-standard-72 */
+  displayName?: string | undefined;
+  /** Output only. The total number of CPU cores in a single node. */
+  totalCoreCount?: number | undefined;
+  /** Output only. The amount of physical memory available, defined in GB. */
+  memoryGb?: number | undefined;
   /** Output only. Capabilities of this node type. */
   capabilities?: NodeTypeCapabilitiesItemEnumList | undefined;
+  /** Output only. Families of the node type. For node types to be in the same cluster they must share at least one element in the `families`. */
+  families?: StringList | undefined;
+  /** Output only. The canonical identifier of the node type (corresponds to the `NodeType`). For example: standard-72. */
+  nodeTypeId?: string | undefined;
   /** Output only. The amount of storage available, defined in GB. */
   diskSizeGb?: number | undefined;
+  /** Output only. List of possible values of custom core count. */
+  availableCustomCoreCounts?: IntegerList | undefined;
+  /** Output only. The total number of virtual CPUs in a single node. */
+  virtualCpuCount?: number | undefined;
 }
 export interface GetProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1268,18 +1268,18 @@ export interface GetProjectsLocationsPrivateCloudsClustersNodesRequest {
 export type NodeStateEnum = "STATE_UNSPECIFIED" | "ACTIVE" | "CREATING" | "FAILED" | "UPGRADING";
 /** Node in a cluster. */
 export interface Node {
+  /** Output only. Fully qualified domain name of the node. */
+  fqdn?: string | undefined;
   /** Output only. The resource name of this node. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster/nodes/my-node */
   name?: string | undefined;
-  /** Output only. Internal IP address of the node. */
-  internalIp?: string | undefined;
   /** Output only. The version number of the VMware ESXi management component in this cluster. */
   version?: string | undefined;
   /** Output only. The state of the appliance. */
   state?: NodeStateEnum | undefined;
   /** Output only. Customized number of cores */
   customCoreCount?: string | undefined;
-  /** Output only. Fully qualified domain name of the node. */
-  fqdn?: string | undefined;
+  /** Output only. Internal IP address of the node. */
+  internalIp?: string | undefined;
   /** Output only. The canonical identifier of the node type (corresponds to the `NodeType`). For example: standard-72. */
   nodeTypeId?: string | undefined;
 }
@@ -1323,24 +1323,116 @@ export type SubnetStateEnum =
   | "FAILED";
 /** Subnet in a private cloud. Either `management` subnets (such as vMotion) that are read-only, or `userDefined`, which can also be updated. */
 export interface Subnet {
-  /** Output only. Identifier. The resource name of this subnet. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/subnets/my-subnet` */
-  name?: string | undefined;
-  /** The IP address range of the subnet in CIDR format '10.0.0.0/24'. */
-  ipCidrRange?: string | undefined;
   /** Output only. VLAN ID of the VLAN on which the subnet is configured */
   vlanId?: number | undefined;
-  /** Output only. The type of the subnet. For example "management" or "userDefined". */
-  type?: string | undefined;
+  /** Output only. Identifier. The resource name of this subnet. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/subnets/my-subnet` */
+  name?: string | undefined;
   /** The IP address of the gateway of this subnet. Must fall within the IP prefix defined above. */
   gatewayIp?: string | undefined;
+  /** Output only. The type of the subnet. For example "management" or "userDefined". */
+  type?: string | undefined;
   /** Output only. The state of the resource. */
   state?: SubnetStateEnum | (string & {}) | undefined;
+  /** The IP address range of the subnet in CIDR format '10.0.0.0/24'. */
+  ipCidrRange?: string | undefined;
 }
 export interface GetProjectsLocationsPrivateCloudsUpgradesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The name of the `Upgrade` resource to be retrieved. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1-a/privateClouds/my-cloud/upgrades/my-upgrade` */
   name: string;
+}
+/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
+export interface TimeOfDay {
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
+  nanos?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+}
+export type WeeklyTimeIntervalEndDayEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+export type WeeklyTimeIntervalStartDayEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** Represents a time interval, spanning across days of the week. Until local timezones are supported, this interval is in UTC. */
+export interface WeeklyTimeInterval {
+  /** Output only. The time on the start day at which the interval starts. */
+  startTime?: TimeOfDay | undefined;
+  /** Output only. The day on which the interval ends. Can be same as start day. */
+  endDay?: WeeklyTimeIntervalEndDayEnum | (string & {}) | undefined;
+  /** Output only. The day on which the interval starts. */
+  startDay?: WeeklyTimeIntervalStartDayEnum | (string & {}) | undefined;
+  /** Output only. The time on the end day at which the interval ends. */
+  endTime?: TimeOfDay | undefined;
+}
+export type WeeklyTimeIntervalList = Array<WeeklyTimeInterval>;
+/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
+export interface Interval {
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  endTime?: string | undefined;
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  startTime?: string | undefined;
+}
+/** Constraints to be applied while editing a schedule. These constraints ensure that `Upgrade` specific requirements are met. */
+export interface Constraints {
+  /** Output only. Output Only. A list of intervals in which maintenance windows are not allowed. Any time window that overlaps with any of these intervals will be considered invalid. */
+  disallowedIntervals?: WeeklyTimeIntervalList | undefined;
+  /** Output only. The minimum number of weekly hours must be allotted for the upgrade activities. This is just a minimum; the schedule can assign more weekly hours. */
+  minHoursWeek?: number | undefined;
+  /** Output only. Output Only. The user can only reschedule an upgrade that starts within this range. */
+  rescheduleDateRange?: Interval | undefined;
+  /** Output only. Minimum number of hours must be allotted for the upgrade activities for each selected day. This is a minimum; the upgrade schedule can allot more hours for the given day. */
+  minHoursDay?: number | undefined;
+}
+export type ScheduleLastEditorEnum = "EDITOR_UNSPECIFIED" | "SYSTEM" | "USER";
+export type TimeWindowDayOfWeekEnum =
+  | "DAY_OF_WEEK_UNSPECIFIED"
+  | "MONDAY"
+  | "TUESDAY"
+  | "WEDNESDAY"
+  | "THURSDAY"
+  | "FRIDAY"
+  | "SATURDAY"
+  | "SUNDAY";
+/** Represents the time window to perform upgrade activities. */
+export interface TimeWindow {
+  /** Required. The duration of the window. The max allowed duration for any window is 24 hours. */
+  duration?: string | undefined;
+  /** Required. Day of the week for this window. */
+  dayOfWeek?: TimeWindowDayOfWeekEnum | (string & {}) | undefined;
+  /** Required. Time in UTC when the window starts. */
+  startTime?: TimeOfDay | undefined;
+}
+export type TimeWindowList = Array<TimeWindow>;
+/** Schedule for the upgrade. */
+export interface Schedule {
+  /** Required. The scheduled start time for the upgrade. */
+  startTime?: string | undefined;
+  /** Output only. Output Only. Constraints applied to the schedule. These constraints should be applicable at the time of any rescheduling. */
+  constraints?: Constraints | undefined;
+  /** Output only. Output Only. Indicates who most recently edited the upgrade schedule. The value is updated whenever the upgrade is rescheduled. */
+  lastEditor?: ScheduleLastEditorEnum | (string & {}) | undefined;
+  /** Required. Weekly time windows for upgrade activities. The server performs upgrade activities during these time windows to minimize disruptions. */
+  weeklyWindows?: TimeWindowList | undefined;
+  /** Output only. Output Only. The schedule is open for edits during this time interval or window. */
+  editWindow?: Interval | undefined;
 }
 export type VmwareUpgradeComponentStateEnum =
   | "STATE_UNSPECIFIED"
@@ -1393,130 +1485,38 @@ export type UpgradeTypeEnum =
   | "SWITCH_UPGRADE"
   | "OTHER"
   | "INFRASTRUCTURE_UPGRADE";
-export type ScheduleLastEditorEnum = "EDITOR_UNSPECIFIED" | "SYSTEM" | "USER";
-/** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
-export interface TimeOfDay {
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
-  nanos?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-}
-export type TimeWindowDayOfWeekEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
-/** Represents the time window to perform upgrade activities. */
-export interface TimeWindow {
-  /** Required. Time in UTC when the window starts. */
-  startTime?: TimeOfDay | undefined;
-  /** Required. The duration of the window. The max allowed duration for any window is 24 hours. */
-  duration?: string | undefined;
-  /** Required. Day of the week for this window. */
-  dayOfWeek?: TimeWindowDayOfWeekEnum | (string & {}) | undefined;
-}
-export type TimeWindowList = Array<TimeWindow>;
-export type WeeklyTimeIntervalStartDayEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
-export type WeeklyTimeIntervalEndDayEnum =
-  | "DAY_OF_WEEK_UNSPECIFIED"
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY";
-/** Represents a time interval, spanning across days of the week. Until local timezones are supported, this interval is in UTC. */
-export interface WeeklyTimeInterval {
-  /** Output only. The time on the start day at which the interval starts. */
-  startTime?: TimeOfDay | undefined;
-  /** Output only. The time on the end day at which the interval ends. */
-  endTime?: TimeOfDay | undefined;
-  /** Output only. The day on which the interval starts. */
-  startDay?: WeeklyTimeIntervalStartDayEnum | (string & {}) | undefined;
-  /** Output only. The day on which the interval ends. Can be same as start day. */
-  endDay?: WeeklyTimeIntervalEndDayEnum | (string & {}) | undefined;
-}
-export type WeeklyTimeIntervalList = Array<WeeklyTimeInterval>;
-/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
-export interface Interval {
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  endTime?: string | undefined;
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
-}
-/** Constraints to be applied while editing a schedule. These constraints ensure that `Upgrade` specific requirements are met. */
-export interface Constraints {
-  /** Output only. Minimum number of hours must be allotted for the upgrade activities for each selected day. This is a minimum; the upgrade schedule can allot more hours for the given day. */
-  minHoursDay?: number | undefined;
-  /** Output only. The minimum number of weekly hours must be allotted for the upgrade activities. This is just a minimum; the schedule can assign more weekly hours. */
-  minHoursWeek?: number | undefined;
-  /** Output only. Output Only. A list of intervals in which maintenance windows are not allowed. Any time window that overlaps with any of these intervals will be considered invalid. */
-  disallowedIntervals?: WeeklyTimeIntervalList | undefined;
-  /** Output only. Output Only. The user can only reschedule an upgrade that starts within this range. */
-  rescheduleDateRange?: Interval | undefined;
-}
-/** Schedule for the upgrade. */
-export interface Schedule {
-  /** Output only. Output Only. Indicates who most recently edited the upgrade schedule. The value is updated whenever the upgrade is rescheduled. */
-  lastEditor?: ScheduleLastEditorEnum | (string & {}) | undefined;
-  /** Required. Weekly time windows for upgrade activities. The server performs upgrade activities during these time windows to minimize disruptions. */
-  weeklyWindows?: TimeWindowList | undefined;
-  /** Output only. Output Only. Constraints applied to the schedule. These constraints should be applicable at the time of any rescheduling. */
-  constraints?: Constraints | undefined;
-  /** Required. The scheduled start time for the upgrade. */
-  startTime?: string | undefined;
-  /** Output only. Output Only. The schedule is open for edits during this time interval or window. */
-  editWindow?: Interval | undefined;
-}
 /** Describes Private cloud Upgrade. */
 export interface Upgrade {
-  /** Output only. Output Only. The start version */
-  startVersion?: string | undefined;
-  /** Output only. Identifier. The resource name of the private cloud `Upgrade`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1-a/privateClouds/my-cloud/upgrades/my-upgrade` */
-  name?: string | undefined;
-  /** Output only. Output Only. The list of component upgrades. */
-  componentUpgrades?: VmwareUpgradeComponentList | undefined;
-  /** Output only. Output Only. Last update time of this resource. */
-  updateTime?: string | undefined;
-  /** The etag for the upgrade resource. If this is provided on update, it must match the server's etag. */
-  etag?: string | undefined;
-  /** Output only. The current state of the upgrade. */
-  state?: UpgradeStateEnum | (string & {}) | undefined;
-  /** Output only. Output Only. End time of the upgrade. */
-  endTime?: string | undefined;
-  /** Output only. System-generated unique identifier for the resource. */
-  uid?: string | undefined;
-  /** Output only. Output Only. Creation time of this resource. */
-  createTime?: string | undefined;
-  /** Output only. Output Only. The description of the upgrade. This is used to provide additional information about the private cloud upgrade, such as the upgrade's purpose, the changes included in the upgrade, or any other relevant information about the upgrade. */
-  description?: string | undefined;
-  /** Output only. Output Only. The type of upgrade. */
-  type?: UpgradeTypeEnum | (string & {}) | undefined;
-  /** Output only. */
-  version?: string | undefined;
-  /** Output only. Output Only. The target version */
-  targetVersion?: string | undefined;
   /** Output only. Output Only. The estimated total duration of the upgrade. This information can be used to plan or schedule upgrades to minimize disruptions. Please note that the estimated duration is only an estimate. The actual upgrade duration may vary. */
   estimatedDuration?: string | undefined;
+  /** Output only. Output Only. The target version */
+  targetVersion?: string | undefined;
+  /** Output only. Identifier. The resource name of the private cloud `Upgrade`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1-a/privateClouds/my-cloud/upgrades/my-upgrade` */
+  name?: string | undefined;
+  /** The etag for the upgrade resource. If this is provided on update, it must match the server's etag. */
+  etag?: string | undefined;
+  /** Output only. System-generated unique identifier for the resource. */
+  uid?: string | undefined;
+  /** Output only. Output Only. End time of the upgrade. */
+  endTime?: string | undefined;
+  /** Output only. */
+  version?: string | undefined;
+  /** Output only. Output Only. The start version */
+  startVersion?: string | undefined;
+  /** Output only. Output Only. Creation time of this resource. */
+  createTime?: string | undefined;
   /** Schedule details for the upgrade. */
   schedule?: Schedule | undefined;
+  /** Output only. Output Only. The list of component upgrades. */
+  componentUpgrades?: VmwareUpgradeComponentList | undefined;
+  /** Output only. Output Only. The description of the upgrade. This is used to provide additional information about the private cloud upgrade, such as the upgrade's purpose, the changes included in the upgrade, or any other relevant information about the upgrade. */
+  description?: string | undefined;
+  /** Output only. Output Only. Last update time of this resource. */
+  updateTime?: string | undefined;
+  /** Output only. The current state of the upgrade. */
+  state?: UpgradeStateEnum | (string & {}) | undefined;
+  /** Output only. Output Only. The type of upgrade. */
+  type?: UpgradeTypeEnum | (string & {}) | undefined;
 }
 export interface GetProjectsLocationsPrivateConnectionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1533,17 +1533,17 @@ export interface GetProjectsLocationsVmwareEngineNetworksRequest {
 export interface GetVcenterCredentialsProjectsLocationsPrivateCloudsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The username of the user to be queried for credentials. The default value of this field is CloudOwner@gve.local. The provided value must be one of the following: CloudOwner@gve.local, solution-user-01@gve.local, solution-user-02@gve.local, solution-user-03@gve.local, solution-user-04@gve.local, solution-user-05@gve.local, zertoadmin@gve.local. */
-  username?: string | undefined;
   /** Required. The resource name of the private cloud to be queried for credentials. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
   privateCloud: string;
+  /** Optional. The username of the user to be queried for credentials. The default value of this field is CloudOwner@gve.local. The provided value must be one of the following: CloudOwner@gve.local, solution-user-01@gve.local, solution-user-02@gve.local, solution-user-03@gve.local, solution-user-04@gve.local, solution-user-05@gve.local, zertoadmin@gve.local. */
+  username?: string | undefined;
 }
 /** Request message for VmwareEngine.GrantDnsBindPermission */
 export interface GrantDnsBindPermissionRequest {
-  /** Required. The consumer provided user/service account which needs to be granted permission to bind with the intranet VPC corresponding to the consumer project. Principal can be a user or a service account. For example, to specify the user `user@example.com`, use `"principal": {"user": "user@example.com"}` and to specify the service account `service-account@gserviceaccount.com`, use `"principal": {"serviceAccount": "service-account@gserviceaccount.com"}`. */
-  principal?: Principal | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Required. The consumer provided user/service account which needs to be granted permission to bind with the intranet VPC corresponding to the consumer project. Principal can be a user or a service account. For example, to specify the user `user@example.com`, use `"principal": {"user": "user@example.com"}` and to specify the service account `service-account@gserviceaccount.com`, use `"principal": {"serviceAccount": "service-account@gserviceaccount.com"}`. */
+  principal?: Principal | undefined;
 }
 export interface GrantProjectsLocationsDnsBindPermissionRequest extends GrantDnsBindPermissionRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1554,83 +1554,83 @@ export interface GrantProjectsLocationsDnsBindPermissionRequest extends GrantDns
 export interface ListProjectsLocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of results to return. If not set, the service selects a default. */
-  pageSize?: number | undefined;
-  /** The resource that owns the locations collection, if applicable. */
-  name: string;
   /** A filter to narrow down results to a preferred subset. The filtering language accepts strings like `"displayName=tokyo"`, and is documented in more detail in [AIP-160](https://google.aip.dev/160). */
   filter?: string | undefined;
-  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
-  extraLocationTypes?: StringList | undefined;
+  /** The resource that owns the locations collection, if applicable. */
+  name: string;
   /** A page token received from the `next_page_token` field in the response. Send that page token to receive the subsequent page. */
   pageToken?: string | undefined;
+  /** Optional. Do not use this field unless explicitly documented otherwise. This is primarily for internal usage. */
+  extraLocationTypes?: StringList | undefined;
+  /** The maximum number of results to return. If not set, the service selects a default. */
+  pageSize?: number | undefined;
 }
 export type LocationList = Array<Location>;
 /** The response message for Locations.ListLocations. */
 export interface ListLocationsResponse {
-  /** The standard List next-page token. */
-  nextPageToken?: string | undefined;
   /** A list of locations that matches the specified filter in the request. */
   locations?: LocationList | undefined;
+  /** The standard List next-page token. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsAnnouncementsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
-  orderBy?: string | undefined;
-  /** The maximum number of announcements to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
-  pageSize?: number | undefined;
   /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of announcement runs, you can exclude the ones named `example-announcement` by specifying `name != "example-announcement"`. You can also filter nested fields. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-announcement") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "announcement-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "announcement-2") ``` */
   filter?: string | undefined;
   /** A page token, received from a previous `ListAnnouncements` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListAnnouncements` must match the call that provided the page token. */
   pageToken?: string | undefined;
   /** Required. The resource name of the location to be queried for announcements. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1-a` */
   parent: string;
+  /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
+  orderBy?: string | undefined;
+  /** The maximum number of announcements to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
+  pageSize?: number | undefined;
 }
 export type AnnouncementList = Array<Announcement>;
 /** Response message for VmwareEngine.ListAnnouncements */
 export interface ListAnnouncementsResponse {
-  /** A list of announcement runs. */
-  announcements?: AnnouncementList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** list of unreachable locations */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** A list of announcement runs. */
+  announcements?: AnnouncementList | undefined;
 }
 export interface ListProjectsLocationsCapacityAllocationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the location to query for capacity allocations. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a` */
-  parent: string;
   /** Optional. A page token, received from a previous `ListCapacityAllocations` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListCapacityAllocations` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Optional. Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
-  orderBy?: string | undefined;
-  /** Optional. A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string or a number. The comparison operator must be `=`, `!=`, `>`, `>=`, `<`, or `<=`. The has operator `:` is also supported. Supported fields include `name`, `display_name` (or `placement_group`), `machine_family`, `allocated_capacity_count`, `consumed_capacity_count`, and `connected_placement_group` (using `=`). For example, if you are filtering a list of capacity allocations, you can exclude the ones named `example-capacity-allocation` by specifying `name != "example-capacity-allocation"`. You can also filter on other fields, such as machine family (`"ve1"`, `"ve2"`, or `"ve3"`) or connected placement group: ``` machine_family = "ve1" connected_placement_group = "example-placement-group" ``` To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (machine_family = "ve1") (allocated_capacity_count > 10) ``` By default, each expression is an `AND` expression. However, you can include `AND`, `OR`, and `NOT` expressions explicitly. For example: ``` ((machine_family = "ve1") AND (allocated_capacity_count > 10)) OR (consumed_capacity_count > 0) ``` */
-  filter?: string | undefined;
   /** Optional. The maximum number of capacity allocations to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
+  /** Required. The resource name of the location to query for capacity allocations. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a` */
+  parent: string;
+  /** Optional. A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string or a number. The comparison operator must be `=`, `!=`, `>`, `>=`, `<`, or `<=`. The has operator `:` is also supported. Supported fields include `name`, `display_name` (or `placement_group`), `machine_family`, `allocated_capacity_count`, `consumed_capacity_count`, and `connected_placement_group` (using `=`). For example, if you are filtering a list of capacity allocations, you can exclude the ones named `example-capacity-allocation` by specifying `name != "example-capacity-allocation"`. You can also filter on other fields, such as machine family (`"ve1"`, `"ve2"`, or `"ve3"`) or connected placement group: ``` machine_family = "ve1" connected_placement_group = "example-placement-group" ``` To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (machine_family = "ve1") (allocated_capacity_count > 10) ``` By default, each expression is an `AND` expression. However, you can include `AND`, `OR`, and `NOT` expressions explicitly. For example: ``` ((machine_family = "ve1") AND (allocated_capacity_count > 10)) OR (consumed_capacity_count > 0) ``` */
+  filter?: string | undefined;
+  /** Optional. Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
+  orderBy?: string | undefined;
 }
 /** Represents a capacity allocation. Capacity allocation is zonal. */
 export interface CapacityAllocation {
-  /** Output only. Identifier. The resource name of the capacity allocation. The last segment of the name is the placement group name. For example: `projects/my-project/locations/us-central1-a/capacityAllocations/pg-123` */
-  name?: string | undefined;
-  /** Output only. The private cloud names using the capacity allocation. */
-  privateClouds?: StringList | undefined;
-  /** Output only. The machine family of the capacity allocation. */
-  machineFamily?: string | undefined;
   /** Output only. The allocated capacity for the capacity allocation. */
   allocatedCapacityCount?: number | undefined;
+  /** Output only. The machine family of the capacity allocation. */
+  machineFamily?: string | undefined;
+  /** Output only. The private cloud names using the capacity allocation. */
+  privateClouds?: StringList | undefined;
   /** Output only. The consumed capacity for the capacity allocation. */
   consumedCapacityCount?: number | undefined;
+  /** Output only. Identifier. The resource name of the capacity allocation. The last segment of the name is the placement group name. For example: `projects/my-project/locations/us-central1-a/capacityAllocations/pg-123` */
+  name?: string | undefined;
 }
 export type CapacityAllocationList = Array<CapacityAllocation>;
 /** Response message for VmwareEngine.ListCapacityAllocations */
 export interface ListCapacityAllocationsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Unordered list. Locations that could not be reached when making an aggregated query using wildcards. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** A list of capacity allocations. */
   capacityAllocations?: CapacityAllocationList | undefined;
 }
@@ -1639,60 +1639,60 @@ export interface ListProjectsLocationsDatastoresRequest {
   fields?: string | undefined;
   /** Optional. Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
   orderBy?: string | undefined;
-  /** Optional. A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of datastores, you can exclude the ones named `example-datastore` by specifying `name != "example-datastore"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-datastore") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-datastore-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-datastore-2") ``` */
-  filter?: string | undefined;
-  /** Required. The resource name of the location to query for Datastores. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
-  parent: string;
-  /** Optional. A page token, received from a previous `ListDatastores` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDatastores` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. The maximum number of results to return in one page. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListDatastores` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListDatastores` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Optional. A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of datastores, you can exclude the ones named `example-datastore` by specifying `name != "example-datastore"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-datastore") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-datastore-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-datastore-2") ``` */
+  filter?: string | undefined;
+  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
+  /** Required. The resource name of the location to query for Datastores. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
+  parent: string;
 }
 export type DatastoreList = Array<Datastore>;
 /** Response message for VmwareEngine.ListDatastores */
 export interface ListDatastoresResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** A list of Datastores. */
   datastores?: DatastoreList | undefined;
   /** Unreachable resources. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsNetworkPeeringsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of network peerings to return in one page. The maximum value is coerced to 1000. The default value of this field is 500. */
-  pageSize?: number | undefined;
-  /** A page token, received from a previous `ListNetworkPeerings` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListNetworkPeerings` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Required. The resource name of the location (global) to query for network peerings. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global` */
-  parent: string;
   /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of network peerings, you can exclude the ones named `example-peering` by specifying `name != "example-peering"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-peering") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-peering-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-peering-2") ``` */
   filter?: string | undefined;
+  /** The maximum number of network peerings to return in one page. The maximum value is coerced to 1000. The default value of this field is 500. */
+  pageSize?: number | undefined;
+  /** Required. The resource name of the location (global) to query for network peerings. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global` */
+  parent: string;
+  /** A page token, received from a previous `ListNetworkPeerings` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListNetworkPeerings` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
   orderBy?: string | undefined;
 }
 export type NetworkPeeringList = Array<NetworkPeering>;
 /** Response message for VmwareEngine.ListNetworkPeerings */
 export interface ListNetworkPeeringsResponse {
-  /** A list of network peerings. */
-  networkPeerings?: NetworkPeeringList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Unreachable resources. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
+  /** A list of network peerings. */
+  networkPeerings?: NetworkPeeringList | undefined;
 }
 export interface ListProjectsLocationsNetworkPeeringsPeeringRoutesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. The resource name of the network peering to retrieve peering routes from. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global/networkPeerings/my-peering` */
   parent: string;
-  /** A filter expression that matches resources returned in the response. Currently, only filtering on the `direction` field is supported. To return routes imported from the peer network, provide "direction=INCOMING". To return routes exported from the VMware Engine network, provide "direction=OUTGOING". Other filter expressions return an error. */
-  filter?: string | undefined;
   /** The maximum number of peering routes to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
+  /** A filter expression that matches resources returned in the response. Currently, only filtering on the `direction` field is supported. To return routes imported from the peer network, provide "direction=INCOMING". To return routes exported from the VMware Engine network, provide "direction=OUTGOING". Other filter expressions return an error. */
+  filter?: string | undefined;
   /** A page token, received from a previous `ListPeeringRoutes` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPeeringRoutes` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
@@ -1704,18 +1704,18 @@ export type PeeringRouteTypeEnum =
 export type PeeringRouteDirectionEnum = "DIRECTION_UNSPECIFIED" | "INCOMING" | "OUTGOING";
 /** Exchanged network peering route. */
 export interface PeeringRoute {
-  /** Output only. Destination range of the peering route in CIDR notation. */
-  destRange?: string | undefined;
-  /** Output only. Type of the route in the peer VPC network. */
-  type?: PeeringRouteTypeEnum | undefined;
-  /** Output only. Region containing the next hop of the peering route. This field only applies to dynamic routes in the peer VPC network. */
-  nextHopRegion?: string | undefined;
-  /** Output only. True if the peering route has been imported from a peered VPC network; false otherwise. The import happens if the field `NetworkPeering.importCustomRoutes` is true for this network, `NetworkPeering.exportCustomRoutes` is true for the peer VPC network, and the import does not result in a route conflict. */
-  imported?: boolean | undefined;
-  /** Output only. Direction of the routes exchanged with the peer network, from the VMware Engine network perspective: * Routes of direction `INCOMING` are imported from the peer network. * Routes of direction `OUTGOING` are exported from the intranet VPC network of the VMware Engine network. */
-  direction?: PeeringRouteDirectionEnum | undefined;
   /** Output only. The priority of the peering route. */
   priority?: string | undefined;
+  /** Output only. Region containing the next hop of the peering route. This field only applies to dynamic routes in the peer VPC network. */
+  nextHopRegion?: string | undefined;
+  /** Output only. Destination range of the peering route in CIDR notation. */
+  destRange?: string | undefined;
+  /** Output only. True if the peering route has been imported from a peered VPC network; false otherwise. The import happens if the field `NetworkPeering.importCustomRoutes` is true for this network, `NetworkPeering.exportCustomRoutes` is true for the peer VPC network, and the import does not result in a route conflict. */
+  imported?: boolean | undefined;
+  /** Output only. Type of the route in the peer VPC network. */
+  type?: PeeringRouteTypeEnum | undefined;
+  /** Output only. Direction of the routes exchanged with the peer network, from the VMware Engine network perspective: * Routes of direction `INCOMING` are imported from the peer network. * Routes of direction `OUTGOING` are exported from the intranet VPC network of the VMware Engine network. */
+  direction?: PeeringRouteDirectionEnum | undefined;
 }
 export type PeeringRouteList = Array<PeeringRoute>;
 /** Response message for VmwareEngine.ListPeeringRoutes */
@@ -1728,12 +1728,12 @@ export interface ListPeeringRoutesResponse {
 export interface ListProjectsLocationsNetworkPoliciesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of network policies, you can exclude the ones named `example-policy` by specifying `name != "example-policy"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-policy") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-policy-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-policy-2") ``` */
-  filter?: string | undefined;
   /** Required. The resource name of the location (region) to query for network policies. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
   parent: string;
   /** A page token, received from a previous `ListNetworkPolicies` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListNetworkPolicies` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of network policies, you can exclude the ones named `example-policy` by specifying `name != "example-policy"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-policy") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-policy-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-policy-2") ``` */
+  filter?: string | undefined;
   /** The maximum number of network policies to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
   /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
@@ -1742,106 +1742,106 @@ export interface ListProjectsLocationsNetworkPoliciesRequest {
 export type NetworkPolicyList = Array<NetworkPolicy>;
 /** Response message for VmwareEngine.ListNetworkPolicies */
 export interface ListNetworkPoliciesResponse {
-  /** A token, which can be send as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** A list of network policies. */
   networkPolicies?: NetworkPolicyList | undefined;
   /** Locations that could not be reached when making an aggregated query using wildcards. */
   unreachable?: StringList | undefined;
+  /** A token, which can be send as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsNetworkPoliciesExternalAccessRulesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
-  orderBy?: string | undefined;
+  /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of external access rules, you can exclude the ones named `example-rule` by specifying `name != "example-rule"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-rule") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-rule-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-rule-2") ``` */
+  filter?: string | undefined;
   /** Required. The resource name of the network policy to query for external access firewall rules. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/networkPolicies/my-policy` */
   parent: string;
   /** The maximum number of external access rules to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
-  /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of external access rules, you can exclude the ones named `example-rule` by specifying `name != "example-rule"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-rule") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-rule-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-rule-2") ``` */
-  filter?: string | undefined;
+  /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
+  orderBy?: string | undefined;
   /** A page token, received from a previous `ListExternalAccessRulesRequest` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListExternalAccessRulesRequest` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
 export type ExternalAccessRuleList = Array<ExternalAccessRule>;
 /** Response message for VmwareEngine.ListExternalAccessRules */
 export interface ListExternalAccessRulesResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached when making an aggregated query using wildcards. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** A list of external access firewall rules. */
   externalAccessRules?: ExternalAccessRuleList | undefined;
 }
 export interface ListProjectsLocationsNodeTypesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A page token, received from a previous `ListNodeTypes` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListNodeTypes` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of node types, you can exclude the ones named `standard-72` by specifying `name != "standard-72"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "standard-72") (virtual_cpu_count > 2) ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "standard-96") AND (virtual_cpu_count > 2) OR (name = "standard-72") ``` */
   filter?: string | undefined;
-  /** Required. The resource name of the location to be queried for node types. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a` */
-  parent: string;
   /** The maximum number of node types to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
+  /** Required. The resource name of the location to be queried for node types. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a` */
+  parent: string;
+  /** A page token, received from a previous `ListNodeTypes` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListNodeTypes` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type NodeTypeList = Array<NodeType>;
 /** Response message for VmwareEngine.ListNodeTypes */
 export interface ListNodeTypesResponse {
   /** A list of Node Types. */
   nodeTypes?: NodeTypeList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached when making an aggregated query using wildcards. */
   unreachable?: StringList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsOperationsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
-  returnPartialSuccess?: boolean | undefined;
   /** The name of the operation's parent resource. */
   name: string;
-  /** The standard list page size. */
-  pageSize?: number | undefined;
   /** The standard list page token. */
   pageToken?: string | undefined;
+  /** The standard list page size. */
+  pageSize?: number | undefined;
+  /** When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. */
+  returnPartialSuccess?: boolean | undefined;
   /** The standard list filter. */
   filter?: string | undefined;
 }
 export type OperationList = Array<Operation>;
 /** The response message for Operations.ListOperations. */
 export interface ListOperationsResponse {
+  /** A list of operations that matches the specified filter in the request. */
+  operations?: OperationList | undefined;
   /** The standard List next-page token. */
   nextPageToken?: string | undefined;
   /** Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. */
   unreachable?: StringList | undefined;
-  /** A list of operations that matches the specified filter in the request. */
-  operations?: OperationList | undefined;
 }
 export interface ListProjectsLocationsPrivateCloudsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** A page token, received from a previous `ListPrivateClouds` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPrivateClouds` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** The maximum number of private clouds to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
+  /** A page token, received from a previous `ListPrivateClouds` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPrivateClouds` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The resource name of the private cloud to be queried for clusters. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a` */
+  parent: string;
   /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
   orderBy?: string | undefined;
   /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of private clouds, you can exclude the ones named `example-pc` by specifying `name != "example-pc"`. You can also filter nested fields. For example, you could specify `networkConfig.managementCidr = "192.168.0.0/24"` to include private clouds only if they have a matching address in their network configuration. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-pc") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "private-cloud-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "private-cloud-2") ``` */
   filter?: string | undefined;
-  /** Required. The resource name of the private cloud to be queried for clusters. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a` */
-  parent: string;
 }
 export type PrivateCloudList = Array<PrivateCloud>;
 /** Response message for VmwareEngine.ListPrivateClouds */
 export interface ListPrivateCloudsResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached when making an aggregated query using wildcards. */
   unreachable?: StringList | undefined;
   /** A list of private clouds. */
   privateClouds?: PrivateCloudList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsPrivateCloudsClustersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -1852,10 +1852,10 @@ export interface ListProjectsLocationsPrivateCloudsClustersRequest {
   orderBy?: string | undefined;
   /** A page token, received from a previous `ListClusters` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListClusters` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. The resource name of the private cloud to query for clusters. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
-  parent: string;
   /** To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-cluster") (nodeCount = "3") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-cluster-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-cluster-2") ``` */
   filter?: string | undefined;
+  /** Required. The resource name of the private cloud to query for clusters. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
+  parent: string;
 }
 export type ClusterList = Array<Cluster>;
 /** Response message for VmwareEngine.ListClusters */
@@ -1870,53 +1870,53 @@ export interface ListClustersResponse {
 export interface ListProjectsLocationsPrivateCloudsClustersNodesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of nodes to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
-  pageSize?: number | undefined;
   /** A page token, received from a previous `ListNodes` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListNodes` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** The maximum number of nodes to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
+  pageSize?: number | undefined;
   /** Required. The resource name of the cluster to be queried for nodes. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster` */
   parent: string;
 }
 export type NodeList = Array<Node>;
 /** Response message for VmwareEngine.ListNodes */
 export interface ListNodesResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The nodes. */
   nodes?: NodeList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsPrivateCloudsExternalAddressesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The maximum number of external IP addresses to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
+  pageSize?: number | undefined;
+  /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
+  orderBy?: string | undefined;
+  /** A page token, received from a previous `ListExternalAddresses` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListExternalAddresses` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The resource name of the private cloud to be queried for external IP addresses. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
   parent: string;
   /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of IP addresses, you can exclude the ones named `example-ip` by specifying `name != "example-ip"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-ip") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-ip-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-ip-2") ``` */
   filter?: string | undefined;
-  /** The maximum number of external IP addresses to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
-  pageSize?: number | undefined;
-  /** A page token, received from a previous `ListExternalAddresses` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListExternalAddresses` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
-  orderBy?: string | undefined;
 }
 /** Response message for VmwareEngine.ListExternalAddresses */
 export interface ListExternalAddressesResponse {
-  /** Locations that could not be reached when making an aggregated query using wildcards. */
-  unreachable?: StringList | undefined;
   /** A list of external IP addresses. */
   externalAddresses?: ExternalAddressList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Locations that could not be reached when making an aggregated query using wildcards. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsPrivateCloudsHcxActivationKeysRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of HCX activation keys to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
-  pageSize?: number | undefined;
-  /** Required. The resource name of the private cloud to be queried for HCX activation keys. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/privateClouds/my-cloud` */
-  parent: string;
   /** A page token, received from a previous `ListHcxActivationKeys` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListHcxActivationKeys` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The resource name of the private cloud to be queried for HCX activation keys. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/privateClouds/my-cloud` */
+  parent: string;
+  /** The maximum number of HCX activation keys to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
+  pageSize?: number | undefined;
 }
 export type HcxActivationKeyList = Array<HcxActivationKey>;
 /** Response message for VmwareEngine.ListHcxActivationKeys */
@@ -1931,92 +1931,92 @@ export interface ListHcxActivationKeysResponse {
 export interface ListProjectsLocationsPrivateCloudsLoggingServersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of logging servers to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
-  pageSize?: number | undefined;
   /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
   orderBy?: string | undefined;
+  /** A page token, received from a previous `ListLoggingServersRequest` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLoggingServersRequest` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** The maximum number of logging servers to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
+  pageSize?: number | undefined;
   /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of logging servers, you can exclude the ones named `example-server` by specifying `name != "example-server"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-server") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-server-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-server-2") ``` */
   filter?: string | undefined;
   /** Required. The resource name of the private cloud to be queried for logging servers. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
   parent: string;
-  /** A page token, received from a previous `ListLoggingServersRequest` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLoggingServersRequest` must match the call that provided the page token. */
-  pageToken?: string | undefined;
 }
 export type LoggingServerList = Array<LoggingServer>;
 /** Response message for VmwareEngine.ListLoggingServers */
 export interface ListLoggingServersResponse {
-  /** A token, which can be send as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** Locations that could not be reached when making an aggregated query using wildcards. */
   unreachable?: StringList | undefined;
+  /** A token, which can be send as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** A list of Logging Servers. */
   loggingServers?: LoggingServerList | undefined;
 }
 export interface ListProjectsLocationsPrivateCloudsManagementDnsZoneBindingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of Management DNS Zone Bindings, you can exclude the ones named `example-management-dns-zone-binding` by specifying `name != "example-management-dns-zone-binding"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-management-dns-zone-binding") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-management-dns-zone-binding-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-management-dns-zone-binding-2") ``` */
+  filter?: string | undefined;
+  /** Required. The resource name of the private cloud to be queried for management DNS zone bindings. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
+  parent: string;
   /** The maximum number of management DNS zone bindings to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
   /** A page token, received from a previous `ListManagementDnsZoneBindings` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListManagementDnsZoneBindings` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of Management DNS Zone Bindings, you can exclude the ones named `example-management-dns-zone-binding` by specifying `name != "example-management-dns-zone-binding"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-management-dns-zone-binding") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-management-dns-zone-binding-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-management-dns-zone-binding-2") ``` */
-  filter?: string | undefined;
   /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
   orderBy?: string | undefined;
-  /** Required. The resource name of the private cloud to be queried for management DNS zone bindings. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
-  parent: string;
 }
 export type ManagementDnsZoneBindingList = Array<ManagementDnsZoneBinding>;
 /** Response message for VmwareEngine.ListManagementDnsZoneBindings */
 export interface ListManagementDnsZoneBindingsResponse {
+  /** Locations that could not be reached when making an aggregated query using wildcards. */
+  unreachable?: StringList | undefined;
   /** A list of management DNS zone bindings. */
   managementDnsZoneBindings?: ManagementDnsZoneBindingList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
-  /** Locations that could not be reached when making an aggregated query using wildcards. */
-  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsPrivateCloudsSubnetsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the private cloud to be queried for subnets. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
-  parent: string;
   /** The maximum number of subnets to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
+  /** Required. The resource name of the private cloud to be queried for subnets. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
+  parent: string;
   /** A page token, received from a previous `ListSubnetsRequest` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubnetsRequest` must match the call that provided the page token. */
   pageToken?: string | undefined;
 }
 export type SubnetList = Array<Subnet>;
 /** Response message for VmwareEngine.ListSubnets */
 export interface ListSubnetsResponse {
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** A list of subnets. */
   subnets?: SubnetList | undefined;
   /** Locations that could not be reached when making an aggregated query using wildcards. */
   unreachable?: StringList | undefined;
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
 }
 export interface ListProjectsLocationsPrivateCloudsUpgradesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Query a list of `Upgrades` for the given private cloud resource name. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1-a/privateClouds/my-cloud` */
-  parent: string;
   /** A page token, received from a previous `ListUpgrades` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListUpgrades` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of upgrades, you can exclude the ones named `example-upgrade1` by specifying `name != "example-upgrade1"`. You can also filter nested fields. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-upgrade") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "upgrade-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "upgrade-2") ``` */
-  filter?: string | undefined;
   /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
   orderBy?: string | undefined;
+  /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of upgrades, you can exclude the ones named `example-upgrade1` by specifying `name != "example-upgrade1"`. You can also filter nested fields. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-upgrade") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "upgrade-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "upgrade-2") ``` */
+  filter?: string | undefined;
+  /** Required. Query a list of `Upgrades` for the given private cloud resource name. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1-a/privateClouds/my-cloud` */
+  parent: string;
   /** The maximum number of `Upgrades` to return in one page. The service may return fewer resources than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
 }
 export type UpgradeList = Array<Upgrade>;
 /** Response message for VmwareEngine.ListUpgrades. */
 export interface ListUpgradesResponse {
-  /** List of unreachable resources. */
-  unreachable?: StringList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** List of unreachable resources. */
+  unreachable?: StringList | undefined;
   /** A list of `Upgrades`. */
   upgrades?: UpgradeList | undefined;
 }
@@ -2027,72 +2027,72 @@ export interface ListProjectsLocationsPrivateConnectionsRequest {
   pageToken?: string | undefined;
   /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
   orderBy?: string | undefined;
-  /** Required. The resource name of the location to query for private connections. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
-  parent: string;
   /** The maximum number of private connections to return in one page. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
   /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of private connections, you can exclude the ones named `example-connection` by specifying `name != "example-connection"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-connection") (createTime > "2022-09-22T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-connection-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-connection-2") ``` */
   filter?: string | undefined;
+  /** Required. The resource name of the location to query for private connections. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1` */
+  parent: string;
 }
 export type PrivateConnectionList = Array<PrivateConnection>;
 /** Response message for VmwareEngine.ListPrivateConnections */
 export interface ListPrivateConnectionsResponse {
-  /** Unreachable resources. */
-  unreachable?: StringList | undefined;
   /** A list of private connections. */
   privateConnections?: PrivateConnectionList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** Unreachable resources. */
+  unreachable?: StringList | undefined;
 }
 export interface ListProjectsLocationsPrivateConnectionsPeeringRoutesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the private connection to retrieve peering routes from. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1/privateConnections/my-connection` */
-  parent: string;
   /** A page token, received from a previous `ListPrivateConnectionPeeringRoutes` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPrivateConnectionPeeringRoutes` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** Required. The resource name of the private connection to retrieve peering routes from. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1/privateConnections/my-connection` */
+  parent: string;
   /** The maximum number of peering routes to return in one page. The service may return fewer than this value. The maximum value is coerced to 1000. The default value of this field is 500. */
   pageSize?: number | undefined;
 }
 /** Response message for VmwareEngine.ListPrivateConnectionPeeringRoutes */
 export interface ListPrivateConnectionPeeringRoutesResponse {
-  /** A list of peering routes. */
-  peeringRoutes?: PeeringRouteList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
+  /** A list of peering routes. */
+  peeringRoutes?: PeeringRouteList | undefined;
 }
 export interface ListProjectsLocationsVmwareEngineNetworksRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of results to return in one page. The maximum value is coerced to 1000. The default value of this field is 500. */
-  pageSize?: number | undefined;
-  /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
-  orderBy?: string | undefined;
   /** Required. The resource name of the location to query for VMware Engine networks. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global` */
   parent: string;
   /** A filter expression that matches resources returned in the response. The expression must specify the field name, a comparison operator, and the value that you want to use for filtering. The value must be a string, a number, or a boolean. The comparison operator must be `=`, `!=`, `>`, or `<`. For example, if you are filtering a list of network peerings, you can exclude the ones named `example-network` by specifying `name != "example-network"`. To filter on multiple expressions, provide each separate expression within parentheses. For example: ``` (name = "example-network") (createTime > "2021-04-12T08:15:10.40Z") ``` By default, each expression is an `AND` expression. However, you can include `AND` and `OR` expressions explicitly. For example: ``` (name = "example-network-1") AND (createTime > "2021-04-12T08:15:10.40Z") OR (name = "example-network-2") ``` */
   filter?: string | undefined;
   /** A page token, received from a previous `ListVmwareEngineNetworks` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListVmwareEngineNetworks` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** The maximum number of results to return in one page. The maximum value is coerced to 1000. The default value of this field is 500. */
+  pageSize?: number | undefined;
+  /** Sorts list results by a certain order. By default, returned results are ordered by `name` in ascending order. You can also sort results in descending order based on the `name` value using `orderBy="name desc"`. Currently, only ordering by `name` is supported. */
+  orderBy?: string | undefined;
 }
 export type VmwareEngineNetworkList = Array<VmwareEngineNetwork>;
 /** Response message for VmwareEngine.ListVmwareEngineNetworks */
 export interface ListVmwareEngineNetworksResponse {
-  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** A list of VMware Engine networks. */
   vmwareEngineNetworks?: VmwareEngineNetworkList | undefined;
+  /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
   /** Unreachable resources. */
   unreachable?: StringList | undefined;
 }
 /** Request message for VmwareEngine.MigrateManagementVms */
 export interface MigrateManagementVmsRequest {
-  /** Optional. Checksum used to ensure that the user-provided value is up to date before the server processes the request. The server compares provided checksum with the current checksum of the resource. If the user-provided value is out of date, this request returns an `ABORTED` error. */
-  etag?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. The user-provided identifier of the workload cluster to which the management VMs are to be migrated. The cluster must be in the same private cloud as the one specified in `name`, and must be a workload cluster. The eventual cluster name will be constructed from the private cloud name and this cluster ID. */
   clusterId?: string | undefined;
+  /** Optional. Checksum used to ensure that the user-provided value is up to date before the server processes the request. The server compares provided checksum with the current checksum of the resource. If the user-provided value is out of date, this request returns an `ABORTED` error. */
+  etag?: string | undefined;
 }
 export interface MigrateManagementVmsProjectsLocationsPrivateCloudsRequest extends MigrateManagementVmsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2102,14 +2102,14 @@ export interface MigrateManagementVmsProjectsLocationsPrivateCloudsRequest exten
 }
 /** Mount Datastore Request message */
 export interface MountDatastoreRequest {
-  /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
-  validateOnly?: boolean | undefined;
-  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to true, the colocation requirement will be ignored. If set to false, the colocation requirement will be enforced. If not set, the colocation requirement will be enforced. Colocation requirement is the requirement that the cluster must be in the same region/zone of datastore(regional/zonal datastore). */
   ignoreColocation?: boolean | undefined;
+  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Required. The datastore mount configuration. */
   datastoreMountConfig?: DatastoreMountConfig | undefined;
+  /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
+  validateOnly?: boolean | undefined;
 }
 export interface MountDatastoreProjectsLocationsPrivateCloudsClustersRequest extends MountDatastoreRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2122,34 +2122,34 @@ export interface PatchProjectsLocationsDatastoresRequest extends Omit<Datastore,
   fields?: string | undefined;
   /** Optional. Field mask is used to specify the fields to be overwritten in the Datastore resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
-  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Output only. Identifier. The resource name of this datastore. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/datastores/datastore` */
   name: string;
+  /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsNetworkPeeringsRequest extends Omit<NetworkPeering, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the `NetworkPeering` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Output only. Identifier. The resource name of the network peering. NetworkPeering is a global resource and location can only be global. Resource names are scheme-less URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global/networkPeerings/my-peering` */
   name: string;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
 }
 export interface PatchProjectsLocationsNetworkPoliciesRequest extends Omit<NetworkPolicy, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Output only. Identifier. The resource name of this network policy. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/networkPolicies/my-network-policy` */
+  name: string;
+  /** Required. Field mask is used to specify the fields to be overwritten in the `NetworkPolicy` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the `NetworkPolicy` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
-  /** Output only. Identifier. The resource name of this network policy. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/networkPolicies/my-network-policy` */
-  name: string;
 }
 export interface PatchProjectsLocationsNetworkPoliciesExternalAccessRulesRequest extends Omit<
   ExternalAccessRule,
@@ -2157,38 +2157,38 @@ export interface PatchProjectsLocationsNetworkPoliciesExternalAccessRulesRequest
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the `ExternalAccessRule` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Optional. If set to `true`, only validates the request but doesn't execute the// request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
+  /** Required. Field mask is used to specify the fields to be overwritten in the `ExternalAccessRule` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
   /** Output only. The resource name of this external access rule. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1/networkPolicies/my-policy/externalAccessRules/my-rule` */
   name: string;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsPrivateCloudsRequest extends Omit<PrivateCloud, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Output only. Identifier. The resource name of this private cloud. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
-  name: string;
-  /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
-  validateOnly?: boolean | undefined;
   /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the `PrivateCloud` resource by the update. The fields specified in `updateMask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then only the description field will be overwritten. */
   updateMask?: string | undefined;
+  /** Output only. Identifier. The resource name of this private cloud. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud` */
+  name: string;
+  /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
+  validateOnly?: boolean | undefined;
 }
 export interface PatchProjectsLocationsPrivateCloudsClustersRequest extends Omit<Cluster, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the `Cluster` resource by the update. The fields specified in the `updateMask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
-  /** Output only. Identifier. The resource name of this cluster. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster` */
-  name: string;
-  /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
-  validateOnly?: boolean | undefined;
   /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
+  validateOnly?: boolean | undefined;
+  /** Output only. Identifier. The resource name of this cluster. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster` */
+  name: string;
+  /** Required. Field mask is used to specify the fields to be overwritten in the `Cluster` resource by the update. The fields specified in the `updateMask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsPrivateCloudsExternalAddressesRequest extends Omit<
   ExternalAddress,
@@ -2198,10 +2198,10 @@ export interface PatchProjectsLocationsPrivateCloudsExternalAddressesRequest ext
   fields?: string | undefined;
   /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
   validateOnly?: boolean | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the `ExternalAddress` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
   /** Output only. Identifier. The resource name of this external IP address. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/externalAddresses/my-address` */
   name: string;
+  /** Required. Field mask is used to specify the fields to be overwritten in the `ExternalAddress` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
 }
@@ -2211,12 +2211,12 @@ export interface PatchProjectsLocationsPrivateCloudsLoggingServersRequest extend
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the `LoggingServer` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
   /** Output only. The resource name of this logging server. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/loggingServers/my-logging-server` */
   name: string;
+  /** Required. Field mask is used to specify the fields to be overwritten in the `LoggingServer` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
 }
 export interface PatchProjectsLocationsPrivateCloudsManagementDnsZoneBindingsRequest extends Omit<
   ManagementDnsZoneBinding,
@@ -2224,12 +2224,12 @@ export interface PatchProjectsLocationsPrivateCloudsManagementDnsZoneBindingsReq
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
   /** Required. Field mask is used to specify the fields to be overwritten in the `ManagementDnsZoneBinding` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
   updateMask?: string | undefined;
   /** Output only. The resource name of this binding. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/managementDnsZoneBindings/my-management-dns-zone-binding` */
   name: string;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsPrivateCloudsSubnetsRequest extends Omit<Subnet, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -2242,12 +2242,12 @@ export interface PatchProjectsLocationsPrivateCloudsSubnetsRequest extends Omit<
 export interface PatchProjectsLocationsPrivateCloudsUpgradesRequest extends Omit<Upgrade, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the `Upgrade` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
   /** Output only. Identifier. The resource name of the private cloud `Upgrade`. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-west1-a/privateClouds/my-cloud/upgrades/my-upgrade` */
   name: string;
+  /** Required. Field mask is used to specify the fields to be overwritten in the `Upgrade` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
 }
 export interface PatchProjectsLocationsPrivateConnectionsRequest extends Omit<
   PrivateConnection,
@@ -2270,21 +2270,21 @@ export interface PatchProjectsLocationsVmwareEngineNetworksRequest extends Omit<
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
+  validateOnly?: boolean | undefined;
+  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
+  requestId?: string | undefined;
   /** Output only. Identifier. The resource name of the VMware Engine network. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/global/vmwareEngineNetworks/my-network` */
   name: string;
   /** Required. Field mask is used to specify the fields to be overwritten in the VMware Engine network resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. Only the following fields can be updated: `description`. */
   updateMask?: string | undefined;
-  /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
-  requestId?: string | undefined;
-  /** Optional. If set to `true`, only validates the request but doesn't execute the request. If set to `false`, validates and executes the request. */
-  validateOnly?: boolean | undefined;
 }
 /** Request message for VmwareEngine.AcceleratePrivateCloudDeletion */
 export interface AcceleratePrivateCloudDeletionRequest {
-  /** Optional. Checksum used to ensure that the user-provided value is up to date before the server processes the request. The server compares provided checksum with the current checksum of the resource. If the user-provided value is out of date, this request returns an `ABORTED` error. */
-  etag?: string | undefined;
   /** Optional. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. Checksum used to ensure that the user-provided value is up to date before the server processes the request. The server compares provided checksum with the current checksum of the resource. If the user-provided value is out of date, this request returns an `ABORTED` error. */
+  etag?: string | undefined;
 }
 export interface PrivateCloudDeletionNowProjectsLocationsPrivateCloudsRequest extends AcceleratePrivateCloudDeletionRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2316,10 +2316,10 @@ export interface ResetNsxCredentialsProjectsLocationsPrivateCloudsRequest extend
 }
 /** Request message for VmwareEngine.ResetVcenterCredentials */
 export interface ResetVcenterCredentialsRequest {
-  /** Optional. The username of the user to be to reset the credentials. The default value of this field is CloudOwner@gve.local. The provided value should be one of the following: solution-user-01@gve.local, solution-user-02@gve.local, solution-user-03@gve.local, solution-user-04@gve.local, solution-user-05@gve.local, zertoadmin@gve.local. */
-  username?: string | undefined;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
+  /** Optional. The username of the user to be to reset the credentials. The default value of this field is CloudOwner@gve.local. The provided value should be one of the following: solution-user-01@gve.local, solution-user-02@gve.local, solution-user-03@gve.local, solution-user-04@gve.local, solution-user-05@gve.local, zertoadmin@gve.local. */
+  username?: string | undefined;
 }
 export interface ResetVcenterCredentialsProjectsLocationsPrivateCloudsRequest extends ResetVcenterCredentialsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2337,10 +2337,10 @@ export interface RevokeProjectsLocationsDnsBindPermissionRequest extends GrantDn
 }
 /** Request message for `SetIamPolicy` method. */
 export interface SetIamPolicyRequest {
-  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
-  updateMask?: string | undefined;
   /** REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. */
   policy?: Policy | undefined;
+  /** OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` */
+  updateMask?: string | undefined;
 }
 export interface SetIamPolicyProjectsLocationsPrivateCloudsRequest extends SetIamPolicyRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2420,12 +2420,12 @@ export interface UpdateDnsForwardingProjectsLocationsPrivateCloudsRequest extend
 > {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** Required. Field mask is used to specify the fields to be overwritten in the `DnsForwarding` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
+  updateMask?: string | undefined;
   /** Output only. Identifier. The resource name of this DNS profile. Resource names are schemeless URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names. For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/dnsForwarding` */
   name: string;
   /** Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server guarantees that a request doesn't result in creation of duplicate commitments for at least 60 minutes. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). */
   requestId?: string | undefined;
-  /** Required. Field mask is used to specify the fields to be overwritten in the `DnsForwarding` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. */
-  updateMask?: string | undefined;
 }
 export type CreateProjectsLocationsDatastoresError =
   | NotFound
@@ -3360,7 +3360,7 @@ export const getProjectsLocationsPrivateClouds: API.OperationMethod<
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(992, __c62, 0) as any as S.Schema<GetProjectsLocationsPrivateCloudsRequest>,
-  output: __S(1781, __c111, 5) as any as S.Schema<PrivateCloud>,
+  output: __S(1782, __c111, 6) as any as S.Schema<PrivateCloud>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -3747,7 +3747,7 @@ export const listProjectsLocationsNetworkPeeringsPeeringRoutes: API.PaginatedOpe
     __c88,
     0,
   ) as any as S.Schema<ListProjectsLocationsNetworkPeeringsPeeringRoutesRequest>,
-  output: __S(1409, __c88, 1) as any as S.Schema<ListPeeringRoutesResponse>,
+  output: __S(1426, __c89, 2) as any as S.Schema<ListPeeringRoutesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4096,7 +4096,7 @@ export const listProjectsLocationsPrivateConnectionsPeeringRoutes: API.Paginated
     __c106,
     0,
   ) as any as S.Schema<ListProjectsLocationsPrivateConnectionsPeeringRoutesRequest>,
-  output: __S(1697, __c106, 1) as any as S.Schema<ListPrivateConnectionPeeringRoutesResponse>,
+  output: __S(1426, __c89, 2) as any as S.Schema<ListPrivateConnectionPeeringRoutesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -4895,8 +4895,8 @@ function __c0(j: number): any {
           __S(16, __c1, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             externalAddressId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -4915,14 +4915,14 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          uid: S.optional(S.String),
-          description: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          externalIp: S.optional(S.String),
           createTime: S.optional(S.String),
-          internalIp: S.optional(S.String),
+          description: S.optional(S.String),
+          uid: S.optional(S.String),
+          externalIp: S.optional(S.String),
           state: S.optional(S.String),
           name: S.optional(S.String),
+          internalIp: S.optional(S.String),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalAddress" });
   }
@@ -5077,9 +5077,9 @@ function __c9(j: number): any {
           __S(594, __c37, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5099,9 +5099,9 @@ function __c10(j: number): any {
           __S(176, __c11, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             hcxActivationKeyId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5119,10 +5119,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          activationKey: S.optional(S.String),
-          uid: S.optional(S.String),
           state: S.optional(S.String),
+          uid: S.optional(S.String),
           createTime: S.optional(S.String),
+          activationKey: S.optional(S.String),
         }),
       ).annotate({ identifier: "HcxActivationKey" });
   }
@@ -5135,8 +5135,8 @@ function __c12(j: number): any {
           __S(208, __c13, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            loggingServerId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            loggingServerId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
@@ -5154,14 +5154,14 @@ function __c13(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          hostname: S.optional(S.String),
-          protocol: S.optional(S.String),
           port: S.optional(S.Number),
           createTime: S.optional(S.String),
+          hostname: S.optional(S.String),
+          protocol: S.optional(S.String),
+          name: S.optional(S.String),
+          uid: S.optional(S.String),
           updateTime: S.optional(S.String),
           sourceType: S.optional(S.String),
-          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "LoggingServer" });
   }
@@ -5174,9 +5174,9 @@ function __c14(j: number): any {
           __S(240, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            managementDnsZoneBindingId: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
+            managementDnsZoneBindingId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5195,14 +5195,14 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           vpcNetwork: S.optional(S.String),
-          uid: S.optional(S.String),
-          description: S.optional(S.String),
-          createTime: S.optional(S.String),
           state: S.optional(S.String),
-          vmwareEngineNetwork: S.optional(S.String),
           updateTime: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          description: S.optional(S.String),
+          vmwareEngineNetwork: S.optional(S.String),
+          uid: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManagementDnsZoneBinding" });
   }
@@ -5215,8 +5215,8 @@ function __c16(j: number): any {
           __S(272, __c17, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             privateConnectionId: S.optional(S.String.pipe(T.Query())),
           }),
@@ -5235,19 +5235,19 @@ function __c17(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          createTime: S.optional(S.String),
-          peeringId: S.optional(S.String),
-          uid: S.optional(S.String),
-          description: S.optional(S.String),
-          routingMode: S.optional(S.String),
-          type: S.optional(S.String),
-          peeringState: S.optional(S.String),
-          serviceNetwork: S.optional(S.String),
-          vmwareEngineNetwork: S.optional(S.String),
+          updateTime: S.optional(S.String),
           name: S.optional(S.String),
           vmwareEngineNetworkCanonical: S.optional(S.String),
+          createTime: S.optional(S.String),
+          routingMode: S.optional(S.String),
+          peeringId: S.optional(S.String),
+          peeringState: S.optional(S.String),
+          uid: S.optional(S.String),
+          vmwareEngineNetwork: S.optional(S.String),
+          serviceNetwork: S.optional(S.String),
+          description: S.optional(S.String),
+          type: S.optional(S.String),
           state: S.optional(S.String),
-          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "PrivateConnection" });
   }
@@ -5261,9 +5261,9 @@ function __c18(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             vmwareEngineNetworkId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -5280,8 +5280,8 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          type: S.optional(S.String),
           network: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "VpcNetwork" });
     case 1:
@@ -5289,15 +5289,15 @@ function __c19(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          state: S.optional(S.String),
+          type: S.optional(S.String),
+          createTime: S.optional(S.String),
           etag: S.optional(S.String),
+          vpcNetworks: S.optional(__S(305, __c19, 1)),
           uid: S.optional(S.String),
           description: S.optional(S.String),
-          state: S.optional(S.String),
-          vpcNetworks: S.optional(__S(305, __c19, 1)),
-          createTime: S.optional(S.String),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
-          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "VmwareEngineNetwork" });
   }
@@ -5308,8 +5308,8 @@ function __c20(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
           etag: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -5327,8 +5327,8 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5363,8 +5363,8 @@ function __c23(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
+          requestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5400,10 +5400,10 @@ function __c25(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           delayHours: S.optional(S.Number.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5474,8 +5474,8 @@ function __c29(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           requestId: S.optional(S.String.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",
@@ -5577,8 +5577,8 @@ function __c34(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
           principals: S.optional(__S(545, __c34, 1)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsBindPermission" });
   }
@@ -5616,8 +5616,8 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: S.optional(S.String),
           nameServers: S.optional(__S(912, __c57, 0)),
+          domain: S.optional(S.String),
         }),
       ).annotate({ identifier: "ForwardingRule" });
     case 1:
@@ -5625,10 +5625,10 @@ function __c37(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
           name: S.optional(S.String),
           forwardingRules: S.optional(__S(593, __c37, 1)),
-          updateTime: S.optional(S.String),
-          createTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "DnsForwarding" });
   }
@@ -5656,9 +5656,9 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          title: S.optional(S.String),
           location: S.optional(S.String),
           expression: S.optional(S.String),
-          title: S.optional(S.String),
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "Expr" });
@@ -5666,8 +5666,8 @@ function __c39(j: number): any {
       return S.suspend(() =>
         S.Struct({
           role: S.optional(S.String),
-          members: S.optional(__S(912, __c57, 0)),
           condition: S.optional(__S(624, __c39, 0)),
+          members: S.optional(__S(912, __c57, 0)),
         }),
       ).annotate({ identifier: "Binding" });
     case 2:
@@ -5675,8 +5675,8 @@ function __c39(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          exemptedMembers: S.optional(__S(912, __c57, 0)),
           logType: S.optional(S.String),
+          exemptedMembers: S.optional(__S(912, __c57, 0)),
         }),
       ).annotate({ identifier: "AuditLogConfig" });
     case 4:
@@ -5707,8 +5707,8 @@ function __c40(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5725,8 +5725,8 @@ function __c41(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          resource: S.String.pipe(T.Label()),
           "options.requestedPolicyVersion": S.optional(S.Number.pipe(T.Query())),
+          resource: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -5761,8 +5761,8 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          username: S.optional(S.String),
           password: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          username: S.optional(S.String),
         }),
       ).annotate({ identifier: "Vmwareengine_Credentials" });
   }
@@ -5795,11 +5795,11 @@ function __c46(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          displayName: S.optional(S.String),
-          locationId: S.optional(S.String),
           labels: S.optional(__S(720, __c45, 0)),
-          name: S.optional(S.String),
+          displayName: S.optional(S.String),
           metadata: S.optional(__S(880, __c55, 0)),
+          locationId: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Location" });
   }
@@ -5826,17 +5826,17 @@ function __c48(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          code: S.optional(S.String),
           updateTime: S.optional(S.String),
-          privateCloud: S.optional(S.String),
-          state: S.optional(S.String),
-          cluster: S.optional(S.String),
-          activityType: S.optional(S.String),
-          description: S.optional(S.String),
           targetResourceType: S.optional(S.String),
-          name: S.optional(S.String),
+          description: S.optional(S.String),
+          code: S.optional(S.String),
+          privateCloud: S.optional(S.String),
           createTime: S.optional(S.String),
+          cluster: S.optional(S.String),
+          state: S.optional(S.String),
           metadata: S.optional(__S(720, __c45, 0)),
+          activityType: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Announcement" });
   }
@@ -5900,9 +5900,9 @@ function __c52(j: number): any {
           __S(867, __c54, 3),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             requestId: S.optional(S.String.pipe(T.Query())),
             datastoreId: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -5925,9 +5925,9 @@ function __c54(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          servers: S.optional(__S(912, __c57, 0)),
           network: S.optional(S.String),
           fileShare: S.optional(S.String),
+          servers: S.optional(__S(912, __c57, 0)),
         }),
       ).annotate({ identifier: "ThirdPartyFileService" });
     case 1:
@@ -5940,21 +5940,21 @@ function __c54(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          googleVmwareFileService: S.optional(__S(848, __c53, 0)),
           thirdPartyFileService: S.optional(__S(864, __c54, 0)),
           googleFileService: S.optional(__S(865, __c54, 1)),
-          googleVmwareFileService: S.optional(__S(848, __c53, 0)),
         }),
       ).annotate({ identifier: "NfsDatastore" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nfsDatastore: S.optional(__S(866, __c54, 2)),
+          createTime: S.optional(S.String),
           updateTime: S.optional(S.String),
-          clusters: S.optional(__S(912, __c57, 0)),
           name: S.optional(S.String),
           description: S.optional(S.String),
-          createTime: S.optional(S.String),
           state: S.optional(S.String),
+          clusters: S.optional(__S(912, __c57, 0)),
+          nfsDatastore: S.optional(__S(866, __c54, 2)),
           uid: S.optional(S.String),
           etag: S.optional(S.String),
         }),
@@ -5982,11 +5982,11 @@ function __c56(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          metadata: S.optional(__S(880, __c55, 0)),
           done: S.optional(S.Boolean),
-          response: S.optional(__S(880, __c55, 0)),
-          name: S.optional(S.String),
           error: S.optional(__S(897, __c56, 1)),
+          name: S.optional(S.String),
+          response: S.optional(__S(880, __c55, 0)),
+          metadata: S.optional(__S(880, __c55, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -6034,23 +6034,23 @@ function __c59(j: number): any {
 function __c60(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
-    case 1:
       return S.Array(S.String);
+    case 1:
+      return S.Array(S.Number);
     case 2:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          memoryGb: S.optional(S.Number),
-          displayName: S.optional(S.String),
-          availableCustomCoreCounts: S.optional(__S(960, __c60, 0)),
-          totalCoreCount: S.optional(S.Number),
-          families: S.optional(__S(912, __c57, 0)),
-          virtualCpuCount: S.optional(S.Number),
           kind: S.optional(S.String),
+          name: S.optional(S.String),
+          displayName: S.optional(S.String),
+          totalCoreCount: S.optional(S.Number),
+          memoryGb: S.optional(S.Number),
+          capabilities: S.optional(__S(960, __c60, 0)),
+          families: S.optional(__S(912, __c57, 0)),
           nodeTypeId: S.optional(S.String),
-          capabilities: S.optional(__S(961, __c60, 1)),
           diskSizeGb: S.optional(S.Number),
+          availableCustomCoreCounts: S.optional(__S(961, __c60, 1)),
+          virtualCpuCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "NodeType" });
   }
@@ -6128,12 +6128,12 @@ function __c65(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          fqdn: S.optional(S.String),
           name: S.optional(S.String),
-          internalIp: S.optional(S.String),
           version: S.optional(S.String),
           state: S.optional(S.String),
           customCoreCount: S.optional(S.String),
-          fqdn: S.optional(S.String),
+          internalIp: S.optional(S.String),
           nodeTypeId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Node" });
@@ -6217,9 +6217,9 @@ function __c70(j: number): any {
           __S(1136, __c71, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
             networkPeeringId: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -6237,22 +6237,22 @@ function __c71(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateTime: S.optional(S.String),
-          stateDetails: S.optional(S.String),
-          name: S.optional(S.String),
-          importCustomRoutes: S.optional(S.Boolean),
-          vmwareEngineNetwork: S.optional(S.String),
-          peerNetworkType: S.optional(S.String),
-          exportCustomRoutes: S.optional(S.Boolean),
-          uid: S.optional(S.String),
           peerMtu: S.optional(S.Number),
-          exchangeSubnetRoutes: S.optional(S.Boolean),
-          peerNetwork: S.optional(S.String),
           description: S.optional(S.String),
-          createTime: S.optional(S.String),
+          uid: S.optional(S.String),
           importCustomRoutesWithPublicIp: S.optional(S.Boolean),
+          stateDetails: S.optional(S.String),
           exportCustomRoutesWithPublicIp: S.optional(S.Boolean),
+          peerNetwork: S.optional(S.String),
+          vmwareEngineNetwork: S.optional(S.String),
           state: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          exportCustomRoutes: S.optional(S.Boolean),
+          exchangeSubnetRoutes: S.optional(S.Boolean),
+          updateTime: S.optional(S.String),
+          peerNetworkType: S.optional(S.String),
+          importCustomRoutes: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "NetworkPeering" });
   }
@@ -6279,12 +6279,12 @@ function __c73(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          ipCidrRange: S.optional(S.String),
           vlanId: S.optional(S.Number),
-          type: S.optional(S.String),
+          name: S.optional(S.String),
           gatewayIp: S.optional(S.String),
+          type: S.optional(S.String),
           state: S.optional(S.String),
+          ipCidrRange: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subnet" });
   }
@@ -6311,86 +6311,86 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          componentType: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "VmwareUpgradeComponent" });
-    case 1:
-      return S.Array(__S(1200, __c75, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
+          minutes: S.optional(S.Number),
           hours: S.optional(S.Number),
           nanos: S.optional(S.Number),
-          minutes: S.optional(S.Number),
           seconds: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
-    case 3:
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          startTime: S.optional(__S(1202, __c75, 2)),
-          duration: S.optional(S.String),
-          dayOfWeek: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TimeWindow" });
-    case 4:
-      return S.Array(__S(1203, __c75, 3));
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          startTime: S.optional(__S(1202, __c75, 2)),
-          endTime: S.optional(__S(1202, __c75, 2)),
-          startDay: S.optional(S.String),
+          startTime: S.optional(__S(1200, __c75, 0)),
           endDay: S.optional(S.String),
+          startDay: S.optional(S.String),
+          endTime: S.optional(__S(1200, __c75, 0)),
         }),
       ).annotate({ identifier: "WeeklyTimeInterval" });
-    case 6:
-      return S.Array(__S(1205, __c75, 5));
-    case 7:
+    case 2:
+      return S.Array(__S(1201, __c75, 1));
+    case 3:
       return S.suspend(() =>
         S.Struct({
           endTime: S.optional(S.String),
           startTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interval" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          disallowedIntervals: S.optional(__S(1202, __c75, 2)),
+          minHoursWeek: S.optional(S.Number),
+          rescheduleDateRange: S.optional(__S(1203, __c75, 3)),
+          minHoursDay: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "Constraints" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          duration: S.optional(S.String),
+          dayOfWeek: S.optional(S.String),
+          startTime: S.optional(__S(1200, __c75, 0)),
+        }),
+      ).annotate({ identifier: "TimeWindow" });
+    case 6:
+      return S.Array(__S(1205, __c75, 5));
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          startTime: S.optional(S.String),
+          constraints: S.optional(__S(1204, __c75, 4)),
+          lastEditor: S.optional(S.String),
+          weeklyWindows: S.optional(__S(1206, __c75, 6)),
+          editWindow: S.optional(__S(1203, __c75, 3)),
+        }),
+      ).annotate({ identifier: "Schedule" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          minHoursDay: S.optional(S.Number),
-          minHoursWeek: S.optional(S.Number),
-          disallowedIntervals: S.optional(__S(1206, __c75, 6)),
-          rescheduleDateRange: S.optional(__S(1207, __c75, 7)),
+          state: S.optional(S.String),
+          componentType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Constraints" });
+      ).annotate({ identifier: "VmwareUpgradeComponent" });
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          lastEditor: S.optional(S.String),
-          weeklyWindows: S.optional(__S(1204, __c75, 4)),
-          constraints: S.optional(__S(1208, __c75, 8)),
-          startTime: S.optional(S.String),
-          editWindow: S.optional(__S(1207, __c75, 7)),
-        }),
-      ).annotate({ identifier: "Schedule" });
+      return S.Array(__S(1208, __c75, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          startVersion: S.optional(S.String),
-          name: S.optional(S.String),
-          componentUpgrades: S.optional(__S(1201, __c75, 1)),
-          updateTime: S.optional(S.String),
-          etag: S.optional(S.String),
-          state: S.optional(S.String),
-          endTime: S.optional(S.String),
-          uid: S.optional(S.String),
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          type: S.optional(S.String),
-          version: S.optional(S.String),
-          targetVersion: S.optional(S.String),
           estimatedDuration: S.optional(S.String),
-          schedule: S.optional(__S(1209, __c75, 9)),
+          targetVersion: S.optional(S.String),
+          name: S.optional(S.String),
+          etag: S.optional(S.String),
+          uid: S.optional(S.String),
+          endTime: S.optional(S.String),
+          version: S.optional(S.String),
+          startVersion: S.optional(S.String),
+          createTime: S.optional(S.String),
+          schedule: S.optional(__S(1207, __c75, 7)),
+          componentUpgrades: S.optional(__S(1209, __c75, 9)),
+          description: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          state: S.optional(S.String),
+          type: S.optional(S.String),
         }),
       ).annotate({ identifier: "Upgrade" });
   }
@@ -6435,8 +6435,8 @@ function __c78(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          username: S.optional(S.String.pipe(T.Query())),
           privateCloud: S.String.pipe(T.Label()),
+          username: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6472,8 +6472,8 @@ function __c80(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          principal: S.optional(__S(560, __c35, 0)),
           requestId: S.optional(S.String),
+          principal: S.optional(__S(560, __c35, 0)),
         }),
       ).annotate({ identifier: "GrantDnsBindPermissionRequest" });
   }
@@ -6484,11 +6484,11 @@ function __c81(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          extraLocationTypes: S.optional(__S(912, __c57, 0).pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          extraLocationTypes: S.optional(__S(912, __c57, 0).pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6502,8 +6502,8 @@ function __c81(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           locations: S.optional(__S(1297, __c81, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListLocationsResponse" });
   }
@@ -6514,11 +6514,11 @@ function __c82(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6532,9 +6532,9 @@ function __c82(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          announcements: S.optional(__S(1313, __c82, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(912, __c57, 0)),
+          nextPageToken: S.optional(S.String),
+          announcements: S.optional(__S(1313, __c82, 1)),
         }),
       ).annotate({ identifier: "ListAnnouncementsResponse" });
   }
@@ -6545,11 +6545,11 @@ function __c83(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6561,11 +6561,11 @@ function __c83(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          privateClouds: S.optional(__S(912, __c57, 0)),
-          machineFamily: S.optional(S.String),
           allocatedCapacityCount: S.optional(S.Number),
+          machineFamily: S.optional(S.String),
+          privateClouds: S.optional(__S(912, __c57, 0)),
           consumedCapacityCount: S.optional(S.Number),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CapacityAllocation" });
     case 2:
@@ -6573,8 +6573,8 @@ function __c83(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(912, __c57, 0)),
+          nextPageToken: S.optional(S.String),
           capacityAllocations: S.optional(__S(1330, __c83, 2)),
         }),
       ).annotate({ identifier: "ListCapacityAllocationsResponse" });
@@ -6587,11 +6587,11 @@ function __c84(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          requestId: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          requestId: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6605,9 +6605,9 @@ function __c84(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           datastores: S.optional(__S(1345, __c84, 1)),
           unreachable: S.optional(__S(912, __c57, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDatastoresResponse" });
   }
@@ -6620,10 +6620,10 @@ function __c85(j: number): any {
           __S(1377, __c86, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
             networkPolicyId: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -6647,16 +6647,16 @@ function __c86(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          vmwareEngineNetwork: S.optional(S.String),
-          createTime: S.optional(S.String),
-          description: S.optional(S.String),
-          externalIp: S.optional(__S(1376, __c86, 0)),
-          edgeServicesCidr: S.optional(S.String),
-          internetAccess: S.optional(__S(1376, __c86, 0)),
-          vmwareEngineNetworkCanonical: S.optional(S.String),
           updateTime: S.optional(S.String),
-          name: S.optional(S.String),
           uid: S.optional(S.String),
+          vmwareEngineNetworkCanonical: S.optional(S.String),
+          vmwareEngineNetwork: S.optional(S.String),
+          edgeServicesCidr: S.optional(S.String),
+          externalIp: S.optional(__S(1376, __c86, 0)),
+          internetAccess: S.optional(__S(1376, __c86, 0)),
+          description: S.optional(S.String),
+          createTime: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkPolicy" });
   }
@@ -6667,10 +6667,10 @@ function __c87(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6685,9 +6685,9 @@ function __c87(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          networkPeerings: S.optional(__S(1393, __c87, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(912, __c57, 0)),
+          nextPageToken: S.optional(S.String),
+          networkPeerings: S.optional(__S(1393, __c87, 1)),
         }),
       ).annotate({ identifier: "ListNetworkPeeringsResponse" });
   }
@@ -6699,8 +6699,8 @@ function __c88(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6710,7 +6710,24 @@ function __c88(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsNetworkPeeringsPeeringRoutesRequest" });
+  }
+}
+function __c89(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          priority: S.optional(S.String),
+          nextHopRegion: S.optional(S.String),
+          destRange: S.optional(S.String),
+          imported: S.optional(S.Boolean),
+          type: S.optional(S.String),
+          direction: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "PeeringRoute" });
     case 1:
+      return S.Array(__S(1424, __c89, 0));
+    case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
@@ -6719,32 +6736,15 @@ function __c88(j: number): any {
       ).annotate({ identifier: "ListPeeringRoutesResponse" });
   }
 }
-function __c89(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          destRange: S.optional(S.String),
-          type: S.optional(S.String),
-          nextHopRegion: S.optional(S.String),
-          imported: S.optional(S.Boolean),
-          direction: S.optional(S.String),
-          priority: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "PeeringRoute" });
-    case 1:
-      return S.Array(__S(1424, __c89, 0));
-  }
-}
 function __c90(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
@@ -6760,9 +6760,9 @@ function __c90(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           networkPolicies: S.optional(__S(1441, __c90, 1)),
           unreachable: S.optional(__S(912, __c57, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListNetworkPoliciesResponse" });
   }
@@ -6773,10 +6773,10 @@ function __c91(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6791,8 +6791,8 @@ function __c91(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(912, __c57, 0)),
+          nextPageToken: S.optional(S.String),
           externalAccessRules: S.optional(__S(1457, __c91, 1)),
         }),
       ).annotate({ identifier: "ListExternalAccessRulesResponse" });
@@ -6804,10 +6804,10 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6822,8 +6822,8 @@ function __c92(j: number): any {
       return S.suspend(() =>
         S.Struct({
           nodeTypes: S.optional(__S(1473, __c92, 1)),
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(912, __c57, 0)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListNodeTypesResponse" });
   }
@@ -6834,10 +6834,10 @@ function __c93(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           name: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          returnPartialSuccess: S.optional(S.Boolean.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -6852,9 +6852,9 @@ function __c93(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          operations: S.optional(__S(1489, __c93, 1)),
           nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(912, __c57, 0)),
-          operations: S.optional(__S(1489, __c93, 1)),
         }),
       ).annotate({ identifier: "ListOperationsResponse" });
   }
@@ -6865,11 +6865,11 @@ function __c94(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           orderBy: S.optional(S.String.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6879,13 +6879,13 @@ function __c94(j: number): any {
         ),
       ).annotate({ identifier: "ListProjectsLocationsPrivateCloudsRequest" });
     case 1:
-      return S.Array(__S(1781, __c111, 5));
+      return S.Array(__S(1782, __c111, 6));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(912, __c57, 0)),
           privateClouds: S.optional(__S(1505, __c94, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListPrivateCloudsResponse" });
   }
@@ -6899,8 +6899,8 @@ function __c95(j: number): any {
           pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6927,8 +6927,8 @@ function __c96(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -6943,8 +6943,8 @@ function __c96(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           nodes: S.optional(__S(1537, __c96, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListNodesResponse" });
   }
@@ -6955,11 +6955,11 @@ function __c97(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -6971,9 +6971,9 @@ function __c97(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(912, __c57, 0)),
           externalAddresses: S.optional(__S(528, __c33, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(912, __c57, 0)),
         }),
       ).annotate({ identifier: "ListExternalAddressesResponse" });
   }
@@ -6986,10 +6986,10 @@ function __c98(j: number): any {
           __S(1586, __c99, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            externalAccessRuleId: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
+            externalAccessRuleId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7008,9 +7008,9 @@ function __c99(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ipAddress: S.optional(S.String),
           ipAddressRange: S.optional(S.String),
           externalAddress: S.optional(S.String),
+          ipAddress: S.optional(S.String),
         }),
       ).annotate({ identifier: "IpRange" });
     case 1:
@@ -7018,19 +7018,19 @@ function __c99(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          sourcePorts: S.optional(__S(912, __c57, 0)),
+          destinationIpRanges: S.optional(__S(1585, __c99, 1)),
           ipProtocol: S.optional(S.String),
           priority: S.optional(S.Number),
-          updateTime: S.optional(S.String),
-          description: S.optional(S.String),
-          destinationPorts: S.optional(__S(912, __c57, 0)),
-          action: S.optional(S.String),
-          name: S.optional(S.String),
-          state: S.optional(S.String),
-          destinationIpRanges: S.optional(__S(1585, __c99, 1)),
           uid: S.optional(S.String),
-          sourcePorts: S.optional(__S(912, __c57, 0)),
-          sourceIpRanges: S.optional(__S(1585, __c99, 1)),
+          action: S.optional(S.String),
           createTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          destinationPorts: S.optional(__S(912, __c57, 0)),
+          name: S.optional(S.String),
+          sourceIpRanges: S.optional(__S(1585, __c99, 1)),
+          state: S.optional(S.String),
+          description: S.optional(S.String),
         }),
       ).annotate({ identifier: "ExternalAccessRule" });
   }
@@ -7041,9 +7041,9 @@ function __c100(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7070,11 +7070,11 @@ function __c101(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7088,8 +7088,8 @@ function __c101(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(912, __c57, 0)),
+          nextPageToken: S.optional(S.String),
           loggingServers: S.optional(__S(1617, __c101, 1)),
         }),
       ).annotate({ identifier: "ListLoggingServersResponse" });
@@ -7101,11 +7101,11 @@ function __c102(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7121,9 +7121,9 @@ function __c102(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          unreachable: S.optional(__S(912, __c57, 0)),
           managementDnsZoneBindings: S.optional(__S(1633, __c102, 1)),
           nextPageToken: S.optional(S.String),
-          unreachable: S.optional(__S(912, __c57, 0)),
         }),
       ).annotate({ identifier: "ListManagementDnsZoneBindingsResponse" });
   }
@@ -7134,8 +7134,8 @@ function __c103(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7150,9 +7150,9 @@ function __c103(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
+          nextPageToken: S.optional(S.String),
           subnets: S.optional(__S(1649, __c103, 1)),
           unreachable: S.optional(__S(912, __c57, 0)),
-          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListSubnetsResponse" });
   }
@@ -7163,10 +7163,10 @@ function __c104(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7181,8 +7181,8 @@ function __c104(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(912, __c57, 0)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(912, __c57, 0)),
           upgrades: S.optional(__S(1665, __c104, 1)),
         }),
       ).annotate({ identifier: "ListUpgradesResponse" });
@@ -7196,9 +7196,9 @@ function __c105(j: number): any {
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           orderBy: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7212,9 +7212,9 @@ function __c105(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          unreachable: S.optional(__S(912, __c57, 0)),
           privateConnections: S.optional(__S(1681, __c105, 1)),
           nextPageToken: S.optional(S.String),
+          unreachable: S.optional(__S(912, __c57, 0)),
         }),
       ).annotate({ identifier: "ListPrivateConnectionsResponse" });
   }
@@ -7225,8 +7225,8 @@ function __c106(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -7236,13 +7236,6 @@ function __c106(j: number): any {
           }),
         ),
       ).annotate({ identifier: "ListProjectsLocationsPrivateConnectionsPeeringRoutesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          peeringRoutes: S.optional(__S(1425, __c89, 1)),
-          nextPageToken: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ListPrivateConnectionPeeringRoutesResponse" });
   }
 }
 function __c107(j: number): any {
@@ -7251,11 +7244,11 @@ function __c107(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          orderBy: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          orderBy: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -7269,8 +7262,8 @@ function __c107(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           vmwareEngineNetworks: S.optional(__S(1713, __c107, 1)),
+          nextPageToken: S.optional(S.String),
           unreachable: S.optional(__S(912, __c57, 0)),
         }),
       ).annotate({ identifier: "ListVmwareEngineNetworksResponse" });
@@ -7281,9 +7274,9 @@ function __c108(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           requestId: S.optional(S.String),
           clusterId: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "MigrateManagementVmsRequest" });
     case 1:
@@ -7309,10 +7302,10 @@ function __c109(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          validateOnly: S.optional(S.Boolean),
-          requestId: S.optional(S.String),
           ignoreColocation: S.optional(S.Boolean),
+          requestId: S.optional(S.String),
           datastoreMountConfig: S.optional(__S(1985, __c124, 1)),
+          validateOnly: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "MountDatastoreRequest" });
     case 1:
@@ -7338,7 +7331,7 @@ function __c110(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1781, __c111, 5),
+          __S(1782, __c111, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             privateCloudId: S.optional(S.String.pipe(T.Query())),
@@ -7361,22 +7354,22 @@ function __c111(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          vmwareEngineNetworkCanonical: S.optional(S.String),
-          managementIpAddressLayoutVersion: S.optional(S.Number),
-          vmwareEngineNetwork: S.optional(S.String),
-          dnsServerIp: S.optional(S.String),
-          managementCidr: S.optional(S.String),
+          clusterId: S.optional(S.String),
+          stretchedClusterConfig: S.optional(__S(1792, __c112, 0)),
+          placementGroup: S.optional(S.String),
+          nodeTypeConfigs: S.optional(__S(1794, __c112, 2)),
         }),
-      ).annotate({ identifier: "NetworkConfig" });
+      ).annotate({ identifier: "ManagementCluster" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          version: S.optional(S.String),
-          state: S.optional(S.String),
-          fqdn: S.optional(S.String),
-          internalIp: S.optional(S.String),
+          managementCidr: S.optional(S.String),
+          dnsServerIp: S.optional(S.String),
+          managementIpAddressLayoutVersion: S.optional(S.Number),
+          vmwareEngineNetwork: S.optional(S.String),
+          vmwareEngineNetworkCanonical: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Hcx" });
+      ).annotate({ identifier: "NetworkConfig" });
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -7385,41 +7378,50 @@ function __c111(j: number): any {
           state: S.optional(S.String),
           internalIp: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Vcenter" });
+      ).annotate({ identifier: "Nsx" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          nodeTypeConfigs: S.optional(__S(1793, __c112, 1)),
-          stretchedClusterConfig: S.optional(__S(1794, __c112, 2)),
-          clusterId: S.optional(S.String),
-          placementGroup: S.optional(S.String),
+          fqdn: S.optional(S.String),
+          internalIp: S.optional(S.String),
+          state: S.optional(S.String),
+          version: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ManagementCluster" });
+      ).annotate({ identifier: "Vcenter" });
     case 4:
+      return S.suspend(() =>
+        S.Struct({
+          state: S.optional(S.String),
+          version: S.optional(S.String),
+          fqdn: S.optional(S.String),
+          internalIp: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Hcx" });
+    case 5:
       return S.suspend(() =>
         S.Struct({
           cryptoKeyName: S.optional(S.String),
           type: S.optional(S.String),
         }),
       ).annotate({ identifier: "EncryptionConfig" });
-    case 5:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          networkConfig: S.optional(__S(1776, __c111, 0)),
-          createTime: S.optional(S.String),
-          type: S.optional(S.String),
-          expireTime: S.optional(S.String),
-          deleteTime: S.optional(S.String),
-          hcx: S.optional(__S(1777, __c111, 1)),
-          description: S.optional(S.String),
-          name: S.optional(S.String),
           uid: S.optional(S.String),
-          vcenter: S.optional(__S(1778, __c111, 2)),
-          managementCluster: S.optional(__S(1779, __c111, 3)),
-          encryptionConfig: S.optional(__S(1780, __c111, 4)),
+          managementCluster: S.optional(__S(1776, __c111, 0)),
+          deleteTime: S.optional(S.String),
+          description: S.optional(S.String),
+          state: S.optional(S.String),
+          name: S.optional(S.String),
+          networkConfig: S.optional(__S(1777, __c111, 1)),
           updateTime: S.optional(S.String),
+          type: S.optional(S.String),
+          createTime: S.optional(S.String),
+          expireTime: S.optional(S.String),
           nsx: S.optional(__S(1778, __c111, 2)),
+          vcenter: S.optional(__S(1779, __c111, 3)),
+          hcx: S.optional(__S(1780, __c111, 4)),
+          encryptionConfig: S.optional(__S(1781, __c111, 5)),
         }),
       ).annotate({ identifier: "PrivateCloud" });
   }
@@ -7429,21 +7431,21 @@ function __c112(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          customCoreCount: S.optional(S.Number),
-          nodeCount: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "NodeTypeConfig" });
-    case 1:
-      return S.Record(S.String, __S(1792, __c112, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          preferredLocationPlacementGroup: S.optional(S.String),
           secondaryLocationPlacementGroup: S.optional(S.String),
+          preferredLocationPlacementGroup: S.optional(S.String),
           preferredLocation: S.optional(S.String),
           secondaryLocation: S.optional(S.String),
         }),
       ).annotate({ identifier: "StretchedClusterConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          nodeCount: S.optional(S.Number),
+          customCoreCount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "NodeTypeConfig" });
+    case 2:
+      return S.Record(S.String, __S(1793, __c112, 1));
   }
 }
 function __c113(j: number): any {
@@ -7455,8 +7457,8 @@ function __c113(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7477,8 +7479,8 @@ function __c114(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
@@ -7499,10 +7501,10 @@ function __c115(j: number): any {
           __S(1377, __c86, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -7522,10 +7524,10 @@ function __c116(j: number): any {
           __S(1586, __c99, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7542,13 +7544,13 @@ function __c117(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(1781, __c111, 5),
+          __S(1782, __c111, 6),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7568,10 +7570,10 @@ function __c118(j: number): any {
           __S(2005, __c125, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
-            name: S.String.pipe(T.Label()),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7592,8 +7594,8 @@ function __c119(j: number): any {
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
@@ -7614,9 +7616,9 @@ function __c120(j: number): any {
           __S(208, __c13, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7636,9 +7638,9 @@ function __c121(j: number): any {
           __S(240, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7681,10 +7683,10 @@ function __c123(j: number): any {
           __S(2005, __c125, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
-            requestId: S.optional(S.String.pipe(T.Query())),
             clusterId: S.optional(S.String.pipe(T.Query())),
             validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7701,20 +7703,20 @@ function __c124(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          connectionCount: S.optional(S.Number),
-          subnet: S.optional(S.String),
-          mtu: S.optional(S.Number),
           networkPeering: S.optional(S.String),
+          mtu: S.optional(S.Number),
+          subnet: S.optional(S.String),
+          connectionCount: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DatastoreNetwork" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          fileShare: S.optional(S.String),
-          datastoreNetwork: S.optional(__S(1984, __c124, 0)),
           nfsVersion: S.optional(S.String),
-          datastore: S.optional(S.String),
+          fileShare: S.optional(S.String),
           servers: S.optional(__S(912, __c57, 0)),
+          datastore: S.optional(S.String),
+          datastoreNetwork: S.optional(__S(1984, __c124, 0)),
           accessMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "DatastoreMountConfig" });
@@ -7725,18 +7727,18 @@ function __c125(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          scaleIn: S.optional(S.Number),
           scaleOut: S.optional(S.Number),
+          scaleIn: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Thresholds" });
     case 1:
       return S.suspend(() =>
         S.Struct({
+          consumedMemoryThresholds: S.optional(__S(2000, __c125, 0)),
           cpuThresholds: S.optional(__S(2000, __c125, 0)),
           nodeTypeId: S.optional(S.String),
           grantedMemoryThresholds: S.optional(__S(2000, __c125, 0)),
           scaleOutSize: S.optional(S.Number),
-          consumedMemoryThresholds: S.optional(__S(2000, __c125, 0)),
           storageThresholds: S.optional(__S(2000, __c125, 0)),
         }),
       ).annotate({ identifier: "AutoscalingPolicy" });
@@ -7745,9 +7747,9 @@ function __c125(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          minClusterNodeCount: S.optional(S.Number),
           coolDownPeriod: S.optional(S.String),
           maxClusterNodeCount: S.optional(S.Number),
+          minClusterNodeCount: S.optional(S.Number),
           autoscalingPolicies: S.optional(__S(2002, __c125, 2)),
         }),
       ).annotate({ identifier: "AutoscalingSettings" });
@@ -7756,17 +7758,17 @@ function __c125(j: number): any {
     case 5:
       return S.suspend(() =>
         S.Struct({
-          autoscalingSettings: S.optional(__S(2003, __c125, 3)),
-          stretchedClusterConfig: S.optional(__S(1794, __c112, 2)),
-          datastoreMountConfig: S.optional(__S(2004, __c125, 4)),
-          nodeTypeConfigs: S.optional(__S(1793, __c112, 1)),
-          management: S.optional(S.Boolean),
-          uid: S.optional(S.String),
+          nodeTypeConfigs: S.optional(__S(1794, __c112, 2)),
           updateTime: S.optional(S.String),
-          name: S.optional(S.String),
-          placementGroup: S.optional(S.String),
+          stretchedClusterConfig: S.optional(__S(1792, __c112, 0)),
+          management: S.optional(S.Boolean),
           state: S.optional(S.String),
+          uid: S.optional(S.String),
+          autoscalingSettings: S.optional(__S(2003, __c125, 3)),
           createTime: S.optional(S.String),
+          datastoreMountConfig: S.optional(__S(2004, __c125, 4)),
+          placementGroup: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Cluster" });
   }
@@ -7779,9 +7781,9 @@ function __c126(j: number): any {
           __S(1210, __c75, 10),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7824,10 +7826,10 @@ function __c128(j: number): any {
           __S(306, __c19, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
+            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
+            requestId: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
             updateMask: S.optional(S.String.pipe(T.Query())),
-            requestId: S.optional(S.String.pipe(T.Query())),
-            validateOnly: S.optional(S.Boolean.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -7844,8 +7846,8 @@ function __c129(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          etag: S.optional(S.String),
           requestId: S.optional(S.String),
+          etag: S.optional(S.String),
         }),
       ).annotate({ identifier: "AcceleratePrivateCloudDeletionRequest" });
     case 1:
@@ -7923,8 +7925,8 @@ function __c133(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          username: S.optional(S.String),
           requestId: S.optional(S.String),
+          username: S.optional(S.String),
         }),
       ).annotate({ identifier: "ResetVcenterCredentialsRequest" });
     case 1:
@@ -7990,8 +7992,8 @@ function __c136(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          updateMask: S.optional(S.String),
           policy: S.optional(__S(631, __c39, 7)),
+          updateMask: S.optional(S.String),
         }),
       ).annotate({ identifier: "SetIamPolicyRequest" });
   }

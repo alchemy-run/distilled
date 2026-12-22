@@ -132,32 +132,25 @@ export type DocumentMap = { [key: string]: unknown | undefined };
 export type DocumentMapList = Array<DocumentMap>;
 /** The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors). */
 export interface Status {
-  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
-  details?: DocumentMapList | undefined;
-  /** The status code, which should be an enum value of google.rpc.Code. */
-  code?: number | undefined;
   /** A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. */
   message?: string | undefined;
+  /** The status code, which should be an enum value of google.rpc.Code. */
+  code?: number | undefined;
+  /** A list of messages that carry the error details. There is a common set of message types for APIs to use. */
+  details?: DocumentMapList | undefined;
 }
 /** This resource represents a long-running operation that is the result of a network API call. */
 export interface Operation {
-  /** The error result of the operation in case of failure or cancellation. */
-  error?: Status | undefined;
   /** Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. */
   metadata?: DocumentMap | undefined;
-  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
-  done?: boolean | undefined;
-  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
-  response?: DocumentMap | undefined;
   /** The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. */
   name?: string | undefined;
-}
-/** Authorization mechanism for a subscriber endpoint. For all requests sent by the Webhooks service, the JSON payload is cryptographically signed. The signature is delivered in the `GOOGLE-HEALTH-API-SIGNATURE` HTTP header. This is an ECDSA (NIST P256) signature of the JSON payload. Clients must verify this signature using Google Health API's public key to confirm the payload was sent by the Health API. */
-export interface EndpointAuthorization {
-  /** Required. Input only. Provides a client-provided secret that will be sent with each notification to the subscriber endpoint using the "Authorization" header. The value must include the authorization scheme, e.g., "Bearer " or "Basic ", as it will be used as the full Authorization header value. This secret is used by the API to test the endpoint during `CreateSubscriber` and `UpdateSubscriber` calls, and will be sent in the `Authorization` header for all subsequent webhook notifications to this endpoint. */
-  secret?: Redacted.Redacted<string> | undefined;
-  /** Output only. Whether the secret is set. */
-  secretSet?: boolean | undefined;
+  /** The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. */
+  response?: DocumentMap | undefined;
+  /** If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. */
+  done?: boolean | undefined;
+  /** The error result of the operation in case of failure or cancellation. */
+  error?: Status | undefined;
 }
 export type SubscriberConfigSubscriptionCreatePolicyEnum =
   | "SUBSCRIPTION_CREATE_POLICY_UNSPECIFIED"
@@ -174,14 +167,21 @@ export interface SubscriberConfig {
   dataTypes?: StringList | undefined;
 }
 export type SubscriberConfigList = Array<SubscriberConfig>;
+/** Authorization mechanism for a subscriber endpoint. For all requests sent by the Webhooks service, the JSON payload is cryptographically signed. The signature is delivered in the `GOOGLE-HEALTH-API-SIGNATURE` HTTP header. This is an ECDSA (NIST P256) signature of the JSON payload. Clients must verify this signature using Google Health API's public key to confirm the payload was sent by the Health API. */
+export interface EndpointAuthorization {
+  /** Output only. Whether the secret is set. */
+  secretSet?: boolean | undefined;
+  /** Required. Input only. Provides a client-provided secret that will be sent with each notification to the subscriber endpoint using the "Authorization" header. The value must include the authorization scheme, e.g., "Bearer " or "Basic ", as it will be used as the full Authorization header value. This secret is used by the API to test the endpoint during `CreateSubscriber` and `UpdateSubscriber` calls, and will be sent in the `Authorization` header for all subsequent webhook notifications to this endpoint. */
+  secret?: Redacted.Redacted<string> | undefined;
+}
 /** Payload for creating a subscriber. */
 export interface CreateSubscriberPayload {
-  /** Required. The full HTTPS URI where update notifications will be sent. The URI must be a valid URL and use HTTPS as the scheme. This endpoint will be verified during the `CreateSubscriber` call. See CreateSubscriber RPC documentation for verification details. */
-  endpointUri?: string | undefined;
-  /** Required. Authorization mechanism for the subscriber endpoint. The `secret` within this message is crucial for endpoint verification and for securing webhook notifications. */
-  endpointAuthorization?: EndpointAuthorization | undefined;
   /** Optional. Configuration for the subscriber. */
   subscriberConfigs?: SubscriberConfigList | undefined;
+  /** Required. Authorization mechanism for the subscriber endpoint. The `secret` within this message is crucial for endpoint verification and for securing webhook notifications. */
+  endpointAuthorization?: EndpointAuthorization | undefined;
+  /** Required. The full HTTPS URI where update notifications will be sent. The URI must be a valid URL and use HTTPS as the scheme. This endpoint will be verified during the `CreateSubscriber` call. See CreateSubscriber RPC documentation for verification details. */
+  endpointUri?: string | undefined;
 }
 export interface CreateProjectsSubscribersRequest extends CreateSubscriberPayload {
   /** Selector specifying which fields to include in a partial response. */
@@ -193,47 +193,47 @@ export interface CreateProjectsSubscribersRequest extends CreateSubscriberPayloa
 }
 /** Payload for creating a subscription. */
 export interface CreateSubscriptionPayload {
-  /** Required. Immutable. The resource name of the user for whom this subscription is active. Format: `users/{user}` where `{user}` is the public `healthUserId` as returned by the `GetIdentity` action in the profile PAPI (see `google.devicesandservices.health.v4main.HealthProfileService.GetIdentity`). */
-  user?: string | undefined;
   /** Optional. Data types subscribed to. */
   dataTypes?: StringList | undefined;
+  /** Required. Immutable. The resource name of the user for whom this subscription is active. Format: `users/{user}` where `{user}` is the public `healthUserId` as returned by the `GetIdentity` action in the profile PAPI (see `google.devicesandservices.health.v4main.HealthProfileService.GetIdentity`). */
+  user?: string | undefined;
 }
 export interface CreateProjectsSubscribersSubscriptionsRequest extends CreateSubscriptionPayload {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent subscriber. Format: projects/{project}/subscribers/{subscriber} The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) if provided during creation, or system-generated otherwise. */
-  parent: string;
   /** Optional. The {subscription_id} is user-settable (4-36 chars, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated otherwise. If provided, the ID must be unique within the parent subscriber. */
   subscriptionId?: string | undefined;
+  /** Required. The parent subscriber. Format: projects/{project}/subscribers/{subscriber} The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) if provided during creation, or system-generated otherwise. */
+  parent: string;
 }
 /** A subscription to a data collection for a specific user, to be delivered to a subscriber. */
 export interface Subscription {
-  /** Identifier. The resource name of the Subscription. Format: `projects/{project}/subscribers/{subscriber}/subscriptions/{subscription}` Example: `projects/my-project/subscribers/my-subscriber-123/subscriptions/my-subscription-456` The {project} ID is mandatory (6-30 characters, matching /a-z{6,30}/) The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) if provided during creation, or system-generated otherwise. The {subscription} ID is user-settable (4-36 chars, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated otherwise. */
-  name?: string | undefined;
-  /** Optional. Data types subscribed to. A subscriber will only receive notifications for data types that are declared here. A subscription can only subscribe to the data types of the subscriber. The values should be in the format "users/{health_user_id}/dataTypes/{data_type}" where `{data_type}` is one of "altitude", "distance", "floors", "sleep", "steps", "weight". */
-  dataTypes?: StringList | undefined;
   /** Immutable. The resource name of the user for whom this subscription is active. Format: `users/{user}` where `{user}` is the public `healthUserId` as returned by the `GetIdentity` action in the profile PAPI (see `google.devicesandservices.health.v4main.HealthProfileService.GetIdentity`). */
   user?: string | undefined;
+  /** Optional. Data types subscribed to. A subscriber will only receive notifications for data types that are declared here. A subscription can only subscribe to the data types of the subscriber. The values should be in the format "users/{health_user_id}/dataTypes/{data_type}" where `{data_type}` is one of "altitude", "distance", "floors", "sleep", "steps", "weight". */
+  dataTypes?: StringList | undefined;
+  /** Identifier. The resource name of the Subscription. Format: `projects/{project}/subscribers/{subscriber}/subscriptions/{subscription}` Example: `projects/my-project/subscribers/my-subscriber-123/subscriptions/my-subscription-456` The {project} ID is mandatory (6-30 characters, matching /a-z{6,30}/) The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) if provided during creation, or system-generated otherwise. The {subscription} ID is user-settable (4-36 chars, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated otherwise. */
+  name?: string | undefined;
 }
 /** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
 export interface Health_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
   /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
   day?: number | undefined;
   /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
   month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
 }
 /** Represents a time of day. The date and time zone are either not significant or are specified elsewhere. An API may choose to allow leap seconds. Related types are google.type.Date and `google.protobuf.Timestamp`. */
 export interface TimeOfDay {
-  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
-  hours?: number | undefined;
-  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
-  seconds?: number | undefined;
-  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
-  minutes?: number | undefined;
   /** Fractions of seconds, in nanoseconds. Must be greater than or equal to 0 and less than or equal to 999,999,999. */
   nanos?: number | undefined;
+  /** Seconds of a minute. Must be greater than or equal to 0 and typically must be less than or equal to 59. An API may allow the value 60 if it allows leap-seconds. */
+  seconds?: number | undefined;
+  /** Hours of a day in 24 hour format. Must be greater than or equal to 0 and typically must be less than or equal to 23. An API may choose to allow the value "24:00:00" for scenarios like business closing time. */
+  hours?: number | undefined;
+  /** Minutes of an hour. Must be greater than or equal to 0 and less than or equal to 59. */
+  minutes?: number | undefined;
 }
 /** Civil time representation similar to google.type.DateTime, but ensures that neither the timezone nor the UTC offset can be set to avoid confusion between civil and physical time queries. */
 export interface CivilDateTime {
@@ -246,87 +246,16 @@ export interface CivilDateTime {
 export interface ObservationTimeInterval {
   /** Required. The offset of the user's local time at the end of the observation relative to the Coordinated Universal Time (UTC). */
   endUtcOffset?: string | undefined;
-  /** Required. The offset of the user's local time at the start of the observation relative to the Coordinated Universal Time (UTC). */
-  startUtcOffset?: string | undefined;
-  /** Required. Observed interval start time. */
-  startTime?: string | undefined;
   /** Output only. Observed interval end time in civil time in the timezone the subject is in at the end of the observed interval */
   civilEndTime?: CivilDateTime | undefined;
-  /** Output only. Observed interval start time in civil time in the timezone the subject is in at the start of the observed interval */
-  civilStartTime?: CivilDateTime | undefined;
+  /** Required. Observed interval start time. */
+  startTime?: string | undefined;
+  /** Required. The offset of the user's local time at the start of the observation relative to the Coordinated Universal Time (UTC). */
+  startUtcOffset?: string | undefined;
   /** Required. Observed interval end time. */
   endTime?: string | undefined;
-}
-export type ActiveZoneMinutesHeartRateZoneEnum =
-  | "HEART_RATE_ZONE_UNSPECIFIED"
-  | "FAT_BURN"
-  | "CARDIO"
-  | "PEAK";
-/** Record of active zone minutes in a given time interval. */
-export interface ActiveZoneMinutes {
-  /** Required. Number of Active Zone Minutes earned in the given time interval. Note: active_zone_minutes equals to 1 for low intensity (fat burn) zones or 2 for high intensity zones (cardio, peak). */
-  activeZoneMinutes?: string | undefined;
-  /** Required. Observed interval. */
-  interval?: ObservationTimeInterval | undefined;
-  /** Required. Heart rate zone in which the active zone minutes have been earned, in the given time interval. */
-  heartRateZone?: ActiveZoneMinutesHeartRateZoneEnum | (string & {}) | undefined;
-}
-export type IntegerList = Array<number>;
-export type ElectrocardiogramResultClassificationEnum =
-  | "RESULT_CLASSIFICATION_UNSPECIFIED"
-  | "NORMAL_SINUS_RHYTHM"
-  | "ATRIAL_FIBRILLATION"
-  | "INCONCLUSIVE"
-  | "INCONCLUSIVE_HIGH_HEART_RATE"
-  | "INCONCLUSIVE_LOW_HEART_RATE"
-  | "UNREADABLE"
-  | "NOT_ANALYZED";
-/** Represents a time interval of session data point, which bundles multiple observed metrics together. */
-export interface SessionTimeInterval {
-  /** Required. The offset of the user's local time at the end of the session relative to the Coordinated Universal Time (UTC). */
-  endUtcOffset?: string | undefined;
-  /** Required. The offset of the user's local time at the start of the session relative to the Coordinated Universal Time (UTC). */
-  startUtcOffset?: string | undefined;
-  /** Required. The end time of the observed session. */
-  endTime?: string | undefined;
-  /** Required. The start time of the observed session. */
-  startTime?: string | undefined;
-  /** Output only. Session end time in civil time in the timezone the subject is in at the end of the session. */
-  civilEndTime?: CivilDateTime | undefined;
-  /** Output only. Session start time in civil time in the timezone the subject is in at the start of the session. */
+  /** Output only. Observed interval start time in civil time in the timezone the subject is in at the start of the observed interval */
   civilStartTime?: CivilDateTime | undefined;
-}
-/** Software as Medical Device (SaMD) metadata. Used to construct the Unique Device Identifier (UDI). */
-export interface MedicalDeviceInfo {
-  /** Output only. The algorithm version used by the feature. */
-  algorithmVersion?: string | undefined;
-  /** Output only. The service version used by the feature. */
-  serviceVersion?: string | undefined;
-  /** Output only. The firmware version running on the compatible device used to collect the data. */
-  firmwareVersion?: string | undefined;
-  /** Output only. The model name or device type of the compatible device used to collect the data. */
-  deviceModel?: string | undefined;
-  /** Output only. The version of the feature/app running on the device. */
-  featureVersion?: string | undefined;
-}
-/** Represents an Electrocardiogram (ECG) measurement session. This data type is based on SaMD feature and any changes to it may require additional review. */
-export interface Electrocardiogram {
-  /** Optional. The factor by which to divide waveform samples to get voltage in millivolts: millivolts = waveform_sample / millivolts_scaling_factor. */
-  millivoltsScalingFactor?: number | undefined;
-  /** Optional. An array of voltage values representing lead I ECG values. Each sample represents voltage difference in ECG graph. The first value in array corresponds to the start of the reading. */
-  waveformSamples?: IntegerList | undefined;
-  /** Optional. The result classification of the ECG reading. */
-  resultClassification?: ElectrocardiogramResultClassificationEnum | (string & {}) | undefined;
-  /** Required. Observed interval. NOTE: Historical ECG data lacks timezone offsets, so `start_utc_offset` and `end_utc_offset` will be missing or default to zero. As a result, the civil time fields within this interval will default to UTC. It is recommended to use physical time fields instead for accurate time referencing. NOTE: The `start_time` and `end_time` of the interval are equal, representing the reading time. */
-  interval?: SessionTimeInterval | undefined;
-  /** Optional. The sampling frequency of waveform samples in hertz. */
-  samplingFrequencyHertz?: number | undefined;
-  /** Optional. The number of leads used for ECG reading. */
-  leadNumber?: number | undefined;
-  /** Optional. Average heart rate recorded during ECG reading in beats per minute. */
-  beatsPerMinuteAvg?: string | undefined;
-  /** Output only. The meta information for the compatible device used to conduct the measurement. ECG measurements typically populate `firmware_version`, `feature_version`, and `device_model`. */
-  medicalDeviceInfo?: MedicalDeviceInfo | undefined;
 }
 /** Distance traveled over an interval of time. */
 export interface Distance {
@@ -335,12 +264,428 @@ export interface Distance {
   /** Required. Distance in millimeters over the observed interval. Must be in the range `[0, 1000000000]`. */
   millimeters?: string | undefined;
 }
-/** Menstrual period record. */
-export interface MenstrualPeriod {
+/** Represents a sample time of an observed data point. */
+export interface ObservationSampleTime {
+  /** Required. The offset of the user's local time during the observation relative to the Coordinated Universal Time (UTC). */
+  utcOffset?: string | undefined;
+  /** Required. The time of the observation. */
+  physicalTime?: string | undefined;
+  /** Output only. The civil time in the timezone the subject is in at the time of the observation. */
+  civilTime?: CivilDateTime | undefined;
+}
+export type VO2MaxMeasurementMethodEnum =
+  | "MEASUREMENT_METHOD_UNSPECIFIED"
+  | "FITBIT_RUN"
+  | "GOOGLE_DEMOGRAPHIC"
+  | "COOPER_TEST"
+  | "HEART_RATE_RATIO"
+  | "METABOLIC_CART"
+  | "MULTISTAGE_FITNESS_TEST"
+  | "ROCKPORT_FITNESS_TEST"
+  | "MAX_EXERCISE"
+  | "PREDICTION_SUB_MAX_EXERCISE"
+  | "PREDICTION_NON_EXERCISE"
+  | "OTHER";
+/** VO2 max measurement. */
+export interface VO2Max {
+  /** Required. The time at which VO2 max was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Required. VO2 max value measured as in ml consumed oxygen / kg of body weight / min. Must be in the range `[0, 100]`. */
+  vo2Max?: number | undefined;
+  /** Optional. The method used to measure the VO2 max value. */
+  measurementMethod?: VO2MaxMeasurementMethodEnum | (string & {}) | undefined;
+}
+export type HeartRateMetadataSensorLocationEnum =
+  | "SENSOR_LOCATION_UNSPECIFIED"
+  | "CHEST"
+  | "WRIST"
+  | "FINGER"
+  | "HAND"
+  | "EAR_LOBE"
+  | "FOOT";
+export type HeartRateMetadataMotionContextEnum =
+  | "MOTION_CONTEXT_UNSPECIFIED"
+  | "ACTIVE"
+  | "SEDENTARY";
+/** Heart rate metadata. */
+export interface HeartRateMetadata {
+  /** Optional. Indicates the location of the sensor that measured the heart rate. */
+  sensorLocation?: HeartRateMetadataSensorLocationEnum | (string & {}) | undefined;
+  /** Optional. Indicates the user's level of activity when the heart rate sample was measured */
+  motionContext?: HeartRateMetadataMotionContextEnum | (string & {}) | undefined;
+}
+/** A heart rate measurement. */
+export interface HeartRate {
+  /** Optional. Metadata about the heart rate sample. */
+  metadata?: HeartRateMetadata | undefined;
+  /** Required. Observation time */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Required. The heart rate value in beats per minute. Must be in the range `[1, 300]`. */
+  beatsPerMinute?: string | undefined;
+}
+export type TimeInHeartRateZoneHeartRateZoneTypeEnum =
+  | "HEART_RATE_ZONE_TYPE_UNSPECIFIED"
+  | "LIGHT"
+  | "MODERATE"
+  | "VIGOROUS"
+  | "PEAK";
+/** Time in heart rate zone record. It's an interval spent in specific heart rate zone. */
+export interface TimeInHeartRateZone {
   /** Required. Observed interval. */
   interval?: ObservationTimeInterval | undefined;
+  /** Required. Heart rate zone type. */
+  heartRateZoneType?: TimeInHeartRateZoneHeartRateZoneTypeEnum | (string & {}) | undefined;
+}
+export type DailyVO2MaxCardioFitnessLevelEnum =
+  | "CARDIO_FITNESS_LEVEL_UNSPECIFIED"
+  | "POOR"
+  | "FAIR"
+  | "AVERAGE"
+  | "GOOD"
+  | "VERY_GOOD"
+  | "EXCELLENT";
+/** Contains a daily summary of the user's VO2 max (cardio fitness score), which is the maximum rate of oxygen the body can use during exercise. */
+export interface DailyVO2Max {
+  /** Optional. An estimated field is added to indicate when the confidence has decreased sufficiently to consider the value an estimation. */
+  estimated?: boolean | undefined;
+  /** Required. Daily VO2 max value measured as in ml consumed oxygen / kg of body weight / min. Must be in the range `[0, 100]`. */
+  vo2Max?: number | undefined;
+  /** Optional. The covariance of the VO2 max value. */
+  vo2MaxCovariance?: number | undefined;
+  /** Optional. Represents the user's cardio fitness level based on their VO2 max. */
+  cardioFitnessLevel?: DailyVO2MaxCardioFitnessLevelEnum | (string & {}) | undefined;
+  /** Required. The date for which the Daily VO2 max was measured. */
+  date?: Health_Date | undefined;
+}
+export type BloodGlucoseMealTypeEnum =
+  | "MEAL_TYPE_UNSPECIFIED"
+  | "BREAKFAST"
+  | "LUNCH"
+  | "DINNER"
+  | "SNACK";
+export type BloodGlucoseMeasurementSourceEnum =
+  | "MEASUREMENT_SOURCE_UNSPECIFIED"
+  | "SELF_MONITORING_BLOOD_GLUCOSE"
+  | "CONTINUOUS_GLUCOSE_MONITORING"
+  | "LAB_TEST";
+export type BloodGlucoseMeasurementTimingEnum =
+  | "MEASUREMENT_TIMING_UNSPECIFIED"
+  | "AFTER_MEAL"
+  | "BEFORE_MEAL"
+  | "FASTING"
+  | "GENERAL"
+  | "BEFORE_BED"
+  | "OVER_NIGHT";
+export type BloodGlucoseSpecimenEnum =
+  | "SPECIMEN_UNSPECIFIED"
+  | "CAPILLARY_BLOOD"
+  | "INTERSTITIAL_FLUID"
+  | "PLASMA"
+  | "SERUM"
+  | "TEARS"
+  | "WHOLE_BLOOD";
+/** Represents a blood glucose level measurement. LINT: LEGACY_NAMES */
+export interface BloodGlucose {
+  /** Optional. Meal type of the measurement. */
+  mealType?: BloodGlucoseMealTypeEnum | (string & {}) | undefined;
   /** Optional. Standard free-form notes captured at manual logging. */
   notes?: string | undefined;
+  /** Optional. Source of the measurement. */
+  measurementSource?: BloodGlucoseMeasurementSourceEnum | (string & {}) | undefined;
+  /** Required. Blood glucose level concentration in mg/dL. Must be in the range `[0, 900]`. */
+  bloodGlucoseMilligramsPerDeciliter?: number | undefined;
+  /** Required. The time at which blood glucose was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Optional. Timing of the measurement. */
+  measurementTiming?: BloodGlucoseMeasurementTimingEnum | (string & {}) | undefined;
+  /** Optional. Type of body fluid used to measure the blood glucose. */
+  specimen?: BloodGlucoseSpecimenEnum | (string & {}) | undefined;
+}
+/** Represents a time interval of session data point, which bundles multiple observed metrics together. */
+export interface SessionTimeInterval {
+  /** Required. The offset of the user's local time at the start of the session relative to the Coordinated Universal Time (UTC). */
+  startUtcOffset?: string | undefined;
+  /** Output only. Session end time in civil time in the timezone the subject is in at the end of the session. */
+  civilEndTime?: CivilDateTime | undefined;
+  /** Required. The offset of the user's local time at the end of the session relative to the Coordinated Universal Time (UTC). */
+  endUtcOffset?: string | undefined;
+  /** Output only. Session start time in civil time in the timezone the subject is in at the start of the session. */
+  civilStartTime?: CivilDateTime | undefined;
+  /** Required. The start time of the observed session. */
+  startTime?: string | undefined;
+  /** Required. The end time of the observed session. */
+  endTime?: string | undefined;
+}
+export type StageSummaryTypeEnum =
+  | "SLEEP_STAGE_TYPE_UNSPECIFIED"
+  | "AWAKE"
+  | "LIGHT"
+  | "DEEP"
+  | "REM"
+  | "ASLEEP"
+  | "RESTLESS";
+/** Total duration and segment count for a stage. */
+export interface StageSummary {
+  /** Output only. Sleep stage type: AWAKE, DEEP, REM, LIGHT etc. */
+  type?: StageSummaryTypeEnum | (string & {}) | undefined;
+  /** Output only. Total duration in minutes of a sleep stage. */
+  minutes?: string | undefined;
+  /** Output only. Number of sleep stages segments. */
+  count?: string | undefined;
+}
+export type StageSummaryList = Array<StageSummary>;
+/** Sleep summary: metrics and stages summary. */
+export interface SleepSummary {
+  /** Output only. List of summaries (total duration and segment count) per each sleep stage type. */
+  stagesSummary?: StageSummaryList | undefined;
+  /** Output only. Minutes to fall asleep calculated by restlessness algorithm. */
+  minutesToFallAsleep?: string | undefined;
+  /** Output only. Delta between wake time and bedtime. It is the sum of all stages. */
+  minutesInSleepPeriod?: string | undefined;
+  /** Output only. Total number of minutes awake. It is a sum of all AWAKE stages. */
+  minutesAwake?: string | undefined;
+  /** Output only. Minutes after wake up calculated by restlessness algorithm. */
+  minutesAfterWakeUp?: string | undefined;
+  /** Output only. Total number of minutes asleep. For classic sleep it is the sum of ASLEEP stages (excluding AWAKE and RESTLESS). For "stages" sleep it is the sum of LIGHT, REM and DEEP stages (excluding AWAKE). */
+  minutesAsleep?: string | undefined;
+}
+/** A time interval to represent an out-of-bed segment. */
+export interface OutOfBedSegment {
+  /** Required. Segment end time. */
+  endTime?: string | undefined;
+  /** Required. Segment tart time. */
+  startTime?: string | undefined;
+  /** Required. The offset of the user's local time at the end of the segment relative to the Coordinated Universal Time (UTC). */
+  endUtcOffset?: string | undefined;
+  /** Required. The offset of the user's local time at the start of the segment relative to the Coordinated Universal Time (UTC). */
+  startUtcOffset?: string | undefined;
+}
+export type OutOfBedSegmentList = Array<OutOfBedSegment>;
+export type SleepStageTypeEnum =
+  | "SLEEP_STAGE_TYPE_UNSPECIFIED"
+  | "AWAKE"
+  | "LIGHT"
+  | "DEEP"
+  | "REM"
+  | "ASLEEP"
+  | "RESTLESS";
+/** Sleep stage segment. */
+export interface SleepStage {
+  /** Required. The offset of the user's local time at the start of the sleep stage relative to the Coordinated Universal Time (UTC). */
+  startUtcOffset?: string | undefined;
+  /** Required. Sleep stage type: AWAKE, DEEP, REM, LIGHT etc. */
+  type?: SleepStageTypeEnum | (string & {}) | undefined;
+  /** Required. Sleep stage end time. */
+  endTime?: string | undefined;
+  /** Output only. Last update time of this sleep stages segment. */
+  updateTime?: string | undefined;
+  /** Required. Sleep stage start time. */
+  startTime?: string | undefined;
+  /** Output only. Creation time of this sleep stages segment. */
+  createTime?: string | undefined;
+  /** Required. The offset of the user's local time at the end of the sleep stage relative to the Coordinated Universal Time (UTC). */
+  endUtcOffset?: string | undefined;
+}
+export type SleepStageList = Array<SleepStage>;
+export type SleepMetadataStagesStatusEnum =
+  | "STAGES_STATE_UNSPECIFIED"
+  | "REJECTED_COVERAGE"
+  | "REJECTED_MAX_GAP"
+  | "REJECTED_START_GAP"
+  | "REJECTED_END_GAP"
+  | "REJECTED_NAP"
+  | "REJECTED_SERVER"
+  | "TIMEOUT"
+  | "SUCCEEDED"
+  | "PROCESSING_INTERNAL_ERROR";
+/** Additional information about how the sleep was processed. */
+export interface SleepMetadata {
+  /** Output only. `main_sleep`: the longest sleep session with stages within one day. If no sleep session has stages, then the longest sleep is the `main_sleep`. If there are multiple days of sleep in the response, there is one `main_sleep` per day. */
+  mainSleep?: boolean | undefined;
+  /** Optional. Sleep identifier relevant in the context of the data source. */
+  externalId?: string | undefined;
+  /** Output only. Sleep and sleep stages algorithms finished processing. A `true` value indicates whether all data processing for the session is complete. A `false` value means sleep period is detected but sleep stages is still processing. */
+  processed?: boolean | undefined;
+  /** Output only. Naps are sleeps without stages and relatively short durations. */
+  nap?: boolean | undefined;
+  /** Output only. Some sleeps autodetected by algorithms can be manually edited by users. */
+  manuallyEdited?: boolean | undefined;
+  /** Output only. Sleep stages algorithm processing status. */
+  stagesStatus?: SleepMetadataStagesStatusEnum | (string & {}) | undefined;
+}
+export type SleepTypeEnum = "SLEEP_TYPE_UNSPECIFIED" | "CLASSIC" | "STAGES";
+/** A sleep session possibly including stages. */
+export interface Sleep {
+  /** Required. Observed sleep interval. */
+  interval?: SessionTimeInterval | undefined;
+  /** Output only. Sleep summary: metrics and stages summary. */
+  summary?: SleepSummary | undefined;
+  /** Optional. "Out of bed" segments that can overlap with sleep stages. */
+  outOfBedSegments?: OutOfBedSegmentList | undefined;
+  /** Output only. List of short awake segments (under a set threshold) that are part of the sleep session. These can overlap with sleep stages. */
+  shortAwakenings?: SleepStageList | undefined;
+  /** Output only. Creation time of this sleep observation. */
+  createTime?: string | undefined;
+  /** Optional. Sleep metadata: `processed`, `main_sleep`, `manually_edited`, and `stages_status`. */
+  metadata?: SleepMetadata | undefined;
+  /** Optional. List of non-overlapping contiguous sleep stage segments that cover the sleep period. */
+  stages?: SleepStageList | undefined;
+  /** Output only. Last update time of this sleep observation. */
+  updateTime?: string | undefined;
+  /** Optional. SleepType: classic or stages. */
+  type?: SleepTypeEnum | (string & {}) | undefined;
+}
+export type HeartRateNotificationNotificationTypeEnum =
+  | "HEART_RATE_NOTIFICATION_TYPE_UNSPECIFIED"
+  | "HIGH"
+  | "LOW";
+/** A high or low heart rate notification: an alert sent to the user when their heart rate stayed above their high threshold or below their low threshold while they were inactive. */
+export interface HeartRateNotification {
+  /** Required. The heart rate, in beats per minute, that triggered the notification. */
+  triggerValueBeatsPerMinute?: string | undefined;
+  /** Required. The heart rate threshold, in beats per minute, that the heart rate went above (for a high notification) or below (for a low notification). */
+  thresholdBeatsPerMinute?: string | undefined;
+  /** Required. The start and end time of the heart rate episode that triggered the notification. */
+  interval?: ObservationTimeInterval | undefined;
+  /** Required. Whether the notification was triggered by a high or a low heart rate. */
+  notificationType?: HeartRateNotificationNotificationTypeEnum | (string & {}) | undefined;
+}
+/** SedentaryPeriod SedentaryPeriod data represents the periods of time that the user was sedentary (i.e. not moving while wearing the device). */
+export interface SedentaryPeriod {
+  /** Required. Observed interval. */
+  interval?: ObservationTimeInterval | undefined;
+}
+/** Step count over the time interval. */
+export interface Steps {
+  /** Required. Observed interval. */
+  interval?: ObservationTimeInterval | undefined;
+  /** Required. Number of steps in the recorded interval. Must be in the range `[0, 1000000]`. */
+  count?: string | undefined;
+}
+export type ActiveMinutesByActivityLevelActivityLevelEnum =
+  | "ACTIVITY_LEVEL_UNSPECIFIED"
+  | "LIGHT"
+  | "MODERATE"
+  | "VIGOROUS";
+/** Active minutes at a given activity level. */
+export interface ActiveMinutesByActivityLevel {
+  /** Required. The level of activity. */
+  activityLevel?: ActiveMinutesByActivityLevelActivityLevelEnum | (string & {}) | undefined;
+  /** Required. Number of whole minutes spent in activity. */
+  activeMinutes?: string | undefined;
+}
+export type ActiveMinutesByActivityLevelList = Array<ActiveMinutesByActivityLevel>;
+/** Record of active minutes in a given time interval. */
+export interface ActiveMinutes {
+  /** Required. Active minutes by activity level. At most one record per activity level is allowed. */
+  activeMinutesByActivityLevel?: ActiveMinutesByActivityLevelList | undefined;
+  /** Required. Observed interval. */
+  interval?: ObservationTimeInterval | undefined;
+}
+/** Software as Medical Device (SaMD) metadata. Used to construct the Unique Device Identifier (UDI). */
+export interface MedicalDeviceInfo {
+  /** Output only. The model name or device type of the compatible device used to collect the data. */
+  deviceModel?: string | undefined;
+  /** Output only. The algorithm version used by the feature. */
+  algorithmVersion?: string | undefined;
+  /** Output only. The firmware version running on the compatible device used to collect the data. */
+  firmwareVersion?: string | undefined;
+  /** Output only. The service version used by the feature. */
+  serviceVersion?: string | undefined;
+  /** Output only. The version of the feature/app running on the device. */
+  featureVersion?: string | undefined;
+}
+/** A single heart beat measurement. */
+export interface HeartBeat {
+  /** Required. The time of the heart beat measurement. */
+  physicalTime?: string | undefined;
+  /** Output only. The civil time in the timezone the subject is in at the time of the observation. */
+  civilTime?: CivilDateTime | undefined;
+  /** Required. The UTC offset of the user's timezone when the heart beat measurement occurred. */
+  utcOffset?: string | undefined;
+  /** Required. The beats-per-minute value extrapolated from the time before the following heart beat. This is calculated as 60000 / rr, where rr is the gap between heart beats in milliseconds (IBI - Interbeat Interval). */
+  beatsPerMinute?: number | undefined;
+}
+export type HeartBeatList = Array<HeartBeat>;
+/** An analysis window evaluated for AFib. Note: The current version of the algorithm will only produce alerts if all windows are positive. So anything returned from the API will always have the positive bit set to true. Internally, windows can be negative, however. We never save "inconclusive" windows (they aren't produced by the algorithm). */
+export interface AlertWindow {
+  /** Required. The UTC offset of the user's timezone when the analysis window started. */
+  startUtcOffset?: string | undefined;
+  /** Optional. Flag indicating whether the window was positive for AFib or not. A `true` value indicates that AFib was detected in this window. A `false` value means AFib was not detected, but does not guarantee the absence of AFib. */
+  positive?: boolean | undefined;
+  /** Required. The end time of the analysis window. */
+  endTime?: string | undefined;
+  /** Optional. All heart beats in the interval contained in this analysis window. */
+  heartBeats?: HeartBeatList | undefined;
+  /** Required. Observed interval. The start time of the analysis window. */
+  startTime?: string | undefined;
+  /** Required. The UTC offset of the user's timezone when the analysis window ended. */
+  endUtcOffset?: string | undefined;
+  /** Output only. Observed interval end time in civil time in the timezone the subject is in at the end of the observed interval */
+  civilEndTime?: CivilDateTime | undefined;
+  /** Output only. Observed interval start time in civil time in the timezone the subject is in at the start of the observed interval */
+  civilStartTime?: CivilDateTime | undefined;
+}
+export type AlertWindowList = Array<AlertWindow>;
+/** Represents an Irregular Rhythm Notification alert, indicating a potential sign of atrial fibrillation (AFib). This data type is based on SaMD feature and any changes to it may require additional review. */
+export interface IrregularRhythmNotification {
+  /** Output only. The meta information for the compatible device used to conduct the measurement. Irregular Rhythm Notification measurements typically populate `algorithm_version`, `service_version`, and `device_model`. */
+  medicalDeviceInfo?: MedicalDeviceInfo | undefined;
+  /** Optional. The overlapping analysis windows that were used to evaluate rhythm for potential AFib, containing specific information about the user's heart rhythm. */
+  alertWindows?: AlertWindowList | undefined;
+  /** Required. Observed interval. */
+  interval?: SessionTimeInterval | undefined;
+}
+/** Metadata for HeartRateVariability. */
+export interface HeartRateVariabilityMetadata {
+  /** Optional. The power in interbeat interval fluctuations within the low frequency band (0.04 Hz - 0.15 Hz). */
+  lowFrequencyPower?: number | undefined;
+  /** Optional. The power in interbeat interval fluctuations within the high frequency band (0.15 Hz - 0.4 Hz). */
+  highFrequencyPower?: number | undefined;
+}
+/** Captures user's heart rate variability (HRV) as measured by the root mean square of successive differences (RMSSD) between normal heartbeats or by standard deviation of the inter-beat intervals (SDNN). */
+export interface HeartRateVariability {
+  /** Required. The time of the heart rate variability measurement. */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Optional. The root mean square of successive differences between normal heartbeats. This is a measure of heart rate variability used by Google Health. Must be in the range `[1, 200]`. */
+  rootMeanSquareOfSuccessiveDifferencesMilliseconds?: number | undefined;
+  /** Optional. Additional information about the heart rate variability measurement. */
+  metadata?: HeartRateVariabilityMetadata | undefined;
+  /** Optional. The standard deviation of the heart rate variability measurement. */
+  standardDeviationMilliseconds?: number | undefined;
+}
+/** Heart rate summary for the duration of a mindfulness session. */
+export interface HeartRateSummary {
+  /** Required. Heart rate at the end of the session, in beats per minute. */
+  endBeatsPerMinute?: string | undefined;
+  /** Required. Heart rate at the start of the session, in beats per minute. */
+  startBeatsPerMinute?: string | undefined;
+  /** Required. Average heart rate during the session, in beats per minute. */
+  averageBeatsPerMinute?: string | undefined;
+}
+/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
+export interface Interval {
+  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
+  startTime?: string | undefined;
+  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
+  endTime?: string | undefined;
+}
+export type IntervalList = Array<Interval>;
+/** A mindfulness session, such as a meditation or a guided breathing exercise. */
+export interface MindfulnessSession {
+  /** Optional. Heart rate summary for the duration of the session. */
+  heartRateSummary?: HeartRateSummary | undefined;
+  /** Required. Observed interval. */
+  interval?: SessionTimeInterval | undefined;
+  /** Optional. Time intervals during which the user paused the session. `start_time` is always set. `end_time` is unset if the session ended while paused. */
+  pauseIntervals?: IntervalList | undefined;
+}
+/** An instantaneous measurement of the user's speed. */
+export interface Speed {
+  /** Required. Speed in millimeters per second. */
+  millimetersPerSecond?: string | undefined;
+  /** Required. The time at which the speed was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
 }
 /** Represents different properties and information about the serving of a specific food. */
 export interface Serving {
@@ -363,36 +708,11 @@ export type WeightQuantityUserProvidedUnitEnum =
   | "NANOGRAM";
 /** Represents the weight quantity. */
 export interface WeightQuantity {
-  /** Optional. Value representing the user provided unit. */
-  userProvidedUnit?: WeightQuantityUserProvidedUnitEnum | (string & {}) | undefined;
   /** Required. The weight value in grams. Must be in the range `[0, 100000]`. */
   grams?: number | undefined;
-}
-export type EnergyQuantityUserProvidedUnitEnum =
-  | "ENERGY_UNIT_UNSPECIFIED"
-  | "JOULE"
-  | "KILOJOULE"
-  | "KILOCALORIE"
-  | "SMALL_CALORIE"
-  | "CALORIE";
-/** Represents the energy quantity. */
-export interface EnergyQuantity {
   /** Optional. Value representing the user provided unit. */
-  userProvidedUnit?: EnergyQuantityUserProvidedUnitEnum | (string & {}) | undefined;
-  /** Required. The energy value in kilocalories. Must be in the range `[0, 100000]`. */
-  kcal?: number | undefined;
+  userProvidedUnit?: WeightQuantityUserProvidedUnitEnum | (string & {}) | undefined;
 }
-export type NutritionLogMealTypeEnum =
-  | "MEAL_TYPE_UNSPECIFIED"
-  | "BEFORE_BREAKFAST"
-  | "BREAKFAST"
-  | "BEFORE_LUNCH"
-  | "LUNCH"
-  | "BEFORE_DINNER"
-  | "DINNER"
-  | "AFTER_DINNER"
-  | "SNACK"
-  | "ANYTIME";
 export type NutrientQuantityNutrientEnum =
   | "NUTRIENT_UNSPECIFIED"
   | "BIOTIN"
@@ -436,131 +756,631 @@ export type NutrientQuantityNutrientEnum =
   | "FOLATE";
 /** Represents the quantity of a nutrient. */
 export interface NutrientQuantity {
-  /** Required. The nutrient type. */
-  nutrient?: NutrientQuantityNutrientEnum | (string & {}) | undefined;
   /** Required. The quantity of the nutrient, measured in grams. */
   quantity?: WeightQuantity | undefined;
+  /** Required. The nutrient type. */
+  nutrient?: NutrientQuantityNutrientEnum | (string & {}) | undefined;
 }
 export type NutrientQuantityList = Array<NutrientQuantity>;
+export type NutritionLogMealTypeEnum =
+  | "MEAL_TYPE_UNSPECIFIED"
+  | "BEFORE_BREAKFAST"
+  | "BREAKFAST"
+  | "BEFORE_LUNCH"
+  | "LUNCH"
+  | "BEFORE_DINNER"
+  | "DINNER"
+  | "AFTER_DINNER"
+  | "SNACK"
+  | "ANYTIME";
+export type EnergyQuantityUserProvidedUnitEnum =
+  | "ENERGY_UNIT_UNSPECIFIED"
+  | "JOULE"
+  | "KILOJOULE"
+  | "KILOCALORIE"
+  | "SMALL_CALORIE"
+  | "CALORIE";
+/** Represents the energy quantity. */
+export interface EnergyQuantity {
+  /** Required. The energy value in kilocalories. Must be in the range `[0, 100000]`. */
+  kcal?: number | undefined;
+  /** Optional. Value representing the user provided unit. */
+  userProvidedUnit?: EnergyQuantityUserProvidedUnitEnum | (string & {}) | undefined;
+}
 /** Holds information about food logged by a user. There are two ways of creating a nutrition log based on the food type: 1. Identified food: Using the food field, which is a reference to a Food resource. In this case fields `nutrients`, `energy`, `energy_from_fat`, `total_carbohydrate`, `total_fat`, `food_display_name` will be populated based on the referenced food. 2. Anonymous food: Using the `food_display_name` field and setting the `nutrients`, `energy`, `energy_from_fat`, `total_carbohydrate`, `total_fat` fields manually. The identified food is preferred over the anonymous food. Nutrition logs created from anonymous food are not editable. */
 export interface NutritionLog {
+  /** Required. The time window when the food was logged. */
+  interval?: SessionTimeInterval | undefined;
   /** Optional. The serving information for the logged food. */
   serving?: Serving | undefined;
   /** Optional. The total carbohydrate content, measured in grams. */
   totalCarbohydrate?: WeightQuantity | undefined;
-  /** Optional. The resource name of the Food item. Required when creating a nutrition log from an identified food. For anonymous food logs, use the `food_display_name` field instead. */
-  food?: string | undefined;
-  /** Optional. The total energy of the food, measured in kilocalories (`kcal`). */
-  energy?: EnergyQuantity | undefined;
-  /** Optional. The meal category. One of `BREAKFAST`, `LUNCH`, `DINNER`, or `SNACK`. */
-  mealType?: NutritionLogMealTypeEnum | (string & {}) | undefined;
-  /** Optional. The total fat content, measured in grams. */
-  totalFat?: WeightQuantity | undefined;
-  /** Optional. The energy from fat, measured in kilocalories (`kcal`). */
-  energyFromFat?: EnergyQuantity | undefined;
-  /** The display name of the food. For identified food logs, this is populated automatically from the referenced food. */
-  foodDisplayName?: string | undefined;
   /** Optional. An array of individual nutrient values for the nutrition log. */
   nutrients?: NutrientQuantityList | undefined;
-  /** Required. The time window when the food was logged. */
+  /** Optional. The meal category. One of `BREAKFAST`, `LUNCH`, `DINNER`, or `SNACK`. */
+  mealType?: NutritionLogMealTypeEnum | (string & {}) | undefined;
+  /** The display name of the food. For identified food logs, this is populated automatically from the referenced food. */
+  foodDisplayName?: string | undefined;
+  /** Optional. The resource name of the Food item. Required when creating a nutrition log from an identified food. For anonymous food logs, use the `food_display_name` field instead. */
+  food?: string | undefined;
+  /** Optional. The energy from fat, measured in kilocalories (`kcal`). */
+  energyFromFat?: EnergyQuantity | undefined;
+  /** Optional. The total fat content, measured in grams. */
+  totalFat?: WeightQuantity | undefined;
+  /** Optional. The total energy of the food, measured in kilocalories (`kcal`). */
+  energy?: EnergyQuantity | undefined;
+}
+export type HeartRateZoneHeartRateZoneTypeEnum =
+  | "HEART_RATE_ZONE_TYPE_UNSPECIFIED"
+  | "LIGHT"
+  | "MODERATE"
+  | "VIGOROUS"
+  | "PEAK";
+/** The heart rate zone. */
+export interface HeartRateZone {
+  /** Required. Maximum heart rate for this zone in beats per minute. */
+  maxBeatsPerMinute?: string | undefined;
+  /** Required. The heart rate zone type. */
+  heartRateZoneType?: HeartRateZoneHeartRateZoneTypeEnum | (string & {}) | undefined;
+  /** Required. Minimum heart rate for this zone in beats per minute. */
+  minBeatsPerMinute?: string | undefined;
+}
+export type HeartRateZoneList = Array<HeartRateZone>;
+/** User's heart rate zone thresholds based on the Karvonen algorithm for a specific day. */
+export interface DailyHeartRateZones {
+  /** Required. Date (in user's timezone) of the heart rate zones record. */
+  date?: Health_Date | undefined;
+  /** Required. The heart rate zones. */
+  heartRateZones?: HeartRateZoneList | undefined;
+}
+/** A measurement of the user's running vertical oscillation, the vertical distance the user's center of mass moves with each step while running. A data point can hold the average over a short period, for example one second. */
+export interface RunningVerticalOscillation {
+  /** Required. Running vertical oscillation in millimeters. */
+  millimeters?: number | undefined;
+  /** Required. The time at which the running vertical oscillation was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
+}
+export type FoodAccessLevelEnum =
+  | "FOOD_ACCESS_LEVEL_UNSPECIFIED"
+  | "FOOD_ACCESS_LEVEL_PUBLIC"
+  | "FOOD_ACCESS_LEVEL_PRIVATE";
+export type FoodMealTypeEnum =
+  | "MEAL_TYPE_UNSPECIFIED"
+  | "BEFORE_BREAKFAST"
+  | "BREAKFAST"
+  | "BEFORE_LUNCH"
+  | "LUNCH"
+  | "BEFORE_DINNER"
+  | "DINNER"
+  | "AFTER_DINNER"
+  | "SNACK"
+  | "ANYTIME";
+/** Represents different properties and information about the serving of a specific food. */
+export interface FoodServing {
+  /** Required. Food measurement unit */
+  foodMeasurementUnit?: string | undefined;
+  /** Output only. Legacy measurement unit for serving size in singular form (e.g. "piece", "gram"). */
+  foodMeasurementUnitDisplayName?: string | undefined;
+  /** Output only. Legacy measurement unit for serving size in plural form (e.g. "pieces", "grams"). */
+  foodMeasurementUnitDisplayNamePlural?: string | undefined;
+  /** Optional. Value representing the multiplier used to compute the energy when using this serving instead of the default serving. */
+  multiplier?: number | undefined;
+  /** Optional. Amount of food consumed, fractional values are supported. */
+  amount?: number | undefined;
+}
+export type FoodServingList = Array<FoodServing>;
+/** Represents a food item. */
+export interface Food {
+  /** Required. The display name of the food. */
+  displayName?: string | undefined;
+  /** Required. The access level of the food. */
+  accessLevel?: FoodAccessLevelEnum | (string & {}) | undefined;
+  /** Optional. The language code where the food is available in format xx-XX. Supported values are defined in Settings.food_language_code. */
+  languageCode?: string | undefined;
+  /** Optional. The brand of the food. */
+  brand?: string | undefined;
+  /** Optional. Value representing the nutrients of the food for the default serving. */
+  nutrients?: NutrientQuantityList | undefined;
+  /** Optional. Value representing the total carbohydrate of the food for the default serving. */
+  totalCarbohydrate?: WeightQuantity | undefined;
+  /** Optional. The meal type associated with this food. */
+  mealType?: FoodMealTypeEnum | (string & {}) | undefined;
+  /** Optional. The description of the food. */
+  description?: string | undefined;
+  /** Optional. Value representing the total fat of the food for the default serving. */
+  totalFat?: WeightQuantity | undefined;
+  /** Optional. Value representing the minimum energy of the food for the default serving. */
+  energyMin?: EnergyQuantity | undefined;
+  /** Optional. The serving of the food. */
+  servings?: FoodServingList | undefined;
+  /** Optional. Value representing the energy from fat of the food for the default serving. */
+  energyFromFat?: EnergyQuantity | undefined;
+  /** Required. Value representing the default serving of the food. */
+  defaultServing?: FoodServing | undefined;
+  /** Optional. Value representing the average energy of the food for the default serving. */
+  energyAvg?: EnergyQuantity | undefined;
+  /** Optional. Value representing the maximum energy of the food for the default serving. */
+  energyMax?: EnergyQuantity | undefined;
+}
+/** Body fat measurement. */
+export interface BodyFat {
+  /** Required. Body fat percentage. Must be in the range `[0, 100]`. */
+  percentage?: number | undefined;
+  /** Required. The time at which body fat was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
+}
+/** Captures the user's instantaneous oxygen saturation percentage (SpO2). */
+export interface OxygenSaturation {
+  /** Required. The time at which oxygen saturation was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Required. The oxygen saturation percentage. Must be in the range `[0, 100]`. */
+  percentage?: number | undefined;
+}
+/** Number of calories burned due to basal metabolic rate (BMR) over a period of time. */
+export interface BasalEnergyBurned {
+  /** Required. Number of calories burned due to basal metabolic rate in kilocalories over the observed interval. */
+  kcal?: number | undefined;
+  /** Required. Observed interval. */
+  interval?: ObservationTimeInterval | undefined;
+}
+/** A daily oxygen saturation (SpO2) record. Represents the user's daily oxygen saturation summary, typically calculated during sleep. */
+export interface DailyOxygenSaturation {
+  /** Required. The average value of the oxygen saturation samples during the sleep. Must be in the range `[0, 100]`. */
+  averagePercentage?: number | undefined;
+  /** Required. The upper bound of the confidence interval of oxygen saturation samples during sleep. Must be in the range `[0, 100]`. */
+  upperBoundPercentage?: number | undefined;
+  /** Required. Date (in user's timezone) of the daily oxygen saturation record. */
+  date?: Health_Date | undefined;
+  /** Required. The lower bound of the confidence interval of oxygen saturation samples during sleep. Must be in the range `[0, 100]`. */
+  lowerBoundPercentage?: number | undefined;
+  /** Optional. Standard deviation of the daily oxygen saturation averages from the past 7-30 days. */
+  standardDeviationPercentage?: number | undefined;
+}
+/** Represents a food measurement unit. */
+export interface FoodMeasurementUnit {
+  /** Optional. The plural display name of the food measurement unit (e.g., "grams", "pieces"). */
+  pluralDisplayName?: string | undefined;
+  /** Required. The display name of the food measurement unit (e.g., "gram", "piece"). */
+  displayName?: string | undefined;
+}
+/** An instantaneous measurement of the user's step cadence, the frequency of their foot strikes. */
+export interface StepCadence {
+  /** Required. The time at which the step cadence was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Required. Step cadence in steps per minute. */
+  stepsPerMinute?: string | undefined;
+}
+/** Menstrual period record. */
+export interface MenstrualPeriod {
+  /** Required. Observed interval. */
+  interval?: ObservationTimeInterval | undefined;
+  /** Optional. Standard free-form notes captured at manual logging. */
+  notes?: string | undefined;
+}
+/** Provides derived sleep temperature values, calculated from skin or internal device temperature readings during sleep. */
+export interface DailySleepTemperatureDerivations {
+  /** Required. Date for which the sleep temperature derivations are calculated. */
+  date?: Health_Date | undefined;
+  /** Required. The user's nightly skin temperature. It is the mean of skin temperature samples taken from the user's sleep. */
+  nightlyTemperatureCelsius?: number | undefined;
+  /** Optional. The standard deviation of the user's relative nightly skin temperature (temperature - baseline) over the past 30 days. */
+  relativeNightlyStddev30dCelsius?: number | undefined;
+  /** Optional. The user's baseline skin temperature. It is the median of the user's nightly skin temperature over the past 30 days. */
+  baselineTemperatureCelsius?: number | undefined;
+}
+export type VolumeQuantityUserProvidedUnitEnum =
+  | "VOLUME_UNIT_UNSPECIFIED"
+  | "CUP_IMPERIAL"
+  | "CUP_US"
+  | "FLUID_OUNCE_IMPERIAL"
+  | "FLUID_OUNCE_US"
+  | "LITER"
+  | "MILLILITER"
+  | "PINT_IMPERIAL"
+  | "PINT_US";
+/** Represents the volume quantity. */
+export interface VolumeQuantity {
+  /** Required. Value representing the volume in milliliters. Must be in the range `[0, 100000]`. */
+  milliliters?: number | undefined;
+  /** Optional. Value representing the user provided unit, used only for user-facing input and display purposes. In the API format, all volume quantities are converted to milliliters. */
+  userProvidedUnit?: VolumeQuantityUserProvidedUnitEnum | (string & {}) | undefined;
+}
+/** Holds information about a user logged hydration. */
+export interface HydrationLog {
+  /** Required. Observed interval. */
+  interval?: SessionTimeInterval | undefined;
+  /** Required. Amount of liquid (ex. water) consumed. */
+  amountConsumed?: VolumeQuantity | undefined;
+}
+/** An instantaneous measurement of the user's stride length, the distance covered by a single stride. */
+export interface StrideLength {
+  /** Required. The time at which the stride length was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Required. Stride length in millimeters. */
+  millimeters?: string | undefined;
+}
+/** Energy burned as part of an activity, excluding the basal energy burn. */
+export interface ActiveEnergyBurned {
+  /** Required. Observed interval */
+  interval?: ObservationTimeInterval | undefined;
+  /** Required. Energy burned during an activity, measured in kilocalories. Must be in the range `[0, 1000000]`. */
+  kcal?: number | undefined;
+}
+export type IntegerList = Array<number>;
+export type ElectrocardiogramResultClassificationEnum =
+  | "RESULT_CLASSIFICATION_UNSPECIFIED"
+  | "NORMAL_SINUS_RHYTHM"
+  | "ATRIAL_FIBRILLATION"
+  | "INCONCLUSIVE"
+  | "INCONCLUSIVE_HIGH_HEART_RATE"
+  | "INCONCLUSIVE_LOW_HEART_RATE"
+  | "UNREADABLE"
+  | "NOT_ANALYZED";
+/** Represents an Electrocardiogram (ECG) measurement session. This data type is based on SaMD feature and any changes to it may require additional review. */
+export interface Electrocardiogram {
+  /** Optional. An array of voltage values representing lead I ECG values. Each sample represents voltage difference in ECG graph. The first value in array corresponds to the start of the reading. */
+  waveformSamples?: IntegerList | undefined;
+  /** Optional. Average heart rate recorded during ECG reading in beats per minute. */
+  beatsPerMinuteAvg?: string | undefined;
+  /** Optional. The sampling frequency of waveform samples in hertz. */
+  samplingFrequencyHertz?: number | undefined;
+  /** Output only. The meta information for the compatible device used to conduct the measurement. ECG measurements typically populate `firmware_version`, `feature_version`, and `device_model`. */
+  medicalDeviceInfo?: MedicalDeviceInfo | undefined;
+  /** Optional. The number of leads used for ECG reading. */
+  leadNumber?: number | undefined;
+  /** Optional. The result classification of the ECG reading. */
+  resultClassification?: ElectrocardiogramResultClassificationEnum | (string & {}) | undefined;
+  /** Optional. The factor by which to divide waveform samples to get voltage in millivolts: millivolts = waveform_sample / millivolts_scaling_factor. */
+  millivoltsScalingFactor?: number | undefined;
+  /** Required. Observed interval. NOTE: Historical ECG data lacks timezone offsets, so `start_utc_offset` and `end_utc_offset` will be missing or default to zero. As a result, the civil time fields within this interval will default to UTC. It is recommended to use physical time fields instead for accurate time referencing. NOTE: The `start_time` and `end_time` of the interval are equal, representing the reading time. */
   interval?: SessionTimeInterval | undefined;
 }
-export type HeartRateNotificationNotificationTypeEnum =
-  | "HEART_RATE_NOTIFICATION_TYPE_UNSPECIFIED"
-  | "HIGH"
-  | "LOW";
-/** A high or low heart rate notification: an alert sent to the user when their heart rate stayed above their high threshold or below their low threshold while they were inactive. */
-export interface HeartRateNotification {
-  /** Required. Whether the notification was triggered by a high or a low heart rate. */
-  notificationType?: HeartRateNotificationNotificationTypeEnum | (string & {}) | undefined;
-  /** Required. The heart rate threshold, in beats per minute, that the heart rate went above (for a high notification) or below (for a low notification). */
-  thresholdBeatsPerMinute?: string | undefined;
-  /** Required. The start and end time of the heart rate episode that triggered the notification. */
+/** Gained elevation measured in floors over the time interval */
+export interface Floors {
+  /** Required. Observed interval */
   interval?: ObservationTimeInterval | undefined;
-  /** Required. The heart rate, in beats per minute, that triggered the notification. */
-  triggerValueBeatsPerMinute?: string | undefined;
+  /** Required. Number of floors in the recorded interval. Must be in the range `[0, 1000000]`. */
+  count?: string | undefined;
 }
-/** Mobility workouts specific metrics */
-export interface MobilityMetrics {
-  /** Optional. The ground contact time for a particular stride is the amount of time for which the foot was in contact with the ground on that stride */
-  avgGroundContactTimeDuration?: string | undefined;
-  /** Optional. Cadence is a measure of the frequency of your foot strikes. Steps / min in real time during workout. */
-  avgCadenceStepsPerMinute?: number | undefined;
-  /** Optional. Distance off the ground your center of mass moves with each stride while running */
-  avgVerticalOscillationMillimeters?: string | undefined;
-  /** Optional. Stride length is a measure of the distance covered by a single stride */
-  avgStrideLengthMillimeters?: string | undefined;
-  /** Optional. Vertical oscillation/stride length between [5.0, 11.0]. */
-  avgVerticalRatio?: number | undefined;
+/** Respiratory rate statistics for a given sleep stage. */
+export interface RespiratoryRateSleepSummaryStatistics {
+  /** Required. Average breaths per minute. */
+  breathsPerMinute?: number | undefined;
+  /** Optional. Standard deviation of the respiratory rate during sleep. */
+  standardDeviation?: number | undefined;
+  /** Optional. How trustworthy the data is for the computation. */
+  signalToNoise?: number | undefined;
 }
-/** Time spent in each heart rate zone. */
-export interface TimeInHeartRateZones {
-  /** Optional. Time spent in moderate heart rate zone. */
-  moderateTime?: string | undefined;
-  /** Optional. Time spent in peak heart rate zone. */
-  peakTime?: string | undefined;
-  /** Optional. Time spent in light heart rate zone. */
-  lightTime?: string | undefined;
-  /** Optional. Time spent in vigorous heart rate zone. */
-  vigorousTime?: string | undefined;
+/** Records respiratory rate details during sleep. Can have multiple per day if the user sleeps multiple times. */
+export interface RespiratoryRateSleepSummary {
+  /** Required. The time at which respiratory rate was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Optional. Respiratory rate statistics for light sleep. */
+  lightSleepStats?: RespiratoryRateSleepSummaryStatistics | undefined;
+  /** Optional. Respiratory rate statistics for REM sleep. */
+  remSleepStats?: RespiratoryRateSleepSummaryStatistics | undefined;
+  /** Required. Full respiratory rate statistics. */
+  fullSleepStats?: RespiratoryRateSleepSummaryStatistics | undefined;
+  /** Optional. Respiratory rate statistics for deep sleep. */
+  deepSleepStats?: RespiratoryRateSleepSummaryStatistics | undefined;
 }
-/** Summary metrics for an exercise. */
-export interface MetricsSummary {
-  /** Optional. Average pace in seconds per meter. */
-  averagePaceSecondsPerMeter?: number | undefined;
-  /** Optional. Total active zone minutes for the exercise. */
+export type CoreBodyTemperatureMeasurementLocationEnum =
+  | "MEASUREMENT_LOCATION_UNSPECIFIED"
+  | "OTHER"
+  | "ARMPIT"
+  | "BODY"
+  | "EAR"
+  | "FINGER"
+  | "GASTRO_INTESTINAL"
+  | "MOUTH"
+  | "RECTUM"
+  | "TOE"
+  | "EAR_DRUM"
+  | "TEMPORAL_ARTERY"
+  | "FOREHEAD"
+  | "URINARY_BLADDER"
+  | "NASAL"
+  | "NASOPHARYNGEAL"
+  | "WRIST"
+  | "VAGINA";
+/** Core body temperature measurement, distinct from peripheral body temperature, reflects the temperature of the body's internal organs. */
+export interface CoreBodyTemperature {
+  /** Required. The time at which core body temperature was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Required. The core body temperature in Celsius. Must be in the range `[0, 100]`. */
+  temperatureCelsius?: number | undefined;
+  /** Optional. The location of the core body temperature measurement. */
+  measurementLocation?: CoreBodyTemperatureMeasurementLocationEnum | (string & {}) | undefined;
+  /** Optional. The unique identifier of the core body temperature measurement. */
+  id?: string | undefined;
+}
+export type SensorMetadataSensorTypeEnum =
+  | "SENSOR_TYPE_UNSPECIFIED"
+  | "SKIN_TEMPERATURE_SENSOR"
+  | "INTERNAL_DEVICE_TEMPERATURE_SENSOR";
+export type SensorMetadataMeasurementLocationEnum =
+  | "MEASUREMENT_LOCATION_UNSPECIFIED"
+  | "OTHER"
+  | "FINGER"
+  | "TOE"
+  | "WRIST";
+export type SensorMetadataMeasurementStateEnum =
+  | "MEASUREMENT_STATE_UNSPECIFIED"
+  | "OTHER"
+  | "AT_REST"
+  | "SLEEP";
+/** Metadata for the sensor measurement. */
+export interface SensorMetadata {
+  /** Optional. The type of the sensor. */
+  sensorType?: SensorMetadataSensorTypeEnum | (string & {}) | undefined;
+  /** Optional. The location of the sensor measurement. */
+  measurementLocation?: SensorMetadataMeasurementLocationEnum | (string & {}) | undefined;
+  /** Optional. The motion state of the sensor measurement. */
+  measurementState?: SensorMetadataMeasurementStateEnum | (string & {}) | undefined;
+}
+/** Individual sensor reading and metadata. */
+export interface SensorData {
+  /** Required. The temperature reading in Celsius. */
+  temperatureCelsius?: number | undefined;
+  /** Optional. Metadata for the sensor reading. */
+  metadata?: SensorMetadata | undefined;
+}
+export type SensorDataList = Array<SensorData>;
+/** Skin temperature sensor data containing multi-sensor readings. */
+export interface SkinTemperatureSensors {
+  /** Required. Repeated sensor data readings for this sample. */
+  sensorData?: SensorDataList | undefined;
+  /** Required. The observation sample time. */
+  sampleTime?: ObservationSampleTime | undefined;
+}
+/** Body weight measurement. */
+export interface Weight {
+  /** Required. The time at which the weight was measured */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Required. Weight of a user in grams. Must be in the range `[0, 1000000]`. */
+  weightGrams?: number | undefined;
+  /** Optional. Standard free-form notes captured at manual logging. */
+  notes?: string | undefined;
+}
+export type ActivityLevelActivityLevelTypeEnum =
+  | "ACTIVITY_LEVEL_TYPE_UNSPECIFIED"
+  | "SEDENTARY"
+  | "LIGHTLY_ACTIVE"
+  | "MODERATELY_ACTIVE"
+  | "VERY_ACTIVE";
+/** Internal type to capture activity level during a certain time interval. */
+export interface ActivityLevel {
+  /** Required. Activity level type in the given time interval. */
+  activityLevelType?: ActivityLevelActivityLevelTypeEnum | (string & {}) | undefined;
+  /** Required. Observed interval. */
+  interval?: ObservationTimeInterval | undefined;
+}
+/** Captures the altitude gain (i.e. deltas), and not level above sea, for a user in millimeters. */
+export interface Altitude {
+  /** Required. Observed interval. */
+  interval?: ObservationTimeInterval | undefined;
+  /** Required. Altitude gain in millimeters over the observed interval. Must be in the range `[-1000000000, 1000000000]`. */
+  gainMillimeters?: string | undefined;
+}
+/** A daily average respiratory rate (breaths per minute) for a day of the year. One data point per day calculated for the main sleep. */
+export interface DailyRespiratoryRate {
+  /** Required. The date on which the respiratory rate was measured. */
+  date?: Health_Date | undefined;
+  /** Required. The average number of breaths taken per minute. */
+  breathsPerMinute?: number | undefined;
+}
+export type ActiveZoneMinutesHeartRateZoneEnum =
+  | "HEART_RATE_ZONE_UNSPECIFIED"
+  | "FAT_BURN"
+  | "CARDIO"
+  | "PEAK";
+/** Record of active zone minutes in a given time interval. */
+export interface ActiveZoneMinutes {
+  /** Required. Heart rate zone in which the active zone minutes have been earned, in the given time interval. */
+  heartRateZone?: ActiveZoneMinutesHeartRateZoneEnum | (string & {}) | undefined;
+  /** Required. Observed interval. */
+  interval?: ObservationTimeInterval | undefined;
+  /** Required. Number of Active Zone Minutes earned in the given time interval. Note: active_zone_minutes equals to 1 for low intensity (fat burn) zones or 2 for high intensity zones (cardio, peak). */
   activeZoneMinutes?: string | undefined;
-  /** Optional. Total calories burned by the user during the exercise. */
-  caloriesKcal?: number | undefined;
-  /** Optional. Total steps taken during the exercise. */
-  steps?: string | undefined;
-  /** Optional. Run VO2 max value for the exercise. Only present in the running exercises at the top level as in the summary of the whole exercise. */
-  runVo2Max?: number | undefined;
-  /** Optional. Total elevation gain during the exercise. */
-  elevationGainMillimeters?: number | undefined;
-  /** Optional. Mobility workouts specific metrics. Only present in the advanced running exercises. */
-  mobilityMetrics?: MobilityMetrics | undefined;
-  /** Optional. Total distance covered by the user during the exercise. */
-  distanceMillimeters?: number | undefined;
-  /** Optional. Average speed in millimeters per second. */
-  averageSpeedMillimetersPerSecond?: number | undefined;
-  /** Optional. Average heart rate during the exercise. */
-  averageHeartRateBeatsPerMinute?: string | undefined;
-  /** Optional. Number of full pool lengths completed during the exercise. Only present in the swimming exercises at the top level as in the summary of the whole exercise. */
-  totalSwimLengths?: number | undefined;
-  /** Optional. Time spent in each heart rate zone. */
-  heartRateZoneDurations?: TimeInHeartRateZones | undefined;
 }
+/** VO2 max value calculated based on the user's running activity. Value stored in ml/kg/min. */
+export interface RunVO2Max {
+  /** Required. The time at which the metric was measured. */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Required. Run VO2 max value in ml/kg/min. Must be in the range `[0, 100]`. */
+  runVo2Max?: number | undefined;
+}
+export type SymptomsSymptomsItemEnum =
+  | "SYMPTOM_VALUE_UNSPECIFIED"
+  | "CRAMPS"
+  | "HEADACHE"
+  | "TENDER_BREASTS"
+  | "ACNE"
+  | "SICK"
+  | "BLOATED"
+  | "HOT_FLASHES"
+  | "PMS"
+  | "COUGH"
+  | "FEVER"
+  | "DIFFICULTY_BREATHING"
+  | "BACK_PAIN"
+  | "SHAKINESS"
+  | "HUNGER"
+  | "SWEATING"
+  | "ANXIETY"
+  | "THIRST"
+  | "FREQUENT_URINATION"
+  | "BLURRED_VISION"
+  | "OTHER"
+  | "SEX_DRIVE_HIGH"
+  | "SEX_DRIVE_MEDIUM"
+  | "SEX_DRIVE_LOW"
+  | "HEART_PALPITATIONS"
+  | "FAINTING"
+  | "CHEST_PAIN"
+  | "FATIGUE"
+  | "CONFUSION"
+  | "DIZZINESS"
+  | "ABDOMINAL_PAIN"
+  | "BLADDER_LEAKS"
+  | "BLEEDING_GUMS"
+  | "BRAIN_FOG"
+  | "BURNING_MOUTH"
+  | "CONSTIPATION"
+  | "CRAVINGS"
+  | "DECREASED_APPETITE"
+  | "DIARRHEA"
+  | "DRAWING_PAIN"
+  | "DRY_EYES"
+  | "DRY_HAIR"
+  | "DRY_SKIN"
+  | "EXHAUSTION"
+  | "FEEL_GOOD"
+  | "FOOD_AVERSIONS"
+  | "HAIR_LOSS"
+  | "HEARTBURN"
+  | "HYPERPIGMENTATION"
+  | "INCREASED_APPETITE"
+  | "INCREASED_APPETITE_V2"
+  | "INSOMNIA"
+  | "JOINT_PAIN"
+  | "LEG_CRAMPS"
+  | "MILKY_NIPPLE_DISCHARGE"
+  | "NAUSEA"
+  | "NIGHT_SWEATS"
+  | "NORMAL_DIGESTION"
+  | "NORMAL_STOOL"
+  | "PERINEUM_PAIN"
+  | "SLEEPINESS"
+  | "STRETCH_MARKS"
+  | "SWELLING"
+  | "VAGINAL_DRYNESS"
+  | "VAGINAL_ITCHING"
+  | "VOMITING"
+  | "LIMBS_SWELLING"
+  | "FACE_SWELLING"
+  | "NASAL_CONGESTION"
+  | "PAINFUL_SEX";
+export type SymptomsSymptomsItemEnumList = Array<SymptomsSymptomsItemEnum | (string & {})>;
+/** Symptoms logged by the user. */
+export interface Symptoms {
+  /** Required. Time when the symptoms were logged. */
+  sampleTime?: ObservationSampleTime | undefined;
+  /** Required. List of symptoms experienced. */
+  symptoms?: SymptomsSymptomsItemEnumList | undefined;
+}
+/** Represents the daily heart rate variability data type. At least one of the following fields must be set: - `average_heart_rate_variability_milliseconds` - `non_rem_heart_rate_beats_per_minute` - `entropy` - `deep_sleep_root_mean_square_of_successive_differences_milliseconds` */
+export interface DailyHeartRateVariability {
+  /** Required. Date (in the user's timezone) of heart rate variability measurement. */
+  date?: Health_Date | undefined;
+  /** Optional. A user's average heart rate variability calculated using the root mean square of successive differences (RMSSD) in times between heartbeats. */
+  averageHeartRateVariabilityMilliseconds?: number | undefined;
+  /** Optional. The root mean square of successive differences (RMSSD) value during deep sleep. */
+  deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds?: number | undefined;
+  /** Optional. Non-REM heart rate */
+  nonRemHeartRateBeatsPerMinute?: string | undefined;
+  /** Optional. The Shanon entropy of heartbeat intervals. Entropy quantifies randomness or disorder in a system. High entropy indicates high HRV. Entropy is measured from the histogram of time interval between successive heart beats values measured during sleep. */
+  entropy?: number | undefined;
+}
+export type ExerciseEventExerciseEventTypeEnum =
+  | "EXERCISE_EVENT_TYPE_UNSPECIFIED"
+  | "START"
+  | "STOP"
+  | "PAUSE"
+  | "RESUME"
+  | "AUTO_PAUSE"
+  | "AUTO_RESUME";
+/** Represents instantaneous events that happen during an exercise, such as start, stop, pause, split. */
+export interface ExerciseEvent {
+  /** Required. Exercise event time */
+  eventTime?: string | undefined;
+  /** Required. The type of the event, such as start, stop, pause, resume. */
+  exerciseEventType?: ExerciseEventExerciseEventTypeEnum | (string & {}) | undefined;
+  /** Required. Exercise event time offset from UTC */
+  eventUtcOffset?: string | undefined;
+}
+export type ExerciseEventList = Array<ExerciseEvent>;
 export type SplitSummarySplitTypeEnum =
   | "SPLIT_TYPE_UNSPECIFIED"
   | "MANUAL"
   | "DURATION"
   | "DISTANCE"
   | "CALORIES";
+/** Mobility workouts specific metrics */
+export interface MobilityMetrics {
+  /** Optional. Vertical oscillation/stride length between [5.0, 11.0]. */
+  avgVerticalRatio?: number | undefined;
+  /** Optional. The ground contact time for a particular stride is the amount of time for which the foot was in contact with the ground on that stride */
+  avgGroundContactTimeDuration?: string | undefined;
+  /** Optional. Stride length is a measure of the distance covered by a single stride */
+  avgStrideLengthMillimeters?: string | undefined;
+  /** Optional. Cadence is a measure of the frequency of your foot strikes. Steps / min in real time during workout. */
+  avgCadenceStepsPerMinute?: number | undefined;
+  /** Optional. Distance off the ground your center of mass moves with each stride while running */
+  avgVerticalOscillationMillimeters?: string | undefined;
+}
+/** Time spent in each heart rate zone. */
+export interface TimeInHeartRateZones {
+  /** Optional. Time spent in moderate heart rate zone. */
+  moderateTime?: string | undefined;
+  /** Optional. Time spent in vigorous heart rate zone. */
+  vigorousTime?: string | undefined;
+  /** Optional. Time spent in peak heart rate zone. */
+  peakTime?: string | undefined;
+  /** Optional. Time spent in light heart rate zone. */
+  lightTime?: string | undefined;
+}
+/** Summary metrics for an exercise. */
+export interface MetricsSummary {
+  /** Optional. Average pace in seconds per meter. */
+  averagePaceSecondsPerMeter?: number | undefined;
+  /** Optional. Run VO2 max value for the exercise. Only present in the running exercises at the top level as in the summary of the whole exercise. */
+  runVo2Max?: number | undefined;
+  /** Optional. Average heart rate during the exercise. */
+  averageHeartRateBeatsPerMinute?: string | undefined;
+  /** Optional. Total active zone minutes for the exercise. */
+  activeZoneMinutes?: string | undefined;
+  /** Optional. Mobility workouts specific metrics. Only present in the advanced running exercises. */
+  mobilityMetrics?: MobilityMetrics | undefined;
+  /** Optional. Time spent in each heart rate zone. */
+  heartRateZoneDurations?: TimeInHeartRateZones | undefined;
+  /** Optional. Total steps taken during the exercise. */
+  steps?: string | undefined;
+  /** Optional. Number of full pool lengths completed during the exercise. Only present in the swimming exercises at the top level as in the summary of the whole exercise. */
+  totalSwimLengths?: number | undefined;
+  /** Optional. Total distance covered by the user during the exercise. */
+  distanceMillimeters?: number | undefined;
+  /** Optional. Total calories burned by the user during the exercise. */
+  caloriesKcal?: number | undefined;
+  /** Optional. Total elevation gain during the exercise. */
+  elevationGainMillimeters?: number | undefined;
+  /** Optional. Average speed in millimeters per second. */
+  averageSpeedMillimetersPerSecond?: number | undefined;
+}
 /** Represents splits or laps recorded within an exercise. Lap events partition a workout into segments based on criteria like distance, time, or calories. */
 export interface SplitSummary {
-  /** Required. Lap end time offset from UTC */
-  endUtcOffset?: string | undefined;
-  /** Required. Lap start time */
-  startTime?: string | undefined;
-  /** Required. Lap start time offset from UTC */
-  startUtcOffset?: string | undefined;
-  /** Required. Lap end time */
-  endTime?: string | undefined;
   /** Output only. Lap time excluding the pauses. */
   activeDuration?: string | undefined;
-  /** Required. Summary metrics for this split. */
-  metricsSummary?: MetricsSummary | undefined;
+  /** Required. Lap start time offset from UTC */
+  startUtcOffset?: string | undefined;
+  /** Required. Lap start time */
+  startTime?: string | undefined;
+  /** Required. Lap end time */
+  endTime?: string | undefined;
   /** Required. Method used to split the exercise laps. Users may manually mark the lap as complete even if the tracking is automatic. */
   splitType?: SplitSummarySplitTypeEnum | (string & {}) | undefined;
+  /** Required. Lap end time offset from UTC */
+  endUtcOffset?: string | undefined;
+  /** Required. Summary metrics for this split. */
+  metricsSummary?: MetricsSummary | undefined;
 }
 export type SplitSummaryList = Array<SplitSummary>;
 /** Additional exercise metadata. */
 export interface ExerciseMetadata {
-  /** Optional. Pool length in millimeters. Only present in the swimming exercises. */
-  poolLengthMillimeters?: string | undefined;
   /** Optional. Whether the exercise had GPS tracking. */
   hasGps?: boolean | undefined;
+  /** Optional. Pool length in millimeters. Only present in the swimming exercises. */
+  poolLengthMillimeters?: string | undefined;
 }
 export type ExerciseExerciseTypeEnum =
   | "EXERCISE_TYPE_UNSPECIFIED"
@@ -938,784 +1758,32 @@ export type ExerciseExerciseTypeEnum =
   | "YOGA_VINYASA"
   | "YOGA_YIN"
   | "ZUMBA";
-export type ExerciseEventExerciseEventTypeEnum =
-  | "EXERCISE_EVENT_TYPE_UNSPECIFIED"
-  | "START"
-  | "STOP"
-  | "PAUSE"
-  | "RESUME"
-  | "AUTO_PAUSE"
-  | "AUTO_RESUME";
-/** Represents instantaneous events that happen during an exercise, such as start, stop, pause, split. */
-export interface ExerciseEvent {
-  /** Required. Exercise event time */
-  eventTime?: string | undefined;
-  /** Required. The type of the event, such as start, stop, pause, resume. */
-  exerciseEventType?: ExerciseEventExerciseEventTypeEnum | (string & {}) | undefined;
-  /** Required. Exercise event time offset from UTC */
-  eventUtcOffset?: string | undefined;
-}
-export type ExerciseEventList = Array<ExerciseEvent>;
 /** An exercise that stores information about a physical activity. */
 export interface Exercise {
-  /** Optional. The default split is 1 km or 1 mile. - if the movement distance is less than the default, then there are no splits - if the movement distance is greater than or equal to the default, then we have splits */
-  splits?: SplitSummaryList | undefined;
-  /** Optional. Additional exercise metadata. */
-  exerciseMetadata?: ExerciseMetadata | undefined;
-  /** Optional. Laps or splits recorded within an exercise. Laps could be split based on distance or other criteria (duration, etc.) Laps should not be overlapping with each other. */
-  splitSummaries?: SplitSummaryList | undefined;
-  /** Required. The type of activity performed during an exercise. */
-  exerciseType?: ExerciseExerciseTypeEnum | (string & {}) | undefined;
-  /** Optional. Duration excluding pauses. */
-  activeDuration?: string | undefined;
-  /** Output only. Represents the timestamp of the creation of the exercise. */
-  createTime?: string | undefined;
-  /** Output only. This is the timestamp of the last update to the exercise. */
-  updateTime?: string | undefined;
-  /** Optional. Standard free-form notes captured at manual logging. */
-  notes?: string | undefined;
   /** Required. Observed exercise interval */
   interval?: SessionTimeInterval | undefined;
-  /** Required. Summary metrics for this exercise ( ) */
-  metricsSummary?: MetricsSummary | undefined;
-  /** Required. The localized, human-readable name of the exercise. For all exercise types other than `OTHER`, the system ignores client input and overrides this field with a generated name based on `exercise_type` (e.g., "Walking" for `WALKING`). If `exercise_type` is `OTHER`, this field can contain the user's custom, free-form display name. */
-  displayName?: string | undefined;
   /** Optional. Exercise events that happen during an exercise, such as pause & restarts. */
   exerciseEvents?: ExerciseEventList | undefined;
-}
-/** SedentaryPeriod SedentaryPeriod data represents the periods of time that the user was sedentary (i.e. not moving while wearing the device). */
-export interface SedentaryPeriod {
-  /** Required. Observed interval. */
-  interval?: ObservationTimeInterval | undefined;
-}
-/** Respiratory rate statistics for a given sleep stage. */
-export interface RespiratoryRateSleepSummaryStatistics {
-  /** Optional. How trustworthy the data is for the computation. */
-  signalToNoise?: number | undefined;
-  /** Optional. Standard deviation of the respiratory rate during sleep. */
-  standardDeviation?: number | undefined;
-  /** Required. Average breaths per minute. */
-  breathsPerMinute?: number | undefined;
-}
-/** Represents a sample time of an observed data point. */
-export interface ObservationSampleTime {
-  /** Required. The offset of the user's local time during the observation relative to the Coordinated Universal Time (UTC). */
-  utcOffset?: string | undefined;
-  /** Required. The time of the observation. */
-  physicalTime?: string | undefined;
-  /** Output only. The civil time in the timezone the subject is in at the time of the observation. */
-  civilTime?: CivilDateTime | undefined;
-}
-/** Records respiratory rate details during sleep. Can have multiple per day if the user sleeps multiple times. */
-export interface RespiratoryRateSleepSummary {
-  /** Optional. Respiratory rate statistics for REM sleep. */
-  remSleepStats?: RespiratoryRateSleepSummaryStatistics | undefined;
-  /** Optional. Respiratory rate statistics for deep sleep. */
-  deepSleepStats?: RespiratoryRateSleepSummaryStatistics | undefined;
-  /** Required. Full respiratory rate statistics. */
-  fullSleepStats?: RespiratoryRateSleepSummaryStatistics | undefined;
-  /** Required. The time at which respiratory rate was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-  /** Optional. Respiratory rate statistics for light sleep. */
-  lightSleepStats?: RespiratoryRateSleepSummaryStatistics | undefined;
-}
-/** An instantaneous measurement of the user's stride length, the distance covered by a single stride. */
-export interface StrideLength {
-  /** Required. Stride length in millimeters. */
-  millimeters?: string | undefined;
-  /** Required. The time at which the stride length was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-}
-export type SensorMetadataMeasurementLocationEnum =
-  | "MEASUREMENT_LOCATION_UNSPECIFIED"
-  | "OTHER"
-  | "FINGER"
-  | "TOE"
-  | "WRIST";
-export type SensorMetadataSensorTypeEnum =
-  | "SENSOR_TYPE_UNSPECIFIED"
-  | "SKIN_TEMPERATURE_SENSOR"
-  | "INTERNAL_DEVICE_TEMPERATURE_SENSOR";
-export type SensorMetadataMeasurementStateEnum =
-  | "MEASUREMENT_STATE_UNSPECIFIED"
-  | "OTHER"
-  | "AT_REST"
-  | "SLEEP";
-/** Metadata for the sensor measurement. */
-export interface SensorMetadata {
-  /** Optional. The location of the sensor measurement. */
-  measurementLocation?: SensorMetadataMeasurementLocationEnum | (string & {}) | undefined;
-  /** Optional. The type of the sensor. */
-  sensorType?: SensorMetadataSensorTypeEnum | (string & {}) | undefined;
-  /** Optional. The motion state of the sensor measurement. */
-  measurementState?: SensorMetadataMeasurementStateEnum | (string & {}) | undefined;
-}
-/** Individual sensor reading and metadata. */
-export interface SensorData {
-  /** Required. The temperature reading in Celsius. */
-  temperatureCelsius?: number | undefined;
-  /** Optional. Metadata for the sensor reading. */
-  metadata?: SensorMetadata | undefined;
-}
-export type SensorDataList = Array<SensorData>;
-/** Skin temperature sensor data containing multi-sensor readings. */
-export interface SkinTemperatureSensors {
-  /** Required. Repeated sensor data readings for this sample. */
-  sensorData?: SensorDataList | undefined;
-  /** Required. The observation sample time. */
-  sampleTime?: ObservationSampleTime | undefined;
-}
-/** Captures the user's instantaneous oxygen saturation percentage (SpO2). */
-export interface OxygenSaturation {
-  /** Required. The oxygen saturation percentage. Must be in the range `[0, 100]`. */
-  percentage?: number | undefined;
-  /** Required. The time at which oxygen saturation was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-}
-export type DeviceFormFactorEnum =
-  | "FORM_FACTOR_UNSPECIFIED"
-  | "FITNESS_BAND"
-  | "WATCH"
-  | "PHONE"
-  | "RING"
-  | "CHEST_STRAP"
-  | "SCALE"
-  | "TABLET"
-  | "HEAD_MOUNTED"
-  | "SMART_DISPLAY";
-/** Captures metadata about the device that recorded the measurement. */
-export interface Device {
-  /** Optional. Captures the form factor of the device. */
-  formFactor?: DeviceFormFactorEnum | (string & {}) | undefined;
-  /** Optional. An optional name for the device. */
+  /** Optional. Laps or splits recorded within an exercise. Laps could be split based on distance or other criteria (duration, etc.) Laps should not be overlapping with each other. */
+  splitSummaries?: SplitSummaryList | undefined;
+  /** Output only. This is the timestamp of the last update to the exercise. */
+  updateTime?: string | undefined;
+  /** Optional. The default split is 1 km or 1 mile. - if the movement distance is less than the default, then there are no splits - if the movement distance is greater than or equal to the default, then we have splits */
+  splits?: SplitSummaryList | undefined;
+  /** Output only. Represents the timestamp of the creation of the exercise. */
+  createTime?: string | undefined;
+  /** Required. The localized, human-readable name of the exercise. For all exercise types other than `OTHER`, the system ignores client input and overrides this field with a generated name based on `exercise_type` (e.g., "Walking" for `WALKING`). If `exercise_type` is `OTHER`, this field can contain the user's custom, free-form display name. */
   displayName?: string | undefined;
-  /** Optional. An optional manufacturer of the device. */
-  manufacturer?: string | undefined;
-}
-export type DataSourceRecordingMethodEnum =
-  | "RECORDING_METHOD_UNSPECIFIED"
-  | "MANUAL"
-  | "PASSIVELY_MEASURED"
-  | "DERIVED"
-  | "ACTIVELY_MEASURED"
-  | "UNKNOWN";
-/** Optional metadata for the application that provided this data. */
-export interface Application {
-  /** Output only. The Google OAuth 2.0 client ID of the web application or service that recorded the data. This is the client ID used during the Google OAuth flow to obtain user credentials. This field is system-populated when the data is uploaded from Google Web API. */
-  googleWebClientId?: string | undefined;
-  /** Output only. A unique identifier for the mobile application that was the source of the data. This is typically the application's package name on Android (e.g., `com.google.fitbit`) or the bundle ID on iOS. This field is informational and helps trace data origin. This field is system-populated when the data is uploaded from the Fitbit mobile application, Health Connect or Health Kit. */
-  packageName?: string | undefined;
-  /** Output only. The client ID of the application that recorded the data. This ID is a legacy Fitbit API client ID, which is different from a Google OAuth client ID. Example format: `ABC123`. This field is system-populated and used for tracing data from legacy Fitbit API integrations. This field is system-populated when the data is uploaded from a legacy Fitbit API integration. */
-  webClientId?: string | undefined;
-}
-export type DataSourcePlatformEnum =
-  | "PLATFORM_UNSPECIFIED"
-  | "FITBIT"
-  | "HEALTH_CONNECT"
-  | "HEALTH_KIT"
-  | "FIT"
-  | "FITBIT_WEB_API"
-  | "NEST"
-  | "GOOGLE_WEB_API"
-  | "GOOGLE_PARTNER_INTEGRATION";
-/** Data Source definition to track the origin of data. Each health data point, regardless of the complexity or data model (whether a simple step count or a detailed sleep session) must retain information about its source of origin (e.g. the device or app that collected it). */
-export interface DataSource {
-  /** Optional. Captures metadata for raw data points originating from devices. We expect this data source to be used for data points written on device sync. */
-  device?: Device | undefined;
-  /** Optional. Captures how the data was recorded. */
-  recordingMethod?: DataSourceRecordingMethodEnum | (string & {}) | undefined;
-  /** Output only. Captures metadata for the application that provided this data. */
-  application?: Application | undefined;
-  /** Output only. Captures the platform that uploaded the data. */
-  platform?: DataSourcePlatformEnum | (string & {}) | undefined;
-}
-/** Energy burned as part of an activity, excluding the basal energy burn. */
-export interface ActiveEnergyBurned {
-  /** Required. Energy burned during an activity, measured in kilocalories. Must be in the range `[0, 1000000]`. */
-  kcal?: number | undefined;
-  /** Required. Observed interval */
-  interval?: ObservationTimeInterval | undefined;
-}
-/** An instantaneous measurement of the user's speed. */
-export interface Speed {
-  /** Required. Speed in millimeters per second. */
-  millimetersPerSecond?: string | undefined;
-  /** Required. The time at which the speed was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-}
-/** Represents a time interval, encoded as a Timestamp start (inclusive) and a Timestamp end (exclusive). The start must be less than or equal to the end. When the start equals the end, the interval is empty (matches no time). When both start and end are unspecified, the interval matches any time. */
-export interface Interval {
-  /** Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. */
-  endTime?: string | undefined;
-  /** Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. */
-  startTime?: string | undefined;
-}
-export type IntervalList = Array<Interval>;
-/** Heart rate summary for the duration of a mindfulness session. */
-export interface HeartRateSummary {
-  /** Required. Average heart rate during the session, in beats per minute. */
-  averageBeatsPerMinute?: string | undefined;
-  /** Required. Heart rate at the start of the session, in beats per minute. */
-  startBeatsPerMinute?: string | undefined;
-  /** Required. Heart rate at the end of the session, in beats per minute. */
-  endBeatsPerMinute?: string | undefined;
-}
-/** A mindfulness session, such as a meditation or a guided breathing exercise. */
-export interface MindfulnessSession {
-  /** Required. Observed interval. */
-  interval?: SessionTimeInterval | undefined;
-  /** Optional. Time intervals during which the user paused the session. `start_time` is always set. `end_time` is unset if the session ended while paused. */
-  pauseIntervals?: IntervalList | undefined;
-  /** Optional. Heart rate summary for the duration of the session. */
-  heartRateSummary?: HeartRateSummary | undefined;
-}
-/** Body height measurement. */
-export interface Height {
-  /** Required. The time at which the height was recorded. */
-  sampleTime?: ObservationSampleTime | undefined;
-  /** Required. Height of the user in millimeters. Must be in the range `[0, 3000]`. */
-  heightMillimeters?: string | undefined;
-}
-/** Represents different properties and information about the serving of a specific food. */
-export interface FoodServing {
-  /** Required. Food measurement unit */
-  foodMeasurementUnit?: string | undefined;
-  /** Output only. Legacy measurement unit for serving size in singular form (e.g. "piece", "gram"). */
-  foodMeasurementUnitDisplayName?: string | undefined;
-  /** Optional. Amount of food consumed, fractional values are supported. */
-  amount?: number | undefined;
-  /** Optional. Value representing the multiplier used to compute the energy when using this serving instead of the default serving. */
-  multiplier?: number | undefined;
-  /** Output only. Legacy measurement unit for serving size in plural form (e.g. "pieces", "grams"). */
-  foodMeasurementUnitDisplayNamePlural?: string | undefined;
-}
-export type FoodServingList = Array<FoodServing>;
-export type FoodMealTypeEnum =
-  | "MEAL_TYPE_UNSPECIFIED"
-  | "BEFORE_BREAKFAST"
-  | "BREAKFAST"
-  | "BEFORE_LUNCH"
-  | "LUNCH"
-  | "BEFORE_DINNER"
-  | "DINNER"
-  | "AFTER_DINNER"
-  | "SNACK"
-  | "ANYTIME";
-export type FoodAccessLevelEnum =
-  | "FOOD_ACCESS_LEVEL_UNSPECIFIED"
-  | "FOOD_ACCESS_LEVEL_PUBLIC"
-  | "FOOD_ACCESS_LEVEL_PRIVATE";
-/** Represents a food item. */
-export interface Food {
-  /** Optional. Value representing the nutrients of the food for the default serving. */
-  nutrients?: NutrientQuantityList | undefined;
-  /** Optional. The description of the food. */
-  description?: string | undefined;
-  /** Optional. Value representing the total carbohydrate of the food for the default serving. */
-  totalCarbohydrate?: WeightQuantity | undefined;
-  /** Required. The display name of the food. */
-  displayName?: string | undefined;
-  /** Required. Value representing the default serving of the food. */
-  defaultServing?: FoodServing | undefined;
-  /** Optional. Value representing the maximum energy of the food for the default serving. */
-  energyMax?: EnergyQuantity | undefined;
-  /** Optional. Value representing the energy from fat of the food for the default serving. */
-  energyFromFat?: EnergyQuantity | undefined;
-  /** Optional. The serving of the food. */
-  servings?: FoodServingList | undefined;
-  /** Optional. The language code where the food is available in format xx-XX. Supported values are defined in Settings.food_language_code. */
-  languageCode?: string | undefined;
-  /** Optional. The brand of the food. */
-  brand?: string | undefined;
-  /** Optional. The meal type associated with this food. */
-  mealType?: FoodMealTypeEnum | (string & {}) | undefined;
-  /** Required. The access level of the food. */
-  accessLevel?: FoodAccessLevelEnum | (string & {}) | undefined;
-  /** Optional. Value representing the average energy of the food for the default serving. */
-  energyAvg?: EnergyQuantity | undefined;
-  /** Optional. Value representing the minimum energy of the food for the default serving. */
-  energyMin?: EnergyQuantity | undefined;
-  /** Optional. Value representing the total fat of the food for the default serving. */
-  totalFat?: WeightQuantity | undefined;
-}
-/** Body weight measurement. */
-export interface Weight {
-  /** Required. Weight of a user in grams. Must be in the range `[0, 1000000]`. */
-  weightGrams?: number | undefined;
+  /** Optional. Duration excluding pauses. */
+  activeDuration?: string | undefined;
+  /** Required. Summary metrics for this exercise ( ) */
+  metricsSummary?: MetricsSummary | undefined;
+  /** Optional. Additional exercise metadata. */
+  exerciseMetadata?: ExerciseMetadata | undefined;
   /** Optional. Standard free-form notes captured at manual logging. */
   notes?: string | undefined;
-  /** Required. The time at which the weight was measured */
-  sampleTime?: ObservationSampleTime | undefined;
-}
-/** Represents a food measurement unit. */
-export interface FoodMeasurementUnit {
-  /** Required. The display name of the food measurement unit (e.g., "gram", "piece"). */
-  displayName?: string | undefined;
-  /** Optional. The plural display name of the food measurement unit (e.g., "grams", "pieces"). */
-  pluralDisplayName?: string | undefined;
-}
-export type VO2MaxMeasurementMethodEnum =
-  | "MEASUREMENT_METHOD_UNSPECIFIED"
-  | "FITBIT_RUN"
-  | "GOOGLE_DEMOGRAPHIC"
-  | "COOPER_TEST"
-  | "HEART_RATE_RATIO"
-  | "METABOLIC_CART"
-  | "MULTISTAGE_FITNESS_TEST"
-  | "ROCKPORT_FITNESS_TEST"
-  | "MAX_EXERCISE"
-  | "PREDICTION_SUB_MAX_EXERCISE"
-  | "PREDICTION_NON_EXERCISE"
-  | "OTHER";
-/** VO2 max measurement. */
-export interface VO2Max {
-  /** Optional. The method used to measure the VO2 max value. */
-  measurementMethod?: VO2MaxMeasurementMethodEnum | (string & {}) | undefined;
-  /** Required. The time at which VO2 max was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-  /** Required. VO2 max value measured as in ml consumed oxygen / kg of body weight / min. Must be in the range `[0, 100]`. */
-  vo2Max?: number | undefined;
-}
-export type DailyVO2MaxCardioFitnessLevelEnum =
-  | "CARDIO_FITNESS_LEVEL_UNSPECIFIED"
-  | "POOR"
-  | "FAIR"
-  | "AVERAGE"
-  | "GOOD"
-  | "VERY_GOOD"
-  | "EXCELLENT";
-/** Contains a daily summary of the user's VO2 max (cardio fitness score), which is the maximum rate of oxygen the body can use during exercise. */
-export interface DailyVO2Max {
-  /** Optional. An estimated field is added to indicate when the confidence has decreased sufficiently to consider the value an estimation. */
-  estimated?: boolean | undefined;
-  /** Required. The date for which the Daily VO2 max was measured. */
-  date?: Health_Date | undefined;
-  /** Optional. Represents the user's cardio fitness level based on their VO2 max. */
-  cardioFitnessLevel?: DailyVO2MaxCardioFitnessLevelEnum | (string & {}) | undefined;
-  /** Required. Daily VO2 max value measured as in ml consumed oxygen / kg of body weight / min. Must be in the range `[0, 100]`. */
-  vo2Max?: number | undefined;
-  /** Optional. The covariance of the VO2 max value. */
-  vo2MaxCovariance?: number | undefined;
-}
-export type DailyRestingHeartRateMetadataCalculationMethodEnum =
-  | "CALCULATION_METHOD_UNSPECIFIED"
-  | "WITH_SLEEP"
-  | "ONLY_WITH_AWAKE_DATA";
-/** Metadata for the daily resting heart rate. */
-export interface DailyRestingHeartRateMetadata {
-  /** Required. The method used to calculate the resting heart rate. */
-  calculationMethod?:
-    | DailyRestingHeartRateMetadataCalculationMethodEnum
-    | (string & {})
-    | undefined;
-}
-/** Measures the daily resting heart rate for a user, calculated using the all day heart rate measurements. */
-export interface DailyRestingHeartRate {
-  /** Required. Date (in the user's timezone) of the resting heart rate measurement. */
-  date?: Health_Date | undefined;
-  /** Required. The resting heart rate value in beats per minute. */
-  beatsPerMinute?: string | undefined;
-  /** Optional. Metadata for the daily resting heart rate. */
-  dailyRestingHeartRateMetadata?: DailyRestingHeartRateMetadata | undefined;
-}
-/** Represents the daily heart rate variability data type. At least one of the following fields must be set: - `average_heart_rate_variability_milliseconds` - `non_rem_heart_rate_beats_per_minute` - `entropy` - `deep_sleep_root_mean_square_of_successive_differences_milliseconds` */
-export interface DailyHeartRateVariability {
-  /** Required. Date (in the user's timezone) of heart rate variability measurement. */
-  date?: Health_Date | undefined;
-  /** Optional. The Shanon entropy of heartbeat intervals. Entropy quantifies randomness or disorder in a system. High entropy indicates high HRV. Entropy is measured from the histogram of time interval between successive heart beats values measured during sleep. */
-  entropy?: number | undefined;
-  /** Optional. The root mean square of successive differences (RMSSD) value during deep sleep. */
-  deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds?: number | undefined;
-  /** Optional. A user's average heart rate variability calculated using the root mean square of successive differences (RMSSD) in times between heartbeats. */
-  averageHeartRateVariabilityMilliseconds?: number | undefined;
-  /** Optional. Non-REM heart rate */
-  nonRemHeartRateBeatsPerMinute?: string | undefined;
-}
-export type HeartRateZoneHeartRateZoneTypeEnum =
-  | "HEART_RATE_ZONE_TYPE_UNSPECIFIED"
-  | "LIGHT"
-  | "MODERATE"
-  | "VIGOROUS"
-  | "PEAK";
-/** The heart rate zone. */
-export interface HeartRateZone {
-  /** Required. Minimum heart rate for this zone in beats per minute. */
-  minBeatsPerMinute?: string | undefined;
-  /** Required. The heart rate zone type. */
-  heartRateZoneType?: HeartRateZoneHeartRateZoneTypeEnum | (string & {}) | undefined;
-  /** Required. Maximum heart rate for this zone in beats per minute. */
-  maxBeatsPerMinute?: string | undefined;
-}
-export type HeartRateZoneList = Array<HeartRateZone>;
-/** User's heart rate zone thresholds based on the Karvonen algorithm for a specific day. */
-export interface DailyHeartRateZones {
-  /** Required. Date (in user's timezone) of the heart rate zones record. */
-  date?: Health_Date | undefined;
-  /** Required. The heart rate zones. */
-  heartRateZones?: HeartRateZoneList | undefined;
-}
-export type SwimLengthsDataSwimStrokeTypeEnum =
-  | "SWIM_STROKE_TYPE_UNSPECIFIED"
-  | "FREESTYLE"
-  | "BACKSTROKE"
-  | "BREASTSTROKE"
-  | "BUTTERFLY";
-/** Swim lengths data over the time interval. */
-export interface SwimLengthsData {
-  /** Required. Swim stroke type. */
-  swimStrokeType?: SwimLengthsDataSwimStrokeTypeEnum | (string & {}) | undefined;
-  /** Required. Observed interval. */
-  interval?: ObservationTimeInterval | undefined;
-  /** Required. Number of strokes in the lap. */
-  strokeCount?: string | undefined;
-}
-export type ActivityLevelActivityLevelTypeEnum =
-  | "ACTIVITY_LEVEL_TYPE_UNSPECIFIED"
-  | "SEDENTARY"
-  | "LIGHTLY_ACTIVE"
-  | "MODERATELY_ACTIVE"
-  | "VERY_ACTIVE";
-/** Internal type to capture activity level during a certain time interval. */
-export interface ActivityLevel {
-  /** Required. Activity level type in the given time interval. */
-  activityLevelType?: ActivityLevelActivityLevelTypeEnum | (string & {}) | undefined;
-  /** Required. Observed interval. */
-  interval?: ObservationTimeInterval | undefined;
-}
-/** An instantaneous measurement of the user's step cadence, the frequency of their foot strikes. */
-export interface StepCadence {
-  /** Required. The time at which the step cadence was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-  /** Required. Step cadence in steps per minute. */
-  stepsPerMinute?: string | undefined;
-}
-export type SymptomsSymptomsItemEnum =
-  | "SYMPTOM_VALUE_UNSPECIFIED"
-  | "CRAMPS"
-  | "HEADACHE"
-  | "TENDER_BREASTS"
-  | "ACNE"
-  | "SICK"
-  | "BLOATED"
-  | "HOT_FLASHES"
-  | "PMS"
-  | "COUGH"
-  | "FEVER"
-  | "DIFFICULTY_BREATHING"
-  | "BACK_PAIN"
-  | "SHAKINESS"
-  | "HUNGER"
-  | "SWEATING"
-  | "ANXIETY"
-  | "THIRST"
-  | "FREQUENT_URINATION"
-  | "BLURRED_VISION"
-  | "OTHER"
-  | "SEX_DRIVE_HIGH"
-  | "SEX_DRIVE_MEDIUM"
-  | "SEX_DRIVE_LOW"
-  | "HEART_PALPITATIONS"
-  | "FAINTING"
-  | "CHEST_PAIN"
-  | "FATIGUE"
-  | "CONFUSION"
-  | "DIZZINESS"
-  | "ABDOMINAL_PAIN"
-  | "BLADDER_LEAKS"
-  | "BLEEDING_GUMS"
-  | "BRAIN_FOG"
-  | "BURNING_MOUTH"
-  | "CONSTIPATION"
-  | "CRAVINGS"
-  | "DECREASED_APPETITE"
-  | "DIARRHEA"
-  | "DRAWING_PAIN"
-  | "DRY_EYES"
-  | "DRY_HAIR"
-  | "DRY_SKIN"
-  | "EXHAUSTION"
-  | "FEEL_GOOD"
-  | "FOOD_AVERSIONS"
-  | "HAIR_LOSS"
-  | "HEARTBURN"
-  | "HYPERPIGMENTATION"
-  | "INCREASED_APPETITE"
-  | "INCREASED_APPETITE_V2"
-  | "INSOMNIA"
-  | "JOINT_PAIN"
-  | "LEG_CRAMPS"
-  | "MILKY_NIPPLE_DISCHARGE"
-  | "NAUSEA"
-  | "NIGHT_SWEATS"
-  | "NORMAL_DIGESTION"
-  | "NORMAL_STOOL"
-  | "PERINEUM_PAIN"
-  | "SLEEPINESS"
-  | "STRETCH_MARKS"
-  | "SWELLING"
-  | "VAGINAL_DRYNESS"
-  | "VAGINAL_ITCHING"
-  | "VOMITING"
-  | "LIMBS_SWELLING"
-  | "FACE_SWELLING"
-  | "NASAL_CONGESTION"
-  | "PAINFUL_SEX";
-export type SymptomsSymptomsItemEnumList = Array<SymptomsSymptomsItemEnum | (string & {})>;
-/** Symptoms logged by the user. */
-export interface Symptoms {
-  /** Required. List of symptoms experienced. */
-  symptoms?: SymptomsSymptomsItemEnumList | undefined;
-  /** Required. Time when the symptoms were logged. */
-  sampleTime?: ObservationSampleTime | undefined;
-}
-export type VolumeQuantityUserProvidedUnitEnum =
-  | "VOLUME_UNIT_UNSPECIFIED"
-  | "CUP_IMPERIAL"
-  | "CUP_US"
-  | "FLUID_OUNCE_IMPERIAL"
-  | "FLUID_OUNCE_US"
-  | "LITER"
-  | "MILLILITER"
-  | "PINT_IMPERIAL"
-  | "PINT_US";
-/** Represents the volume quantity. */
-export interface VolumeQuantity {
-  /** Optional. Value representing the user provided unit, used only for user-facing input and display purposes. In the API format, all volume quantities are converted to milliliters. */
-  userProvidedUnit?: VolumeQuantityUserProvidedUnitEnum | (string & {}) | undefined;
-  /** Required. Value representing the volume in milliliters. Must be in the range `[0, 100000]`. */
-  milliliters?: number | undefined;
-}
-/** Holds information about a user logged hydration. */
-export interface HydrationLog {
-  /** Required. Observed interval. */
-  interval?: SessionTimeInterval | undefined;
-  /** Required. Amount of liquid (ex. water) consumed. */
-  amountConsumed?: VolumeQuantity | undefined;
-}
-/** Gained elevation measured in floors over the time interval */
-export interface Floors {
-  /** Required. Observed interval */
-  interval?: ObservationTimeInterval | undefined;
-  /** Required. Number of floors in the recorded interval. Must be in the range `[0, 1000000]`. */
-  count?: string | undefined;
-}
-/** A single heart beat measurement. */
-export interface HeartBeat {
-  /** Required. The beats-per-minute value extrapolated from the time before the following heart beat. This is calculated as 60000 / rr, where rr is the gap between heart beats in milliseconds (IBI - Interbeat Interval). */
-  beatsPerMinute?: number | undefined;
-  /** Required. The time of the heart beat measurement. */
-  physicalTime?: string | undefined;
-  /** Output only. The civil time in the timezone the subject is in at the time of the observation. */
-  civilTime?: CivilDateTime | undefined;
-  /** Required. The UTC offset of the user's timezone when the heart beat measurement occurred. */
-  utcOffset?: string | undefined;
-}
-export type HeartBeatList = Array<HeartBeat>;
-/** An analysis window evaluated for AFib. Note: The current version of the algorithm will only produce alerts if all windows are positive. So anything returned from the API will always have the positive bit set to true. Internally, windows can be negative, however. We never save "inconclusive" windows (they aren't produced by the algorithm). */
-export interface AlertWindow {
-  /** Output only. Observed interval start time in civil time in the timezone the subject is in at the start of the observed interval */
-  civilStartTime?: CivilDateTime | undefined;
-  /** Required. The end time of the analysis window. */
-  endTime?: string | undefined;
-  /** Optional. Flag indicating whether the window was positive for AFib or not. A `true` value indicates that AFib was detected in this window. A `false` value means AFib was not detected, but does not guarantee the absence of AFib. */
-  positive?: boolean | undefined;
-  /** Output only. Observed interval end time in civil time in the timezone the subject is in at the end of the observed interval */
-  civilEndTime?: CivilDateTime | undefined;
-  /** Optional. All heart beats in the interval contained in this analysis window. */
-  heartBeats?: HeartBeatList | undefined;
-  /** Required. Observed interval. The start time of the analysis window. */
-  startTime?: string | undefined;
-  /** Required. The UTC offset of the user's timezone when the analysis window started. */
-  startUtcOffset?: string | undefined;
-  /** Required. The UTC offset of the user's timezone when the analysis window ended. */
-  endUtcOffset?: string | undefined;
-}
-export type AlertWindowList = Array<AlertWindow>;
-/** Represents an Irregular Rhythm Notification alert, indicating a potential sign of atrial fibrillation (AFib). This data type is based on SaMD feature and any changes to it may require additional review. */
-export interface IrregularRhythmNotification {
-  /** Output only. The meta information for the compatible device used to conduct the measurement. Irregular Rhythm Notification measurements typically populate `algorithm_version`, `service_version`, and `device_model`. */
-  medicalDeviceInfo?: MedicalDeviceInfo | undefined;
-  /** Optional. The overlapping analysis windows that were used to evaluate rhythm for potential AFib, containing specific information about the user's heart rhythm. */
-  alertWindows?: AlertWindowList | undefined;
-  /** Required. Observed interval. */
-  interval?: SessionTimeInterval | undefined;
-}
-/** Metadata for HeartRateVariability. */
-export interface HeartRateVariabilityMetadata {
-  /** Optional. The power in interbeat interval fluctuations within the low frequency band (0.04 Hz - 0.15 Hz). */
-  lowFrequencyPower?: number | undefined;
-  /** Optional. The power in interbeat interval fluctuations within the high frequency band (0.15 Hz - 0.4 Hz). */
-  highFrequencyPower?: number | undefined;
-}
-/** Captures user's heart rate variability (HRV) as measured by the root mean square of successive differences (RMSSD) between normal heartbeats or by standard deviation of the inter-beat intervals (SDNN). */
-export interface HeartRateVariability {
-  /** Optional. Additional information about the heart rate variability measurement. */
-  metadata?: HeartRateVariabilityMetadata | undefined;
-  /** Optional. The root mean square of successive differences between normal heartbeats. This is a measure of heart rate variability used by Google Health. Must be in the range `[1, 200]`. */
-  rootMeanSquareOfSuccessiveDifferencesMilliseconds?: number | undefined;
-  /** Required. The time of the heart rate variability measurement. */
-  sampleTime?: ObservationSampleTime | undefined;
-  /** Optional. The standard deviation of the heart rate variability measurement. */
-  standardDeviationMilliseconds?: number | undefined;
-}
-export type ActiveMinutesByActivityLevelActivityLevelEnum =
-  | "ACTIVITY_LEVEL_UNSPECIFIED"
-  | "LIGHT"
-  | "MODERATE"
-  | "VIGOROUS";
-/** Active minutes at a given activity level. */
-export interface ActiveMinutesByActivityLevel {
-  /** Required. Number of whole minutes spent in activity. */
-  activeMinutes?: string | undefined;
-  /** Required. The level of activity. */
-  activityLevel?: ActiveMinutesByActivityLevelActivityLevelEnum | (string & {}) | undefined;
-}
-export type ActiveMinutesByActivityLevelList = Array<ActiveMinutesByActivityLevel>;
-/** Record of active minutes in a given time interval. */
-export interface ActiveMinutes {
-  /** Required. Observed interval. */
-  interval?: ObservationTimeInterval | undefined;
-  /** Required. Active minutes by activity level. At most one record per activity level is allowed. */
-  activeMinutesByActivityLevel?: ActiveMinutesByActivityLevelList | undefined;
-}
-export type HeartRateMetadataMotionContextEnum =
-  | "MOTION_CONTEXT_UNSPECIFIED"
-  | "ACTIVE"
-  | "SEDENTARY";
-export type HeartRateMetadataSensorLocationEnum =
-  | "SENSOR_LOCATION_UNSPECIFIED"
-  | "CHEST"
-  | "WRIST"
-  | "FINGER"
-  | "HAND"
-  | "EAR_LOBE"
-  | "FOOT";
-/** Heart rate metadata. */
-export interface HeartRateMetadata {
-  /** Optional. Indicates the user's level of activity when the heart rate sample was measured */
-  motionContext?: HeartRateMetadataMotionContextEnum | (string & {}) | undefined;
-  /** Optional. Indicates the location of the sensor that measured the heart rate. */
-  sensorLocation?: HeartRateMetadataSensorLocationEnum | (string & {}) | undefined;
-}
-/** A heart rate measurement. */
-export interface HeartRate {
-  /** Required. The heart rate value in beats per minute. Must be in the range `[1, 300]`. */
-  beatsPerMinute?: string | undefined;
-  /** Required. Observation time */
-  sampleTime?: ObservationSampleTime | undefined;
-  /** Optional. Metadata about the heart rate sample. */
-  metadata?: HeartRateMetadata | undefined;
-}
-export type CoreBodyTemperatureMeasurementLocationEnum =
-  | "MEASUREMENT_LOCATION_UNSPECIFIED"
-  | "OTHER"
-  | "ARMPIT"
-  | "BODY"
-  | "EAR"
-  | "FINGER"
-  | "GASTRO_INTESTINAL"
-  | "MOUTH"
-  | "RECTUM"
-  | "TOE"
-  | "EAR_DRUM"
-  | "TEMPORAL_ARTERY"
-  | "FOREHEAD"
-  | "URINARY_BLADDER"
-  | "NASAL"
-  | "NASOPHARYNGEAL"
-  | "WRIST"
-  | "VAGINA";
-/** Core body temperature measurement, distinct from peripheral body temperature, reflects the temperature of the body's internal organs. */
-export interface CoreBodyTemperature {
-  /** Optional. The location of the core body temperature measurement. */
-  measurementLocation?: CoreBodyTemperatureMeasurementLocationEnum | (string & {}) | undefined;
-  /** Required. The time at which core body temperature was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-  /** Required. The core body temperature in Celsius. Must be in the range `[0, 100]`. */
-  temperatureCelsius?: number | undefined;
-  /** Optional. The unique identifier of the core body temperature measurement. */
-  id?: string | undefined;
-}
-/** A daily average respiratory rate (breaths per minute) for a day of the year. One data point per day calculated for the main sleep. */
-export interface DailyRespiratoryRate {
-  /** Required. The date on which the respiratory rate was measured. */
-  date?: Health_Date | undefined;
-  /** Required. The average number of breaths taken per minute. */
-  breathsPerMinute?: number | undefined;
-}
-/** A measurement of the user's running vertical oscillation, the vertical distance the user's center of mass moves with each step while running. A data point can hold the average over a short period, for example one second. */
-export interface RunningVerticalOscillation {
-  /** Required. The time at which the running vertical oscillation was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-  /** Required. Running vertical oscillation in millimeters. */
-  millimeters?: number | undefined;
-}
-/** Provides derived sleep temperature values, calculated from skin or internal device temperature readings during sleep. */
-export interface DailySleepTemperatureDerivations {
-  /** Required. Date for which the sleep temperature derivations are calculated. */
-  date?: Health_Date | undefined;
-  /** Required. The user's nightly skin temperature. It is the mean of skin temperature samples taken from the user's sleep. */
-  nightlyTemperatureCelsius?: number | undefined;
-  /** Optional. The user's baseline skin temperature. It is the median of the user's nightly skin temperature over the past 30 days. */
-  baselineTemperatureCelsius?: number | undefined;
-  /** Optional. The standard deviation of the user's relative nightly skin temperature (temperature - baseline) over the past 30 days. */
-  relativeNightlyStddev30dCelsius?: number | undefined;
-}
-/** A daily oxygen saturation (SpO2) record. Represents the user's daily oxygen saturation summary, typically calculated during sleep. */
-export interface DailyOxygenSaturation {
-  /** Required. The upper bound of the confidence interval of oxygen saturation samples during sleep. Must be in the range `[0, 100]`. */
-  upperBoundPercentage?: number | undefined;
-  /** Optional. Standard deviation of the daily oxygen saturation averages from the past 7-30 days. */
-  standardDeviationPercentage?: number | undefined;
-  /** Required. The average value of the oxygen saturation samples during the sleep. Must be in the range `[0, 100]`. */
-  averagePercentage?: number | undefined;
-  /** Required. The lower bound of the confidence interval of oxygen saturation samples during sleep. Must be in the range `[0, 100]`. */
-  lowerBoundPercentage?: number | undefined;
-  /** Required. Date (in user's timezone) of the daily oxygen saturation record. */
-  date?: Health_Date | undefined;
-}
-export type OvulationTestResultEnum =
-  | "OVULATION_TEST_RESULT_UNSPECIFIED"
-  | "NEGATIVE"
-  | "LUTEINIZING_HORMONE_SURGE"
-  | "ESTROGEN_SURGE"
-  | "POSITIVE"
-  | "INDETERMINATE"
-  | "OWN_METHOD";
-export type OvulationTestTestTypeEnum =
-  | "TEST_TYPE_UNSPECIFIED"
-  | "STRIP"
-  | "DIGITAL"
-  | "OWN_METHOD";
-/** Ovulation test record. */
-export interface OvulationTest {
-  /** Required. The time at which ovulation test was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-  /** Required. The result of the ovulation test. */
-  result?: OvulationTestResultEnum | (string & {}) | undefined;
-  /** Optional. The type of ovulation test. */
-  testType?: OvulationTestTestTypeEnum | (string & {}) | undefined;
-}
-/** Body fat measurement. */
-export interface BodyFat {
-  /** Required. Body fat percentage. Must be in the range `[0, 100]`. */
-  percentage?: number | undefined;
-  /** Required. The time at which body fat was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-}
-/** Captures the altitude gain (i.e. deltas), and not level above sea, for a user in millimeters. */
-export interface Altitude {
-  /** Required. Altitude gain in millimeters over the observed interval. Must be in the range `[-1000000000, 1000000000]`. */
-  gainMillimeters?: string | undefined;
-  /** Required. Observed interval. */
-  interval?: ObservationTimeInterval | undefined;
-}
-/** VO2 max value calculated based on the user's running activity. Value stored in ml/kg/min. */
-export interface RunVO2Max {
-  /** Required. The time at which the metric was measured. */
-  sampleTime?: ObservationSampleTime | undefined;
-  /** Required. Run VO2 max value in ml/kg/min. Must be in the range `[0, 100]`. */
-  runVo2Max?: number | undefined;
+  /** Required. The type of activity performed during an exercise. */
+  exerciseType?: ExerciseExerciseTypeEnum | (string & {}) | undefined;
 }
 export type MoodsMoodsItemEnum =
   | "MOOD_UNSPECIFIED"
@@ -1799,300 +1867,232 @@ export interface Moods {
   /** Optional. The valences. */
   valences?: MoodsValencesItemEnumList | undefined;
 }
-export type SleepStageTypeEnum =
-  | "SLEEP_STAGE_TYPE_UNSPECIFIED"
-  | "AWAKE"
-  | "LIGHT"
-  | "DEEP"
-  | "REM"
-  | "ASLEEP"
-  | "RESTLESS";
-/** Sleep stage segment. */
-export interface SleepStage {
-  /** Required. The offset of the user's local time at the end of the sleep stage relative to the Coordinated Universal Time (UTC). */
-  endUtcOffset?: string | undefined;
-  /** Required. Sleep stage end time. */
-  endTime?: string | undefined;
-  /** Output only. Last update time of this sleep stages segment. */
-  updateTime?: string | undefined;
-  /** Required. Sleep stage type: AWAKE, DEEP, REM, LIGHT etc. */
-  type?: SleepStageTypeEnum | (string & {}) | undefined;
-  /** Required. Sleep stage start time. */
-  startTime?: string | undefined;
-  /** Output only. Creation time of this sleep stages segment. */
-  createTime?: string | undefined;
-  /** Required. The offset of the user's local time at the start of the sleep stage relative to the Coordinated Universal Time (UTC). */
-  startUtcOffset?: string | undefined;
-}
-export type SleepStageList = Array<SleepStage>;
-export type SleepTypeEnum = "SLEEP_TYPE_UNSPECIFIED" | "CLASSIC" | "STAGES";
-/** A time interval to represent an out-of-bed segment. */
-export interface OutOfBedSegment {
-  /** Required. The offset of the user's local time at the end of the segment relative to the Coordinated Universal Time (UTC). */
-  endUtcOffset?: string | undefined;
-  /** Required. Segment end time. */
-  endTime?: string | undefined;
-  /** Required. The offset of the user's local time at the start of the segment relative to the Coordinated Universal Time (UTC). */
-  startUtcOffset?: string | undefined;
-  /** Required. Segment tart time. */
-  startTime?: string | undefined;
-}
-export type OutOfBedSegmentList = Array<OutOfBedSegment>;
-export type SleepMetadataStagesStatusEnum =
-  | "STAGES_STATE_UNSPECIFIED"
-  | "REJECTED_COVERAGE"
-  | "REJECTED_MAX_GAP"
-  | "REJECTED_START_GAP"
-  | "REJECTED_END_GAP"
-  | "REJECTED_NAP"
-  | "REJECTED_SERVER"
-  | "TIMEOUT"
-  | "SUCCEEDED"
-  | "PROCESSING_INTERNAL_ERROR";
-/** Additional information about how the sleep was processed. */
-export interface SleepMetadata {
-  /** Optional. Sleep identifier relevant in the context of the data source. */
-  externalId?: string | undefined;
-  /** Output only. `main_sleep`: the longest sleep session with stages within one day. If no sleep session has stages, then the longest sleep is the `main_sleep`. If there are multiple days of sleep in the response, there is one `main_sleep` per day. */
-  mainSleep?: boolean | undefined;
-  /** Output only. Naps are sleeps without stages and relatively short durations. */
-  nap?: boolean | undefined;
-  /** Output only. Sleep and sleep stages algorithms finished processing. A `true` value indicates whether all data processing for the session is complete. A `false` value means sleep period is detected but sleep stages is still processing. */
-  processed?: boolean | undefined;
-  /** Output only. Some sleeps autodetected by algorithms can be manually edited by users. */
-  manuallyEdited?: boolean | undefined;
-  /** Output only. Sleep stages algorithm processing status. */
-  stagesStatus?: SleepMetadataStagesStatusEnum | (string & {}) | undefined;
-}
-export type StageSummaryTypeEnum =
-  | "SLEEP_STAGE_TYPE_UNSPECIFIED"
-  | "AWAKE"
-  | "LIGHT"
-  | "DEEP"
-  | "REM"
-  | "ASLEEP"
-  | "RESTLESS";
-/** Total duration and segment count for a stage. */
-export interface StageSummary {
-  /** Output only. Number of sleep stages segments. */
-  count?: string | undefined;
-  /** Output only. Sleep stage type: AWAKE, DEEP, REM, LIGHT etc. */
-  type?: StageSummaryTypeEnum | (string & {}) | undefined;
-  /** Output only. Total duration in minutes of a sleep stage. */
-  minutes?: string | undefined;
-}
-export type StageSummaryList = Array<StageSummary>;
-/** Sleep summary: metrics and stages summary. */
-export interface SleepSummary {
-  /** Output only. List of summaries (total duration and segment count) per each sleep stage type. */
-  stagesSummary?: StageSummaryList | undefined;
-  /** Output only. Delta between wake time and bedtime. It is the sum of all stages. */
-  minutesInSleepPeriod?: string | undefined;
-  /** Output only. Total number of minutes asleep. For classic sleep it is the sum of ASLEEP stages (excluding AWAKE and RESTLESS). For "stages" sleep it is the sum of LIGHT, REM and DEEP stages (excluding AWAKE). */
-  minutesAsleep?: string | undefined;
-  /** Output only. Minutes after wake up calculated by restlessness algorithm. */
-  minutesAfterWakeUp?: string | undefined;
-  /** Output only. Total number of minutes awake. It is a sum of all AWAKE stages. */
-  minutesAwake?: string | undefined;
-  /** Output only. Minutes to fall asleep calculated by restlessness algorithm. */
-  minutesToFallAsleep?: string | undefined;
-}
-/** A sleep session possibly including stages. */
-export interface Sleep {
-  /** Optional. List of non-overlapping contiguous sleep stage segments that cover the sleep period. */
-  stages?: SleepStageList | undefined;
-  /** Output only. Creation time of this sleep observation. */
-  createTime?: string | undefined;
-  /** Optional. SleepType: classic or stages. */
-  type?: SleepTypeEnum | (string & {}) | undefined;
-  /** Output only. Last update time of this sleep observation. */
-  updateTime?: string | undefined;
-  /** Output only. List of short awake segments (under a set threshold) that are part of the sleep session. These can overlap with sleep stages. */
-  shortAwakenings?: SleepStageList | undefined;
-  /** Optional. "Out of bed" segments that can overlap with sleep stages. */
-  outOfBedSegments?: OutOfBedSegmentList | undefined;
-  /** Required. Observed sleep interval. */
-  interval?: SessionTimeInterval | undefined;
-  /** Optional. Sleep metadata: `processed`, `main_sleep`, `manually_edited`, and `stages_status`. */
-  metadata?: SleepMetadata | undefined;
-  /** Output only. Sleep summary: metrics and stages summary. */
-  summary?: SleepSummary | undefined;
-}
-/** Number of calories burned due to basal metabolic rate (BMR) over a period of time. */
-export interface BasalEnergyBurned {
-  /** Required. Observed interval. */
-  interval?: ObservationTimeInterval | undefined;
-  /** Required. Number of calories burned due to basal metabolic rate in kilocalories over the observed interval. */
-  kcal?: number | undefined;
-}
-export type BloodGlucoseSpecimenEnum =
-  | "SPECIMEN_UNSPECIFIED"
-  | "CAPILLARY_BLOOD"
-  | "INTERSTITIAL_FLUID"
-  | "PLASMA"
-  | "SERUM"
-  | "TEARS"
-  | "WHOLE_BLOOD";
-export type BloodGlucoseMeasurementSourceEnum =
-  | "MEASUREMENT_SOURCE_UNSPECIFIED"
-  | "SELF_MONITORING_BLOOD_GLUCOSE"
-  | "CONTINUOUS_GLUCOSE_MONITORING"
-  | "LAB_TEST";
-export type BloodGlucoseMealTypeEnum =
-  | "MEAL_TYPE_UNSPECIFIED"
-  | "BREAKFAST"
-  | "LUNCH"
-  | "DINNER"
-  | "SNACK";
-export type BloodGlucoseMeasurementTimingEnum =
-  | "MEASUREMENT_TIMING_UNSPECIFIED"
-  | "AFTER_MEAL"
-  | "BEFORE_MEAL"
-  | "FASTING"
-  | "GENERAL"
-  | "BEFORE_BED"
-  | "OVER_NIGHT";
-/** Represents a blood glucose level measurement. LINT: LEGACY_NAMES */
-export interface BloodGlucose {
-  /** Optional. Type of body fluid used to measure the blood glucose. */
-  specimen?: BloodGlucoseSpecimenEnum | (string & {}) | undefined;
-  /** Optional. Source of the measurement. */
-  measurementSource?: BloodGlucoseMeasurementSourceEnum | (string & {}) | undefined;
-  /** Required. The time at which blood glucose was measured. */
+export type OvulationTestTestTypeEnum =
+  | "TEST_TYPE_UNSPECIFIED"
+  | "STRIP"
+  | "DIGITAL"
+  | "OWN_METHOD";
+export type OvulationTestResultEnum =
+  | "OVULATION_TEST_RESULT_UNSPECIFIED"
+  | "NEGATIVE"
+  | "LUTEINIZING_HORMONE_SURGE"
+  | "ESTROGEN_SURGE"
+  | "POSITIVE"
+  | "INDETERMINATE"
+  | "OWN_METHOD";
+/** Ovulation test record. */
+export interface OvulationTest {
+  /** Optional. The type of ovulation test. */
+  testType?: OvulationTestTestTypeEnum | (string & {}) | undefined;
+  /** Required. The result of the ovulation test. */
+  result?: OvulationTestResultEnum | (string & {}) | undefined;
+  /** Required. The time at which ovulation test was measured. */
   sampleTime?: ObservationSampleTime | undefined;
-  /** Required. Blood glucose level concentration in mg/dL. Must be in the range `[0, 900]`. */
-  bloodGlucoseMilligramsPerDeciliter?: number | undefined;
-  /** Optional. Standard free-form notes captured at manual logging. */
-  notes?: string | undefined;
-  /** Optional. Meal type of the measurement. */
-  mealType?: BloodGlucoseMealTypeEnum | (string & {}) | undefined;
-  /** Optional. Timing of the measurement. */
-  measurementTiming?: BloodGlucoseMeasurementTimingEnum | (string & {}) | undefined;
 }
-/** Step count over the time interval. */
-export interface Steps {
-  /** Required. Number of steps in the recorded interval. Must be in the range `[0, 1000000]`. */
-  count?: string | undefined;
+export type SwimLengthsDataSwimStrokeTypeEnum =
+  | "SWIM_STROKE_TYPE_UNSPECIFIED"
+  | "FREESTYLE"
+  | "BACKSTROKE"
+  | "BREASTSTROKE"
+  | "BUTTERFLY";
+/** Swim lengths data over the time interval. */
+export interface SwimLengthsData {
+  /** Required. Swim stroke type. */
+  swimStrokeType?: SwimLengthsDataSwimStrokeTypeEnum | (string & {}) | undefined;
+  /** Required. Number of strokes in the lap. */
+  strokeCount?: string | undefined;
   /** Required. Observed interval. */
   interval?: ObservationTimeInterval | undefined;
 }
-export type TimeInHeartRateZoneHeartRateZoneTypeEnum =
-  | "HEART_RATE_ZONE_TYPE_UNSPECIFIED"
-  | "LIGHT"
-  | "MODERATE"
-  | "VIGOROUS"
-  | "PEAK";
-/** Time in heart rate zone record. It's an interval spent in specific heart rate zone. */
-export interface TimeInHeartRateZone {
-  /** Required. Observed interval. */
-  interval?: ObservationTimeInterval | undefined;
-  /** Required. Heart rate zone type. */
-  heartRateZoneType?: TimeInHeartRateZoneHeartRateZoneTypeEnum | (string & {}) | undefined;
+export type DailyRestingHeartRateMetadataCalculationMethodEnum =
+  | "CALCULATION_METHOD_UNSPECIFIED"
+  | "WITH_SLEEP"
+  | "ONLY_WITH_AWAKE_DATA";
+/** Metadata for the daily resting heart rate. */
+export interface DailyRestingHeartRateMetadata {
+  /** Required. The method used to calculate the resting heart rate. */
+  calculationMethod?:
+    | DailyRestingHeartRateMetadataCalculationMethodEnum
+    | (string & {})
+    | undefined;
+}
+/** Measures the daily resting heart rate for a user, calculated using the all day heart rate measurements. */
+export interface DailyRestingHeartRate {
+  /** Required. Date (in the user's timezone) of the resting heart rate measurement. */
+  date?: Health_Date | undefined;
+  /** Optional. Metadata for the daily resting heart rate. */
+  dailyRestingHeartRateMetadata?: DailyRestingHeartRateMetadata | undefined;
+  /** Required. The resting heart rate value in beats per minute. */
+  beatsPerMinute?: string | undefined;
+}
+export type DataSourcePlatformEnum =
+  | "PLATFORM_UNSPECIFIED"
+  | "FITBIT"
+  | "HEALTH_CONNECT"
+  | "HEALTH_KIT"
+  | "FIT"
+  | "FITBIT_WEB_API"
+  | "NEST"
+  | "GOOGLE_WEB_API"
+  | "GOOGLE_PARTNER_INTEGRATION";
+export type DataSourceRecordingMethodEnum =
+  | "RECORDING_METHOD_UNSPECIFIED"
+  | "MANUAL"
+  | "PASSIVELY_MEASURED"
+  | "DERIVED"
+  | "ACTIVELY_MEASURED"
+  | "UNKNOWN";
+export type DeviceFormFactorEnum =
+  | "FORM_FACTOR_UNSPECIFIED"
+  | "FITNESS_BAND"
+  | "WATCH"
+  | "PHONE"
+  | "RING"
+  | "CHEST_STRAP"
+  | "SCALE"
+  | "TABLET"
+  | "HEAD_MOUNTED"
+  | "SMART_DISPLAY";
+/** Captures metadata about the device that recorded the measurement. */
+export interface Device {
+  /** Optional. An optional name for the device. */
+  displayName?: string | undefined;
+  /** Optional. An optional manufacturer of the device. */
+  manufacturer?: string | undefined;
+  /** Optional. Captures the form factor of the device. */
+  formFactor?: DeviceFormFactorEnum | (string & {}) | undefined;
+}
+/** Optional metadata for the application that provided this data. */
+export interface Application {
+  /** Output only. A unique identifier for the mobile application that was the source of the data. This is typically the application's package name on Android (e.g., `com.google.fitbit`) or the bundle ID on iOS. This field is informational and helps trace data origin. This field is system-populated when the data is uploaded from the Fitbit mobile application, Health Connect or Health Kit. */
+  packageName?: string | undefined;
+  /** Output only. The client ID of the application that recorded the data. This ID is a legacy Fitbit API client ID, which is different from a Google OAuth client ID. Example format: `ABC123`. This field is system-populated and used for tracing data from legacy Fitbit API integrations. This field is system-populated when the data is uploaded from a legacy Fitbit API integration. */
+  webClientId?: string | undefined;
+  /** Output only. The Google OAuth 2.0 client ID of the web application or service that recorded the data. This is the client ID used during the Google OAuth flow to obtain user credentials. This field is system-populated when the data is uploaded from Google Web API. */
+  googleWebClientId?: string | undefined;
+}
+/** Data Source definition to track the origin of data. Each health data point, regardless of the complexity or data model (whether a simple step count or a detailed sleep session) must retain information about its source of origin (e.g. the device or app that collected it). */
+export interface DataSource {
+  /** Output only. Captures the platform that uploaded the data. */
+  platform?: DataSourcePlatformEnum | (string & {}) | undefined;
+  /** Optional. Captures how the data was recorded. */
+  recordingMethod?: DataSourceRecordingMethodEnum | (string & {}) | undefined;
+  /** Optional. Captures metadata for raw data points originating from devices. We expect this data source to be used for data points written on device sync. */
+  device?: Device | undefined;
+  /** Output only. Captures metadata for the application that provided this data. */
+  application?: Application | undefined;
+}
+/** Body height measurement. */
+export interface Height {
+  /** Required. Height of the user in millimeters. Must be in the range `[0, 3000]`. */
+  heightMillimeters?: string | undefined;
+  /** Required. The time at which the height was recorded. */
+  sampleTime?: ObservationSampleTime | undefined;
 }
 /** A computed or recorded metric. */
 export interface DataPoint {
-  /** Optional. Data for points in the `active-zone-minutes` interval data type collection, measured in minutes. */
-  activeZoneMinutes?: ActiveZoneMinutes | undefined;
-  /** Optional. Data for points in the `electrocardiogram` session data type collection. */
-  electrocardiogram?: Electrocardiogram | undefined;
   /** Optional. Data for points in the `distance` interval data type collection. */
   distance?: Distance | undefined;
-  /** Optional. Data for points in the `menstrual-period` interval data type collection. */
-  menstrualPeriod?: MenstrualPeriod | undefined;
-  /** Optional. Data for points in the `nutrition-log` session data type collection. */
-  nutritionLog?: NutritionLog | undefined;
-  /** Optional. Data for points in the `heart-rate-notification` interval data type collection. */
-  heartRateNotification?: HeartRateNotification | undefined;
-  /** Optional. Data for points in the `exercise` session data type collection. */
-  exercise?: Exercise | undefined;
-  /** Optional. Data for points in the `sedentary-period` interval data type collection. */
-  sedentaryPeriod?: SedentaryPeriod | undefined;
-  /** Optional. Data for points in the `respiratory-rate-sleep-summary` sample data type collection. */
-  respiratoryRateSleepSummary?: RespiratoryRateSleepSummary | undefined;
-  /** Optional. Data for points in the `stride-length` sample data type collection. */
-  strideLength?: StrideLength | undefined;
-  /** Optional. Data for points in the `skin-temperature-sensors` sample data type collection. */
-  skinTemperatureSensors?: SkinTemperatureSensors | undefined;
-  /** Optional. Data for points in the `oxygen-saturation` sample data type collection. */
-  oxygenSaturation?: OxygenSaturation | undefined;
-  /** Optional. Data source information for the metric */
-  dataSource?: DataSource | undefined;
-  /** Optional. Data for points in the `active-energy-burned` interval data type collection. */
-  activeEnergyBurned?: ActiveEnergyBurned | undefined;
-  /** Optional. Data for points in the `speed` sample data type collection. */
-  speed?: Speed | undefined;
-  /** Optional. Data for points in the `mindfulness-session` session data type collection. */
-  mindfulnessSession?: MindfulnessSession | undefined;
-  /** Optional. Data for points in the `height` sample data type collection. */
-  height?: Height | undefined;
-  /** Optional. The food details. */
-  food?: Food | undefined;
-  /** Optional. Data for points in the `weight` sample data type collection. */
-  weight?: Weight | undefined;
-  /** Optional. The food measurement unit details. */
-  foodMeasurementUnit?: FoodMeasurementUnit | undefined;
   /** Optional. Data for points in the `vo2-max` sample data type collection. */
   vo2Max?: VO2Max | undefined;
-  /** Optional. Data for points in the `daily-vo2-max` daily data type collection. */
-  dailyVo2Max?: DailyVO2Max | undefined;
-  /** Optional. Data for points in the `daily-resting-heart-rate` daily data type collection. */
-  dailyRestingHeartRate?: DailyRestingHeartRate | undefined;
-  /** Optional. Data for points in the `daily-heart-rate-variability` daily data type collection. */
-  dailyHeartRateVariability?: DailyHeartRateVariability | undefined;
-  /** Optional. Data for points in the `daily-heart-rate-zones` daily data type collection. */
-  dailyHeartRateZones?: DailyHeartRateZones | undefined;
-  /** Optional. Data for points in the `swim-lengths-data` interval data type collection. */
-  swimLengthsData?: SwimLengthsData | undefined;
-  /** Optional. Data for points in the `activity-level` daily data type collection. */
-  activityLevel?: ActivityLevel | undefined;
-  /** Optional. Data for points in the `step-cadence` sample data type collection. */
-  stepCadence?: StepCadence | undefined;
-  /** Optional. Data for points in the `symptoms` sample data type collection. */
-  symptoms?: Symptoms | undefined;
-  /** Optional. Data for points in the `hydration-log` session data type collection. */
-  hydrationLog?: HydrationLog | undefined;
-  /** Optional. Data for points in the `floors` interval data type collection. */
-  floors?: Floors | undefined;
-  /** Optional. Data for points in the `irregular-rhythm-notification` session data type collection. */
-  irregularRhythmNotification?: IrregularRhythmNotification | undefined;
-  /** Optional. Data for points in the `heart-rate-variability` sample data type collection. */
-  heartRateVariability?: HeartRateVariability | undefined;
-  /** Optional. Data for points in the `active-minutes` interval data type collection. */
-  activeMinutes?: ActiveMinutes | undefined;
   /** Optional. Data for points in the `heart-rate` sample data type collection. */
   heartRate?: HeartRate | undefined;
-  /** Optional. Data for points in the `core-body-temperature` sample data type collection. */
-  coreBodyTemperature?: CoreBodyTemperature | undefined;
-  /** Optional. Data for points in the `daily-respiratory-rate` daily data type collection. */
-  dailyRespiratoryRate?: DailyRespiratoryRate | undefined;
-  /** Optional. Data for points in the `running-vertical-oscillation` sample data type collection. */
-  runningVerticalOscillation?: RunningVerticalOscillation | undefined;
-  /** Optional. Data for points in the `daily-sleep-temperature-derivations` daily data type collection. */
-  dailySleepTemperatureDerivations?: DailySleepTemperatureDerivations | undefined;
-  /** Optional. Data for points in the `daily-oxygen-saturation` daily data type collection. */
-  dailyOxygenSaturation?: DailyOxygenSaturation | undefined;
-  /** Optional. Data for points in the `ovulation-test` sample data type collection. */
-  ovulationTest?: OvulationTest | undefined;
-  /** Optional. Data for points in the `body-fat` sample data type collection. */
-  bodyFat?: BodyFat | undefined;
-  /** Optional. Data for points in the `altitude` interval data type collection. */
-  altitude?: Altitude | undefined;
-  /** Optional. Data for points in the `run-vo2-max` sample data type collection. */
-  runVo2Max?: RunVO2Max | undefined;
-  /** Optional. Data for points in the `moods` sample data type collection. */
-  moods?: Moods | undefined;
-  /** Optional. Data for points in the `sleep` session data type collection. */
-  sleep?: Sleep | undefined;
-  /** Optional. Data for points in the `basal-energy-burned` interval data type collection. */
-  basalEnergyBurned?: BasalEnergyBurned | undefined;
-  /** Optional. Data for points in the `blood-glucose` sample data type collection. */
-  bloodGlucose?: BloodGlucose | undefined;
-  /** Optional. Data for points in the `steps` interval data type collection. */
-  steps?: Steps | undefined;
-  /** Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user}/dataTypes/{data_type}/dataPoints/{data_point}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated. */
-  name?: string | undefined;
   /** Optional. Data for points in the `time-in-heart-rate-zone` interval data type collection. */
   timeInHeartRateZone?: TimeInHeartRateZone | undefined;
+  /** Optional. Data for points in the `daily-vo2-max` daily data type collection. */
+  dailyVo2Max?: DailyVO2Max | undefined;
+  /** Optional. Data for points in the `blood-glucose` sample data type collection. */
+  bloodGlucose?: BloodGlucose | undefined;
+  /** Optional. Data for points in the `sleep` session data type collection. */
+  sleep?: Sleep | undefined;
+  /** Optional. Data for points in the `heart-rate-notification` interval data type collection. */
+  heartRateNotification?: HeartRateNotification | undefined;
+  /** Optional. Data for points in the `sedentary-period` interval data type collection. */
+  sedentaryPeriod?: SedentaryPeriod | undefined;
+  /** Optional. Data for points in the `steps` interval data type collection. */
+  steps?: Steps | undefined;
+  /** Optional. Data for points in the `active-minutes` interval data type collection. */
+  activeMinutes?: ActiveMinutes | undefined;
+  /** Optional. Data for points in the `irregular-rhythm-notification` session data type collection. */
+  irregularRhythmNotification?: IrregularRhythmNotification | undefined;
+  /** Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user}/dataTypes/{data_type}/dataPoints/{data_point}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated. */
+  name?: string | undefined;
+  /** Optional. Data for points in the `heart-rate-variability` sample data type collection. */
+  heartRateVariability?: HeartRateVariability | undefined;
+  /** Optional. Data for points in the `mindfulness-session` session data type collection. */
+  mindfulnessSession?: MindfulnessSession | undefined;
+  /** Optional. Data for points in the `speed` sample data type collection. */
+  speed?: Speed | undefined;
+  /** Optional. Data for points in the `nutrition-log` session data type collection. */
+  nutritionLog?: NutritionLog | undefined;
+  /** Optional. Data for points in the `daily-heart-rate-zones` daily data type collection. */
+  dailyHeartRateZones?: DailyHeartRateZones | undefined;
+  /** Optional. Data for points in the `running-vertical-oscillation` sample data type collection. */
+  runningVerticalOscillation?: RunningVerticalOscillation | undefined;
+  /** Optional. The food details. */
+  food?: Food | undefined;
+  /** Optional. Data for points in the `body-fat` sample data type collection. */
+  bodyFat?: BodyFat | undefined;
+  /** Optional. Data for points in the `oxygen-saturation` sample data type collection. */
+  oxygenSaturation?: OxygenSaturation | undefined;
+  /** Optional. Data for points in the `basal-energy-burned` interval data type collection. */
+  basalEnergyBurned?: BasalEnergyBurned | undefined;
+  /** Optional. Data for points in the `daily-oxygen-saturation` daily data type collection. */
+  dailyOxygenSaturation?: DailyOxygenSaturation | undefined;
+  /** Optional. The food measurement unit details. */
+  foodMeasurementUnit?: FoodMeasurementUnit | undefined;
+  /** Optional. Data for points in the `step-cadence` sample data type collection. */
+  stepCadence?: StepCadence | undefined;
+  /** Optional. Data for points in the `menstrual-period` interval data type collection. */
+  menstrualPeriod?: MenstrualPeriod | undefined;
+  /** Optional. Data for points in the `daily-sleep-temperature-derivations` daily data type collection. */
+  dailySleepTemperatureDerivations?: DailySleepTemperatureDerivations | undefined;
+  /** Optional. Data for points in the `hydration-log` session data type collection. */
+  hydrationLog?: HydrationLog | undefined;
+  /** Optional. Data for points in the `stride-length` sample data type collection. */
+  strideLength?: StrideLength | undefined;
+  /** Optional. Data for points in the `active-energy-burned` interval data type collection. */
+  activeEnergyBurned?: ActiveEnergyBurned | undefined;
+  /** Optional. Data for points in the `electrocardiogram` session data type collection. */
+  electrocardiogram?: Electrocardiogram | undefined;
+  /** Optional. Data for points in the `floors` interval data type collection. */
+  floors?: Floors | undefined;
+  /** Optional. Data for points in the `respiratory-rate-sleep-summary` sample data type collection. */
+  respiratoryRateSleepSummary?: RespiratoryRateSleepSummary | undefined;
+  /** Optional. Data for points in the `core-body-temperature` sample data type collection. */
+  coreBodyTemperature?: CoreBodyTemperature | undefined;
+  /** Optional. Data for points in the `skin-temperature-sensors` sample data type collection. */
+  skinTemperatureSensors?: SkinTemperatureSensors | undefined;
+  /** Optional. Data for points in the `weight` sample data type collection. */
+  weight?: Weight | undefined;
+  /** Optional. Data for points in the `activity-level` daily data type collection. */
+  activityLevel?: ActivityLevel | undefined;
+  /** Optional. Data for points in the `altitude` interval data type collection. */
+  altitude?: Altitude | undefined;
+  /** Optional. Data for points in the `daily-respiratory-rate` daily data type collection. */
+  dailyRespiratoryRate?: DailyRespiratoryRate | undefined;
+  /** Optional. Data for points in the `active-zone-minutes` interval data type collection, measured in minutes. */
+  activeZoneMinutes?: ActiveZoneMinutes | undefined;
+  /** Optional. Data for points in the `run-vo2-max` sample data type collection. */
+  runVo2Max?: RunVO2Max | undefined;
+  /** Optional. Data for points in the `symptoms` sample data type collection. */
+  symptoms?: Symptoms | undefined;
+  /** Optional. Data for points in the `daily-heart-rate-variability` daily data type collection. */
+  dailyHeartRateVariability?: DailyHeartRateVariability | undefined;
+  /** Optional. Data for points in the `exercise` session data type collection. */
+  exercise?: Exercise | undefined;
+  /** Optional. Data for points in the `moods` sample data type collection. */
+  moods?: Moods | undefined;
+  /** Optional. Data for points in the `ovulation-test` sample data type collection. */
+  ovulationTest?: OvulationTest | undefined;
+  /** Optional. Data for points in the `swim-lengths-data` interval data type collection. */
+  swimLengthsData?: SwimLengthsData | undefined;
+  /** Optional. Data for points in the `daily-resting-heart-rate` daily data type collection. */
+  dailyRestingHeartRate?: DailyRestingHeartRate | undefined;
+  /** Optional. Data source information for the metric */
+  dataSource?: DataSource | undefined;
+  /** Optional. Data for points in the `height` sample data type collection. */
+  height?: Height | undefined;
 }
 export interface CreateUsersDataTypesDataPointsRequest extends DataPoint {
   /** Selector specifying which fields to include in a partial response. */
@@ -2109,14 +2109,14 @@ export interface CivilTimeInterval {
 }
 /** Request to roll up data points by civil time intervals. */
 export interface DailyRollUpDataPointsRequest {
+  /** Required. Closed-open range of data points that will be rolled up. The start time must be aligned with the aggregation window. The maximum range for `calories-in-heart-rate-zone`, `heart-rate`, `active-minutes` and `total-calories` is 14 days. The maximum range for all other data types is 90 days. */
+  range?: CivilTimeInterval | undefined;
   /** Optional. The data source family name to roll up. If empty, data points from all available data sources will be rolled up. Format: `users/{user}/dataSourceFamilies/{data_source_family}` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, retrieved via GetIdentity (e.g. `users/me/dataSourceFamilies/...` or `users/1234567890/dataSourceFamilies/...`). The supported values are: - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes data from all available data sources. - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from Google and Fitbit tracker devices (such as Fitbit trackers and Pixel Watch). Excludes manually logged data. - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party Google data, such as data from tracker devices, manually logged data, and Health Connect. - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data the calling client wrote through this API, that is, data points whose data source was registered through this API with the same OAuth client ID as the caller. Callers that were only granted write scopes for the requested data type may only read the data they wrote themselves: their requests are implicitly restricted to `self-sources`, and requesting any other data source family fails with `PERMISSION_DENIED`. If no data point matches the requested data source family, the response is an empty list rather than an error. */
   dataSourceFamily?: string | undefined;
   /** Optional. The next_page_token from a previous request, if any. All other request fields need to be the same as in the initial request when the page token is specified. */
   pageToken?: string | undefined;
   /** Optional. The maximum number of data points to return. If unspecified, at most `90` data points will be returned. The maximum page size is `90`. For `calories-in-heart-rate-zone`, `heart-rate`, `active-minutes`, and `total-calories`, the default and maximum page size is `14`. */
   pageSize?: number | undefined;
-  /** Required. Closed-open range of data points that will be rolled up. The start time must be aligned with the aggregation window. The maximum range for `calories-in-heart-rate-zone`, `heart-rate`, `active-minutes` and `total-calories` is 14 days. The maximum range for all other data types is 90 days. */
-  range?: CivilTimeInterval | undefined;
   /** Optional. Aggregation window size, in number of days. Defaults to 1 if not specified. If the requested range is not an exact multiple of `window_size_days`, the final bucket chronologically will be truncated at the upper endpoint of the range and will cover a duration shorter than `window_size_days`. */
   windowSizeDays?: number | undefined;
 }
@@ -2126,206 +2126,24 @@ export interface DailyRollUpUsersDataTypesDataPointsRequest extends DailyRollUpD
   /** Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/distance` - `users/1234567890/dataTypes/distance` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DailyRollupDataPoint value union field. */
   parent: string;
 }
-/** Represents the result of the rollup of the blood glucose data type. LINT: LEGACY_NAMES */
-export interface BloodGlucoseRollupValue {
-  /** Average blood glucose level in mg/dL. */
-  bloodGlucoseMilligramsPerDeciliterAvg?: number | undefined;
-}
-/** Represents the result of the rollup of the running vertical oscillation data type. */
-export interface RunningVerticalOscillationRollupValue {
-  /** Average running vertical oscillation in the interval, in millimeters. */
-  millimetersAvg?: number | undefined;
-}
-export type TimeInHeartRateZoneValueHeartRateZoneEnum =
-  | "HEART_RATE_ZONE_TYPE_UNSPECIFIED"
-  | "LIGHT"
-  | "MODERATE"
-  | "VIGOROUS"
-  | "PEAK";
-/** Represents the total time spent in a specific heart rate zone. */
-export interface TimeInHeartRateZoneValue {
-  /** The heart rate zone. */
-  heartRateZone?: TimeInHeartRateZoneValueHeartRateZoneEnum | undefined;
-  /** The total time spent in the specified heart rate zone. */
-  duration?: string | undefined;
-}
-export type TimeInHeartRateZoneValueList = Array<TimeInHeartRateZoneValue>;
-/** Represents the result of the rollup of the time in heart rate zone data type. */
-export interface TimeInHeartRateZoneRollupValue {
-  /** List of time spent in each heart rate zone. */
-  timeInHeartRateZones?: TimeInHeartRateZoneValueList | undefined;
-}
-/** Represents the result of the rollup of the user's floors. */
-export interface FloorsRollupValue {
-  /** Sum of the floors count. */
-  countSum?: string | undefined;
-}
-/** Represents the result of the rollup of the body fat data type. */
-export interface BodyFatRollupValue {
-  /** Average body fat percentage. */
-  bodyFatPercentageAvg?: number | undefined;
-}
-/** Represents the result of the rollup of the steps data type. */
-export interface StepsRollupValue {
-  /** Total number of steps in the interval. */
-  countSum?: string | undefined;
-}
-export type ActivityLevelRollupByActivityLevelTypeActivityLevelTypeEnum =
-  | "ACTIVITY_LEVEL_TYPE_UNSPECIFIED"
-  | "SEDENTARY"
-  | "LIGHTLY_ACTIVE"
-  | "MODERATELY_ACTIVE"
-  | "VERY_ACTIVE";
-/** Represents the total duration in a specific activity level type. */
-export interface ActivityLevelRollupByActivityLevelType {
-  /** Total duration in the activity level type. */
-  totalDuration?: string | undefined;
-  /** Activity level type. */
-  activityLevelType?: ActivityLevelRollupByActivityLevelTypeActivityLevelTypeEnum | undefined;
-}
-export type ActivityLevelRollupByActivityLevelTypeList =
-  Array<ActivityLevelRollupByActivityLevelType>;
-/** Represents the result of the rollup of the activity level data type. */
-export interface ActivityLevelRollupValue {
-  /** List of total durations in each activity level type. */
-  activityLevelRollupsByActivityLevelType?: ActivityLevelRollupByActivityLevelTypeList | undefined;
-}
-export type CaloriesInHeartRateZoneValueHeartRateZoneEnum =
-  | "HEART_RATE_ZONE_TYPE_UNSPECIFIED"
-  | "LIGHT"
-  | "MODERATE"
-  | "VIGOROUS"
-  | "PEAK";
-/** Represents the amount of kilocalories burned in a specific heart rate zone. */
-export interface CaloriesInHeartRateZoneValue {
-  /** The heart rate zone. */
-  heartRateZone?: CaloriesInHeartRateZoneValueHeartRateZoneEnum | undefined;
-  /** The amount of kilocalories burned in the specified heart rate zone. */
-  kcal?: number | undefined;
-}
-export type CaloriesInHeartRateZoneValueList = Array<CaloriesInHeartRateZoneValue>;
-/** Represents the result of the rollup of the calories in heart rate zone data type. */
-export interface CaloriesInHeartRateZoneRollupValue {
-  /** List of calories burned in each heart rate zone. */
-  caloriesInHeartRateZones?: CaloriesInHeartRateZoneValueList | undefined;
-}
 /** Represents the result of the rollup of the user's altitude. */
 export interface AltitudeRollupValue {
   /** Sum of the altitude gain in millimeters. */
   gainMillimetersSum?: string | undefined;
-}
-/** Represents the result of the rollup of the speed data type. */
-export interface SpeedRollupValue {
-  /** Average speed in the interval, in millimeters per second. */
-  millimetersPerSecondAvg?: number | undefined;
-}
-/** Represents the result of the rollup of the user's total calories. Note: Queries for the `total-calories` data type must include a time interval filter (such as `total_calories.interval.start_time` or `total_calories.interval.civil_start_time`). The maximum range is 14 days. Example filter query: `total_calories.interval.start_time >= "2026-04-20T00:00:00Z" AND total_calories.interval.start_time < "2026-04-21T00:00:00Z"` */
-export interface TotalCaloriesRollupValue {
-  /** Sum of the total calories in kilocalories. */
-  kcalSum?: number | undefined;
-}
-/** Represents the result of the rollup of the core body temperature data type. */
-export interface CoreBodyTemperatureRollupValue {
-  /** Maximum core body temperature in Celsius. */
-  temperatureCelsiusMax?: number | undefined;
-  /** Minimum core body temperature in Celsius. */
-  temperatureCelsiusMin?: number | undefined;
-  /** Average core body temperature in Celsius. */
-  temperatureCelsiusAvg?: number | undefined;
-}
-/** Represents the result of the rollup of the active zone minutes data type. */
-export interface ActiveZoneMinutesRollupValue {
-  /** Active zone minutes in `HeartRateZone.FAT_BURN`. */
-  sumInFatBurnHeartZone?: string | undefined;
-  /** Active zone minutes in `HeartRateZone.CARDIO`. */
-  sumInCardioHeartZone?: string | undefined;
-  /** Active zone minutes in `HeartRateZone.PEAK`. */
-  sumInPeakHeartZone?: string | undefined;
-}
-/** Represents the result of the rollup of the user's sedentary periods. */
-export interface SedentaryPeriodRollupValue {
-  /** The total time user spent sedentary during the interval. */
-  durationSum?: string | undefined;
-}
-/** Represents the result of the rollup of active energy burned. */
-export interface ActiveEnergyBurnedRollupValue {
-  /** Output only. Sum of the active energy burned in kilocalories. */
-  kcalSum?: number | undefined;
-}
-/** Represents the result of the rollup of the heart rate data type. */
-export interface HeartRateRollupValue {
-  /** The average heart rate value in the interval. */
-  beatsPerMinuteAvg?: number | undefined;
-  /** The maximum heart rate value in the interval. */
-  beatsPerMinuteMax?: number | undefined;
-  /** The minimum heart rate value in the interval. */
-  beatsPerMinuteMin?: number | undefined;
-}
-export type ActiveMinutesRollupByActivityLevelActivityLevelEnum =
-  | "ACTIVITY_LEVEL_UNSPECIFIED"
-  | "LIGHT"
-  | "MODERATE"
-  | "VIGOROUS";
-/** Active minutes by activity level. */
-export interface ActiveMinutesRollupByActivityLevel {
-  /** Number of whole minutes spent in activity. */
-  activeMinutesSum?: string | undefined;
-  /** The level of activity. */
-  activityLevel?: ActiveMinutesRollupByActivityLevelActivityLevelEnum | undefined;
-}
-export type ActiveMinutesRollupByActivityLevelList = Array<ActiveMinutesRollupByActivityLevel>;
-/** Represents the result of the rollup of the active minutes data type. */
-export interface ActiveMinutesRollupValue {
-  /** Active minutes by activity level. At most one record per activity level is allowed. */
-  activeMinutesRollupByActivityLevel?: ActiveMinutesRollupByActivityLevelList | undefined;
-}
-/** Represents the result of the rollup of the mindfulness session data type. */
-export interface MindfulnessSessionRollupValue {
-  /** Number of mindfulness sessions in the interval. */
-  sessionCount?: string | undefined;
-}
-/** Represents the result of the rollup of the weight data type. */
-export interface WeightRollupValue {
-  /** Average weight in grams. */
-  weightGramsAvg?: number | undefined;
-}
-/** Represents the result of the rollup of the swim lengths data type. */
-export interface SwimLengthsDataRollupValue {
-  /** Total number of swim strokes in the interval. */
-  strokeCountSum?: string | undefined;
-}
-/** Represents the result of the rollup of the user's daily heart rate variability personal range. */
-export interface RunVO2MaxRollupValue {
-  /** Minimum value of run VO2 max in the interval.. */
-  rateMin?: number | undefined;
-  /** Average value of run VO2 max in the interval. */
-  rateAvg?: number | undefined;
-  /** Maximum value of run VO2 max in the interval. */
-  rateMax?: number | undefined;
-}
-/** Represents the rollup value for the daily resting heart rate data type. */
-export interface RestingHeartRatePersonalRangeRollupValue {
-  /** The upper bound of the user's daily resting heart rate personal range. */
-  beatsPerMinuteMax?: number | undefined;
-  /** The lower bound of the user's daily resting heart rate personal range. */
-  beatsPerMinuteMin?: number | undefined;
-}
-/** Represents the result of the rollup of the step cadence data type. */
-export interface StepCadenceRollupValue {
-  /** Average step cadence in the interval, in steps per minute. */
-  stepsPerMinuteAvg?: number | undefined;
 }
 /** Represents the result of the rollup of the stride length data type. */
 export interface StrideLengthRollupValue {
   /** Average stride length in the interval, in millimeters. */
   millimetersAvg?: number | undefined;
 }
-/** Represents the result of the rollup of the user's daily heart rate variability personal range. */
-export interface HeartRateVariabilityPersonalRangeRollupValue {
-  /** The lower bound of the user's average heart rate variability personal range. */
-  averageHeartRateVariabilityMillisecondsMin?: number | undefined;
-  /** The upper bound of the user's average heart rate variability personal range. */
-  averageHeartRateVariabilityMillisecondsMax?: number | undefined;
+/** Represents the result of the rollup of the active zone minutes data type. */
+export interface ActiveZoneMinutesRollupValue {
+  /** Active zone minutes in `HeartRateZone.PEAK`. */
+  sumInPeakHeartZone?: string | undefined;
+  /** Active zone minutes in `HeartRateZone.CARDIO`. */
+  sumInCardioHeartZone?: string | undefined;
+  /** Active zone minutes in `HeartRateZone.FAT_BURN`. */
+  sumInFatBurnHeartZone?: string | undefined;
 }
 export type VolumeQuantityRollupUserProvidedUnitLastEnum =
   | "VOLUME_UNIT_UNSPECIFIED"
@@ -2349,6 +2167,202 @@ export interface HydrationLogRollupValue {
   /** Rollup for amount consumed. */
   amountConsumed?: VolumeQuantityRollup | undefined;
 }
+/** Represents the result of the rollup of the blood glucose data type. LINT: LEGACY_NAMES */
+export interface BloodGlucoseRollupValue {
+  /** Average blood glucose level in mg/dL. */
+  bloodGlucoseMilligramsPerDeciliterAvg?: number | undefined;
+}
+/** Represents the result of the rollup of the mindfulness session data type. */
+export interface MindfulnessSessionRollupValue {
+  /** Number of mindfulness sessions in the interval. */
+  sessionCount?: string | undefined;
+}
+/** Represents the result of the rollup of the user's floors. */
+export interface FloorsRollupValue {
+  /** Sum of the floors count. */
+  countSum?: string | undefined;
+}
+export type ActivityLevelRollupByActivityLevelTypeActivityLevelTypeEnum =
+  | "ACTIVITY_LEVEL_TYPE_UNSPECIFIED"
+  | "SEDENTARY"
+  | "LIGHTLY_ACTIVE"
+  | "MODERATELY_ACTIVE"
+  | "VERY_ACTIVE";
+/** Represents the total duration in a specific activity level type. */
+export interface ActivityLevelRollupByActivityLevelType {
+  /** Activity level type. */
+  activityLevelType?: ActivityLevelRollupByActivityLevelTypeActivityLevelTypeEnum | undefined;
+  /** Total duration in the activity level type. */
+  totalDuration?: string | undefined;
+}
+export type ActivityLevelRollupByActivityLevelTypeList =
+  Array<ActivityLevelRollupByActivityLevelType>;
+/** Represents the result of the rollup of the activity level data type. */
+export interface ActivityLevelRollupValue {
+  /** List of total durations in each activity level type. */
+  activityLevelRollupsByActivityLevelType?: ActivityLevelRollupByActivityLevelTypeList | undefined;
+}
+export type ActiveMinutesRollupByActivityLevelActivityLevelEnum =
+  | "ACTIVITY_LEVEL_UNSPECIFIED"
+  | "LIGHT"
+  | "MODERATE"
+  | "VIGOROUS";
+/** Active minutes by activity level. */
+export interface ActiveMinutesRollupByActivityLevel {
+  /** The level of activity. */
+  activityLevel?: ActiveMinutesRollupByActivityLevelActivityLevelEnum | undefined;
+  /** Number of whole minutes spent in activity. */
+  activeMinutesSum?: string | undefined;
+}
+export type ActiveMinutesRollupByActivityLevelList = Array<ActiveMinutesRollupByActivityLevel>;
+/** Represents the result of the rollup of the active minutes data type. */
+export interface ActiveMinutesRollupValue {
+  /** Active minutes by activity level. At most one record per activity level is allowed. */
+  activeMinutesRollupByActivityLevel?: ActiveMinutesRollupByActivityLevelList | undefined;
+}
+/** Represents the result of the rollup of the user's daily heart rate variability personal range. */
+export interface RunVO2MaxRollupValue {
+  /** Average value of run VO2 max in the interval. */
+  rateAvg?: number | undefined;
+  /** Minimum value of run VO2 max in the interval.. */
+  rateMin?: number | undefined;
+  /** Maximum value of run VO2 max in the interval. */
+  rateMax?: number | undefined;
+}
+/** Represents the rollup value for the daily resting heart rate data type. */
+export interface RestingHeartRatePersonalRangeRollupValue {
+  /** The lower bound of the user's daily resting heart rate personal range. */
+  beatsPerMinuteMin?: number | undefined;
+  /** The upper bound of the user's daily resting heart rate personal range. */
+  beatsPerMinuteMax?: number | undefined;
+}
+/** Represents the result of the rollup of the user's daily heart rate variability personal range. */
+export interface HeartRateVariabilityPersonalRangeRollupValue {
+  /** The upper bound of the user's average heart rate variability personal range. */
+  averageHeartRateVariabilityMillisecondsMax?: number | undefined;
+  /** The lower bound of the user's average heart rate variability personal range. */
+  averageHeartRateVariabilityMillisecondsMin?: number | undefined;
+}
+/** Represents the result of the rollup of the user's total calories. Note: Queries for the `total-calories` data type must include a time interval filter (such as `total_calories.interval.start_time` or `total_calories.interval.civil_start_time`). The maximum range is 14 days. Example filter query: `total_calories.interval.start_time >= "2026-04-20T00:00:00Z" AND total_calories.interval.start_time < "2026-04-21T00:00:00Z"` */
+export interface TotalCaloriesRollupValue {
+  /** Sum of the total calories in kilocalories. */
+  kcalSum?: number | undefined;
+}
+/** Represents the result of the rollup of the step cadence data type. */
+export interface StepCadenceRollupValue {
+  /** Average step cadence in the interval, in steps per minute. */
+  stepsPerMinuteAvg?: number | undefined;
+}
+export type TimeInHeartRateZoneValueHeartRateZoneEnum =
+  | "HEART_RATE_ZONE_TYPE_UNSPECIFIED"
+  | "LIGHT"
+  | "MODERATE"
+  | "VIGOROUS"
+  | "PEAK";
+/** Represents the total time spent in a specific heart rate zone. */
+export interface TimeInHeartRateZoneValue {
+  /** The total time spent in the specified heart rate zone. */
+  duration?: string | undefined;
+  /** The heart rate zone. */
+  heartRateZone?: TimeInHeartRateZoneValueHeartRateZoneEnum | undefined;
+}
+export type TimeInHeartRateZoneValueList = Array<TimeInHeartRateZoneValue>;
+/** Represents the result of the rollup of the time in heart rate zone data type. */
+export interface TimeInHeartRateZoneRollupValue {
+  /** List of time spent in each heart rate zone. */
+  timeInHeartRateZones?: TimeInHeartRateZoneValueList | undefined;
+}
+/** Represents the result of the rollup of the swim lengths data type. */
+export interface SwimLengthsDataRollupValue {
+  /** Total number of swim strokes in the interval. */
+  strokeCountSum?: string | undefined;
+}
+/** Result of the rollup of the user's distance. */
+export interface DistanceRollupValue {
+  /** Sum of the distance in millimeters. */
+  millimetersSum?: string | undefined;
+}
+/** Represents the result of the rollup of the weight data type. */
+export interface WeightRollupValue {
+  /** Average weight in grams. */
+  weightGramsAvg?: number | undefined;
+}
+/** Represents the result of the rollup of the running vertical oscillation data type. */
+export interface RunningVerticalOscillationRollupValue {
+  /** Average running vertical oscillation in the interval, in millimeters. */
+  millimetersAvg?: number | undefined;
+}
+/** Represents the result of the rollup of the speed data type. */
+export interface SpeedRollupValue {
+  /** Average speed in the interval, in millimeters per second. */
+  millimetersPerSecondAvg?: number | undefined;
+}
+/** Represents the result of the rollup of the body fat data type. */
+export interface BodyFatRollupValue {
+  /** Average body fat percentage. */
+  bodyFatPercentageAvg?: number | undefined;
+}
+/** Represents the result of the rollup of the steps data type. */
+export interface StepsRollupValue {
+  /** Total number of steps in the interval. */
+  countSum?: string | undefined;
+}
+/** Represents the result of the rollup of the core body temperature data type. */
+export interface CoreBodyTemperatureRollupValue {
+  /** Average core body temperature in Celsius. */
+  temperatureCelsiusAvg?: number | undefined;
+  /** Minimum core body temperature in Celsius. */
+  temperatureCelsiusMin?: number | undefined;
+  /** Maximum core body temperature in Celsius. */
+  temperatureCelsiusMax?: number | undefined;
+}
+export type CaloriesInHeartRateZoneValueHeartRateZoneEnum =
+  | "HEART_RATE_ZONE_TYPE_UNSPECIFIED"
+  | "LIGHT"
+  | "MODERATE"
+  | "VIGOROUS"
+  | "PEAK";
+/** Represents the amount of kilocalories burned in a specific heart rate zone. */
+export interface CaloriesInHeartRateZoneValue {
+  /** The heart rate zone. */
+  heartRateZone?: CaloriesInHeartRateZoneValueHeartRateZoneEnum | undefined;
+  /** The amount of kilocalories burned in the specified heart rate zone. */
+  kcal?: number | undefined;
+}
+export type CaloriesInHeartRateZoneValueList = Array<CaloriesInHeartRateZoneValue>;
+/** Represents the result of the rollup of the calories in heart rate zone data type. */
+export interface CaloriesInHeartRateZoneRollupValue {
+  /** List of calories burned in each heart rate zone. */
+  caloriesInHeartRateZones?: CaloriesInHeartRateZoneValueList | undefined;
+}
+/** Represents the result of the rollup of the heart rate data type. */
+export interface HeartRateRollupValue {
+  /** The average heart rate value in the interval. */
+  beatsPerMinuteAvg?: number | undefined;
+  /** The maximum heart rate value in the interval. */
+  beatsPerMinuteMax?: number | undefined;
+  /** The minimum heart rate value in the interval. */
+  beatsPerMinuteMin?: number | undefined;
+}
+/** Represents the result of the rollup of active energy burned. */
+export interface ActiveEnergyBurnedRollupValue {
+  /** Output only. Sum of the active energy burned in kilocalories. */
+  kcalSum?: number | undefined;
+}
+export type EnergyQuantityRollupUserProvidedUnitLastEnum =
+  | "ENERGY_UNIT_UNSPECIFIED"
+  | "JOULE"
+  | "KILOJOULE"
+  | "KILOCALORIE"
+  | "SMALL_CALORIE"
+  | "CALORIE";
+/** Rollup for the energy quantity. */
+export interface EnergyQuantityRollup {
+  /** Required. The sum of the energy in kilocalories. */
+  kcalSum?: number | undefined;
+  /** Optional. The user provided unit on the last element. */
+  userProvidedUnitLast?: EnergyQuantityRollupUserProvidedUnitLastEnum | undefined;
+}
 export type WeightQuantityRollupUserProvidedUnitLastEnum =
   | "WEIGHT_UNIT_UNSPECIFIED"
   | "GRAM"
@@ -2365,20 +2379,6 @@ export interface WeightQuantityRollup {
   userProvidedUnitLast?: WeightQuantityRollupUserProvidedUnitLastEnum | undefined;
   /** Required. The sum of the weight in grams. */
   gramsSum?: number | undefined;
-}
-export type EnergyQuantityRollupUserProvidedUnitLastEnum =
-  | "ENERGY_UNIT_UNSPECIFIED"
-  | "JOULE"
-  | "KILOJOULE"
-  | "KILOCALORIE"
-  | "SMALL_CALORIE"
-  | "CALORIE";
-/** Rollup for the energy quantity. */
-export interface EnergyQuantityRollup {
-  /** Optional. The user provided unit on the last element. */
-  userProvidedUnitLast?: EnergyQuantityRollupUserProvidedUnitLastEnum | undefined;
-  /** Required. The sum of the energy in kilocalories. */
-  kcalSum?: number | undefined;
 }
 export type NutrientQuantityRollupNutrientEnum =
   | "NUTRIENT_UNSPECIFIED"
@@ -2431,84 +2431,84 @@ export interface NutrientQuantityRollup {
 export type NutrientQuantityRollupList = Array<NutrientQuantityRollup>;
 /** Represents the result of the rollup of the nutrition log data type. */
 export interface NutritionLogRollupValue {
+  /** Energy rollup. */
+  energy?: EnergyQuantityRollup | undefined;
+  /** Total carbohydrate rollup. */
+  totalCarbohydrate?: WeightQuantityRollup | undefined;
   /** Total fat rollup. */
   totalFat?: WeightQuantityRollup | undefined;
   /** Value Energy from fat rollup. */
   energyFromFat?: EnergyQuantityRollup | undefined;
-  /** Energy rollup. */
-  energy?: EnergyQuantityRollup | undefined;
   /** List of the nutrient roll-ups by the nutrient type. */
   nutrients?: NutrientQuantityRollupList | undefined;
-  /** Total carbohydrate rollup. */
-  totalCarbohydrate?: WeightQuantityRollup | undefined;
 }
-/** Result of the rollup of the user's distance. */
-export interface DistanceRollupValue {
-  /** Sum of the distance in millimeters. */
-  millimetersSum?: string | undefined;
+/** Represents the result of the rollup of the user's sedentary periods. */
+export interface SedentaryPeriodRollupValue {
+  /** The total time user spent sedentary during the interval. */
+  durationSum?: string | undefined;
 }
 /** Value of a daily rollup for a single civil time interval (aggregation window) of reconciled data points from all data sources, excluding those data points that are identified as recorded by wearables in intervals when they were not actually worn. */
 export interface DailyRollupDataPoint {
-  /** Returned by default when rolling up data points from the `blood-glucose` data type. */
-  bloodGlucose?: BloodGlucoseRollupValue | undefined;
-  /** End time of the window this value aggregates over */
-  civilEndTime?: CivilDateTime | undefined;
-  /** Returned by default when rolling up data points from the `running-vertical-oscillation` data type. */
-  runningVerticalOscillation?: RunningVerticalOscillationRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `time-in-heart-rate-zone` data type, or when requested explicitly using the `time-in-heart-rate-zone` rollup type identifier. */
-  timeInHeartRateZone?: TimeInHeartRateZoneRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `floors` data type, or when requested explicitly using the `floors` rollup type identifier. */
-  floors?: FloorsRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `body-fat` data type, or when requested explicitly using the `body-fat` rollup type identifier. */
-  bodyFat?: BodyFatRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `steps` data type, or when requested explicitly using the `steps` rollup type identifier. */
-  steps?: StepsRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `activity-level` data type, or when requested explicitly using the `activity-level` rollup type identifier. */
-  activityLevel?: ActivityLevelRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `calories-in-heart-rate-zone` data type, or when requested explicitly using the `calories-in-heart-rate-zone` rollup type identifier. */
-  caloriesInHeartRateZone?: CaloriesInHeartRateZoneRollupValue | undefined;
   /** Returned by default when rolling up data points from the `altitude` data type, or when requested explicitly using the `altitude` rollup type identifier. */
   altitude?: AltitudeRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `speed` data type. */
-  speed?: SpeedRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `total-calories` data type, or when requested explicitly using the `total-calories` rollup type identifier. */
-  totalCalories?: TotalCaloriesRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `core-body-temperature` data type, or when requested explicitly using the `core-body-temperature` rollup type identifier. */
-  coreBodyTemperature?: CoreBodyTemperatureRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `stride-length` data type. */
+  strideLength?: StrideLengthRollupValue | undefined;
   /** Returned by default when rolling up data points from the `active-zone-minutes` data type, or when requested explicitly using the `active-zone-minutes` rollup type identifier. */
   activeZoneMinutes?: ActiveZoneMinutesRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `sedentary-period` data type, or when requested explicitly using the `sedentary-period` rollup type identifier. */
-  sedentaryPeriod?: SedentaryPeriodRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `active-energy-burned` data type. */
-  activeEnergyBurned?: ActiveEnergyBurnedRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `heart-rate` data type, or when requested explicitly using the `heart-rate` rollup type identifier. */
-  heartRate?: HeartRateRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `active-minutes` data type, or when requested explicitly using the `active-minutes` rollup type identifier. */
-  activeMinutes?: ActiveMinutesRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `hydration-log` data type, or when requested explicitly using the `hydration-log` rollup type identifier. */
+  hydrationLog?: HydrationLogRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `blood-glucose` data type. */
+  bloodGlucose?: BloodGlucoseRollupValue | undefined;
   /** Returned by default when rolling up data points from the `mindfulness-session` data type. */
   mindfulnessSession?: MindfulnessSessionRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `floors` data type, or when requested explicitly using the `floors` rollup type identifier. */
+  floors?: FloorsRollupValue | undefined;
   /** Start time of the window this value aggregates over */
   civilStartTime?: CivilDateTime | undefined;
-  /** Returned by default when rolling up data points from the `weight` data type, or when requested explicitly using the `weight` rollup type identifier. */
-  weight?: WeightRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `swim-lengths-data` data type, or when requested explicitly using the `swim-lengths-data` rollup type identifier. */
-  swimLengthsData?: SwimLengthsDataRollupValue | undefined;
+  /** End time of the window this value aggregates over */
+  civilEndTime?: CivilDateTime | undefined;
+  /** Returned by default when rolling up data points from the `activity-level` data type, or when requested explicitly using the `activity-level` rollup type identifier. */
+  activityLevel?: ActivityLevelRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `active-minutes` data type, or when requested explicitly using the `active-minutes` rollup type identifier. */
+  activeMinutes?: ActiveMinutesRollupValue | undefined;
   /** Returned by default when rolling up data points from the `run-vo2-max` data type, or when requested explicitly using the `run-vo2-max` rollup type identifier. */
   runVo2Max?: RunVO2MaxRollupValue | undefined;
   /** Returned by default when rolling up data points from the `daily-resting-heart-rate` data type, or when requested explicitly using the `resting-heart-rate-personal-range` rollup type identifier. */
   restingHeartRatePersonalRange?: RestingHeartRatePersonalRangeRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `step-cadence` data type. */
-  stepCadence?: StepCadenceRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `stride-length` data type. */
-  strideLength?: StrideLengthRollupValue | undefined;
   /** Returned by default when rolling up data points from the `daily-heart-rate-variability` data type, or when requested explicitly using the `heart-rate-variability-personal-range` rollup type identifier. */
   heartRateVariabilityPersonalRange?: HeartRateVariabilityPersonalRangeRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `hydration-log` data type, or when requested explicitly using the `hydration-log` rollup type identifier. */
-  hydrationLog?: HydrationLogRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `nutrition-log` data type, or when requested explicitly using the `nutrition-log` rollup type identifier. */
-  nutritionLog?: NutritionLogRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `total-calories` data type, or when requested explicitly using the `total-calories` rollup type identifier. */
+  totalCalories?: TotalCaloriesRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `step-cadence` data type. */
+  stepCadence?: StepCadenceRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `time-in-heart-rate-zone` data type, or when requested explicitly using the `time-in-heart-rate-zone` rollup type identifier. */
+  timeInHeartRateZone?: TimeInHeartRateZoneRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `swim-lengths-data` data type, or when requested explicitly using the `swim-lengths-data` rollup type identifier. */
+  swimLengthsData?: SwimLengthsDataRollupValue | undefined;
   /** Returned by default when rolling up data points from the `distance` data type, or when requested explicitly using the `distance` rollup type identifier. */
   distance?: DistanceRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `weight` data type, or when requested explicitly using the `weight` rollup type identifier. */
+  weight?: WeightRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `running-vertical-oscillation` data type. */
+  runningVerticalOscillation?: RunningVerticalOscillationRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `speed` data type. */
+  speed?: SpeedRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `body-fat` data type, or when requested explicitly using the `body-fat` rollup type identifier. */
+  bodyFat?: BodyFatRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `steps` data type, or when requested explicitly using the `steps` rollup type identifier. */
+  steps?: StepsRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `core-body-temperature` data type, or when requested explicitly using the `core-body-temperature` rollup type identifier. */
+  coreBodyTemperature?: CoreBodyTemperatureRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `calories-in-heart-rate-zone` data type, or when requested explicitly using the `calories-in-heart-rate-zone` rollup type identifier. */
+  caloriesInHeartRateZone?: CaloriesInHeartRateZoneRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `heart-rate` data type, or when requested explicitly using the `heart-rate` rollup type identifier. */
+  heartRate?: HeartRateRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `active-energy-burned` data type. */
+  activeEnergyBurned?: ActiveEnergyBurnedRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `nutrition-log` data type, or when requested explicitly using the `nutrition-log` rollup type identifier. */
+  nutritionLog?: NutritionLogRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `sedentary-period` data type, or when requested explicitly using the `sedentary-period` rollup type identifier. */
+  sedentaryPeriod?: SedentaryPeriodRollupValue | undefined;
 }
 export type DailyRollupDataPointList = Array<DailyRollupDataPoint>;
 /** Response containing the list of rolled up data points. */
@@ -2521,10 +2521,10 @@ export interface DailyRollUpDataPointsResponse {
 export interface DeleteProjectsSubscribersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the subscriber to delete. Format: projects/{project}/subscribers/{subscriber} Example: projects/my-project/subscribers/my-subscriber-123 The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated if not provided during creation. */
-  name: string;
   /** Optional. If set to true, any child resources (e.g., subscriptions) will also be deleted. If false (default) and child resources exist, the request will fail. */
   force?: boolean | undefined;
+  /** Required. The name of the subscriber to delete. Format: projects/{project}/subscribers/{subscriber} Example: projects/my-project/subscribers/my-subscriber-123 The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated if not provided during creation. */
+  name: string;
 }
 export interface DeleteProjectsSubscribersSubscriptionsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2537,10 +2537,10 @@ export interface Empty {}
 export interface ExportExerciseTcxUsersDataTypesDataPointsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The resource name of the exercise data point to export. Format: `users/{user}/dataTypes/exercise/dataPoints/{data_point}` Examples: - `users/me/dataTypes/exercise/dataPoints/2026443605080188808` - `users/1234567890/dataTypes/exercise/dataPoints/2026443605080188808` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). The `{data_point}` ID maps to the exercise ID, which is a long integer. */
-  name: string;
   /** Optional. Indicates whether to include the TCX data points when the GPS data is not available. If not specified, defaults to `false` and partial data will not be included. */
   partialData?: boolean | undefined;
+  /** Required. The resource name of the exercise data point to export. Format: `users/{user}/dataTypes/exercise/dataPoints/{data_point}` Examples: - `users/me/dataTypes/exercise/dataPoints/2026443605080188808` - `users/1234567890/dataTypes/exercise/dataPoints/2026443605080188808` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). The `{data_point}` ID maps to the exercise ID, which is a long integer. */
+  name: string;
 }
 /** Represents a Response for exporting exercise data in TCX format. */
 export interface ExportExerciseTcxResponse {
@@ -2555,12 +2555,12 @@ export interface GetIdentityUsersRequest {
 }
 /** Represents details about the Google user's identity. */
 export interface Identity {
-  /** Output only. The legacy Fitbit User identifier. This is the Fitbit ID used in the legacy Fitbit APIs (v1-v3). It can be referenced by clients migrating from the legacy Fitbit APIs to map their existing identifiers to the new Google user ID. It **must not** be used for any other purpose. It is not of any use for new clients using only the Google Health APIs. Valid values are strings of 1-63 characters, and valid characters are lowercase and uppercase letters, numbers, and hyphens. */
-  legacyUserId?: string | undefined;
   /** Output only. The Google User Identifier in the Google Health APIs. It matches the `{user}` resource ID segment in the resource name paths, e.g. `users/{user}/dataTypes/steps`. Valid values are strings of 1-63 characters, and valid characters are lowercase and uppercase letters, numbers, and hyphens. */
   healthUserId?: string | undefined;
   /** Identifier. The resource name of this Identity resource. Format: `users/me/identity` */
   name?: string | undefined;
+  /** Output only. The legacy Fitbit User identifier. This is the Fitbit ID used in the legacy Fitbit APIs (v1-v3). It can be referenced by clients migrating from the legacy Fitbit APIs to map their existing identifiers to the new Google user ID. It **must not** be used for any other purpose. It is not of any use for new clients using only the Google Health APIs. Valid values are strings of 1-63 characters, and valid characters are lowercase and uppercase letters, numbers, and hyphens. */
+  legacyUserId?: string | undefined;
 }
 export interface GetIrnProfileUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2570,14 +2570,14 @@ export interface GetIrnProfileUsersRequest {
 }
 /** Irregular Rhythm Notifications (IRN) Profile details. The Irregular Rhythm Notifications (IRN) feature checks for signs of atrial fibrillation (AFib). The IrnProfile details include information about the user's onboarding status, enrollment status, and the last update time of analyzable data for this feature. */
 export interface IrnProfile {
+  /** Required. Whether or not the user has onboarded onto the IRN feature. */
+  onboardingStatus?: boolean | undefined;
   /** Identifier. The resource name of this IrnProfile resource. Format: `users/{user}/irnProfile` Example: `users/1234567890/irnProfile` or `users/me/irnProfile` The {user} ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user. */
   name?: string | undefined;
   /** Output only. The timestamp of the last piece of analyzable data synced by the user. */
   updateTime?: string | undefined;
   /** Required. Whether or not the user is currently enrolled in having their data processed for IRN alerts. */
   enrollmentStatus?: boolean | undefined;
-  /** Required. Whether or not the user has onboarded onto the IRN feature. */
-  onboardingStatus?: boolean | undefined;
 }
 export interface GetProfileUsersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2587,18 +2587,18 @@ export interface GetProfileUsersRequest {
 }
 /** Profile details. */
 export interface Profile {
-  /** Optional. The age in years based on the user's birth date. Updates to this field are currently not supported. */
-  age?: number | undefined;
-  /** Output only. The automatically calculated running stride length, in millimeters. The user must consent to the following access scope to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly` */
-  autoRunningStrideLengthMm?: number | undefined;
   /** Optional. The user's user configured walking stride length, in millimeters. The user must consent to the following access scope to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly` */
   userConfiguredWalkingStrideLengthMm?: number | undefined;
+  /** Output only. The automatically calculated running stride length, in millimeters. The user must consent to the following access scope to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly` */
+  autoRunningStrideLengthMm?: number | undefined;
+  /** Optional. The age in years based on the user's birth date. Updates to this field are currently not supported. */
+  age?: number | undefined;
   /** Optional. The user's user configured running stride length, in millimeters. The user must consent to the following access scope to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly` */
   userConfiguredRunningStrideLengthMm?: number | undefined;
-  /** Identifier. The resource name of this Profile resource. Format: `users/{user}/profile` Example: `users/1234567890/profile` or `users/me/profile` The {user} ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user. This field is read-only. */
-  name?: string | undefined;
   /** Output only. The date the user created their account. Updates to this field are currently not supported. */
   membershipStartDate?: Health_Date | undefined;
+  /** Identifier. The resource name of this Profile resource. Format: `users/{user}/profile` Example: `users/1234567890/profile` or `users/me/profile` The {user} ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user. This field is read-only. */
+  name?: string | undefined;
   /** Output only. The automatically calculated walking stride length, in millimeters. The user must consent to the following access scope to access this field: - `https://www.googleapis.com/auth/googlehealth.activity_and_fitness.readonly` */
   autoWalkingStrideLengthMm?: number | undefined;
 }
@@ -2608,84 +2608,84 @@ export interface GetSettingsUsersRequest {
   /** Required. The name of the Settings. Format: `users/me/settings`. */
   name: string;
 }
-export type SettingsStrideLengthRunningTypeEnum =
-  | "STRIDE_LENGTH_TYPE_UNSPECIFIED"
-  | "STRIDE_LENGTH_TYPE_DEFAULT"
-  | "STRIDE_LENGTH_TYPE_MANUAL"
-  | "STRIDE_LENGTH_TYPE_AUTO";
-export type SettingsHeightUnitEnum =
-  | "HEIGHT_UNIT_UNSPECIFIED"
-  | "HEIGHT_UNIT_INCHES"
-  | "HEIGHT_UNIT_CENTIMETERS";
-export type SettingsStrideLengthWalkingTypeEnum =
-  | "STRIDE_LENGTH_TYPE_UNSPECIFIED"
-  | "STRIDE_LENGTH_TYPE_DEFAULT"
-  | "STRIDE_LENGTH_TYPE_MANUAL"
-  | "STRIDE_LENGTH_TYPE_AUTO";
-export type SettingsDistanceUnitEnum =
-  | "DISTANCE_UNIT_UNSPECIFIED"
-  | "DISTANCE_UNIT_MILES"
-  | "DISTANCE_UNIT_KILOMETERS";
-export type SettingsSwimUnitEnum = "SWIM_UNIT_UNSPECIFIED" | "SWIM_UNIT_METERS" | "SWIM_UNIT_YARDS";
 export type SettingsGlucoseUnitEnum =
   | "GLUCOSE_UNIT_UNSPECIFIED"
   | "GLUCOSE_UNIT_MG_DL"
   | "GLUCOSE_UNIT_MMOL_L";
-export type SettingsTemperatureUnitEnum =
-  | "TEMPERATURE_UNIT_UNSPECIFIED"
-  | "TEMPERATURE_UNIT_CELSIUS"
-  | "TEMPERATURE_UNIT_FAHRENHEIT";
-export type SettingsWaterUnitEnum =
-  | "WATER_UNIT_UNSPECIFIED"
-  | "WATER_UNIT_ML"
-  | "WATER_UNIT_FL_OZ"
-  | "WATER_UNIT_CUP";
+export type SettingsHeightUnitEnum =
+  | "HEIGHT_UNIT_UNSPECIFIED"
+  | "HEIGHT_UNIT_INCHES"
+  | "HEIGHT_UNIT_CENTIMETERS";
 export type SettingsWeightUnitEnum =
   | "WEIGHT_UNIT_UNSPECIFIED"
   | "WEIGHT_UNIT_POUNDS"
   | "WEIGHT_UNIT_STONE"
   | "WEIGHT_UNIT_KILOGRAMS";
+export type SettingsSwimUnitEnum = "SWIM_UNIT_UNSPECIFIED" | "SWIM_UNIT_METERS" | "SWIM_UNIT_YARDS";
+export type SettingsTemperatureUnitEnum =
+  | "TEMPERATURE_UNIT_UNSPECIFIED"
+  | "TEMPERATURE_UNIT_CELSIUS"
+  | "TEMPERATURE_UNIT_FAHRENHEIT";
+export type SettingsDistanceUnitEnum =
+  | "DISTANCE_UNIT_UNSPECIFIED"
+  | "DISTANCE_UNIT_MILES"
+  | "DISTANCE_UNIT_KILOMETERS";
+export type SettingsWaterUnitEnum =
+  | "WATER_UNIT_UNSPECIFIED"
+  | "WATER_UNIT_ML"
+  | "WATER_UNIT_FL_OZ"
+  | "WATER_UNIT_CUP";
+export type SettingsStrideLengthRunningTypeEnum =
+  | "STRIDE_LENGTH_TYPE_UNSPECIFIED"
+  | "STRIDE_LENGTH_TYPE_DEFAULT"
+  | "STRIDE_LENGTH_TYPE_MANUAL"
+  | "STRIDE_LENGTH_TYPE_AUTO";
+export type SettingsStrideLengthWalkingTypeEnum =
+  | "STRIDE_LENGTH_TYPE_UNSPECIFIED"
+  | "STRIDE_LENGTH_TYPE_DEFAULT"
+  | "STRIDE_LENGTH_TYPE_MANUAL"
+  | "STRIDE_LENGTH_TYPE_AUTO";
 /** Settings details. */
 export interface Settings {
-  /** Optional. The stride length type defined in the user's account settings for running. Updates to this field are currently not supported. */
-  strideLengthRunningType?: SettingsStrideLengthRunningTypeEnum | (string & {}) | undefined;
-  /** Optional. The user's timezone offset relative to UTC. Updates to this field are currently not supported. */
-  utcOffset?: string | undefined;
-  /** Optional. The locale defined in the user's account settings. Updates to this field are currently not supported. */
-  languageLocale?: string | undefined;
-  /** Optional. The timezone defined in the user's account settings. This follows the IANA [Time Zone Database](https://www.iana.org/time-zones). Updates to this field are currently not supported. */
-  timeZone?: string | undefined;
-  /** Identifier. The resource name of this Settings resource. Format: `users/{user}/settings` Example: `users/1234567890/settings` or `users/me/settings` The {user} ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user. This field is read-only. */
-  name?: string | undefined;
-  /** Optional. The measurement unit defined in the user's account settings. */
-  heightUnit?: SettingsHeightUnitEnum | (string & {}) | undefined;
-  /** Optional. The stride length type defined in the user's account settings for walking. Updates to this field are currently not supported. */
-  strideLengthWalkingType?: SettingsStrideLengthWalkingTypeEnum | (string & {}) | undefined;
-  /** Optional. The measurement unit defined in the user's account settings. */
-  distanceUnit?: SettingsDistanceUnitEnum | (string & {}) | undefined;
-  /** Optional. The measurement unit defined in the user's account settings. */
-  swimUnit?: SettingsSwimUnitEnum | (string & {}) | undefined;
   /** Optional. The measurement unit defined in the user's account settings. */
   glucoseUnit?: SettingsGlucoseUnitEnum | (string & {}) | undefined;
-  /** Optional. True if the user's stride length is determined automatically. Updates to this field are currently not supported. */
-  autoStrideEnabled?: boolean | undefined;
-  /** Optional. The measurement unit defined in the user's account settings. */
-  temperatureUnit?: SettingsTemperatureUnitEnum | (string & {}) | undefined;
   /** Output only. The food language code derived from the user's food database. Possible values: `'en-US'`, `'en-GB'`, `'de-DE'`, `'es-ES'`, `'fr-FR'`, `'zh-CN'`, `'zh-TW'`, `'ja-JP'`, `'en-AU'`, `'en-CA'`, `'it-IT'`, `'ko-KR'`, `'es-MX'`, `'en-IN'`, `'en-SG'`, `'en-PH'`, `'en-IE'`, `'fr-CA'`. Updates to this field are currently not supported. */
   foodLanguageCode?: string | undefined;
   /** Optional. The measurement unit defined in the user's account settings. */
-  waterUnit?: SettingsWaterUnitEnum | (string & {}) | undefined;
+  heightUnit?: SettingsHeightUnitEnum | (string & {}) | undefined;
+  /** Optional. The locale defined in the user's account settings. Updates to this field are currently not supported. */
+  languageLocale?: string | undefined;
+  /** Optional. The user's timezone offset relative to UTC. Updates to this field are currently not supported. */
+  utcOffset?: string | undefined;
+  /** Identifier. The resource name of this Settings resource. Format: `users/{user}/settings` Example: `users/1234567890/settings` or `users/me/settings` The {user} ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user. This field is read-only. */
+  name?: string | undefined;
   /** Optional. The measurement unit defined in the user's account settings. */
   weightUnit?: SettingsWeightUnitEnum | (string & {}) | undefined;
+  /** Optional. The measurement unit defined in the user's account settings. */
+  swimUnit?: SettingsSwimUnitEnum | (string & {}) | undefined;
+  /** Optional. The measurement unit defined in the user's account settings. */
+  temperatureUnit?: SettingsTemperatureUnitEnum | (string & {}) | undefined;
+  /** Optional. The measurement unit defined in the user's account settings. */
+  distanceUnit?: SettingsDistanceUnitEnum | (string & {}) | undefined;
+  /** Optional. True if the user's stride length is determined automatically. Updates to this field are currently not supported. */
+  autoStrideEnabled?: boolean | undefined;
+  /** Optional. The measurement unit defined in the user's account settings. */
+  waterUnit?: SettingsWaterUnitEnum | (string & {}) | undefined;
+  /** Optional. The stride length type defined in the user's account settings for running. Updates to this field are currently not supported. */
+  strideLengthRunningType?: SettingsStrideLengthRunningTypeEnum | (string & {}) | undefined;
+  /** Optional. The timezone defined in the user's account settings. This follows the IANA [Time Zone Database](https://www.iana.org/time-zones). Updates to this field are currently not supported. */
+  timeZone?: string | undefined;
+  /** Optional. The stride length type defined in the user's account settings for walking. Updates to this field are currently not supported. */
+  strideLengthWalkingType?: SettingsStrideLengthWalkingTypeEnum | (string & {}) | undefined;
 }
 /** Represents the POST body contained in a GetShlManifestRequest This message is nested to represent that See https://build.fhir.org/ig/HL7/smart-health-cards-and-links/links-specification.html#smart-health-link-manifest-request */
 export interface ManifestParams {
-  /** Required. A string describing the recipient (e.g.,the name of an organization or person) suitable for display to the Receiving User */
-  recipient?: string | undefined;
   /** Optional. */
   passcode?: string | undefined;
   /** Optional. Integer upper bound on the length of embedded payloads */
   embeddedLengthMax?: number | undefined;
+  /** Required. A string describing the recipient (e.g.,the name of an organization or person) suitable for display to the Receiving User */
+  recipient?: string | undefined;
 }
 export interface GetShlManifestShlMRequest extends ManifestParams {
   /** Selector specifying which fields to include in a partial response. */
@@ -2695,20 +2695,20 @@ export interface GetShlManifestShlMRequest extends ManifestParams {
 }
 /** Message that represents an arbitrary HTTP body. It should only be used for payload formats that can't be represented as JSON, such as raw binary or an HTML page. This message can be used both in streaming and non-streaming API methods in the request as well as the response. It can be used as a top-level request field, which is convenient if one wants to extract parameters from either the URL or HTTP template into the request fields and also want access to the raw HTTP body. Example: message GetResourceRequest { // A unique request id. string request_id = 1; // The raw HTTP body is bound to this field. google.api.HttpBody http_body = 2; } service ResourceService { rpc GetResource(GetResourceRequest) returns (google.api.HttpBody); rpc UpdateResource(google.api.HttpBody) returns (google.protobuf.Empty); } Example with streaming methods: service CaldavService { rpc GetCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); rpc UpdateCalendar(stream google.api.HttpBody) returns (stream google.api.HttpBody); } Use of this type only changes how the request and response bodies are handled, all other features will continue to work unchanged. */
 export interface HttpBody {
-  /** Application specific response metadata. Must be set in the first response for streaming APIs. */
-  extensions?: DocumentMapList | undefined;
   /** The HTTP Content-Type header value specifying the content type of the body. */
   contentType?: string | undefined;
   /** The HTTP request/response body as raw binary. */
   data?: string | undefined;
+  /** Application specific response metadata. Must be set in the first response for streaming APIs. */
+  extensions?: DocumentMapList | undefined;
 }
 export interface GetShlRRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. External ID mapping to a URL token that resolves to a SMART Health Link. */
-  externalShlId: string;
   /** Required. Encoded, encrypted message containing resource access details */
   resourceToken: string;
+  /** Required. External ID mapping to a URL token that resolves to a SMART Health Link. */
+  externalShlId: string;
 }
 export interface GetUsersDataTypesDataPointsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2727,20 +2727,20 @@ export type PairedDeviceDeviceTypeEnum = "DEVICE_TYPE_UNSPECIFIED" | "TRACKER" |
 export interface PairedDevice {
   /** Output only. The product name of the device */
   deviceVersion?: string | undefined;
+  /** Output only. The device type. Supported: TRACKER | SCALE */
+  deviceType?: PairedDeviceDeviceTypeEnum | undefined;
+  /** Output only. Mac ID number of the device. */
+  macAddress?: string | undefined;
   /** Output only. The battery status of the device. Supported: High | Medium | Low | Empty */
   batteryStatus?: string | undefined;
   /** Identifier. The resource name of this Device resource. Format: `users/{user}/pairedDevices/{paired_device}` Example: `users/1234567890/pairedDevices/123` or `users/me/pairedDevices/123` */
   name?: string | undefined;
-  /** Output only. The device type. Supported: TRACKER | SCALE */
-  deviceType?: PairedDeviceDeviceTypeEnum | undefined;
-  /** Output only. Lists of unique features supported by the device. Comprehensive list of supported features: **Fitness Tracking** - `ACTIVE_MINUTES`: Legacy active minutes. - `AUTOSTRIDE`: Automatic stride length calculation. - `BIKE_ONBOARDING`: Cycling UI support. - `CALORIES`: Daily burned calories. - `DISTANCE`: Daily distance tracking. - `ELEVATION`: Floors climbed. - `INACTIVITY_ALERTS`: Reminders to move. - `SEDENTARY_TIME`: Tracks inactive time. - `STEPS`: Daily steps. - `SWIM`: Swim tracking (laps/strokes). - `AUTORUN`: Automatic run detection. - `ACTIVE_ZONE_MINUTES`: Active Zone Minutes (AZM). **Heart Rate & Health** - `HEART_RATE`: Continuous heart rate (PPG). - `BAT_SIGNAL`: High/Low Heart Rate Alerts. **Advanced Sensors** - `SPO2`: Blood oxygen saturation. - `NIGHTTIME_OXYGEN_SATURATION`: Sleep SpO2. - `ESTIMATED_OXYGEN_VARIATION`: Estimated Oxygen Variation. - `EDA`: Electrodermal Activity (stress). - `SKIN_TEMPERATURE`: Skin temperature variation. - `INTERNAL_DEVICE_TEMPERATURE`: Internal device temperature. **Sleep & Wellness** - `SLEEP`: Basic sleep tracking. - `SMART_SLEEP`: Advanced sleep tracking (stages/score). - `BEDTIME_REMINDER`: Bedtime reminders. - `SOUNDSCAPE`: Snore and noise detection. **Advanced Workouts** - `WB`: Custom Workout Builder. - `AUTOCUES`: Auto Cues / Auto Lap. - `DWR_RUN`: Daily Run Recommendations. - `ADVANCED_RUNNING`: Advanced Running Dynamics (e.g., GCT, VO). **GPS & Location** - `GPS`: Built-in GPS. - `CONNECTED_GPS`: Connected GPS (uses phone). - `LOCATION_HINT`: Location helper. **Payments & NFC** - `PAYMENTS`: NFC payments (Fitbit Pay/Google Wallet). - `FELICA`: FeliCa support (Japan payments/transit). **Activity Detection** - `GROK`: SmartTrack automatic activity detection. - `RETRO_AR`: Retroactive Activity Recognition prompts. **Smart Features & UI** - `ALARMS`: Silent alarms. - `BLE_MUSIC_CONTROL`: BLE music control. - `MUSIC`: Direct music storage/control. - `YOUTUBE_MUSIC_SUPPORTED`: YouTube Music support. - `GALLERY`: App Gallery. - `TUTORIAL_SUPPORTED`: On-screen tutorials. - `SMILEY_EMOTE`: Legacy Zip face. - `MOBILE_TO_DEVICE_DEEPLINK`: Mobile to device settings deep link. - `HIDE_GALLERY`: Option to hide Gallery. - `HIDE_GOAL_SELECTION`: Option to hide goal selection. - `DIGITAL_WARRANTY_SUPPORTED`: Digital warranty display. - `DIRECT_DEVICE_SETTINGS_SUPPORTED`: Direct device settings management. **Gym HR Broadcasting** - `ASPEN_SUPPORTED`: Broadcast HR to gym equipment. - `ASPEN_REMOTE_UI_SUPPORTED`: Remote UI for HR sharing. **Privacy & Security** - `FINITE_IMPROBABILITY`: BLE Resolvable Private Address (RPA) privacy. - `DOMAIN_KEY_SYNC`: Domain key synchronization. **BLE Protocol** - `BONDING`: Secure BLE bonding. - `ADVERTISES_SERIAL`: Advertises serial number. - `STATUS_CHARACTERISTIC`: BLE Status Characteristic. - `TRACKER_CHANNEL_CHARACTERISTIC`: BLE Tracker Channel Characteristic. - `PING_CHARACTERISTIC`: BLE Ping Characteristic. **Cellular & Wi-Fi** - `MOBILE_DATA`: LTE cellular support. - `SINGLE_AP_WIFI`: Single AP Wi-Fi. - `MULTI_AP_WIFI`: Multi AP Wi-Fi. - `WIFI_FWUP`: Firmware updates over Wi-Fi. **Data Sync & Transfer** - `APP_SYNC`: Background app sync. - `LIVE_DATA`: Real-time data streaming. - `EVENT_BASED_SYNC_SUPPORTED`: Event-based sync. - `TIME_SERVICE`: Time synchronization service. - `REMOTE_FILE_PROVIDER`: Remote file transfer. - `DIRECT_COMMS_ALARMS`: Direct communication for alarms. - `DIRECT_COMMS_EXERCISE`: Direct communication for exercise. - `DIRECT_COMMS_BATTERY_ALERTS`: Direct communication for battery alerts. **Google Integrations** - `PARROT_TREE_SUPPORTED`: Find My Device support. */
-  features?: StringList | undefined;
-  /** Output only. Mac ID number of the device. */
-  macAddress?: string | undefined;
   /** Output only. The time of last sync with the Fitbit mobile application. */
   lastSyncTime?: string | undefined;
   /** Output only. The battery level of the device. */
   batteryLevel?: number | undefined;
+  /** Output only. Lists of unique features supported by the device. Comprehensive list of supported features: **Fitness Tracking** - `ACTIVE_MINUTES`: Legacy active minutes. - `AUTOSTRIDE`: Automatic stride length calculation. - `BIKE_ONBOARDING`: Cycling UI support. - `CALORIES`: Daily burned calories. - `DISTANCE`: Daily distance tracking. - `ELEVATION`: Floors climbed. - `INACTIVITY_ALERTS`: Reminders to move. - `SEDENTARY_TIME`: Tracks inactive time. - `STEPS`: Daily steps. - `SWIM`: Swim tracking (laps/strokes). - `AUTORUN`: Automatic run detection. - `ACTIVE_ZONE_MINUTES`: Active Zone Minutes (AZM). **Heart Rate & Health** - `HEART_RATE`: Continuous heart rate (PPG). - `BAT_SIGNAL`: High/Low Heart Rate Alerts. **Advanced Sensors** - `SPO2`: Blood oxygen saturation. - `NIGHTTIME_OXYGEN_SATURATION`: Sleep SpO2. - `ESTIMATED_OXYGEN_VARIATION`: Estimated Oxygen Variation. - `EDA`: Electrodermal Activity (stress). - `SKIN_TEMPERATURE`: Skin temperature variation. - `INTERNAL_DEVICE_TEMPERATURE`: Internal device temperature. **Sleep & Wellness** - `SLEEP`: Basic sleep tracking. - `SMART_SLEEP`: Advanced sleep tracking (stages/score). - `BEDTIME_REMINDER`: Bedtime reminders. - `SOUNDSCAPE`: Snore and noise detection. **Advanced Workouts** - `WB`: Custom Workout Builder. - `AUTOCUES`: Auto Cues / Auto Lap. - `DWR_RUN`: Daily Run Recommendations. - `ADVANCED_RUNNING`: Advanced Running Dynamics (e.g., GCT, VO). **GPS & Location** - `GPS`: Built-in GPS. - `CONNECTED_GPS`: Connected GPS (uses phone). - `LOCATION_HINT`: Location helper. **Payments & NFC** - `PAYMENTS`: NFC payments (Fitbit Pay/Google Wallet). - `FELICA`: FeliCa support (Japan payments/transit). **Activity Detection** - `GROK`: SmartTrack automatic activity detection. - `RETRO_AR`: Retroactive Activity Recognition prompts. **Smart Features & UI** - `ALARMS`: Silent alarms. - `BLE_MUSIC_CONTROL`: BLE music control. - `MUSIC`: Direct music storage/control. - `YOUTUBE_MUSIC_SUPPORTED`: YouTube Music support. - `GALLERY`: App Gallery. - `TUTORIAL_SUPPORTED`: On-screen tutorials. - `SMILEY_EMOTE`: Legacy Zip face. - `MOBILE_TO_DEVICE_DEEPLINK`: Mobile to device settings deep link. - `HIDE_GALLERY`: Option to hide Gallery. - `HIDE_GOAL_SELECTION`: Option to hide goal selection. - `DIGITAL_WARRANTY_SUPPORTED`: Digital warranty display. - `DIRECT_DEVICE_SETTINGS_SUPPORTED`: Direct device settings management. **Gym HR Broadcasting** - `ASPEN_SUPPORTED`: Broadcast HR to gym equipment. - `ASPEN_REMOTE_UI_SUPPORTED`: Remote UI for HR sharing. **Privacy & Security** - `FINITE_IMPROBABILITY`: BLE Resolvable Private Address (RPA) privacy. - `DOMAIN_KEY_SYNC`: Domain key synchronization. **BLE Protocol** - `BONDING`: Secure BLE bonding. - `ADVERTISES_SERIAL`: Advertises serial number. - `STATUS_CHARACTERISTIC`: BLE Status Characteristic. - `TRACKER_CHANNEL_CHARACTERISTIC`: BLE Tracker Channel Characteristic. - `PING_CHARACTERISTIC`: BLE Ping Characteristic. **Cellular & Wi-Fi** - `MOBILE_DATA`: LTE cellular support. - `SINGLE_AP_WIFI`: Single AP Wi-Fi. - `MULTI_AP_WIFI`: Multi AP Wi-Fi. - `WIFI_FWUP`: Firmware updates over Wi-Fi. **Data Sync & Transfer** - `APP_SYNC`: Background app sync. - `LIVE_DATA`: Real-time data streaming. - `EVENT_BASED_SYNC_SUPPORTED`: Event-based sync. - `TIME_SERVICE`: Time synchronization service. - `REMOTE_FILE_PROVIDER`: Remote file transfer. - `DIRECT_COMMS_ALARMS`: Direct communication for alarms. - `DIRECT_COMMS_EXERCISE`: Direct communication for exercise. - `DIRECT_COMMS_BATTERY_ALERTS`: Direct communication for battery alerts. **Google Integrations** - `PARROT_TREE_SUPPORTED`: Find My Device support. */
+  features?: StringList | undefined;
 }
 export interface ListProjectsSubscribersRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2755,42 +2755,42 @@ export interface ListProjectsSubscribersRequest {
 export type SubscriberStateEnum = "STATE_UNSPECIFIED" | "UNVERIFIED" | "ACTIVE" | "INACTIVE";
 /** -- Resource Messages -- A subscriber receives notifications from Google Health API. */
 export interface Subscriber {
-  /** Required. Authorization mechanism for a subscriber endpoint. This is required to ensure the endpoint can be verified. */
-  endpointAuthorization?: EndpointAuthorization | undefined;
-  /** Output only. The time at which the subscriber was created. */
-  createTime?: string | undefined;
   /** Identifier. The resource name of the Subscriber. Format: projects/{project}/subscribers/{subscriber} The {project} ID is a Google Cloud Project ID or Project Number. The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) if provided during creation, or system-generated otherwise (e.g., a UUID). Example (User-settable subscriber ID): projects/my-project/subscribers/my-sub-123 Example (System-generated subscriber ID): projects/my-project/subscribers/a1b2c3d4-e5f6-7890-1234-567890abcdef */
   name?: string | undefined;
-  /** Optional. Configuration for the subscriber. */
-  subscriberConfigs?: SubscriberConfigList | undefined;
-  /** Required. The full HTTPS URI where update notifications will be sent. The URI must be a valid URL and use HTTPS as the scheme. This endpoint will be verified during CreateSubscriber and UpdateSubscriber calls. See RPC documentation for verification details. */
-  endpointUri?: string | undefined;
-  /** Output only. The time at which the subscriber was last updated. */
-  updateTime?: string | undefined;
   /** Output only. The state of the subscriber. */
   state?: SubscriberStateEnum | (string & {}) | undefined;
+  /** Required. The full HTTPS URI where update notifications will be sent. The URI must be a valid URL and use HTTPS as the scheme. This endpoint will be verified during CreateSubscriber and UpdateSubscriber calls. See RPC documentation for verification details. */
+  endpointUri?: string | undefined;
+  /** Optional. Configuration for the subscriber. */
+  subscriberConfigs?: SubscriberConfigList | undefined;
+  /** Output only. The time at which the subscriber was created. */
+  createTime?: string | undefined;
+  /** Required. Authorization mechanism for a subscriber endpoint. This is required to ensure the endpoint can be verified. */
+  endpointAuthorization?: EndpointAuthorization | undefined;
+  /** Output only. The time at which the subscriber was last updated. */
+  updateTime?: string | undefined;
 }
 export type SubscriberList = Array<Subscriber>;
 /** Response message for ListSubscribers. */
 export interface ListSubscribersResponse {
-  /** Subscribers from the specified project. */
-  subscribers?: SubscriberList | undefined;
   /** A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
   nextPageToken?: string | undefined;
   /** The total number of subscribers matching the request. */
   totalSize?: number | undefined;
+  /** Subscribers from the specified project. */
+  subscribers?: SubscriberList | undefined;
 }
 export interface ListProjectsSubscribersSubscriptionsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
   /** Optional. A page token, received from a previous `ListSubscriptions` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSubscriptions` must match the call that provided the page token. */
   pageToken?: string | undefined;
-  /** Required. The parent subscriber. Format: projects/{project}/subscribers/{subscriber} The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) if provided during creation, or system-generated otherwise. */
-  parent: string;
-  /** Optional. The maximum number of subscriptions to return. The service may return fewer than this value. If unspecified, at most 50 subscriptions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
-  pageSize?: number | undefined;
   /** Optional. A filter to apply to the list of subscriptions. The filter syntax is described in https://google.aip.dev/160. The filter can be applied to the following fields: - `user` - `data_type` The `user` identifier (e.g., `user1` in `users/user1`) refers to the public `health_user_id` Example: user = "users/user1" Example: user = "users/user1" OR user = "users/user2" Example: user = "users/user1" AND (data_type = "sleep" OR data_type = "weight") */
   filter?: string | undefined;
+  /** Optional. The maximum number of subscriptions to return. The service may return fewer than this value. If unspecified, at most 50 subscriptions will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. */
+  pageSize?: number | undefined;
+  /** Required. The parent subscriber. Format: projects/{project}/subscribers/{subscriber} The {subscriber} ID is user-settable (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) if provided during creation, or system-generated otherwise. */
+  parent: string;
 }
 export type SubscriptionList = Array<Subscription>;
 /** Response message for ListSubscriptions. */
@@ -2805,32 +2805,32 @@ export interface ListUsersDataTypesDataPointsRequest {
   fields?: string | undefined;
   /** Optional. The `next_page_token` from a previous request, if any. */
   pageToken?: string | undefined;
-  /** Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/weight` - `users/1234567890/dataTypes/weight` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field. */
-  parent: string;
-  /** Optional. The data source family name to filter by. If empty, data points from all available data sources will be returned. Format: `users/{user}/dataSourceFamilies/{data_source_family}` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, retrieved via GetIdentity (e.g. `users/me/dataSourceFamilies/...` or `users/1234567890/dataSourceFamilies/...`). The supported values are: - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes data from all available data sources. - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from Google and Fitbit tracker devices (such as Fitbit trackers and Pixel Watch). Excludes manually logged data. - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party Google data, such as data from tracker devices, manually logged data, and Health Connect. - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data the calling client wrote through this API, that is, data points whose data source was registered through this API with the same OAuth client ID as the caller. Callers that were only granted write scopes for the requested data types may only read the data they wrote themselves: their requests are implicitly restricted to `self-sources`, and requesting any other data source family fails with `PERMISSION_DENIED`. If no data point matches the requested data source family, the response is an empty list rather than an error. Filtering by data source family is not supported for the `sleep`, `food` and `food-measurement-unit` data types, because the underlying listing implementation cannot restrict results by data source. Such requests fail with `INVALID_ARGUMENT` when the data source family is set explicitly, and with `PERMISSION_DENIED` when the restriction is only implied by the caller's scopes. For `sleep`, use ReconcileDataPoints instead. */
-  dataSourceFamily?: string | undefined;
   /** Optional. The maximum number of data points to return. If unspecified, at most 1440 data points will be returned. The maximum page size is 10000; values above that will be truncated accordingly. For `exercise` and `sleep` the default page size is 25. The maximum page size for `exercise` and `sleep` is 25. */
   pageSize?: number | undefined;
   /** Optional. Filter expression following https://google.aip.dev/160. A time range (either physical or civil) can be specified. The supported filter fields are: - Interval start time: - Pattern: `{interval_data_type}.interval.start_time` - Supported comparison operators: `>=`, `<` - Timestamp literal expected in RFC-3339 format - Supported logical operators: `AND` - Example: - `steps.interval.start_time >= "2023-11-24T00:00:00Z" AND steps.interval.start_time < "2023-11-25T00:00:00Z"` - `distance.interval.start_time >= "2024-08-14T12:34:56Z"` - Interval civil start time: - Pattern: `{interval_data_type}.interval.civil_start_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND` - Example: - `steps.interval.civil_start_time >= "2023-11-24" AND steps.interval.civil_start_time < "2023-11-25"` - `distance.interval.civil_start_time >= "2024-08-14T12:34:56"` - Sample observation physical time: - Pattern: `{sample_data_type}.sample_time.physical_time` - Supported comparison operators: `>=`, `<` - Timestamp literal expected in RFC-3339 format - Supported logical operators: `AND` - Example: - `weight.sample_time.physical_time >= "2023-11-24T00:00:00Z" AND weight.sample_time.physical_time < "2023-11-25T00:00:00Z"` - `weight.sample_time.physical_time >= "2024-08-14T12:34:56Z"` - Sample observation civil time: - Pattern: `{sample_data_type}.sample_time.civil_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND` - Example: - `weight.sample_time.civil_time >= "2023-11-24" AND weight.sample_time.civil_time < "2023-11-25"` - `weight.sample_time.civil_time >= "2024-08-14T12:34:56"` - Daily summary date: - Pattern: `{daily_summary_data_type}.date` - Supported comparison operators: `>=`, `<` - Date literal expected in ISO 8601 `YYYY-MM-DD` format - Supported logical operators: `AND` - Example: - `daily_heart_rate_variability.date < "2024-08-15"` - Session civil start time (**Excluding Sleep and ECG**): - Pattern: `{session_data_type}.interval.civil_start_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND` - Example: - `exercise.interval.civil_start_time >= "2023-11-24" AND exercise.interval.civil_start_time < "2023-11-25"` - `exercise.interval.civil_start_time >= "2024-08-14T12:34:56"` - Session start time (**ECG specific**): - Pattern: `electrocardiogram.interval.start_time` - Supported comparison operators: `>=` - Timestamp literal expected in RFC-3339 format - Example: - `electrocardiogram.interval.start_time >= "2024-08-14T12:34:56Z"` - Note: Only filtering by start time is supported for ECG. Filtering by end time (e.g., `electrocardiogram.interval.end_time`) is not supported. - Session end time (**Sleep specific**): - Pattern: `sleep.interval.end_time` - Supported comparison operators: `>=`, `<` - Timestamp literal expected in RFC-3339 format - Supported logical operators: `AND`, `OR` - Example: - `sleep.interval.end_time >= "2023-11-24T00:00:00Z" AND sleep.interval.end_time < "2023-11-25T00:00:00Z"` - Session civil end time (**Sleep specific**): - Pattern: `sleep.interval.civil_end_time` - Supported comparison operators: `>=`, `<` - Date with optional time literal expected in ISO 8601 `YYYY-MM-DD[THH:mm:ss]` format - Supported logical operators: `AND`, `OR` - Example: - `sleep.interval.civil_end_time >= "2023-11-24" AND sleep.interval.civil_end_time < "2023-11-25"` Data points in the response will be ordered by the interval start time in descending order. */
   filter?: string | undefined;
+  /** Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/weight` - `users/1234567890/dataTypes/weight` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field. */
+  parent: string;
+  /** Optional. The data source family name to filter by. If empty, data points from all available data sources will be returned. Format: `users/{user}/dataSourceFamilies/{data_source_family}` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, retrieved via GetIdentity (e.g. `users/me/dataSourceFamilies/...` or `users/1234567890/dataSourceFamilies/...`). The supported values are: - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes data from all available data sources. - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from Google and Fitbit tracker devices (such as Fitbit trackers and Pixel Watch). Excludes manually logged data. - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party Google data, such as data from tracker devices, manually logged data, and Health Connect. - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data the calling client wrote through this API, that is, data points whose data source was registered through this API with the same OAuth client ID as the caller. Callers that were only granted write scopes for the requested data types may only read the data they wrote themselves: their requests are implicitly restricted to `self-sources`, and requesting any other data source family fails with `PERMISSION_DENIED`. If no data point matches the requested data source family, the response is an empty list rather than an error. Filtering by data source family is not supported for the `sleep`, `food` and `food-measurement-unit` data types, because the underlying listing implementation cannot restrict results by data source. Such requests fail with `INVALID_ARGUMENT` when the data source family is set explicitly, and with `PERMISSION_DENIED` when the restriction is only implied by the caller's scopes. For `sleep`, use ReconcileDataPoints instead. */
+  dataSourceFamily?: string | undefined;
 }
 export type DataPointList = Array<DataPoint>;
 /** Response containing raw data points matching the query */
 export interface ListDataPointsResponse {
-  /** Next page token, empty if the response is complete */
-  nextPageToken?: string | undefined;
   /** Data points matching the query */
   dataPoints?: DataPointList | undefined;
+  /** Next page token, empty if the response is complete */
+  nextPageToken?: string | undefined;
 }
 export interface ListUsersPairedDevicesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListPairedDevices` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPairedDevices` must match the call that provided the page token. */
-  pageToken?: string | undefined;
-  /** Optional. The maximum number of devices to return. The service may return fewer than this value. If unspecified, at most 5 devices will be returned. The maximum value is 100. values above 100 will be coerced to 100. */
-  pageSize?: number | undefined;
   /** Required. The parent, which owns this collection of devices. Format: users/{user} */
   parent: string;
+  /** Optional. The maximum number of devices to return. The service may return fewer than this value. If unspecified, at most 5 devices will be returned. The maximum value is 100. values above 100 will be coerced to 100. */
+  pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListPairedDevices` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPairedDevices` must match the call that provided the page token. */
+  pageToken?: string | undefined;
 }
 export type PairedDeviceList = Array<PairedDevice>;
 /** Response message for ListPairedDevices. */
@@ -2865,122 +2865,122 @@ export interface PatchUsersDataTypesDataPointsRequest extends Omit<DataPoint, "n
 export interface ReconcileUsersDataTypesDataPointsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The `next_page_token` from a previous request, if any. */
-  pageToken?: string | undefined;
   /** Required. Parent data type of the Data Point collection. Format: `users/{user}/dataTypes/{data_type}`, e.g.: - `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` - `users/me/dataTypes/heart-rate` - `users/1234567890/dataTypes/heart-rate` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID (retrieved via GetIdentity). For a list of the supported data types see the DataPoint data union field. */
   parent: string;
-  /** Optional. The data source family name to reconcile. If empty, data points from all data sources will be reconciled. Format: `users/{user}/dataSourceFamilies/{data_source_family}` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, retrieved via GetIdentity (e.g. `users/me/dataSourceFamilies/...` or `users/1234567890/dataSourceFamilies/...`). The supported values are: - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes data from all available data sources. - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from Google and Fitbit tracker devices (such as Fitbit trackers and Pixel Watch). Excludes manually logged data. - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party Google data, such as data from tracker devices, manually logged data, and Health Connect. - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data the calling client wrote through this API, that is, data points whose data source was registered through this API with the same OAuth client ID as the caller. Callers that were only granted write scopes for the requested data type may only read the data they wrote themselves: their requests are implicitly restricted to `self-sources`, and requesting any other data source family fails with `PERMISSION_DENIED`. If no data point matches the requested data source family, the response is an empty list rather than an error. */
-  dataSourceFamily?: string | undefined;
-  /** Optional. Filter expression based on https://aip.dev/160. A time range, either physical or civil, can be specified. See the ListDataPointsRequest.filter for the supported fields and syntax. */
-  filter?: string | undefined;
   /** Optional. The maximum number of data points to return. If unspecified, at most 1440 data points will be returned. The maximum page size is 10000; values above that will be truncated accordingly. For `exercise` and `sleep` the default page size is 25. The maximum page size for `exercise` and `sleep` is 25. */
   pageSize?: number | undefined;
+  /** Optional. Filter expression based on https://aip.dev/160. A time range, either physical or civil, can be specified. See the ListDataPointsRequest.filter for the supported fields and syntax. */
+  filter?: string | undefined;
+  /** Optional. The data source family name to reconcile. If empty, data points from all data sources will be reconciled. Format: `users/{user}/dataSourceFamilies/{data_source_family}` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, retrieved via GetIdentity (e.g. `users/me/dataSourceFamilies/...` or `users/1234567890/dataSourceFamilies/...`). The supported values are: - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes data from all available data sources. - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from Google and Fitbit tracker devices (such as Fitbit trackers and Pixel Watch). Excludes manually logged data. - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party Google data, such as data from tracker devices, manually logged data, and Health Connect. - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data the calling client wrote through this API, that is, data points whose data source was registered through this API with the same OAuth client ID as the caller. Callers that were only granted write scopes for the requested data type may only read the data they wrote themselves: their requests are implicitly restricted to `self-sources`, and requesting any other data source family fails with `PERMISSION_DENIED`. If no data point matches the requested data source family, the response is an empty list rather than an error. */
+  dataSourceFamily?: string | undefined;
+  /** Optional. The `next_page_token` from a previous request, if any. */
+  pageToken?: string | undefined;
 }
 /** A reconciled computed or recorded metric. */
 export interface ReconciledDataPoint {
-  /** Data for points in the `active-energy-burned` interval data type collection. */
-  activeEnergyBurned?: ActiveEnergyBurned | undefined;
-  /** Data for points in the `daily-oxygen-saturation` daily data type collection. */
-  dailyOxygenSaturation?: DailyOxygenSaturation | undefined;
-  /** Data for points in the `exercise` session data type collection. */
-  exercise?: Exercise | undefined;
-  /** Data for points in the `daily-respiratory-rate` daily data type collection. */
-  dailyRespiratoryRate?: DailyRespiratoryRate | undefined;
-  /** Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user}/dataTypes/{data_type}/dataPoints/{data_point}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated. */
-  dataPointName?: string | undefined;
-  /** Data for points in the `steps` interval data type collection. */
-  steps?: Steps | undefined;
-  /** Data for points in the `respiratory-rate-sleep-summary` sample data type collection. */
-  respiratoryRateSleepSummary?: RespiratoryRateSleepSummary | undefined;
-  /** Data for points in the `sedentary-period` interval data type collection. */
-  sedentaryPeriod?: SedentaryPeriod | undefined;
-  /** Data for points in the `sleep` session data type collection. */
-  sleep?: Sleep | undefined;
-  /** Data for points in the `step-cadence` sample data type collection. */
-  stepCadence?: StepCadence | undefined;
-  /** Data for points in the `distance` interval data type collection. */
-  distance?: Distance | undefined;
-  /** Data for points in the `active-minutes` interval data type collection. */
-  activeMinutes?: ActiveMinutes | undefined;
-  /** Data for points in the `active-zone-minutes` interval data type collection, measured in minutes. */
-  activeZoneMinutes?: ActiveZoneMinutes | undefined;
-  /** Data for points in the `running-vertical-oscillation` sample data type collection. */
-  runningVerticalOscillation?: RunningVerticalOscillation | undefined;
-  /** Data for points in the `run-vo2-max` sample data type collection. */
-  runVo2Max?: RunVO2Max | undefined;
-  /** Data for points in the `blood-glucose` sample data type collection. */
-  bloodGlucose?: BloodGlucose | undefined;
   /** Data for points in the `floors` interval data type collection. */
   floors?: Floors | undefined;
-  /** Data for points in the `speed` sample data type collection. */
-  speed?: Speed | undefined;
-  /** Data for points in the `activity-level` daily data type collection. */
-  activityLevel?: ActivityLevel | undefined;
-  /** Data for points in the `daily-resting-heart-rate` daily data type collection. */
-  dailyRestingHeartRate?: DailyRestingHeartRate | undefined;
-  /** Data for points in the `heart-rate` sample data type collection. */
-  heartRate?: HeartRate | undefined;
+  /** Data for points in the `step-cadence` sample data type collection. */
+  stepCadence?: StepCadence | undefined;
+  /** Data for points in the `time-in-heart-rate-zone` interval data type collection. */
+  timeInHeartRateZone?: TimeInHeartRateZone | undefined;
+  /** Data for points in the `daily-sleep-temperature-derivations` daily data type collection. */
+  dailySleepTemperatureDerivations?: DailySleepTemperatureDerivations | undefined;
+  /** Data for points in the `mindfulness-session` session data type collection. */
+  mindfulnessSession?: MindfulnessSession | undefined;
+  /** Data for points in the `respiratory-rate-sleep-summary` sample data type collection. */
+  respiratoryRateSleepSummary?: RespiratoryRateSleepSummary | undefined;
+  /** Data for points in the `daily-vo2-max` daily data type collection. */
+  dailyVo2Max?: DailyVO2Max | undefined;
   /** Data for points in the `vo2-max` sample data type collection. */
   vo2Max?: VO2Max | undefined;
+  /** Data for points in the `nutrition-log` session data type collection. */
+  nutritionLog?: NutritionLog | undefined;
+  /** Data for points in the `activity-level` daily data type collection. */
+  activityLevel?: ActivityLevel | undefined;
+  /** Data for points in the `active-minutes` interval data type collection. */
+  activeMinutes?: ActiveMinutes | undefined;
+  /** Data for points in the `core-body-temperature` sample data type collection. */
+  coreBodyTemperature?: CoreBodyTemperature | undefined;
+  /** Data for points in the `sleep` session data type collection. */
+  sleep?: Sleep | undefined;
+  /** Data for points in the `daily-resting-heart-rate` daily data type collection. */
+  dailyRestingHeartRate?: DailyRestingHeartRate | undefined;
+  /** Data for points in the `distance` interval data type collection. */
+  distance?: Distance | undefined;
+  /** Data for points in the `active-zone-minutes` interval data type collection, measured in minutes. */
+  activeZoneMinutes?: ActiveZoneMinutes | undefined;
+  /** Data for points in the `run-vo2-max` sample data type collection. */
+  runVo2Max?: RunVO2Max | undefined;
+  /** Data for points in the `oxygen-saturation` sample data type collection. */
+  oxygenSaturation?: OxygenSaturation | undefined;
+  /** Data for points in the `steps` interval data type collection. */
+  steps?: Steps | undefined;
+  /** Data for points in the `heart-rate` sample data type collection. */
+  heartRate?: HeartRate | undefined;
+  /** Data for points in the `swim-lengths-data` interval data type collection. */
+  swimLengthsData?: SwimLengthsData | undefined;
+  /** Data for points in the `exercise` session data type collection. */
+  exercise?: Exercise | undefined;
   /** Data for points in the `body-fat` sample data type collection. */
   bodyFat?: BodyFat | undefined;
-  /** Data for points in the `altitude` interval data type collection. */
-  altitude?: Altitude | undefined;
+  /** Data for points in the `weight` sample data type collection. */
+  weight?: Weight | undefined;
+  /** Data for points in the `daily-oxygen-saturation` daily data type collection. */
+  dailyOxygenSaturation?: DailyOxygenSaturation | undefined;
+  /** Data for points in the `height` sample data type collection. */
+  height?: Height | undefined;
+  /** Data for points in the `hydration-log` session data type collection. */
+  hydrationLog?: HydrationLog | undefined;
+  /** Data for points in the `sedentary-period` interval data type collection. */
+  sedentaryPeriod?: SedentaryPeriod | undefined;
   /** Data for points in the `stride-length` sample data type collection. */
   strideLength?: StrideLength | undefined;
   /** Data for points in the `heart-rate-variability` sample data type collection. */
   heartRateVariability?: HeartRateVariability | undefined;
-  /** Data for points in the `core-body-temperature` sample data type collection. */
-  coreBodyTemperature?: CoreBodyTemperature | undefined;
-  /** Data for points in the `nutrition-log` session data type collection. */
-  nutritionLog?: NutritionLog | undefined;
-  /** Data for points in the `hydration-log` session data type collection. */
-  hydrationLog?: HydrationLog | undefined;
-  /** Data for points in the `daily-heart-rate-variability` daily data type collection. */
-  dailyHeartRateVariability?: DailyHeartRateVariability | undefined;
-  /** Data for points in the `time-in-heart-rate-zone` interval data type collection. */
-  timeInHeartRateZone?: TimeInHeartRateZone | undefined;
   /** Data for points in the `basal-energy-burned` interval data type collection. */
   basalEnergyBurned?: BasalEnergyBurned | undefined;
-  /** Data for points in the `height` sample data type collection. */
-  height?: Height | undefined;
-  /** Data for points in the `oxygen-saturation` sample data type collection. */
-  oxygenSaturation?: OxygenSaturation | undefined;
-  /** Data for points in the `weight` sample data type collection. */
-  weight?: Weight | undefined;
+  /** Data for points in the `speed` sample data type collection. */
+  speed?: Speed | undefined;
+  /** Data for points in the `daily-heart-rate-variability` daily data type collection. */
+  dailyHeartRateVariability?: DailyHeartRateVariability | undefined;
+  /** Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user}/dataTypes/{data_type}/dataPoints/{data_point}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point}` ID is system-generated. */
+  dataPointName?: string | undefined;
   /** Data for points in the `daily-heart-rate-zones` daily data type collection. */
   dailyHeartRateZones?: DailyHeartRateZones | undefined;
-  /** Data for points in the `swim-lengths-data` interval data type collection. */
-  swimLengthsData?: SwimLengthsData | undefined;
-  /** Data for points in the `daily-vo2-max` daily data type collection. */
-  dailyVo2Max?: DailyVO2Max | undefined;
-  /** Data for points in the `mindfulness-session` session data type collection. */
-  mindfulnessSession?: MindfulnessSession | undefined;
-  /** Data for points in the `daily-sleep-temperature-derivations` daily data type collection. */
-  dailySleepTemperatureDerivations?: DailySleepTemperatureDerivations | undefined;
+  /** Data for points in the `blood-glucose` sample data type collection. */
+  bloodGlucose?: BloodGlucose | undefined;
+  /** Data for points in the `active-energy-burned` interval data type collection. */
+  activeEnergyBurned?: ActiveEnergyBurned | undefined;
+  /** Data for points in the `altitude` interval data type collection. */
+  altitude?: Altitude | undefined;
+  /** Data for points in the `running-vertical-oscillation` sample data type collection. */
+  runningVerticalOscillation?: RunningVerticalOscillation | undefined;
   /** Data for points in the `skin-temperature-sensors` sample data type collection. */
   skinTemperatureSensors?: SkinTemperatureSensors | undefined;
+  /** Data for points in the `daily-respiratory-rate` daily data type collection. */
+  dailyRespiratoryRate?: DailyRespiratoryRate | undefined;
 }
 export type ReconciledDataPointList = Array<ReconciledDataPoint>;
 /** Response containing the list of reconciled DataPoints. */
 export interface ReconcileDataPointsResponse {
-  /** Data points matching the query */
-  dataPoints?: ReconciledDataPointList | undefined;
   /** Next page token, empty if the response is complete */
   nextPageToken?: string | undefined;
+  /** Data points matching the query */
+  dataPoints?: ReconciledDataPointList | undefined;
 }
 /** Request to roll up data points by physical time intervals. */
 export interface RollUpDataPointsRequest {
+  /** Required. The size of the time window to group data points into before applying the aggregation functions. Must be at least 1 second. If the requested range is not an exact multiple of `window_size`, the final bucket chronologically will be truncated at the upper endpoint of the range and will cover a duration shorter than `window_size`. */
+  windowSize?: string | undefined;
+  /** Required. Closed-open range of data points that will be rolled up. The maximum range for `calories-in-heart-rate-zone`, `heart-rate`, `active-minutes` and `total-calories` is 14 days. The maximum range for all other data types is 90 days. */
+  range?: Interval | undefined;
   /** Optional. The data source family name to roll up. If empty, data points from all available data sources will be rolled up. Format: `users/{user}/dataSourceFamilies/{data_source_family}` The `{user}` can be either the alias `me` or the authenticated user's numeric Health User ID, retrieved via GetIdentity (e.g. `users/me/dataSourceFamilies/...` or `users/1234567890/dataSourceFamilies/...`). The supported values are: - `users/{user}/dataSourceFamilies/all-sources` - Default value. Includes data from all available data sources. - `users/{user}/dataSourceFamilies/google-wearables` - Includes data from Google and Fitbit tracker devices (such as Fitbit trackers and Pixel Watch). Excludes manually logged data. - `users/{user}/dataSourceFamilies/google-sources` - Includes first-party Google data, such as data from tracker devices, manually logged data, and Health Connect. - `users/{user}/dataSourceFamilies/self-sources` - Includes only the data the calling client wrote through this API, that is, data points whose data source was registered through this API with the same OAuth client ID as the caller. Callers that were only granted write scopes for the requested data type may only read the data they wrote themselves: their requests are implicitly restricted to `self-sources`, and requesting any other data source family fails with `PERMISSION_DENIED`. If no data point matches the requested data source family, the response is an empty list rather than an error. */
   dataSourceFamily?: string | undefined;
   /** Optional. The maximum number of data points to return. If unspecified, at most 1440 data points will be returned. The maximum page size is 10000; values above that will be truncated accordingly. */
   pageSize?: number | undefined;
   /** Optional. The next_page_token from a previous request, if any. All other request fields need to be the same as in the initial request when the page token is specified. */
   pageToken?: string | undefined;
-  /** Required. Closed-open range of data points that will be rolled up. The maximum range for `calories-in-heart-rate-zone`, `heart-rate`, `active-minutes` and `total-calories` is 14 days. The maximum range for all other data types is 90 days. */
-  range?: Interval | undefined;
-  /** Required. The size of the time window to group data points into before applying the aggregation functions. Must be at least 1 second. If the requested range is not an exact multiple of `window_size`, the final bucket chronologically will be truncated at the upper endpoint of the range and will cover a duration shorter than `window_size`. */
-  windowSize?: string | undefined;
 }
 export interface RollUpUsersDataTypesDataPointsRequest extends RollUpDataPointsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -2990,62 +2990,62 @@ export interface RollUpUsersDataTypesDataPointsRequest extends RollUpDataPointsR
 }
 /** Value of a rollup for a single physical time interval (aggregation window) of reconciled data points from all data sources, excluding those data points that are identified as recorded by wearables in intervals when they were not actually worn. */
 export interface RollupDataPoint {
-  /** Returned by default when rolling up data points from the `running-vertical-oscillation` data type. */
-  runningVerticalOscillation?: RunningVerticalOscillationRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `speed` data type. */
-  speed?: SpeedRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `time-in-heart-rate-zone` data type, or when requested explicitly using the `time-in-heart-rate-zone` rollup type identifier. */
-  timeInHeartRateZone?: TimeInHeartRateZoneRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `swim-lengths-data` data type, or when requested explicitly using the `swim-lengths-data` rollup type identifier. */
-  swimLengthsData?: SwimLengthsDataRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `core-body-temperature` data type, or when requested explicitly using the `core-body-temperature` rollup type identifier. */
-  coreBodyTemperature?: CoreBodyTemperatureRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `mindfulness-session` data type. */
-  mindfulnessSession?: MindfulnessSessionRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `altitude` data type, or when requested explicitly using the `altitude` rollup type identifier. */
-  altitude?: AltitudeRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `floors` data type, or when requested explicitly using the `floors` rollup type identifier. */
-  floors?: FloorsRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `body-fat` data type, or when requested explicitly using the `body-fat` rollup type identifier. */
-  bodyFat?: BodyFatRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `blood-glucose` data type. */
-  bloodGlucose?: BloodGlucoseRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `heart-rate` data type, or when requested explicitly using the `heart-rate` rollup type identifier. */
-  heartRate?: HeartRateRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `steps` data type, or when requested explicitly using the `steps` rollup type identifier. */
-  steps?: StepsRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `hydration-log` data type, or when requested explicitly using the `hydration-log` rollup type identifier. */
-  hydrationLog?: HydrationLogRollupValue | undefined;
-  /** Start time of the window this value aggregates over */
-  startTime?: string | undefined;
-  /** Returned by default when rolling up data points from the `nutrition-log` data type, or when requested explicitly using the `nutrition-log` rollup type identifier. */
-  nutritionLog?: NutritionLogRollupValue | undefined;
-  /** End time of the window this value aggregates over */
-  endTime?: string | undefined;
-  /** Returned by default when rolling up data points from the `active-energy-burned` data type. */
-  activeEnergyBurned?: ActiveEnergyBurnedRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `stride-length` data type. */
-  strideLength?: StrideLengthRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `activity-level` data type, or when requested explicitly using the `activity-level` rollup type identifier. */
-  activityLevel?: ActivityLevelRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `run-vo2-max` data type, or when requested explicitly using the `run-vo2-max` rollup type identifier. */
-  runVo2Max?: RunVO2MaxRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `total-calories` data type, or when requested explicitly using the `total-calories` rollup type identifier. */
-  totalCalories?: TotalCaloriesRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `active-zone-minutes` data type, or when requested explicitly using the `active-zone-minutes` rollup type identifier. */
-  activeZoneMinutes?: ActiveZoneMinutesRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `step-cadence` data type. */
-  stepCadence?: StepCadenceRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `weight` data type, or when requested explicitly using the `weight` rollup type identifier. */
-  weight?: WeightRollupValue | undefined;
-  /** Returned by default when rolling up data points from the `distance` data type, or when requested explicitly using the `distance` rollup type identifier. */
-  distance?: DistanceRollupValue | undefined;
   /** Returned by default when rolling up data points from the `calories-in-heart-rate-zone` data type, or when requested explicitly using the `calories-in-heart-rate-zone` rollup type identifier. */
   caloriesInHeartRateZone?: CaloriesInHeartRateZoneRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `hydration-log` data type, or when requested explicitly using the `hydration-log` rollup type identifier. */
+  hydrationLog?: HydrationLogRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `run-vo2-max` data type, or when requested explicitly using the `run-vo2-max` rollup type identifier. */
+  runVo2Max?: RunVO2MaxRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `stride-length` data type. */
+  strideLength?: StrideLengthRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `blood-glucose` data type. */
+  bloodGlucose?: BloodGlucoseRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `running-vertical-oscillation` data type. */
+  runningVerticalOscillation?: RunningVerticalOscillationRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `altitude` data type, or when requested explicitly using the `altitude` rollup type identifier. */
+  altitude?: AltitudeRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `time-in-heart-rate-zone` data type, or when requested explicitly using the `time-in-heart-rate-zone` rollup type identifier. */
+  timeInHeartRateZone?: TimeInHeartRateZoneRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `body-fat` data type, or when requested explicitly using the `body-fat` rollup type identifier. */
+  bodyFat?: BodyFatRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `floors` data type, or when requested explicitly using the `floors` rollup type identifier. */
+  floors?: FloorsRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `mindfulness-session` data type. */
+  mindfulnessSession?: MindfulnessSessionRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `core-body-temperature` data type, or when requested explicitly using the `core-body-temperature` rollup type identifier. */
+  coreBodyTemperature?: CoreBodyTemperatureRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `weight` data type, or when requested explicitly using the `weight` rollup type identifier. */
+  weight?: WeightRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `step-cadence` data type. */
+  stepCadence?: StepCadenceRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `swim-lengths-data` data type, or when requested explicitly using the `swim-lengths-data` rollup type identifier. */
+  swimLengthsData?: SwimLengthsDataRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `distance` data type, or when requested explicitly using the `distance` rollup type identifier. */
+  distance?: DistanceRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `steps` data type, or when requested explicitly using the `steps` rollup type identifier. */
+  steps?: StepsRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `active-energy-burned` data type. */
+  activeEnergyBurned?: ActiveEnergyBurnedRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `total-calories` data type, or when requested explicitly using the `total-calories` rollup type identifier. */
+  totalCalories?: TotalCaloriesRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `speed` data type. */
+  speed?: SpeedRollupValue | undefined;
+  /** End time of the window this value aggregates over */
+  endTime?: string | undefined;
+  /** Start time of the window this value aggregates over */
+  startTime?: string | undefined;
+  /** Returned by default when rolling up data points from the `heart-rate` data type, or when requested explicitly using the `heart-rate` rollup type identifier. */
+  heartRate?: HeartRateRollupValue | undefined;
   /** Returned by default when rolling up data points from the `sedentary-period` data type, or when requested explicitly using the `sedentary-period` rollup type identifier. */
   sedentaryPeriod?: SedentaryPeriodRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `active-zone-minutes` data type, or when requested explicitly using the `active-zone-minutes` rollup type identifier. */
+  activeZoneMinutes?: ActiveZoneMinutesRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `activity-level` data type, or when requested explicitly using the `activity-level` rollup type identifier. */
+  activityLevel?: ActivityLevelRollupValue | undefined;
   /** Returned by default when rolling up data points from the `active-minutes` data type, or when requested explicitly using the `active-minutes` rollup type identifier. */
   activeMinutes?: ActiveMinutesRollupValue | undefined;
+  /** Returned by default when rolling up data points from the `nutrition-log` data type, or when requested explicitly using the `nutrition-log` rollup type identifier. */
+  nutritionLog?: NutritionLogRollupValue | undefined;
 }
 export type RollupDataPointList = Array<RollupDataPoint>;
 /** Response containing the list of rolled up data points. */
@@ -3058,10 +3058,10 @@ export interface RollUpDataPointsResponse {
 export interface UpdateProfileUsersRequest extends Omit<Profile, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The list of fields to be updated. */
-  updateMask?: string | undefined;
   /** Identifier. The resource name of this Profile resource. Format: `users/{user}/profile` Example: `users/1234567890/profile` or `users/me/profile` The {user} ID is a system-generated Google Health API user ID, a string of 1-63 characters consisting of lowercase and uppercase letters, numbers, and hyphens. The literal `me` can also be used to refer to the authenticated user. This field is read-only. */
   name: string;
+  /** Optional. The list of fields to be updated. */
+  updateMask?: string | undefined;
 }
 export interface UpdateSettingsUsersRequest extends Omit<Settings, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -3652,8 +3652,8 @@ function __c1(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           partialData: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3688,9 +3688,9 @@ function __c2(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          legacyUserId: S.optional(S.String),
           healthUserId: S.optional(S.String),
           name: S.optional(S.String),
+          legacyUserId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Identity" });
   }
@@ -3713,10 +3713,10 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          onboardingStatus: S.optional(S.Boolean),
           name: S.optional(S.String),
           updateTime: S.optional(S.String),
           enrollmentStatus: S.optional(S.Boolean),
-          onboardingStatus: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "IrnProfile" });
   }
@@ -3743,12 +3743,12 @@ function __c5(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          age: S.optional(S.Number),
-          autoRunningStrideLengthMm: S.optional(S.Number),
           userConfiguredWalkingStrideLengthMm: S.optional(S.Number),
+          autoRunningStrideLengthMm: S.optional(S.Number),
+          age: S.optional(S.Number),
           userConfiguredRunningStrideLengthMm: S.optional(S.Number),
-          name: S.optional(S.String),
           membershipStartDate: S.optional(__S(1280, __c40, 0)),
+          name: S.optional(S.String),
           autoWalkingStrideLengthMm: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Profile" });
@@ -3776,21 +3776,21 @@ function __c7(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          strideLengthRunningType: S.optional(S.String),
-          utcOffset: S.optional(S.String),
-          languageLocale: S.optional(S.String),
-          timeZone: S.optional(S.String),
-          name: S.optional(S.String),
-          heightUnit: S.optional(S.String),
-          strideLengthWalkingType: S.optional(S.String),
-          distanceUnit: S.optional(S.String),
-          swimUnit: S.optional(S.String),
           glucoseUnit: S.optional(S.String),
-          autoStrideEnabled: S.optional(S.Boolean),
-          temperatureUnit: S.optional(S.String),
           foodLanguageCode: S.optional(S.String),
-          waterUnit: S.optional(S.String),
+          heightUnit: S.optional(S.String),
+          languageLocale: S.optional(S.String),
+          utcOffset: S.optional(S.String),
+          name: S.optional(S.String),
           weightUnit: S.optional(S.String),
+          swimUnit: S.optional(S.String),
+          temperatureUnit: S.optional(S.String),
+          distanceUnit: S.optional(S.String),
+          autoStrideEnabled: S.optional(S.Boolean),
+          waterUnit: S.optional(S.String),
+          strideLengthRunningType: S.optional(S.String),
+          timeZone: S.optional(S.String),
+          strideLengthWalkingType: S.optional(S.String),
         }),
       ).annotate({ identifier: "Settings" });
   }
@@ -3800,9 +3800,9 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          recipient: S.optional(S.String),
           passcode: S.optional(S.String),
           embeddedLengthMax: S.optional(S.Number),
+          recipient: S.optional(S.String),
         }),
       ).annotate({ identifier: "ManifestParams" });
     case 1:
@@ -3828,9 +3828,9 @@ function __c9(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          extensions: S.optional(__S(897, __c28, 1)),
           contentType: S.optional(S.String),
           data: S.optional(S.String),
+          extensions: S.optional(__S(897, __c28, 1)),
         }),
       ).annotate({ identifier: "HttpBody" });
   }
@@ -3841,8 +3841,8 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          externalShlId: S.String.pipe(T.Label()),
           resourceToken: S.String.pipe(T.Label()),
+          externalShlId: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3893,13 +3893,13 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           deviceVersion: S.optional(S.String),
+          deviceType: S.optional(S.String),
+          macAddress: S.optional(S.String),
           batteryStatus: S.optional(S.String),
           name: S.optional(S.String),
-          deviceType: S.optional(S.String),
-          features: S.optional(__S(864, __c27, 0)),
-          macAddress: S.optional(S.String),
           lastSyncTime: S.optional(S.String),
           batteryLevel: S.optional(S.Number),
+          features: S.optional(__S(864, __c27, 0)),
         }),
       ).annotate({ identifier: "PairedDevice" });
   }
@@ -3926,9 +3926,9 @@ function __c14(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          subscribers: S.optional(__S(449, __c14, 1)),
           nextPageToken: S.optional(S.String),
           totalSize: S.optional(S.Number),
+          subscribers: S.optional(__S(449, __c14, 1)),
         }),
       ).annotate({ identifier: "ListSubscribersResponse" });
   }
@@ -3938,13 +3938,13 @@ function __c15(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endpointAuthorization: S.optional(__S(992, __c31, 0)),
-          createTime: S.optional(S.String),
           name: S.optional(S.String),
-          subscriberConfigs: S.optional(__S(994, __c31, 2)),
-          endpointUri: S.optional(S.String),
-          updateTime: S.optional(S.String),
           state: S.optional(S.String),
+          endpointUri: S.optional(S.String),
+          subscriberConfigs: S.optional(__S(993, __c31, 1)),
+          createTime: S.optional(S.String),
+          endpointAuthorization: S.optional(__S(994, __c31, 2)),
+          updateTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subscriber" });
   }
@@ -3956,9 +3956,9 @@ function __c16(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3985,10 +3985,10 @@ function __c17(j: number): any {
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          dataSourceFamily: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
           filter: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
+          dataSourceFamily: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4002,8 +4002,8 @@ function __c17(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          nextPageToken: S.optional(S.String),
           dataPoints: S.optional(__S(545, __c17, 1)),
+          nextPageToken: S.optional(S.String),
         }),
       ).annotate({ identifier: "ListDataPointsResponse" });
   }
@@ -4014,9 +4014,9 @@ function __c18(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4104,11 +4104,11 @@ function __c22(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          dataSourceFamily: S.optional(S.String.pipe(T.Query())),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          dataSourceFamily: S.optional(S.String.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -4120,47 +4120,47 @@ function __c22(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          activeEnergyBurned: S.optional(__S(1181, __c36, 29)),
-          dailyOxygenSaturation: S.optional(__S(1213, __c37, 29)),
-          exercise: S.optional(__S(1170, __c36, 18)),
-          dailyRespiratoryRate: S.optional(__S(1210, __c37, 26)),
-          dataPointName: S.optional(S.String),
-          steps: S.optional(__S(1227, __c38, 11)),
-          respiratoryRateSleepSummary: S.optional(__S(1174, __c36, 22)),
+          floors: S.optional(__S(1172, __c36, 20)),
+          stepCadence: S.optional(__S(1196, __c37, 12)),
+          timeInHeartRateZone: S.optional(__S(1158, __c36, 6)),
+          dailySleepTemperatureDerivations: S.optional(__S(1197, __c37, 13)),
+          mindfulnessSession: S.optional(__S(1180, __c36, 28)),
+          respiratoryRateSleepSummary: S.optional(__S(1203, __c37, 19)),
+          dailyVo2Max: S.optional(__S(1159, __c36, 7)),
+          vo2Max: S.optional(__S(1155, __c36, 3)),
+          nutritionLog: S.optional(__S(1187, __c37, 3)),
+          activityLevel: S.optional(__S(1210, __c37, 26)),
+          activeMinutes: S.optional(__S(1175, __c36, 23)),
+          coreBodyTemperature: S.optional(__S(1204, __c37, 20)),
+          sleep: S.optional(__S(1170, __c36, 18)),
+          dailyRestingHeartRate: S.optional(__S(1227, __c38, 11)),
+          distance: S.optional(__S(1153, __c36, 1)),
+          activeZoneMinutes: S.optional(__S(1213, __c37, 29)),
+          runVo2Max: S.optional(__S(1214, __c37, 30)),
+          oxygenSaturation: S.optional(__S(1193, __c37, 9)),
+          steps: S.optional(__S(1172, __c36, 20)),
+          heartRate: S.optional(__S(1157, __c36, 5)),
+          swimLengthsData: S.optional(__S(1225, __c38, 9)),
+          exercise: S.optional(__S(1224, __c38, 8)),
+          bodyFat: S.optional(__S(1192, __c37, 8)),
+          weight: S.optional(__S(1209, __c37, 25)),
+          dailyOxygenSaturation: S.optional(__S(1195, __c37, 11)),
+          height: S.optional(__S(1228, __c38, 12)),
+          hydrationLog: S.optional(__S(1199, __c37, 15)),
           sedentaryPeriod: S.optional(__S(1171, __c36, 19)),
-          sleep: S.optional(__S(1224, __c38, 8)),
-          stepCadence: S.optional(__S(1198, __c37, 14)),
-          distance: S.optional(__S(1155, __c36, 3)),
-          activeMinutes: S.optional(__S(1206, __c37, 22)),
-          activeZoneMinutes: S.optional(__S(1153, __c36, 1)),
-          runningVerticalOscillation: S.optional(__S(1211, __c37, 27)),
-          runVo2Max: S.optional(__S(1215, __c37, 31)),
-          bloodGlucose: S.optional(__S(1226, __c38, 10)),
-          floors: S.optional(__S(1201, __c37, 17)),
-          speed: S.optional(__S(1182, __c36, 30)),
-          activityLevel: S.optional(__S(1197, __c37, 13)),
-          dailyRestingHeartRate: S.optional(__S(1191, __c37, 7)),
-          heartRate: S.optional(__S(1208, __c37, 24)),
-          vo2Max: S.optional(__S(1188, __c37, 4)),
-          bodyFat: S.optional(__S(1180, __c36, 28)),
-          altitude: S.optional(__S(1214, __c37, 30)),
-          strideLength: S.optional(__S(1175, __c36, 23)),
-          heartRateVariability: S.optional(__S(1203, __c37, 19)),
-          coreBodyTemperature: S.optional(__S(1209, __c37, 25)),
-          nutritionLog: S.optional(__S(1161, __c36, 9)),
-          hydrationLog: S.optional(__S(1200, __c37, 16)),
-          dailyHeartRateVariability: S.optional(__S(1192, __c37, 8)),
-          timeInHeartRateZone: S.optional(__S(1228, __c38, 12)),
-          basalEnergyBurned: S.optional(__S(1225, __c38, 9)),
-          height: S.optional(__S(1186, __c37, 2)),
-          oxygenSaturation: S.optional(__S(1180, __c36, 28)),
-          weight: S.optional(__S(1187, __c37, 3)),
-          dailyHeartRateZones: S.optional(__S(1195, __c37, 11)),
-          swimLengthsData: S.optional(__S(1196, __c37, 12)),
-          dailyVo2Max: S.optional(__S(1189, __c37, 5)),
-          mindfulnessSession: S.optional(__S(1185, __c37, 1)),
-          dailySleepTemperatureDerivations: S.optional(__S(1212, __c37, 28)),
-          skinTemperatureSensors: S.optional(__S(1179, __c36, 27)),
+          strideLength: S.optional(__S(1200, __c37, 16)),
+          heartRateVariability: S.optional(__S(1177, __c36, 25)),
+          basalEnergyBurned: S.optional(__S(1194, __c37, 10)),
+          speed: S.optional(__S(1181, __c36, 29)),
+          dailyHeartRateVariability: S.optional(__S(1215, __c37, 31)),
+          dataPointName: S.optional(S.String),
+          dailyHeartRateZones: S.optional(__S(1190, __c37, 6)),
+          bloodGlucose: S.optional(__S(1160, __c36, 8)),
+          activeEnergyBurned: S.optional(__S(1201, __c37, 17)),
+          altitude: S.optional(__S(1211, __c37, 27)),
+          runningVerticalOscillation: S.optional(__S(1191, __c37, 7)),
+          skinTemperatureSensors: S.optional(__S(1208, __c37, 24)),
+          dailyRespiratoryRate: S.optional(__S(1212, __c37, 28)),
         }),
       ).annotate({ identifier: "ReconciledDataPoint" });
     case 2:
@@ -4168,8 +4168,8 @@ function __c22(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          dataPoints: S.optional(__S(706, __c22, 2)),
           nextPageToken: S.optional(S.String),
+          dataPoints: S.optional(__S(706, __c22, 2)),
         }),
       ).annotate({ identifier: "ReconcileDataPointsResponse" });
   }
@@ -4179,11 +4179,11 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          windowSize: S.optional(S.String),
+          range: S.optional(__S(1248, __c39, 0)),
           dataSourceFamily: S.optional(S.String),
           pageSize: S.optional(S.Number),
           pageToken: S.optional(S.String),
-          range: S.optional(__S(1248, __c39, 0)),
-          windowSize: S.optional(S.String),
         }),
       ).annotate({ identifier: "RollUpDataPointsRequest" });
     case 1:
@@ -4205,34 +4205,34 @@ function __c23(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          runningVerticalOscillation: S.optional(__S(1377, __c43, 1)),
-          speed: S.optional(__S(1390, __c43, 14)),
-          timeInHeartRateZone: S.optional(__S(1380, __c43, 4)),
-          swimLengthsData: S.optional(__S(1401, __c43, 25)),
-          coreBodyTemperature: S.optional(__S(1392, __c43, 16)),
-          mindfulnessSession: S.optional(__S(1399, __c43, 23)),
-          altitude: S.optional(__S(1389, __c43, 13)),
-          floors: S.optional(__S(1381, __c43, 5)),
-          bodyFat: S.optional(__S(1382, __c43, 6)),
-          bloodGlucose: S.optional(__S(1376, __c43, 0)),
-          heartRate: S.optional(__S(1395, __c43, 19)),
-          steps: S.optional(__S(1381, __c43, 5)),
-          hydrationLog: S.optional(__S(1405, __c43, 29)),
-          startTime: S.optional(S.String),
-          nutritionLog: S.optional(__S(1410, __c44, 2)),
-          endTime: S.optional(S.String),
-          activeEnergyBurned: S.optional(__S(1391, __c43, 15)),
+          caloriesInHeartRateZone: S.optional(__S(1404, __c43, 28)),
+          hydrationLog: S.optional(__S(1380, __c43, 4)),
+          runVo2Max: S.optional(__S(1390, __c43, 14)),
           strideLength: S.optional(__S(1377, __c43, 1)),
-          activityLevel: S.optional(__S(1385, __c43, 9)),
-          runVo2Max: S.optional(__S(1402, __c43, 26)),
+          bloodGlucose: S.optional(__S(1381, __c43, 5)),
+          runningVerticalOscillation: S.optional(__S(1377, __c43, 1)),
+          altitude: S.optional(__S(1376, __c43, 0)),
+          timeInHeartRateZone: S.optional(__S(1395, __c43, 19)),
+          bodyFat: S.optional(__S(1400, __c43, 24)),
+          floors: S.optional(__S(1383, __c43, 7)),
+          mindfulnessSession: S.optional(__S(1382, __c43, 6)),
+          coreBodyTemperature: S.optional(__S(1401, __c43, 25)),
+          weight: S.optional(__S(1398, __c43, 22)),
+          stepCadence: S.optional(__S(1392, __c43, 16)),
+          swimLengthsData: S.optional(__S(1396, __c43, 20)),
+          distance: S.optional(__S(1397, __c43, 21)),
+          steps: S.optional(__S(1383, __c43, 7)),
+          activeEnergyBurned: S.optional(__S(1391, __c43, 15)),
           totalCalories: S.optional(__S(1391, __c43, 15)),
-          activeZoneMinutes: S.optional(__S(1393, __c43, 17)),
-          stepCadence: S.optional(__S(1403, __c43, 27)),
-          weight: S.optional(__S(1400, __c43, 24)),
-          distance: S.optional(__S(1411, __c44, 3)),
-          caloriesInHeartRateZone: S.optional(__S(1388, __c43, 12)),
-          sedentaryPeriod: S.optional(__S(1394, __c43, 18)),
-          activeMinutes: S.optional(__S(1398, __c43, 22)),
+          speed: S.optional(__S(1399, __c43, 23)),
+          endTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+          heartRate: S.optional(__S(1405, __c43, 29)),
+          sedentaryPeriod: S.optional(__S(1411, __c44, 3)),
+          activeZoneMinutes: S.optional(__S(1378, __c43, 2)),
+          activityLevel: S.optional(__S(1386, __c43, 10)),
+          activeMinutes: S.optional(__S(1389, __c43, 13)),
+          nutritionLog: S.optional(__S(1410, __c44, 2)),
         }),
       ).annotate({ identifier: "RollupDataPoint" });
     case 3:
@@ -4254,8 +4254,8 @@ function __c24(j: number): any {
           __S(160, __c5, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -4333,19 +4333,19 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(897, __c28, 1)),
-          code: S.optional(S.Number),
           message: S.optional(S.String),
+          code: S.optional(S.Number),
+          details: S.optional(__S(897, __c28, 1)),
         }),
       ).annotate({ identifier: "Status" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          error: S.optional(__S(928, __c29, 0)),
           metadata: S.optional(__S(896, __c28, 0)),
-          done: S.optional(S.Boolean),
-          response: S.optional(__S(896, __c28, 0)),
           name: S.optional(S.String),
+          response: S.optional(__S(896, __c28, 0)),
+          done: S.optional(S.Boolean),
+          error: S.optional(__S(928, __c29, 0)),
         }),
       ).annotate({ identifier: "Operation" });
   }
@@ -4355,9 +4355,9 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          subscriberConfigs: S.optional(__S(993, __c31, 1)),
+          endpointAuthorization: S.optional(__S(994, __c31, 2)),
           endpointUri: S.optional(S.String),
-          endpointAuthorization: S.optional(__S(992, __c31, 0)),
-          subscriberConfigs: S.optional(__S(994, __c31, 2)),
         }),
       ).annotate({ identifier: "CreateSubscriberPayload" });
     case 1:
@@ -4384,19 +4384,19 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
-          secretSet: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "EndpointAuthorization" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
           subscriptionCreatePolicy: S.optional(S.String),
           dataTypes: S.optional(__S(864, __c27, 0)),
         }),
       ).annotate({ identifier: "SubscriberConfig" });
+    case 1:
+      return S.Array(__S(992, __c31, 0));
     case 2:
-      return S.Array(__S(993, __c31, 1));
+      return S.suspend(() =>
+        S.Struct({
+          secretSet: S.optional(S.Boolean),
+          secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }),
+      ).annotate({ identifier: "EndpointAuthorization" });
   }
 }
 function __c32(j: number): any {
@@ -4404,8 +4404,8 @@ function __c32(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          user: S.optional(S.String),
           dataTypes: S.optional(__S(864, __c27, 0)),
+          user: S.optional(S.String),
         }),
       ).annotate({ identifier: "CreateSubscriptionPayload" });
     case 1:
@@ -4414,8 +4414,8 @@ function __c32(j: number): any {
           __S(1024, __c32, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            parent: S.String.pipe(T.Label()),
             subscriptionId: S.optional(S.String.pipe(T.Query())),
+            parent: S.String.pipe(T.Label()),
           }),
         ).pipe(
           T.Http({
@@ -4432,9 +4432,9 @@ function __c33(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          dataTypes: S.optional(__S(864, __c27, 0)),
           user: S.optional(S.String),
+          dataTypes: S.optional(__S(864, __c27, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subscription" });
   }
@@ -4462,223 +4462,223 @@ function __c34(j: number): any {
 function __c35(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(S.Number);
+      return S.suspend(() =>
+        S.Struct({
+          triggerValueBeatsPerMinute: S.optional(S.String),
+          thresholdBeatsPerMinute: S.optional(S.String),
+          interval: S.optional(__S(1152, __c36, 0)),
+          notificationType: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "HeartRateNotification" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          algorithmVersion: S.optional(S.String),
-          serviceVersion: S.optional(S.String),
-          firmwareVersion: S.optional(S.String),
           deviceModel: S.optional(S.String),
+          algorithmVersion: S.optional(S.String),
+          firmwareVersion: S.optional(S.String),
+          serviceVersion: S.optional(S.String),
           featureVersion: S.optional(S.String),
         }),
       ).annotate({ identifier: "MedicalDeviceInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          millivoltsScalingFactor: S.optional(S.Number),
-          waveformSamples: S.optional(__S(1120, __c35, 0)),
-          resultClassification: S.optional(S.String),
-          interval: S.optional(__S(1154, __c36, 2)),
-          samplingFrequencyHertz: S.optional(S.Number),
-          leadNumber: S.optional(S.Number),
-          beatsPerMinuteAvg: S.optional(S.String),
-          medicalDeviceInfo: S.optional(__S(1121, __c35, 1)),
+          physicalTime: S.optional(S.String),
+          civilTime: S.optional(__S(1313, __c41, 1)),
+          utcOffset: S.optional(S.String),
+          beatsPerMinute: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "Electrocardiogram" });
+      ).annotate({ identifier: "HeartBeat" });
     case 3:
+      return S.Array(__S(1122, __c35, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          startUtcOffset: S.optional(S.String),
+          positive: S.optional(S.Boolean),
+          endTime: S.optional(S.String),
+          heartBeats: S.optional(__S(1123, __c35, 3)),
+          startTime: S.optional(S.String),
+          endUtcOffset: S.optional(S.String),
+          civilEndTime: S.optional(__S(1313, __c41, 1)),
+          civilStartTime: S.optional(__S(1313, __c41, 1)),
+        }),
+      ).annotate({ identifier: "AlertWindow" });
+    case 5:
+      return S.Array(__S(1124, __c35, 4));
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          medicalDeviceInfo: S.optional(__S(1121, __c35, 1)),
+          alertWindows: S.optional(__S(1125, __c35, 5)),
+          interval: S.optional(__S(1161, __c36, 9)),
+        }),
+      ).annotate({ identifier: "IrregularRhythmNotification" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          foodMeasurementUnit: S.optional(S.String),
+          foodMeasurementUnitDisplayName: S.optional(S.String),
+          foodMeasurementUnitDisplayNamePlural: S.optional(S.String),
+          multiplier: S.optional(S.Number),
+          amount: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "FoodServing" });
+    case 8:
+      return S.Array(__S(1127, __c35, 7));
+    case 9:
+      return S.suspend(() =>
+        S.Struct({
+          displayName: S.optional(S.String),
+          accessLevel: S.optional(S.String),
+          languageCode: S.optional(S.String),
+          brand: S.optional(S.String),
+          nutrients: S.optional(__S(1185, __c37, 1)),
+          totalCarbohydrate: S.optional(__S(1183, __c36, 31)),
+          mealType: S.optional(S.String),
+          description: S.optional(S.String),
+          totalFat: S.optional(__S(1183, __c36, 31)),
+          energyMin: S.optional(__S(1186, __c37, 2)),
+          servings: S.optional(__S(1128, __c35, 8)),
+          energyFromFat: S.optional(__S(1186, __c37, 2)),
+          defaultServing: S.optional(__S(1127, __c35, 7)),
+          energyAvg: S.optional(__S(1186, __c37, 2)),
+          energyMax: S.optional(__S(1186, __c37, 2)),
+        }),
+      ).annotate({ identifier: "Food" });
+    case 10:
+      return S.suspend(() =>
+        S.Struct({
+          pluralDisplayName: S.optional(S.String),
+          displayName: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "FoodMeasurementUnit" });
+    case 11:
       return S.suspend(() =>
         S.Struct({
           interval: S.optional(__S(1152, __c36, 0)),
           notes: S.optional(S.String),
         }),
       ).annotate({ identifier: "MenstrualPeriod" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          notificationType: S.optional(S.String),
-          thresholdBeatsPerMinute: S.optional(S.String),
-          interval: S.optional(__S(1152, __c36, 0)),
-          triggerValueBeatsPerMinute: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HeartRateNotification" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          formFactor: S.optional(S.String),
-          displayName: S.optional(S.String),
-          manufacturer: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Device" });
-    case 6:
-      return S.suspend(() =>
-        S.Struct({
-          googleWebClientId: S.optional(S.String),
-          packageName: S.optional(S.String),
-          webClientId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Application" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          device: S.optional(__S(1125, __c35, 5)),
-          recordingMethod: S.optional(S.String),
-          application: S.optional(__S(1126, __c35, 6)),
-          platform: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "DataSource" });
-    case 8:
-      return S.suspend(() =>
-        S.Struct({
-          foodMeasurementUnit: S.optional(S.String),
-          foodMeasurementUnitDisplayName: S.optional(S.String),
-          amount: S.optional(S.Number),
-          multiplier: S.optional(S.Number),
-          foodMeasurementUnitDisplayNamePlural: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FoodServing" });
-    case 9:
-      return S.Array(__S(1128, __c35, 8));
-    case 10:
-      return S.suspend(() =>
-        S.Struct({
-          nutrients: S.optional(__S(1160, __c36, 8)),
-          description: S.optional(S.String),
-          totalCarbohydrate: S.optional(__S(1157, __c36, 5)),
-          displayName: S.optional(S.String),
-          defaultServing: S.optional(__S(1128, __c35, 8)),
-          energyMax: S.optional(__S(1158, __c36, 6)),
-          energyFromFat: S.optional(__S(1158, __c36, 6)),
-          servings: S.optional(__S(1129, __c35, 9)),
-          languageCode: S.optional(S.String),
-          brand: S.optional(S.String),
-          mealType: S.optional(S.String),
-          accessLevel: S.optional(S.String),
-          energyAvg: S.optional(__S(1158, __c36, 6)),
-          energyMin: S.optional(__S(1158, __c36, 6)),
-          totalFat: S.optional(__S(1157, __c36, 5)),
-        }),
-      ).annotate({ identifier: "Food" });
-    case 11:
-      return S.suspend(() =>
-        S.Struct({
-          displayName: S.optional(S.String),
-          pluralDisplayName: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "FoodMeasurementUnit" });
     case 12:
-      return S.Array(S.String);
+      return S.Array(S.Number);
     case 13:
       return S.suspend(() =>
         S.Struct({
-          symptoms: S.optional(__S(1132, __c35, 12)),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
+          waveformSamples: S.optional(__S(1132, __c35, 12)),
+          beatsPerMinuteAvg: S.optional(S.String),
+          samplingFrequencyHertz: S.optional(S.Number),
+          medicalDeviceInfo: S.optional(__S(1121, __c35, 1)),
+          leadNumber: S.optional(S.Number),
+          resultClassification: S.optional(S.String),
+          millivoltsScalingFactor: S.optional(S.Number),
+          interval: S.optional(__S(1161, __c36, 9)),
         }),
-      ).annotate({ identifier: "Symptoms" });
+      ).annotate({ identifier: "Electrocardiogram" });
     case 14:
+      return S.Array(S.String);
+    case 15:
       return S.suspend(() =>
         S.Struct({
-          beatsPerMinute: S.optional(S.Number),
-          physicalTime: S.optional(S.String),
-          civilTime: S.optional(__S(1313, __c41, 1)),
-          utcOffset: S.optional(S.String),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          symptoms: S.optional(__S(1134, __c35, 14)),
         }),
-      ).annotate({ identifier: "HeartBeat" });
-    case 15:
-      return S.Array(__S(1134, __c35, 14));
+      ).annotate({ identifier: "Symptoms" });
     case 16:
       return S.suspend(() =>
         S.Struct({
-          civilStartTime: S.optional(__S(1313, __c41, 1)),
-          endTime: S.optional(S.String),
-          positive: S.optional(S.Boolean),
-          civilEndTime: S.optional(__S(1313, __c41, 1)),
-          heartBeats: S.optional(__S(1135, __c35, 15)),
-          startTime: S.optional(S.String),
-          startUtcOffset: S.optional(S.String),
-          endUtcOffset: S.optional(S.String),
+          moods: S.optional(__S(1134, __c35, 14)),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          valences: S.optional(__S(1134, __c35, 14)),
         }),
-      ).annotate({ identifier: "AlertWindow" });
+      ).annotate({ identifier: "Moods" });
     case 17:
-      return S.Array(__S(1136, __c35, 16));
+      return S.suspend(() =>
+        S.Struct({
+          testType: S.optional(S.String),
+          result: S.optional(S.String),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+        }),
+      ).annotate({ identifier: "OvulationTest" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          medicalDeviceInfo: S.optional(__S(1121, __c35, 1)),
-          alertWindows: S.optional(__S(1137, __c35, 17)),
-          interval: S.optional(__S(1154, __c36, 2)),
+          displayName: S.optional(S.String),
+          manufacturer: S.optional(S.String),
+          formFactor: S.optional(S.String),
         }),
-      ).annotate({ identifier: "IrregularRhythmNotification" });
+      ).annotate({ identifier: "Device" });
     case 19:
       return S.suspend(() =>
         S.Struct({
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          result: S.optional(S.String),
-          testType: S.optional(S.String),
+          packageName: S.optional(S.String),
+          webClientId: S.optional(S.String),
+          googleWebClientId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OvulationTest" });
+      ).annotate({ identifier: "Application" });
     case 20:
       return S.suspend(() =>
         S.Struct({
-          moods: S.optional(__S(1132, __c35, 12)),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          valences: S.optional(__S(1132, __c35, 12)),
+          platform: S.optional(S.String),
+          recordingMethod: S.optional(S.String),
+          device: S.optional(__S(1138, __c35, 18)),
+          application: S.optional(__S(1139, __c35, 19)),
         }),
-      ).annotate({ identifier: "Moods" });
+      ).annotate({ identifier: "DataSource" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          activeZoneMinutes: S.optional(__S(1153, __c36, 1)),
-          electrocardiogram: S.optional(__S(1122, __c35, 2)),
-          distance: S.optional(__S(1155, __c36, 3)),
-          menstrualPeriod: S.optional(__S(1123, __c35, 3)),
-          nutritionLog: S.optional(__S(1161, __c36, 9)),
-          heartRateNotification: S.optional(__S(1124, __c35, 4)),
-          exercise: S.optional(__S(1170, __c36, 18)),
+          distance: S.optional(__S(1153, __c36, 1)),
+          vo2Max: S.optional(__S(1155, __c36, 3)),
+          heartRate: S.optional(__S(1157, __c36, 5)),
+          timeInHeartRateZone: S.optional(__S(1158, __c36, 6)),
+          dailyVo2Max: S.optional(__S(1159, __c36, 7)),
+          bloodGlucose: S.optional(__S(1160, __c36, 8)),
+          sleep: S.optional(__S(1170, __c36, 18)),
+          heartRateNotification: S.optional(__S(1120, __c35, 0)),
           sedentaryPeriod: S.optional(__S(1171, __c36, 19)),
-          respiratoryRateSleepSummary: S.optional(__S(1174, __c36, 22)),
-          strideLength: S.optional(__S(1175, __c36, 23)),
-          skinTemperatureSensors: S.optional(__S(1179, __c36, 27)),
-          oxygenSaturation: S.optional(__S(1180, __c36, 28)),
-          dataSource: S.optional(__S(1127, __c35, 7)),
-          activeEnergyBurned: S.optional(__S(1181, __c36, 29)),
-          speed: S.optional(__S(1182, __c36, 30)),
-          mindfulnessSession: S.optional(__S(1185, __c37, 1)),
-          height: S.optional(__S(1186, __c37, 2)),
-          food: S.optional(__S(1130, __c35, 10)),
-          weight: S.optional(__S(1187, __c37, 3)),
-          foodMeasurementUnit: S.optional(__S(1131, __c35, 11)),
-          vo2Max: S.optional(__S(1188, __c37, 4)),
-          dailyVo2Max: S.optional(__S(1189, __c37, 5)),
-          dailyRestingHeartRate: S.optional(__S(1191, __c37, 7)),
-          dailyHeartRateVariability: S.optional(__S(1192, __c37, 8)),
-          dailyHeartRateZones: S.optional(__S(1195, __c37, 11)),
-          swimLengthsData: S.optional(__S(1196, __c37, 12)),
-          activityLevel: S.optional(__S(1197, __c37, 13)),
-          stepCadence: S.optional(__S(1198, __c37, 14)),
-          symptoms: S.optional(__S(1133, __c35, 13)),
-          hydrationLog: S.optional(__S(1200, __c37, 16)),
-          floors: S.optional(__S(1201, __c37, 17)),
-          irregularRhythmNotification: S.optional(__S(1138, __c35, 18)),
-          heartRateVariability: S.optional(__S(1203, __c37, 19)),
-          activeMinutes: S.optional(__S(1206, __c37, 22)),
-          heartRate: S.optional(__S(1208, __c37, 24)),
-          coreBodyTemperature: S.optional(__S(1209, __c37, 25)),
-          dailyRespiratoryRate: S.optional(__S(1210, __c37, 26)),
-          runningVerticalOscillation: S.optional(__S(1211, __c37, 27)),
-          dailySleepTemperatureDerivations: S.optional(__S(1212, __c37, 28)),
-          dailyOxygenSaturation: S.optional(__S(1213, __c37, 29)),
-          ovulationTest: S.optional(__S(1139, __c35, 19)),
-          bodyFat: S.optional(__S(1180, __c36, 28)),
-          altitude: S.optional(__S(1214, __c37, 30)),
-          runVo2Max: S.optional(__S(1215, __c37, 31)),
-          moods: S.optional(__S(1140, __c35, 20)),
-          sleep: S.optional(__S(1224, __c38, 8)),
-          basalEnergyBurned: S.optional(__S(1225, __c38, 9)),
-          bloodGlucose: S.optional(__S(1226, __c38, 10)),
-          steps: S.optional(__S(1227, __c38, 11)),
+          steps: S.optional(__S(1172, __c36, 20)),
+          activeMinutes: S.optional(__S(1175, __c36, 23)),
+          irregularRhythmNotification: S.optional(__S(1126, __c35, 6)),
           name: S.optional(S.String),
-          timeInHeartRateZone: S.optional(__S(1228, __c38, 12)),
+          heartRateVariability: S.optional(__S(1177, __c36, 25)),
+          mindfulnessSession: S.optional(__S(1180, __c36, 28)),
+          speed: S.optional(__S(1181, __c36, 29)),
+          nutritionLog: S.optional(__S(1187, __c37, 3)),
+          dailyHeartRateZones: S.optional(__S(1190, __c37, 6)),
+          runningVerticalOscillation: S.optional(__S(1191, __c37, 7)),
+          food: S.optional(__S(1129, __c35, 9)),
+          bodyFat: S.optional(__S(1192, __c37, 8)),
+          oxygenSaturation: S.optional(__S(1193, __c37, 9)),
+          basalEnergyBurned: S.optional(__S(1194, __c37, 10)),
+          dailyOxygenSaturation: S.optional(__S(1195, __c37, 11)),
+          foodMeasurementUnit: S.optional(__S(1130, __c35, 10)),
+          stepCadence: S.optional(__S(1196, __c37, 12)),
+          menstrualPeriod: S.optional(__S(1131, __c35, 11)),
+          dailySleepTemperatureDerivations: S.optional(__S(1197, __c37, 13)),
+          hydrationLog: S.optional(__S(1199, __c37, 15)),
+          strideLength: S.optional(__S(1200, __c37, 16)),
+          activeEnergyBurned: S.optional(__S(1201, __c37, 17)),
+          electrocardiogram: S.optional(__S(1133, __c35, 13)),
+          floors: S.optional(__S(1172, __c36, 20)),
+          respiratoryRateSleepSummary: S.optional(__S(1203, __c37, 19)),
+          coreBodyTemperature: S.optional(__S(1204, __c37, 20)),
+          skinTemperatureSensors: S.optional(__S(1208, __c37, 24)),
+          weight: S.optional(__S(1209, __c37, 25)),
+          activityLevel: S.optional(__S(1210, __c37, 26)),
+          altitude: S.optional(__S(1211, __c37, 27)),
+          dailyRespiratoryRate: S.optional(__S(1212, __c37, 28)),
+          activeZoneMinutes: S.optional(__S(1213, __c37, 29)),
+          runVo2Max: S.optional(__S(1214, __c37, 30)),
+          symptoms: S.optional(__S(1135, __c35, 15)),
+          dailyHeartRateVariability: S.optional(__S(1215, __c37, 31)),
+          exercise: S.optional(__S(1224, __c38, 8)),
+          moods: S.optional(__S(1136, __c35, 16)),
+          ovulationTest: S.optional(__S(1137, __c35, 17)),
+          swimLengthsData: S.optional(__S(1225, __c38, 9)),
+          dailyRestingHeartRate: S.optional(__S(1227, __c38, 11)),
+          dataSource: S.optional(__S(1140, __c35, 20)),
+          height: S.optional(__S(1228, __c38, 12)),
         }),
       ).annotate({ identifier: "DataPoint" });
   }
@@ -4689,169 +4689,162 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           endUtcOffset: S.optional(S.String),
-          startUtcOffset: S.optional(S.String),
-          startTime: S.optional(S.String),
           civilEndTime: S.optional(__S(1313, __c41, 1)),
-          civilStartTime: S.optional(__S(1313, __c41, 1)),
+          startTime: S.optional(S.String),
+          startUtcOffset: S.optional(S.String),
           endTime: S.optional(S.String),
+          civilStartTime: S.optional(__S(1313, __c41, 1)),
         }),
       ).annotate({ identifier: "ObservationTimeInterval" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          activeZoneMinutes: S.optional(S.String),
-          interval: S.optional(__S(1152, __c36, 0)),
-          heartRateZone: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActiveZoneMinutes" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          endUtcOffset: S.optional(S.String),
-          startUtcOffset: S.optional(S.String),
-          endTime: S.optional(S.String),
-          startTime: S.optional(S.String),
-          civilEndTime: S.optional(__S(1313, __c41, 1)),
-          civilStartTime: S.optional(__S(1313, __c41, 1)),
-        }),
-      ).annotate({ identifier: "SessionTimeInterval" });
-    case 3:
       return S.suspend(() =>
         S.Struct({
           interval: S.optional(__S(1152, __c36, 0)),
           millimeters: S.optional(S.String),
         }),
       ).annotate({ identifier: "Distance" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          utcOffset: S.optional(S.String),
+          physicalTime: S.optional(S.String),
+          civilTime: S.optional(__S(1313, __c41, 1)),
+        }),
+      ).annotate({ identifier: "ObservationSampleTime" });
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          vo2Max: S.optional(S.Number),
+          measurementMethod: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VO2Max" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          foodMeasurementUnitDisplayName: S.optional(S.String),
-          foodMeasurementUnit: S.optional(S.String),
-          amount: S.optional(S.Number),
+          sensorLocation: S.optional(S.String),
+          motionContext: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Serving" });
+      ).annotate({ identifier: "HeartRateMetadata" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          userProvidedUnit: S.optional(S.String),
-          grams: S.optional(S.Number),
+          metadata: S.optional(__S(1156, __c36, 4)),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          beatsPerMinute: S.optional(S.String),
         }),
-      ).annotate({ identifier: "WeightQuantity" });
+      ).annotate({ identifier: "HeartRate" });
     case 6:
       return S.suspend(() =>
         S.Struct({
-          userProvidedUnit: S.optional(S.String),
-          kcal: S.optional(S.Number),
+          interval: S.optional(__S(1152, __c36, 0)),
+          heartRateZoneType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "EnergyQuantity" });
+      ).annotate({ identifier: "TimeInHeartRateZone" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          nutrient: S.optional(S.String),
-          quantity: S.optional(__S(1157, __c36, 5)),
+          estimated: S.optional(S.Boolean),
+          vo2Max: S.optional(S.Number),
+          vo2MaxCovariance: S.optional(S.Number),
+          cardioFitnessLevel: S.optional(S.String),
+          date: S.optional(__S(1280, __c40, 0)),
         }),
-      ).annotate({ identifier: "NutrientQuantity" });
+      ).annotate({ identifier: "DailyVO2Max" });
     case 8:
-      return S.Array(__S(1159, __c36, 7));
+      return S.suspend(() =>
+        S.Struct({
+          mealType: S.optional(S.String),
+          notes: S.optional(S.String),
+          measurementSource: S.optional(S.String),
+          bloodGlucoseMilligramsPerDeciliter: S.optional(S.Number),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          measurementTiming: S.optional(S.String),
+          specimen: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "BloodGlucose" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          serving: S.optional(__S(1156, __c36, 4)),
-          totalCarbohydrate: S.optional(__S(1157, __c36, 5)),
-          food: S.optional(S.String),
-          energy: S.optional(__S(1158, __c36, 6)),
-          mealType: S.optional(S.String),
-          totalFat: S.optional(__S(1157, __c36, 5)),
-          energyFromFat: S.optional(__S(1158, __c36, 6)),
-          foodDisplayName: S.optional(S.String),
-          nutrients: S.optional(__S(1160, __c36, 8)),
-          interval: S.optional(__S(1154, __c36, 2)),
+          startUtcOffset: S.optional(S.String),
+          civilEndTime: S.optional(__S(1313, __c41, 1)),
+          endUtcOffset: S.optional(S.String),
+          civilStartTime: S.optional(__S(1313, __c41, 1)),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NutritionLog" });
+      ).annotate({ identifier: "SessionTimeInterval" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          avgGroundContactTimeDuration: S.optional(S.String),
-          avgCadenceStepsPerMinute: S.optional(S.Number),
-          avgVerticalOscillationMillimeters: S.optional(S.String),
-          avgStrideLengthMillimeters: S.optional(S.String),
-          avgVerticalRatio: S.optional(S.Number),
+          type: S.optional(S.String),
+          minutes: S.optional(S.String),
+          count: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MobilityMetrics" });
+      ).annotate({ identifier: "StageSummary" });
     case 11:
-      return S.suspend(() =>
-        S.Struct({
-          moderateTime: S.optional(S.String),
-          peakTime: S.optional(S.String),
-          lightTime: S.optional(S.String),
-          vigorousTime: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "TimeInHeartRateZones" });
+      return S.Array(__S(1162, __c36, 10));
     case 12:
       return S.suspend(() =>
         S.Struct({
-          averagePaceSecondsPerMeter: S.optional(S.Number),
-          activeZoneMinutes: S.optional(S.String),
-          caloriesKcal: S.optional(S.Number),
-          steps: S.optional(S.String),
-          runVo2Max: S.optional(S.Number),
-          elevationGainMillimeters: S.optional(S.Number),
-          mobilityMetrics: S.optional(__S(1162, __c36, 10)),
-          distanceMillimeters: S.optional(S.Number),
-          averageSpeedMillimetersPerSecond: S.optional(S.Number),
-          averageHeartRateBeatsPerMinute: S.optional(S.String),
-          totalSwimLengths: S.optional(S.Number),
-          heartRateZoneDurations: S.optional(__S(1163, __c36, 11)),
+          stagesSummary: S.optional(__S(1163, __c36, 11)),
+          minutesToFallAsleep: S.optional(S.String),
+          minutesInSleepPeriod: S.optional(S.String),
+          minutesAwake: S.optional(S.String),
+          minutesAfterWakeUp: S.optional(S.String),
+          minutesAsleep: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MetricsSummary" });
+      ).annotate({ identifier: "SleepSummary" });
     case 13:
       return S.suspend(() =>
         S.Struct({
-          endUtcOffset: S.optional(S.String),
-          startTime: S.optional(S.String),
-          startUtcOffset: S.optional(S.String),
           endTime: S.optional(S.String),
-          activeDuration: S.optional(S.String),
-          metricsSummary: S.optional(__S(1164, __c36, 12)),
-          splitType: S.optional(S.String),
+          startTime: S.optional(S.String),
+          endUtcOffset: S.optional(S.String),
+          startUtcOffset: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SplitSummary" });
+      ).annotate({ identifier: "OutOfBedSegment" });
     case 14:
       return S.Array(__S(1165, __c36, 13));
     case 15:
       return S.suspend(() =>
         S.Struct({
-          poolLengthMillimeters: S.optional(S.String),
-          hasGps: S.optional(S.Boolean),
+          startUtcOffset: S.optional(S.String),
+          type: S.optional(S.String),
+          endTime: S.optional(S.String),
+          updateTime: S.optional(S.String),
+          startTime: S.optional(S.String),
+          createTime: S.optional(S.String),
+          endUtcOffset: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExerciseMetadata" });
+      ).annotate({ identifier: "SleepStage" });
     case 16:
+      return S.Array(__S(1167, __c36, 15));
+    case 17:
       return S.suspend(() =>
         S.Struct({
-          eventTime: S.optional(S.String),
-          exerciseEventType: S.optional(S.String),
-          eventUtcOffset: S.optional(S.String),
+          mainSleep: S.optional(S.Boolean),
+          externalId: S.optional(S.String),
+          processed: S.optional(S.Boolean),
+          nap: S.optional(S.Boolean),
+          manuallyEdited: S.optional(S.Boolean),
+          stagesStatus: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ExerciseEvent" });
-    case 17:
-      return S.Array(__S(1168, __c36, 16));
+      ).annotate({ identifier: "SleepMetadata" });
     case 18:
       return S.suspend(() =>
         S.Struct({
-          splits: S.optional(__S(1166, __c36, 14)),
-          exerciseMetadata: S.optional(__S(1167, __c36, 15)),
-          splitSummaries: S.optional(__S(1166, __c36, 14)),
-          exerciseType: S.optional(S.String),
-          activeDuration: S.optional(S.String),
+          interval: S.optional(__S(1161, __c36, 9)),
+          summary: S.optional(__S(1164, __c36, 12)),
+          outOfBedSegments: S.optional(__S(1166, __c36, 14)),
+          shortAwakenings: S.optional(__S(1168, __c36, 16)),
           createTime: S.optional(S.String),
+          metadata: S.optional(__S(1169, __c36, 17)),
+          stages: S.optional(__S(1168, __c36, 16)),
           updateTime: S.optional(S.String),
-          notes: S.optional(S.String),
-          interval: S.optional(__S(1154, __c36, 2)),
-          metricsSummary: S.optional(__S(1164, __c36, 12)),
-          displayName: S.optional(S.String),
-          exerciseEvents: S.optional(__S(1169, __c36, 17)),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Exercise" });
+      ).annotate({ identifier: "Sleep" });
     case 19:
       return S.suspend(() =>
         S.Struct({
@@ -4861,83 +4854,82 @@ function __c36(j: number): any {
     case 20:
       return S.suspend(() =>
         S.Struct({
-          signalToNoise: S.optional(S.Number),
-          standardDeviation: S.optional(S.Number),
-          breathsPerMinute: S.optional(S.Number),
+          interval: S.optional(__S(1152, __c36, 0)),
+          count: S.optional(S.String),
         }),
-      ).annotate({ identifier: "RespiratoryRateSleepSummaryStatistics" });
+      ).annotate({ identifier: "Steps" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          utcOffset: S.optional(S.String),
-          physicalTime: S.optional(S.String),
-          civilTime: S.optional(__S(1313, __c41, 1)),
+          activityLevel: S.optional(S.String),
+          activeMinutes: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ObservationSampleTime" });
+      ).annotate({ identifier: "ActiveMinutesByActivityLevel" });
     case 22:
-      return S.suspend(() =>
-        S.Struct({
-          remSleepStats: S.optional(__S(1172, __c36, 20)),
-          deepSleepStats: S.optional(__S(1172, __c36, 20)),
-          fullSleepStats: S.optional(__S(1172, __c36, 20)),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          lightSleepStats: S.optional(__S(1172, __c36, 20)),
-        }),
-      ).annotate({ identifier: "RespiratoryRateSleepSummary" });
+      return S.Array(__S(1173, __c36, 21));
     case 23:
       return S.suspend(() =>
         S.Struct({
-          millimeters: S.optional(S.String),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
+          activeMinutesByActivityLevel: S.optional(__S(1174, __c36, 22)),
+          interval: S.optional(__S(1152, __c36, 0)),
         }),
-      ).annotate({ identifier: "StrideLength" });
+      ).annotate({ identifier: "ActiveMinutes" });
     case 24:
       return S.suspend(() =>
         S.Struct({
-          measurementLocation: S.optional(S.String),
-          sensorType: S.optional(S.String),
-          measurementState: S.optional(S.String),
+          lowFrequencyPower: S.optional(S.Number),
+          highFrequencyPower: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "SensorMetadata" });
+      ).annotate({ identifier: "HeartRateVariabilityMetadata" });
     case 25:
       return S.suspend(() =>
         S.Struct({
-          temperatureCelsius: S.optional(S.Number),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          rootMeanSquareOfSuccessiveDifferencesMilliseconds: S.optional(S.Number),
           metadata: S.optional(__S(1176, __c36, 24)),
+          standardDeviationMilliseconds: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "SensorData" });
+      ).annotate({ identifier: "HeartRateVariability" });
     case 26:
-      return S.Array(__S(1177, __c36, 25));
-    case 27:
       return S.suspend(() =>
         S.Struct({
-          sensorData: S.optional(__S(1178, __c36, 26)),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
+          endBeatsPerMinute: S.optional(S.String),
+          startBeatsPerMinute: S.optional(S.String),
+          averageBeatsPerMinute: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SkinTemperatureSensors" });
+      ).annotate({ identifier: "HeartRateSummary" });
+    case 27:
+      return S.Array(__S(1248, __c39, 0));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          percentage: S.optional(S.Number),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
+          heartRateSummary: S.optional(__S(1178, __c36, 26)),
+          interval: S.optional(__S(1161, __c36, 9)),
+          pauseIntervals: S.optional(__S(1179, __c36, 27)),
         }),
-      ).annotate({ identifier: "OxygenSaturation" });
+      ).annotate({ identifier: "MindfulnessSession" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          kcal: S.optional(S.Number),
-          interval: S.optional(__S(1152, __c36, 0)),
+          millimetersPerSecond: S.optional(S.String),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
         }),
-      ).annotate({ identifier: "ActiveEnergyBurned" });
+      ).annotate({ identifier: "Speed" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          millimetersPerSecond: S.optional(S.String),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
+          foodMeasurementUnitDisplayName: S.optional(S.String),
+          foodMeasurementUnit: S.optional(S.String),
+          amount: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "Speed" });
+      ).annotate({ identifier: "Serving" });
     case 31:
-      return S.Array(__S(1248, __c39, 0));
+      return S.suspend(() =>
+        S.Struct({
+          grams: S.optional(S.Number),
+          userProvidedUnit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "WeightQuantity" });
   }
 }
 function __c37(j: number): any {
@@ -4945,239 +4937,238 @@ function __c37(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          averageBeatsPerMinute: S.optional(S.String),
-          startBeatsPerMinute: S.optional(S.String),
-          endBeatsPerMinute: S.optional(S.String),
+          quantity: S.optional(__S(1183, __c36, 31)),
+          nutrient: S.optional(S.String),
         }),
-      ).annotate({ identifier: "HeartRateSummary" });
+      ).annotate({ identifier: "NutrientQuantity" });
     case 1:
-      return S.suspend(() =>
-        S.Struct({
-          interval: S.optional(__S(1154, __c36, 2)),
-          pauseIntervals: S.optional(__S(1183, __c36, 31)),
-          heartRateSummary: S.optional(__S(1184, __c37, 0)),
-        }),
-      ).annotate({ identifier: "MindfulnessSession" });
+      return S.Array(__S(1184, __c37, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          heightMillimeters: S.optional(S.String),
+          kcal: S.optional(S.Number),
+          userProvidedUnit: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Height" });
+      ).annotate({ identifier: "EnergyQuantity" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          weightGrams: S.optional(S.Number),
-          notes: S.optional(S.String),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
+          interval: S.optional(__S(1161, __c36, 9)),
+          serving: S.optional(__S(1182, __c36, 30)),
+          totalCarbohydrate: S.optional(__S(1183, __c36, 31)),
+          nutrients: S.optional(__S(1185, __c37, 1)),
+          mealType: S.optional(S.String),
+          foodDisplayName: S.optional(S.String),
+          food: S.optional(S.String),
+          energyFromFat: S.optional(__S(1186, __c37, 2)),
+          totalFat: S.optional(__S(1183, __c36, 31)),
+          energy: S.optional(__S(1186, __c37, 2)),
         }),
-      ).annotate({ identifier: "Weight" });
+      ).annotate({ identifier: "NutritionLog" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          measurementMethod: S.optional(S.String),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          vo2Max: S.optional(S.Number),
+          maxBeatsPerMinute: S.optional(S.String),
+          heartRateZoneType: S.optional(S.String),
+          minBeatsPerMinute: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VO2Max" });
+      ).annotate({ identifier: "HeartRateZone" });
     case 5:
-      return S.suspend(() =>
-        S.Struct({
-          estimated: S.optional(S.Boolean),
-          date: S.optional(__S(1280, __c40, 0)),
-          cardioFitnessLevel: S.optional(S.String),
-          vo2Max: S.optional(S.Number),
-          vo2MaxCovariance: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DailyVO2Max" });
+      return S.Array(__S(1188, __c37, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          calculationMethod: S.optional(S.String),
+          date: S.optional(__S(1280, __c40, 0)),
+          heartRateZones: S.optional(__S(1189, __c37, 5)),
         }),
-      ).annotate({ identifier: "DailyRestingHeartRateMetadata" });
+      ).annotate({ identifier: "DailyHeartRateZones" });
     case 7:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(1280, __c40, 0)),
-          beatsPerMinute: S.optional(S.String),
-          dailyRestingHeartRateMetadata: S.optional(__S(1190, __c37, 6)),
+          millimeters: S.optional(S.Number),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
         }),
-      ).annotate({ identifier: "DailyRestingHeartRate" });
+      ).annotate({ identifier: "RunningVerticalOscillation" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          date: S.optional(__S(1280, __c40, 0)),
-          entropy: S.optional(S.Number),
-          deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds: S.optional(S.Number),
-          averageHeartRateVariabilityMilliseconds: S.optional(S.Number),
-          nonRemHeartRateBeatsPerMinute: S.optional(S.String),
+          percentage: S.optional(S.Number),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
         }),
-      ).annotate({ identifier: "DailyHeartRateVariability" });
+      ).annotate({ identifier: "BodyFat" });
     case 9:
       return S.suspend(() =>
         S.Struct({
-          minBeatsPerMinute: S.optional(S.String),
-          heartRateZoneType: S.optional(S.String),
-          maxBeatsPerMinute: S.optional(S.String),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          percentage: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "HeartRateZone" });
+      ).annotate({ identifier: "OxygenSaturation" });
     case 10:
-      return S.Array(__S(1193, __c37, 9));
+      return S.suspend(() =>
+        S.Struct({
+          kcal: S.optional(S.Number),
+          interval: S.optional(__S(1152, __c36, 0)),
+        }),
+      ).annotate({ identifier: "BasalEnergyBurned" });
     case 11:
       return S.suspend(() =>
         S.Struct({
+          averagePercentage: S.optional(S.Number),
+          upperBoundPercentage: S.optional(S.Number),
           date: S.optional(__S(1280, __c40, 0)),
-          heartRateZones: S.optional(__S(1194, __c37, 10)),
+          lowerBoundPercentage: S.optional(S.Number),
+          standardDeviationPercentage: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "DailyHeartRateZones" });
+      ).annotate({ identifier: "DailyOxygenSaturation" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          swimStrokeType: S.optional(S.String),
-          interval: S.optional(__S(1152, __c36, 0)),
-          strokeCount: S.optional(S.String),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          stepsPerMinute: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SwimLengthsData" });
+      ).annotate({ identifier: "StepCadence" });
     case 13:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.optional(__S(1280, __c40, 0)),
+          nightlyTemperatureCelsius: S.optional(S.Number),
+          relativeNightlyStddev30dCelsius: S.optional(S.Number),
+          baselineTemperatureCelsius: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DailySleepTemperatureDerivations" });
+    case 14:
+      return S.suspend(() =>
+        S.Struct({
+          milliliters: S.optional(S.Number),
+          userProvidedUnit: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VolumeQuantity" });
+    case 15:
+      return S.suspend(() =>
+        S.Struct({
+          interval: S.optional(__S(1161, __c36, 9)),
+          amountConsumed: S.optional(__S(1198, __c37, 14)),
+        }),
+      ).annotate({ identifier: "HydrationLog" });
+    case 16:
+      return S.suspend(() =>
+        S.Struct({
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          millimeters: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "StrideLength" });
+    case 17:
+      return S.suspend(() =>
+        S.Struct({
+          interval: S.optional(__S(1152, __c36, 0)),
+          kcal: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ActiveEnergyBurned" });
+    case 18:
+      return S.suspend(() =>
+        S.Struct({
+          breathsPerMinute: S.optional(S.Number),
+          standardDeviation: S.optional(S.Number),
+          signalToNoise: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "RespiratoryRateSleepSummaryStatistics" });
+    case 19:
+      return S.suspend(() =>
+        S.Struct({
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          lightSleepStats: S.optional(__S(1202, __c37, 18)),
+          remSleepStats: S.optional(__S(1202, __c37, 18)),
+          fullSleepStats: S.optional(__S(1202, __c37, 18)),
+          deepSleepStats: S.optional(__S(1202, __c37, 18)),
+        }),
+      ).annotate({ identifier: "RespiratoryRateSleepSummary" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          temperatureCelsius: S.optional(S.Number),
+          measurementLocation: S.optional(S.String),
+          id: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "CoreBodyTemperature" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          sensorType: S.optional(S.String),
+          measurementLocation: S.optional(S.String),
+          measurementState: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SensorMetadata" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          temperatureCelsius: S.optional(S.Number),
+          metadata: S.optional(__S(1205, __c37, 21)),
+        }),
+      ).annotate({ identifier: "SensorData" });
+    case 23:
+      return S.Array(__S(1206, __c37, 22));
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          sensorData: S.optional(__S(1207, __c37, 23)),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+        }),
+      ).annotate({ identifier: "SkinTemperatureSensors" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          sampleTime: S.optional(__S(1154, __c36, 2)),
+          weightGrams: S.optional(S.Number),
+          notes: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Weight" });
+    case 26:
       return S.suspend(() =>
         S.Struct({
           activityLevelType: S.optional(S.String),
           interval: S.optional(__S(1152, __c36, 0)),
         }),
       ).annotate({ identifier: "ActivityLevel" });
-    case 14:
-      return S.suspend(() =>
-        S.Struct({
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          stepsPerMinute: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "StepCadence" });
-    case 15:
-      return S.suspend(() =>
-        S.Struct({
-          userProvidedUnit: S.optional(S.String),
-          milliliters: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "VolumeQuantity" });
-    case 16:
-      return S.suspend(() =>
-        S.Struct({
-          interval: S.optional(__S(1154, __c36, 2)),
-          amountConsumed: S.optional(__S(1199, __c37, 15)),
-        }),
-      ).annotate({ identifier: "HydrationLog" });
-    case 17:
+    case 27:
       return S.suspend(() =>
         S.Struct({
           interval: S.optional(__S(1152, __c36, 0)),
-          count: S.optional(S.String),
+          gainMillimeters: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Floors" });
-    case 18:
-      return S.suspend(() =>
-        S.Struct({
-          lowFrequencyPower: S.optional(S.Number),
-          highFrequencyPower: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "HeartRateVariabilityMetadata" });
-    case 19:
-      return S.suspend(() =>
-        S.Struct({
-          metadata: S.optional(__S(1202, __c37, 18)),
-          rootMeanSquareOfSuccessiveDifferencesMilliseconds: S.optional(S.Number),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          standardDeviationMilliseconds: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "HeartRateVariability" });
-    case 20:
-      return S.suspend(() =>
-        S.Struct({
-          activeMinutes: S.optional(S.String),
-          activityLevel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActiveMinutesByActivityLevel" });
-    case 21:
-      return S.Array(__S(1204, __c37, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          interval: S.optional(__S(1152, __c36, 0)),
-          activeMinutesByActivityLevel: S.optional(__S(1205, __c37, 21)),
-        }),
-      ).annotate({ identifier: "ActiveMinutes" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          motionContext: S.optional(S.String),
-          sensorLocation: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "HeartRateMetadata" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          beatsPerMinute: S.optional(S.String),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          metadata: S.optional(__S(1207, __c37, 23)),
-        }),
-      ).annotate({ identifier: "HeartRate" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          measurementLocation: S.optional(S.String),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          temperatureCelsius: S.optional(S.Number),
-          id: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "CoreBodyTemperature" });
-    case 26:
+      ).annotate({ identifier: "Altitude" });
+    case 28:
       return S.suspend(() =>
         S.Struct({
           date: S.optional(__S(1280, __c40, 0)),
           breathsPerMinute: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DailyRespiratoryRate" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          millimeters: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "RunningVerticalOscillation" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          date: S.optional(__S(1280, __c40, 0)),
-          nightlyTemperatureCelsius: S.optional(S.Number),
-          baselineTemperatureCelsius: S.optional(S.Number),
-          relativeNightlyStddev30dCelsius: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "DailySleepTemperatureDerivations" });
     case 29:
       return S.suspend(() =>
         S.Struct({
-          upperBoundPercentage: S.optional(S.Number),
-          standardDeviationPercentage: S.optional(S.Number),
-          averagePercentage: S.optional(S.Number),
-          lowerBoundPercentage: S.optional(S.Number),
-          date: S.optional(__S(1280, __c40, 0)),
+          heartRateZone: S.optional(S.String),
+          interval: S.optional(__S(1152, __c36, 0)),
+          activeZoneMinutes: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DailyOxygenSaturation" });
+      ).annotate({ identifier: "ActiveZoneMinutes" });
     case 30:
       return S.suspend(() =>
         S.Struct({
-          gainMillimeters: S.optional(S.String),
-          interval: S.optional(__S(1152, __c36, 0)),
-        }),
-      ).annotate({ identifier: "Altitude" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          sampleTime: S.optional(__S(1173, __c36, 21)),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
           runVo2Max: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RunVO2Max" });
+    case 31:
+      return S.suspend(() =>
+        S.Struct({
+          date: S.optional(__S(1280, __c40, 0)),
+          averageHeartRateVariabilityMilliseconds: S.optional(S.Number),
+          deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds: S.optional(S.Number),
+          nonRemHeartRateBeatsPerMinute: S.optional(S.String),
+          entropy: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "DailyHeartRateVariability" });
   }
 }
 function __c38(j: number): any {
@@ -5185,107 +5176,116 @@ function __c38(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endUtcOffset: S.optional(S.String),
-          endTime: S.optional(S.String),
-          updateTime: S.optional(S.String),
-          type: S.optional(S.String),
-          startTime: S.optional(S.String),
-          createTime: S.optional(S.String),
-          startUtcOffset: S.optional(S.String),
+          eventTime: S.optional(S.String),
+          exerciseEventType: S.optional(S.String),
+          eventUtcOffset: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SleepStage" });
+      ).annotate({ identifier: "ExerciseEvent" });
     case 1:
       return S.Array(__S(1216, __c38, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          endUtcOffset: S.optional(S.String),
-          endTime: S.optional(S.String),
-          startUtcOffset: S.optional(S.String),
-          startTime: S.optional(S.String),
+          avgVerticalRatio: S.optional(S.Number),
+          avgGroundContactTimeDuration: S.optional(S.String),
+          avgStrideLengthMillimeters: S.optional(S.String),
+          avgCadenceStepsPerMinute: S.optional(S.Number),
+          avgVerticalOscillationMillimeters: S.optional(S.String),
         }),
-      ).annotate({ identifier: "OutOfBedSegment" });
+      ).annotate({ identifier: "MobilityMetrics" });
     case 3:
-      return S.Array(__S(1218, __c38, 2));
+      return S.suspend(() =>
+        S.Struct({
+          moderateTime: S.optional(S.String),
+          vigorousTime: S.optional(S.String),
+          peakTime: S.optional(S.String),
+          lightTime: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "TimeInHeartRateZones" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          externalId: S.optional(S.String),
-          mainSleep: S.optional(S.Boolean),
-          nap: S.optional(S.Boolean),
-          processed: S.optional(S.Boolean),
-          manuallyEdited: S.optional(S.Boolean),
-          stagesStatus: S.optional(S.String),
+          averagePaceSecondsPerMeter: S.optional(S.Number),
+          runVo2Max: S.optional(S.Number),
+          averageHeartRateBeatsPerMinute: S.optional(S.String),
+          activeZoneMinutes: S.optional(S.String),
+          mobilityMetrics: S.optional(__S(1218, __c38, 2)),
+          heartRateZoneDurations: S.optional(__S(1219, __c38, 3)),
+          steps: S.optional(S.String),
+          totalSwimLengths: S.optional(S.Number),
+          distanceMillimeters: S.optional(S.Number),
+          caloriesKcal: S.optional(S.Number),
+          elevationGainMillimeters: S.optional(S.Number),
+          averageSpeedMillimetersPerSecond: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "SleepMetadata" });
+      ).annotate({ identifier: "MetricsSummary" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
-          type: S.optional(S.String),
-          minutes: S.optional(S.String),
+          activeDuration: S.optional(S.String),
+          startUtcOffset: S.optional(S.String),
+          startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
+          splitType: S.optional(S.String),
+          endUtcOffset: S.optional(S.String),
+          metricsSummary: S.optional(__S(1220, __c38, 4)),
         }),
-      ).annotate({ identifier: "StageSummary" });
+      ).annotate({ identifier: "SplitSummary" });
     case 6:
       return S.Array(__S(1221, __c38, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
-          stagesSummary: S.optional(__S(1222, __c38, 6)),
-          minutesInSleepPeriod: S.optional(S.String),
-          minutesAsleep: S.optional(S.String),
-          minutesAfterWakeUp: S.optional(S.String),
-          minutesAwake: S.optional(S.String),
-          minutesToFallAsleep: S.optional(S.String),
+          hasGps: S.optional(S.Boolean),
+          poolLengthMillimeters: S.optional(S.String),
         }),
-      ).annotate({ identifier: "SleepSummary" });
+      ).annotate({ identifier: "ExerciseMetadata" });
     case 8:
       return S.suspend(() =>
         S.Struct({
-          stages: S.optional(__S(1217, __c38, 1)),
-          createTime: S.optional(S.String),
-          type: S.optional(S.String),
+          interval: S.optional(__S(1161, __c36, 9)),
+          exerciseEvents: S.optional(__S(1217, __c38, 1)),
+          splitSummaries: S.optional(__S(1222, __c38, 6)),
           updateTime: S.optional(S.String),
-          shortAwakenings: S.optional(__S(1217, __c38, 1)),
-          outOfBedSegments: S.optional(__S(1219, __c38, 3)),
-          interval: S.optional(__S(1154, __c36, 2)),
-          metadata: S.optional(__S(1220, __c38, 4)),
-          summary: S.optional(__S(1223, __c38, 7)),
+          splits: S.optional(__S(1222, __c38, 6)),
+          createTime: S.optional(S.String),
+          displayName: S.optional(S.String),
+          activeDuration: S.optional(S.String),
+          metricsSummary: S.optional(__S(1220, __c38, 4)),
+          exerciseMetadata: S.optional(__S(1223, __c38, 7)),
+          notes: S.optional(S.String),
+          exerciseType: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Sleep" });
+      ).annotate({ identifier: "Exercise" });
     case 9:
       return S.suspend(() =>
         S.Struct({
+          swimStrokeType: S.optional(S.String),
+          strokeCount: S.optional(S.String),
           interval: S.optional(__S(1152, __c36, 0)),
-          kcal: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "BasalEnergyBurned" });
+      ).annotate({ identifier: "SwimLengthsData" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          specimen: S.optional(S.String),
-          measurementSource: S.optional(S.String),
-          sampleTime: S.optional(__S(1173, __c36, 21)),
-          bloodGlucoseMilligramsPerDeciliter: S.optional(S.Number),
-          notes: S.optional(S.String),
-          mealType: S.optional(S.String),
-          measurementTiming: S.optional(S.String),
+          calculationMethod: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BloodGlucose" });
+      ).annotate({ identifier: "DailyRestingHeartRateMetadata" });
     case 11:
       return S.suspend(() =>
         S.Struct({
-          count: S.optional(S.String),
-          interval: S.optional(__S(1152, __c36, 0)),
+          date: S.optional(__S(1280, __c40, 0)),
+          dailyRestingHeartRateMetadata: S.optional(__S(1226, __c38, 10)),
+          beatsPerMinute: S.optional(S.String),
         }),
-      ).annotate({ identifier: "Steps" });
+      ).annotate({ identifier: "DailyRestingHeartRate" });
     case 12:
       return S.suspend(() =>
         S.Struct({
-          interval: S.optional(__S(1152, __c36, 0)),
-          heartRateZoneType: S.optional(S.String),
+          heightMillimeters: S.optional(S.String),
+          sampleTime: S.optional(__S(1154, __c36, 2)),
         }),
-      ).annotate({ identifier: "TimeInHeartRateZone" });
+      ).annotate({ identifier: "Height" });
   }
 }
 function __c39(j: number): any {
@@ -5293,8 +5293,8 @@ function __c39(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
           startTime: S.optional(S.String),
+          endTime: S.optional(S.String),
         }),
       ).annotate({ identifier: "Interval" });
   }
@@ -5304,9 +5304,9 @@ function __c40(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          year: S.optional(S.Number),
           day: S.optional(S.Number),
           month: S.optional(S.Number),
+          year: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Health_Date" });
   }
@@ -5316,10 +5316,10 @@ function __c41(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          hours: S.optional(S.Number),
-          seconds: S.optional(S.Number),
-          minutes: S.optional(S.Number),
           nanos: S.optional(S.Number),
+          seconds: S.optional(S.Number),
+          hours: S.optional(S.Number),
+          minutes: S.optional(S.Number),
         }),
       ).annotate({ identifier: "TimeOfDay" });
     case 1:
@@ -5343,10 +5343,10 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          range: S.optional(__S(1344, __c42, 0)),
           dataSourceFamily: S.optional(S.String),
           pageToken: S.optional(S.String),
           pageSize: S.optional(S.Number),
-          range: S.optional(__S(1344, __c42, 0)),
           windowSizeDays: S.optional(S.Number),
         }),
       ).annotate({ identifier: "DailyRollUpDataPointsRequest" });
@@ -5369,50 +5369,50 @@ function __c42(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          beatsPerMinuteMax: S.optional(S.Number),
           beatsPerMinuteMin: S.optional(S.Number),
+          beatsPerMinuteMax: S.optional(S.Number),
         }),
       ).annotate({ identifier: "RestingHeartRatePersonalRangeRollupValue" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          averageHeartRateVariabilityMillisecondsMin: S.optional(S.Number),
           averageHeartRateVariabilityMillisecondsMax: S.optional(S.Number),
+          averageHeartRateVariabilityMillisecondsMin: S.optional(S.Number),
         }),
       ).annotate({ identifier: "HeartRateVariabilityPersonalRangeRollupValue" });
     case 5:
       return S.suspend(() =>
         S.Struct({
-          bloodGlucose: S.optional(__S(1376, __c43, 0)),
-          civilEndTime: S.optional(__S(1313, __c41, 1)),
-          runningVerticalOscillation: S.optional(__S(1377, __c43, 1)),
-          timeInHeartRateZone: S.optional(__S(1380, __c43, 4)),
-          floors: S.optional(__S(1381, __c43, 5)),
-          bodyFat: S.optional(__S(1382, __c43, 6)),
-          steps: S.optional(__S(1381, __c43, 5)),
-          activityLevel: S.optional(__S(1385, __c43, 9)),
-          caloriesInHeartRateZone: S.optional(__S(1388, __c43, 12)),
-          altitude: S.optional(__S(1389, __c43, 13)),
-          speed: S.optional(__S(1390, __c43, 14)),
-          totalCalories: S.optional(__S(1391, __c43, 15)),
-          coreBodyTemperature: S.optional(__S(1392, __c43, 16)),
-          activeZoneMinutes: S.optional(__S(1393, __c43, 17)),
-          sedentaryPeriod: S.optional(__S(1394, __c43, 18)),
-          activeEnergyBurned: S.optional(__S(1391, __c43, 15)),
-          heartRate: S.optional(__S(1395, __c43, 19)),
-          activeMinutes: S.optional(__S(1398, __c43, 22)),
-          mindfulnessSession: S.optional(__S(1399, __c43, 23)),
-          civilStartTime: S.optional(__S(1313, __c41, 1)),
-          weight: S.optional(__S(1400, __c43, 24)),
-          swimLengthsData: S.optional(__S(1401, __c43, 25)),
-          runVo2Max: S.optional(__S(1402, __c43, 26)),
-          restingHeartRatePersonalRange: S.optional(__S(1347, __c42, 3)),
-          stepCadence: S.optional(__S(1403, __c43, 27)),
+          altitude: S.optional(__S(1376, __c43, 0)),
           strideLength: S.optional(__S(1377, __c43, 1)),
+          activeZoneMinutes: S.optional(__S(1378, __c43, 2)),
+          hydrationLog: S.optional(__S(1380, __c43, 4)),
+          bloodGlucose: S.optional(__S(1381, __c43, 5)),
+          mindfulnessSession: S.optional(__S(1382, __c43, 6)),
+          floors: S.optional(__S(1383, __c43, 7)),
+          civilStartTime: S.optional(__S(1313, __c41, 1)),
+          civilEndTime: S.optional(__S(1313, __c41, 1)),
+          activityLevel: S.optional(__S(1386, __c43, 10)),
+          activeMinutes: S.optional(__S(1389, __c43, 13)),
+          runVo2Max: S.optional(__S(1390, __c43, 14)),
+          restingHeartRatePersonalRange: S.optional(__S(1347, __c42, 3)),
           heartRateVariabilityPersonalRange: S.optional(__S(1348, __c42, 4)),
-          hydrationLog: S.optional(__S(1405, __c43, 29)),
+          totalCalories: S.optional(__S(1391, __c43, 15)),
+          stepCadence: S.optional(__S(1392, __c43, 16)),
+          timeInHeartRateZone: S.optional(__S(1395, __c43, 19)),
+          swimLengthsData: S.optional(__S(1396, __c43, 20)),
+          distance: S.optional(__S(1397, __c43, 21)),
+          weight: S.optional(__S(1398, __c43, 22)),
+          runningVerticalOscillation: S.optional(__S(1377, __c43, 1)),
+          speed: S.optional(__S(1399, __c43, 23)),
+          bodyFat: S.optional(__S(1400, __c43, 24)),
+          steps: S.optional(__S(1383, __c43, 7)),
+          coreBodyTemperature: S.optional(__S(1401, __c43, 25)),
+          caloriesInHeartRateZone: S.optional(__S(1404, __c43, 28)),
+          heartRate: S.optional(__S(1405, __c43, 29)),
+          activeEnergyBurned: S.optional(__S(1391, __c43, 15)),
           nutritionLog: S.optional(__S(1410, __c44, 2)),
-          distance: S.optional(__S(1411, __c44, 3)),
+          sedentaryPeriod: S.optional(__S(1411, __c44, 3)),
         }),
       ).annotate({ identifier: "DailyRollupDataPoint" });
     case 6:
@@ -5431,84 +5431,92 @@ function __c43(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          bloodGlucoseMilligramsPerDeciliterAvg: S.optional(S.Number),
+          gainMillimetersSum: S.optional(S.String),
         }),
-      ).annotate({ identifier: "BloodGlucoseRollupValue" });
+      ).annotate({ identifier: "AltitudeRollupValue" });
     case 1:
       return S.suspend(() =>
         S.Struct({
           millimetersAvg: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "RunningVerticalOscillationRollupValue" });
+      ).annotate({ identifier: "StrideLengthRollupValue" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          heartRateZone: S.optional(S.String),
-          duration: S.optional(S.String),
+          sumInPeakHeartZone: S.optional(S.String),
+          sumInCardioHeartZone: S.optional(S.String),
+          sumInFatBurnHeartZone: S.optional(S.String),
         }),
-      ).annotate({ identifier: "TimeInHeartRateZoneValue" });
+      ).annotate({ identifier: "ActiveZoneMinutesRollupValue" });
     case 3:
-      return S.Array(__S(1378, __c43, 2));
+      return S.suspend(() =>
+        S.Struct({
+          millilitersSum: S.optional(S.Number),
+          userProvidedUnitLast: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "VolumeQuantityRollup" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          timeInHeartRateZones: S.optional(__S(1379, __c43, 3)),
+          amountConsumed: S.optional(__S(1379, __c43, 3)),
         }),
-      ).annotate({ identifier: "TimeInHeartRateZoneRollupValue" });
+      ).annotate({ identifier: "HydrationLogRollupValue" });
     case 5:
+      return S.suspend(() =>
+        S.Struct({
+          bloodGlucoseMilligramsPerDeciliterAvg: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BloodGlucoseRollupValue" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          sessionCount: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "MindfulnessSessionRollupValue" });
+    case 7:
       return S.suspend(() =>
         S.Struct({
           countSum: S.optional(S.String),
         }),
       ).annotate({ identifier: "FloorsRollupValue" });
-    case 6:
+    case 8:
       return S.suspend(() =>
         S.Struct({
-          bodyFatPercentageAvg: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "BodyFatRollupValue" });
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          totalDuration: S.optional(S.String),
           activityLevelType: S.optional(S.String),
+          totalDuration: S.optional(S.String),
         }),
       ).annotate({ identifier: "ActivityLevelRollupByActivityLevelType" });
-    case 8:
-      return S.Array(__S(1383, __c43, 7));
     case 9:
-      return S.suspend(() =>
-        S.Struct({
-          activityLevelRollupsByActivityLevelType: S.optional(__S(1384, __c43, 8)),
-        }),
-      ).annotate({ identifier: "ActivityLevelRollupValue" });
+      return S.Array(__S(1384, __c43, 8));
     case 10:
       return S.suspend(() =>
         S.Struct({
-          heartRateZone: S.optional(S.String),
-          kcal: S.optional(S.Number),
+          activityLevelRollupsByActivityLevelType: S.optional(__S(1385, __c43, 9)),
         }),
-      ).annotate({ identifier: "CaloriesInHeartRateZoneValue" });
+      ).annotate({ identifier: "ActivityLevelRollupValue" });
     case 11:
-      return S.Array(__S(1386, __c43, 10));
-    case 12:
       return S.suspend(() =>
         S.Struct({
-          caloriesInHeartRateZones: S.optional(__S(1387, __c43, 11)),
+          activityLevel: S.optional(S.String),
+          activeMinutesSum: S.optional(S.String),
         }),
-      ).annotate({ identifier: "CaloriesInHeartRateZoneRollupValue" });
+      ).annotate({ identifier: "ActiveMinutesRollupByActivityLevel" });
+    case 12:
+      return S.Array(__S(1387, __c43, 11));
     case 13:
       return S.suspend(() =>
         S.Struct({
-          gainMillimetersSum: S.optional(S.String),
+          activeMinutesRollupByActivityLevel: S.optional(__S(1388, __c43, 12)),
         }),
-      ).annotate({ identifier: "AltitudeRollupValue" });
+      ).annotate({ identifier: "ActiveMinutesRollupValue" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          millimetersPerSecondAvg: S.optional(S.Number),
+          rateAvg: S.optional(S.Number),
+          rateMin: S.optional(S.Number),
+          rateMax: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "SpeedRollupValue" });
+      ).annotate({ identifier: "RunVO2MaxRollupValue" });
     case 15:
       return S.suspend(() =>
         S.Struct({
@@ -5518,26 +5526,78 @@ function __c43(j: number): any {
     case 16:
       return S.suspend(() =>
         S.Struct({
-          temperatureCelsiusMax: S.optional(S.Number),
-          temperatureCelsiusMin: S.optional(S.Number),
-          temperatureCelsiusAvg: S.optional(S.Number),
+          stepsPerMinuteAvg: S.optional(S.Number),
         }),
-      ).annotate({ identifier: "CoreBodyTemperatureRollupValue" });
+      ).annotate({ identifier: "StepCadenceRollupValue" });
     case 17:
       return S.suspend(() =>
         S.Struct({
-          sumInFatBurnHeartZone: S.optional(S.String),
-          sumInCardioHeartZone: S.optional(S.String),
-          sumInPeakHeartZone: S.optional(S.String),
+          duration: S.optional(S.String),
+          heartRateZone: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ActiveZoneMinutesRollupValue" });
+      ).annotate({ identifier: "TimeInHeartRateZoneValue" });
     case 18:
+      return S.Array(__S(1393, __c43, 17));
+    case 19:
       return S.suspend(() =>
         S.Struct({
-          durationSum: S.optional(S.String),
+          timeInHeartRateZones: S.optional(__S(1394, __c43, 18)),
         }),
-      ).annotate({ identifier: "SedentaryPeriodRollupValue" });
-    case 19:
+      ).annotate({ identifier: "TimeInHeartRateZoneRollupValue" });
+    case 20:
+      return S.suspend(() =>
+        S.Struct({
+          strokeCountSum: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "SwimLengthsDataRollupValue" });
+    case 21:
+      return S.suspend(() =>
+        S.Struct({
+          millimetersSum: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "DistanceRollupValue" });
+    case 22:
+      return S.suspend(() =>
+        S.Struct({
+          weightGramsAvg: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "WeightRollupValue" });
+    case 23:
+      return S.suspend(() =>
+        S.Struct({
+          millimetersPerSecondAvg: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "SpeedRollupValue" });
+    case 24:
+      return S.suspend(() =>
+        S.Struct({
+          bodyFatPercentageAvg: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "BodyFatRollupValue" });
+    case 25:
+      return S.suspend(() =>
+        S.Struct({
+          temperatureCelsiusAvg: S.optional(S.Number),
+          temperatureCelsiusMin: S.optional(S.Number),
+          temperatureCelsiusMax: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CoreBodyTemperatureRollupValue" });
+    case 26:
+      return S.suspend(() =>
+        S.Struct({
+          heartRateZone: S.optional(S.String),
+          kcal: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "CaloriesInHeartRateZoneValue" });
+    case 27:
+      return S.Array(__S(1402, __c43, 26));
+    case 28:
+      return S.suspend(() =>
+        S.Struct({
+          caloriesInHeartRateZones: S.optional(__S(1403, __c43, 27)),
+        }),
+      ).annotate({ identifier: "CaloriesInHeartRateZoneRollupValue" });
+    case 29:
       return S.suspend(() =>
         S.Struct({
           beatsPerMinuteAvg: S.optional(S.Number),
@@ -5545,80 +5605,20 @@ function __c43(j: number): any {
           beatsPerMinuteMin: S.optional(S.Number),
         }),
       ).annotate({ identifier: "HeartRateRollupValue" });
-    case 20:
+    case 30:
       return S.suspend(() =>
         S.Struct({
-          activeMinutesSum: S.optional(S.String),
-          activityLevel: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ActiveMinutesRollupByActivityLevel" });
-    case 21:
-      return S.Array(__S(1396, __c43, 20));
-    case 22:
-      return S.suspend(() =>
-        S.Struct({
-          activeMinutesRollupByActivityLevel: S.optional(__S(1397, __c43, 21)),
-        }),
-      ).annotate({ identifier: "ActiveMinutesRollupValue" });
-    case 23:
-      return S.suspend(() =>
-        S.Struct({
-          sessionCount: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "MindfulnessSessionRollupValue" });
-    case 24:
-      return S.suspend(() =>
-        S.Struct({
-          weightGramsAvg: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "WeightRollupValue" });
-    case 25:
-      return S.suspend(() =>
-        S.Struct({
-          strokeCountSum: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "SwimLengthsDataRollupValue" });
-    case 26:
-      return S.suspend(() =>
-        S.Struct({
-          rateMin: S.optional(S.Number),
-          rateAvg: S.optional(S.Number),
-          rateMax: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "RunVO2MaxRollupValue" });
-    case 27:
-      return S.suspend(() =>
-        S.Struct({
-          stepsPerMinuteAvg: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "StepCadenceRollupValue" });
-    case 28:
-      return S.suspend(() =>
-        S.Struct({
-          millilitersSum: S.optional(S.Number),
+          kcalSum: S.optional(S.Number),
           userProvidedUnitLast: S.optional(S.String),
         }),
-      ).annotate({ identifier: "VolumeQuantityRollup" });
-    case 29:
-      return S.suspend(() =>
-        S.Struct({
-          amountConsumed: S.optional(__S(1404, __c43, 28)),
-        }),
-      ).annotate({ identifier: "HydrationLogRollupValue" });
-    case 30:
+      ).annotate({ identifier: "EnergyQuantityRollup" });
+    case 31:
       return S.suspend(() =>
         S.Struct({
           userProvidedUnitLast: S.optional(S.String),
           gramsSum: S.optional(S.Number),
         }),
       ).annotate({ identifier: "WeightQuantityRollup" });
-    case 31:
-      return S.suspend(() =>
-        S.Struct({
-          userProvidedUnitLast: S.optional(S.String),
-          kcalSum: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "EnergyQuantityRollup" });
   }
 }
 function __c44(j: number): any {
@@ -5626,7 +5626,7 @@ function __c44(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          quantity: S.optional(__S(1406, __c43, 30)),
+          quantity: S.optional(__S(1407, __c43, 31)),
           nutrient: S.optional(S.String),
         }),
       ).annotate({ identifier: "NutrientQuantityRollup" });
@@ -5635,19 +5635,19 @@ function __c44(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          totalFat: S.optional(__S(1406, __c43, 30)),
-          energyFromFat: S.optional(__S(1407, __c43, 31)),
-          energy: S.optional(__S(1407, __c43, 31)),
+          energy: S.optional(__S(1406, __c43, 30)),
+          totalCarbohydrate: S.optional(__S(1407, __c43, 31)),
+          totalFat: S.optional(__S(1407, __c43, 31)),
+          energyFromFat: S.optional(__S(1406, __c43, 30)),
           nutrients: S.optional(__S(1409, __c44, 1)),
-          totalCarbohydrate: S.optional(__S(1406, __c43, 30)),
         }),
       ).annotate({ identifier: "NutritionLogRollupValue" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          millimetersSum: S.optional(S.String),
+          durationSum: S.optional(S.String),
         }),
-      ).annotate({ identifier: "DistanceRollupValue" });
+      ).annotate({ identifier: "SedentaryPeriodRollupValue" });
   }
 }
 function __c45(j: number): any {
@@ -5656,8 +5656,8 @@ function __c45(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          name: S.String.pipe(T.Label()),
           force: S.optional(S.Boolean.pipe(T.Query())),
+          name: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "DELETE",

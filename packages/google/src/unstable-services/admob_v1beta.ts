@@ -119,16 +119,16 @@ export type AdUnitMappingStateEnum = "STATE_UNSPECIFIED" | "ENABLED";
 export type StringMap = { [key: string]: string | undefined };
 /** Settings to map an AdMob ad unit to a 3rd party ad unit. */
 export interface AdUnitMapping {
+  /** Resource name of this ad unit mapping. Format is: accounts/{publisher_id}/adUnits/{ad_unit_id_fragment}/adUnitMappings/{ad_unit_mapping_id} Example: accounts/pub-1234567890123456/adUnits/0123456789/adUnitMappings/987654321 */
+  name?: string | undefined;
   /** Output only. The status of this ad unit mapping. */
   state?: AdUnitMappingStateEnum | (string & {}) | undefined;
   /** Settings for the specified ad unit to make an ad request to 3rd party ad network. Key-value pairs with values set by the user for the keys requested by the ad network. Please see https://support.google.com/admob/answer/3245073 for details on how to configure the network settings. */
   adUnitConfigurations?: StringMap | undefined;
-  /** Resource name of this ad unit mapping. Format is: accounts/{publisher_id}/adUnits/{ad_unit_id_fragment}/adUnitMappings/{ad_unit_mapping_id} Example: accounts/pub-1234567890123456/adUnits/0123456789/adUnitMappings/987654321 */
-  name?: string | undefined;
-  /** The ID of mediation ad source adapter used by this ad unit mapping. The adapter determines the information needed in the ad_network_settings. */
-  adapterId?: string | undefined;
   /** Optional. The display name of this ad unit mapping instance. */
   displayName?: string | undefined;
+  /** The ID of mediation ad source adapter used by this ad unit mapping. The adapter determines the information needed in the ad_network_settings. */
+  adapterId?: string | undefined;
 }
 /** Request to create an ad unit mapping under the specific AdMob account and ad unit. */
 export interface CreateAdUnitMappingRequest {
@@ -165,20 +165,20 @@ export interface AdUnitRewardSettings {
 }
 /** Describes an AdMob ad unit. */
 export interface AdUnit {
-  /** The externally visible ID of the ad unit which can be used to integrate with AdMob. This is a read only property. Example: ca-app-pub-9876543210987654/0123456789 */
-  adUnitId?: string | undefined;
+  /** Ad media type supported by this ad unit. Possible values as follows: "RICH_MEDIA" - Text, image, and other non-video media. "VIDEO" - Video media. */
+  adTypes?: StringList_ | undefined;
+  /** Resource name for this ad unit. Format is accounts/{publisher_id}/adUnits/{ad_unit_id_fragment} Example: accounts/pub-9876543210987654/adUnits/0123456789 */
+  name?: string | undefined;
   /** AdFormat of the ad unit. Possible values are as follows: "APP_OPEN" - App Open ad format. "BANNER" - Banner ad format. "BANNER_INTERSTITIAL" - Legacy format that can be used as either banner or interstitial. This format can no longer be created but can be targeted by mediation groups. "INTERSTITIAL" - A full screen ad. Supported ad types are "RICH_MEDIA" and "VIDEO". "NATIVE" - Native ad format. "REWARDED" - An ad that, once viewed, gets a callback verifying the view so that a reward can be given to the user. Supported ad types are "RICH_MEDIA" (interactive) and video where video can not be excluded. "REWARDED_INTERSTITIAL" - Rewarded Interstitial ad format. Only supports video ad type. See https://support.google.com/admob/answer/9884467. */
   adFormat?: string | undefined;
   /** The externally visible ID of the app this ad unit is associated with. Example: ca-app-pub-9876543210987654~0123456789 */
   appId?: string | undefined;
-  /** The display name of the ad unit as shown in the AdMob UI, which is provided by the user. The maximum length allowed is 80 characters. */
-  displayName?: string | undefined;
-  /** Ad media type supported by this ad unit. Possible values as follows: "RICH_MEDIA" - Text, image, and other non-video media. "VIDEO" - Video media. */
-  adTypes?: StringList_ | undefined;
+  /** The externally visible ID of the ad unit which can be used to integrate with AdMob. This is a read only property. Example: ca-app-pub-9876543210987654/0123456789 */
+  adUnitId?: string | undefined;
   /** Optional. Settings for a rewarded ad unit. This can be set or unset only when the ad_format is "REWARDED". */
   rewardSettings?: AdUnitRewardSettings | undefined;
-  /** Resource name for this ad unit. Format is accounts/{publisher_id}/adUnits/{ad_unit_id_fragment} Example: accounts/pub-9876543210987654/adUnits/0123456789 */
-  name?: string | undefined;
+  /** The display name of the ad unit as shown in the AdMob UI, which is provided by the user. The maximum length allowed is 80 characters. */
+  displayName?: string | undefined;
 }
 export interface CreateAccountsAdUnitsRequest extends AdUnit {
   /** Selector specifying which fields to include in a partial response. */
@@ -192,16 +192,6 @@ export interface CreateAccountsAdUnitsAdUnitMappingsRequest extends AdUnitMappin
   /** Required. The parent which owns the ad unit mapping. Format: accounts/{publisher_id}/adUnits/{ad_unit_id} */
   parent: string;
 }
-/** Information provided for manual apps which are not linked to an application store (Example: Google Play, App Store). */
-export interface AppManualAppInfo {
-  /** The display name of the app as shown in the AdMob UI, which is provided by the user. The maximum length allowed is 80 characters. */
-  displayName?: string | undefined;
-}
-export type AppAppApprovalStateEnum =
-  | "APP_APPROVAL_STATE_UNSPECIFIED"
-  | "ACTION_REQUIRED"
-  | "IN_REVIEW"
-  | "APPROVED";
 export type AppLinkedAppInfoAndroidAppStoresItemEnum =
   | "ANDROID_APP_STORE_UNSPECIFIED"
   | "GOOGLE_PLAY_APP_STORE"
@@ -215,25 +205,35 @@ export type AppLinkedAppInfoAndroidAppStoresItemEnumList = Array<
 >;
 /** Information from the app store if the app is linked to an app store. */
 export interface AppLinkedAppInfo {
-  /** Optional. The app store information for published Android apps. This field is only used for apps on the Android platform and will be ignored if the PLATFORM is set to iOS. The default value is the Google Play App store. This field can be updated after app is created. If the app is not published, this field will not be included in the response. */
-  androidAppStores?: AppLinkedAppInfoAndroidAppStoresItemEnumList | undefined;
   /** Output only. Display name of the app as it appears in the app store. This is an output-only field, and may be empty if the app cannot be found in the store. */
   displayName?: string | undefined;
   /** The app store ID of the app; present if and only if the app is linked to an app store. If the app is added to the Google Play store, it will be the application ID of the app. For example: "com.example.myapp". See https://developer.android.com/studio/build/application-id. If the app is added to the Apple App Store, it will be app store ID. For example "105169111". Note that setting the app store id is considered an irreversible action. Once an app is linked, it cannot be unlinked. */
   appStoreId?: string | undefined;
+  /** Optional. The app store information for published Android apps. This field is only used for apps on the Android platform and will be ignored if the PLATFORM is set to iOS. The default value is the Google Play App store. This field can be updated after app is created. If the app is not published, this field will not be included in the response. */
+  androidAppStores?: AppLinkedAppInfoAndroidAppStoresItemEnumList | undefined;
+}
+export type AppAppApprovalStateEnum =
+  | "APP_APPROVAL_STATE_UNSPECIFIED"
+  | "ACTION_REQUIRED"
+  | "IN_REVIEW"
+  | "APPROVED";
+/** Information provided for manual apps which are not linked to an application store (Example: Google Play, App Store). */
+export interface AppManualAppInfo {
+  /** The display name of the app as shown in the AdMob UI, which is provided by the user. The maximum length allowed is 80 characters. */
+  displayName?: string | undefined;
 }
 /** Describes an AdMob app for a specific platform (For example: Android or iOS). */
 export interface App {
-  /** The information for an app that is not linked to any app store. After an app is linked, this information is still retrivable. If no name is provided for the app upon creation, a placeholder name will be used. */
-  manualAppInfo?: AppManualAppInfo | undefined;
   /** The externally visible ID of the app which can be used to integrate with AdMob. This is a read only property. Example: ca-app-pub-9876543210987654~0123456789 */
   appId?: string | undefined;
-  /** Output only. The approval state for the app. The field is read-only. */
-  appApprovalState?: AppAppApprovalStateEnum | (string & {}) | undefined;
   /** Immutable. The information for an app that is linked to an app store. This field is present if and only if the app is linked to an app store. */
   linkedAppInfo?: AppLinkedAppInfo | undefined;
   /** Resource name for this app. Format is accounts/{publisher_id}/apps/{app_id_fragment} Example: accounts/pub-9876543210987654/apps/0123456789 */
   name?: string | undefined;
+  /** Output only. The approval state for the app. The field is read-only. */
+  appApprovalState?: AppAppApprovalStateEnum | (string & {}) | undefined;
+  /** The information for an app that is not linked to any app store. After an app is linked, this information is still retrivable. If no name is provided for the app upon creation, a placeholder name will be used. */
+  manualAppInfo?: AppManualAppInfo | undefined;
   /** Describes the platform of the app. Limited to "IOS" and "ANDROID". */
   platform?: string | undefined;
 }
@@ -243,6 +243,51 @@ export interface CreateAccountsAppsRequest extends App {
   /** Required. Resource name of the account for which the app is being created. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
+export type MediationGroupMediationAbExperimentStateEnum =
+  | "EXPERIMENT_STATE_UNSPECIFIED"
+  | "RUNNING"
+  | "NOT_RUNNING";
+export type MediationGroupMediationGroupLineStateEnum =
+  | "STATE_UNSPECIFIED"
+  | "ENABLED"
+  | "DISABLED"
+  | "REMOVED";
+export type MediationGroupMediationGroupLineExperimentVariantEnum =
+  | "VARIANT_UNSPECIFIED"
+  | "VARIANT_A"
+  | "VARIANT_B"
+  | "ORIGINAL";
+export type MediationGroupMediationGroupLineCpmModeEnum =
+  | "CPM_MODE_UNSPECIFIED"
+  | "LIVE"
+  | "MANUAL"
+  | "ANO";
+/** Settings for an ad network used by a mediation group. */
+export interface MediationGroupMediationGroupLine {
+  /** The 16 digit ID for this mediation line e.g. 0123456789012345. When creating a new mediation group line, use a distinct negative integer as the ID place holder. */
+  id?: string | undefined;
+  /** References of the ad unit mappings for each ad unit associated with this mediation line. Key is the ad unit ID, value is resource name of the ad unit mapping. For mediation lines where the ad source id is the AdMob Network, ad unit mappings will be ignored. */
+  adUnitMappings?: StringMap | undefined;
+  /** The CPM for this allocation line. $0.01 is the minimum allowed amount. For LIVE CPM modes, the default amount is $0.01. This value is ignored if `cpm_mode` is `LIVE`. **Warning:** "USD" is the only supported currency at the moment. The unit is in micros. */
+  cpmMicros?: string | undefined;
+  /** The ID of the ad source this mediation line is associated with. */
+  adSourceId?: string | undefined;
+  /** The status of the mediation group line. Only enabled mediation group lines will be served. */
+  state?: MediationGroupMediationGroupLineStateEnum | (string & {}) | undefined;
+  /** Output only. The Mediation A/B experiment variant to which the mediation group line belongs to. */
+  experimentVariant?:
+    | MediationGroupMediationGroupLineExperimentVariantEnum
+    | (string & {})
+    | undefined;
+  /** User-provided label for this mediation line. The maximum length allowed is 255 characters. */
+  displayName?: string | undefined;
+  /** Indicates how the CPM for this mediation line is provided. Note that `MANUAL` and `LIVE` are the only fully-supported mode at the moment. Please use the AdMob UI (https://admob.google.com) if you wish to create or update to other cpm modes. */
+  cpmMode?: MediationGroupMediationGroupLineCpmModeEnum | (string & {}) | undefined;
+}
+export type MediationGroupMediationGroupLineMap = {
+  [key: string]: MediationGroupMediationGroupLine | undefined;
+};
+export type MediationGroupStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED";
 export type MediationGroupTargetingIdfaTargetingEnum =
   | "IDFA_TARGETING_UNSPECIFIED"
   | "ALL"
@@ -252,74 +297,23 @@ export type MediationGroupTargetingIdfaTargetingEnum =
 export interface MediationGroupTargeting {
   /** The Unicode country/region code (CLDR) of a location, such as "US". Unset if this mediation group targets all available regions. For more information, see http://www.unicode.org/reports/tr35/#unicode_region_subtag. */
   targetedRegionCodes?: StringList_ | undefined;
-  /** Ad format targeted by this mediation group. Examples: "BANNER", "NATIVE". */
-  format?: string | undefined;
-  /** Ad units targeted by this mediation group. Example: "ca-app-pub-1234/8790". */
-  adUnitIds?: StringList_ | undefined;
+  /** The parameter can be used to target ad requests based on the availability of the IDFA. If set to ALL, the mediation group applies to all ad requests (with or without IDFA). If set to AVAILABLE, the mediation group applies to ad requests with IDFA. If set to NOT_AVAILABLE, the mediation group applies to ad requests without IDFA. Doesn't need to be specified for an ANDROID device. */
+  idfaTargeting?: MediationGroupTargetingIdfaTargetingEnum | (string & {}) | undefined;
   /** The Unicode country/region code (CLDR) of a location, such as "US". Unset if this mediation group does not exclude any region. */
   excludedRegionCodes?: StringList_ | undefined;
   /** Describes the platform of the app. Examples: "IOS", "ANDROID". */
   platform?: string | undefined;
-  /** The parameter can be used to target ad requests based on the availability of the IDFA. If set to ALL, the mediation group applies to all ad requests (with or without IDFA). If set to AVAILABLE, the mediation group applies to ad requests with IDFA. If set to NOT_AVAILABLE, the mediation group applies to ad requests without IDFA. Doesn't need to be specified for an ANDROID device. */
-  idfaTargeting?: MediationGroupTargetingIdfaTargetingEnum | (string & {}) | undefined;
+  /** Ad units targeted by this mediation group. Example: "ca-app-pub-1234/8790". */
+  adUnitIds?: StringList_ | undefined;
+  /** Ad format targeted by this mediation group. Examples: "BANNER", "NATIVE". */
+  format?: string | undefined;
 }
-export type MediationGroupStateEnum = "STATE_UNSPECIFIED" | "ENABLED" | "DISABLED";
-export type MediationGroupMediationAbExperimentStateEnum =
-  | "EXPERIMENT_STATE_UNSPECIFIED"
-  | "RUNNING"
-  | "NOT_RUNNING";
-export type MediationGroupMediationGroupLineCpmModeEnum =
-  | "CPM_MODE_UNSPECIFIED"
-  | "LIVE"
-  | "MANUAL"
-  | "ANO";
-export type MediationGroupMediationGroupLineExperimentVariantEnum =
-  | "VARIANT_UNSPECIFIED"
-  | "VARIANT_A"
-  | "VARIANT_B"
-  | "ORIGINAL";
-export type MediationGroupMediationGroupLineStateEnum =
-  | "STATE_UNSPECIFIED"
-  | "ENABLED"
-  | "DISABLED"
-  | "REMOVED";
-/** Settings for an ad network used by a mediation group. */
-export interface MediationGroupMediationGroupLine {
-  /** References of the ad unit mappings for each ad unit associated with this mediation line. Key is the ad unit ID, value is resource name of the ad unit mapping. For mediation lines where the ad source id is the AdMob Network, ad unit mappings will be ignored. */
-  adUnitMappings?: StringMap | undefined;
-  /** The 16 digit ID for this mediation line e.g. 0123456789012345. When creating a new mediation group line, use a distinct negative integer as the ID place holder. */
-  id?: string | undefined;
-  /** User-provided label for this mediation line. The maximum length allowed is 255 characters. */
-  displayName?: string | undefined;
-  /** The CPM for this allocation line. $0.01 is the minimum allowed amount. For LIVE CPM modes, the default amount is $0.01. This value is ignored if `cpm_mode` is `LIVE`. **Warning:** "USD" is the only supported currency at the moment. The unit is in micros. */
-  cpmMicros?: string | undefined;
-  /** The ID of the ad source this mediation line is associated with. */
-  adSourceId?: string | undefined;
-  /** Indicates how the CPM for this mediation line is provided. Note that `MANUAL` and `LIVE` are the only fully-supported mode at the moment. Please use the AdMob UI (https://admob.google.com) if you wish to create or update to other cpm modes. */
-  cpmMode?: MediationGroupMediationGroupLineCpmModeEnum | (string & {}) | undefined;
-  /** Output only. The Mediation A/B experiment variant to which the mediation group line belongs to. */
-  experimentVariant?:
-    | MediationGroupMediationGroupLineExperimentVariantEnum
-    | (string & {})
-    | undefined;
-  /** The status of the mediation group line. Only enabled mediation group lines will be served. */
-  state?: MediationGroupMediationGroupLineStateEnum | (string & {}) | undefined;
-}
-export type MediationGroupMediationGroupLineMap = {
-  [key: string]: MediationGroupMediationGroupLine | undefined;
-};
 /** Describes an AdMob Mediation group. */
 export interface MediationGroup {
   /** Resource name for this mediation group. Format is: accounts/{publisher_id}/mediationGroups/{mediation_group_id} Example: accounts/pub-9876543210987654/mediationGroups/0123456789 */
   name?: string | undefined;
-  /** User provided name for the mediation group. The maximum length allowed is 120 characters. */
-  displayName?: string | undefined;
-  /** Set of criteria targeted by this mediation group, such as ad units and geo locations. */
-  targeting?: MediationGroupTargeting | undefined;
   /** The ID of the mediation group. Example: "0123456789". This is a read only property. */
   mediationGroupId?: string | undefined;
-  /** The status of the mediation group. Only enabled mediation groups will be served. */
-  state?: MediationGroupStateEnum | (string & {}) | undefined;
   /** Output only. The state of the mediation a/b experiment that belongs to this mediation group. */
   mediationAbExperimentState?:
     | MediationGroupMediationAbExperimentStateEnum
@@ -327,6 +321,12 @@ export interface MediationGroup {
     | undefined;
   /** The mediation lines used for serving for this mediation group. Key is the ID of the mediation group line. For creation, use distinct negative values as placeholder. */
   mediationGroupLines?: MediationGroupMediationGroupLineMap | undefined;
+  /** The status of the mediation group. Only enabled mediation groups will be served. */
+  state?: MediationGroupStateEnum | (string & {}) | undefined;
+  /** User provided name for the mediation group. The maximum length allowed is 120 characters. */
+  displayName?: string | undefined;
+  /** Set of criteria targeted by this mediation group, such as ad units and geo locations. */
+  targeting?: MediationGroupTargeting | undefined;
 }
 export interface CreateAccountsMediationGroupsRequest extends MediationGroup {
   /** Selector specifying which fields to include in a partial response. */
@@ -355,28 +355,28 @@ export type MediationAbExperimentVariantLeaderEnum =
   | "NO_VARIANT_LEADER";
 /** The mediation A/B experiment. */
 export interface MediationAbExperiment {
-  /** Output only. The time at which the experiment was ended or target to end (in UTC). */
-  endTime?: string | undefined;
-  /** The display name for the mediation A/B experiment. */
-  displayName?: string | undefined;
-  /** Output only. The mediation group id this experiment belongs to. This can be used for filtering the experiments in the list experiments API. */
-  mediationGroupId?: string | undefined;
-  /** Output only. The time at which the experiment was started (in UTC). */
-  startTime?: string | undefined;
-  /** Resource name for this experiment. The format is accounts/{publisher_id}/ mediationGroups/{mediation_group_id}/mediationAbExperiment/ {mediation_group_experiment_id}. For example: accounts/pub-9876543210987654/mediationGroups/0123456789/ mediationAbExperiment/12345 */
-  name?: string | undefined;
   /** Output only. The experiment mediation lines for control. They are inherited from the parent mediation group. It is an output only field. */
   controlMediationLines?: MediationAbExperimentExperimentMediationLineList | undefined;
-  /** Output only. Unique identifier for the mediation A/B experiment. It is an output only property. */
-  experimentId?: string | undefined;
-  /** The percentage of the mediation A/B experiment traffic that will be send to the treatment (variant B). The remainder is sent to the control (variant A). The percentage is expressed as an integer in the inclusive range of [1,99]. See https://support.google.com/admob/answer/9572326 for details. */
-  treatmentTrafficPercentage?: string | undefined;
+  /** The experiment mediation lines created for the treatment. They will be used for serving when the experiment status is RUNNING. */
+  treatmentMediationLines?: MediationAbExperimentExperimentMediationLineList | undefined;
   /** Output only. The state of the experiment. It is an output only field. */
   state?: MediationAbExperimentStateEnum | (string & {}) | undefined;
   /** Output only. The variant leader for the experiment according to some key metrics. */
   variantLeader?: MediationAbExperimentVariantLeaderEnum | (string & {}) | undefined;
-  /** The experiment mediation lines created for the treatment. They will be used for serving when the experiment status is RUNNING. */
-  treatmentMediationLines?: MediationAbExperimentExperimentMediationLineList | undefined;
+  /** Resource name for this experiment. The format is accounts/{publisher_id}/ mediationGroups/{mediation_group_id}/mediationAbExperiment/ {mediation_group_experiment_id}. For example: accounts/pub-9876543210987654/mediationGroups/0123456789/ mediationAbExperiment/12345 */
+  name?: string | undefined;
+  /** Output only. The time at which the experiment was ended or target to end (in UTC). */
+  endTime?: string | undefined;
+  /** Output only. The mediation group id this experiment belongs to. This can be used for filtering the experiments in the list experiments API. */
+  mediationGroupId?: string | undefined;
+  /** The display name for the mediation A/B experiment. */
+  displayName?: string | undefined;
+  /** Output only. The time at which the experiment was started (in UTC). */
+  startTime?: string | undefined;
+  /** The percentage of the mediation A/B experiment traffic that will be send to the treatment (variant B). The remainder is sent to the control (variant A). The percentage is expressed as an integer in the inclusive range of [1,99]. See https://support.google.com/admob/answer/9572326 for details. */
+  treatmentTrafficPercentage?: string | undefined;
+  /** Output only. Unique identifier for the mediation A/B experiment. It is an output only property. */
+  experimentId?: string | undefined;
 }
 export interface CreateAccountsMediationGroupsMediationAbExperimentsRequest extends MediationAbExperiment {
   /** Selector specifying which fields to include in a partial response. */
@@ -399,22 +399,6 @@ export type CampaignReportSpecDimensionsItemEnum =
 export type CampaignReportSpecDimensionsItemEnumList = Array<
   CampaignReportSpecDimensionsItemEnum | (string & {})
 >;
-/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
-export interface Admob_Date {
-  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
-  year?: number | undefined;
-  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
-  month?: number | undefined;
-  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
-  day?: number | undefined;
-}
-/** Specification of a single date range. Both dates are inclusive. */
-export interface DateRange {
-  /** Start date of the date range, inclusive. Must be less than or equal to the end date. */
-  startDate?: Admob_Date | undefined;
-  /** End date of the date range, inclusive. Must be greater than or equal to the start date. */
-  endDate?: Admob_Date | undefined;
-}
 export type CampaignReportSpecMetricsItemEnum =
   | "METRIC_UNSPECIFIED"
   | "IMPRESSIONS"
@@ -427,16 +411,32 @@ export type CampaignReportSpecMetricsItemEnum =
 export type CampaignReportSpecMetricsItemEnumList = Array<
   CampaignReportSpecMetricsItemEnum | (string & {})
 >;
+/** Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp */
+export interface Admob_Date {
+  /** Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant. */
+  day?: number | undefined;
+  /** Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day. */
+  month?: number | undefined;
+  /** Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year. */
+  year?: number | undefined;
+}
+/** Specification of a single date range. Both dates are inclusive. */
+export interface DateRange {
+  /** End date of the date range, inclusive. Must be greater than or equal to the start date. */
+  endDate?: Admob_Date | undefined;
+  /** Start date of the date range, inclusive. Must be less than or equal to the end date. */
+  startDate?: Admob_Date | undefined;
+}
 /** The specification for generating a Campaign report. For example, the specification to get IMPRESSIONS and CLICKS sliced by CAMPAIGN_ID can look like the following example: { "date_range": { "start_date": {"year": 2021, "month": 12, "day": 1}, "end_date": {"year": 2021, "month": 12, "day": 30} }, "dimensions": ["CAMPAIGN_ID"], "metrics": ["IMPRESSIONS", "CLICKS"], } */
 export interface CampaignReportSpec {
   /** List of dimensions of the report. The value combination of these dimensions determines the row of the report. If no dimensions are specified, the report returns a single row of requested metrics for the entire account. */
   dimensions?: CampaignReportSpecDimensionsItemEnumList | undefined;
+  /** List of metrics of the report. A report must specify at least one metric. */
+  metrics?: CampaignReportSpecMetricsItemEnumList | undefined;
   /** Language used for any localized text, such as certain applicable dimension values. The language tag is defined in the IETF BCP47. Defaults to 'en-US' if unspecified or invalid. */
   languageCode?: string | undefined;
   /** The date range for which the report is generated. The max range is 30 days. */
   dateRange?: DateRange | undefined;
-  /** List of metrics of the report. A report must specify at least one metric. */
-  metrics?: CampaignReportSpecMetricsItemEnumList | undefined;
 }
 /** Request to generate campaign report. */
 export interface GenerateCampaignReportRequest {
@@ -449,30 +449,30 @@ export interface GenerateAccountsCampaignReportRequest extends GenerateCampaignR
   /** Resource name of the account to generate the report for. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
-/** Representation of a dimension value. */
-export interface ReportRowDimensionValue {
-  /** The localized string representation of the value. If unspecified, the display label should be derived from the value. */
-  displayLabel?: string | undefined;
-  /** Dimension value in the format specified in the report's spec Dimension enum. */
-  value?: string | undefined;
-}
-export type ReportRowDimensionValueMap = { [key: string]: ReportRowDimensionValue | undefined };
 /** Representation of a metric value. */
 export interface ReportRowMetricValue {
-  /** Metric integer value. */
-  integerValue?: string | undefined;
-  /** Double precision (approximate) decimal values. Rates are from 0 to 1. */
-  doubleValue?: number | undefined;
   /** Amount in micros. One million is equivalent to one unit. Currency value is in the unit (USD, EUR or other) specified by the request. For example, $6.50 whould be represented as 6500000 micros. */
   microsValue?: string | undefined;
+  /** Double precision (approximate) decimal values. Rates are from 0 to 1. */
+  doubleValue?: number | undefined;
+  /** Metric integer value. */
+  integerValue?: string | undefined;
 }
 export type ReportRowMetricValueMap = { [key: string]: ReportRowMetricValue | undefined };
+/** Representation of a dimension value. */
+export interface ReportRowDimensionValue {
+  /** Dimension value in the format specified in the report's spec Dimension enum. */
+  value?: string | undefined;
+  /** The localized string representation of the value. If unspecified, the display label should be derived from the value. */
+  displayLabel?: string | undefined;
+}
+export type ReportRowDimensionValueMap = { [key: string]: ReportRowDimensionValue | undefined };
 /** A row of the returning report. */
 export interface ReportRow {
-  /** Map of dimension values in a row, with keys as enum name of the dimensions. */
-  dimensionValues?: ReportRowDimensionValueMap | undefined;
   /** Map of metric values in a row, with keys as enum name of the metrics. If a metric being requested has no value returned, the map will not include it. */
   metricValues?: ReportRowMetricValueMap | undefined;
+  /** Map of dimension values in a row, with keys as enum name of the dimensions. */
+  dimensionValues?: ReportRowDimensionValueMap | undefined;
 }
 export type ReportRowList = Array<ReportRow>;
 /** Campaign Report API response. */
@@ -484,6 +484,17 @@ export type MediationReportSpecSortConditionOrderEnum =
   | "SORT_ORDER_UNSPECIFIED"
   | "ASCENDING"
   | "DESCENDING";
+export type MediationReportSpecSortConditionMetricEnum =
+  | "METRIC_UNSPECIFIED"
+  | "AD_REQUESTS"
+  | "CLICKS"
+  | "ESTIMATED_EARNINGS"
+  | "IMPRESSIONS"
+  | "IMPRESSION_CTR"
+  | "MATCHED_REQUESTS"
+  | "MATCH_RATE"
+  | "OBSERVED_ECPM"
+  | "AD_LOAD_LATENCY";
 export type MediationReportSpecSortConditionDimensionEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
@@ -501,25 +512,14 @@ export type MediationReportSpecSortConditionDimensionEnum =
   | "GMA_SDK_VERSION"
   | "APP_VERSION_NAME"
   | "SERVING_RESTRICTION";
-export type MediationReportSpecSortConditionMetricEnum =
-  | "METRIC_UNSPECIFIED"
-  | "AD_REQUESTS"
-  | "CLICKS"
-  | "ESTIMATED_EARNINGS"
-  | "IMPRESSIONS"
-  | "IMPRESSION_CTR"
-  | "MATCHED_REQUESTS"
-  | "MATCH_RATE"
-  | "OBSERVED_ECPM"
-  | "AD_LOAD_LATENCY";
 /** Sorting direction to be applied on a dimension or a metric. */
 export interface MediationReportSpecSortCondition {
   /** Sorting order of the dimension or metric. */
   order?: MediationReportSpecSortConditionOrderEnum | (string & {}) | undefined;
-  /** Sort by the specified dimension. */
-  dimension?: MediationReportSpecSortConditionDimensionEnum | (string & {}) | undefined;
   /** Sort by the specified metric. */
   metric?: MediationReportSpecSortConditionMetricEnum | (string & {}) | undefined;
+  /** Sort by the specified dimension. */
+  dimension?: MediationReportSpecSortConditionDimensionEnum | (string & {}) | undefined;
 }
 export type MediationReportSpecSortConditionList = Array<MediationReportSpecSortCondition>;
 export type MediationReportSpecMetricsItemEnum =
@@ -595,20 +595,20 @@ export type MediationReportSpecDimensionsItemEnumList = Array<
 >;
 /** The specification for generating an AdMob Mediation report. For example, the specification to get observed ECPM sliced by ad source and app for the 'US' and 'CN' countries can look like the following example: { "date_range": { "start_date": {"year": 2021, "month": 9, "day": 1}, "end_date": {"year": 2021, "month": 9, "day": 30} }, "dimensions": ["AD_SOURCE", "APP", "COUNTRY"], "metrics": ["OBSERVED_ECPM"], "dimension_filters": [ { "dimension": "COUNTRY", "matches_any": {"values": [{"value": "US", "value": "CN"}]} } ], "sort_conditions": [ {"dimension":"APP", order: "ASCENDING"} ], "localization_settings": { "currency_code": "USD", "language_code": "en-US" } } For a better understanding, you can treat the preceding specification like the following pseudo SQL: SELECT AD_SOURCE, APP, COUNTRY, OBSERVED_ECPM FROM MEDIATION_REPORT WHERE DATE >= '2021-09-01' AND DATE <= '2021-09-30' AND COUNTRY IN ('US', 'CN') GROUP BY AD_SOURCE, APP, COUNTRY ORDER BY APP ASC; */
 export interface MediationReportSpec {
-  /** A report time zone. Accepts an IANA TZ name values, such as "America/Los_Angeles." If no time zone is defined, the account default takes effect. Check default value by the get account action. **Warning:** The "America/Los_Angeles" is the only supported value at the moment. */
-  timeZone?: string | undefined;
   /** Describes the sorting of report rows. The order of the condition in the list defines its precedence; the earlier the condition, the higher its precedence. If no sort conditions are specified, the row ordering is undefined. */
   sortConditions?: MediationReportSpecSortConditionList | undefined;
   /** List of metrics of the report. A report must specify at least one metric. */
   metrics?: MediationReportSpecMetricsItemEnumList | undefined;
   /** Localization settings of the report. */
   localizationSettings?: LocalizationSettings | undefined;
-  /** The date range for which the report is generated. */
-  dateRange?: DateRange | undefined;
-  /** Maximum number of report data rows to return. If the value is not set, the API returns as many rows as possible, up to 100000. Acceptable values are 1-100000, inclusive. Values larger than 100000 return an error. */
-  maxReportRows?: number | undefined;
   /** Describes which report rows to match based on their dimension values. */
   dimensionFilters?: MediationReportSpecDimensionFilterList | undefined;
+  /** Maximum number of report data rows to return. If the value is not set, the API returns as many rows as possible, up to 100000. Acceptable values are 1-100000, inclusive. Values larger than 100000 return an error. */
+  maxReportRows?: number | undefined;
+  /** The date range for which the report is generated. */
+  dateRange?: DateRange | undefined;
+  /** A report time zone. Accepts an IANA TZ name values, such as "America/Los_Angeles." If no time zone is defined, the account default takes effect. Check default value by the get account action. **Warning:** The "America/Los_Angeles" is the only supported value at the moment. */
+  timeZone?: string | undefined;
   /** List of dimensions of the report. The value combination of these dimensions determines the row of the report. If no dimensions are specified, the report returns a single row of requested metrics for the entire account. */
   dimensions?: MediationReportSpecDimensionsItemEnumList | undefined;
 }
@@ -623,15 +623,6 @@ export interface GenerateAccountsMediationReportRequest extends GenerateMediatio
   /** Resource name of the account to generate the report for. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
-/** Groups data helps to treat the generated report. Always sent as a first message in the stream response. */
-export interface ReportHeader {
-  /** The report time zone. The value is a time-zone ID as specified by the CLDR project, for example, "America/Los_Angeles". */
-  reportingTimeZone?: string | undefined;
-  /** The date range for which the report is generated. This is identical to the range specified in the report request. */
-  dateRange?: DateRange | undefined;
-  /** Localization settings of the report. This is identical to the settings in the report request. */
-  localizationSettings?: LocalizationSettings | undefined;
-}
 export type ReportWarningTypeEnum =
   | "TYPE_UNSPECIFIED"
   | "DATA_BEFORE_ACCOUNT_TIMEZONE_CHANGE"
@@ -640,10 +631,10 @@ export type ReportWarningTypeEnum =
   | "REPORT_CURRENCY_NOT_ACCOUNT_CURRENCY";
 /** Warnings associated with generation of the report. */
 export interface ReportWarning {
-  /** Type of the warning. */
-  type?: ReportWarningTypeEnum | undefined;
   /** Describes the details of the warning message, in English. */
   description?: string | undefined;
+  /** Type of the warning. */
+  type?: ReportWarningTypeEnum | undefined;
 }
 export type ReportWarningList = Array<ReportWarning>;
 /** Groups data available after report generation, for example, warnings and row counts. Always sent as the last message in the stream response. */
@@ -653,38 +644,24 @@ export interface ReportFooter {
   /** Total number of rows that matched the request. Warning: This count does NOT always match the number of rows in the response. Do not make that assumption when processing the response. */
   matchingRowCount?: string | undefined;
 }
+/** Groups data helps to treat the generated report. Always sent as a first message in the stream response. */
+export interface ReportHeader {
+  /** Localization settings of the report. This is identical to the settings in the report request. */
+  localizationSettings?: LocalizationSettings | undefined;
+  /** The date range for which the report is generated. This is identical to the range specified in the report request. */
+  dateRange?: DateRange | undefined;
+  /** The report time zone. The value is a time-zone ID as specified by the CLDR project, for example, "America/Los_Angeles". */
+  reportingTimeZone?: string | undefined;
+}
 /** The streaming response for the AdMob Mediation report where the first response contains the report header, then a stream of row responses, and finally a footer as the last response message. For example: [{ "header": { "date_range": { "start_date": {"year": 2018, "month": 9, "day": 1}, "end_date": {"year": 2018, "month": 9, "day": 1} }, "localization_settings": { "currency_code": "USD", "language_code": "en-US" } } }, { "row": { "dimension_values": { "DATE": {"value": "20180918"}, "APP": { "value": "ca-app-pub-8123415297019784~1001342552", "display_label": "My app name!" } }, "metric_values": { "ESTIMATED_EARNINGS": {"decimal_value": "1324746"} } } }, { "footer": {"matching_row_count": 1} }] */
 export interface GenerateMediationReportResponse {
-  /** Report generation settings that describes the report contents, such as the report date range and localization settings. */
-  header?: ReportHeader | undefined;
-  /** Actual report data. */
-  row?: ReportRow | undefined;
   /** Additional information about the generated report, such as warnings about the data. */
   footer?: ReportFooter | undefined;
+  /** Actual report data. */
+  row?: ReportRow | undefined;
+  /** Report generation settings that describes the report contents, such as the report date range and localization settings. */
+  header?: ReportHeader | undefined;
 }
-export type NetworkReportSpecDimensionFilterDimensionEnum =
-  | "DIMENSION_UNSPECIFIED"
-  | "DATE"
-  | "MONTH"
-  | "WEEK"
-  | "AD_UNIT"
-  | "APP"
-  | "AD_TYPE"
-  | "COUNTRY"
-  | "FORMAT"
-  | "PLATFORM"
-  | "MOBILE_OS_VERSION"
-  | "GMA_SDK_VERSION"
-  | "APP_VERSION_NAME"
-  | "SERVING_RESTRICTION";
-/** Describes which report rows to match based on their dimension values. */
-export interface NetworkReportSpecDimensionFilter {
-  /** Applies the filter criterion to the specified dimension. */
-  dimension?: NetworkReportSpecDimensionFilterDimensionEnum | (string & {}) | undefined;
-  /** Matches a row if its value for the specified dimension is in one of the values specified in this condition. */
-  matchesAny?: StringList | undefined;
-}
-export type NetworkReportSpecDimensionFilterList = Array<NetworkReportSpecDimensionFilter>;
 export type NetworkReportSpecSortConditionMetricEnum =
   | "METRIC_UNSPECIFIED"
   | "AD_REQUESTS"
@@ -696,10 +673,6 @@ export type NetworkReportSpecSortConditionMetricEnum =
   | "MATCHED_REQUESTS"
   | "MATCH_RATE"
   | "SHOW_RATE";
-export type NetworkReportSpecSortConditionOrderEnum =
-  | "SORT_ORDER_UNSPECIFIED"
-  | "ASCENDING"
-  | "DESCENDING";
 export type NetworkReportSpecSortConditionDimensionEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
@@ -715,16 +688,34 @@ export type NetworkReportSpecSortConditionDimensionEnum =
   | "GMA_SDK_VERSION"
   | "APP_VERSION_NAME"
   | "SERVING_RESTRICTION";
+export type NetworkReportSpecSortConditionOrderEnum =
+  | "SORT_ORDER_UNSPECIFIED"
+  | "ASCENDING"
+  | "DESCENDING";
 /** Sorting direction to be applied on a dimension or a metric. */
 export interface NetworkReportSpecSortCondition {
   /** Sort by the specified metric. */
   metric?: NetworkReportSpecSortConditionMetricEnum | (string & {}) | undefined;
-  /** Sorting order of the dimension or metric. */
-  order?: NetworkReportSpecSortConditionOrderEnum | (string & {}) | undefined;
   /** Sort by the specified dimension. */
   dimension?: NetworkReportSpecSortConditionDimensionEnum | (string & {}) | undefined;
+  /** Sorting order of the dimension or metric. */
+  order?: NetworkReportSpecSortConditionOrderEnum | (string & {}) | undefined;
 }
 export type NetworkReportSpecSortConditionList = Array<NetworkReportSpecSortCondition>;
+export type NetworkReportSpecMetricsItemEnum =
+  | "METRIC_UNSPECIFIED"
+  | "AD_REQUESTS"
+  | "CLICKS"
+  | "ESTIMATED_EARNINGS"
+  | "IMPRESSIONS"
+  | "IMPRESSION_CTR"
+  | "IMPRESSION_RPM"
+  | "MATCHED_REQUESTS"
+  | "MATCH_RATE"
+  | "SHOW_RATE";
+export type NetworkReportSpecMetricsItemEnumList = Array<
+  NetworkReportSpecMetricsItemEnum | (string & {})
+>;
 export type NetworkReportSpecDimensionsItemEnum =
   | "DIMENSION_UNSPECIFIED"
   | "DATE"
@@ -743,38 +734,47 @@ export type NetworkReportSpecDimensionsItemEnum =
 export type NetworkReportSpecDimensionsItemEnumList = Array<
   NetworkReportSpecDimensionsItemEnum | (string & {})
 >;
-export type NetworkReportSpecMetricsItemEnum =
-  | "METRIC_UNSPECIFIED"
-  | "AD_REQUESTS"
-  | "CLICKS"
-  | "ESTIMATED_EARNINGS"
-  | "IMPRESSIONS"
-  | "IMPRESSION_CTR"
-  | "IMPRESSION_RPM"
-  | "MATCHED_REQUESTS"
-  | "MATCH_RATE"
-  | "SHOW_RATE";
-export type NetworkReportSpecMetricsItemEnumList = Array<
-  NetworkReportSpecMetricsItemEnum | (string & {})
->;
+export type NetworkReportSpecDimensionFilterDimensionEnum =
+  | "DIMENSION_UNSPECIFIED"
+  | "DATE"
+  | "MONTH"
+  | "WEEK"
+  | "AD_UNIT"
+  | "APP"
+  | "AD_TYPE"
+  | "COUNTRY"
+  | "FORMAT"
+  | "PLATFORM"
+  | "MOBILE_OS_VERSION"
+  | "GMA_SDK_VERSION"
+  | "APP_VERSION_NAME"
+  | "SERVING_RESTRICTION";
+/** Describes which report rows to match based on their dimension values. */
+export interface NetworkReportSpecDimensionFilter {
+  /** Matches a row if its value for the specified dimension is in one of the values specified in this condition. */
+  matchesAny?: StringList | undefined;
+  /** Applies the filter criterion to the specified dimension. */
+  dimension?: NetworkReportSpecDimensionFilterDimensionEnum | (string & {}) | undefined;
+}
+export type NetworkReportSpecDimensionFilterList = Array<NetworkReportSpecDimensionFilter>;
 /** The specification for generating an AdMob Network report. For example, the specification to get clicks and estimated earnings for only the 'US' and 'CN' countries can look like the following example: { 'date_range': { 'start_date': {'year': 2021, 'month': 9, 'day': 1}, 'end_date': {'year': 2021, 'month': 9, 'day': 30} }, 'dimensions': ['DATE', 'APP', 'COUNTRY'], 'metrics': ['CLICKS', 'ESTIMATED_EARNINGS'], 'dimension_filters': [ { 'dimension': 'COUNTRY', 'matches_any': {'values': [{'value': 'US', 'value': 'CN'}]} } ], 'sort_conditions': [ {'dimension':'APP', order: 'ASCENDING'}, {'metric':'CLICKS', order: 'DESCENDING'} ], 'localization_settings': { 'currency_code': 'USD', 'language_code': 'en-US' } } For a better understanding, you can treat the preceding specification like the following pseudo SQL: SELECT DATE, APP, COUNTRY, CLICKS, ESTIMATED_EARNINGS FROM NETWORK_REPORT WHERE DATE >= '2021-09-01' AND DATE <= '2021-09-30' AND COUNTRY IN ('US', 'CN') GROUP BY DATE, APP, COUNTRY ORDER BY APP ASC, CLICKS DESC; */
 export interface NetworkReportSpec {
-  /** The date range for which the report is generated. */
-  dateRange?: DateRange | undefined;
-  /** Maximum number of report data rows to return. If the value is not set, the API returns as many rows as possible, up to 100000. Acceptable values are 1-100000, inclusive. Values larger than 100000 return an error. */
-  maxReportRows?: number | undefined;
-  /** A report time zone. Accepts an IANA TZ name values, such as "America/Los_Angeles." If no time zone is defined, the account default takes effect. Check default value by the get account action. **Warning:** The "America/Los_Angeles" is the only supported value at the moment. */
-  timeZone?: string | undefined;
-  /** Describes which report rows to match based on their dimension values. */
-  dimensionFilters?: NetworkReportSpecDimensionFilterList | undefined;
   /** Describes the sorting of report rows. The order of the condition in the list defines its precedence; the earlier the condition, the higher its precedence. If no sort conditions are specified, the row ordering is undefined. */
   sortConditions?: NetworkReportSpecSortConditionList | undefined;
-  /** Localization settings of the report. */
-  localizationSettings?: LocalizationSettings | undefined;
-  /** List of dimensions of the report. The value combination of these dimensions determines the row of the report. If no dimensions are specified, the report returns a single row of requested metrics for the entire account. */
-  dimensions?: NetworkReportSpecDimensionsItemEnumList | undefined;
   /** List of metrics of the report. A report must specify at least one metric. */
   metrics?: NetworkReportSpecMetricsItemEnumList | undefined;
+  /** Maximum number of report data rows to return. If the value is not set, the API returns as many rows as possible, up to 100000. Acceptable values are 1-100000, inclusive. Values larger than 100000 return an error. */
+  maxReportRows?: number | undefined;
+  /** The date range for which the report is generated. */
+  dateRange?: DateRange | undefined;
+  /** Localization settings of the report. */
+  localizationSettings?: LocalizationSettings | undefined;
+  /** A report time zone. Accepts an IANA TZ name values, such as "America/Los_Angeles." If no time zone is defined, the account default takes effect. Check default value by the get account action. **Warning:** The "America/Los_Angeles" is the only supported value at the moment. */
+  timeZone?: string | undefined;
+  /** List of dimensions of the report. The value combination of these dimensions determines the row of the report. If no dimensions are specified, the report returns a single row of requested metrics for the entire account. */
+  dimensions?: NetworkReportSpecDimensionsItemEnumList | undefined;
+  /** Describes which report rows to match based on their dimension values. */
+  dimensionFilters?: NetworkReportSpecDimensionFilterList | undefined;
 }
 /** Request to generate an AdMob Network report. */
 export interface GenerateNetworkReportRequest {
@@ -789,12 +789,12 @@ export interface GenerateAccountsNetworkReportRequest extends GenerateNetworkRep
 }
 /** The streaming response for the AdMob Network report where the first response contains the report header, then a stream of row responses, and finally a footer as the last response message. For example: [{ "header": { "dateRange": { "startDate": {"year": 2018, "month": 9, "day": 1}, "endDate": {"year": 2018, "month": 9, "day": 1} }, "localizationSettings": { "currencyCode": "USD", "languageCode": "en-US" } } }, { "row": { "dimensionValues": { "DATE": {"value": "20180918"}, "APP": { "value": "ca-app-pub-8123415297019784~1001342552", displayLabel: "My app name!" } }, "metricValues": { "ESTIMATED_EARNINGS": {"microsValue": 6500000} } } }, { "footer": {"matchingRowCount": 1} }] */
 export interface GenerateNetworkReportResponse {
+  /** Additional information about the generated report, such as warnings about the data. */
+  footer?: ReportFooter | undefined;
   /** Report generation settings that describes the report contents, such as the report date range and localization settings. */
   header?: ReportHeader | undefined;
   /** Actual report data. */
   row?: ReportRow | undefined;
-  /** Additional information about the generated report, such as warnings about the data. */
-  footer?: ReportFooter | undefined;
 }
 export interface GetAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -804,12 +804,12 @@ export interface GetAccountsRequest {
 }
 /** A publisher account contains information relevant to the use of this API, such as the time zone used for the reports. */
 export interface PublisherAccount {
-  /** The unique ID by which this publisher account can be identified in the API requests (for example, pub-1234567890). */
-  publisherId?: string | undefined;
-  /** Currency code of the earning-related metrics, which is the 3-letter code defined in ISO 4217. The daily average rate is used for the currency conversion. */
-  currencyCode?: string | undefined;
   /** The time zone that is used in reports that are generated for this account. The value is a time-zone ID as specified by the CLDR project, for example, "America/Los_Angeles". */
   reportingTimeZone?: string | undefined;
+  /** Currency code of the earning-related metrics, which is the 3-letter code defined in ISO 4217. The daily average rate is used for the currency conversion. */
+  currencyCode?: string | undefined;
+  /** The unique ID by which this publisher account can be identified in the API requests (for example, pub-1234567890). */
+  publisherId?: string | undefined;
   /** Resource name of this account. Format is accounts/{publisher_id}. */
   name?: string | undefined;
 }
@@ -832,117 +832,117 @@ export interface ListPublisherAccountsResponse {
 export interface ListAccountsAdSourcesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The parent which owns this collection of ad sources. Format: accounts/{publisher_id} */
-  parent: string;
   /** A page token, received from a previous `ListAdSources` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
+  /** Required. The parent which owns this collection of ad sources. Format: accounts/{publisher_id} */
+  parent: string;
   /** The maximum number of ad sources to return. If unspecified or 0, at most 10,000 ad sources will be returned. The maximum value is 20,000; values above 10,000 will be coerced to 20,000. */
   pageSize?: number | undefined;
 }
 /** Definition of a mediation ad source. */
 export interface AdSource {
+  /** Display name of this ad source. */
+  title?: string | undefined;
   /** ID of this ad source. */
   adSourceId?: string | undefined;
   /** Resource name of this ad source. Format is: accounts/{publisher_id}/adSources/{ad_source_id} */
   name?: string | undefined;
-  /** Display name of this ad source. */
-  title?: string | undefined;
 }
 export type AdSourceList = Array<AdSource>;
 /** Response for the ListAdSourcesRequest. */
 export interface ListAdSourcesResponse {
-  /** Used to set the `page_token` in the `ListAdSourcesRequest` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The ad sources. */
   adSources?: AdSourceList | undefined;
+  /** Used to set the `page_token` in the `ListAdSourcesRequest` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsAdSourcesAdaptersRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of adapters to return. If unspecified or 0, at most 10,000 adapters will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
-  pageSize?: number | undefined;
-  /** A page token, received from a previous `ListAdapters` call. Provide this to retrieve the subsequent page. */
-  pageToken?: string | undefined;
   /** Required. The parent which owns this collection of adapters. Format: accounts/{publisher_id}/adSources/{ad_source_id} */
   parent: string;
+  /** A page token, received from a previous `ListAdapters` call. Provide this to retrieve the subsequent page. */
+  pageToken?: string | undefined;
+  /** The maximum number of adapters to return. If unspecified or 0, at most 10,000 adapters will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
+  pageSize?: number | undefined;
 }
 /** Configuration metadata associated with this adapter. They are used to define the ad_unit_configurations associated with AdUnitMappings for the this adapter. */
 export interface AdapterAdapterConfigMetadata {
   /** This is used to fill the key of the [ad_unit_configurations](#AdUnitMapping.ad_unit_configurations). */
   adapterConfigMetadataId?: string | undefined;
-  /** Name of the adapter configuration metadata. */
-  adapterConfigMetadataLabel?: string | undefined;
   /** Whether this metadata is required for configuring the AdUnitMappings. */
   isRequired?: boolean | undefined;
+  /** Name of the adapter configuration metadata. */
+  adapterConfigMetadataLabel?: string | undefined;
 }
 export type AdapterAdapterConfigMetadataList = Array<AdapterAdapterConfigMetadata>;
 /** Describes adapters supported by each mediation ad source. Adapters correspond to a specific SDK implementation of the ad source, and are each associated with a single platform and a list of supported ad unit formats. Adapters may also require setting some configurations to perform ad requests. Configurations can be specified in the AdUnitMapping by setting the [ad_unit_configurations](#AdUnitMapping.ad_unit_configurations) key/value pairs. For example, the ad_unit_configurations can be used to pass various IDs to the adapter's third-party SDK. */
 export interface Adapter {
-  /** Output only. The display name of this adapter. */
-  title?: string | undefined;
-  /** Output only. Resource name of the adapter. Format is: accounts/{publisher_id}/adSources/{ad_source_id}/adapters/{adapter_id}. */
-  name?: string | undefined;
-  /** Output only. Mobile application platform supported by this adapter. Supported values are: IOS, ANDROID, WINDOWS_PHONE */
-  platform?: string | undefined;
-  /** Output only. Configuration metadata associated with this adapter. */
-  adapterConfigMetadata?: AdapterAdapterConfigMetadataList | undefined;
-  /** Output only. Indicates the formats of the ad units supported by this adapter. */
-  formats?: StringList_ | undefined;
   /** Output only. ID of this adapter. It is used to set [adapter_id](#AdUnitMapping.adapter_id). */
   adapterId?: string | undefined;
+  /** Output only. Resource name of the adapter. Format is: accounts/{publisher_id}/adSources/{ad_source_id}/adapters/{adapter_id}. */
+  name?: string | undefined;
+  /** Output only. Indicates the formats of the ad units supported by this adapter. */
+  formats?: StringList_ | undefined;
+  /** Output only. Configuration metadata associated with this adapter. */
+  adapterConfigMetadata?: AdapterAdapterConfigMetadataList | undefined;
+  /** Output only. Mobile application platform supported by this adapter. Supported values are: IOS, ANDROID, WINDOWS_PHONE */
+  platform?: string | undefined;
+  /** Output only. The display name of this adapter. */
+  title?: string | undefined;
 }
 export type AdapterList = Array<Adapter>;
 /** Response for the ListAdaptersRequest. */
 export interface ListAdaptersResponse {
-  /** Used to set the `page_token` in the `ListAdapterRequest` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The adapter. */
   adapters?: AdapterList | undefined;
+  /** Used to set the `page_token` in the `ListAdapterRequest` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsAdUnitsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. Resource name of the account to list ad units for. Example: accounts/pub-9876543210987654 */
-  parent: string;
-  /** The value returned by the last `ListAdUnitsResponse`; indicates that this is a continuation of a prior `ListAdUnits` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
   /** The maximum number of ad units to return. If unspecified or 0, at most 10,000 ad units will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
   pageSize?: number | undefined;
+  /** The value returned by the last `ListAdUnitsResponse`; indicates that this is a continuation of a prior `ListAdUnits` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
+  /** Required. Resource name of the account to list ad units for. Example: accounts/pub-9876543210987654 */
+  parent: string;
 }
 export type AdUnitList = Array<AdUnit>;
 /** Response for the ad units list request. */
 export interface ListAdUnitsResponse {
-  /** The resulting ad units for the requested account. */
-  adUnits?: AdUnitList | undefined;
   /** If not empty, indicates that there may be more ad units for the request; this value should be passed in a new `ListAdUnitsRequest`. */
   nextPageToken?: string | undefined;
+  /** The resulting ad units for the requested account. */
+  adUnits?: AdUnitList | undefined;
 }
 export interface ListAccountsAdUnitsAdUnitMappingsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
+  /** The maximum number of ad unit mappings to return. If unspecified or 0, at most 10,000 ad unit mappings will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
+  pageSize?: number | undefined;
   /** Required. The parent which owns this collection of ad unit mappings. Format: accounts/{publisher_id}/adUnits/{ad_unit_id} */
   parent: string;
   /** The filter string that uses [EBNF grammar syntax](https://google.aip.dev/assets/misc/ebnf-filtering.txt). Possible field to filter by is: - "DISPLAY_NAME" Possible filter function is: - `IN`: Used to filter fields that represent a singleton including "DISPLAY_NAME". The filter functions can be added together using `AND`. `OR` functionality is not supported. Example: filter: IN(DISPLAY_NAME, "Test Ad Unit Mapping 1", "Test Ad Unit Mapping 2") */
   filter?: string | undefined;
   /** A page token, received from a previous `ListAdUnitMappings` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
-  /** The maximum number of ad unit mappings to return. If unspecified or 0, at most 10,000 ad unit mappings will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
-  pageSize?: number | undefined;
 }
 /** Response for the ListAdUnitMappingsRequest. */
 export interface ListAdUnitMappingsResponse {
-  /** Used to set the `page_token` in the `ListAdUnitMappingsRequest` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
-  nextPageToken?: string | undefined;
   /** The ad unit mappings from the specified account and ad unit. */
   adUnitMappings?: AdUnitMappingList | undefined;
+  /** Used to set the `page_token` in the `ListAdUnitMappingsRequest` to retrieve the next page. If this field is omitted, there are no subsequent pages. */
+  nextPageToken?: string | undefined;
 }
 export interface ListAccountsAppsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The value returned by the last `ListAppsResponse`; indicates that this is a continuation of a prior `ListApps` call, and that the system should return the next page of data. */
-  pageToken?: string | undefined;
   /** The maximum number of apps to return. If unspecified or 0, at most 10,000 apps will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
   pageSize?: number | undefined;
+  /** The value returned by the last `ListAppsResponse`; indicates that this is a continuation of a prior `ListApps` call, and that the system should return the next page of data. */
+  pageToken?: string | undefined;
   /** Required. Resource name of the account to list apps for. Example: accounts/pub-9876543210987654 */
   parent: string;
 }
@@ -957,22 +957,22 @@ export interface ListAppsResponse {
 export interface ListAccountsMediationGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of mediation groups to return. If unspecified or 0, at most 10,000 mediation groups will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
-  pageSize?: number | undefined;
   /** Required. Resource name of the account to list mediation groups for. Example: accounts/pub-9876543210987654 */
   parent: string;
-  /** The filter string that uses [EBNF grammar syntax](https://google.aip.dev/assets/misc/ebnf-filtering.txt). Possible fields to filter by are: - "AD_SOURCE_IDS" - "AD_UNIT_IDS" - "APP_IDS" - "DISPLAY_NAME" - "FORMAT" - "MEDIATION_GROUP_ID" - "PLATFORM" - "STATE" - "TARGETED_REGION_CODES" Possible filter functions are: - `IN`: Used to filter fields that represent a singleton including "MEDIATION_GROUP_ID", "DISPLAY_NAME", "STATE", "PLATFORM", and "FORMAT". - `CONTAINS_ANY`: Used to filter fields that represent a collection including "AD_SOURCE_IDS", "AD_UNIT_IDS", "APP_IDS", and "TARGETED_REGION_CODES". The filter functions can be added together using `AND`. `OR` functionality is not supported. Example: filter: IN(DISPLAY_NAME, "Test Group 1", "Test Group 2") AND IN(PLATFORM, "ANDROID") AND CONTAINS_ANY(AD_SOURCE_IDS, "5450213213286189855") */
-  filter?: string | undefined;
   /** The value returned by the last `ListMediationGroupsResponse`; indicates that this is a continuation of a prior `ListMediationGroups` call, and that the system should return the next page of data. */
   pageToken?: string | undefined;
+  /** The filter string that uses [EBNF grammar syntax](https://google.aip.dev/assets/misc/ebnf-filtering.txt). Possible fields to filter by are: - "AD_SOURCE_IDS" - "AD_UNIT_IDS" - "APP_IDS" - "DISPLAY_NAME" - "FORMAT" - "MEDIATION_GROUP_ID" - "PLATFORM" - "STATE" - "TARGETED_REGION_CODES" Possible filter functions are: - `IN`: Used to filter fields that represent a singleton including "MEDIATION_GROUP_ID", "DISPLAY_NAME", "STATE", "PLATFORM", and "FORMAT". - `CONTAINS_ANY`: Used to filter fields that represent a collection including "AD_SOURCE_IDS", "AD_UNIT_IDS", "APP_IDS", and "TARGETED_REGION_CODES". The filter functions can be added together using `AND`. `OR` functionality is not supported. Example: filter: IN(DISPLAY_NAME, "Test Group 1", "Test Group 2") AND IN(PLATFORM, "ANDROID") AND CONTAINS_ANY(AD_SOURCE_IDS, "5450213213286189855") */
+  filter?: string | undefined;
+  /** The maximum number of mediation groups to return. If unspecified or 0, at most 10,000 mediation groups will be returned. The maximum value is 20,000; values above 20,000 will be coerced to 20,000. */
+  pageSize?: number | undefined;
 }
 export type MediationGroupList = Array<MediationGroup>;
 /** Response for the mediation groups list request. */
 export interface ListMediationGroupsResponse {
-  /** If not empty, indicates that there may be more mediation groups for the request; this value should be passed in a new `ListMediationGroupsRequest`. */
-  nextPageToken?: string | undefined;
   /** The resulting mediation groups for the requested account. */
   mediationGroups?: MediationGroupList | undefined;
+  /** If not empty, indicates that there may be more mediation groups for the request; this value should be passed in a new `ListMediationGroupsRequest`. */
+  nextPageToken?: string | undefined;
 }
 export interface PatchAccountsMediationGroupsRequest extends Omit<MediationGroup, "name"> {
   /** Selector specifying which fields to include in a partial response. */
@@ -1010,8 +1010,8 @@ export const batchCreateAccountsAdUnitMappings: API.OperationMethod<
   BatchCreateAccountsAdUnitMappingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(259, __c16, 3) as any as S.Schema<BatchCreateAccountsAdUnitMappingsRequest>,
-  output: __S(260, __c16, 4) as any as S.Schema<BatchCreateAdUnitMappingsResponse>,
+  input: __S(131, __c16, 3) as any as S.Schema<BatchCreateAccountsAdUnitMappingsRequest>,
+  output: __S(132, __c16, 4) as any as S.Schema<BatchCreateAdUnitMappingsResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1028,8 +1028,8 @@ export const createAccountsAdUnits: API.OperationMethod<
   CreateAccountsAdUnitsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(320, __c20, 0) as any as S.Schema<CreateAccountsAdUnitsRequest>,
-  output: __S(337, __c21, 1) as any as S.Schema<AdUnit>,
+  input: __S(160, __c20, 0) as any as S.Schema<CreateAccountsAdUnitsRequest>,
+  output: __S(169, __c21, 1) as any as S.Schema<AdUnit>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1051,8 +1051,8 @@ export const createAccountsAdUnitsAdUnitMappings: API.OperationMethod<
   CreateAccountsAdUnitsAdUnitMappingsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(368, __c23, 0) as any as S.Schema<CreateAccountsAdUnitsAdUnitMappingsRequest>,
-  output: __S(288, __c18, 0) as any as S.Schema<AdUnitMapping>,
+  input: __S(184, __c23, 0) as any as S.Schema<CreateAccountsAdUnitsAdUnitMappingsRequest>,
+  output: __S(144, __c18, 0) as any as S.Schema<AdUnitMapping>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1069,8 +1069,8 @@ export const createAccountsApps: API.OperationMethod<
   CreateAccountsAppsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c24, 0) as any as S.Schema<CreateAccountsAppsRequest>,
-  output: __S(418, __c26, 2) as any as S.Schema<App>,
+  input: __S(192, __c24, 0) as any as S.Schema<CreateAccountsAppsRequest>,
+  output: __S(210, __c26, 2) as any as S.Schema<App>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1092,8 +1092,8 @@ export const createAccountsMediationGroups: API.OperationMethod<
   CreateAccountsMediationGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c27, 0) as any as S.Schema<CreateAccountsMediationGroupsRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<MediationGroup>,
+  input: __S(216, __c27, 0) as any as S.Schema<CreateAccountsMediationGroupsRequest>,
+  output: __S(226, __c28, 2) as any as S.Schema<MediationGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1116,11 +1116,11 @@ export const createAccountsMediationGroupsMediationAbExperiments: API.OperationM
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    480,
+    240,
     __c30,
     0,
   ) as any as S.Schema<CreateAccountsMediationGroupsMediationAbExperimentsRequest>,
-  output: __S(498, __c31, 2) as any as S.Schema<MediationAbExperiment>,
+  output: __S(250, __c31, 2) as any as S.Schema<MediationAbExperiment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1165,8 +1165,8 @@ export const generateAccountsMediationReport: API.OperationMethod<
   GenerateAccountsMediationReportError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(36, __c2, 4) as any as S.Schema<GenerateAccountsMediationReportRequest>,
-  output: __S(56, __c3, 8) as any as S.Schema<GenerateMediationReportResponse>,
+  input: __S(22, __c2, 6) as any as S.Schema<GenerateAccountsMediationReportRequest>,
+  output: __S(23, __c2, 7) as any as S.Schema<GenerateMediationReportResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1188,8 +1188,8 @@ export const generateAccountsNetworkReport: API.OperationMethod<
   GenerateAccountsNetworkReportError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(68, __c4, 4) as any as S.Schema<GenerateAccountsNetworkReportRequest>,
-  output: __S(56, __c3, 8) as any as S.Schema<GenerateNetworkReportResponse>,
+  input: __S(38, __c4, 6) as any as S.Schema<GenerateAccountsNetworkReportRequest>,
+  output: __S(39, __c4, 7) as any as S.Schema<GenerateNetworkReportResponse>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1206,8 +1206,8 @@ export const getAccounts: API.OperationMethod<
   GetAccountsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(80, __c5, 0) as any as S.Schema<GetAccountsRequest>,
-  output: __S(96, __c6, 0) as any as S.Schema<PublisherAccount>,
+  input: __S(40, __c5, 0) as any as S.Schema<GetAccountsRequest>,
+  output: __S(48, __c6, 0) as any as S.Schema<PublisherAccount>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1225,8 +1225,8 @@ export const listAccounts: API.PaginatedOperationMethod<
   GcpOpContext,
   ListPublisherAccountsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(112, __c7, 0) as any as S.Schema<ListAccountsRequest>,
-  output: __S(114, __c7, 2) as any as S.Schema<ListPublisherAccountsResponse>,
+  input: __S(56, __c7, 0) as any as S.Schema<ListAccountsRequest>,
+  output: __S(58, __c7, 2) as any as S.Schema<ListPublisherAccountsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1245,8 +1245,8 @@ export const listAccountsAdSources: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAdSourcesResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(128, __c8, 0) as any as S.Schema<ListAccountsAdSourcesRequest>,
-  output: __S(131, __c8, 3) as any as S.Schema<ListAdSourcesResponse>,
+  input: __S(64, __c8, 0) as any as S.Schema<ListAccountsAdSourcesRequest>,
+  output: __S(67, __c8, 3) as any as S.Schema<ListAdSourcesResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1265,8 +1265,8 @@ export const listAccountsAdSourcesAdapters: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAdaptersResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(144, __c9, 0) as any as S.Schema<ListAccountsAdSourcesAdaptersRequest>,
-  output: __S(149, __c9, 5) as any as S.Schema<ListAdaptersResponse>,
+  input: __S(72, __c9, 0) as any as S.Schema<ListAccountsAdSourcesAdaptersRequest>,
+  output: __S(77, __c9, 5) as any as S.Schema<ListAdaptersResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1285,8 +1285,8 @@ export const listAccountsAdUnits: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAdUnitsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(160, __c10, 0) as any as S.Schema<ListAccountsAdUnitsRequest>,
-  output: __S(162, __c10, 2) as any as S.Schema<ListAdUnitsResponse>,
+  input: __S(80, __c10, 0) as any as S.Schema<ListAccountsAdUnitsRequest>,
+  output: __S(82, __c10, 2) as any as S.Schema<ListAdUnitsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1305,8 +1305,8 @@ export const listAccountsAdUnitsAdUnitMappings: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAdUnitMappingsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(176, __c11, 0) as any as S.Schema<ListAccountsAdUnitsAdUnitMappingsRequest>,
-  output: __S(177, __c11, 1) as any as S.Schema<ListAdUnitMappingsResponse>,
+  input: __S(88, __c11, 0) as any as S.Schema<ListAccountsAdUnitsAdUnitMappingsRequest>,
+  output: __S(89, __c11, 1) as any as S.Schema<ListAdUnitMappingsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1325,8 +1325,8 @@ export const listAccountsApps: API.PaginatedOperationMethod<
   GcpOpContext,
   ListAppsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(192, __c12, 0) as any as S.Schema<ListAccountsAppsRequest>,
-  output: __S(194, __c12, 2) as any as S.Schema<ListAppsResponse>,
+  input: __S(96, __c12, 0) as any as S.Schema<ListAccountsAppsRequest>,
+  output: __S(98, __c12, 2) as any as S.Schema<ListAppsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1345,8 +1345,8 @@ export const listAccountsMediationGroups: API.PaginatedOperationMethod<
   GcpOpContext,
   ListMediationGroupsResponse
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(208, __c13, 0) as any as S.Schema<ListAccountsMediationGroupsRequest>,
-  output: __S(210, __c13, 2) as any as S.Schema<ListMediationGroupsResponse>,
+  input: __S(104, __c13, 0) as any as S.Schema<ListAccountsMediationGroupsRequest>,
+  output: __S(106, __c13, 2) as any as S.Schema<ListMediationGroupsResponse>,
   errors: [NotFound, Forbidden],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1369,8 +1369,8 @@ export const patchAccountsMediationGroups: API.OperationMethod<
   PatchAccountsMediationGroupsError,
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c14, 0) as any as S.Schema<PatchAccountsMediationGroupsRequest>,
-  output: __S(450, __c28, 2) as any as S.Schema<MediationGroup>,
+  input: __S(112, __c14, 0) as any as S.Schema<PatchAccountsMediationGroupsRequest>,
+  output: __S(226, __c28, 2) as any as S.Schema<MediationGroup>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1393,11 +1393,11 @@ export const stopAccountsMediationGroupsMediationAbExperiments: API.OperationMet
   GcpOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    241,
+    121,
     __c15,
     1,
   ) as any as S.Schema<StopAccountsMediationGroupsMediationAbExperimentsRequest>,
-  output: __S(498, __c31, 2) as any as S.Schema<MediationAbExperiment>,
+  output: __S(250, __c31, 2) as any as S.Schema<MediationAbExperiment>,
   errors: [NotFound, Forbidden, BadRequest, Conflict],
   serviceErrors: GcpServiceErrors,
   protocol: GcpProtocol,
@@ -1412,10 +1412,10 @@ function __c0(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          dimensions: S.optional(__S(400, __c25, 0)),
+          dimensions: S.optional(__S(200, __c25, 0)),
+          metrics: S.optional(__S(200, __c25, 0)),
           languageCode: S.optional(S.String),
-          dateRange: S.optional(__S(17, __c1, 1)),
-          metrics: S.optional(__S(400, __c25, 0)),
+          dateRange: S.optional(__S(9, __c1, 1)),
         }),
       ).annotate({ identifier: "CampaignReportSpec" });
     case 1:
@@ -1441,7 +1441,7 @@ function __c0(j: number): any {
         ),
       ).annotate({ identifier: "GenerateAccountsCampaignReportRequest" });
     case 3:
-      return S.Array(__S(22, __c1, 6));
+      return S.Array(__S(14, __c1, 6));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -1455,42 +1455,42 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          year: S.optional(S.Number),
-          month: S.optional(S.Number),
           day: S.optional(S.Number),
+          month: S.optional(S.Number),
+          year: S.optional(S.Number),
         }),
       ).annotate({ identifier: "Admob_Date" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          startDate: S.optional(__S(16, __c1, 0)),
-          endDate: S.optional(__S(16, __c1, 0)),
+          endDate: S.optional(__S(8, __c1, 0)),
+          startDate: S.optional(__S(8, __c1, 0)),
         }),
       ).annotate({ identifier: "DateRange" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          displayLabel: S.optional(S.String),
-          value: S.optional(S.String),
+          microsValue: S.optional(S.String),
+          doubleValue: S.optional(S.Number),
+          integerValue: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ReportRowDimensionValue" });
+      ).annotate({ identifier: "ReportRowMetricValue" });
     case 3:
-      return S.Record(S.String, __S(18, __c1, 2));
+      return S.Record(S.String, __S(10, __c1, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          integerValue: S.optional(S.String),
-          doubleValue: S.optional(S.Number),
-          microsValue: S.optional(S.String),
+          value: S.optional(S.String),
+          displayLabel: S.optional(S.String),
         }),
-      ).annotate({ identifier: "ReportRowMetricValue" });
+      ).annotate({ identifier: "ReportRowDimensionValue" });
     case 5:
-      return S.Record(S.String, __S(20, __c1, 4));
+      return S.Record(S.String, __S(12, __c1, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          dimensionValues: S.optional(__S(19, __c1, 3)),
-          metricValues: S.optional(__S(21, __c1, 5)),
+          metricValues: S.optional(__S(11, __c1, 3)),
+          dimensionValues: S.optional(__S(13, __c1, 5)),
         }),
       ).annotate({ identifier: "ReportRow" });
   }
@@ -1501,35 +1501,44 @@ function __c2(j: number): any {
       return S.suspend(() =>
         S.Struct({
           order: S.optional(S.String),
-          dimension: S.optional(S.String),
           metric: S.optional(S.String),
+          dimension: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediationReportSpecSortCondition" });
     case 1:
-      return S.Array(__S(32, __c2, 0));
+      return S.Array(__S(16, __c2, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          timeZone: S.optional(S.String),
-          sortConditions: S.optional(__S(33, __c2, 1)),
-          metrics: S.optional(__S(400, __c25, 0)),
-          localizationSettings: S.optional(__S(48, __c3, 0)),
-          dateRange: S.optional(__S(17, __c1, 1)),
-          maxReportRows: S.optional(S.Number),
-          dimensionFilters: S.optional(__S(51, __c3, 3)),
-          dimensions: S.optional(__S(400, __c25, 0)),
+          dimension: S.optional(S.String),
+          matchesAny: S.optional(__S(25, __c3, 1)),
         }),
-      ).annotate({ identifier: "MediationReportSpec" });
+      ).annotate({ identifier: "MediationReportSpecDimensionFilter" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          reportSpec: S.optional(__S(34, __c2, 2)),
-        }),
-      ).annotate({ identifier: "GenerateMediationReportRequest" });
+      return S.Array(__S(18, __c2, 2));
     case 4:
       return S.suspend(() =>
+        S.Struct({
+          sortConditions: S.optional(__S(17, __c2, 1)),
+          metrics: S.optional(__S(200, __c25, 0)),
+          localizationSettings: S.optional(__S(24, __c3, 0)),
+          dimensionFilters: S.optional(__S(19, __c2, 3)),
+          maxReportRows: S.optional(S.Number),
+          dateRange: S.optional(__S(9, __c1, 1)),
+          timeZone: S.optional(S.String),
+          dimensions: S.optional(__S(200, __c25, 0)),
+        }),
+      ).annotate({ identifier: "MediationReportSpec" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          reportSpec: S.optional(__S(20, __c2, 4)),
+        }),
+      ).annotate({ identifier: "GenerateMediationReportRequest" });
+    case 6:
+      return S.suspend(() =>
         S.Extend(
-          __S(35, __c2, 3),
+          __S(21, __c2, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -1542,6 +1551,14 @@ function __c2(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GenerateAccountsMediationReportRequest" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          footer: S.optional(__S(28, __c3, 4)),
+          row: S.optional(__S(14, __c1, 6)),
+          header: S.optional(__S(29, __c3, 5)),
+        }),
+      ).annotate({ identifier: "GenerateMediationReportResponse" });
   }
 }
 function __c3(j: number): any {
@@ -1556,50 +1573,33 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          values: S.optional(__S(352, __c22, 0)),
+          values: S.optional(__S(176, __c22, 0)),
         }),
       ).annotate({ identifier: "StringList" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dimension: S.optional(S.String),
-          matchesAny: S.optional(__S(49, __c3, 1)),
+          description: S.optional(S.String),
+          type: S.optional(S.String),
         }),
-      ).annotate({ identifier: "MediationReportSpecDimensionFilter" });
+      ).annotate({ identifier: "ReportWarning" });
     case 3:
-      return S.Array(__S(50, __c3, 2));
+      return S.Array(__S(26, __c3, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
-          reportingTimeZone: S.optional(S.String),
-          dateRange: S.optional(__S(17, __c1, 1)),
-          localizationSettings: S.optional(__S(48, __c3, 0)),
-        }),
-      ).annotate({ identifier: "ReportHeader" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          description: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "ReportWarning" });
-    case 6:
-      return S.Array(__S(53, __c3, 5));
-    case 7:
-      return S.suspend(() =>
-        S.Struct({
-          warnings: S.optional(__S(54, __c3, 6)),
+          warnings: S.optional(__S(27, __c3, 3)),
           matchingRowCount: S.optional(S.String),
         }),
       ).annotate({ identifier: "ReportFooter" });
-    case 8:
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          header: S.optional(__S(52, __c3, 4)),
-          row: S.optional(__S(22, __c1, 6)),
-          footer: S.optional(__S(55, __c3, 7)),
+          localizationSettings: S.optional(__S(24, __c3, 0)),
+          dateRange: S.optional(__S(9, __c1, 1)),
+          reportingTimeZone: S.optional(S.String),
         }),
-      ).annotate({ identifier: "GenerateMediationReportResponse" });
+      ).annotate({ identifier: "ReportHeader" });
   }
 }
 function __c4(j: number): any {
@@ -1608,35 +1608,44 @@ function __c4(j: number): any {
       return S.suspend(() =>
         S.Struct({
           metric: S.optional(S.String),
-          order: S.optional(S.String),
           dimension: S.optional(S.String),
+          order: S.optional(S.String),
         }),
       ).annotate({ identifier: "NetworkReportSpecSortCondition" });
     case 1:
-      return S.Array(__S(64, __c4, 0));
+      return S.Array(__S(32, __c4, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          dateRange: S.optional(__S(17, __c1, 1)),
-          maxReportRows: S.optional(S.Number),
-          timeZone: S.optional(S.String),
-          dimensionFilters: S.optional(__S(51, __c3, 3)),
-          sortConditions: S.optional(__S(65, __c4, 1)),
-          localizationSettings: S.optional(__S(48, __c3, 0)),
-          dimensions: S.optional(__S(400, __c25, 0)),
-          metrics: S.optional(__S(400, __c25, 0)),
+          matchesAny: S.optional(__S(25, __c3, 1)),
+          dimension: S.optional(S.String),
         }),
-      ).annotate({ identifier: "NetworkReportSpec" });
+      ).annotate({ identifier: "NetworkReportSpecDimensionFilter" });
     case 3:
-      return S.suspend(() =>
-        S.Struct({
-          reportSpec: S.optional(__S(66, __c4, 2)),
-        }),
-      ).annotate({ identifier: "GenerateNetworkReportRequest" });
+      return S.Array(__S(34, __c4, 2));
     case 4:
       return S.suspend(() =>
+        S.Struct({
+          sortConditions: S.optional(__S(33, __c4, 1)),
+          metrics: S.optional(__S(200, __c25, 0)),
+          maxReportRows: S.optional(S.Number),
+          dateRange: S.optional(__S(9, __c1, 1)),
+          localizationSettings: S.optional(__S(24, __c3, 0)),
+          timeZone: S.optional(S.String),
+          dimensions: S.optional(__S(200, __c25, 0)),
+          dimensionFilters: S.optional(__S(35, __c4, 3)),
+        }),
+      ).annotate({ identifier: "NetworkReportSpec" });
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          reportSpec: S.optional(__S(36, __c4, 4)),
+        }),
+      ).annotate({ identifier: "GenerateNetworkReportRequest" });
+    case 6:
+      return S.suspend(() =>
         S.Extend(
-          __S(67, __c4, 3),
+          __S(37, __c4, 5),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -1649,6 +1658,14 @@ function __c4(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GenerateAccountsNetworkReportRequest" });
+    case 7:
+      return S.suspend(() =>
+        S.Struct({
+          footer: S.optional(__S(28, __c3, 4)),
+          header: S.optional(__S(29, __c3, 5)),
+          row: S.optional(__S(14, __c1, 6)),
+        }),
+      ).annotate({ identifier: "GenerateNetworkReportResponse" });
   }
 }
 function __c5(j: number): any {
@@ -1673,9 +1690,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          publisherId: S.optional(S.String),
-          currencyCode: S.optional(S.String),
           reportingTimeZone: S.optional(S.String),
+          currencyCode: S.optional(S.String),
+          publisherId: S.optional(S.String),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PublisherAccount" });
@@ -1698,12 +1715,12 @@ function __c7(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsRequest" });
     case 1:
-      return S.Array(__S(96, __c6, 0));
+      return S.Array(__S(48, __c6, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          account: S.optional(__S(113, __c7, 1)),
+          account: S.optional(__S(57, __c7, 1)),
         }),
       ).annotate({ identifier: "ListPublisherAccountsResponse" });
   }
@@ -1714,8 +1731,8 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
           pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
@@ -1728,18 +1745,18 @@ function __c8(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          title: S.optional(S.String),
           adSourceId: S.optional(S.String),
           name: S.optional(S.String),
-          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdSource" });
     case 2:
-      return S.Array(__S(129, __c8, 1));
+      return S.Array(__S(65, __c8, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
+          adSources: S.optional(__S(66, __c8, 2)),
           nextPageToken: S.optional(S.String),
-          adSources: S.optional(__S(130, __c8, 2)),
         }),
       ).annotate({ identifier: "ListAdSourcesResponse" });
   }
@@ -1750,9 +1767,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1765,30 +1782,30 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           adapterConfigMetadataId: S.optional(S.String),
-          adapterConfigMetadataLabel: S.optional(S.String),
           isRequired: S.optional(S.Boolean),
+          adapterConfigMetadataLabel: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdapterAdapterConfigMetadata" });
     case 2:
-      return S.Array(__S(145, __c9, 1));
+      return S.Array(__S(73, __c9, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          title: S.optional(S.String),
-          name: S.optional(S.String),
-          platform: S.optional(S.String),
-          adapterConfigMetadata: S.optional(__S(146, __c9, 2)),
-          formats: S.optional(__S(352, __c22, 0)),
           adapterId: S.optional(S.String),
+          name: S.optional(S.String),
+          formats: S.optional(__S(176, __c22, 0)),
+          adapterConfigMetadata: S.optional(__S(74, __c9, 2)),
+          platform: S.optional(S.String),
+          title: S.optional(S.String),
         }),
       ).annotate({ identifier: "Adapter" });
     case 4:
-      return S.Array(__S(147, __c9, 3));
+      return S.Array(__S(75, __c9, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
+          adapters: S.optional(__S(76, __c9, 4)),
           nextPageToken: S.optional(S.String),
-          adapters: S.optional(__S(148, __c9, 4)),
         }),
       ).annotate({ identifier: "ListAdaptersResponse" });
   }
@@ -1799,9 +1816,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1811,12 +1828,12 @@ function __c10(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsAdUnitsRequest" });
     case 1:
-      return S.Array(__S(337, __c21, 1));
+      return S.Array(__S(169, __c21, 1));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          adUnits: S.optional(__S(161, __c10, 1)),
           nextPageToken: S.optional(S.String),
+          adUnits: S.optional(__S(81, __c10, 1)),
         }),
       ).annotate({ identifier: "ListAdUnitsResponse" });
   }
@@ -1827,10 +1844,10 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1842,8 +1859,8 @@ function __c11(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
+          adUnitMappings: S.optional(__S(136, __c17, 0)),
           nextPageToken: S.optional(S.String),
-          adUnitMappings: S.optional(__S(272, __c17, 0)),
         }),
       ).annotate({ identifier: "ListAdUnitMappingsResponse" });
   }
@@ -1854,8 +1871,8 @@ function __c12(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -1866,12 +1883,12 @@ function __c12(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsAppsRequest" });
     case 1:
-      return S.Array(__S(418, __c26, 2));
+      return S.Array(__S(210, __c26, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
           nextPageToken: S.optional(S.String),
-          apps: S.optional(__S(193, __c12, 1)),
+          apps: S.optional(__S(97, __c12, 1)),
         }),
       ).annotate({ identifier: "ListAppsResponse" });
   }
@@ -1882,10 +1899,10 @@ function __c13(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
-          filter: S.optional(S.String.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          filter: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1895,12 +1912,12 @@ function __c13(j: number): any {
         ),
       ).annotate({ identifier: "ListAccountsMediationGroupsRequest" });
     case 1:
-      return S.Array(__S(450, __c28, 2));
+      return S.Array(__S(226, __c28, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({
+          mediationGroups: S.optional(__S(105, __c13, 1)),
           nextPageToken: S.optional(S.String),
-          mediationGroups: S.optional(__S(209, __c13, 1)),
         }),
       ).annotate({ identifier: "ListMediationGroupsResponse" });
   }
@@ -1910,7 +1927,7 @@ function __c14(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(450, __c28, 2),
+          __S(226, __c28, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             updateMask: S.optional(S.String.pipe(T.Query())),
@@ -1937,7 +1954,7 @@ function __c15(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Extend(
-          __S(240, __c15, 0),
+          __S(120, __c15, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
@@ -1958,21 +1975,21 @@ function __c16(j: number): any {
       return S.suspend(() =>
         S.Struct({
           parent: S.optional(S.String),
-          adUnitMapping: S.optional(__S(288, __c18, 0)),
+          adUnitMapping: S.optional(__S(144, __c18, 0)),
         }),
       ).annotate({ identifier: "CreateAdUnitMappingRequest" });
     case 1:
-      return S.Array(__S(256, __c16, 0));
+      return S.Array(__S(128, __c16, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          requests: S.optional(__S(257, __c16, 1)),
+          requests: S.optional(__S(129, __c16, 1)),
         }),
       ).annotate({ identifier: "BatchCreateAdUnitMappingsRequest" });
     case 3:
       return S.suspend(() =>
         S.Extend(
-          __S(258, __c16, 2),
+          __S(130, __c16, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -1988,7 +2005,7 @@ function __c16(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          adUnitMappings: S.optional(__S(272, __c17, 0)),
+          adUnitMappings: S.optional(__S(136, __c17, 0)),
         }),
       ).annotate({ identifier: "BatchCreateAdUnitMappingsResponse" });
   }
@@ -1996,7 +2013,7 @@ function __c16(j: number): any {
 function __c17(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(288, __c18, 0));
+      return S.Array(__S(144, __c18, 0));
   }
 }
 function __c18(j: number): any {
@@ -2004,11 +2021,11 @@ function __c18(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          state: S.optional(S.String),
-          adUnitConfigurations: S.optional(__S(304, __c19, 0)),
           name: S.optional(S.String),
-          adapterId: S.optional(S.String),
+          state: S.optional(S.String),
+          adUnitConfigurations: S.optional(__S(152, __c19, 0)),
           displayName: S.optional(S.String),
+          adapterId: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdUnitMapping" });
   }
@@ -2024,7 +2041,7 @@ function __c20(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(337, __c21, 1),
+          __S(169, __c21, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2051,13 +2068,13 @@ function __c21(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          adUnitId: S.optional(S.String),
+          adTypes: S.optional(__S(176, __c22, 0)),
+          name: S.optional(S.String),
           adFormat: S.optional(S.String),
           appId: S.optional(S.String),
+          adUnitId: S.optional(S.String),
+          rewardSettings: S.optional(__S(168, __c21, 0)),
           displayName: S.optional(S.String),
-          adTypes: S.optional(__S(352, __c22, 0)),
-          rewardSettings: S.optional(__S(336, __c21, 0)),
-          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "AdUnit" });
   }
@@ -2073,7 +2090,7 @@ function __c23(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(288, __c18, 0),
+          __S(144, __c18, 0),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2093,7 +2110,7 @@ function __c24(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(418, __c26, 2),
+          __S(210, __c26, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2120,24 +2137,24 @@ function __c26(j: number): any {
       return S.suspend(() =>
         S.Struct({
           displayName: S.optional(S.String),
+          appStoreId: S.optional(S.String),
+          androidAppStores: S.optional(__S(200, __c25, 0)),
         }),
-      ).annotate({ identifier: "AppManualAppInfo" });
+      ).annotate({ identifier: "AppLinkedAppInfo" });
     case 1:
       return S.suspend(() =>
         S.Struct({
-          androidAppStores: S.optional(__S(400, __c25, 0)),
           displayName: S.optional(S.String),
-          appStoreId: S.optional(S.String),
         }),
-      ).annotate({ identifier: "AppLinkedAppInfo" });
+      ).annotate({ identifier: "AppManualAppInfo" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          manualAppInfo: S.optional(__S(416, __c26, 0)),
           appId: S.optional(S.String),
-          appApprovalState: S.optional(S.String),
-          linkedAppInfo: S.optional(__S(417, __c26, 1)),
+          linkedAppInfo: S.optional(__S(208, __c26, 0)),
           name: S.optional(S.String),
+          appApprovalState: S.optional(S.String),
+          manualAppInfo: S.optional(__S(209, __c26, 1)),
           platform: S.optional(S.String),
         }),
       ).annotate({ identifier: "App" });
@@ -2148,7 +2165,7 @@ function __c27(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(450, __c28, 2),
+          __S(226, __c28, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2166,28 +2183,28 @@ function __c27(j: number): any {
 function __c28(j: number): any {
   switch (j) {
     case 0:
+      return S.Record(S.String, __S(232, __c29, 0));
+    case 1:
       return S.suspend(() =>
         S.Struct({
-          targetedRegionCodes: S.optional(__S(352, __c22, 0)),
-          format: S.optional(S.String),
-          adUnitIds: S.optional(__S(352, __c22, 0)),
-          excludedRegionCodes: S.optional(__S(352, __c22, 0)),
-          platform: S.optional(S.String),
+          targetedRegionCodes: S.optional(__S(176, __c22, 0)),
           idfaTargeting: S.optional(S.String),
+          excludedRegionCodes: S.optional(__S(176, __c22, 0)),
+          platform: S.optional(S.String),
+          adUnitIds: S.optional(__S(176, __c22, 0)),
+          format: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediationGroupTargeting" });
-    case 1:
-      return S.Record(S.String, __S(464, __c29, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          displayName: S.optional(S.String),
-          targeting: S.optional(__S(448, __c28, 0)),
           mediationGroupId: S.optional(S.String),
-          state: S.optional(S.String),
           mediationAbExperimentState: S.optional(S.String),
-          mediationGroupLines: S.optional(__S(449, __c28, 1)),
+          mediationGroupLines: S.optional(__S(224, __c28, 0)),
+          state: S.optional(S.String),
+          displayName: S.optional(S.String),
+          targeting: S.optional(__S(225, __c28, 1)),
         }),
       ).annotate({ identifier: "MediationGroup" });
   }
@@ -2197,14 +2214,14 @@ function __c29(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          adUnitMappings: S.optional(__S(304, __c19, 0)),
           id: S.optional(S.String),
-          displayName: S.optional(S.String),
+          adUnitMappings: S.optional(__S(152, __c19, 0)),
           cpmMicros: S.optional(S.String),
           adSourceId: S.optional(S.String),
-          cpmMode: S.optional(S.String),
-          experimentVariant: S.optional(S.String),
           state: S.optional(S.String),
+          experimentVariant: S.optional(S.String),
+          displayName: S.optional(S.String),
+          cpmMode: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediationGroupMediationGroupLine" });
   }
@@ -2214,7 +2231,7 @@ function __c30(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Extend(
-          __S(498, __c31, 2),
+          __S(250, __c31, 2),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
             parent: S.String.pipe(T.Label()),
@@ -2234,25 +2251,25 @@ function __c31(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          mediationGroupLine: S.optional(__S(464, __c29, 0)),
+          mediationGroupLine: S.optional(__S(232, __c29, 0)),
         }),
       ).annotate({ identifier: "MediationAbExperimentExperimentMediationLine" });
     case 1:
-      return S.Array(__S(496, __c31, 0));
+      return S.Array(__S(248, __c31, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          endTime: S.optional(S.String),
-          displayName: S.optional(S.String),
-          mediationGroupId: S.optional(S.String),
-          startTime: S.optional(S.String),
-          name: S.optional(S.String),
-          controlMediationLines: S.optional(__S(497, __c31, 1)),
-          experimentId: S.optional(S.String),
-          treatmentTrafficPercentage: S.optional(S.String),
+          controlMediationLines: S.optional(__S(249, __c31, 1)),
+          treatmentMediationLines: S.optional(__S(249, __c31, 1)),
           state: S.optional(S.String),
           variantLeader: S.optional(S.String),
-          treatmentMediationLines: S.optional(__S(497, __c31, 1)),
+          name: S.optional(S.String),
+          endTime: S.optional(S.String),
+          mediationGroupId: S.optional(S.String),
+          displayName: S.optional(S.String),
+          startTime: S.optional(S.String),
+          treatmentTrafficPercentage: S.optional(S.String),
+          experimentId: S.optional(S.String),
         }),
       ).annotate({ identifier: "MediationAbExperiment" });
   }
