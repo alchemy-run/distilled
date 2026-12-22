@@ -138,6 +138,7 @@ export interface CreateStorageStoresBlobRequest {
   teamId?: string | undefined;
   /** The Team slug to perform the request on behalf of. */
   slug?: string | undefined;
+  /** Name of the Blob store. It must be 5 to 70 characters long and unique within the team, ignoring case. */
   name: string;
   region?: CreateStorageStoresBlobRequestRegion | (string & {}) | undefined;
   access?: CreateStorageStoresBlobRequestAccess | (string & {}) | undefined;
@@ -182,6 +183,7 @@ export type CreateStorageStoresBlobResponseStoreProjectsMetadataItemEnvironmentV
   Array<string>;
 export type CreateStorageStoresBlobResponseStoreProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -305,7 +307,7 @@ export type CreateStorageStoresBlobResponseStoreRegion =
   | "yul1";
 export type CreateStorageStoresBlobResponseStoreBillingState = "active" | "suspended";
 export type CreateStorageStoresBlobResponseStoreType = "blob";
-/** OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above). */
+/** The newly created Blob store. */
 export interface CreateStorageStoresBlobResponseStore {
   projectFilter?: CreateStorageStoresBlobResponseStoreProjectFilter | undefined;
   projectsMetadata: CreateStorageStoresBlobResponseStoreProjectsMetadataList;
@@ -334,7 +336,7 @@ export interface CreateStorageStoresBlobResponseStore {
   updatedAt: number | null;
 }
 export interface CreateStorageStoresBlobResponse {
-  /** OpenApiStoreFields for a Blob store. Not a type parameter on OpenApiStoreFields, since the generator can't read those (see above). */
+  /** The newly created Blob store. */
   store: CreateStorageStoresBlobResponseStore | null;
 }
 export interface DeleteStorageStoresBlobRequest {
@@ -393,6 +395,7 @@ export type GetStorageStoreResponseStoreProjectsMetadataItemEnvironmentVariables
   Array<string>;
 export type GetStorageStoreResponseStoreProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -497,7 +500,7 @@ export type GetStorageStoreResponseStoreType =
   | "integration"
   | "postgres"
   | "redis";
-/** The fields `SerializedStoreBase` picks from the store record, restated so that the OpenAPI spec documents them. The OpenAPI generator reads each property's type where it is declared. These fields are declared on the generic `DynamoDbStoreBase<T, S>`, eg. `type: T`, and the generator can't convert an unresolved type parameter. It then drops every picked field, so the spec listed no `id` or `name` for a store. Intersect a serialized store with this type where a handler sends it. The generator reads these declarations instead, and assigning a serialized store fails to compile if a field here stops matching the store record. */
+/** The requested store. */
 export interface GetStorageStoreResponseStore {
   projectFilter?: GetStorageStoreResponseStoreProjectFilter | undefined;
   projectsMetadata: GetStorageStoreResponseStoreProjectsMetadataList;
@@ -517,7 +520,7 @@ export interface GetStorageStoreResponseStore {
   updatedAt: number | null;
 }
 export interface GetStorageStoreResponse {
-  /** The fields `SerializedStoreBase` picks from the store record, restated so that the OpenAPI spec documents them. The OpenAPI generator reads each property's type where it is declared. These fields are declared on the generic `DynamoDbStoreBase<T, S>`, eg. `type: T`, and the generator can't convert an unresolved type parameter. It then drops every picked field, so the spec listed no `id` or `name` for a store. Intersect a serialized store with this type where a handler sends it. The generator reads these declarations instead, and assigning a serialized store fails to compile if a field here stops matching the store record. */
+  /** The requested store. */
   store: GetStorageStoreResponseStore;
 }
 export type CreateStorageStoresBlobError =

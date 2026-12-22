@@ -238,6 +238,7 @@ export interface GetAllLogDrainsRequest {
 }
 export type GetAllLogDrainsResponseBodyItemProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
@@ -341,6 +342,7 @@ export interface GetConfigurableLogDrainRequest {
 }
 export type GetConfigurableLogDrainResponseProjectsMetadataItemFramework =
   | "actix-web"
+  | "adonisjs"
   | "angular"
   | "ash"
   | "astro"
