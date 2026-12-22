@@ -2408,14 +2408,15 @@ export type AutomationStepResponseType =
   | "contact_update"
   | "contact_delete"
   | "add_to_segment"
-  | "skip_repeats";
+  | "skip_repeats"
+  | "topic_update";
 /** A step as returned when retrieving an automation. */
 export interface AutomationStepResponse {
   /** The unique key of this step within the automation graph. */
   key: string;
   /** The type of automation step. */
   type: AutomationStepResponseType;
-  /** Configuration for the step. Shape depends on `type`. For `delay` steps, config contains `{ duration: string }` with a human-readable duration (e.g. `"30 minutes"`). For `wait_for_event` steps, config contains `{ event_name: string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration. For `skip_repeats` steps, config contains `{ skip: "always" }` or `{ skip: "for", duration: string }` where `duration` is a human-readable duration (e.g. `"7 days"`). */
+  /** Configuration for the step. Shape depends on `type`. For `delay` steps, config contains `{ duration: string }` with a human-readable duration (e.g. `"30 minutes"`). For `wait_for_event` steps, config contains `{ event_name: string, timeout?: string, filter_rule?: object }` where `timeout` is a human-readable duration. For `skip_repeats` steps, config contains `{ skip: "always" }` or `{ skip: "for", duration: string }` where `duration` is a human-readable duration (e.g. `"7 days"`). For `topic_update` steps, config contains `{ topic_id: string, subscription: "opt_in" | "opt_out" }`, which opts the run's contact in or out of one topic. Opting in does not clear a global unsubscribe, and opting out of every topic does not set one. The subscription is saved before the next step, so a later `send_email` step on that topic uses it. A missing or deleted topic is rejected with a 422 when the automation is saved. */
   config: unknown;
 }
 /** The steps in the active version of the automation. */
@@ -2464,7 +2465,8 @@ export type AutomationRunStepType =
   | "contact_update"
   | "contact_delete"
   | "add_to_segment"
-  | "skip_repeats";
+  | "skip_repeats"
+  | "topic_update";
 /** A step execution within an automation run. */
 export interface AutomationRunStep {
   /** The key of the automation step. */
@@ -2477,7 +2479,7 @@ export interface AutomationRunStep {
   started_at: string | null;
   /** The date and time the step completed executing. */
   completed_at: string | null;
-  /** The output produced by the step, if any. When a `skip_repeats` step stops a run, the step's status is `skipped` and its output is `{ skipped: true, reason: "skip_repeats", blocking_run_id: string, contact_id?: string }`, where `blocking_run_id` is the ID of the earlier run that let the contact through. */
+  /** The output produced by the step, if any. When a `skip_repeats` step stops a run, the step's status is `skipped` and its output is `{ skipped: true, reason: "skip_repeats", blocking_run_id: string, contact_id?: string }`, where `blocking_run_id` is the ID of the earlier run that let the contact through. A completed `topic_update` step has `{ contact_id: string, topic_id: string, subscription: "opt_in" | "opt_out", changed: boolean }`. `changed` is false when the contact's subscription already matched. A `topic_update` step does not skip the run, except for the existing `contact_deleted` reason. */
   output: unknown | null;
   /** The error produced by the step, if any. */
   error: unknown | null;
@@ -4959,7 +4961,7 @@ export interface UpdateApiKeyResponse {
   /** The ID of the API key. */
   id: string;
 }
-/** The status of the automation. Setting `enabled` checks the send email steps first. */
+/** The status of the automation. Setting `enabled` on a `disabled` or `draining` automation checks and publishes its latest workflow, including any unpublished draft, then turns it on. Setting `enabled` on an automation that is already `enabled` with a published workflow changes nothing, and an unpublished draft stays unpublished. */
 export type UpdateAutomationRequestStatus = "enabled" | "disabled";
 /** The steps that compose the automation workflow. Must be provided together with `connections`. */
 export type UpdateAutomationRequestStepsList = Array<AutomationStep>;
@@ -4970,7 +4972,7 @@ export interface UpdateAutomationRequest {
   automation_id: string;
   /** The name of the automation. */
   name?: string | undefined;
-  /** The status of the automation. Setting `enabled` checks the send email steps first. */
+  /** The status of the automation. Setting `enabled` on a `disabled` or `draining` automation checks and publishes its latest workflow, including any unpublished draft, then turns it on. Setting `enabled` on an automation that is already `enabled` with a published workflow changes nothing, and an unpublished draft stays unpublished. */
   status?: UpdateAutomationRequestStatus | (string & {}) | undefined;
   /** The steps that compose the automation workflow. Must be provided together with `connections`. */
   steps?: UpdateAutomationRequestStepsList | undefined;
@@ -6217,7 +6219,7 @@ export const domainsGetConnectLink: API.OperationMethod<
 }));
 
 export type DuplicateAutomationError = AutomationNotFound | ResendOpError;
-/** Duplicate an automation */
+/** Duplicate an automation Creates a copy of an automation. The copy starts `disabled` and runs only after it is enabled. */
 export const duplicateAutomation: API.OperationMethod<
   DuplicateAutomationRequest,
   DuplicateAutomationResponse,

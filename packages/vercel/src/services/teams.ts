@@ -244,7 +244,7 @@ export interface TeamDefaultDeploymentProtection {
   passwordProtection?: TeamDefaultDeploymentProtectionPasswordProtection | null | undefined;
   ssoProtection?: TeamDefaultDeploymentProtectionPasswordProtection | null | undefined;
 }
-/** Default deployment expiration settings for this team */
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export interface TeamDefaultExpirationSettings {
   /** Minimum number of production deployments to keep for this project, even if they are over the production expiration limit. */
   deploymentsToKeep?: number | undefined;
@@ -781,7 +781,7 @@ export interface Team {
   defaultContinuousUsageKind?: TeamDefaultContinuousUsageKind | undefined;
   /** Deployment protection defaults for new projects in this team. When no Vercel Authentication default is saved, `ssoProtection` shows Standard Protection. An explicitly saved `null` remains disabled. Organization policy may override the team default during project creation. */
   defaultDeploymentProtection: TeamDefaultDeploymentProtection;
-  /** Default deployment expiration settings for this team */
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   defaultExpirationSettings?: TeamDefaultExpirationSettings | undefined;
   /** Default Passport configuration for new projects in this team. */
   defaultPassport?: TeamDefaultPassport | null | undefined;
@@ -1714,6 +1714,7 @@ export type UpdateTeamRequestDefaultExpirationSettingsExpirationErrored =
   | "1w"
   | "1d"
   | "unlimited";
+/** Deprecated. Use /v1/settings/deployment-retention instead. */
 export interface UpdateTeamRequestDefaultExpirationSettings {
   /** The time period to keep non-production deployments for */
   expiration?: UpdateTeamRequestDefaultExpirationSettingsExpiration | (string & {}) | undefined;
@@ -1942,6 +1943,7 @@ export interface UpdateTeamRequest {
   defaultDeploymentProtection?: UpdateTeamRequestDefaultDeploymentProtection | undefined;
   /** Default Passport configuration for new projects. */
   defaultPassport?: UpdateTeamRequestDefaultPassport | null | undefined;
+  /** Deprecated. Use /v1/settings/deployment-retention instead. */
   defaultExpirationSettings?: UpdateTeamRequestDefaultExpirationSettings | undefined;
   deploymentPolicy?: UpdateTeamRequestDeploymentPolicy | undefined;
   /** When enabled, deployment protection settings require stricter permissions (owner-only). */

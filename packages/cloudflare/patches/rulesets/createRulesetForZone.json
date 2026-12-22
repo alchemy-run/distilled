@@ -6,6 +6,12 @@
       "path": "/shapes/com.cloudflare.rulesets#CreateZoneRuleset/errors",
       "value": [
         {
+          "target": "com.cloudflare.rulesets#GlobalRateLimitNotEntitled"
+        },
+        {
+          "target": "com.cloudflare.rulesets#InvalidRateLimitCharacteristics"
+        },
+        {
           "target": "com.cloudflare.rulesets#PhaseNotEntitled"
         },
         {

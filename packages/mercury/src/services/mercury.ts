@@ -1473,7 +1473,7 @@ export type AccountingMarkReadyBlocker = "missingGlCode" | "inactiveGlCode" | "m
 export type TransactionAccountingStatusMarkReadyBlockersList = Array<AccountingMarkReadyBlocker>;
 export interface TransactionAccountingStatus {
   errorCategory?: unknown | null | undefined;
-  /** Why the sync failed, in the same words the Accounting page shows when you hover the error. A platform error uses the platform's message. Every other failure uses a generic unexpected-error sentence, and the stored provider message stays off. Null unless the status is errored and the caller can read accounting fields. */
+  /** Why the sync failed. A platform error starts with the platform's own message, the same words the Accounting page shows. When that message names an account id and the id matches a GL account in this organization, a following sentence names the account. "the bank account mapped to" means the Mercury account mapping. Send the customer to account mapping settings. Changing the GL code on the transaction does not fix that. "a GL code" means the GL code. The customer fixes that on the transaction. When that message names a Names element id and the id matches a vendor or customer synced for this organization, a following sentence names that record. "a vendor" or "a customer" means it is missing from QuickBooks or the connection needs reconnecting. Check that vendor or customer on the transaction. Any other failure uses a generic unexpected-error sentence, and the stored provider message stays off. Null unless the status is errored and the caller can read accounting fields. */
   errorMessage?: string | null | undefined;
   erroredAt?: unknown | null | undefined;
   excludedAt?: unknown | null | undefined;
@@ -1863,6 +1863,8 @@ export type CreateInvoiceRequestLineItemsList = Array<ApiV1ArLineItemData>;
 export interface CreateInvoiceRequest {
   /** Whether or not the invoice can be paid via ACH debit. */
   achDebitEnabled: boolean;
+  /** Whether automated payment reminders are sent to the payer (1 week before, 1 day before, 1 day after, and 1 week after the due date). If omitted, defaults to the organization's automatic reminders setting in its invoicing settings. */
+  autoRemindersEnabled?: boolean | null | undefined;
   /** Emails to be CCed on invoice notifications/reminders. */
   ccEmails: CreateInvoiceRequestCcEmailsList;
   /** Whether or not the invoice can be paid via credit card. Requires Stripe to be setup for the Mercury account. */
@@ -1902,6 +1904,8 @@ export interface ApiV1ArInvoiceResponse {
   amount: number;
   /** The amount paid toward the invoice, in USD. Never more than the invoice amount. Null when the invoice's currencyCode isn't USD. */
   amountPaid?: number | null | undefined;
+  /** Whether automated payment reminders are sent for the invoice (1 week before, 1 day before, 1 day after, and 1 week after the due date). */
+  autoRemindersEnabled: boolean;
   canceledAt?: unknown | null | undefined;
   /** Emails to be CCed on invoice notifications/reminders. */
   ccEmails: ApiV1ArInvoiceResponseCcEmailsList;
@@ -5251,6 +5255,8 @@ export interface UpdateInvoiceRequest {
   invoiceId: string;
   /** Whether or not the invoice can be paid via ACH debit. */
   achDebitEnabled: boolean;
+  /** Whether automated payment reminders are sent to the payer (1 week before, 1 day before, 1 day after, and 1 week after the due date). If omitted, the invoice keeps its current setting. */
+  autoRemindersEnabled?: boolean | null | undefined;
   /** List of emails to be CCed on notifications/reminders. */
   ccEmails: UpdateInvoiceRequestCcEmailsList;
   /** Whether or not the invoice can be paid via credit card. Requires Stripe to be setup for the Mercury account. */
@@ -9813,6 +9819,7 @@ function __c72(j: number): any {
         S.Struct({
           invoiceId: S.String.pipe(T.Label()),
           achDebitEnabled: S.Boolean,
+          autoRemindersEnabled: S.optional(S.NullOr(S.Boolean)),
           ccEmails: __S(6368, __c199, 0),
           creditCardEnabled: S.Boolean,
           dueDate: S.Unknown,
@@ -10972,6 +10979,7 @@ function __c121(j: number): any {
       return S.suspend(() =>
         S.Struct({
           achDebitEnabled: S.Boolean,
+          autoRemindersEnabled: S.optional(S.NullOr(S.Boolean)),
           ccEmails: __S(6368, __c199, 0),
           creditCardEnabled: S.Boolean,
           currencyCode: S.optional(S.NullOr(S.Unknown)),
@@ -11013,6 +11021,7 @@ function __c122(j: number): any {
           adjustments: S.optional(S.NullOr(S.Number)),
           amount: S.Number,
           amountPaid: S.optional(S.NullOr(S.Number)),
+          autoRemindersEnabled: S.Boolean,
           canceledAt: S.optional(S.NullOr(S.Unknown)),
           ccEmails: __S(6368, __c199, 0),
           createdAt: S.Unknown,

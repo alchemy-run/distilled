@@ -127,6 +127,7 @@ export interface ClosePlatformsAccountsRequest {
 }
 /** Response definition for the account close rpc. */
 export interface CloseAccountResponse {}
+export type AccountStateEnum = "STATE_UNSPECIFIED" | "UNCHECKED" | "APPROVED" | "DISAPPROVED";
 /** Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones). */
 export interface TimeZone {
   /** IANA Time Zone Database time zone. For example "America/New_York". */
@@ -134,23 +135,22 @@ export interface TimeZone {
   /** Optional. IANA Time Zone Database version number. For example "2019a". */
   version?: string | undefined;
 }
-export type AccountStateEnum = "STATE_UNSPECIFIED" | "UNCHECKED" | "APPROVED" | "DISAPPROVED";
 /** Representation of an Account. */
 export interface Account {
-  /** Required. The IANA TZ timezone code of this account. For more information, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. This field is used for reporting. It is recommended to set it to the same value for all child accounts. */
-  timeZone?: TimeZone | undefined;
-  /** Required. An opaque token that uniquely identifies the account among all the platform's accounts. This string may contain at most 64 non-whitespace ASCII characters, but otherwise has no predefined structure. However, it is expected to be a platform-specific identifier for the user creating the account, so that only a single account can be created for any given user. This field must not contain any information that is recognizable as personally identifiable information. e.g. it should not be an email address or login name. Once an account has been created, a second attempt to create an account using the same creation_request_id will result in an ALREADY_EXISTS error. */
-  creationRequestId?: string | undefined;
-  /** Output only. Creation time of the account. */
-  createTime?: string | undefined;
-  /** Required. Input only. CLDR region code of the country/region of the address. Set this to country code of the child account if known, otherwise to your own country code. */
-  regionCode?: string | undefined;
-  /** Output only. Resource name of the account. Format: platforms/pub-[0-9]+/accounts/pub-[0-9]+ */
-  name?: string | undefined;
   /** Output only. Approval state of the account. */
   state?: AccountStateEnum | (string & {}) | undefined;
   /** Display name of this account. */
   displayName?: string | undefined;
+  /** Required. The IANA TZ timezone code of this account. For more information, see https://en.wikipedia.org/wiki/List_of_tz_database_time_zones. This field is used for reporting. It is recommended to set it to the same value for all child accounts. */
+  timeZone?: TimeZone | undefined;
+  /** Required. An opaque token that uniquely identifies the account among all the platform's accounts. This string may contain at most 64 non-whitespace ASCII characters, but otherwise has no predefined structure. However, it is expected to be a platform-specific identifier for the user creating the account, so that only a single account can be created for any given user. This field must not contain any information that is recognizable as personally identifiable information. e.g. it should not be an email address or login name. Once an account has been created, a second attempt to create an account using the same creation_request_id will result in an ALREADY_EXISTS error. */
+  creationRequestId?: string | undefined;
+  /** Output only. Resource name of the account. Format: platforms/pub-[0-9]+/accounts/pub-[0-9]+ */
+  name?: string | undefined;
+  /** Output only. Creation time of the account. */
+  createTime?: string | undefined;
+  /** Required. Input only. CLDR region code of the country/region of the address. Set this to country code of the child account if known, otherwise to your own country code. */
+  regionCode?: string | undefined;
 }
 export interface CreatePlatformsAccountsRequest extends Account {
   /** Selector specifying which fields to include in a partial response. */
@@ -160,26 +160,26 @@ export interface CreatePlatformsAccountsRequest extends Account {
 }
 /** Address data. */
 export interface Address {
-  /** Contact name of the company. Max length 128 bytes or 34 characters. */
-  contact?: string | undefined;
-  /** Phone number with international code (i.e. +441234567890). */
-  phone?: string | undefined;
-  /** Name of the company. Max length 255 bytes or 34 characters. */
-  company?: string | undefined;
+  /** State. Max length 60 bytes or 30 characters. */
+  state?: string | undefined;
   /** Second line of address. Max length 64 bytes or 30 characters. */
   address2?: string | undefined;
   /** City. Max length 60 bytes or 30 characters. */
   city?: string | undefined;
-  /** First line of address. Max length 64 bytes or 30 characters. */
-  address1?: string | undefined;
-  /** Zip/post code. Max length 10 bytes or 10 characters. */
-  zip?: string | undefined;
-  /** Country/Region code. The region is specified as a CLDR region code (e.g. "US", "FR"). */
-  regionCode?: string | undefined;
   /** Fax number with international code (i.e. +441234567890). */
   fax?: string | undefined;
-  /** State. Max length 60 bytes or 30 characters. */
-  state?: string | undefined;
+  /** Country/Region code. The region is specified as a CLDR region code (e.g. "US", "FR"). */
+  regionCode?: string | undefined;
+  /** Zip/post code. Max length 10 bytes or 10 characters. */
+  zip?: string | undefined;
+  /** Name of the company. Max length 255 bytes or 34 characters. */
+  company?: string | undefined;
+  /** First line of address. Max length 64 bytes or 30 characters. */
+  address1?: string | undefined;
+  /** Contact name of the company. Max length 128 bytes or 34 characters. */
+  contact?: string | undefined;
+  /** Phone number with international code (i.e. +441234567890). */
+  phone?: string | undefined;
 }
 /** Private information for partner recorded events (PII). */
 export interface EventInfo {
@@ -217,10 +217,10 @@ export type SiteStateEnum =
 export interface Site {
   /** Domain/sub-domain of the site. Must be a valid domain complying with [RFC 1035](https://www.ietf.org/rfc/rfc1035.txt) and formatted as punycode [RFC 3492](https://www.ietf.org/rfc/rfc3492.txt) in case the domain contains unicode characters. */
   domain?: string | undefined;
-  /** Output only. State of a site. */
-  state?: SiteStateEnum | (string & {}) | undefined;
   /** Output only. Resource name of a site. Format: platforms/{platform}/accounts/{account}/sites/{site} */
   name?: string | undefined;
+  /** Output only. State of a site. */
+  state?: SiteStateEnum | (string & {}) | undefined;
 }
 export interface CreatePlatformsAccountsSitesRequest extends Site {
   /** Selector specifying which fields to include in a partial response. */
@@ -246,10 +246,10 @@ export interface GetAccountsPlatformsRequest {
 export interface Platform {
   /** Default platform group for the platform. */
   defaultPlatformGroup?: string | undefined;
-  /** Identifier. Resource name of a platform. Format: accounts/{account}/platforms/{platform} */
-  name?: string | undefined;
   /** Output only. Description of the platform. */
   description?: string | undefined;
+  /** Identifier. Resource name of a platform. Format: accounts/{account}/platforms/{platform} */
+  name?: string | undefined;
 }
 export interface GetAccountsPlatformsChildAccountsSitesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -259,12 +259,12 @@ export interface GetAccountsPlatformsChildAccountsSitesRequest {
 }
 /** Representation of a Transparent Platform Child Site. */
 export interface PlatformChildSite {
-  /** Output only. Domain URL of the Platform Child Site. Part of the PlatformChildSite name. */
-  domain?: string | undefined;
   /** Resource name of the Platform Group of the Platform Child Site. */
   platformGroup?: string | undefined;
   /** Identifier. Format: accounts/{account}/platforms/{platform}/childAccounts/{child_account}/sites/{platform_child_site} */
   name?: string | undefined;
+  /** Output only. Domain URL of the Platform Child Site. Part of the PlatformChildSite name. */
+  domain?: string | undefined;
 }
 export interface GetAccountsPlatformsGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -279,12 +279,12 @@ export interface Decimal {
 }
 /** Representation of a Transparent Platform Group. */
 export interface PlatformGroup {
-  /** Identifier. Format: accounts/{account}/platforms/{platform}/groups/{platform_group} */
-  name?: string | undefined;
-  /** Output only. The revenue share of the PlatformGroup, in millipercent (e.g. 15000 = 15%). */
-  revshareMillipercent?: Decimal | undefined;
   /** Required. Description of the PlatformGroup. */
   description?: string | undefined;
+  /** Output only. The revenue share of the PlatformGroup, in millipercent (e.g. 15000 = 15%). */
+  revshareMillipercent?: Decimal | undefined;
+  /** Identifier. Format: accounts/{account}/platforms/{platform}/groups/{platform_group} */
+  name?: string | undefined;
 }
 export interface GetPlatformsAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -301,30 +301,30 @@ export interface GetPlatformsAccountsSitesRequest {
 export interface ListAccountsPlatformsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. A page token, received from a previous `ListPlatforms` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPlatforms` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of platforms to include in the response, used for paging. If unspecified, at most 10000 platforms will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListPlatforms` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPlatforms` must match the call that provided the page token. */
+  pageToken?: string | undefined;
   /** Required. The account which owns the platforms. Format: accounts/{account} */
   parent: string;
 }
 export type PlatformList = Array<Platform>;
 /** Response definition for the platform list rpc. */
 export interface ListPlatformsResponse {
-  /** The platforms returned in this list response. */
-  platforms?: PlatformList | undefined;
   /** Continuation token used to page through platforms. To retrieve the next page of the results, set the next request's "page_token" value to this. */
   nextPageToken?: string | undefined;
+  /** The platforms returned in this list response. */
+  platforms?: PlatformList | undefined;
 }
 export interface ListAccountsPlatformsChildAccountsSitesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the child account under the given platform which owns the platform child sites. Format: accounts/{account}/platforms/{platform}/childAccounts/{child_account} */
-  parent: string;
-  /** Optional. A page token, received from a previous `ListPlatformChildSites` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPlatformChildSites` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of children to include in the response, used for paging. If unspecified, at most 10000 platforms will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListPlatformChildSites` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPlatformChildSites` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The name of the child account under the given platform which owns the platform child sites. Format: accounts/{account}/platforms/{platform}/childAccounts/{child_account} */
+  parent: string;
 }
 export type PlatformChildSiteList = Array<PlatformChildSite>;
 /** Response definition for the list platform child sites rpc. */
@@ -337,12 +337,12 @@ export interface ListPlatformChildSitesResponse {
 export interface ListAccountsPlatformsGroupsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Required. The name of the platform to retrieve. Format: accounts/{account}/platforms/{platform} */
-  parent: string;
-  /** Optional. A page token, received from a previous `ListPlatformGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPlatformGroups` must match the call that provided the page token. */
-  pageToken?: string | undefined;
   /** Optional. The maximum number of groups to include in the response, used for paging. If unspecified, at most 10000 groups will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
   pageSize?: number | undefined;
+  /** Optional. A page token, received from a previous `ListPlatformGroups` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListPlatformGroups` must match the call that provided the page token. */
+  pageToken?: string | undefined;
+  /** Required. The name of the platform to retrieve. Format: accounts/{account}/platforms/{platform} */
+  parent: string;
 }
 export type PlatformGroupList = Array<PlatformGroup>;
 /** Response definition for the platform groups list rpc. */
@@ -355,30 +355,30 @@ export interface ListPlatformGroupsResponse {
 export interface ListPlatformsAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The maximum number of accounts to include in the response, used for paging. If unspecified, at most 10000 accounts will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
-  pageSize?: number | undefined;
   /** Optional. A page token, received from a previous `ListAccounts` call. Provide this to retrieve the subsequent page. */
   pageToken?: string | undefined;
   /** Required. Platform who parents the accounts. Format: platforms/{platform} */
   parent: string;
+  /** Optional. The maximum number of accounts to include in the response, used for paging. If unspecified, at most 10000 accounts will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
+  pageSize?: number | undefined;
 }
 export type AccountList = Array<Account>;
 /** Response definition for the list accounts rpc. */
 export interface ListAccountsResponse {
-  /** The Accounts returned in the list response. Represented by a partial view of the Account resource, populating `name` and `creation_request_id`. */
-  accounts?: AccountList | undefined;
   /** Continuation token used to page through accounts. To retrieve the next page of the results, set the next request's "page_token" value to this. */
   nextPageToken?: string | undefined;
+  /** The Accounts returned in the list response. Represented by a partial view of the Account resource, populating `name` and `creation_request_id`. */
+  accounts?: AccountList | undefined;
 }
 export interface ListPlatformsAccountsSitesRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** The maximum number of sites to include in the response, used for paging. If unspecified, at most 10000 sites will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
-  pageSize?: number | undefined;
   /** Required. The account which owns the sites. Format: platforms/{platform}/accounts/{account} */
   parent: string;
   /** A page token, received from a previous `ListSites` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListSites` must match the call that provided the page token. */
   pageToken?: string | undefined;
+  /** The maximum number of sites to include in the response, used for paging. If unspecified, at most 10000 sites will be returned. The maximum value is 10000; values above 10000 will be coerced to 10000. */
+  pageSize?: number | undefined;
 }
 export type SiteList = Array<Site>;
 /** Response definition for the site list rpc. */
@@ -391,10 +391,10 @@ export interface ListSitesResponse {
 export interface LookupPlatformsAccountsRequest {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The creation_request_id provided when calling createAccount. */
-  creationRequestId?: string | undefined;
   /** Required. Platform who parents the account. Format: platforms/{platform} */
   parent: string;
+  /** Optional. The creation_request_id provided when calling createAccount. */
+  creationRequestId?: string | undefined;
 }
 /** Response definition for the lookup account rpc. */
 export interface LookupAccountResponse {
@@ -415,10 +415,10 @@ export interface PatchAccountsPlatformsChildAccountsSitesRequest extends Omit<
 export interface PatchAccountsPlatformsGroupsRequest extends Omit<PlatformGroup, "name"> {
   /** Selector specifying which fields to include in a partial response. */
   fields?: string | undefined;
-  /** Optional. The list of fields to update - currently only supports updating the `description` field. */
-  updateMask?: string | undefined;
   /** Identifier. Format: accounts/{account}/platforms/{platform}/groups/{platform_group} */
   name: string;
+  /** Optional. The list of fields to update - currently only supports updating the `description` field. */
+  updateMask?: string | undefined;
 }
 export interface RequestReviewPlatformsAccountsSitesRequest {
   /** Selector specifying which fields to include in a partial response. */
@@ -838,9 +838,9 @@ function __c1(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          domain: S.optional(S.String),
           platformGroup: S.optional(S.String),
           name: S.optional(S.String),
+          domain: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlatformChildSite" });
   }
@@ -873,9 +873,9 @@ function __c3(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          name: S.optional(S.String),
-          revshareMillipercent: S.optional(__S(12, __c3, 0)),
           description: S.optional(S.String),
+          revshareMillipercent: S.optional(__S(12, __c3, 0)),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "PlatformGroup" });
   }
@@ -920,8 +920,8 @@ function __c6(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -936,8 +936,8 @@ function __c6(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          platforms: S.optional(__S(25, __c6, 1)),
           nextPageToken: S.optional(S.String),
+          platforms: S.optional(__S(25, __c6, 1)),
         }),
       ).annotate({ identifier: "ListPlatformsResponse" });
   }
@@ -948,9 +948,9 @@ function __c7(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -976,9 +976,9 @@ function __c8(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          parent: S.String.pipe(T.Label()),
-          pageToken: S.optional(S.String.pipe(T.Query())),
           pageSize: S.optional(S.Number.pipe(T.Query())),
+          pageToken: S.optional(S.String.pipe(T.Query())),
+          parent: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1004,9 +1004,9 @@ function __c9(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           pageToken: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1020,8 +1020,8 @@ function __c9(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accounts: S.optional(__S(37, __c9, 1)),
           nextPageToken: S.optional(S.String),
+          accounts: S.optional(__S(37, __c9, 1)),
         }),
       ).annotate({ identifier: "ListAccountsResponse" });
   }
@@ -1032,9 +1032,9 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          pageSize: S.optional(S.Number.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
           pageToken: S.optional(S.String.pipe(T.Query())),
+          pageSize: S.optional(S.Number.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1060,8 +1060,8 @@ function __c11(j: number): any {
       return S.suspend(() =>
         S.Struct({
           fields: S.optional(S.String.pipe(T.Query())),
-          creationRequestId: S.optional(S.String.pipe(T.Query())),
           parent: S.String.pipe(T.Label()),
+          creationRequestId: S.optional(S.String.pipe(T.Query())),
         }).pipe(
           T.Http({
             method: "GET",
@@ -1107,8 +1107,8 @@ function __c13(j: number): any {
           __S(13, __c3, 1),
           S.Struct({
             fields: S.optional(S.String.pipe(T.Query())),
-            updateMask: S.optional(S.String.pipe(T.Query())),
             name: S.String.pipe(T.Label()),
+            updateMask: S.optional(S.String.pipe(T.Query())),
           }),
         ).pipe(
           T.Http({
@@ -1193,13 +1193,13 @@ function __c18(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          timeZone: S.optional(__S(72, __c18, 0)),
-          creationRequestId: S.optional(S.String),
-          createTime: S.optional(S.String),
-          regionCode: S.optional(S.String),
-          name: S.optional(S.String),
           state: S.optional(S.String),
           displayName: S.optional(S.String),
+          timeZone: S.optional(__S(72, __c18, 0)),
+          creationRequestId: S.optional(S.String),
+          name: S.optional(S.String),
+          createTime: S.optional(S.String),
+          regionCode: S.optional(S.String),
         }),
       ).annotate({ identifier: "Account" });
   }
@@ -1209,16 +1209,16 @@ function __c19(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          contact: S.optional(S.String),
-          phone: S.optional(S.String),
-          company: S.optional(S.String),
+          state: S.optional(S.String),
           address2: S.optional(S.String),
           city: S.optional(S.String),
-          address1: S.optional(S.String),
-          zip: S.optional(S.String),
-          regionCode: S.optional(S.String),
           fax: S.optional(S.String),
-          state: S.optional(S.String),
+          regionCode: S.optional(S.String),
+          zip: S.optional(S.String),
+          company: S.optional(S.String),
+          address1: S.optional(S.String),
+          contact: S.optional(S.String),
+          phone: S.optional(S.String),
         }),
       ).annotate({ identifier: "Address" });
     case 1:
@@ -1280,8 +1280,8 @@ function __c21(j: number): any {
       return S.suspend(() =>
         S.Struct({
           domain: S.optional(S.String),
-          state: S.optional(S.String),
           name: S.optional(S.String),
+          state: S.optional(S.String),
         }),
       ).annotate({ identifier: "Site" });
   }
@@ -1326,8 +1326,8 @@ function __c24(j: number): any {
       return S.suspend(() =>
         S.Struct({
           defaultPlatformGroup: S.optional(S.String),
-          name: S.optional(S.String),
           description: S.optional(S.String),
+          name: S.optional(S.String),
         }),
       ).annotate({ identifier: "Platform" });
   }

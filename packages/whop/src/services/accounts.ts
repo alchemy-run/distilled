@@ -1245,6 +1245,8 @@ export interface Account {
   payment_controls: AccountPaymentControls | null;
   /** The account's default payment methods at checkout. A variant's or checkout configuration's own `payment_method_configuration` takes precedence. `null` when the account uses Whop's platform defaults. */
   payment_method_configuration: CheckoutSessionPaymentMethodConfiguration | null;
+  /** Whether money can leave the account now. It is `true` when a payout account is set up and no hold, block, or open request stops withdrawals. It does not depend on which verification owns the default payout account. Computed on `retrieve` and `me` for callers with `payout:account:read`. `null` otherwise. */
+  payouts_enabled: boolean | null;
   platform_credits: AccountPlatformCreditsList;
   /** The account's privacy policy document, or `null` if they have not published one. */
   privacy_policy: File | null;
@@ -1319,7 +1321,7 @@ export interface CreateSuspensionAppealRequestSuspensionAppealSubmissionAccounts
 /** The account IDs and suspension timestamps displayed in the appeal context. */
 export type CreateSuspensionAppealRequestSuspensionAppealSubmissionAccountsList =
   Array<CreateSuspensionAppealRequestSuspensionAppealSubmissionAccountsItem>;
-/** Private file IDs uploaded by the caller, at most 10 MB each. */
+/** Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts. */
 export type CreateSuspensionAppealRequestSuspensionAppealSubmissionEvidenceFileIdsList =
   Array<string>;
 /** Supporting website links, with or without http or https. Bare domains use https. Stored for reviewers. Never fetched automatically. */
@@ -1338,7 +1340,7 @@ export interface CreateSuspensionAppealRequestSuspensionAppealSubmissionProofsIt
   /** A receipt ID from the context. */
   receipt_id: string;
 }
-/** Optional fulfillment proofs for receipts returned by the context. May be empty. */
+/** Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them. */
 export type CreateSuspensionAppealRequestSuspensionAppealSubmissionProofsList =
   Array<CreateSuspensionAppealRequestSuspensionAppealSubmissionProofsItem>;
 export interface CreateSuspensionAppealRequestSuspensionAppealSubmission {
@@ -1352,7 +1354,7 @@ export interface CreateSuspensionAppealRequestSuspensionAppealSubmission {
   business_fulfillment?: string | undefined;
   /** Optional explanation of why the suspension should be reconsidered and what changed. Must contain at least 30 words if provided. */
   business_remediation?: string | undefined;
-  /** Private file IDs uploaded by the caller, at most 10 MB each. */
+  /** Private file IDs uploaded by the caller, at most 10 MB each. A signed-in caller must include at least one when the context returns receipts. */
   evidence_file_ids?:
     | CreateSuspensionAppealRequestSuspensionAppealSubmissionEvidenceFileIdsList
     | undefined;
@@ -1360,7 +1362,7 @@ export interface CreateSuspensionAppealRequestSuspensionAppealSubmission {
   evidence_links?:
     | CreateSuspensionAppealRequestSuspensionAppealSubmissionEvidenceLinksList
     | undefined;
-  /** Optional fulfillment proofs for receipts returned by the context. May be empty. */
+  /** Fulfillment proofs for receipts returned by the context. A signed-in caller must include one for every receipt. An API key caller may omit them. */
   proofs?: CreateSuspensionAppealRequestSuspensionAppealSubmissionProofsList | undefined;
   /** Optional private video file ID, prefixed file_. Upload a recording of at most 50 MB to replace the written answers. */
   video_file_id?: string | undefined;
@@ -6481,6 +6483,7 @@ function __c26(j: number): any {
           partner: S.optional(S.NullOr(__S(796, __c24, 28))),
           payment_controls: S.NullOr(__S(802, __c25, 2)),
           payment_method_configuration: S.NullOr(__S(803, __c25, 3)),
+          payouts_enabled: S.NullOr(S.Boolean),
           platform_credits: __S(804, __c25, 4),
           privacy_policy: S.NullOr(__S(775, __c24, 7)),
           published_reviews_count: S.Number,

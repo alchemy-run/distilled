@@ -776,6 +776,7 @@ export interface WorkflowOutputField {
   description: string;
   /** level only: the levels, lowest first. */
   levels?: WorkflowOutputFieldLevelsList | null | undefined;
+  /** Unique field name in the agent's declared output. */
   name: string;
   /** Only on the score, the one field the Change shows as the step's reading: which values are good. */
   polarity?: WorkflowOutputFieldPolarity | undefined;

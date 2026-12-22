@@ -1152,11 +1152,14 @@ export interface FlyMachineConfig {
   /** How the Machine is shut down gracefully: the signal sent to it and how long to wait before a hard shutdown */
   stop_config?: FlyStopConfig | undefined;
 }
+export type MainImagePins = { [key: string]: string | undefined };
 export interface CreateMachineRequest {
   /** Fly App Name */
   app_name: string;
   /** An object defining the Machine configuration */
   config?: FlyMachineConfig | undefined;
+  /** Map exact image names in config to manifest digests for this request. Without containers or volumes, an empty value for config.image and any file aliases pins the digest returned in image_ref. The original image names remain visible in FLY_IMAGE_REF. */
+  image_pins?: MainImagePins | undefined;
   /** Acquire a lease on the new Machine that lasts this many seconds. The response's `nonce` field holds the lease nonce. */
   lease_ttl?: number | undefined;
   /** The minimum version of the app's secrets the Machine must run with. Set it to the `version` returned by the endpoints that set or delete app secrets, so that the Machine is guaranteed to see those changes. This field belongs at the top level of the request body, not in `config`. If omitted, the app's current secrets version is looked up for you. */
@@ -3045,6 +3048,8 @@ export interface UpdateMachineRequest {
   config?: FlyMachineConfig | undefined;
   /** Optional optimistic-concurrency guard: the Machine's `version`, as returned by create, get or a previous update. When set and it is no longer the Machine's current version, the update is rejected with 409 Conflict and nothing changes. Omit it to update unconditionally. */
   current_version?: string | undefined;
+  /** Map exact image names in config to manifest digests for this request. Without containers or volumes, an empty value for config.image and any file aliases pins the digest returned in image_ref. */
+  image_pins?: MainImagePins | undefined;
   /** Ignored. Use the lease endpoints to lease an existing Machine. */
   lease_ttl?: number | undefined;
   /** The minimum version of the app's secrets the Machine must run with. Set it to the `version` returned by the endpoints that set or delete app secrets, so that the Machine is guaranteed to see those changes. This field belongs at the top level of the request body, not in `config`. If omitted, the app's current secrets version is looked up for you. */
@@ -3176,7 +3181,7 @@ export interface WaitMachineResponse {
   event_id?: string | undefined;
   /** Always true. */
   ok?: boolean | undefined;
-  /** The state the Machine reached, one of the requested states. */
+  /** The state the Machine reached. If you specify a version and wait only for `stopped`, the response can also report `replaced`. */
   state?: string | undefined;
   /** ID of the Machine version that reached `state`. */
   version?: string | undefined;
@@ -5448,6 +5453,7 @@ function __c9(j: number): any {
           machine_id: S.String.pipe(T.Label()),
           config: S.optional(__S(1140, __c35, 20)),
           current_version: S.optional(S.String),
+          image_pins: S.optional(__S(992, __c31, 0)),
           lease_ttl: S.optional(S.Number),
           min_secrets_version: S.optional(S.Number),
           name: S.optional(S.String),
@@ -5899,6 +5905,7 @@ function __c29(j: number): any {
         S.Struct({
           app_name: S.String.pipe(T.Label()),
           config: S.optional(__S(1140, __c35, 20)),
+          image_pins: S.optional(__S(992, __c31, 0)),
           lease_ttl: S.optional(S.Number),
           min_secrets_version: S.optional(S.Number),
           name: S.optional(S.String),

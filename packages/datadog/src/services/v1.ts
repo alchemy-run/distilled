@@ -10395,11 +10395,11 @@ export interface HostMeta {
 /** Host Metrics collected. */
 export interface HostMetrics {
   /** The percent of CPU used (everything but idle). */
-  cpu?: number | undefined;
+  cpu?: number | null | undefined;
   /** The percent of CPU spent waiting on the IO (not reported for all platforms). */
-  iowait?: number | undefined;
+  iowait?: number | null | undefined;
   /** The system load over the last 15 minutes. */
-  load?: number | undefined;
+  load?: number | null | undefined;
 }
 /** Source or cloud provider associated with your host. */
 export type HostSourcesList = Array<string>;
@@ -14109,7 +14109,7 @@ export const muteHost: API.OperationMethod<
 }));
 
 export type PatchTestError = BadRequest | Forbidden | NotFound | DatadogOpError;
-/** Patch a Synthetic test Update and return a saved Synthetic test using JSON Patch. Use API field names in patch paths. To pause or resume scheduled runs without changing other fields, use the Pause or start a test endpoint. To change the run interval and resume scheduled runs in one request, replace `/options/tick_every` and set `/status` to `live` in the same `data` array. Before editing an assertion or step by array index, retrieve the current test configuration to identify the entry you want to change. */
+/** Patch a Synthetic test Update and return a saved Synthetic test using JSON Patch. Send a `data` array of operations. Each operation requires `op` and `path`. Use `add`, `remove`, `replace`, or `test`. In patch paths, use field names exactly as they appear in the API JSON, even when the SDK uses a different name. For example, use `/options/tick_every` for the run interval, even if the SDK exposes it as `tickEvery`. Use `/config/configVariables` for a Synthetic API test's variables. To pause or resume scheduled runs without changing other fields, use the Pause or start a test endpoint. To change the run interval and resume scheduled runs in one request, replace `/options/tick_every` and set `/status` to `live` in the same `data` array. Before editing an assertion or step by array index, retrieve the current test configuration to identify the entry you want to change. */
 export const patchTest: API.OperationMethod<
   PatchTestRequest,
   SyntheticsTestDetails,
@@ -15319,9 +15319,9 @@ function __c14(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          cpu: S.optional(S.Number),
-          iowait: S.optional(S.Number),
-          load: S.optional(S.Number),
+          cpu: S.optional(S.NullOr(S.Number)),
+          iowait: S.optional(S.NullOr(S.Number)),
+          load: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "HostMetrics" });
     case 5:

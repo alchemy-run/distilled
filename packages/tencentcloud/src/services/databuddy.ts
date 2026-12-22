@@ -2938,7 +2938,6 @@ export interface ListSchemasResponse {
 export interface ListSemanticModelsRequest {
   WorkspaceId: string;
   IdList?: StringList | undefined;
-  KeyWord?: string | undefined;
   Keyword?: string | undefined;
   OwnerList?: StringList | undefined;
   UpdateUserList?: StringList | undefined;
@@ -12902,7 +12901,6 @@ function __c207(j: number): any {
         S.Struct({
           WorkspaceId: S.String,
           IdList: S.optional(__S(32, __c1, 0)),
-          KeyWord: S.optional(S.String),
           Keyword: S.optional(S.String),
           OwnerList: S.optional(__S(32, __c1, 0)),
           UpdateUserList: S.optional(__S(32, __c1, 0)),

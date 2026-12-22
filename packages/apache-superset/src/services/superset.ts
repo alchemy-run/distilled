@@ -429,7 +429,16 @@ export interface CreateCanvasDraftUndoRequest {
   revision: number;
 }
 export interface CreateCanvasDraftUndoResponse {}
-export type CreateCanvasPlacementDataRequestRuntimeFiltersList = Array<unknown>;
+export type CreateCanvasPlacementDataRequestRuntimeFiltersItemValuesList = Array<unknown>;
+export interface CreateCanvasPlacementDataRequestRuntimeFiltersItem {
+  column: string;
+  datasetId?: number | undefined;
+  semanticViewId?: number | undefined;
+  timeRange?: string | undefined;
+  values?: CreateCanvasPlacementDataRequestRuntimeFiltersItemValuesList | undefined;
+}
+export type CreateCanvasPlacementDataRequestRuntimeFiltersList =
+  Array<CreateCanvasPlacementDataRequestRuntimeFiltersItem>;
 export interface CreateCanvasPlacementDataRequest {
   id_or_uuid: string;
   placement_id: string;
@@ -4289,6 +4298,8 @@ export interface DashboardGetResponseSchema {
   is_managed_externally?: boolean | null | undefined;
   /** This JSON object is generated dynamically when clicking the save or overwrite button in the dashboard view. It is exposed here for reference and for power users who may want to alter specific parameters. */
   json_metadata?: string | undefined;
+  /** Native filter names resolved for the viewer's locale, as a mapping of filter id to translated name (read-only). Only filters whose name actually translates are included; the canonical name in json_metadata is unchanged and remains what the filters-config modal edits. Null when asset-metadata translation is disabled or nothing translates. */
+  localized_native_filter_names?: unknown | null | undefined;
   /** The dashboard title resolved for the viewer's locale (read-only). Falls back to dashboard_title when no translation applies. */
   localized_title?: string | null | undefined;
   /** This json object describes the positioning of the widgets in the dashboard. It is dynamically generated when adjusting the widgets size and positions by using drag & drop in the dashboard view */
@@ -5271,8 +5282,25 @@ export interface GetDatasourceByDatasourceIdRequest {
   datasource_type: string;
   datasource_id: number;
 }
+export type GetDatasourceByDatasourceIdResponseResultCapabilitiesOperationsItem =
+  | "RAW_ROWS"
+  | "ADHOC_METRICS"
+  | "ROW_SAMPLE"
+  | "FILTERED_ROWS"
+  | "SQL_HANDOFF";
+/** Optional declared host operations, not access grants. Absent preserves legacy behavior; an empty array declares no operations. Clients must ignore unrecognized values. */
+export type GetDatasourceByDatasourceIdResponseResultCapabilitiesOperationsList =
+  Array<GetDatasourceByDatasourceIdResponseResultCapabilitiesOperationsItem>;
+export interface GetDatasourceByDatasourceIdResponseResultCapabilities {
+  /** Optional declared host operations, not access grants. Absent preserves legacy behavior; an empty array declares no operations. Clients must ignore unrecognized values. */
+  operations?: GetDatasourceByDatasourceIdResponseResultCapabilitiesOperationsList | undefined;
+}
+export interface GetDatasourceByDatasourceIdResponseResult {
+  capabilities?: GetDatasourceByDatasourceIdResponseResultCapabilities | undefined;
+  [key: string]: unknown;
+}
 export interface GetDatasourceByDatasourceIdResponse {
-  result?: unknown | undefined;
+  result?: GetDatasourceByDatasourceIdResponseResult | undefined;
 }
 export interface GetEmbeddedDashboardRequest {
   /** The embedded configuration uuid */
@@ -8468,6 +8496,7 @@ export interface TaggedObjectEntityResponseSchema {
   editors?: TaggedObjectEntityResponseSchemaEditorsList | undefined;
   id?: number | undefined;
   name?: string | undefined;
+  published?: boolean | undefined;
   tags?: TaggedObjectEntityResponseSchemaTagsList | undefined;
   type?: string | undefined;
   url?: string | undefined;
@@ -12435,15 +12464,15 @@ export type CreateCanvasPlacementDataError =
   | NotFound
   | UnprocessableEntity
   | ApacheSupersetOpError;
-/** Get a placement's data Runs the query the placement's stored `dataBinding` describes, as the caller, narrowed by `runtime_filters` on the binding's dataset. With the `X-Canvas-Draft` header, reads the placement from the caller's draft of this canvas; with `X-Canvas-Version`, from that version of it, which only its editors can read. Each dataset includes the query that ran when the caller can view queries. */
+/** Get a placement's data Runs the query the placement's stored `dataBinding` describes, as the caller, narrowed by `runtime_filters` on the binding's source. With the `X-Canvas-Draft` header, reads the placement from the caller's draft of this canvas; with `X-Canvas-Version`, from that version of it, which only its editors can read. Each dataset includes the query that ran when the caller can view queries. */
 export const createCanvasPlacementData: API.OperationMethod<
   CreateCanvasPlacementDataRequest,
   CreateCanvasPlacementDataResponse,
   CreateCanvasPlacementDataError,
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(3328, __c104, 0) as any as S.Schema<CreateCanvasPlacementDataRequest>,
-  output: __S(3332, __c104, 4) as any as S.Schema<CreateCanvasPlacementDataResponse>,
+  input: __S(3330, __c104, 2) as any as S.Schema<CreateCanvasPlacementDataRequest>,
+  output: __S(3334, __c104, 6) as any as S.Schema<CreateCanvasPlacementDataResponse>,
   errors: [BadRequest, Forbidden, NotFound, UnprocessableEntity],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -12563,8 +12592,8 @@ export const createDashboardCacheDashboardScreenshot: API.OperationMethod<
   span: "CreateDashboardCacheDashboardScreenshot",
 }));
 
-export type CreateDashboardEmbeddedError = ApacheSupersetOpError;
-/** Set a dashboard's embedded configuration */
+export type CreateDashboardEmbeddedError = Forbidden | ApacheSupersetOpError;
+/** Set a dashboard's embedded configuration Sets a dashboard's embedded configuration. Requires the can_set_embedded permission and editorship of the dashboard; dashboard view access alone is not sufficient. */
 export const createDashboardEmbedded: API.OperationMethod<
   CreateDashboardEmbeddedRequest,
   CreateDashboardEmbeddedResponse,
@@ -12573,7 +12602,7 @@ export const createDashboardEmbedded: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6720, __c210, 0) as any as S.Schema<CreateDashboardEmbeddedRequest>,
   output: __S(6754, __c211, 2) as any as S.Schema<CreateDashboardEmbeddedResponse>,
-  errors: [],
+  errors: [Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
@@ -15639,7 +15668,7 @@ export const getDatasourceByDatasourceId: API.OperationMethod<
   ApacheSupersetOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3872, __c121, 0) as any as S.Schema<GetDatasourceByDatasourceIdRequest>,
-  output: __S(4928, __c154, 0) as any as S.Schema<GetDatasourceByDatasourceIdResponse>,
+  output: __S(3876, __c121, 4) as any as S.Schema<GetDatasourceByDatasourceIdResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
@@ -18600,8 +18629,8 @@ export const putDashboardColors: API.OperationMethod<
   span: "PutDashboardColors",
 }));
 
-export type PutDashboardEmbeddedError = ApacheSupersetOpError;
-/** Sets a dashboard's embedded configuration. */
+export type PutDashboardEmbeddedError = Forbidden | ApacheSupersetOpError;
+/** Sets a dashboard's embedded configuration. Requires the can_set_embedded permission and editorship of the dashboard; dashboard view access alone is not sufficient. */
 export const putDashboardEmbedded: API.OperationMethod<
   PutDashboardEmbeddedRequest,
   PutDashboardEmbeddedResponse,
@@ -18610,7 +18639,7 @@ export const putDashboardEmbedded: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(10592, __c331, 0) as any as S.Schema<PutDashboardEmbeddedRequest>,
   output: __S(6754, __c211, 2) as any as S.Schema<PutDashboardEmbeddedResponse>,
-  errors: [],
+  errors: [Forbidden],
   serviceErrors: ApacheSupersetServiceErrors,
   protocol: ApacheSupersetProtocol,
   retry: Retry.Retry,
@@ -20965,6 +20994,7 @@ function __c63(j: number): any {
           id: S.optional(S.Number),
           is_managed_externally: S.optional(S.NullOr(S.Boolean)),
           json_metadata: S.optional(S.String),
+          localized_native_filter_names: S.optional(S.NullOr(S.Unknown)),
           localized_title: S.optional(S.NullOr(S.String)),
           position_json: S.optional(S.String),
           published: S.optional(S.Boolean),
@@ -21924,9 +21954,21 @@ function __c104(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          column: S.String,
+          datasetId: S.optional(S.Number),
+          semanticViewId: S.optional(S.Number),
+          timeRange: S.optional(S.String),
+          values: S.optional(__S(13600, __c425, 0)),
+        }),
+      ).annotate({ identifier: "CreateCanvasPlacementDataRequestRuntimeFiltersItem" });
+    case 1:
+      return S.Array(__S(3328, __c104, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           id_or_uuid: S.String.pipe(T.Label()),
           placement_id: S.String.pipe(T.Label()),
-          runtime_filters: S.optional(__S(13600, __c425, 0)),
+          runtime_filters: S.optional(__S(3329, __c104, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -21935,7 +21977,7 @@ function __c104(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CreateCanvasPlacementDataRequest" });
-    case 1:
+    case 3:
       return S.suspend(() =>
         S.Struct({
           inline_data: S.optional(__S(13600, __c425, 0)),
@@ -21945,18 +21987,18 @@ function __c104(j: number): any {
           row_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "CreateCanvasPlacementDataResponseResultDatasetsItem" });
-    case 2:
-      return S.Array(__S(3329, __c104, 1));
-    case 3:
+    case 4:
+      return S.Array(__S(3331, __c104, 3));
+    case 5:
       return S.suspend(() =>
         S.Struct({
-          datasets: S.optional(__S(3330, __c104, 2)),
+          datasets: S.optional(__S(3332, __c104, 4)),
         }),
       ).annotate({ identifier: "CreateCanvasPlacementDataResponseResult" });
-    case 4:
+    case 6:
       return S.suspend(() =>
         S.Struct({
-          result: S.optional(__S(3331, __c104, 3)),
+          result: S.optional(__S(3333, __c104, 5)),
         }),
       ).annotate({ identifier: "CreateCanvasPlacementDataResponse" });
   }
@@ -22403,6 +22445,29 @@ function __c121(j: number): any {
           }),
         ),
       ).annotate({ identifier: "GetDatasourceByDatasourceIdRequest" });
+    case 1:
+      return S.Array(S.String);
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          operations: S.optional(__S(3873, __c121, 1)),
+        }),
+      ).annotate({ identifier: "GetDatasourceByDatasourceIdResponseResultCapabilities" });
+    case 3:
+      return S.suspend(() =>
+        S.StructWithRest(
+          S.Struct({
+            capabilities: S.optional(__S(3874, __c121, 2)),
+          }),
+          [S.Record(S.String, S.Unknown)],
+        ),
+      ).annotate({ identifier: "GetDatasourceByDatasourceIdResponseResult" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          result: S.optional(__S(3875, __c121, 3)),
+        }),
+      ).annotate({ identifier: "GetDatasourceByDatasourceIdResponse" });
   }
 }
 function __c122(j: number): any {
@@ -26492,6 +26557,7 @@ function __c307(j: number): any {
           editors: S.optional(__S(1601, __c50, 1)),
           id: S.optional(S.Number),
           name: S.optional(S.String),
+          published: S.optional(S.Boolean),
           tags: S.optional(__S(9826, __c307, 2)),
           type: S.optional(S.String),
           url: S.optional(S.String),

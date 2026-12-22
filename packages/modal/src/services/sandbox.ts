@@ -734,13 +734,15 @@ export interface SxSandboxInfo {
   resourceInfo?: ResourceInfo | undefined;
   regions: StringList;
   timeoutSecs: number;
-  /** True once current_sandbox_id's session should not be sent new work: it has ended, or the Sandbox is pausing or terminated. False doesn't mean that it accepts work: the session itself rejects work it can't take. */
+  /** True once current_sandbox_id's session is stopping or has finished and should not be sent new work. Legacy: newer clients use response outcomes and session generations instead. */
   currentSessionExpired: boolean;
   /** The tags the SX Sandbox was created with. */
   tags: SandboxTagList;
   createdAt?: string | undefined;
   /** Empty if the SX Sandbox has no name. */
   name: string;
+  /** Monotonically increasing session generation (1 on first create, incremented on each resume). */
+  generation: string;
 }
 /** A Sandbox of either kind. */
 export interface SandboxEntry {
@@ -2202,6 +2204,7 @@ function __c6(j: number): any {
           tags: __S(673, __c21, 1),
           createdAt: S.optional(S.String),
           name: S.String,
+          generation: S.String,
         }),
       ).annotate({ identifier: "SxSandboxInfo" });
     case 1:

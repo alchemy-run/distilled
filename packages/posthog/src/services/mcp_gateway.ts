@@ -131,7 +131,13 @@ export interface CreateMcpGatewayServersPolicyRequest {
 /** JSON Schema describing the tool's input arguments. */
 export type ResolvedToolPolicyInputSchemaMap = { [key: string]: unknown | undefined };
 /** * `rule` - rule * `scope` - scope * `team` - team * `preset` - preset * `legacy` - legacy * `default` - default */
-export type DecidedByEnum = "rule" | "scope" | "team" | "preset" | "legacy" | "default";
+export type ResolvedToolPolicyDecidedByEnum =
+  | "rule"
+  | "scope"
+  | "team"
+  | "preset"
+  | "legacy"
+  | "default";
 /** One tool with its effective policy for the requested scope. */
 export interface ResolvedToolPolicy {
   /** Tool name as exposed by the upstream server. */
@@ -151,7 +157,7 @@ export interface ResolvedToolPolicy {
   /** True when no state is editable for this scope (a rule match or a Blocked team ceiling). */
   locked: boolean;
   /** Which policy layer decided the state. * `rule` - rule * `scope` - scope * `team` - team * `preset` - preset * `legacy` - legacy * `default` - default */
-  decided_by: DecidedByEnum;
+  decided_by: ResolvedToolPolicyDecidedByEnum;
   /** Matching org rule name, when decided_by is rule. */
   rule_name: string;
   /** Matching org rule description, when decided_by is rule. */

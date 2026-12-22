@@ -250,7 +250,7 @@ export interface File {
   /** Image or video width in pixels. Null when unavailable or removed by moderation. */
   width: number | null;
 }
-export type ChannelKind = "private" | "community" | "support";
+export type ChannelKind = "private" | "community" | "support" | "livestream";
 export type ChannelModerationBannedWordsList = Array<string>;
 /** Who can post messages. */
 export type ChannelModerationWhoCanPost = "everyone" | "admins";
@@ -287,21 +287,24 @@ export interface Channel {
   created_at: string;
   /** When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel. */
   deleted_at: string | null;
+  /** Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience. */
   experience_id: string | null;
   /** Your own identifier for the channel, set when it was created or updated. Null when no identifier is set. */
   external_id: string | null;
-  /** The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set. */
+  /** The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image. */
   icon: File | null;
   /** Existing public channel ID, preserved across REST and chat clients. */
   id: string;
   kind: ChannelKind;
-  /** When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded. */
+  /** When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in `last_message_id`. `null` when the channel has no recorded message activity. */
   last_message_at: string | null;
   last_message_id: string | null;
   membership: ChannelMember | null;
+  /** Moderation settings of a community or livestream channel. `null` for private and support channels. */
   moderation: ChannelModeration | null;
+  /** Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name. */
   name: string | null;
-  /** Whether app notifications are on. Webhooks fire either way. */
+  /** Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks. */
   notifications_enabled: boolean;
   support: ChannelSupportState | null;
   /** Last channel change as an ISO 8601 timestamp. */
@@ -528,7 +531,7 @@ export type ChatMessageReactionCountsList = Array<MessageReactionCount>;
 export interface ChatMessage {
   attachments: ChatMessageAttachmentsList;
   author: UserSummary | null;
-  /** `true` if the author is a team member of the account that owns this community channel. `false` for partners, private and support channels, and deleted messages. */
+  /** `true` if the author is a team member of the account that owns this community channel. `false` for partners and deleted messages, and in private, support, and livestream channels. */
   author_is_team_member: boolean;
   author_user_id: string | null;
   /** The automation that sent this message. `null` for a message no automation sent, a deleted message, or a caller without `automation:read` on the automation's account. */
@@ -565,7 +568,7 @@ export interface ChatMessage {
   replying_to_user_id: string | null;
   /** Last message change as an ISO 8601 timestamp. */
   updated_at: string;
-  /** Experience view count. `null` for DM-backed channels. */
+  /** Experience view count. `null` for private, support, and livestream channels. */
   view_count: number | null;
 }
 export type ChannelListItemMembersList = Array<ChannelMember>;
@@ -577,24 +580,27 @@ export interface ChannelListItem {
   created_at: string;
   /** When the channel was deleted or removed from your channel list, as an ISO 8601 timestamp. Null for a live channel. */
   deleted_at: string | null;
+  /** Experience ID, prefixed `exp_`. Community and livestream channels have one. `null` for private and support channels, and for a livestream without an experience. */
   experience_id: string | null;
   /** Your own identifier for the channel, set when it was created or updated. Null when no identifier is set. */
   external_id: string | null;
-  /** The channel icon. Community channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. Null for one-to-one private channels or when no image is set. */
+  /** The channel icon. Community and livestream channels show the experience logo, falling back to the app icon. Support channels show the account logo. Group private channels show their own icon. `null` for one-to-one private channels or when the channel has no image. */
   icon: File | null;
   /** Existing public channel ID, preserved across REST and chat clients. */
   id: string;
   kind: ChannelListItemKind;
   /** Latest visible message, or null. Present when include_last_message=true. */
   last_message?: ChatMessage | null | undefined;
-  /** When the channel last recorded message activity, as an ISO 8601 timestamp. Null when no message activity is recorded. */
+  /** When the channel last recorded message activity, as an ISO 8601 timestamp. For livestream channels, it matches the creation time of the message in `last_message_id`. `null` when the channel has no recorded message activity. */
   last_message_at: string | null;
   last_message_id: string | null;
   members?: ChannelListItemMembersList | undefined;
   membership: ChannelMember | null;
+  /** Moderation settings of a community or livestream channel. `null` for private and support channels. */
   moderation: ChannelModeration | null;
+  /** Channel display name. Community channels use the experience name. For livestream channels, it matches the livestream title. `null` when the channel has no name. */
   name: string | null;
-  /** Whether app notifications are on. Webhooks fire either way. */
+  /** Whether app notifications are on. In private, support, and community channels, webhooks fire either way. Always `false` for livestream channels, which send no message notifications or webhooks. */
   notifications_enabled: boolean;
   support: ChannelSupportState | null;
   /** Latest change to the channel or your membership, as an ISO 8601 timestamp. Use this value as updated_after for synchronization. */
@@ -766,7 +772,7 @@ export const deleteChannel: API.OperationMethod<
 }));
 
 export type GetChannelError = WhopOpError;
-/** Retrieve Channel Retrieve a channel. */
+/** Retrieve Channel Retrieve a channel. Pass a livestream ID, prefixed `lfeed_`, to retrieve the chat of that livestream. You can send, edit, delete, pin, and react to messages in a livestream channel. You cannot update or delete the channel itself. */
 export const getChannel: API.OperationMethod<
   GetChannelRequest,
   Channel,

@@ -3184,9 +3184,13 @@ export interface GetAdaptiveTriggerRequest {
 }
 export type AdaptiveTriggerResourceKind = "flag" | "ai-config";
 export type ObservabilityAlertSourceType = "observabilityAlert";
+/** Optional list of alert group-by values that can fire this trigger. When omitted or empty, all groups fire the trigger. */
+export type ObservabilityAlertSourceGroupByValuesList = Array<string>;
 export interface ObservabilityAlertSource {
   type: ObservabilityAlertSourceType | (string & {});
   alertId: number;
+  /** Optional list of alert group-by values that can fire this trigger. When omitted or empty, all groups fire the trigger. */
+  groupByValues?: ObservabilityAlertSourceGroupByValuesList | undefined;
 }
 export type VariationAdaptiveTriggerInstructionKind =
   | "updateFallthroughVariationOrRollout"
@@ -21519,6 +21523,7 @@ function __c314(j: number): any {
         S.Struct({
           type: S.String,
           alertId: S.Number,
+          groupByValues: S.optional(__S(9280, __c290, 0)),
         }),
       ).annotate({ identifier: "ObservabilityAlertSource" });
     case 1:
