@@ -1364,7 +1364,7 @@ export interface GetIssueArtifactRequest {
   issue_number: number;
   /** The artifact number within the issue. */
   artifact_number: number;
-  /** The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." */
+  /** The number of artifact versions per page (max 100). If omitted, the artifact service chooses the page size. */
   per_page?: number | undefined;
   /** The page number of the results to fetch. For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)." */
   page?: number | undefined;
