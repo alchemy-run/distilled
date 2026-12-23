@@ -560,13 +560,26 @@ export interface ScheduledTaskFile {
   CosUrl?: string | undefined;
 }
 export type ScheduledTaskFileList = Array<ScheduledTaskFile>;
+export interface ScheduledTaskPromptBlock {
+  Type?: string | undefined;
+  Text?: string | undefined;
+  Uri?: string | undefined;
+  Name?: string | undefined;
+  Title?: string | undefined;
+  MimeType?: string | undefined;
+  MetaJson?: string | undefined;
+  CatalogSource?: string | undefined;
+  ConnectionId?: string | undefined;
+  ResourceId?: string | undefined;
+}
+export type ScheduledTaskPromptBlockList = Array<ScheduledTaskPromptBlock>;
 export interface CreateScheduledTaskRequest {
   WorkspaceId: string;
   Name: string;
-  Prompt: string;
   Schedule: string;
   SessionType: number;
   ScheduleType: number;
+  Prompt?: string | undefined;
   AnalysisSpaceId?: string | undefined;
   SkillIds?: string | undefined;
   ModelId?: string | undefined;
@@ -574,6 +587,11 @@ export interface CreateScheduledTaskRequest {
   EndTime?: string | undefined;
   MCPIds?: string | undefined;
   Files?: ScheduledTaskFileList | undefined;
+  Timezone?: string | undefined;
+  AlarmEnabled?: boolean | undefined;
+  AlarmChannels?: string | undefined;
+  Prompts?: ScheduledTaskPromptBlockList | undefined;
+  Tags?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -596,6 +614,11 @@ export interface ScheduledTaskDetail {
   ScheduleType?: number | undefined;
   UpdateUserUin?: string | undefined;
   MCPIds?: string | undefined;
+  Timezone?: string | undefined;
+  AlarmEnabled?: boolean | undefined;
+  AlarmChannels?: string | undefined;
+  Prompts?: ScheduledTaskPromptBlockList | undefined;
+  Tags?: string | undefined;
 }
 export interface CreateScheduledTaskRsp {
   Task?: ScheduledTaskDetail | undefined;
@@ -2754,6 +2777,8 @@ export interface ListLocationsRsp {
   TotalCount?: number | undefined;
   SnapshotId?: string | undefined;
   Items?: ListLocationItemList | undefined;
+  PageNumber?: number | undefined;
+  PageSize?: number | undefined;
 }
 export interface ListLocationsResponse {
   Data?: ListLocationsRsp | undefined;
@@ -3949,6 +3974,11 @@ export interface UpdateScheduledTaskRequest {
   WorkspaceId: string;
   ScheduledTaskId: string;
   Files?: ScheduledTaskFileList | undefined;
+  Timezone?: string | undefined;
+  AlarmEnabled?: boolean | undefined;
+  AlarmChannels?: string | undefined;
+  Prompts?: ScheduledTaskPromptBlockList | undefined;
+  AnalysisSpaceId?: string | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -8138,6 +8168,11 @@ function __c54(j: number): any {
           WorkspaceId: S.String,
           ScheduledTaskId: S.String,
           Files: S.optional(__S(2369, __c74, 1)),
+          Timezone: S.optional(S.String),
+          AlarmEnabled: S.optional(S.Boolean),
+          AlarmChannels: S.optional(S.String),
+          Prompts: S.optional(__S(2401, __c75, 1)),
+          AnalysisSpaceId: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "UpdateScheduledTask" }),
@@ -8146,7 +8181,7 @@ function __c54(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Task: S.optional(S.NullOr(__S(2400, __c75, 0))),
+          Task: S.optional(S.NullOr(__S(2402, __c75, 2))),
         }),
       ).annotate({ identifier: "UpdateScheduledTaskRsp" });
     case 2:
@@ -8603,10 +8638,10 @@ function __c73(j: number): any {
         S.Struct({
           WorkspaceId: S.String,
           Name: S.String,
-          Prompt: S.String,
           Schedule: S.String,
           SessionType: S.Number,
           ScheduleType: S.Number,
+          Prompt: S.optional(S.String),
           AnalysisSpaceId: S.optional(S.String),
           SkillIds: S.optional(S.String),
           ModelId: S.optional(S.String),
@@ -8614,6 +8649,11 @@ function __c73(j: number): any {
           EndTime: S.optional(S.String),
           MCPIds: S.optional(S.String),
           Files: S.optional(__S(2369, __c74, 1)),
+          Timezone: S.optional(S.String),
+          AlarmEnabled: S.optional(S.Boolean),
+          AlarmChannels: S.optional(S.String),
+          Prompts: S.optional(__S(2401, __c75, 1)),
+          Tags: S.optional(S.String),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "databuddy", version: "2026-07-15", action: "CreateScheduledTask" }),
@@ -8622,7 +8662,7 @@ function __c73(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          Task: S.optional(__S(2400, __c75, 0)),
+          Task: S.optional(__S(2402, __c75, 2)),
         }),
       ).annotate({ identifier: "CreateScheduledTaskRsp" });
     case 2:
@@ -8653,6 +8693,23 @@ function __c75(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          Type: S.optional(S.String),
+          Text: S.optional(S.String),
+          Uri: S.optional(S.String),
+          Name: S.optional(S.String),
+          Title: S.optional(S.String),
+          MimeType: S.optional(S.String),
+          MetaJson: S.optional(S.String),
+          CatalogSource: S.optional(S.String),
+          ConnectionId: S.optional(S.String),
+          ResourceId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ScheduledTaskPromptBlock" });
+    case 1:
+      return S.Array(__S(2400, __c75, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
           ScheduledTaskId: S.optional(S.String),
           Name: S.optional(S.String),
           Prompt: S.optional(S.String),
@@ -8671,6 +8728,11 @@ function __c75(j: number): any {
           ScheduleType: S.optional(S.Number),
           UpdateUserUin: S.optional(S.String),
           MCPIds: S.optional(S.String),
+          Timezone: S.optional(S.String),
+          AlarmEnabled: S.optional(S.Boolean),
+          AlarmChannels: S.optional(S.String),
+          Prompts: S.optional(__S(2401, __c75, 1)),
+          Tags: S.optional(S.String),
         }),
       ).annotate({ identifier: "ScheduledTaskDetail" });
   }
@@ -12501,6 +12563,8 @@ function __c196(j: number): any {
           TotalCount: S.optional(S.Number),
           SnapshotId: S.optional(S.String),
           Items: S.optional(__S(6274, __c196, 2)),
+          PageNumber: S.optional(S.Number),
+          PageSize: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListLocationsRsp" });
     case 4:
@@ -12725,7 +12789,7 @@ function __c202(j: number): any {
         ),
       ).annotate({ identifier: "ListScheduledTasksRequest" });
     case 1:
-      return S.Array(__S(2400, __c75, 0));
+      return S.Array(__S(2402, __c75, 2));
     case 2:
       return S.suspend(() =>
         S.Struct({

@@ -131,6 +131,7 @@ export interface AssetsInfo {
   AgentBound?: boolean | undefined;
   CdbErrorMsg?: string | undefined;
   DsgcBindingInfo?: DsgcBindingInfo | undefined;
+  CdbOnMsg?: string | undefined;
   BindingRules?: IdWithNameList | undefined;
   BindingModels?: IdWithNameList | undefined;
   GroupName?: string | undefined;
@@ -642,6 +643,7 @@ function __c5(j: number): any {
           AgentBound: S.optional(S.Boolean),
           CdbErrorMsg: S.optional(S.String),
           DsgcBindingInfo: S.optional(__S(40, __c5, 0)),
+          CdbOnMsg: S.optional(S.String),
           BindingRules: S.optional(__S(42, __c5, 2)),
           BindingModels: S.optional(__S(42, __c5, 2)),
           GroupName: S.optional(S.String),

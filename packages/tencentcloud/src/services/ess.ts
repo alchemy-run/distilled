@@ -322,6 +322,7 @@ export interface RegisterInfo {
   AuthorizationMethods?: LongList | undefined;
   OrganizationIdCardType?: string | undefined;
   RegisterInfoOption?: RegisterInfoOption | undefined;
+  AdminVerifyTypes?: LongList | undefined;
 }
 export interface ApproverOption {
   NoRefuse?: boolean | undefined;
@@ -450,6 +451,7 @@ export interface CreateBatchQuickSignUrlRequest {
   PresetApproverInfo?: PresetApproverInfo | undefined;
   CanSkipReadFlow?: boolean | undefined;
   ExpiredOn?: number | undefined;
+  JumpToDetail?: boolean | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1485,6 +1487,7 @@ export interface CreateOrganizationAuthUrlRequest {
   HideBizLicense?: boolean | undefined;
   AddressSame?: boolean | undefined;
   BizLicenseSame?: boolean | undefined;
+  AdminVerifyTypes?: LongList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -1975,6 +1978,7 @@ export interface CreateUserVerifyUrlRequest {
   Endpoint?: string | undefined;
   AutoJumpBack?: boolean | undefined;
   UserData?: string | undefined;
+  UserVerifyTypes?: LongList | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -2558,6 +2562,8 @@ export interface HasAuthOrganization {
   TemplateId?: string | undefined;
   TemplateName?: string | undefined;
   AuthorizeTime?: number | undefined;
+  SealIds?: StringList | undefined;
+  SealTypes?: StringList | undefined;
 }
 export type HasAuthOrganizationList = Array<HasAuthOrganization>;
 export interface AuthInfoDetail {
@@ -3348,6 +3354,28 @@ export interface ModifyIntegrationRoleResponse {
   RoleId?: string | undefined;
   RequestId?: string | undefined;
 }
+export interface ModifyOrganizationBusinessInfoRequest {
+  Operator: UserInfo;
+  Agent?: Agent | undefined;
+  BizLicenseResourceId?: string | undefined;
+  OrganizationName?: string | undefined;
+  Address?: string | undefined;
+  LegalName?: string | undefined;
+  NewLegalMobile?: string | undefined;
+  OrganizationType?: string | undefined;
+  SubOrganizationId?: string | undefined;
+  SubAdminUserId?: string | undefined;
+  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
+  region?: string | undefined;
+}
+export interface ModifyOrganizationBusinessInfoResponse {
+  ErrorCode?: number | undefined;
+  ErrorMessage?: string | undefined;
+  UnfinishedCount?: number | undefined;
+  FlowIds?: StringList | undefined;
+  ChannelFlowIds?: StringList | undefined;
+  RequestId?: string | undefined;
+}
 export interface ModifyPartnerAuthorizationRequest {
   Operator: UserInfo;
   BusinessId: string;
@@ -3431,18 +3459,6 @@ export interface OperateTemplateRequest {
 export interface OperateTemplateResponse {
   TemplateId?: string | undefined;
   TemplateName?: string | undefined;
-  RequestId?: string | undefined;
-}
-export interface RenewAutoSignLicenseRequest {
-  Operator: UserInfo;
-  SceneKey: string;
-  UserInfo: UserThreeFactor;
-  Agent?: Agent | undefined;
-  /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
-  region?: string | undefined;
-}
-export interface RenewAutoSignLicenseResponse {
-  LicenseTo?: number | undefined;
   RequestId?: string | undefined;
 }
 export interface StartFlowRequest {
@@ -6062,6 +6078,23 @@ export const modifyIntegrationRole: API.OperationMethod<
   span: "ModifyIntegrationRole",
 }));
 
+export type ModifyOrganizationBusinessInfoError = TencentCloudOpError;
+export const modifyOrganizationBusinessInfo: API.OperationMethod<
+  ModifyOrganizationBusinessInfoRequest,
+  ModifyOrganizationBusinessInfoResponse,
+  ModifyOrganizationBusinessInfoError,
+  TencentCloudOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(944, __c59, 0) as any as S.Schema<ModifyOrganizationBusinessInfoRequest>,
+  output: __S(945, __c59, 1) as any as S.Schema<ModifyOrganizationBusinessInfoResponse>,
+  errors: [],
+  serviceErrors: TencentCloudServiceErrors,
+  protocol: TencentCloudProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "ModifyOrganizationBusinessInfo",
+}));
+
 export type ModifyPartnerAuthorizationError = TencentCloudOpError;
 export const modifyPartnerAuthorization: API.OperationMethod<
   ModifyPartnerAuthorizationRequest,
@@ -6069,7 +6102,7 @@ export const modifyPartnerAuthorization: API.OperationMethod<
   ModifyPartnerAuthorizationError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(944, __c59, 0) as any as S.Schema<ModifyPartnerAuthorizationRequest>,
+  input: __S(960, __c60, 0) as any as S.Schema<ModifyPartnerAuthorizationRequest>,
   output: __S(1408, __c88, 0) as any as S.Schema<ModifyPartnerAuthorizationResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6086,7 +6119,7 @@ export const modifyPartnerAutoSignAuthUrl: API.OperationMethod<
   ModifyPartnerAutoSignAuthUrlError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(960, __c60, 0) as any as S.Schema<ModifyPartnerAutoSignAuthUrlRequest>,
+  input: __S(976, __c61, 0) as any as S.Schema<ModifyPartnerAutoSignAuthUrlRequest>,
   output: __S(2544, __c159, 0) as any as S.Schema<ModifyPartnerAutoSignAuthUrlResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6103,7 +6136,7 @@ export const modifySingleSignOnEmployees: API.OperationMethod<
   ModifySingleSignOnEmployeesError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(976, __c61, 0) as any as S.Schema<ModifySingleSignOnEmployeesRequest>,
+  input: __S(992, __c62, 0) as any as S.Schema<ModifySingleSignOnEmployeesRequest>,
   output: __S(1408, __c88, 0) as any as S.Schema<ModifySingleSignOnEmployeesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6120,7 +6153,7 @@ export const operateFlowRemarks: API.OperationMethod<
   OperateFlowRemarksError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(993, __c62, 1) as any as S.Schema<OperateFlowRemarksRequest>,
+  input: __S(1009, __c63, 1) as any as S.Schema<OperateFlowRemarksRequest>,
   output: __S(1408, __c88, 0) as any as S.Schema<OperateFlowRemarksResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
@@ -6137,8 +6170,8 @@ export const operateSeals: API.OperationMethod<
   OperateSealsError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1008, __c63, 0) as any as S.Schema<OperateSealsRequest>,
-  output: __S(1009, __c63, 1) as any as S.Schema<OperateSealsResponse>,
+  input: __S(1024, __c64, 0) as any as S.Schema<OperateSealsRequest>,
+  output: __S(1025, __c64, 1) as any as S.Schema<OperateSealsResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -6154,31 +6187,14 @@ export const operateTemplate: API.OperationMethod<
   OperateTemplateError,
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(1024, __c64, 0) as any as S.Schema<OperateTemplateRequest>,
-  output: __S(1025, __c64, 1) as any as S.Schema<OperateTemplateResponse>,
+  input: __S(1040, __c65, 0) as any as S.Schema<OperateTemplateRequest>,
+  output: __S(1041, __c65, 1) as any as S.Schema<OperateTemplateResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "OperateTemplate",
-}));
-
-export type RenewAutoSignLicenseError = TencentCloudOpError;
-export const renewAutoSignLicense: API.OperationMethod<
-  RenewAutoSignLicenseRequest,
-  RenewAutoSignLicenseResponse,
-  RenewAutoSignLicenseError,
-  TencentCloudOpContext
-> = /*@__PURE__*/ API.make(() => ({
-  input: __S(1040, __c65, 0) as any as S.Schema<RenewAutoSignLicenseRequest>,
-  output: __S(1041, __c65, 1) as any as S.Schema<RenewAutoSignLicenseResponse>,
-  errors: [],
-  serviceErrors: TencentCloudServiceErrors,
-  protocol: TencentCloudProtocol,
-  retry: Retry.Retry,
-  telemetry: TELEMETRY,
-  span: "RenewAutoSignLicense",
 }));
 
 export type StartFlowError = TencentCloudOpError;
@@ -6580,6 +6596,8 @@ function __c12(j: number): any {
           TemplateId: S.optional(S.String),
           TemplateName: S.optional(S.String),
           AuthorizeTime: S.optional(S.Number),
+          SealIds: S.optional(__S(2464, __c154, 0)),
+          SealTypes: S.optional(__S(2464, __c154, 0)),
         }),
       ).annotate({ identifier: "HasAuthOrganization" });
     case 2:
@@ -8076,6 +8094,43 @@ function __c59(j: number): any {
       return S.suspend(() =>
         S.Struct({
           Operator: __S(16, __c1, 0),
+          Agent: S.optional(__S(32, __c2, 0)),
+          BizLicenseResourceId: S.optional(S.String),
+          OrganizationName: S.optional(S.String),
+          Address: S.optional(S.String),
+          LegalName: S.optional(S.String),
+          NewLegalMobile: S.optional(S.String),
+          OrganizationType: S.optional(S.String),
+          SubOrganizationId: S.optional(S.String),
+          SubAdminUserId: S.optional(S.String),
+          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
+        }).pipe(
+          T.Action({
+            service: "ess",
+            version: "2020-11-11",
+            action: "ModifyOrganizationBusinessInfo",
+          }),
+        ),
+      ).annotate({ identifier: "ModifyOrganizationBusinessInfoRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ErrorCode: S.optional(S.Number),
+          ErrorMessage: S.optional(S.String),
+          UnfinishedCount: S.optional(S.Number),
+          FlowIds: S.optional(__S(2464, __c154, 0)),
+          ChannelFlowIds: S.optional(__S(2464, __c154, 0)),
+          RequestId: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "ModifyOrganizationBusinessInfoResponse" });
+  }
+}
+function __c60(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          Operator: __S(16, __c1, 0),
           BusinessId: S.String,
           PartnerApplicationId: S.String,
           ApplicationInfo: __S(2512, __c157, 0),
@@ -8086,7 +8141,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "ModifyPartnerAuthorizationRequest" });
   }
 }
-function __c60(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8109,7 +8164,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "ModifyPartnerAutoSignAuthUrlRequest" });
   }
 }
-function __c61(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8129,7 +8184,7 @@ function __c61(j: number): any {
       ).annotate({ identifier: "ModifySingleSignOnEmployeesRequest" });
   }
 }
-function __c62(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8146,14 +8201,14 @@ function __c62(j: number): any {
           FlowId: S.optional(S.String),
           Agent: S.optional(__S(32, __c2, 0)),
           FlowGroupId: S.optional(S.String),
-          FlowItem: S.optional(__S(992, __c62, 0)),
+          FlowItem: S.optional(__S(1008, __c63, 0)),
           FlowItems: S.optional(__S(2464, __c154, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "OperateFlowRemarks" })),
       ).annotate({ identifier: "OperateFlowRemarksRequest" });
   }
 }
-function __c63(j: number): any {
+function __c64(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8176,7 +8231,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "OperateSealsResponse" });
   }
 }
-function __c64(j: number): any {
+function __c65(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -8197,29 +8252,6 @@ function __c64(j: number): any {
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "OperateTemplateResponse" });
-  }
-}
-function __c65(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          Operator: __S(16, __c1, 0),
-          SceneKey: S.String,
-          UserInfo: __S(2256, __c141, 0),
-          Agent: S.optional(__S(32, __c2, 0)),
-          region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
-        }).pipe(
-          T.Action({ service: "ess", version: "2020-11-11", action: "RenewAutoSignLicense" }),
-        ),
-      ).annotate({ identifier: "RenewAutoSignLicenseRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          LicenseTo: S.optional(S.Number),
-          RequestId: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "RenewAutoSignLicenseResponse" });
   }
 }
 function __c66(j: number): any {
@@ -8254,6 +8286,7 @@ function __c66(j: number): any {
           PresetApproverInfo: S.optional(__S(1056, __c66, 0)),
           CanSkipReadFlow: S.optional(S.Boolean),
           ExpiredOn: S.optional(S.Number),
+          JumpToDetail: S.optional(S.Boolean),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ess", version: "2020-11-11", action: "CreateBatchQuickSignUrl" }),
@@ -8311,6 +8344,7 @@ function __c69(j: number): any {
           AuthorizationMethods: S.optional(__S(880, __c55, 0)),
           OrganizationIdCardType: S.optional(S.String),
           RegisterInfoOption: S.optional(__S(1104, __c69, 0)),
+          AdminVerifyTypes: S.optional(__S(880, __c55, 0)),
         }),
       ).annotate({ identifier: "RegisterInfo" });
     case 2:
@@ -10486,6 +10520,7 @@ function __c150(j: number): any {
           HideBizLicense: S.optional(S.Boolean),
           AddressSame: S.optional(S.Boolean),
           BizLicenseSame: S.optional(S.Boolean),
+          AdminVerifyTypes: S.optional(__S(880, __c55, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({ service: "ess", version: "2020-11-11", action: "CreateOrganizationAuthUrl" }),
@@ -11382,6 +11417,7 @@ function __c181(j: number): any {
           Endpoint: S.optional(S.String),
           AutoJumpBack: S.optional(S.Boolean),
           UserData: S.optional(S.String),
+          UserVerifyTypes: S.optional(__S(880, __c55, 0)),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(T.Action({ service: "ess", version: "2020-11-11", action: "CreateUserVerifyUrl" })),
       ).annotate({ identifier: "CreateUserVerifyUrlRequest" });

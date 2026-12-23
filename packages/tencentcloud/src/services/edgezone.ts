@@ -88,6 +88,9 @@ export interface CreatePublicNetworkInstanceRequest {
   BgpAsNumber?: number | undefined;
   BgpPassword?: Redacted.Redacted<string> | undefined;
   InstanceType?: string | undefined;
+  OspfAreaId?: number | undefined;
+  OspfHelloInterval?: number | undefined;
+  OspfMd5Password?: Redacted.Redacted<string> | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -254,8 +257,13 @@ export interface DescribePublicNetworkInstancesRequest {
 export interface PublicNetworkSegment {
   Cidr?: string | undefined;
   Gateway?: string | undefined;
+  VlanId?: number | null | undefined;
 }
 export type PublicNetworkSegmentList = Array<PublicNetworkSegment>;
+export interface BgpNeighborAddress {
+  Ipv4?: string | null | undefined;
+  Ipv6?: string | null | undefined;
+}
 export interface PublicNetworkInstanceInfo {
   NetworkInstanceId?: string | undefined;
   ZoneId?: string | undefined;
@@ -263,6 +271,8 @@ export interface PublicNetworkInstanceInfo {
   Bandwidth?: number | null | undefined;
   Line?: string | undefined;
   RouteMode?: string | undefined;
+  BgpAsNumber?: number | null | undefined;
+  BgpPassword?: Redacted.Redacted<string> | null | undefined;
   ServerCount?: number | undefined;
   Ipv4Count?: number | undefined;
   Ipv6Count?: number | undefined;
@@ -270,6 +280,17 @@ export interface PublicNetworkInstanceInfo {
   Ipv6CidrSet?: PublicNetworkSegmentList | null | undefined;
   CreatedAt?: string | undefined;
   UpdatedAt?: string | undefined;
+  InstanceType?: string | undefined;
+  TencentSideAs?: number | null | undefined;
+  TenantSideAs?: number | null | undefined;
+  NeighborRemoteAs?: number | null | undefined;
+  BgpNeighborAddress?: BgpNeighborAddress | undefined;
+  AppId?: string | undefined;
+  OspfAreaId?: number | null | undefined;
+  OspfHelloInterval?: number | null | undefined;
+  OspfDeadInterval?: number | null | undefined;
+  OspfMd5Password?: Redacted.Redacted<string> | null | undefined;
+  OspfRouterId?: string | null | undefined;
 }
 export type PublicNetworkInstanceInfoList = Array<PublicNetworkInstanceInfo>;
 export interface DescribePublicNetworkInstancesResponse {
@@ -333,7 +354,12 @@ export interface ModifyPrivateNetworkInstanceResponse {
 }
 export interface ModifyPublicNetworkInstanceRequest {
   NetworkInstanceId: string;
-  NetworkInstanceName: string;
+  NetworkInstanceName?: string | undefined;
+  Bandwidth?: number | undefined;
+  BgpAsNumber?: number | undefined;
+  BgpPassword?: Redacted.Redacted<string> | undefined;
+  OspfAreaId?: number | undefined;
+  OspfHelloInterval?: number | undefined;
   /** Region the call goes to (`X-TC-Region`), e.g. `ap-guangzhou`. Overrides the `Region` layer and the credentials' region. Leave it unset for a product that is not regional. */
   region?: string | undefined;
 }
@@ -561,7 +587,7 @@ export const describePublicNetworkInstances: API.OperationMethod<
   TencentCloudOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(40, __c5, 0) as any as S.Schema<DescribePublicNetworkInstancesRequest>,
-  output: __S(45, __c5, 5) as any as S.Schema<DescribePublicNetworkInstancesResponse>,
+  output: __S(46, __c5, 6) as any as S.Schema<DescribePublicNetworkInstancesResponse>,
   errors: [],
   serviceErrors: TencentCloudServiceErrors,
   protocol: TencentCloudProtocol,
@@ -806,11 +832,19 @@ function __c5(j: number): any {
         S.Struct({
           Cidr: S.optional(S.String),
           Gateway: S.optional(S.String),
+          VlanId: S.optional(S.NullOr(S.Number)),
         }),
       ).annotate({ identifier: "PublicNetworkSegment" });
     case 2:
       return S.Array(__S(41, __c5, 1));
     case 3:
+      return S.suspend(() =>
+        S.Struct({
+          Ipv4: S.optional(S.NullOr(S.String)),
+          Ipv6: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "BgpNeighborAddress" });
+    case 4:
       return S.suspend(() =>
         S.Struct({
           NetworkInstanceId: S.optional(S.String),
@@ -819,6 +853,8 @@ function __c5(j: number): any {
           Bandwidth: S.optional(S.NullOr(S.Number)),
           Line: S.optional(S.String),
           RouteMode: S.optional(S.String),
+          BgpAsNumber: S.optional(S.NullOr(S.Number)),
+          BgpPassword: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
           ServerCount: S.optional(S.Number),
           Ipv4Count: S.optional(S.Number),
           Ipv6Count: S.optional(S.Number),
@@ -826,15 +862,26 @@ function __c5(j: number): any {
           Ipv6CidrSet: S.optional(S.NullOr(__S(42, __c5, 2))),
           CreatedAt: S.optional(S.String),
           UpdatedAt: S.optional(S.String),
+          InstanceType: S.optional(S.String),
+          TencentSideAs: S.optional(S.NullOr(S.Number)),
+          TenantSideAs: S.optional(S.NullOr(S.Number)),
+          NeighborRemoteAs: S.optional(S.NullOr(S.Number)),
+          BgpNeighborAddress: S.optional(__S(43, __c5, 3)),
+          AppId: S.optional(S.String),
+          OspfAreaId: S.optional(S.NullOr(S.Number)),
+          OspfHelloInterval: S.optional(S.NullOr(S.Number)),
+          OspfDeadInterval: S.optional(S.NullOr(S.Number)),
+          OspfMd5Password: S.optional(S.NullOr(S.String).pipe(T.SensitiveValue({}))),
+          OspfRouterId: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "PublicNetworkInstanceInfo" });
-    case 4:
-      return S.Array(__S(43, __c5, 3));
     case 5:
+      return S.Array(__S(44, __c5, 4));
+    case 6:
       return S.suspend(() =>
         S.Struct({
           TotalCount: S.optional(S.Number),
-          PublicNetworkInstanceSet: S.optional(__S(44, __c5, 4)),
+          PublicNetworkInstanceSet: S.optional(__S(45, __c5, 5)),
           RequestId: S.optional(S.String),
         }),
       ).annotate({ identifier: "DescribePublicNetworkInstancesResponse" });
@@ -946,7 +993,12 @@ function __c10(j: number): any {
       return S.suspend(() =>
         S.Struct({
           NetworkInstanceId: S.String,
-          NetworkInstanceName: S.String,
+          NetworkInstanceName: S.optional(S.String),
+          Bandwidth: S.optional(S.Number),
+          BgpAsNumber: S.optional(S.Number),
+          BgpPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
+          OspfAreaId: S.optional(S.Number),
+          OspfHelloInterval: S.optional(S.Number),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
@@ -1077,6 +1129,9 @@ function __c16(j: number): any {
           BgpAsNumber: S.optional(S.Number),
           BgpPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           InstanceType: S.optional(S.String),
+          OspfAreaId: S.optional(S.Number),
+          OspfHelloInterval: S.optional(S.Number),
+          OspfMd5Password: S.optional(S.String.pipe(T.SensitiveValue({}))),
           region: S.optional(S.String.pipe(T.Header("X-TC-Region"))),
         }).pipe(
           T.Action({
