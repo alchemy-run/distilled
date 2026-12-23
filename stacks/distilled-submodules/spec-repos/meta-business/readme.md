@@ -4,7 +4,7 @@ A git mirror of the Graph API node specs that Meta's Business SDKs are
 generated from, in
 [`facebook/facebook-business-sdk-codegen`](https://github.com/facebook/facebook-business-sdk-codegen),
 reduced to exactly the files the
-[`@distilled.cloud/meta-business`](https://github.com/alchemy-run/distilled) generator reads:
+[`@distilled.cloud/meta`](https://github.com/alchemy-run/distilled) generator reads:
 
 - `specs/api_specs/specs/<Node>.json` — one spec per Graph API node: its
   fields, and its edges with their method, endpoint, params and return type

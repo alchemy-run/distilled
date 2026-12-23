@@ -1918,7 +1918,7 @@ importers:
         specifier: 'catalog:'
         version: 26.6.5
 
-  packages/meta-business:
+  packages/meta:
     dependencies:
       '@distilled.cloud/core':
         specifier: workspace:*
@@ -1936,22 +1936,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
-
-  packages/meta-threads:
-    dependencies:
-      '@distilled.cloud/core':
-        specifier: workspace:*
-        version: link:../core
-      effect:
+      yaml:
         specifier: 'catalog:'
-        version: 4.2.0
-    devDependencies:
-      '@distilled.cloud/dev':
-        specifier: workspace:*
-        version: link:../dev
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.5
+        version: 2.9.1
 
   packages/metabase:
     dependencies:
@@ -3317,25 +3304,6 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.5
-
-  packages/whatsapp:
-    dependencies:
-      '@distilled.cloud/core':
-        specifier: workspace:*
-        version: link:../core
-      effect:
-        specifier: 'catalog:'
-        version: 4.2.0
-    devDependencies:
-      '@distilled.cloud/dev':
-        specifier: workspace:*
-        version: link:../dev
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.5
-      yaml:
-        specifier: 'catalog:'
-        version: 2.9.1
 
   packages/whop:
     dependencies:
