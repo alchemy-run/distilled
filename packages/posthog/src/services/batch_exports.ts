@@ -288,8 +288,6 @@ export interface PostgresDestinationConfig {
   schema?: string | undefined;
   /** PostgreSQL table name to write exported rows into. */
   table_name?: string | undefined;
-  /** Legacy SSL option for direct credential configuration. Ignored when using a PostgreSQL integration. */
-  has_self_signed_cert?: boolean | undefined;
 }
 /** Request shape for creating or updating a PostgreSQL batch-export destination. */
 export interface PostgresDestinationRequest {

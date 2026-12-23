@@ -38,10 +38,8 @@ export interface CreateEvaluationSuggestionsDismissRequest {
   /** Optional reason: not_relevant, already_covered, too_noisy, or fixed_cause. * `not_relevant` - Not relevant * `already_covered` - Already covered * `too_noisy` - Too noisy * `fixed_cause` - Fixed the cause */
   reason?: EvalSuggestionDismissReasonEnum | (string & {}) | null | undefined;
 }
-/** * `new_hog` - New Hog eval * `new_llm_judge` - New LLM judge * `fix_eval` - Fix an evaluation * `fix_prompt` - Fix a prompt */
-export type EvalSuggestionKindEnum = "new_hog" | "new_llm_judge" | "fix_eval" | "fix_prompt";
-/** * `proposed` - Proposed * `accepted` - Accepted * `dismissed` - Dismissed * `expired` - Expired */
-export type EvalSuggestionStatusEnum = "proposed" | "accepted" | "dismissed" | "expired";
+export type EvalSuggestionKind = "new_hog" | "new_llm_judge" | "fix_eval" | "fix_prompt";
+export type EvalSuggestionStatus = "proposed" | "accepted" | "dismissed" | "expired";
 /** For new_hog and new_llm_judge: the evaluation create input (name, description, evaluation_type, evaluation_config, output_type, output_config, target), without conditions, which accept builds from `filters` and `rollout_percentage`. For fix_eval: the update body apply_fix applies to the target evaluation, or {} when the evaluation needs a manual fix. For fix_prompt: the check's name and description, and prompt_name when one managed prompt holds the rule. */
 export type EvalSuggestionDraftMap = { [key: string]: unknown | undefined };
 /** Values that match. Any of them matches. */
@@ -66,15 +64,19 @@ export interface EvalSuggestionEvidence {
 }
 /** Up to 5 example traces, each with a one-line reason. */
 export type EvalSuggestionEvidenceList = Array<EvalSuggestionEvidence>;
-/** * `no_runs` - No runs * `one_outcome` - One outcome */
-export type EvalFixProblemEnum = "no_runs" | "one_outcome";
+export type EvalFixProblem = "no_runs" | "one_outcome";
+export type EvalSuggestionDismissReason =
+  | "not_relevant"
+  | "already_covered"
+  | "too_noisy"
+  | "fixed_cause";
 export interface EvalSuggestion {
   /** Suggestion identifier. */
   id: string;
-  /** new_hog: a Hog check, measured on a sample. new_llm_judge: an LLM judge that possibly applies, with examples. fix_eval: an existing evaluation that matches nothing or gives inconsistent results. fix_prompt: a rule the prompt sets that most sampled calls break, which a prompt change fixes and an evaluation cannot; it has no evaluation to accept. * `new_hog` - New Hog eval * `new_llm_judge` - New LLM judge * `fix_eval` - Fix an evaluation * `fix_prompt` - Fix a prompt */
-  kind: EvalSuggestionKindEnum;
-  /** proposed until someone accepts or dismisses it. * `proposed` - Proposed * `accepted` - Accepted * `dismissed` - Dismissed * `expired` - Expired */
-  status: EvalSuggestionStatusEnum;
+  /** new_hog: a Hog check, measured on a sample. new_llm_judge: an LLM judge that possibly applies, with examples. fix_eval: an existing evaluation that matches nothing or gives inconsistent results. fix_prompt: a rule the prompt sets that most sampled calls break, which a prompt change fixes and an evaluation cannot; it has no evaluation to accept. */
+  kind: EvalSuggestionKind;
+  /** proposed until someone accepts or dismisses it. */
+  status: EvalSuggestionStatus;
   /** False for a fix_eval whose evaluation is gone or changed after the run, so its patch would undo that change. Always true for other kinds. */
   applies: boolean;
   /** Catalog template or adapted check the suggestion comes from. Empty for fix_eval. */
@@ -113,14 +115,14 @@ export interface EvalSuggestion {
   target_evaluation: string | null;
   /** Name of the evaluation a fix_eval suggestion repairs. */
   target_evaluation_name: string | null;
-  /** What a fix_eval suggestion found. no_runs: the evaluation ran nothing in the lookback. one_outcome: it returned the same result and reasoning almost every time. Null for other kinds. * `no_runs` - No runs * `one_outcome` - One outcome */
-  fix_problem: EvalFixProblemEnum | null;
+  /** What a fix_eval suggestion found. no_runs: the evaluation ran nothing in the lookback. one_outcome: it returned the same result and reasoning almost every time. Null for other kinds. */
+  fix_problem: EvalFixProblem | null;
   /** Existing evaluation that may already cover this suggestion. */
   similar_evaluation: string | null;
   /** Name of an existing evaluation that may already cover this suggestion. */
   similar_evaluation_name: string | null;
-  /** Reason given when the suggestion was dismissed, if any. * `not_relevant` - Not relevant * `already_covered` - Already covered * `too_noisy` - Too noisy * `fixed_cause` - Fixed the cause */
-  dismiss_reason: EvalSuggestionDismissReasonEnum | null;
+  /** Reason given when the suggestion was dismissed, if any. */
+  dismiss_reason: EvalSuggestionDismissReason | null;
   /** When the run that produced the suggestion published it. */
   created_at: string;
 }
@@ -148,11 +150,10 @@ export interface EvaluationSuggestionsAcceptEstimateRetrieveRequest {
   /** A UUID string identifying this eval suggestion. */
   id: string;
 }
-/** * `generation` - Generation * `trace` - Trace * `session` - Session */
-export type EvaluationTargetEnum = "generation" | "trace" | "session";
+export type EvaluationTarget = "generation" | "trace" | "session";
 export interface EvalSuggestionEstimate {
-  /** What one unit is: a generation, a trace, or a session. * `generation` - Generation * `trace` - Trace * `session` - Session */
-  target: EvaluationTargetEnum;
+  /** What one unit is: a generation, a trace, or a session. */
+  target: EvaluationTarget;
   /** Units accept would evaluate on recent data. */
   units: number;
   /** Start of the recent window accept covers. */
@@ -192,13 +193,12 @@ export interface ListEvaluationSuggestionsRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
 }
-/** * `scheduled` - Scheduled * `first_visit` - First visit * `manual` - Manual */
-export type EvalSuggestionRunTriggerEnum = "scheduled" | "first_visit" | "manual";
+export type EvalSuggestionRunTrigger = "scheduled" | "first_visit" | "manual";
 export interface EvalSuggestionRun {
   /** Run identifier. */
   id: string;
-  /** scheduled (weekly), first_visit, or manual. * `scheduled` - Scheduled * `first_visit` - First visit * `manual` - Manual */
-  trigger: EvalSuggestionRunTriggerEnum;
+  /** scheduled (weekly), first_visit, or manual. */
+  trigger: EvalSuggestionRunTrigger;
   /** When the run started. */
   created_at: string;
   /** When the run published its suggestions. */

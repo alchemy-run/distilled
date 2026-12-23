@@ -6127,7 +6127,11 @@ export interface MarketingAnalyticsSearchConversionGoal {
 }
 export type MarketingAnalyticsSearchQueryResponsePosthogConversionGoalsList =
   Array<MarketingAnalyticsSearchConversionGoal>;
-export type Platform = "GoogleAds" | "BingAds" | "GoogleSearchConsole";
+export type MarketingAnalyticsSearchPlatform =
+  | "GoogleAds"
+  | "BingAds"
+  | "GoogleSearchConsole"
+  | "BingWebmasterTools";
 export interface MarketingAnalyticsSearchConversion {
   conversions?: number | null | undefined;
   costPerConversion?: number | null | undefined;
@@ -6166,7 +6170,7 @@ export interface MarketingAnalyticsSearchRow {
   keyword?: string | null | undefined;
   matchType?: string | null | undefined;
   page?: string | null | undefined;
-  platform: Platform | (string & {});
+  platform: MarketingAnalyticsSearchPlatform | (string & {});
   position?: number | null | undefined;
   posthogConversions?: MarketingAnalyticsSearchRowPosthogConversionsList | null | undefined;
   previous?: MarketingAnalyticsSearchMetrics | null | undefined;
@@ -6221,7 +6225,6 @@ export interface MarketingAnalyticsSearchQueryResponse {
   /** Warnings about data warehouse sources referenced by the query whose latest sync failed, is paused, hit a billing limit, or is otherwise stale. Results may not reflect current source data. Accumulated across every HogQL execution that contributes to this response -- so insights backed by warehouse tables (Trends, Funnels, etc.) receive the same warnings as raw HogQL queries. Also carries access control warnings when a system-table query filters out objects the user can't access, and a breakdown warning when the query ran without its requested breakdown. */
   warnings?: MarketingAnalyticsSearchQueryResponseWarningsList | null | undefined;
 }
-export type SourceType = "GoogleAds" | "BingAds" | "GoogleSearchConsole";
 export interface MarketingAnalyticsSearchSource {
   keywordTable?: string | null | undefined;
   /** Google Ads search terms from Performance Max campaigns. */
@@ -6230,7 +6233,7 @@ export interface MarketingAnalyticsSearchSource {
   queryPageTable?: boolean | null | undefined;
   /** Google Ads search terms from Search campaigns. */
   searchTermTable?: string | null | undefined;
-  sourceType: SourceType | (string & {});
+  sourceType: MarketingAnalyticsSearchPlatform | (string & {});
   /** For the Google Ads search term breakdown, the campaign table, which carries the account currency. */
   statsTable: string;
 }

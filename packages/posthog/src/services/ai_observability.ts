@@ -683,6 +683,10 @@ export interface NumericScorePassingRule {
   /** Finite passing threshold within any configured score bounds. */
   threshold: number;
 }
+/** * `higher_is_better` - Higher is better * `lower_is_better` - Lower is better */
+export type NumericScoreDefinitionConfigSerializerDirectionEnum =
+  | "higher_is_better"
+  | "lower_is_better";
 export interface NumericScoreDefinitionConfig {
   /** Optional inclusive minimum score. */
   min?: number | null | undefined;
@@ -692,6 +696,8 @@ export interface NumericScoreDefinitionConfig {
   step?: number | null | undefined;
   /** Optional passing rule. Omit or set null for neutral scores. Each scorer version keeps its own rule. */
   passing_rule?: NumericScorePassingRule | null | undefined;
+  /** Optional direction for comparing scores without a passing rule. The passing rule's operator wins when both are set. Omit for neutral comparisons. * `higher_is_better` - Higher is better * `lower_is_better` - Lower is better */
+  direction?: NumericScoreDefinitionConfigSerializerDirectionEnum | (string & {}) | undefined;
 }
 export interface BooleanScoreDefinitionConfig {
   /** Whether true means failure. False, omitted, or null means true passes in offline evaluations. */
@@ -2426,6 +2432,7 @@ export interface TraceEvaluationResult {
   label: string;
   /** The numeric result of a numeric evaluation, null for every other type. */
   score: number | null;
+  /** The evaluator's reasoning. For a skipped run, why it was skipped, in a fixed message when the run's own could quote the provider, the judge or the data. */
   reasoning: string | null;
   timestamp: string;
   isBackfill: boolean;

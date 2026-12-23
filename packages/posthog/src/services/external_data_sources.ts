@@ -1116,6 +1116,58 @@ export interface GetExternalDataSourcesOauthAccountRequest {
   /** The data warehouse source type (e.g. 'BingAds', 'GoogleSearchConsole'). */
   source_type: string;
 }
+export interface GetExternalDataSourcesOverviewRequest {
+  /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
+  project_id: string;
+}
+export interface ExternalDataSourceOverviewTable {
+  /** The table's schema id. */
+  id: string;
+  /** The table name in the source. */
+  name: string;
+  /** A display name for the table, when the source sets one. */
+  label: string | null;
+  /** The table's sync status. Null before its first sync. */
+  status: string | null;
+  /** Whether the table is enabled for syncing. */
+  should_sync: boolean;
+  /** Rows in the synced warehouse table. Null when the table has not synced yet. */
+  row_count: number | null;
+}
+/** The source's tables that the user may read, ordered by name. */
+export type ExternalDataSourceOverviewSchemasList = Array<ExternalDataSourceOverviewTable>;
+export interface ExternalDataSourceOverview {
+  /** The source id. */
+  id: string;
+  /** The source type, for example Stripe or Postgres. */
+  source_type: string;
+  /** Backend engine detected for a direct connection. Null for other sources. * `duckdb` - duckdb * `postgres` - postgres * `mysql` - mysql * `snowflake` - snowflake * `redshift` - redshift * `clickhouse` - clickhouse * `motherduck` - motherduck * `trino` - trino */
+  engine: EngineEnum | null;
+  /** How PostHog reads the source. * `warehouse` - warehouse * `direct` - direct */
+  access_method: ExternalDataSourceAccessMethodEnum;
+  /** The prefix of the source's table names. */
+  prefix: string | null;
+  /** A description the user gave the source. */
+  description: string | null;
+  /** Sync status rolled up from the enabled tables, as the `status` of the sources list reports it. */
+  status: string;
+  /** The newest error among the source's enabled tables, with secrets redacted. Null when none has one. */
+  latest_error: string | null;
+  /** When the latest completed import of the source started. Null when none completed. */
+  last_run_at: string | null;
+  /** Whether at least one table syncs by webhook but the source has no enabled webhook. */
+  webhook_not_registered: boolean;
+  /** The effective access level the user has for this source. */
+  user_access_level: string | null;
+  /** The source's tables that the user may read, ordered by name. */
+  schemas: ExternalDataSourceOverviewSchemasList;
+}
+/** Every source of the project, newest first. */
+export type ExternalDataSourceOverviewResponseResultsList = Array<ExternalDataSourceOverview>;
+export interface ExternalDataSourceOverviewResponse {
+  /** Every source of the project, newest first. */
+  results: ExternalDataSourceOverviewResponseResultsList;
+}
 export interface GetExternalDataSourcesSyncStateRequest {
   /** Project ID of the project you're trying to access. To find the ID of the project, make a call to /api/projects/. */
   project_id: string;
@@ -1707,8 +1759,8 @@ export const createExternalDataSourcesCatalogHint: API.OperationMethod<
   CreateExternalDataSourcesCatalogHintError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(818, __c51, 2) as any as S.Schema<CreateExternalDataSourcesCatalogHintRequest>,
-  output: __S(819, __c51, 3) as any as S.Schema<CatalogHintsResponse>,
+  input: __S(834, __c52, 2) as any as S.Schema<CreateExternalDataSourcesCatalogHintRequest>,
+  output: __S(835, __c52, 3) as any as S.Schema<CatalogHintsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1730,11 +1782,11 @@ export const createExternalDataSourcesCheckCdcPrerequisite: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    832,
-    __c52,
+    848,
+    __c53,
     0,
   ) as any as S.Schema<CreateExternalDataSourcesCheckCdcPrerequisiteRequest>,
-  output: __S(833, __c52, 1) as any as S.Schema<CdcPrerequisitesResponse>,
+  output: __S(849, __c53, 1) as any as S.Schema<CdcPrerequisitesResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1752,13 +1804,13 @@ export const createExternalDataSourcesCheckCdcPrerequisitesForSource: API.Operat
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    848,
-    __c53,
+    864,
+    __c54,
     0,
   ) as any as S.Schema<CreateExternalDataSourcesCheckCdcPrerequisitesForSourceRequest>,
   output: __S(
-    880,
-    __c55,
+    896,
+    __c56,
     0,
   ) as any as S.Schema<CreateExternalDataSourcesCheckCdcPrerequisitesForSourceResponse>,
   errors: [],
@@ -1777,8 +1829,8 @@ export const createExternalDataSourcesCredentialAccount: API.OperationMethod<
   CreateExternalDataSourcesCredentialAccountError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(897, __c56, 1) as any as S.Schema<CreateExternalDataSourcesCredentialAccountRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<IntegrationAccountsResponse>,
+  input: __S(913, __c57, 1) as any as S.Schema<CreateExternalDataSourcesCredentialAccountRequest>,
+  output: __S(930, __c58, 2) as any as S.Schema<IntegrationAccountsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1799,8 +1851,8 @@ export const createExternalDataSourcesDatabaseSchema: API.OperationMethod<
   CreateExternalDataSourcesDatabaseSchemaError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(928, __c58, 0) as any as S.Schema<CreateExternalDataSourcesDatabaseSchemaRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<CreateExternalDataSourcesDatabaseSchemaResponse>,
+  input: __S(944, __c59, 0) as any as S.Schema<CreateExternalDataSourcesDatabaseSchemaRequest>,
+  output: __S(896, __c56, 0) as any as S.Schema<CreateExternalDataSourcesDatabaseSchemaResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1880,7 +1932,7 @@ export const createExternalDataSourcesReload: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(80, __c5, 0) as any as S.Schema<CreateExternalDataSourcesReloadRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<CreateExternalDataSourcesReloadResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<CreateExternalDataSourcesReloadResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -1890,7 +1942,7 @@ export const createExternalDataSourcesReload: API.OperationMethod<
 }));
 
 export type CreateExternalDataSourcesRepairCdcError = BadRequest | Conflict | PosthogOpError;
-/** Repair CDC on a source whose replication resources were lost. Only proceeds on evidence of breakage (a persisted broken marker, or a live probe showing the slot/publication missing) -- repairing a healthy source would drop its slot and force a full re-sync. Cancels running CDC jobs, recreates the engine-side slot/publication against the stored CDC config, resets every active CDC schema to snapshot mode for a full re-sync (changes since the old slot died are unrecoverable), clears the broken markers, and resumes the paused schedules. Idempotent: safe to retry after a partial failure. Concurrent repairs of the same source are rejected with a 409. */
+/** Repair CDC on a source whose replication resources were lost. Only proceeds on evidence of breakage (a persisted broken marker, or a live probe showing the slot/publication missing) -- repairing a healthy source would drop its slot and force a full re-sync. Cancels running CDC jobs, recreates the engine-side slot/publication against the stored CDC config, resets every CDC schema, including those with sync off, to snapshot mode for a full re-sync (changes since the old slot died are unrecoverable), clears the broken markers, and resumes the paused schedules. Idempotent: safe to retry after a partial failure. Concurrent repairs of the same source are rejected with a 409. */
 export const createExternalDataSourcesRepairCdc: API.OperationMethod<
   CreateExternalDataSourcesRepairCdcRequest,
   CreateExternalDataSourcesRepairCdcResponse,
@@ -1938,7 +1990,7 @@ export const createExternalDataSourcesSourcePrefix: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(144, __c9, 0) as any as S.Schema<CreateExternalDataSourcesSourcePrefixRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<CreateExternalDataSourcesSourcePrefixResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<CreateExternalDataSourcesSourcePrefixResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2102,7 +2154,7 @@ export const externalDataSourcesDestroy: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(320, __c20, 0) as any as S.Schema<ExternalDataSourcesDestroyRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<ExternalDataSourcesDestroyResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<ExternalDataSourcesDestroyResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2160,7 +2212,7 @@ export const externalDataSourcesRefreshSchemasCreate: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(368, __c23, 0) as any as S.Schema<ExternalDataSourcesRefreshSchemasCreateRequest>,
-  output: __S(880, __c55, 0) as any as S.Schema<ExternalDataSourcesRefreshSchemasCreateResponse>,
+  output: __S(896, __c56, 0) as any as S.Schema<ExternalDataSourcesRefreshSchemasCreateResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2308,13 +2360,31 @@ export const getExternalDataSourcesOauthAccount: API.OperationMethod<
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(560, __c35, 0) as any as S.Schema<GetExternalDataSourcesOauthAccountRequest>,
-  output: __S(914, __c57, 2) as any as S.Schema<IntegrationAccountsResponse>,
+  output: __S(930, __c58, 2) as any as S.Schema<IntegrationAccountsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "GetExternalDataSourcesOauthAccount",
+}));
+
+export type GetExternalDataSourcesOverviewError = PosthogOpError;
+/** The sources tables of the app: each source's health and its tables' sync state. */
+export const getExternalDataSourcesOverview: API.OperationMethod<
+  GetExternalDataSourcesOverviewRequest,
+  ExternalDataSourceOverviewResponse,
+  GetExternalDataSourcesOverviewError,
+  PosthogOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(576, __c36, 0) as any as S.Schema<GetExternalDataSourcesOverviewRequest>,
+  output: __S(581, __c36, 5) as any as S.Schema<ExternalDataSourceOverviewResponse>,
+  errors: [],
+  serviceErrors: PosthogServiceErrors,
+  protocol: PosthogProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "GetExternalDataSourcesOverview",
 }));
 
 export type GetExternalDataSourcesSyncStateError = PosthogOpError;
@@ -2325,8 +2395,8 @@ export const getExternalDataSourcesSyncState: API.OperationMethod<
   GetExternalDataSourcesSyncStateError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(576, __c36, 0) as any as S.Schema<GetExternalDataSourcesSyncStateRequest>,
-  output: __S(577, __c36, 1) as any as S.Schema<ExternalDataSourceSyncState>,
+  input: __S(592, __c37, 0) as any as S.Schema<GetExternalDataSourcesSyncStateRequest>,
+  output: __S(593, __c37, 1) as any as S.Schema<ExternalDataSourceSyncState>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2343,8 +2413,8 @@ export const getExternalDataSourcesWebhookInfo: API.OperationMethod<
   GetExternalDataSourcesWebhookInfoError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(592, __c37, 0) as any as S.Schema<GetExternalDataSourcesWebhookInfoRequest>,
-  output: __S(598, __c37, 6) as any as S.Schema<WebhookInfoResponse>,
+  input: __S(608, __c38, 0) as any as S.Schema<GetExternalDataSourcesWebhookInfoRequest>,
+  output: __S(614, __c38, 6) as any as S.Schema<WebhookInfoResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2361,8 +2431,8 @@ export const getExternalDataSourcesWizard: API.OperationMethod<
   GetExternalDataSourcesWizardError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(608, __c38, 0) as any as S.Schema<GetExternalDataSourcesWizardRequest>,
-  output: __S(619, __c38, 11) as any as S.Schema<GetExternalDataSourcesWizardResponse>,
+  input: __S(624, __c39, 0) as any as S.Schema<GetExternalDataSourcesWizardRequest>,
+  output: __S(635, __c39, 11) as any as S.Schema<GetExternalDataSourcesWizardResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2379,8 +2449,8 @@ export const listExternalDataSources: API.OperationMethod<
   ListExternalDataSourcesError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(624, __c39, 0) as any as S.Schema<ListExternalDataSourcesRequest>,
-  output: __S(626, __c39, 2) as any as S.Schema<PaginatedExternalDataSourceSerializersListOutput>,
+  input: __S(688, __c43, 0) as any as S.Schema<ListExternalDataSourcesRequest>,
+  output: __S(690, __c43, 2) as any as S.Schema<PaginatedExternalDataSourceSerializersListOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2401,8 +2471,8 @@ export const listExternalDataSourcesConnections: API.OperationMethod<
   ListExternalDataSourcesConnectionsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(688, __c43, 0) as any as S.Schema<ListExternalDataSourcesConnectionsRequest>,
-  output: __S(691, __c43, 3) as any as S.Schema<ListExternalDataSourcesConnectionsResponse>,
+  input: __S(704, __c44, 0) as any as S.Schema<ListExternalDataSourcesConnectionsRequest>,
+  output: __S(707, __c44, 3) as any as S.Schema<ListExternalDataSourcesConnectionsResponse>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2420,13 +2490,13 @@ export const listExternalDataSourcesDirectConnectionOptions: API.OperationMethod
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    704,
-    __c44,
+    720,
+    __c45,
     0,
   ) as any as S.Schema<ListExternalDataSourcesDirectConnectionOptionsRequest>,
   output: __S(
-    707,
-    __c44,
+    723,
+    __c45,
     3,
   ) as any as S.Schema<ListExternalDataSourcesDirectConnectionOptionsResponse>,
   errors: [],
@@ -2445,8 +2515,8 @@ export const listExternalDataSourcesJobs: API.OperationMethod<
   ListExternalDataSourcesJobsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(720, __c45, 0) as any as S.Schema<ListExternalDataSourcesJobsRequest>,
-  output: __S(724, __c45, 4) as any as S.Schema<ListExternalDataSourcesJobsResponse>,
+  input: __S(736, __c46, 0) as any as S.Schema<ListExternalDataSourcesJobsRequest>,
+  output: __S(740, __c46, 4) as any as S.Schema<ListExternalDataSourcesJobsResponse>,
   errors: [Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2463,8 +2533,8 @@ export const listExternalDataSourcesStoredCredentials: API.OperationMethod<
   ListExternalDataSourcesStoredCredentialsError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(736, __c46, 0) as any as S.Schema<ListExternalDataSourcesStoredCredentialsRequest>,
-  output: __S(738, __c46, 2) as any as S.Schema<ListExternalDataSourcesStoredCredentialsResponse>,
+  input: __S(752, __c47, 0) as any as S.Schema<ListExternalDataSourcesStoredCredentialsRequest>,
+  output: __S(754, __c47, 2) as any as S.Schema<ListExternalDataSourcesStoredCredentialsResponse>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
   protocol: PosthogProtocol,
@@ -2481,7 +2551,7 @@ export const updateExternalDataSource: API.OperationMethod<
   UpdateExternalDataSourceError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(752, __c47, 0) as any as S.Schema<UpdateExternalDataSourceRequest>,
+  input: __S(768, __c48, 0) as any as S.Schema<UpdateExternalDataSourceRequest>,
   output: __S(481, __c30, 1) as any as S.Schema<ExternalDataSourceSerializersOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -2499,7 +2569,7 @@ export const updateExternalDataSourcesDestinationsPartial: API.OperationMethod<
   UpdateExternalDataSourcesDestinationsPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(768, __c48, 0) as any as S.Schema<UpdateExternalDataSourcesDestinationsPartialRequest>,
+  input: __S(784, __c49, 0) as any as S.Schema<UpdateExternalDataSourcesDestinationsPartialRequest>,
   output: __S(528, __c33, 0) as any as S.Schema<SourceDestinations>,
   errors: [],
   serviceErrors: PosthogServiceErrors,
@@ -2521,7 +2591,7 @@ export const updateExternalDataSourcesPartial: API.OperationMethod<
   UpdateExternalDataSourcesPartialError,
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(784, __c49, 0) as any as S.Schema<UpdateExternalDataSourcesPartialRequest>,
+  input: __S(800, __c50, 0) as any as S.Schema<UpdateExternalDataSourcesPartialRequest>,
   output: __S(481, __c30, 1) as any as S.Schema<ExternalDataSourceSerializersOutput>,
   errors: [BadRequest, Forbidden, NotFound],
   serviceErrors: PosthogServiceErrors,
@@ -2544,8 +2614,8 @@ export const updateExternalDataSourcesRevenueAnalyticsConfigPartial: API.Operati
   PosthogOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    800,
-    __c50,
+    816,
+    __c51,
     0,
   ) as any as S.Schema<UpdateExternalDataSourcesRevenueAnalyticsConfigPartialRequest>,
   output: __S(481, __c30, 1) as any as S.Schema<ExternalDataSourceSerializersOutput>,
@@ -2706,7 +2776,7 @@ function __c5(j: number): any {
           auto_sync_new_schemas: S.optional(S.Boolean),
           auto_sync_schema_patterns: S.optional(S.NullOr(__S(672, __c42, 0))),
           job_inputs: S.optional(S.Unknown),
-          payload: S.optional(__S(864, __c54, 0)),
+          payload: S.optional(__S(880, __c55, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -2798,7 +2868,7 @@ function __c9(j: number): any {
           auto_sync_new_schemas: S.optional(S.Boolean),
           auto_sync_schema_patterns: S.optional(S.NullOr(__S(672, __c42, 0))),
           job_inputs: S.optional(S.Unknown),
-          payload: S.optional(__S(864, __c54, 0)),
+          payload: S.optional(__S(880, __c55, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3216,7 +3286,7 @@ function __c23(j: number): any {
           auto_sync_new_schemas: S.optional(S.Boolean),
           auto_sync_schema_patterns: S.optional(S.NullOr(__S(672, __c42, 0))),
           job_inputs: S.optional(S.Unknown),
-          payload: S.optional(__S(864, __c54, 0)),
+          payload: S.optional(__S(880, __c55, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3479,6 +3549,60 @@ function __c36(j: number): any {
         }).pipe(
           T.Http({
             method: "GET",
+            uri: "/api/projects/{project_id}/external_data_sources/overview/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "GetExternalDataSourcesOverviewRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          name: S.String,
+          label: S.NullOr(S.String),
+          status: S.NullOr(S.String),
+          should_sync: S.Boolean,
+          row_count: S.NullOr(S.Number),
+        }),
+      ).annotate({ identifier: "ExternalDataSourceOverviewTable" });
+    case 2:
+      return S.Array(__S(577, __c36, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.String,
+          source_type: S.String,
+          engine: S.NullOr(S.String),
+          access_method: S.String,
+          prefix: S.NullOr(S.String),
+          description: S.NullOr(S.String),
+          status: S.String,
+          latest_error: S.NullOr(S.String),
+          last_run_at: S.NullOr(S.String),
+          webhook_not_registered: S.Boolean,
+          user_access_level: S.NullOr(S.String),
+          schemas: __S(578, __c36, 2),
+        }),
+      ).annotate({ identifier: "ExternalDataSourceOverview" });
+    case 4:
+      return S.Array(__S(579, __c36, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          results: __S(580, __c36, 4),
+        }),
+      ).annotate({ identifier: "ExternalDataSourceOverviewResponse" });
+  }
+}
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
+        }).pipe(
+          T.Http({
+            method: "GET",
             uri: "/api/projects/{project_id}/external_data_sources/sync_state/",
             code: 200,
           }),
@@ -3492,7 +3616,7 @@ function __c36(j: number): any {
       ).annotate({ identifier: "ExternalDataSourceSyncState" });
   }
 }
-function __c37(j: number): any {
+function __c38(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3524,14 +3648,14 @@ function __c37(j: number): any {
         S.Struct({
           value: S.optional(S.Unknown),
           templating: S.optional(S.String),
-          bytecode: S.optional(__S(594, __c37, 2)),
+          bytecode: S.optional(__S(610, __c38, 2)),
           bytecode_contract: S.optional(S.String),
           order: S.optional(S.Number),
           transpiled: S.optional(S.Unknown),
         }),
       ).annotate({ identifier: "InputsItem" });
     case 4:
-      return S.Record(S.String, __S(595, __c37, 3));
+      return S.Record(S.String, __S(611, __c38, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -3551,18 +3675,18 @@ function __c37(j: number): any {
           supports_webhooks: S.Boolean,
           exists: S.Boolean,
           auto_creation_blocked_reason: S.NullOr(S.String),
-          hog_function: S.NullOr(__S(593, __c37, 1)),
+          hog_function: S.NullOr(__S(609, __c38, 1)),
           webhook_url: S.NullOr(S.String),
           schema_mapping: __S(448, __c28, 0),
-          inputs: S.optional(__S(596, __c37, 4)),
-          external_status: S.NullOr(__S(597, __c37, 5)),
+          inputs: S.optional(__S(612, __c38, 4)),
+          external_status: S.NullOr(__S(613, __c38, 5)),
           missing_events: S.optional(__S(672, __c42, 0)),
           missing_inputs: S.optional(__S(672, __c42, 0)),
         }),
       ).annotate({ identifier: "WebhookInfoResponse" });
   }
 }
-function __c38(j: number): any {
+function __c39(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3587,7 +3711,7 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "SuggestedTable" });
     case 3:
-      return S.Array(__S(610, __c38, 2));
+      return S.Array(__S(626, __c39, 2));
     case 4:
       return S.Array(S.Unknown);
     case 5:
@@ -3598,7 +3722,7 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "SourceVersionDeprecation" });
     case 6:
-      return S.Array(__S(613, __c38, 5));
+      return S.Array(__S(629, __c39, 5));
     case 7:
       return S.suspend(() =>
         S.Struct({
@@ -3612,7 +3736,7 @@ function __c38(j: number): any {
         }),
       ).annotate({ identifier: "SourceDocumentedTable" });
     case 8:
-      return S.Array(__S(615, __c38, 7));
+      return S.Array(__S(631, __c39, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
@@ -3623,7 +3747,7 @@ function __c38(j: number): any {
           existingSource: S.optional(S.NullOr(S.Boolean)),
           featureFlag: S.optional(S.NullOr(S.String)),
           featured: S.optional(S.NullOr(S.Boolean)),
-          fields: __S(609, __c38, 1),
+          fields: __S(625, __c39, 1),
           iconClassName: S.optional(S.NullOr(S.String)),
           iconPath: S.String,
           keywords: S.optional(S.NullOr(__S(672, __c42, 0))),
@@ -3631,59 +3755,27 @@ function __c38(j: number): any {
           name: S.String,
           permissionsCaption: S.optional(S.NullOr(S.String)),
           releaseStatus: S.optional(S.NullOr(S.String)),
-          suggestedTables: S.optional(S.NullOr(__S(611, __c38, 3))),
+          suggestedTables: S.optional(S.NullOr(__S(627, __c39, 3))),
           supportsColumnSelection: S.Boolean,
           unreleasedSource: S.optional(S.NullOr(S.Boolean)),
-          webhookFields: S.optional(S.NullOr(__S(612, __c38, 4))),
+          webhookFields: S.optional(S.NullOr(__S(628, __c39, 4))),
           webhookManualOnly: S.optional(S.NullOr(S.Boolean)),
           webhookSetupCaption: S.optional(S.NullOr(S.String)),
           versions: __S(672, __c42, 0),
           defaultVersion: S.String,
           apiDocsUrl: S.optional(S.NullOr(S.String)),
-          deprecatedVersions: __S(614, __c38, 6),
+          deprecatedVersions: __S(630, __c39, 6),
           cdcEngine: S.optional(S.NullOr(S.String)),
           supportsXmin: S.optional(S.Boolean),
-          tables: S.optional(S.NullOr(__S(616, __c38, 8))),
+          tables: S.optional(S.NullOr(__S(632, __c39, 8))),
         }),
       ).annotate({ identifier: "SourceConfigResponse" });
     case 10:
-      return S.Record(S.String, __S(617, __c38, 9));
+      return S.Record(S.String, __S(633, __c39, 9));
     case 11:
-      return S.suspend(() => __S(618, __c38, 10).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(634, __c39, 10).pipe(T.RawResponseRoot())).annotate({
         identifier: "GetExternalDataSourcesWizardResponse",
       });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          project_id: S.String.pipe(T.Label()),
-          compact: S.optional(S.Boolean.pipe(T.Query())),
-          include_schemas: S.optional(S.Boolean.pipe(T.Query())),
-          limit: S.optional(S.Number.pipe(T.Query())),
-          offset: S.optional(S.Number.pipe(T.Query())),
-          search: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/api/projects/{project_id}/external_data_sources/",
-            code: 200,
-          }),
-        ),
-      ).annotate({ identifier: "ListExternalDataSourcesRequest" });
-    case 1:
-      return S.Array(__S(481, __c30, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          count: S.optional(S.Number),
-          next: S.optional(S.NullOr(S.String)),
-          previous: S.optional(S.NullOr(S.String)),
-          results: S.optional(__S(625, __c39, 1)),
-        }),
-      ).annotate({ identifier: "PaginatedExternalDataSourceSerializersListOutput" });
   }
 }
 function __c40(j: number): any {
@@ -3734,6 +3826,38 @@ function __c43(j: number): any {
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
+          compact: S.optional(S.Boolean.pipe(T.Query())),
+          include_schemas: S.optional(S.Boolean.pipe(T.Query())),
+          limit: S.optional(S.Number.pipe(T.Query())),
+          offset: S.optional(S.Number.pipe(T.Query())),
+          search: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/api/projects/{project_id}/external_data_sources/",
+            code: 200,
+          }),
+        ),
+      ).annotate({ identifier: "ListExternalDataSourcesRequest" });
+    case 1:
+      return S.Array(__S(481, __c30, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          count: S.optional(S.Number),
+          next: S.optional(S.NullOr(S.String)),
+          previous: S.optional(S.NullOr(S.String)),
+          results: S.optional(__S(689, __c43, 1)),
+        }),
+      ).annotate({ identifier: "PaginatedExternalDataSourceSerializersListOutput" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          project_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
             method: "GET",
@@ -3757,14 +3881,14 @@ function __c43(j: number): any {
         }),
       ).annotate({ identifier: "ExternalDataSourceConnectionOption" });
     case 2:
-      return S.Array(__S(689, __c43, 1));
+      return S.Array(__S(705, __c44, 1));
     case 3:
-      return S.suspend(() => __S(690, __c43, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(706, __c44, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListExternalDataSourcesConnectionsResponse",
       });
   }
 }
-function __c44(j: number): any {
+function __c45(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3787,14 +3911,14 @@ function __c44(j: number): any {
         }),
       ).annotate({ identifier: "DirectConnectionSourceOption" });
     case 2:
-      return S.Array(__S(705, __c44, 1));
+      return S.Array(__S(721, __c45, 1));
     case 3:
-      return S.suspend(() => __S(706, __c44, 2).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(722, __c45, 2).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListExternalDataSourcesDirectConnectionOptionsResponse",
       });
   }
 }
-function __c45(j: number): any {
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3833,7 +3957,7 @@ function __c45(j: number): any {
           created_by: S.NullOr(S.Number),
           finished_at: S.NullOr(S.String),
           status: S.String,
-          schema: __S(721, __c45, 1),
+          schema: __S(737, __c46, 1),
           rows_synced: S.NullOr(S.Number),
           latest_error: S.NullOr(S.String),
           workflow_run_id: S.NullOr(S.String),
@@ -3843,14 +3967,14 @@ function __c45(j: number): any {
         }),
       ).annotate({ identifier: "ExternalDataJobSerializers" });
     case 3:
-      return S.Array(__S(722, __c45, 2));
+      return S.Array(__S(738, __c46, 2));
     case 4:
-      return S.suspend(() => __S(723, __c45, 3).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(739, __c46, 3).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListExternalDataSourcesJobsResponse",
       });
   }
 }
-function __c46(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3869,12 +3993,12 @@ function __c46(j: number): any {
     case 1:
       return S.Array(__S(176, __c11, 0));
     case 2:
-      return S.suspend(() => __S(737, __c46, 1).pipe(T.RawResponseRoot())).annotate({
+      return S.suspend(() => __S(753, __c47, 1).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListExternalDataSourcesStoredCredentialsResponse",
       });
   }
 }
-function __c47(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3890,7 +4014,7 @@ function __c47(j: number): any {
           auto_sync_new_schemas: S.optional(S.Boolean),
           auto_sync_schema_patterns: S.optional(S.NullOr(__S(672, __c42, 0))),
           job_inputs: S.optional(S.Unknown),
-          payload: S.optional(__S(864, __c54, 0)),
+          payload: S.optional(__S(880, __c55, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -3901,7 +4025,7 @@ function __c47(j: number): any {
       ).annotate({ identifier: "UpdateExternalDataSourceRequest" });
   }
 }
-function __c48(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3919,7 +4043,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "UpdateExternalDataSourcesDestinationsPartialRequest" });
   }
 }
-function __c49(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3935,7 +4059,7 @@ function __c49(j: number): any {
           auto_sync_new_schemas: S.optional(S.Boolean),
           auto_sync_schema_patterns: S.optional(S.NullOr(__S(672, __c42, 0))),
           job_inputs: S.optional(S.Unknown),
-          payload: S.optional(__S(864, __c54, 0)),
+          payload: S.optional(__S(880, __c55, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -3946,7 +4070,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "UpdateExternalDataSourcesPartialRequest" });
   }
 }
-function __c50(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3965,7 +4089,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "UpdateExternalDataSourcesRevenueAnalyticsConfigPartialRequest" });
   }
 }
-function __c51(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3976,13 +4100,13 @@ function __c51(j: number): any {
         }),
       ).annotate({ identifier: "CatalogDescriptionHint" });
     case 1:
-      return S.Array(__S(816, __c51, 0));
+      return S.Array(__S(832, __c52, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           id: S.String.pipe(T.Label()),
-          descriptions: __S(817, __c51, 1),
+          descriptions: __S(833, __c52, 1),
         }).pipe(
           T.Http({
             method: "POST",
@@ -3999,7 +4123,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "CatalogHintsResponse" });
   }
 }
-function __c52(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4028,7 +4152,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "CdcPrerequisitesResponse" });
   }
 }
-function __c53(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4044,7 +4168,7 @@ function __c53(j: number): any {
           auto_sync_new_schemas: S.optional(S.Boolean),
           auto_sync_schema_patterns: S.optional(S.NullOr(__S(672, __c42, 0))),
           job_inputs: S.optional(S.Unknown),
-          payload: S.optional(__S(864, __c54, 0)),
+          payload: S.optional(__S(880, __c55, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4055,7 +4179,7 @@ function __c53(j: number): any {
       ).annotate({ identifier: "CreateExternalDataSourcesCheckCdcPrerequisitesForSourceRequest" });
   }
 }
-function __c54(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4065,7 +4189,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "SourceUpdatePayload" });
   }
 }
-function __c55(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -4073,7 +4197,7 @@ function __c55(j: number): any {
       });
   }
 }
-function __c56(j: number): any {
+function __c57(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, /*@__PURE__*/ S.String.pipe(/*@__PURE__*/ T.SensitiveValue({})));
@@ -4082,7 +4206,7 @@ function __c56(j: number): any {
         S.Struct({
           project_id: S.String.pipe(T.Label()),
           source_type: S.String,
-          credentials: __S(896, __c56, 0),
+          credentials: __S(912, __c57, 0),
           api_version: S.optional(S.NullOr(S.String)),
         }).pipe(
           T.Http({
@@ -4094,7 +4218,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "CreateExternalDataSourcesCredentialAccountRequest" });
   }
 }
-function __c57(j: number): any {
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4108,16 +4232,16 @@ function __c57(j: number): any {
         }),
       ).annotate({ identifier: "IntegrationAccount" });
     case 1:
-      return S.Array(__S(912, __c57, 0));
+      return S.Array(__S(928, __c58, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          accounts: __S(913, __c57, 1),
+          accounts: __S(929, __c58, 1),
         }),
       ).annotate({ identifier: "IntegrationAccountsResponse" });
   }
 }
-function __c58(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
