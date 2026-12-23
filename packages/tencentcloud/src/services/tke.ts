@@ -2243,6 +2243,8 @@ export interface Cluster {
   IsHighAvailability?: boolean | undefined;
   ClusterCategory?: string | null | undefined;
   SecurityModeConfig?: SecurityModeConfig | undefined;
+  MasterUSG?: string | undefined;
+  ClbId?: string | undefined;
 }
 export type ClusterList = Array<Cluster>;
 export interface DescribeClustersResponse {
@@ -10304,6 +10306,8 @@ function __c26(j: number): any {
           IsHighAvailability: S.optional(S.Boolean),
           ClusterCategory: S.optional(S.NullOr(S.String)),
           SecurityModeConfig: S.optional(__S(576, __c18, 0)),
+          MasterUSG: S.optional(S.String),
+          ClbId: S.optional(S.String),
         }),
       ).annotate({ identifier: "Cluster" });
     case 3:
