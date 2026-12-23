@@ -1,10 +1,14 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import * as Context from "effect/Context";
+import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as S from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as TestClock from "effect/testing/TestClock";
 import { describe, expect, test } from "vitest";
 import {
   GqlTransport,
@@ -28,6 +32,7 @@ import {
 } from "../src/graphql.ts";
 import { Query } from "../src/query.ts";
 import * as ResponseValidation from "../src/response-validation.ts";
+import type { Policy } from "../src/retry.ts";
 
 type UserRow = {
   email: string;
@@ -558,6 +563,73 @@ describe("malformed responses fail with typed errors", () => {
     expect(error).toBeInstanceOf(UnknownGraphQLError);
     expect((error as UnknownGraphQLError).path).toEqual(["ping", 0]);
     expect((error as UnknownGraphQLError).locations).toEqual([{ line: 1, column: 2 }]);
+  });
+});
+
+describe("queries retry under the SDK's retry policy", () => {
+  class RateLimited extends S.TaggedError<RateLimited>()("RateLimited", errorFields) {}
+  const errors = [
+    errorSpec(RateLimited, "RateLimited", [{ code: "RATE_LIMITED" }], {
+      retryable: true,
+      global: true,
+    }),
+  ];
+  class TestRetry extends Context.Service<TestRetry, Policy>()("TestRetry") {}
+  const limited = (retryAfter?: string): GraphQLResponse => ({
+    data: null,
+    errors: [{ message: "slow down", extensions: { code: "RATE_LIMITED" } }],
+    status: 429,
+    ...(retryAfter === undefined ? {} : { headers: { "retry-after": retryAfter } }),
+  });
+  const run = (
+    responses: ReadonlyArray<GraphQLResponse>,
+    options: { kind?: "query" | "mutation"; policy?: Policy } = {},
+  ) => {
+    const times: number[] = [];
+    const transport = Layer.succeed(GqlTransport, {
+      execute: () =>
+        Effect.clockWith((clock) => {
+          times.push(clock.currentTimeMillisUnsafe());
+          return Effect.succeed(responses[Math.min(times.length - 1, responses.length - 1)]!);
+        }),
+      retry: TestRetry,
+    });
+    const layer =
+      options.policy === undefined
+        ? transport
+        : Layer.merge(transport, Layer.succeed(TestRetry, options.policy));
+    const program = Query.fn(() =>
+      rootLeaf<boolean>(options.kind ?? "query", "ping", false, {}, {}, errors),
+    )();
+    return Effect.runPromise(
+      Effect.gen(function* () {
+        const fiber = yield* Effect.forkChild(Effect.result(program));
+        yield* TestClock.adjust(Duration.hours(1));
+        return { result: yield* Fiber.join(fiber), times };
+      }).pipe(Effect.provide(Layer.mergeAll(layer, TestClock.layer()))),
+    );
+  };
+
+  test("the default policy makes 3 attempts", async () => {
+    const { result, times } = await run([limited()]);
+    expect(result._tag).toBe("Failure");
+    expect(times).toHaveLength(3);
+  });
+
+  test("a retry waits at least the server's Retry-After", async () => {
+    const { result, times } = await run([limited("5"), { data: { ping: true } }]);
+    expect(result).toMatchObject({ _tag: "Success", success: true });
+    expect(times[1]! - times[0]!).toBeGreaterThanOrEqual(5_000);
+  });
+
+  test("a policy under the transport's retry tag replaces the default", async () => {
+    const { times } = await run([limited()], { policy: { while: () => false } });
+    expect(times).toHaveLength(1);
+  });
+
+  test("mutations are never retried", async () => {
+    const { times } = await run([limited()], { kind: "mutation" });
+    expect(times).toHaveLength(1);
   });
 });
 
