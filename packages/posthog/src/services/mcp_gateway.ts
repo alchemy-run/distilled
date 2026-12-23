@@ -344,6 +344,8 @@ export type ConnectionStateEnum =
 export interface MCPServiceAccountServer {
   /** Gateway server granted to the agent. */
   id: string;
+  /** The member's connection behind this grant. Scout settings send it as `connection_id` to choose whose connection a scout uses. Null when the grant has no credential. */
+  connection_id: string | null;
   /** The member whose connection the agent uses. */
   shared_by: UserBasic;
   /** 'personal' lets the agent use this connection only when working for the member who shared it. 'team' lets it use the connection for the whole project's agent runs. * `personal` - Personal * `team` - Team */
@@ -1987,6 +1989,7 @@ function __c36(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.String,
+          connection_id: S.NullOr(S.String),
           shared_by: __S(272, __c34, 0),
           scope: S.String,
           name: S.String,

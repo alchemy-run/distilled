@@ -618,7 +618,7 @@ export interface CreateExperimentRequest {
   feature_flag_key: string;
   /** Feature-flag config for the experiment, in the flag's own filters shape. The linked flag is the source of truth for variants, rollout, aggregation, payloads, and experience continuity: send config here instead of the deprecated `parameters` keys. On a running experiment, also send `update_feature_flag_params=true`. Cannot be combined with the key of a pre-existing feature flag on create (the experiment links to it as-is). */
   feature_flag?: ExperimentFeatureFlagInput | undefined;
-  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule, and never changes the flag. */
+  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule. Pausing, resuming or shipping the experiment changes only this rule on the flag. */
   feature_flag_rule_id?: string | null | undefined;
   /** ID of a holdout group to exclude from the experiment. */
   holdout_id?: number | null | undefined;
@@ -1788,6 +1788,17 @@ export type ExperimentOutputPrimaryMetricsOrderedUuidsList = Array<string>;
 /** Display order of the secondary metrics, as metric uuids. This is a display hint only: a metric not in the list renders after the listed ones in stored order, and an entry that matches no metric is ignored. Send it only to reorder metrics. Adding or removing metrics does not need it. */
 export type ExperimentOutputSecondaryMetricsOrderedUuidsList = Array<string>;
 export type ExperimentStatusEnum = "draft" | "running" | "paused" | "exposure_frozen" | "stopped";
+export interface ExperimentRuleVariant {
+  key: string;
+  /** The variant's share of the users that the rule enrolls. */
+  split_percent: number;
+}
+export type ExperimentRuleAtLaunchVariantsList = Array<ExperimentRuleVariant>;
+export interface ExperimentRuleAtLaunch {
+  /** The percentage of the users that the rule targets who enter the experiment. */
+  rollout_percentage: number;
+  variants: ExperimentRuleAtLaunchVariantsList;
+}
 /** * `flag_off_while_running` - Flag Off While Running * `variant_shipped_while_running` - Variant Shipped While Running * `flag_live_after_end` - Flag Live After End * `flag_live_before_launch` - Flag Live Before Launch * `bias_risk_multiple_excluded` - Bias Risk Multiple Excluded * `multiple_variants_share` - Multiple Variants Share * `no_metric` - No Metric * `metric_event_not_ingested` - Metric Event Not Ingested * `metric_uses_feature_flag_called` - Metric Uses Feature Flag Called * `metric_cannot_compile` - Metric Cannot Compile * `metric_calculation_failed` - Metric Calculation Failed * `metric_all_zero` - Metric All Zero * `exposure_criteria_cannot_match` - Exposure Criteria Cannot Match * `exposure_filter_on_dynamic_cohort` - Exposure Filter On Dynamic Cohort * `srm` - Sample Ratio Mismatch * `zero_exposures` - Zero Exposures * `test_account_filter_removes_exposures` - Test Account Filter Removes Exposures * `unserved_variant_exposures` - Unserved Variant Exposures * `events_billing_limit` - Events Billing Limit * `feature_flags_billing_limit` - Feature Flags Billing Limit * `forced_variant_release_condition` - Forced Variant Release Condition * `flag_variants_mismatch` - Flag Variants Mismatch * `split_changed_mid_run` - Split Changed Mid Run * `bucketing_changed_mid_run` - Bucketing Changed Mid Run * `release_conditions_changed_mid_run` - Release Conditions Changed Mid Run * `new_flag_no_traffic` - New Flag No Traffic * `early_significance` - Early Significance * `metrics_not_matured` - Metrics Not Matured * `result_ready` - Result Ready * `secondary_significance` - Secondary Significance * `flag_shared` - Flag Shared * `stale_experiment` - Stale Experiment * `exposure_rows_left_out` - Exposure Rows Left Out * `pre_exposure_difference` - Pre Exposure Difference * `rule_changed_since_launch` - Rule Changed Since Launch */
 export type ExperimentHealthFindingCodeEnum =
   | "flag_off_while_running"
@@ -2178,7 +2189,7 @@ export interface ExperimentOutput {
   /** Unique key for the experiment's feature flag. Letters, numbers, hyphens, and underscores only. Search existing flags with the feature-flag-get-all tool first -- reuse an existing flag when possible. */
   feature_flag_key?: string | undefined;
   feature_flag?: MinimalFeatureFlag | undefined;
-  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule, and never changes the flag. */
+  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule. Pausing, resuming or shipping the experiment changes only this rule on the flag. */
   feature_flag_rule_id?: string | null | undefined;
   holdout?: ExperimentHoldout | undefined;
   /** ID of a holdout group to exclude from the experiment. */
@@ -2234,6 +2245,10 @@ export interface ExperimentOutput {
   status?: ExperimentStatusEnum | undefined;
   /** Whether the experiment uses any legacy-engine metrics (ExperimentTrendsQuery or ExperimentFunnelsQuery). Used to flag legacy experiments and gate actions that don't support them, such as duplicate and copy-to-project. */
   is_legacy?: boolean | undefined;
+  /** For an experiment on a feature flag rule, the key of the variant that was shipped. Shipping replaces the rule with a release of that variant's value. Null for every other experiment, and until a variant is shipped. */
+  rule_shipped_variant_key: string | null;
+  /** For a launched experiment on a feature flag rule, the rule's rollout percentage and variant split when the experiment launched, which the results analyse. It stays after the rule is changed or shipped. Null for every other experiment. */
+  rule_at_launch: ExperimentRuleAtLaunch | null;
   /** Whether enrollment can be frozen right now: the experiment must be running (not draft, paused, stopped, or already frozen) and its feature flag must have release conditions that a person cohort can narrow (no group aggregation, no holdout, no early access conditions). */
   can_freeze_exposure?: boolean | undefined;
   /** The event exposures are counted on when the experiment doesn't configure a custom one: `$experiment_exposure` if the experiment started at or after the deployment's cutoff (2026-09-01 UTC on PostHog Cloud, none by default on self-hosted instances), otherwise `$feature_flag_called`. Resolved server-side so clients display the same event the results queries read. For a draft, this is what the experiment would resolve to if launched now. */
@@ -2404,7 +2419,7 @@ export interface CreateExperimentsRecalculateTimeseriesRequest {
   end_date?: string | null | undefined;
   /** Unique key for the experiment's feature flag. Letters, numbers, hyphens, and underscores only. Search existing flags with the feature-flag-get-all tool first -- reuse an existing flag when possible. */
   feature_flag_key?: string | undefined;
-  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule, and never changes the flag. */
+  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule. Pausing, resuming or shipping the experiment changes only this rule on the flag. */
   feature_flag_rule_id?: string | null | undefined;
   /** ID of a holdout group to exclude from the experiment. */
   holdout_id?: number | null | undefined;
@@ -3094,6 +3109,8 @@ export interface CreateExperimentsShipVariantRequest {
   set_repository_as_team_default?: boolean | undefined;
   /** The key of the variant to ship. */
   variant_key?: string | undefined;
+  /** Required for an experiment on a flag rule. Send the feature_flag.version you reviewed (0 if null). If the flag changed, fetch the experiment again and confirm the new release before retrying. */
+  feature_flag_version?: number | undefined;
   /** If true, prepend a release condition to the feature flag that rolls the variant out to 100% of users, overriding any existing release conditions on the flag. If false (default), only update the variant distribution -- existing release conditions are preserved and the variant is served only to users who already match them. */
   release_to_everyone?: boolean | undefined;
 }
@@ -3185,7 +3202,7 @@ export interface ExperimentsCreateExposureCohortForExperimentCreateRequest {
   end_date?: string | null | undefined;
   /** Unique key for the experiment's feature flag. Letters, numbers, hyphens, and underscores only. Search existing flags with the feature-flag-get-all tool first -- reuse an existing flag when possible. */
   feature_flag_key?: string | undefined;
-  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule, and never changes the flag. */
+  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule. Pausing, resuming or shipping the experiment changes only this rule on the flag. */
   feature_flag_rule_id?: string | null | undefined;
   /** ID of a holdout group to exclude from the experiment. */
   holdout_id?: number | null | undefined;
@@ -3310,7 +3327,7 @@ export interface ExperimentsDuplicateCreateRequest {
   end_date?: string | null | undefined;
   /** Unique key for the experiment's feature flag. Letters, numbers, hyphens, and underscores only. Search existing flags with the feature-flag-get-all tool first -- reuse an existing flag when possible. */
   feature_flag_key?: string | undefined;
-  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule, and never changes the flag. */
+  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule. Pausing, resuming or shipping the experiment changes only this rule on the flag. */
   feature_flag_rule_id?: string | null | undefined;
   /** ID of a holdout group to exclude from the experiment. */
   holdout_id?: number | null | undefined;
@@ -3882,6 +3899,12 @@ export interface ExperimentBasic {
   status: ExperimentStatusEnum;
   /** Whether the experiment uses any legacy-engine metrics (ExperimentTrendsQuery or ExperimentFunnelsQuery). Used to flag legacy experiments and gate actions that don't support them, such as duplicate and copy-to-project. */
   is_legacy: boolean;
+  /** For an experiment on a feature flag rule, the key of the variant that was shipped. Shipping replaces the rule with a release of that variant's value. Null for every other experiment, and until a variant is shipped. */
+  rule_shipped_variant_key: string | null;
+  /** For a launched experiment on a feature flag rule, the rule's rollout percentage and variant split when the experiment launched, which the results analyse. It stays after the rule is changed or shipped. Null for every other experiment. */
+  rule_at_launch: ExperimentRuleAtLaunch | null;
+  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule. Pausing, resuming or shipping the experiment changes only this rule on the flag. */
+  feature_flag_rule_id?: string | null | undefined;
   /** The effective access level the user has for this object */
   user_access_level: string | null;
   /** Organizational tags for this experiment (up to 100, 255 characters each). */
@@ -3921,7 +3944,7 @@ export interface UpdateExperimentRequest {
   feature_flag_key: string;
   /** Feature-flag config for the experiment, in the flag's own filters shape. The linked flag is the source of truth for variants, rollout, aggregation, payloads, and experience continuity: send config here instead of the deprecated `parameters` keys. On a running experiment, also send `update_feature_flag_params=true`. Cannot be combined with the key of a pre-existing feature flag on create (the experiment links to it as-is). */
   feature_flag?: ExperimentFeatureFlagInput | undefined;
-  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule, and never changes the flag. */
+  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule. Pausing, resuming or shipping the experiment changes only this rule on the flag. */
   feature_flag_rule_id?: string | null | undefined;
   /** ID of a holdout group to exclude from the experiment. */
   holdout_id?: number | null | undefined;
@@ -4007,7 +4030,7 @@ export interface UpdateExperimentsPartialRequest {
   feature_flag_key?: string | undefined;
   /** Feature-flag config for the experiment, in the flag's own filters shape. The linked flag is the source of truth for variants, rollout, aggregation, payloads, and experience continuity: send config here instead of the deprecated `parameters` keys. On a running experiment, also send `update_feature_flag_params=true`. Cannot be combined with the key of a pre-existing feature flag on create (the experiment links to it as-is). */
   feature_flag?: ExperimentFeatureFlagInput | undefined;
-  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule, and never changes the flag. */
+  /** The experiment rule that this experiment runs on, when its feature flag has rules. Null for every other experiment. Set it only on create, together with the feature_flag_key of an existing flag with rules. When that flag has one experiment rule, it can be left out. The experiment then counts exposures on the $experiment_exposure events of this rule. Pausing, resuming or shipping the experiment changes only this rule on the flag. */
   feature_flag_rule_id?: string | null | undefined;
   /** ID of a holdout group to exclude from the experiment. */
   holdout_id?: number | null | undefined;
@@ -4173,7 +4196,7 @@ export const createExperimentsMetricsRecalculation: API.OperationMethod<
 }));
 
 export type CreateExperimentsPauseError = Forbidden | NotFound | PosthogOpError;
-/** Pause a running experiment. Deactivates the linked feature flag so it is no longer returned by the /decide endpoint. Users fall back to the application default (typically the control experience), and no new exposure events are recorded (i.e. $feature_flag_called is not fired). Returns 400 if the experiment is not running or is already paused. */
+/** Pause a running experiment. Deactivates the linked feature flag so it is no longer returned by the /decide endpoint. Users fall back to the application default (typically the control experience), and no new exposure events are recorded (i.e. $feature_flag_called is not fired). Returns 400 if the experiment is not running or is already paused. An experiment on a feature flag rule pauses only its rule. The flag stays on and serves its other rules, and the users that the rule targets get the flag's default value. Also returns 400 when the users who miss the rule's rollout go on to rules below it that run experiments that have not ended. */
 export const createExperimentsPause: API.OperationMethod<
   CreateExperimentsPauseRequest,
   ExperimentOutput,
@@ -4267,7 +4290,7 @@ export const createExperimentsSetupContext: API.OperationMethod<
 }));
 
 export type CreateExperimentsShipVariantError = BadRequest | Forbidden | NotFound | PosthogOpError;
-/** Ship a variant and (optionally) end the experiment. Updates the feature flag so the selected variant gets 100% of the variant distribution. By default, existing release conditions on the flag are preserved untouched -- the variant is served only to users who already match them. Pass ``release_to_everyone: true`` to also prepend a catch-all release condition that rolls the variant out to 100% of users (overrides any existing release conditions on the flag). Can be called on both running and stopped experiments. If the experiment is still running, it will also be ended (end_date set and status marked as stopped). If the experiment has already ended, only the flag is rewritten - this supports the "end first, ship later" workflow. If an approval policy requires review before changes on the flag take effect, the API returns 409 with a change_request_id. The experiment is NOT ended until the change request is approved and the user retries. Returns 400 if the experiment is in draft state, the variant_key is not found on the flag, or the experiment has no linked feature flag. */
+/** Ship a variant and (optionally) end the experiment. Updates the feature flag so the selected variant gets 100% of the variant distribution. By default, existing release conditions on the flag are preserved untouched -- the variant is served only to users who already match them. Pass ``release_to_everyone: true`` to also prepend a catch-all release condition that rolls the variant out to 100% of users (overrides any existing release conditions on the flag). Can be called on both running and stopped experiments. If the experiment is still running, it will also be ended (end_date set and status marked as stopped). If the experiment has already ended, only the flag is rewritten - this supports the "end first, ship later" workflow. If an approval policy requires review before changes on the flag take effect, the API returns 409 with a change_request_id. The experiment is NOT ended until the change request is approved and the user retries. Returns 400 if the experiment is in draft state, the variant_key is not found on the flag, or the experiment has no linked feature flag. An experiment on a feature flag rule ships differently: a release of the variant's value replaces the rule for everyone it targets. This requires feature_flag_version. A changed flag returns 409 so the caller can review the new configuration before shipping. Shipping leaves an inactive flag off. The flag's other rules don't change. ``release_to_everyone`` returns 400 for it. It also returns 400 when the rule has a holdout, when the users who miss the rule's rollout go on to rules below it that run experiments that have not ended, and when a variant was already shipped. While an approval policy for flags is enabled, it returns 400 and opens no change request. */
 export const createExperimentsShipVariant: API.OperationMethod<
   CreateExperimentsShipVariantRequest,
   ExperimentOutput,
@@ -4481,7 +4504,7 @@ export const experimentsResetCreate: API.OperationMethod<
 }));
 
 export type ExperimentsResumeCreateError = Forbidden | NotFound | PosthogOpError;
-/** Resume a paused experiment. Reactivates the linked feature flag so it is returned by /decide again. Users are re-bucketed deterministically into the same variants they had before the pause, and exposure tracking resumes. Returns 400 if the experiment is not running or is not paused. */
+/** Resume a paused experiment. Reactivates the linked feature flag so it is returned by /decide again. Users are re-bucketed deterministically into the same variants they had before the pause, and exposure tracking resumes. Returns 400 if the experiment is not running or is not paused. An experiment on a feature flag rule resumes only its rule. Also returns 400 when the flag is off, and when the users who miss the rule's rollout go on to rules below it that run experiments that have not ended. */
 export const experimentsResumeCreate: API.OperationMethod<
   ExperimentsResumeCreateRequest,
   ExperimentOutput,
@@ -5336,6 +5359,7 @@ function __c6(j: number): any {
           repository: S.optional(S.NullOr(S.String)),
           set_repository_as_team_default: S.optional(S.Boolean),
           variant_key: S.optional(S.String),
+          feature_flag_version: S.optional(S.Number),
           release_to_everyone: S.optional(S.Boolean),
         }).pipe(
           T.Http({
@@ -6224,6 +6248,22 @@ function __c29(j: number): any {
           user_access_level: S.optional(S.NullOr(S.String)),
         }),
       ).annotate({ identifier: "ExperimentHoldout" });
+    case 6:
+      return S.suspend(() =>
+        S.Struct({
+          key: S.String,
+          split_percent: S.Number,
+        }),
+      ).annotate({ identifier: "ExperimentRuleVariant" });
+    case 7:
+      return S.Array(__S(934, __c29, 6));
+    case 8:
+      return S.suspend(() =>
+        S.Struct({
+          rollout_percentage: S.Number,
+          variants: __S(935, __c29, 7),
+        }),
+      ).annotate({ identifier: "ExperimentRuleAtLaunch" });
   }
 }
 function __c30(j: number): any {
@@ -6285,6 +6325,8 @@ function __c30(j: number): any {
           version: S.optional(S.NullOr(S.Number)),
           status: S.optional(S.String),
           is_legacy: S.optional(S.Boolean),
+          rule_shipped_variant_key: S.NullOr(S.String),
+          rule_at_launch: S.NullOr(__S(936, __c29, 8)),
           can_freeze_exposure: S.optional(S.Boolean),
           resolved_exposure_event: S.optional(S.String),
           health: S.NullOr(__S(912, __c28, 16)),
@@ -6744,6 +6786,9 @@ function __c45(j: number): any {
           conclusion_comment: S.optional(S.NullOr(S.String)),
           status: S.String,
           is_legacy: S.Boolean,
+          rule_shipped_variant_key: S.NullOr(S.String),
+          rule_at_launch: S.NullOr(__S(936, __c29, 8)),
+          feature_flag_rule_id: S.optional(S.NullOr(S.String)),
           user_access_level: S.NullOr(S.String),
           tags: S.optional(__S(768, __c24, 0)),
         }),

@@ -179,6 +179,7 @@ export interface CreateCommentRequest {
   item_context?: unknown | undefined;
   deleted?: boolean | null | undefined;
   mentions?: CreateCommentRequestMentionsList | undefined;
+  /** Path of a page in the PostHog app that mention emails and events link to, such as '/insights/abc#panel=discussion'. Must start with a single '/'. A '#' fragment is allowed, a '?' query is not, so '/replay/abc?t=30' is refused. Must not contain '@', '\' or whitespace. */
   slug?: string | undefined;
   /** Whether this comment is an actionable task that can be marked complete. Tasks render with a checkbox in the UI and can be filtered as a separate kind. Cannot be set on replies (source_comment) or emoji reactions. Immutable after creation. */
   is_task?: boolean | undefined;
@@ -305,6 +306,7 @@ export interface UpdateCommentRequest {
   item_context?: unknown | undefined;
   deleted?: boolean | null | undefined;
   mentions?: UpdateCommentRequestMentionsList | undefined;
+  /** Path of a page in the PostHog app that mention emails and events link to, such as '/insights/abc#panel=discussion'. Must start with a single '/'. A '#' fragment is allowed, a '?' query is not, so '/replay/abc?t=30' is refused. Must not contain '@', '\' or whitespace. */
   slug?: string | undefined;
   /** Whether this comment is an actionable task that can be marked complete. Tasks render with a checkbox in the UI and can be filtered as a separate kind. Cannot be set on replies (source_comment) or emoji reactions. Immutable after creation. */
   is_task?: boolean | undefined;
@@ -324,6 +326,7 @@ export interface UpdateCommentsPartialRequest {
   item_context?: unknown | undefined;
   deleted?: boolean | null | undefined;
   mentions?: UpdateCommentsPartialRequestMentionsList | undefined;
+  /** Path of a page in the PostHog app that mention emails and events link to, such as '/insights/abc#panel=discussion'. Must start with a single '/'. A '#' fragment is allowed, a '?' query is not, so '/replay/abc?t=30' is refused. Must not contain '@', '\' or whitespace. */
   slug?: string | undefined;
   /** Whether this comment is an actionable task that can be marked complete. Tasks render with a checkbox in the UI and can be filtered as a separate kind. Cannot be set on replies (source_comment) or emoji reactions. Immutable after creation. */
   is_task?: boolean | undefined;
