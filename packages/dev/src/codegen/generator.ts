@@ -103,12 +103,11 @@ export const errorCategories = (
   if (typeof status === "number") {
     if (status === 401 || status === 403) add("AuthError");
     else if (status === 402) add("QuotaError");
+    else if (status === 404 || status === 410) add("NotFoundError");
     else if (
       status === 400 ||
-      status === 404 ||
       status === 405 ||
       status === 406 ||
-      status === 410 ||
       status === 413 ||
       status === 415 ||
       status === 422

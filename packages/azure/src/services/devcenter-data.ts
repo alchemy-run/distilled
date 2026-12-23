@@ -41,7 +41,7 @@ export class CustomizationGroupNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/code": "DevBoxCustomizationGroupNotFound" } }],
   )
 {
@@ -59,7 +59,7 @@ export class CustomizationTaskNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { matches: "^$" } }],
   )
 {
@@ -77,7 +77,7 @@ export class DevBoxActionNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/title": "Not Found" } }],
   )
 {
@@ -95,7 +95,7 @@ export class DevBoxNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/error/code": "DevBoxNotFound" } }],
   )
 {
@@ -113,7 +113,7 @@ export class DevBoxOperationNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/title": "Not Found" } }],
   )
 {
@@ -131,7 +131,7 @@ export class DevBoxScheduleNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/code": "ScheduleNotFound" } }],
   )
 {
@@ -149,7 +149,7 @@ export class DevBoxSnapshotNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/code": "SnapshotNotFound" } }],
   )
 {
@@ -167,7 +167,7 @@ export class EnvironmentDefinitionNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [
       { body: { "/error/code": "EnvironmentDefinitionNotFound" } },
       { body: { "/error/details/0/code": "EnvironmentDefinitionNotFound" } },
@@ -188,7 +188,7 @@ export class EnvironmentNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/error/code": "EnvironmentNotFound" } }],
   )
 {
@@ -206,7 +206,7 @@ export class ImageBuildLogNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/error/code": "ImageBuildLogIdNotFound" } }],
   )
 {
@@ -245,7 +245,7 @@ export class OperationStatusNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/title": "Not Found" } }],
   )
 {
@@ -263,7 +263,7 @@ export class PoolNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/error/code": "PoolNotFound" } }],
   )
 {

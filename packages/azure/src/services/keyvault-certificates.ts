@@ -40,7 +40,7 @@ export class CertificateContactsNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/error/code": "ContactsNotFound" } }],
   )
 {
@@ -58,7 +58,7 @@ export class CertificateIssuerNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/error/code": "CertificateIssuerNotFound" } }],
   )
 {
@@ -76,7 +76,7 @@ export class CertificateNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/error/code": "CertificateNotFound" } }],
   )
 {
@@ -94,7 +94,7 @@ export class PendingCertificateNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/error/code": "PendingCertificateNotFound" } }],
   )
 {

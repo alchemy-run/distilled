@@ -76,7 +76,7 @@ export class ActionModuleNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, message: "Not Found" },
       { status: 404, message: "Tenant does not exist." },
@@ -118,7 +118,7 @@ export class ClientNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1664, __c52, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/errorCode": "inexistent_client" } }],
   )
 {
@@ -154,7 +154,7 @@ export class ClientProfileNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "Client profile not found" } }],
   )
 {
@@ -235,7 +235,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -278,7 +278,7 @@ export class OrganizationClientNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1664, __c52, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, message: { includes: "No client found by that id" } },
       { status: 404, message: { includes: "No client association found" } },
@@ -301,7 +301,7 @@ export class OrganizationNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(1664, __c52, 0)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "No organization found by that id" } }],
   )
 {
@@ -337,7 +337,7 @@ export class RateLimitPolicyNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "not found" } }],
   )
 {
@@ -372,7 +372,7 @@ export class UserAttributeProfileNotFound
       errorCode: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { includes: "User attribute profile not found" } }],
   )
 {

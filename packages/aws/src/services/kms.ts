@@ -428,7 +428,7 @@ export class NotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "NotFound", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TagException
   extends /*@__PURE__*/ S.TaggedError<TagException>()(
     "TagException",

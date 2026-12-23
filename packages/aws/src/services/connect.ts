@@ -122,7 +122,7 @@ export class ContactFlowNotPublishedException
     "ContactFlowNotPublishedException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ContactNotFoundException
   extends /*@__PURE__*/ S.TaggedError<ContactNotFoundException>()(
     "ContactNotFoundException",
@@ -131,7 +131,7 @@ export class ContactNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ContactNotFoundException", httpResponseCode: 410 }),
       /*@__PURE__*/ T.HttpError(410),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ContactNotTerminatedException
   extends /*@__PURE__*/ S.TaggedError<ContactNotTerminatedException>()(
     "ContactNotTerminatedException",
@@ -258,7 +258,7 @@ export class OutputTypeNotFoundException
     "OutputTypeNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class PropertyValidationException
   extends /*@__PURE__*/ S.TaggedError<PropertyValidationException>()(
     "PropertyValidationException",
@@ -295,7 +295,7 @@ export class ResourceNotFoundException
     "ResourceNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceNotReadyException
   extends /*@__PURE__*/ S.TaggedError<ResourceNotReadyException>()(
     "ResourceNotReadyException",
@@ -335,7 +335,7 @@ export class UserNotFoundException
     "UserNotFoundException",
     { message: /*@__PURE__*/ S.optional(S.String).pipe(/*@__PURE__*/ T.ErrorMessage()) },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export type InstanceId = string;
 export type ResourceId = string;
 export type VersionNumber = number;

@@ -60,7 +60,7 @@ export class ApplicationEndpointNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { matches: "^Endpoint '.*' not found" } }],
   )
 {
@@ -98,7 +98,7 @@ export class ApplicationNotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, message: { includes: "Application not found" } },
       { status: 404, message: { matches: "^Application with id '.*' was not found" } },
@@ -154,7 +154,7 @@ export class ContainerImageNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { matches: "^The image '.*' was not found in the registry" } }],
   )
 {
@@ -218,7 +218,7 @@ export class ContainerRegistryNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, message: { includes: "Container registry not found" } },
       { status: 422, message: { matches: "^Container registry with id '.*' was not found" } },
@@ -255,7 +255,7 @@ export class ContainerTemplateNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { matches: "^Container template .* not found" } }],
   )
 {
@@ -314,7 +314,7 @@ export class LogForwardingConfigurationNotFound
         body: /*@__PURE__*/ S.optional(S.Unknown),
         headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
       },
-    ).pipe(C.withBadRequestError, C.withNotFoundError),
+    ).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -336,7 +336,7 @@ export class NotFound
         ]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404 }],
   )
 {
@@ -354,7 +354,7 @@ export class PodContainerNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { matches: "^Container '.*' not found in pod" } }],
   )
 {
@@ -371,7 +371,7 @@ export class PodNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { matches: "^Pod( '.*')? not found" } }],
   )
 {
@@ -407,7 +407,7 @@ export class VolumeNotFound
         /*@__PURE__*/ S.Union([/*@__PURE__*/ S.suspend(() => __S(2, __c0, 2)), S.String]),
       ),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError, C.withNotFoundError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, message: { matches: "^Volume( template)? not found" } }],
   )
 {

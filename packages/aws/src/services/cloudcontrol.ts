@@ -236,7 +236,7 @@ export class RequestTokenNotFoundException
       }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ResourceConflictException
   extends /*@__PURE__*/ S.TaggedError<ResourceConflictException>()(
     "ResourceConflictException",
@@ -254,7 +254,7 @@ export class ResourceNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ResourceNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class ServiceInternalErrorException
   extends /*@__PURE__*/ S.TaggedError<ServiceInternalErrorException>()(
     "ServiceInternalErrorException",
@@ -296,7 +296,7 @@ export class TypeNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "TypeNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class UnsupportedActionException
   extends /*@__PURE__*/ S.TaggedError<UnsupportedActionException>()(
     "UnsupportedActionException",

@@ -112,7 +112,7 @@ export class TableEntityNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ status: 404, body: { "/odata.error/code": "ResourceNotFound" } }],
   )
 {
@@ -130,7 +130,7 @@ export class TableNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [
       { status: 404, body: { "/odata.error/code": "TableNotFound" } },
       { status: 404, body: { "/odata.error/code": "ResourceNotFound" } },

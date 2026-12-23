@@ -140,7 +140,7 @@ export class ResourceNotFoundException
       /*@__PURE__*/ T.AwsQueryError({ code: "ResourceNotFoundException", httpResponseCode: 404 }),
       /*@__PURE__*/ T.HttpError(404),
     ),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class TagsAlreadyExistException
   extends /*@__PURE__*/ S.TaggedError<TagsAlreadyExistException>()(
     "TagsAlreadyExistException",

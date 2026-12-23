@@ -160,7 +160,7 @@ export class LogStreamDoesntExist
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/code": "LogStreamDoesntExist" } }],
   )
 {
@@ -265,7 +265,7 @@ export class UsageLimitNotFound
       message: S.String,
       body: /*@__PURE__*/ S.optional(S.Unknown),
       headers: /*@__PURE__*/ S.optional(/*@__PURE__*/ S.Record(S.String, S.String)),
-    }).pipe(C.withBadRequestError),
+    }).pipe(C.withNotFoundError),
     [{ body: { "/code": "UsageLimitNotFound" } }],
   )
 {

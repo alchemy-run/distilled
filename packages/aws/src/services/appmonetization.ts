@@ -135,7 +135,7 @@ export class ResourceNotFoundException
       resourceType: /*@__PURE__*/ S.optional(S.String),
     },
     /*@__PURE__*/ T.HttpError(404),
-  ).pipe(C.withBadRequestError) {}
+  ).pipe(C.withNotFoundError) {}
 export class RevisionConflictException
   extends /*@__PURE__*/ S.TaggedError<RevisionConflictException>()(
     "RevisionConflictException",
