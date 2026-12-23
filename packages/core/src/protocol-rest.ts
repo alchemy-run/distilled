@@ -394,6 +394,21 @@ const defaultErrorEnvelope = (body: unknown): RestErrorEnvelope | undefined => {
 // 2xx bodies
 // =============================================================================
 
+/**
+ * Whether an output has no members at all: the spec declares no response
+ * body (OpenAPI `200` with no `content` becomes `smithy.api#Unit`, which the
+ * generator emits as an empty struct). Providers still send one, such as
+ * Tailscale's `null` from a Go handler.
+ */
+export const isBodyless = (outputAst: AST.AST): boolean => {
+  const node = resolveNode(outputAst);
+  return (
+    node._tag === "Objects" &&
+    node.propertySignatures.length === 0 &&
+    node.indexSignatures.length === 0
+  );
+};
+
 /** A 2xx body a protocol read, for {@link checkSuccess}. */
 export interface SuccessBody {
   /** The value to check and return: the body mapped onto the output's TS names. */
@@ -422,6 +437,10 @@ export type SuccessCheck =
  *   mismatch reports `body: "[REDACTED]"` and the schema error without the
  *   value it found (`withholdActual`).
  *
+ * - An output with no members ({@link isBodyless}) declares no body, so
+ *   nothing checks what arrives: every mode returns it as it is (`{}` for
+ *   an empty body, `null` for a JSON `null`).
+ *
  * Synchronous, for protocols that already hold the calling fiber's context;
  * {@link validateSuccess} is the `Effect` form.
  */
@@ -430,6 +449,7 @@ export const checkSuccess = (
   outputAst: AST.AST,
   read: SuccessBody,
 ): SuccessCheck => {
+  if (isBodyless(outputAst)) return { ok: true, value: read.value };
   const sensitive = hasSensitiveMember(outputAst);
   if (read.nonJson && sensitive) {
     return { ok: false, error: { body: "[REDACTED]", cause: "Invalid JSON response" } };
