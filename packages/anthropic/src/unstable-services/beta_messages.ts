@@ -83,10 +83,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
   | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** Optional header to specify the beta version(s) you want to use. */
 export type CancelMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CancelMessageBatchRequest {
   /** ID of the Message Batch. */
@@ -134,7 +134,6 @@ export interface BetaMessageBatch {
   /** Object type. For Message Batches, this is always `"message_batch"`. */
   type: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type CountMessageTokensRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Who is billed for a request. */
 export type BetaBillTo = "self" | "user_profile";
@@ -1852,6 +1851,15 @@ export interface BetaOutputConfig {
   /** Configuration for token budget tracking across contexts. */
   task_budget?: BetaTokenTaskBudget | null | undefined;
 }
+/** Pause the turn at a limit. */
+export interface BetaResumptionEnabled {
+  /** The token in `stop_details.resumption` of the response that this request continues. */
+  token?: Redacted.Redacted<string> | null | undefined;
+  type: string;
+}
+/** End the response at a limit. */
+export type BetaResumptionDisabled = BetaAllThinkingTurns;
+export type BetaResumptionParam = BetaResumptionEnabled | BetaAllThinkingTurns;
 export type BetaSpeed = "standard" | "fast";
 export type CountMessageTokensRequestSystemCase1List = Array<BetaRequestTextBlock>;
 /** System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role). */
@@ -1974,6 +1982,8 @@ export interface CountMessageTokensRequest {
   output_config?: BetaOutputConfig | undefined;
   /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
+  /** Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up. */
+  resumption?: BetaResumptionParam | null | undefined;
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models. */
   speed?: BetaSpeed | (string & {}) | null | undefined;
   /** System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role). */
@@ -1993,7 +2003,6 @@ export interface BetaCountMessageTokensResponse {
   /** The total number of tokens across the provided list of messages, system prompt, and tools. */
   input_tokens: number;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type CreateMessageRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns. When creating a new `Message`, you specify the prior conversational turns with the `messages` parameter, and the model then generates the next `Message` in the conversation. Consecutive `user` or `assistant` turns in your request will be combined into a single turn. Each input message must be an object with a `role` and `content`. You can specify a single `user`-role message, or you can include multiple `user` and `assistant` messages. If the final message uses the `assistant` role, the response content will continue immediately from the content in that message. This can be used to constrain part of the model's response. This is called prefill. On models that don't support prefill, creating a message that ends with a partial `assistant` response returns a 400 error. See [Prefill not supported](https://platform.claude.com/docs/en/api/errors#prefill-not-supported). Example with a single `user` message: ```json [{"role": "user", "content": "Hello, Claude"}] ``` Example with multiple conversational turns: ```json [ {"role": "user", "content": "Hello there."}, {"role": "assistant", "content": "Hi, I'm Claude. How can I help you?"}, {"role": "user", "content": "Can you explain LLMs in plain English?"}, ] ``` Example with a partially-filled response from Claude, for models that support prefill: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("}, ] ``` Each input message `content` may be either a single `string` or an array of content blocks, where each block has a specific `type`. Using a `string` for `content` is shorthand for an array of one content block of type `"text"`. The following input messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello, Claude"}]} ``` See [input examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages). Note that if you want to include a [system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role), you can use the top-level `system` parameter. There is a limit of 100,000 messages in a single request. */
 export type CreateMessageRequestMessagesList = Array<BetaInputMessageUnion>;
@@ -2119,6 +2128,10 @@ export interface CreateMessageRequest {
   output_config?: BetaOutputConfig | undefined;
   /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
+  /** With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token. */
+  resumption?: BetaResumptionParam | null | undefined;
+  /** How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value. */
+  server_timeout_minutes?: number | null | undefined;
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details. */
   service_tier?: CreateMessageRequestServiceTier | (string & {}) | undefined;
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models. */
@@ -2624,16 +2637,79 @@ export type BetaContentBlock =
   | BetaResponseMCPToolListingBlock;
 /** Content generated by the model. This is an array of content blocks, each of which has a `type` that determines its shape. Example: ```json [{"type": "text", "text": "Hi, I'm Claude."}] ``` If the request input `messages` ended with an `assistant` turn, then the response `content` will continue directly from that last turn. You can use this to constrain the model's output. For example, if the input `messages` were: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("} ] ``` Then the response `content` might be: ```json [{"type": "text", "text": "B)"}] ``` */
 export type BetaMessageContentList = Array<BetaContentBlock>;
+export type BetaIncompleteTextBlockCitationsItem =
+  | BetaResponseCharLocationCitation
+  | BetaResponsePageLocationCitation
+  | BetaResponseContentBlockLocationCitation
+  | BetaRequestWebSearchResultLocationCitation
+  | BetaRequestSearchResultLocationCitation;
+export type BetaIncompleteTextBlockCitationsList = Array<BetaIncompleteTextBlockCitationsItem>;
+export interface BetaIncompleteTextBlock {
+  citations: BetaIncompleteTextBlockCitationsList | null;
+  text: string;
+  type: string;
+}
+export interface BetaIncompleteThinkingBlock {
+  thinking: string;
+  type: string;
+}
+/** Which party invoked the tool call: the model directly, or a server tool on its behalf. */
+export type BetaToolUseCaller = BetaAllThinkingTurns | BetaServerToolCaller | BetaServerToolCaller;
+export interface BetaIncompleteToolUseBlock {
+  caller?: BetaToolUseCaller | undefined;
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  tool_use_id: string;
+  toolset_name: string | null;
+  type: string;
+}
+export interface BetaIncompleteServerToolUseBlock {
+  caller?: BetaToolUseCaller | undefined;
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  tool_use_id: string;
+  type: string;
+}
+export interface BetaIncompleteMCPToolUseBlock {
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  server_name: string;
+  tool_use_id: string;
+  type: string;
+}
+export type BetaIncompleteContentBlock =
+  | BetaIncompleteTextBlock
+  | BetaIncompleteThinkingBlock
+  | BetaIncompleteToolUseBlock
+  | BetaIncompleteServerToolUseBlock
+  | BetaIncompleteMCPToolUseBlock;
+/** The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request. */
+export type BetaMessageIncompleteContentList = Array<BetaIncompleteContentBlock>;
 export type BetaStopReason =
   | "end_turn"
   | "max_tokens"
   | "stop_sequence"
   | "tool_use"
   | "pause_turn"
+  | "server_timeout"
   | "compaction"
   | "refusal"
   | "model_context_window_exceeded"
   | "schema_enforcement_failed";
+/** This refusal has a token for another model. */
+export interface BetaResumptionAvailableOnOtherModel {
+  /** Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal. */
+  token: Redacted.Redacted<string>;
+  type: string;
+}
+/** This stop has no token. */
+export type BetaResumptionUnavailable = BetaAllThinkingTurns;
+export type BetaRefusalStopDetailsResumption =
+  | BetaResumptionAvailableOnOtherModel
+  | BetaAllThinkingTurns;
 /** Structured information about a refusal. */
 export interface BetaRefusalStopDetails {
   /** The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category. */
@@ -2646,8 +2722,50 @@ export interface BetaRefusalStopDetails {
   fallback_has_prefill_claim: boolean | null;
   /** The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise. */
   recommended_model: string | null;
+  /** Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`. */
+  resumption: BetaRefusalStopDetailsResumption | null;
   type: string;
 }
+/** This stop has a token. */
+export interface BetaResumptionAvailable {
+  /** Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change. */
+  token: Redacted.Redacted<string>;
+  type: string;
+}
+export type BetaStopDetailsResumption = BetaResumptionAvailable | BetaAllThinkingTurns;
+/** The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`. */
+export interface BetaPauseStopDetails {
+  /** Whether this stop has a token. */
+  resumption: BetaStopDetailsResumption;
+  type: string;
+}
+/** The response reached `max_tokens`. */
+export type BetaMaxTokensStopDetails = BetaPauseStopDetails;
+/** The response reached the server timeout. */
+export type BetaServerTimeoutStopDetails = BetaPauseStopDetails;
+/** The model reached a natural stopping point. */
+export type BetaEndTurnStopDetails = BetaAllThinkingTurns;
+/** The model called one or more tools. */
+export type BetaToolUseStopDetails = BetaAllThinkingTurns;
+/** The model wrote a stop sequence. */
+export type BetaStopSequenceStopDetails = BetaAllThinkingTurns;
+/** The server compacted the conversation. */
+export type BetaCompactionStopDetails = BetaAllThinkingTurns;
+/** The turn filled the model's context window. */
+export type BetaModelContextWindowExceededStopDetails = BetaAllThinkingTurns;
+/** The model's output didn't match your schema. */
+export type BetaSchemaEnforcementFailedStopDetails = BetaAllThinkingTurns;
+export type BetaStopDetails =
+  | BetaRefusalStopDetails
+  | BetaPauseStopDetails
+  | BetaPauseStopDetails
+  | BetaPauseStopDetails
+  | BetaAllThinkingTurns
+  | BetaAllThinkingTurns
+  | BetaAllThinkingTurns
+  | BetaAllThinkingTurns
+  | BetaAllThinkingTurns
+  | BetaAllThinkingTurns;
 export interface BetaCacheCreation {
   /** The number of input tokens used to create the 1 hour cache entry. */
   ephemeral_1h_input_tokens: number;
@@ -2908,13 +3026,15 @@ export interface BetaMessage {
   role: string;
   /** Content generated by the model. This is an array of content blocks, each of which has a `type` that determines its shape. Example: ```json [{"type": "text", "text": "Hi, I'm Claude."}] ``` If the request input `messages` ended with an `assistant` turn, then the response `content` will continue directly from that last turn. You can use this to constrain the model's output. For example, if the input `messages` were: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("} ] ``` Then the response `content` might be: ```json [{"type": "text", "text": "B)"}] ``` */
   content: BetaMessageContentList;
+  /** The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request. */
+  incomplete_content?: BetaMessageIncompleteContentList | undefined;
   model: Model;
   /** The reason the response stopped. Possible values: * `"end_turn"`: The model reached a natural stopping point. * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum. * `"stop_sequence"`: The model generated one of your `stop_sequences`. * `"tool_use"`: The model called one or more tools. * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request. * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation. * `"model_context_window_exceeded"`: The model reached its context window limit. * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls. This value is null only in the `message_start` event of a streaming response. */
   stop_reason: BetaStopReason | null;
   /** Which custom stop sequence was generated, if any. This value will be a non-null string if one of your custom stop sequences was generated. */
   stop_sequence: string | null;
   /** Structured information about why model output stopped. This is `null` when the `stop_reason` has no additional detail to report. */
-  stop_details: BetaRefusalStopDetails | null;
+  stop_details: BetaStopDetails | null;
   /** Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes through a parsing stage before becoming an API response. As a result, the token counts in `usage` will not match one-to-one with the exact visible content of an API request or response. For example, `output_tokens` will be non-zero, even for an empty string response from Claude. Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`. */
   usage: BetaUsage;
   /** Changes the API made to the request's input before showing it to the model, and blocks that failed a binding check but were left unchanged: one entry per block, in request order. Two entry types today. `thinking_dropped` -- a `thinking`, `redacted_thinking` or `connector_text` block from the request's `messages` that was removed from the prompt instead of being shown to the model because it failed a binding check. `thinking_mismatch_allowed` -- a `thinking` or `redacted_thinking` block that failed the conversation check (the conversation before it differs from the one it was created in, or it carries no record of one on a model that requires it) and was shown to the model all the same, because that check is not enforced for this request. More entry types may be added over time; ignore types you do not recognize. Requires `anthropic-beta: thinking-binding-controls-2026-08-01`. Present on every such response from a model that supports extended thinking, as `[]` when there is no entry to report; without the beta, blocks are removed or left in place all the same but nothing is reported. Removed blocks contribute nothing to `usage.input_tokens`; blocks left in place count as sent. When streaming, the array is final in `message_start`; the final `message_delta` event carries it only when a server-side model fallback happened mid-stream, in which case it holds the serving model's entries and replaces the one in `message_start`. */
@@ -2926,7 +3046,6 @@ export interface BetaMessage {
   /** Information about the container used in this request. This will be non-null if a container tool (e.g. code execution) was used. */
   container: BetaContainer | null;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type CreateMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Input messages. Our models are trained to operate on alternating `user` and `assistant` conversational turns. When creating a new `Message`, you specify the prior conversational turns with the `messages` parameter, and the model then generates the next `Message` in the conversation. Consecutive `user` or `assistant` turns in your request will be combined into a single turn. Each input message must be an object with a `role` and `content`. You can specify a single `user`-role message, or you can include multiple `user` and `assistant` messages. If the final message uses the `assistant` role, the response content will continue immediately from the content in that message. This can be used to constrain part of the model's response. This is called prefill. On models that don't support prefill, creating a message that ends with a partial `assistant` response returns a 400 error. See [Prefill not supported](https://platform.claude.com/docs/en/api/errors#prefill-not-supported). Example with a single `user` message: ```json [{"role": "user", "content": "Hello, Claude"}] ``` Example with multiple conversational turns: ```json [ {"role": "user", "content": "Hello there."}, {"role": "assistant", "content": "Hi, I'm Claude. How can I help you?"}, {"role": "user", "content": "Can you explain LLMs in plain English?"}, ] ``` Example with a partially-filled response from Claude, for models that support prefill: ```json [ {"role": "user", "content": "What's the Greek name for Sun? (A) Sol (B) Helios (C) Sun"}, {"role": "assistant", "content": "The best answer is ("}, ] ``` Each input message `content` may be either a single `string` or an array of content blocks, where each block has a specific `type`. Using a `string` for `content` is shorthand for an array of one content block of type `"text"`. The following input messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"} ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello, Claude"}]} ``` See [input examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages). Note that if you want to include a [system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role), you can use the top-level `system` parameter. There is a limit of 100,000 messages in a single request. */
 export type BetaCreateMessageParamsMessagesList = Array<BetaInputMessageUnion>;
@@ -2982,6 +3101,10 @@ export interface BetaCreateMessageParams {
   output_config?: BetaOutputConfig | undefined;
   /** A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) */
   output_format?: BetaJsonOutputFormat | null | undefined;
+  /** With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token. */
+  resumption?: BetaResumptionParam | null | undefined;
+  /** How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value. */
+  server_timeout_minutes?: number | null | undefined;
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers) for details. */
   service_tier?: BetaCreateMessageParamsServiceTier | (string & {}) | undefined;
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) for which models. */
@@ -3019,7 +3142,6 @@ export interface CreateMessageBatchRequest {
   /** List of requests for prompt completion. Each is an individual request to create a Message. */
   requests: CreateMessageBatchRequestRequestsList;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type DeleteMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteMessageBatchRequest {
   /** ID of the Message Batch. */
@@ -3039,7 +3161,6 @@ export interface BetaDeleteMessageBatchResponse {
   /** Deleted object type. For Message Batches, this is always `"message_batch_deleted"`. */
   type: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetMessageBatchRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetMessageBatchRequest {
   /** ID of the Message Batch. */
@@ -3051,7 +3172,6 @@ export interface GetMessageBatchRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetMessageBatchResultsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetMessageBatchResultsRequest {
   /** ID of the Message Batch. */
@@ -3068,7 +3188,6 @@ export interface GetMessageBatchResultsResponse {
   /** Media type of the body, from the response's `Content-Type` header (e.g. `image/jpeg`). */
   contentType?: string | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListMessageBatchesRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListMessageBatchesRequest {
   /** ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object. */
@@ -3325,6 +3444,7 @@ function __c3(j: number): any {
           model: S.String,
           output_config: S.optional(__S(141, __c4, 13)),
           output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
+          resumption: S.optional(S.NullOr(S.Unknown)),
           speed: S.optional(S.NullOr(S.String)),
           system: S.optional(S.Unknown),
           thinking: S.optional(S.Unknown),
@@ -3453,6 +3573,8 @@ function __c5(j: number): any {
           metadata: S.optional(__S(193, __c6, 1)),
           output_config: S.optional(__S(141, __c4, 13)),
           output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
+          resumption: S.optional(S.NullOr(S.Unknown)),
+          server_timeout_minutes: S.optional(S.NullOr(S.Number)),
           service_tier: S.optional(S.String),
           speed: S.optional(S.NullOr(S.String)),
           stop_sequences: S.optional(__S(131, __c4, 3)),
@@ -3467,16 +3589,7 @@ function __c5(j: number): any {
     case 1:
       return S.Array(S.Unknown);
     case 2:
-      return S.suspend(() =>
-        S.Struct({
-          category: S.NullOr(S.String),
-          explanation: S.NullOr(S.String),
-          fallback_credit_token: S.NullOr(S.String).pipe(T.SensitiveValue({})),
-          fallback_has_prefill_claim: S.NullOr(S.Boolean),
-          recommended_model: S.NullOr(S.String),
-          type: S.String,
-        }),
-      ).annotate({ identifier: "BetaRefusalStopDetails" });
+      return S.Array(S.Unknown);
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -3563,10 +3676,11 @@ function __c5(j: number): any {
           type: S.String,
           role: S.String,
           content: __S(161, __c5, 1),
+          incomplete_content: S.optional(__S(162, __c5, 2)),
           model: S.String,
           stop_reason: S.NullOr(S.String),
           stop_sequence: S.NullOr(S.String),
-          stop_details: S.NullOr(__S(162, __c5, 2)),
+          stop_details: S.NullOr(S.Unknown),
           usage: __S(168, __c5, 8),
           input_transformations: S.optional(S.NullOr(__S(169, __c5, 9))),
           diagnostics: S.NullOr(__S(170, __c5, 10)),
@@ -3615,6 +3729,8 @@ function __c7(j: number): any {
           metadata: S.optional(__S(193, __c6, 1)),
           output_config: S.optional(__S(141, __c4, 13)),
           output_format: S.optional(S.NullOr(__S(139, __c4, 11))),
+          resumption: S.optional(S.NullOr(S.Unknown)),
+          server_timeout_minutes: S.optional(S.NullOr(S.Number)),
           service_tier: S.optional(S.String),
           speed: S.optional(S.NullOr(S.String)),
           stop_sequences: S.optional(__S(131, __c4, 3)),

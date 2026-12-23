@@ -81,10 +81,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
   | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type ArchiveMemoryStoreRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveMemoryStoreRequest {
   /** The ID of the memory store to archive (`memstore_...`). Archiving can't be undone. Archiving a store that is already archived returns it unchanged. */
@@ -119,7 +119,6 @@ export interface BetaManagedAgentsMemoryStore {
 export type ArchiveMemoryStoreResponse = BetaManagedAgentsMemoryStore;
 /** Whether a `memory` or `memory_version` in the response includes its `content`. Defaults to `full` on retrieve operations and to `basic` on list, create, and update operations. With `full`, list operations return at most 20 items per page. */
 export type BetaManagedAgentsMemoryView = "basic" | "full";
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type CreateMemoryRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface CreateMemoryRequest {
   /** The ID of the memory store to create the memory in (`memstore_...`). */
@@ -158,7 +157,6 @@ export interface BetaManagedAgentsMemory {
   /** When the memory was last changed, in RFC 3339. To find out who made the change, look at `created_by` on the memory version that `memory_version_id` references. */
   updated_at: string;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type CreateMemoryStoreRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Key-value pairs for your own use, such as the end user that the store belongs to. The agent doesn't see them. A store has at most 16 pairs. Keys are 1 to 64 characters long and values at most 512 characters. */
 export type CreateMemoryStoreRequestMetadataMap = { [key: string]: string | undefined };
@@ -177,7 +175,6 @@ export interface CreateMemoryStoreRequest {
   metadata?: CreateMemoryStoreRequestMetadataMap | undefined;
 }
 export type CreateMemoryStoreResponse = BetaManagedAgentsMemoryStore;
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type DeleteMemoryRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteMemoryRequest {
   /** The ID of the memory store that holds the memory (`memstore_...`). */
@@ -199,7 +196,6 @@ export interface BetaManagedAgentsDeletedMemory {
   /** ID of the deleted memory (a `mem_...` value). */
   id: string;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type DeleteMemoryStoreRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteMemoryStoreRequest {
   /** The ID of the memory store to delete (`memstore_...`). Deleting a store also deletes all its memories and memory versions. It can't be undone. */
@@ -218,7 +214,6 @@ export interface BetaManagedAgentsDeletedMemoryStore {
   id: string;
 }
 export type DeleteMemoryStoreResponse = BetaManagedAgentsDeletedMemoryStore;
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type GetMemoryRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetMemoryRequest {
   /** The ID of the memory store that holds the memory (`memstore_...`). */
@@ -233,7 +228,6 @@ export interface GetMemoryRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type GetMemoryStoreRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetMemoryStoreRequest {
   /** The ID of the memory store to retrieve (`memstore_...`). */
@@ -246,7 +240,6 @@ export interface GetMemoryStoreRequest {
   anthropicWorkspaceId?: string | undefined;
 }
 export type GetMemoryStoreResponse = BetaManagedAgentsMemoryStore;
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type GetMemoryVersionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetMemoryVersionRequest {
   /** The ID of the memory store that holds the version (`memstore_...`). */
@@ -321,7 +314,6 @@ export interface BetaManagedAgentsMemoryVersion {
   /** Who redacted this version, or `null` if it has not been redacted. In practice always an `api_actor`, `user_actor`, or `service_account_actor` (agents do not have a redact capability). */
   redacted_by?: BetaManagedAgentsActor | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type ListMemoriesRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListMemoriesRequest {
   /** The ID of the memory store to list memories from (`memstore_...`). */
@@ -362,7 +354,6 @@ export interface BetaManagedAgentsListMemoriesResult {
   /** The value to pass as `page` to get the next page, or `null` if there are no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type ListMemoryStoresRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListMemoryStoresRequest {
   /** Maximum number of stores to return per page. Must be between 1 and 100. Defaults to 20 when omitted. */
@@ -391,7 +382,6 @@ export interface BetaManagedAgentsListMemoryStoresResponse {
   /** The value to pass as `page` to get the next page, or `null` if there are no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type ListMemoryVersionsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListMemoryVersionsRequest {
   /** The ID of the memory store whose version history to list (`memstore_...`). */
@@ -432,7 +422,6 @@ export interface BetaManagedAgentsListMemoryVersionsResult {
   /** The value to pass as `page` to get the next page, or `null` if there are no more results. */
   next_page?: string | null | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type RedactMemoryVersionRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface RedactMemoryVersionRequest {
   /** The ID of the memory store that holds the version (`memstore_...`). */
@@ -446,7 +435,6 @@ export interface RedactMemoryVersionRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type UpdateMemoryRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** A precondition that applies an update only if the memory's current content has the hash in `content_sha256`. If the hashes differ, the request fails with HTTP status 409. Retrieve the memory and retry. If the memory already has exactly the requested `content` and `path`, the request succeeds even though the hashes differ. */
 export interface BetaManagedAgentsContentSha256Precondition {
@@ -473,7 +461,6 @@ export interface UpdateMemoryRequest {
   /** The condition that the memory must meet for the update to apply. Omit it to update unconditionally. If the condition fails, the request fails with HTTP status 409. */
   precondition?: BetaManagedAgentsContentSha256Precondition | undefined;
 }
-/** This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header. */
 export type UpdateMemoryStoreRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateMemoryStoreRequestMetadataMap = { [key: string]: string | null | undefined };
 export interface UpdateMemoryStoreRequest {

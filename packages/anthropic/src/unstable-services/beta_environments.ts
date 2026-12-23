@@ -117,10 +117,10 @@ export type AnthropicBeta =
   | "google-managed-data-controls-2026-09-01"
   | "mcp-client-2026-11-21"
   | "platform-efs-attestation-2026-11-05"
+  | "resumption-2026-10-08"
   | "thinking-display-titles-2026-12-01"
   | "user-profiles-billing-2026-10-01"
   | (string & {});
-/** Optional header to specify the beta version(s) you want to use. */
 export type AcknowledgeWorkRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface AcknowledgeWorkRequest {
   environment_id: string;
@@ -171,7 +171,6 @@ export interface BetaSelfHostedWork {
   /** The type of object (always 'work') */
   type: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type ArchiveEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ArchiveEnvironmentRequest {
   environment_id: string;
@@ -274,7 +273,6 @@ export interface BetaEnvironment {
   /** RFC 3339 timestamp when environment was last updated */
   updated_at: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type CreateEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type BetaLimitedNetworkParamsAllowedHostsList = Array<string>;
 /** Limited network request params. Fields default to null; on update, omitted fields preserve the existing value. */
@@ -345,7 +343,6 @@ export interface CreateEnvironmentRequest {
   /** The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. API organizations support only 'organization'; 'account' is rejected. If not specified, defaults based on organization type. */
   scope?: CreateEnvironmentRequestScope | (string & {}) | null | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type DeleteEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface DeleteEnvironmentRequest {
   environment_id: string;
@@ -367,7 +364,6 @@ export interface BetaEnvironmentDeleteResponse {
   /** The type of response */
   type: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetEnvironmentRequest {
   environment_id: string;
@@ -378,7 +374,6 @@ export interface GetEnvironmentRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetEnvironmentStatsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetEnvironmentStatsRequest {
   environment_id: string;
@@ -403,7 +398,6 @@ export interface BetaSelfHostedWorkQueueStats {
   /** Number of workers that have polled for work in the last 30 seconds. Requires worker_id to be sent with poll requests. */
   workers_polling: number | null;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type GetWorkRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface GetWorkRequest {
   environment_id: string;
@@ -415,7 +409,6 @@ export interface GetWorkRequest {
   /** Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace. */
   anthropicWorkspaceId?: string | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListEnvironmentsRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListEnvironmentsRequest {
   /** Maximum number of environments to return */
@@ -440,7 +433,6 @@ export interface BetaEnvironmentListResponse {
   /** Token for fetching the next page of results. If `null`, there are no more results available. Pass this value to the `page` parameter in the next request. */
   next_page: string | null;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type ListWorkRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface ListWorkRequest {
   environment_id: string;
@@ -463,7 +455,6 @@ export interface BetaSelfHostedWorkListResponse {
   /** Opaque cursor for fetching the next page of results */
   next_page: string | null;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type PollWorkRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface PollWorkRequest {
   environment_id: string;
@@ -480,7 +471,6 @@ export interface PollWorkRequest {
   authorization?: Redacted.Redacted<string> | undefined;
 }
 export type PollWorkResponse = BetaSelfHostedWork | null;
-/** Optional header to specify the beta version(s) you want to use. */
 export type RecordHeartbeatRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface RecordHeartbeatRequest {
   environment_id: string;
@@ -515,7 +505,6 @@ export interface BetaSelfHostedWorkHeartbeatResponse {
   /** The type of response */
   type: string;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type StopWorkRequestAnthropicBetaList = Array<AnthropicBeta>;
 export interface StopWorkRequest {
   environment_id: string;
@@ -530,7 +519,6 @@ export interface StopWorkRequest {
   /** If true, immediately stop work without graceful shutdown */
   force?: boolean | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type UpdateEnvironmentRequestAnthropicBetaList = Array<AnthropicBeta>;
 export type UpdateEnvironmentRequestConfig = BetaCloudConfigParams | BetaSelfHostedConfig;
 /** User-provided metadata key-value pairs. Set a value to null or empty string to delete the key. */
@@ -555,7 +543,6 @@ export interface UpdateEnvironmentRequest {
   /** The visibility scope for this environment. 'organization' makes the environment visible to all accounts. 'account' restricts visibility to the owning account only. */
   scope?: UpdateEnvironmentRequestScope | (string & {}) | null | undefined;
 }
-/** Optional header to specify the beta version(s) you want to use. */
 export type UpdateWorkRequestAnthropicBetaList = Array<AnthropicBeta>;
 /** Metadata patch. Set a key to a string to upsert it, or to null to delete it. Omit the field to preserve existing metadata. */
 export type UpdateWorkRequestMetadataMap = { [key: string]: string | null | undefined };
