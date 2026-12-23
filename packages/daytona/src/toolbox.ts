@@ -25,6 +25,7 @@ import { ConfigError } from "@distilled.cloud/core/errors";
 import { encodeLabel, InvalidInput } from "@distilled.cloud/core/protocol-http";
 import { reveal } from "@distilled.cloud/core/redacted";
 import * as Schema from "@distilled.cloud/core/schema-lite-typed";
+import * as Send from "@distilled.cloud/core/send";
 import type * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -651,7 +652,8 @@ const bulkRequest = Effect.fn(function* (path: string, body: HttpBody.HttpBody) 
   const root = yield* toolboxRoot(creds);
   const client = yield* HttpClient.HttpClient;
   const headers = requestHeaders(creds);
-  const response = yield* client.execute(
+  const response = yield* Send.execute(
+    client,
     HttpClientRequest.post(`${root}${path}`).pipe(
       HttpClientRequest.setHeaders(headers),
       HttpClientRequest.setBody(body),
