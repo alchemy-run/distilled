@@ -660,6 +660,14 @@ export interface CapacityReservationGroupInstanceView {
   /** List of the subscriptions that the capacity reservation group is shared with. **Note:** Minimum api-version: 2023-09-01. Please refer to https://aka.ms/computereservationsharing for more details. */
   sharedSubscriptionIds?: CapacityReservationGroupInstanceViewSharedSubscriptionIdsList | undefined;
 }
+/** The provisioning state of the capacity reservation group. */
+export type CapacityReservationGroupProvisioningState =
+  | "Succeeded"
+  | "Failed"
+  | "Canceled"
+  | "Creating"
+  | "Updating"
+  | "Deleting";
 /** capacity reservation group Properties. */
 export interface CapacityReservationGroupProperties {
   /** A list of all capacity reservation resource ids that belong to capacity reservation group. */
@@ -674,6 +682,8 @@ export interface CapacityReservationGroupProperties {
   sharingProfile?: ResourceSharingProfile | undefined;
   /** Indicates the type of capacity reservation. Allowed values are 'Block' for block capacity reservations that enable a VM to consume capacity only from this capacity block when it is associated using a capacity reservation group, 'Targeted' for reservations that enable a VM to consume capacity from an explicitly associated capacity reservation group and fall back to the publicly available capacity if the reservation is full, and 'Open' for reservations that a VM consumes when it is eligible from an implicitly associated capacity reservation group with the matching VM size and zone without associating that capacity reservation group and fall back to the publicly available capacity if the reservation is full. The reservation type is immutable and cannot be changed after the capacity reservation group is created. */
   reservationType?: ReservationType | undefined;
+  /** The provisioning state, which only appears in the response. */
+  provisioningState?: CapacityReservationGroupProvisioningState | undefined;
 }
 /** The availability zones. */
 export type CapacityReservationGroupsCreateOrUpdateResponseZonesList = Array<string>;
@@ -694,6 +704,10 @@ export interface CapacityReservationGroupsCreateOrUpdateResponse {
   properties?: CapacityReservationGroupProperties | undefined;
   /** The availability zones. */
   zones?: CapacityReservationGroupsCreateOrUpdateResponseZonesList | undefined;
+  /** A link to the status monitor */
+  azureAsyncOperation?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
 }
 /** Resource tags. */
 export type CapacityReservationsCreateOrUpdateRequestTagsMap = {
@@ -9534,6 +9548,10 @@ export interface UpdateCapacityReservationGroupResponse {
   properties?: CapacityReservationGroupProperties | undefined;
   /** The availability zones. */
   zones?: UpdateCapacityReservationGroupResponseZonesList | undefined;
+  /** The Location header contains the URL where the status of the long running operation can be checked. */
+  locationHeader?: string | undefined;
+  /** The Retry-After header can indicate how long the client should wait before polling the operation status. */
+  retryAfter?: number | undefined;
 }
 /** Resource tags */
 export type UpdateDedicatedHostRequestTagsMap = { [key: string]: string | undefined };
@@ -12254,7 +12272,7 @@ export const BulkVirtualMachineBulkOperationHibernate: API.OperationMethod<
   BulkVirtualMachineBulkOperationHibernateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8864, __c277, 0) as any as S.Schema<BulkVirtualMachineBulkOperationHibernateRequest>,
+  input: __S(8896, __c278, 0) as any as S.Schema<BulkVirtualMachineBulkOperationHibernateRequest>,
   output: __S(8257, __c258, 1) as any as S.Schema<HibernateResourceOperationResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -12273,13 +12291,13 @@ export const CancelAvailabilitySetMigrationToVirtualMachineScaleSet: API.Operati
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9952,
-    __c311,
+    9984,
+    __c312,
     0,
   ) as any as S.Schema<CancelAvailabilitySetMigrationToVirtualMachineScaleSetRequest>,
   output: __S(
-    9984,
-    __c312,
+    10016,
+    __c313,
     0,
   ) as any as S.Schema<CancelAvailabilitySetMigrationToVirtualMachineScaleSetResponse>,
   errors: [],
@@ -12299,8 +12317,8 @@ export const CancelVirtualMachineScaleSetRollingUpgrade: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10720,
-    __c335,
+    10752,
+    __c336,
     0,
   ) as any as S.Schema<CancelVirtualMachineScaleSetRollingUpgradeRequest>,
   output: __S(32, __c1, 0) as any as S.Schema<CancelVirtualMachineScaleSetRollingUpgradeResponse>,
@@ -12320,8 +12338,8 @@ export const CapacityReservationGroupsCreateOrUpdate: API.OperationMethod<
   CapacityReservationGroupsCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11264, __c352, 0) as any as S.Schema<CapacityReservationGroupsCreateOrUpdateRequest>,
-  output: __S(11365, __c355, 5) as any as S.Schema<CapacityReservationGroupsCreateOrUpdateResponse>,
+  input: __S(11296, __c353, 0) as any as S.Schema<CapacityReservationGroupsCreateOrUpdateRequest>,
+  output: __S(11297, __c353, 1) as any as S.Schema<CapacityReservationGroupsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12427,8 +12445,8 @@ export const ConvertVirtualMachineScaleSetToSinglePlacementGroup: API.OperationM
     0,
   ) as any as S.Schema<ConvertVirtualMachineScaleSetToSinglePlacementGroupRequest>,
   output: __S(
-    9984,
-    __c312,
+    10016,
+    __c313,
     0,
   ) as any as S.Schema<ConvertVirtualMachineScaleSetToSinglePlacementGroupResponse>,
   errors: [],
@@ -12574,7 +12592,7 @@ export const DeleteAvailabilitySet: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6656, __c208, 0) as any as S.Schema<DeleteAvailabilitySetRequest>,
-  output: __S(9984, __c312, 0) as any as S.Schema<DeleteAvailabilitySetResponse>,
+  output: __S(10016, __c313, 0) as any as S.Schema<DeleteAvailabilitySetResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12628,7 +12646,7 @@ export const DeleteContainerService: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7136, __c223, 0) as any as S.Schema<DeleteContainerServiceRequest>,
-  output: __S(9984, __c312, 0) as any as S.Schema<DeleteContainerServiceResponse>,
+  output: __S(10016, __c313, 0) as any as S.Schema<DeleteContainerServiceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12667,7 +12685,7 @@ export const DeleteDedicatedHostGroup: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7200, __c225, 0) as any as S.Schema<DeleteDedicatedHostGroupRequest>,
-  output: __S(9984, __c312, 0) as any as S.Schema<DeleteDedicatedHostGroupResponse>,
+  output: __S(10016, __c313, 0) as any as S.Schema<DeleteDedicatedHostGroupResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12721,7 +12739,7 @@ export const DeleteProximityPlacementGroup: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7456, __c233, 0) as any as S.Schema<DeleteProximityPlacementGroupRequest>,
-  output: __S(9984, __c312, 0) as any as S.Schema<DeleteProximityPlacementGroupResponse>,
+  output: __S(10016, __c313, 0) as any as S.Schema<DeleteProximityPlacementGroupResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -12775,7 +12793,7 @@ export const DeleteSshPublicKey: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7552, __c236, 0) as any as S.Schema<DeleteSshPublicKeyRequest>,
-  output: __S(9984, __c312, 0) as any as S.Schema<DeleteSshPublicKeyResponse>,
+  output: __S(10016, __c313, 0) as any as S.Schema<DeleteSshPublicKeyResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13161,7 +13179,7 @@ export const GetCapacityReservationGroup: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(8512, __c266, 0) as any as S.Schema<GetCapacityReservationGroupRequest>,
-  output: __S(11365, __c355, 5) as any as S.Schema<GetCapacityReservationGroupResponse>,
+  output: __S(8544, __c267, 0) as any as S.Schema<GetCapacityReservationGroupResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13178,8 +13196,8 @@ export const GetComputePlacementScore: API.OperationMethod<
   GetComputePlacementScoreError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8544, __c267, 0) as any as S.Schema<GetComputePlacementScoreRequest>,
-  output: __S(8577, __c268, 1) as any as S.Schema<GetComputePlacementScoreResponse>,
+  input: __S(8576, __c268, 0) as any as S.Schema<GetComputePlacementScoreRequest>,
+  output: __S(8609, __c269, 1) as any as S.Schema<GetComputePlacementScoreResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13196,7 +13214,7 @@ export const GetContainerService: API.OperationMethod<
   GetContainerServiceError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8608, __c269, 0) as any as S.Schema<GetContainerServiceRequest>,
+  input: __S(8640, __c270, 0) as any as S.Schema<GetContainerServiceRequest>,
   output: __S(1198, __c37, 14) as any as S.Schema<GetContainerServiceResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -13217,8 +13235,8 @@ export const GetDedicatedHost: API.OperationMethod<
   GetDedicatedHostError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8640, __c270, 0) as any as S.Schema<GetDedicatedHostRequest>,
-  output: __S(8672, __c271, 0) as any as S.Schema<GetDedicatedHostResponse>,
+  input: __S(8672, __c271, 0) as any as S.Schema<GetDedicatedHostRequest>,
+  output: __S(8704, __c272, 0) as any as S.Schema<GetDedicatedHostResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13235,7 +13253,7 @@ export const GetDedicatedHostGroup: API.OperationMethod<
   GetDedicatedHostGroupError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8704, __c272, 0) as any as S.Schema<GetDedicatedHostGroupRequest>,
+  input: __S(8736, __c273, 0) as any as S.Schema<GetDedicatedHostGroupRequest>,
   output: __S(5797, __c181, 5) as any as S.Schema<GetDedicatedHostGroupResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -13253,8 +13271,8 @@ export const GetImage: API.OperationMethod<
   GetImageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8736, __c273, 0) as any as S.Schema<GetImageRequest>,
-  output: __S(8768, __c274, 0) as any as S.Schema<GetImageResponse>,
+  input: __S(8768, __c274, 0) as any as S.Schema<GetImageRequest>,
+  output: __S(8800, __c275, 0) as any as S.Schema<GetImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13271,8 +13289,8 @@ export const GetInterconnectBlock: API.OperationMethod<
   GetInterconnectBlockError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8896, __c278, 0) as any as S.Schema<GetInterconnectBlockRequest>,
-  output: __S(8928, __c279, 0) as any as S.Schema<GetInterconnectBlockResponse>,
+  input: __S(8928, __c279, 0) as any as S.Schema<GetInterconnectBlockRequest>,
+  output: __S(8960, __c280, 0) as any as S.Schema<GetInterconnectBlockResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13289,8 +13307,8 @@ export const GetProximityPlacementGroup: API.OperationMethod<
   GetProximityPlacementGroupError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(8992, __c281, 0) as any as S.Schema<GetProximityPlacementGroupRequest>,
-  output: __S(9028, __c282, 4) as any as S.Schema<GetProximityPlacementGroupResponse>,
+  input: __S(9024, __c282, 0) as any as S.Schema<GetProximityPlacementGroupRequest>,
+  output: __S(9060, __c283, 4) as any as S.Schema<GetProximityPlacementGroupResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13307,8 +13325,8 @@ export const GetRestorePoint: API.OperationMethod<
   GetRestorePointError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9056, __c283, 0) as any as S.Schema<GetRestorePointRequest>,
-  output: __S(9088, __c284, 0) as any as S.Schema<GetRestorePointResponse>,
+  input: __S(9088, __c284, 0) as any as S.Schema<GetRestorePointRequest>,
+  output: __S(9120, __c285, 0) as any as S.Schema<GetRestorePointResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13325,8 +13343,8 @@ export const GetRestorePointCollection: API.OperationMethod<
   GetRestorePointCollectionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9120, __c285, 0) as any as S.Schema<GetRestorePointCollectionRequest>,
-  output: __S(9155, __c286, 3) as any as S.Schema<GetRestorePointCollectionResponse>,
+  input: __S(9152, __c286, 0) as any as S.Schema<GetRestorePointCollectionRequest>,
+  output: __S(9187, __c287, 3) as any as S.Schema<GetRestorePointCollectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13343,8 +13361,8 @@ export const GetSpotPlacementScore: API.OperationMethod<
   GetSpotPlacementScoreError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9184, __c287, 0) as any as S.Schema<GetSpotPlacementScoreRequest>,
-  output: __S(8577, __c268, 1) as any as S.Schema<GetSpotPlacementScoreResponse>,
+  input: __S(9216, __c288, 0) as any as S.Schema<GetSpotPlacementScoreRequest>,
+  output: __S(8609, __c269, 1) as any as S.Schema<GetSpotPlacementScoreResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13361,7 +13379,7 @@ export const GetSshPublicKey: API.OperationMethod<
   GetSshPublicKeyError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9216, __c288, 0) as any as S.Schema<GetSshPublicKeyRequest>,
+  input: __S(9248, __c289, 0) as any as S.Schema<GetSshPublicKeyRequest>,
   output: __S(4929, __c154, 1) as any as S.Schema<GetSshPublicKeyResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
@@ -13379,8 +13397,8 @@ export const GetVirtualMachine: API.OperationMethod<
   GetVirtualMachineError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9248, __c289, 0) as any as S.Schema<GetVirtualMachineRequest>,
-  output: __S(9280, __c290, 0) as any as S.Schema<GetVirtualMachineResponse>,
+  input: __S(9280, __c290, 0) as any as S.Schema<GetVirtualMachineRequest>,
+  output: __S(9312, __c291, 0) as any as S.Schema<GetVirtualMachineResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13397,8 +13415,8 @@ export const GetVirtualMachineBootDiagnosticsData: API.OperationMethod<
   GetVirtualMachineBootDiagnosticsDataError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9728, __c304, 0) as any as S.Schema<GetVirtualMachineBootDiagnosticsDataRequest>,
-  output: __S(9760, __c305, 0) as any as S.Schema<RetrieveBootDiagnosticsDataResult>,
+  input: __S(9760, __c305, 0) as any as S.Schema<GetVirtualMachineBootDiagnosticsDataRequest>,
+  output: __S(9792, __c306, 0) as any as S.Schema<RetrieveBootDiagnosticsDataResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13416,13 +13434,13 @@ export const GetVirtualMachineDiagnosticRunCommandByVirtualMachine: API.Operatio
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    9792,
-    __c306,
+    9824,
+    __c307,
     0,
   ) as any as S.Schema<GetVirtualMachineDiagnosticRunCommandByVirtualMachineRequest>,
   output: __S(
-    9888,
-    __c309,
+    9920,
+    __c310,
     0,
   ) as any as S.Schema<GetVirtualMachineDiagnosticRunCommandByVirtualMachineResponse>,
   errors: [],
@@ -13441,8 +13459,8 @@ export const GetVirtualMachineExtension: API.OperationMethod<
   GetVirtualMachineExtensionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(9920, __c310, 0) as any as S.Schema<GetVirtualMachineExtensionRequest>,
-  output: __S(9376, __c293, 0) as any as S.Schema<GetVirtualMachineExtensionResponse>,
+  input: __S(9952, __c311, 0) as any as S.Schema<GetVirtualMachineExtensionRequest>,
+  output: __S(9408, __c294, 0) as any as S.Schema<GetVirtualMachineExtensionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13459,8 +13477,8 @@ export const GetVirtualMachineExtensionImage: API.OperationMethod<
   GetVirtualMachineExtensionImageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10016, __c313, 0) as any as S.Schema<GetVirtualMachineExtensionImageRequest>,
-  output: __S(10052, __c314, 4) as any as S.Schema<GetVirtualMachineExtensionImageResponse>,
+  input: __S(10048, __c314, 0) as any as S.Schema<GetVirtualMachineExtensionImageRequest>,
+  output: __S(10084, __c315, 4) as any as S.Schema<GetVirtualMachineExtensionImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13477,8 +13495,8 @@ export const GetVirtualMachineImage: API.OperationMethod<
   GetVirtualMachineImageError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10080, __c315, 0) as any as S.Schema<GetVirtualMachineImageRequest>,
-  output: __S(10123, __c316, 11) as any as S.Schema<GetVirtualMachineImageResponse>,
+  input: __S(10112, __c316, 0) as any as S.Schema<GetVirtualMachineImageRequest>,
+  output: __S(10155, __c317, 11) as any as S.Schema<GetVirtualMachineImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13495,8 +13513,8 @@ export const GetVirtualMachineImagesEdgeZone: API.OperationMethod<
   GetVirtualMachineImagesEdgeZoneError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10144, __c317, 0) as any as S.Schema<GetVirtualMachineImagesEdgeZoneRequest>,
-  output: __S(10123, __c316, 11) as any as S.Schema<GetVirtualMachineImagesEdgeZoneResponse>,
+  input: __S(10176, __c318, 0) as any as S.Schema<GetVirtualMachineImagesEdgeZoneRequest>,
+  output: __S(10155, __c317, 11) as any as S.Schema<GetVirtualMachineImagesEdgeZoneResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13513,8 +13531,8 @@ export const GetVirtualMachineRunCommand: API.OperationMethod<
   GetVirtualMachineRunCommandError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10176, __c318, 0) as any as S.Schema<GetVirtualMachineRunCommandRequest>,
-  output: __S(10179, __c318, 3) as any as S.Schema<GetVirtualMachineRunCommandResponse>,
+  input: __S(10208, __c319, 0) as any as S.Schema<GetVirtualMachineRunCommandRequest>,
+  output: __S(10211, __c319, 3) as any as S.Schema<GetVirtualMachineRunCommandResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13532,13 +13550,13 @@ export const GetVirtualMachineRunCommandByVirtualMachine: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10208,
-    __c319,
+    10240,
+    __c320,
     0,
   ) as any as S.Schema<GetVirtualMachineRunCommandByVirtualMachineRequest>,
   output: __S(
-    9888,
-    __c309,
+    9920,
+    __c310,
     0,
   ) as any as S.Schema<GetVirtualMachineRunCommandByVirtualMachineResponse>,
   errors: [],
@@ -13557,8 +13575,8 @@ export const GetVirtualMachineScaleSet: API.OperationMethod<
   GetVirtualMachineScaleSetError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10240, __c320, 0) as any as S.Schema<GetVirtualMachineScaleSetRequest>,
-  output: __S(10304, __c322, 0) as any as S.Schema<GetVirtualMachineScaleSetResponse>,
+  input: __S(10272, __c321, 0) as any as S.Schema<GetVirtualMachineScaleSetRequest>,
+  output: __S(10336, __c323, 0) as any as S.Schema<GetVirtualMachineScaleSetResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13575,8 +13593,8 @@ export const GetVirtualMachineScaleSetExtension: API.OperationMethod<
   GetVirtualMachineScaleSetExtensionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10528, __c329, 0) as any as S.Schema<GetVirtualMachineScaleSetExtensionRequest>,
-  output: __S(10400, __c325, 0) as any as S.Schema<GetVirtualMachineScaleSetExtensionResponse>,
+  input: __S(10560, __c330, 0) as any as S.Schema<GetVirtualMachineScaleSetExtensionRequest>,
+  output: __S(10432, __c326, 0) as any as S.Schema<GetVirtualMachineScaleSetExtensionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13593,8 +13611,8 @@ export const GetVirtualMachineScaleSetInstanceView: API.OperationMethod<
   GetVirtualMachineScaleSetInstanceViewError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10560, __c330, 0) as any as S.Schema<GetVirtualMachineScaleSetInstanceViewRequest>,
-  output: __S(10568, __c330, 8) as any as S.Schema<VirtualMachineScaleSetInstanceView>,
+  input: __S(10592, __c331, 0) as any as S.Schema<GetVirtualMachineScaleSetInstanceViewRequest>,
+  output: __S(10600, __c331, 8) as any as S.Schema<VirtualMachineScaleSetInstanceView>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13612,13 +13630,13 @@ export const GetVirtualMachineScaleSetLifeCycleHookEvent: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10592,
-    __c331,
+    10624,
+    __c332,
     0,
   ) as any as S.Schema<GetVirtualMachineScaleSetLifeCycleHookEventRequest>,
   output: __S(
-    10628,
-    __c332,
+    10660,
+    __c333,
     4,
   ) as any as S.Schema<GetVirtualMachineScaleSetLifeCycleHookEventResponse>,
   errors: [],
@@ -13638,8 +13656,8 @@ export const GetVirtualMachineScaleSetOSUpgradeHistory: API.PaginatedOperationMe
   AzureOpContext,
   UpgradeOperationHistoricalStatusInfo
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(10656, __c333, 0) as any as S.Schema<GetVirtualMachineScaleSetOSUpgradeHistoryRequest>,
-  output: __S(10662, __c333, 6) as any as S.Schema<VirtualMachineScaleSetListOSUpgradeHistory>,
+  input: __S(10688, __c334, 0) as any as S.Schema<GetVirtualMachineScaleSetOSUpgradeHistoryRequest>,
+  output: __S(10694, __c334, 6) as any as S.Schema<VirtualMachineScaleSetListOSUpgradeHistory>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13663,13 +13681,13 @@ export const GetVirtualMachineScaleSetRollingUpgradeLatest: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10752,
-    __c336,
+    10784,
+    __c337,
     0,
   ) as any as S.Schema<GetVirtualMachineScaleSetRollingUpgradeLatestRequest>,
   output: __S(
-    10755,
-    __c336,
+    10787,
+    __c337,
     3,
   ) as any as S.Schema<GetVirtualMachineScaleSetRollingUpgradeLatestResponse>,
   errors: [],
@@ -13688,8 +13706,8 @@ export const GetVirtualMachineScaleSetVM: API.OperationMethod<
   GetVirtualMachineScaleSetVMError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10784, __c337, 0) as any as S.Schema<GetVirtualMachineScaleSetVMRequest>,
-  output: __S(10816, __c338, 0) as any as S.Schema<GetVirtualMachineScaleSetVMResponse>,
+  input: __S(10816, __c338, 0) as any as S.Schema<GetVirtualMachineScaleSetVMRequest>,
+  output: __S(10848, __c339, 0) as any as S.Schema<GetVirtualMachineScaleSetVMResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13707,11 +13725,11 @@ export const GetVirtualMachineScaleSetVMBootDiagnosticsData: API.OperationMethod
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10912,
-    __c341,
+    10944,
+    __c342,
     0,
   ) as any as S.Schema<GetVirtualMachineScaleSetVMBootDiagnosticsDataRequest>,
-  output: __S(9760, __c305, 0) as any as S.Schema<RetrieveBootDiagnosticsDataResult>,
+  output: __S(9792, __c306, 0) as any as S.Schema<RetrieveBootDiagnosticsDataResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13729,13 +13747,13 @@ export const GetVirtualMachineScaleSetVMDiagnosticRunCommand: API.OperationMetho
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(
-    10944,
-    __c342,
+    10976,
+    __c343,
     0,
   ) as any as S.Schema<GetVirtualMachineScaleSetVMDiagnosticRunCommandRequest>,
   output: __S(
-    9888,
-    __c309,
+    9920,
+    __c310,
     0,
   ) as any as S.Schema<GetVirtualMachineScaleSetVMDiagnosticRunCommandResponse>,
   errors: [],
@@ -13754,8 +13772,8 @@ export const GetVirtualMachineScaleSetVMExtension: API.OperationMethod<
   GetVirtualMachineScaleSetVMExtensionError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(10976, __c343, 0) as any as S.Schema<GetVirtualMachineScaleSetVMExtensionRequest>,
-  output: __S(11008, __c344, 0) as any as S.Schema<GetVirtualMachineScaleSetVMExtensionResponse>,
+  input: __S(11008, __c344, 0) as any as S.Schema<GetVirtualMachineScaleSetVMExtensionRequest>,
+  output: __S(11040, __c345, 0) as any as S.Schema<GetVirtualMachineScaleSetVMExtensionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13772,8 +13790,8 @@ export const GetVirtualMachineScaleSetVMInstanceView: API.OperationMethod<
   GetVirtualMachineScaleSetVMInstanceViewError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11040, __c345, 0) as any as S.Schema<GetVirtualMachineScaleSetVMInstanceViewRequest>,
-  output: __S(10880, __c340, 0) as any as S.Schema<VirtualMachineScaleSetVMInstanceView>,
+  input: __S(11072, __c346, 0) as any as S.Schema<GetVirtualMachineScaleSetVMInstanceViewRequest>,
+  output: __S(10912, __c341, 0) as any as S.Schema<VirtualMachineScaleSetVMInstanceView>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13790,8 +13808,8 @@ export const GetVirtualMachineScaleSetVMRunCommand: API.OperationMethod<
   GetVirtualMachineScaleSetVMRunCommandError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11072, __c346, 0) as any as S.Schema<GetVirtualMachineScaleSetVMRunCommandRequest>,
-  output: __S(9888, __c309, 0) as any as S.Schema<GetVirtualMachineScaleSetVMRunCommandResponse>,
+  input: __S(11104, __c347, 0) as any as S.Schema<GetVirtualMachineScaleSetVMRunCommandRequest>,
+  output: __S(9920, __c310, 0) as any as S.Schema<GetVirtualMachineScaleSetVMRunCommandResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13808,8 +13826,8 @@ export const ImagesCreateOrUpdate: API.OperationMethod<
   ImagesCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11104, __c347, 0) as any as S.Schema<ImagesCreateOrUpdateRequest>,
-  output: __S(11137, __c348, 1) as any as S.Schema<ImagesCreateOrUpdateResponse>,
+  input: __S(11136, __c348, 0) as any as S.Schema<ImagesCreateOrUpdateRequest>,
+  output: __S(11169, __c349, 1) as any as S.Schema<ImagesCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13826,8 +13844,8 @@ export const InstallVirtualMachinePatches: API.OperationMethod<
   InstallVirtualMachinePatchesError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11170, __c349, 2) as any as S.Schema<InstallVirtualMachinePatchesRequest>,
-  output: __S(11173, __c349, 5) as any as S.Schema<VirtualMachineInstallPatchesResult>,
+  input: __S(11202, __c350, 2) as any as S.Schema<InstallVirtualMachinePatchesRequest>,
+  output: __S(11205, __c350, 5) as any as S.Schema<VirtualMachineInstallPatchesResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13844,8 +13862,8 @@ export const InterconnectBlocksCreateOrUpdate: API.OperationMethod<
   InterconnectBlocksCreateOrUpdateError,
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(11201, __c350, 1) as any as S.Schema<InterconnectBlocksCreateOrUpdateRequest>,
-  output: __S(11232, __c351, 0) as any as S.Schema<InterconnectBlocksCreateOrUpdateResponse>,
+  input: __S(11233, __c351, 1) as any as S.Schema<InterconnectBlocksCreateOrUpdateRequest>,
+  output: __S(11264, __c352, 0) as any as S.Schema<InterconnectBlocksCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13863,8 +13881,8 @@ export const ListAvailabilitySetAvailableSizes: API.PaginatedOperationMethod<
   AzureOpContext,
   VirtualMachineSize
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11392, __c356, 0) as any as S.Schema<ListAvailabilitySetAvailableSizesRequest>,
-  output: __S(11426, __c357, 2) as any as S.Schema<VirtualMachineSizeListResult>,
+  input: __S(11424, __c357, 0) as any as S.Schema<ListAvailabilitySetAvailableSizesRequest>,
+  output: __S(11458, __c358, 2) as any as S.Schema<VirtualMachineSizeListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13888,8 +13906,8 @@ export const ListAvailabilitySetBySubscription: API.PaginatedOperationMethod<
   AzureOpContext,
   AvailabilitySet
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11456, __c358, 0) as any as S.Schema<ListAvailabilitySetBySubscriptionRequest>,
-  output: __S(11489, __c359, 1) as any as S.Schema<AvailabilitySetListResult>,
+  input: __S(11488, __c359, 0) as any as S.Schema<ListAvailabilitySetBySubscriptionRequest>,
+  output: __S(11521, __c360, 1) as any as S.Schema<AvailabilitySetListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13913,8 +13931,8 @@ export const ListAvailabilitySets: API.PaginatedOperationMethod<
   AzureOpContext,
   AvailabilitySet
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11520, __c360, 0) as any as S.Schema<ListAvailabilitySetsRequest>,
-  output: __S(11489, __c359, 1) as any as S.Schema<AvailabilitySetListResult>,
+  input: __S(11552, __c361, 0) as any as S.Schema<ListAvailabilitySetsRequest>,
+  output: __S(11521, __c360, 1) as any as S.Schema<AvailabilitySetListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13938,8 +13956,8 @@ export const ListBulkCreateByResourceGroup: API.PaginatedOperationMethod<
   AzureOpContext,
   LocationBasedBulkCreate
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11552, __c361, 0) as any as S.Schema<ListBulkCreateByResourceGroupRequest>,
-  output: __S(11585, __c362, 1) as any as S.Schema<BulkCreateListResult>,
+  input: __S(11584, __c362, 0) as any as S.Schema<ListBulkCreateByResourceGroupRequest>,
+  output: __S(11617, __c363, 1) as any as S.Schema<BulkCreateListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13963,8 +13981,8 @@ export const ListBulkCreateBySubscription: API.PaginatedOperationMethod<
   AzureOpContext,
   LocationBasedBulkCreate
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11616, __c363, 0) as any as S.Schema<ListBulkCreateBySubscriptionRequest>,
-  output: __S(11585, __c362, 1) as any as S.Schema<BulkCreateListResult>,
+  input: __S(11648, __c364, 0) as any as S.Schema<ListBulkCreateBySubscriptionRequest>,
+  output: __S(11617, __c363, 1) as any as S.Schema<BulkCreateListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -13988,8 +14006,8 @@ export const ListBulkCustomCreateByResourceGroup: API.PaginatedOperationMethod<
   AzureOpContext,
   LocationBasedBulkCreateCustom
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11648, __c364, 0) as any as S.Schema<ListBulkCustomCreateByResourceGroupRequest>,
-  output: __S(11681, __c365, 1) as any as S.Schema<BulkCreateCustomListResult>,
+  input: __S(11680, __c365, 0) as any as S.Schema<ListBulkCustomCreateByResourceGroupRequest>,
+  output: __S(11713, __c366, 1) as any as S.Schema<BulkCreateCustomListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -14013,8 +14031,8 @@ export const ListBulkCustomCreateBySubscription: API.PaginatedOperationMethod<
   AzureOpContext,
   LocationBasedBulkCreateCustom
 > = /*@__PURE__*/ API.makePaginated(() => ({
-  input: __S(11712, __c366, 0) as any as S.Schema<ListBulkCustomCreateBySubscriptionRequest>,
-  output: __S(11681, __c365, 1) as any as S.Schema<BulkCreateCustomListResult>,
+  input: __S(11744, __c367, 0) as any as S.Schema<ListBulkCustomCreateBySubscriptionRequest>,
+  output: __S(11713, __c366, 1) as any as S.Schema<BulkCreateCustomListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -14039,11 +14057,11 @@ export const ListCapacityReservationByCapacityReservationGroup: API.PaginatedOpe
   CapacityReservation
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    11744,
-    __c367,
+    11776,
+    __c368,
     0,
   ) as any as S.Schema<ListCapacityReservationByCapacityReservationGroupRequest>,
-  output: __S(11746, __c367, 2) as any as S.Schema<CapacityReservationListResult>,
+  output: __S(11778, __c368, 2) as any as S.Schema<CapacityReservationListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -14068,11 +14086,11 @@ export const ListCapacityReservationGroupByResourceGroup: API.PaginatedOperation
   CapacityReservationGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    11776,
-    __c368,
+    11808,
+    __c369,
     0,
   ) as any as S.Schema<ListCapacityReservationGroupByResourceGroupRequest>,
-  output: __S(11809, __c369, 1) as any as S.Schema<CapacityReservationGroupListResult>,
+  output: __S(11841, __c370, 1) as any as S.Schema<CapacityReservationGroupListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -14097,11 +14115,11 @@ export const ListCapacityReservationGroupBySubscription: API.PaginatedOperationM
   CapacityReservationGroup
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(
-    11840,
-    __c370,
+    11872,
+    __c371,
     0,
   ) as any as S.Schema<ListCapacityReservationGroupBySubscriptionRequest>,
-  output: __S(11809, __c369, 1) as any as S.Schema<CapacityReservationGroupListResult>,
+  output: __S(11841, __c370, 1) as any as S.Schema<CapacityReservationGroupListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -14607,7 +14625,7 @@ export const ListVirtualMachineAvailableSizes: API.PaginatedOperationMethod<
   VirtualMachineSize
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(1120, __c35, 0) as any as S.Schema<ListVirtualMachineAvailableSizesRequest>,
-  output: __S(11426, __c357, 2) as any as S.Schema<VirtualMachineSizeListResult>,
+  output: __S(11458, __c358, 2) as any as S.Schema<VirtualMachineSizeListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15207,7 +15225,7 @@ export const ListVirtualMachineSizes: API.PaginatedOperationMethod<
   VirtualMachineSize
 > = /*@__PURE__*/ API.makePaginated(() => ({
   input: __S(2272, __c71, 0) as any as S.Schema<ListVirtualMachineSizesRequest>,
-  output: __S(11426, __c357, 2) as any as S.Schema<VirtualMachineSizeListResult>,
+  output: __S(11458, __c358, 2) as any as S.Schema<VirtualMachineSizeListResult>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15311,7 +15329,7 @@ export const ProximityPlacementGroupsCreateOrUpdate: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(2497, __c78, 1) as any as S.Schema<ProximityPlacementGroupsCreateOrUpdateRequest>,
-  output: __S(9028, __c282, 4) as any as S.Schema<ProximityPlacementGroupsCreateOrUpdateResponse>,
+  output: __S(9060, __c283, 4) as any as S.Schema<ProximityPlacementGroupsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15473,7 +15491,7 @@ export const RestorePointCollectionsCreateOrUpdate: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3296, __c103, 0) as any as S.Schema<RestorePointCollectionsCreateOrUpdateRequest>,
-  output: __S(9155, __c286, 3) as any as S.Schema<RestorePointCollectionsCreateOrUpdateResponse>,
+  output: __S(9187, __c287, 3) as any as S.Schema<RestorePointCollectionsCreateOrUpdateResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15576,8 +15594,8 @@ export const StartAvailabilitySetMigrationToVirtualMachineScaleSet: API.Operatio
     0,
   ) as any as S.Schema<StartAvailabilitySetMigrationToVirtualMachineScaleSetRequest>,
   output: __S(
-    9984,
-    __c312,
+    10016,
+    __c313,
     0,
   ) as any as S.Schema<StartAvailabilitySetMigrationToVirtualMachineScaleSetResponse>,
   errors: [],
@@ -15739,7 +15757,7 @@ export const UpdateCapacityReservationGroup: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(3904, __c122, 0) as any as S.Schema<UpdateCapacityReservationGroupRequest>,
-  output: __S(11365, __c355, 5) as any as S.Schema<UpdateCapacityReservationGroupResponse>,
+  output: __S(3905, __c122, 1) as any as S.Schema<UpdateCapacityReservationGroupResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15793,7 +15811,7 @@ export const UpdateImage: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4000, __c125, 0) as any as S.Schema<UpdateImageRequest>,
-  output: __S(11137, __c348, 1) as any as S.Schema<UpdateImageResponse>,
+  output: __S(11169, __c349, 1) as any as S.Schema<UpdateImageResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15811,7 +15829,7 @@ export const UpdateInterconnectBlock: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4032, __c126, 0) as any as S.Schema<UpdateInterconnectBlockRequest>,
-  output: __S(11232, __c351, 0) as any as S.Schema<UpdateInterconnectBlockResponse>,
+  output: __S(11264, __c352, 0) as any as S.Schema<UpdateInterconnectBlockResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15829,7 +15847,7 @@ export const UpdateProximityPlacementGroup: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4064, __c127, 0) as any as S.Schema<UpdateProximityPlacementGroupRequest>,
-  output: __S(9028, __c282, 4) as any as S.Schema<UpdateProximityPlacementGroupResponse>,
+  output: __S(9060, __c283, 4) as any as S.Schema<UpdateProximityPlacementGroupResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -15847,7 +15865,7 @@ export const UpdateRestorePointCollection: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(4096, __c128, 0) as any as S.Schema<UpdateRestorePointCollectionRequest>,
-  output: __S(9155, __c286, 3) as any as S.Schema<UpdateRestorePointCollectionResponse>,
+  output: __S(9187, __c287, 3) as any as S.Schema<UpdateRestorePointCollectionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16014,8 +16032,8 @@ export const UpdateVirtualMachineScaleSetLifeCycleHookEvent: API.OperationMethod
     1,
   ) as any as S.Schema<UpdateVirtualMachineScaleSetLifeCycleHookEventRequest>,
   output: __S(
-    10628,
-    __c332,
+    10660,
+    __c333,
     4,
   ) as any as S.Schema<UpdateVirtualMachineScaleSetLifeCycleHookEventResponse>,
   errors: [],
@@ -16120,8 +16138,8 @@ export const ValidateAvailabilitySetMigrationToVirtualMachineScaleSet: API.Opera
     0,
   ) as any as S.Schema<ValidateAvailabilitySetMigrationToVirtualMachineScaleSetRequest>,
   output: __S(
-    9984,
-    __c312,
+    10016,
+    __c313,
     0,
   ) as any as S.Schema<ValidateAvailabilitySetMigrationToVirtualMachineScaleSetResponse>,
   errors: [],
@@ -16718,8 +16736,8 @@ export const VirtualMachineScaleSetVMsSimulateEviction: API.OperationMethod<
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6752, __c211, 0) as any as S.Schema<VirtualMachineScaleSetVMsSimulateEvictionRequest>,
   output: __S(
-    9984,
-    __c312,
+    10016,
+    __c313,
     0,
   ) as any as S.Schema<VirtualMachineScaleSetVMsSimulateEvictionResponse>,
   errors: [],
@@ -16775,7 +16793,7 @@ export const VirtualMachinesGeneralize: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6848, __c214, 0) as any as S.Schema<VirtualMachinesGeneralizeRequest>,
-  output: __S(9984, __c312, 0) as any as S.Schema<VirtualMachinesGeneralizeResponse>,
+  output: __S(10016, __c313, 0) as any as S.Schema<VirtualMachinesGeneralizeResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16793,7 +16811,7 @@ export const VirtualMachinesInstanceView: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(6880, __c215, 0) as any as S.Schema<VirtualMachinesInstanceViewRequest>,
-  output: __S(9347, __c292, 3) as any as S.Schema<VirtualMachineInstanceView>,
+  output: __S(9379, __c293, 3) as any as S.Schema<VirtualMachineInstanceView>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -16883,7 +16901,7 @@ export const VirtualMachinesSimulateEviction: API.OperationMethod<
   AzureOpContext
 > = /*@__PURE__*/ API.make(() => ({
   input: __S(7072, __c221, 0) as any as S.Schema<VirtualMachinesSimulateEvictionRequest>,
-  output: __S(9984, __c312, 0) as any as S.Schema<VirtualMachinesSimulateEvictionResponse>,
+  output: __S(10016, __c313, 0) as any as S.Schema<VirtualMachinesSimulateEvictionResponse>,
   errors: [],
   serviceErrors: AzureServiceErrors,
   protocol: AzureProtocol,
@@ -17014,9 +17032,9 @@ function __c6(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          utilizationInfo: S.optional(__S(11297, __c353, 1)),
+          utilizationInfo: S.optional(__S(11329, __c354, 1)),
           statuses: S.optional(__S(5664, __c177, 0)),
-          reservationStateInfo: S.optional(__S(11298, __c353, 2)),
+          reservationStateInfo: S.optional(__S(11330, __c354, 2)),
         }),
       ).annotate({ identifier: "CapacityReservationInstanceView" });
     case 1:
@@ -17144,7 +17162,7 @@ function __c11(j: number): any {
         ),
       ).annotate({ identifier: "ListDedicatedHostByHostGroupRequest" });
     case 1:
-      return S.Array(__S(8672, __c271, 0));
+      return S.Array(__S(8704, __c272, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -17229,7 +17247,7 @@ function __c15(j: number): any {
 function __c16(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8768, __c274, 0));
+      return S.Array(__S(8800, __c275, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17281,7 +17299,7 @@ function __c18(j: number): any {
 function __c19(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(8928, __c279, 0));
+      return S.Array(__S(8960, __c280, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17415,7 +17433,7 @@ function __c23(j: number): any {
 function __c24(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9028, __c282, 4));
+      return S.Array(__S(9060, __c283, 4));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17466,7 +17484,7 @@ function __c26(j: number): any {
 function __c27(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9155, __c286, 3));
+      return S.Array(__S(9187, __c287, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17618,7 +17636,7 @@ function __c33(j: number): any {
 function __c34(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9280, __c290, 0));
+      return S.Array(__S(9312, __c291, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -17865,7 +17883,7 @@ function __c39(j: number): any {
 function __c40(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10052, __c314, 4));
+      return S.Array(__S(10084, __c315, 4));
     case 1:
       return S.suspend(() => __S(1280, __c40, 0).pipe(T.RawResponseRoot())).annotate({
         identifier: "ListVirtualMachineExtensionImageTypesResponse",
@@ -17917,7 +17935,7 @@ function __c42(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: S.optional(__S(9600, __c300, 0)),
+          value: S.optional(__S(9632, __c301, 0)),
         }),
       ).annotate({ identifier: "VirtualMachineExtensionsListResult" });
   }
@@ -17957,7 +17975,7 @@ function __c44(j: number): any {
           name: S.String,
           location: S.String,
           tags: S.optional(__S(5504, __c172, 0)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
         }),
       ).annotate({ identifier: "VirtualMachineImageResource" });
     case 1:
@@ -18183,7 +18201,7 @@ function __c55(j: number): any {
 function __c56(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9888, __c309, 0));
+      return S.Array(__S(9920, __c310, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -18276,7 +18294,7 @@ function __c59(j: number): any {
 function __c60(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10304, __c322, 0));
+      return S.Array(__S(10336, __c323, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -18328,7 +18346,7 @@ function __c62(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(10272, __c321, 0),
+          value: __S(10304, __c322, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetExtensionListResult" });
@@ -18354,7 +18372,7 @@ function __c63(j: number): any {
         ),
       ).annotate({ identifier: "ListVirtualMachineScaleSetLifeCycleHookEventsRequest" });
     case 1:
-      return S.Array(__S(10628, __c332, 4));
+      return S.Array(__S(10660, __c333, 4));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18494,7 +18512,7 @@ function __c68(j: number): any {
         ),
       ).annotate({ identifier: "ListVirtualMachineScaleSetVMExtensionsRequest" });
     case 1:
-      return S.Array(__S(11008, __c344, 0));
+      return S.Array(__S(11040, __c345, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18549,7 +18567,7 @@ function __c70(j: number): any {
         ),
       ).annotate({ identifier: "ListVirtualMachineScaleSetVMsRequest" });
     case 1:
-      return S.Array(__S(10816, __c338, 0));
+      return S.Array(__S(10848, __c339, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -18730,7 +18748,7 @@ function __c78(j: number): any {
         S.Struct({
           proximityPlacementGroupType: S.optional(S.String),
           colocationStatus: S.optional(__S(5632, __c176, 0)),
-          intent: S.optional(__S(9026, __c282, 2)),
+          intent: S.optional(__S(9058, __c283, 2)),
         }),
       ).annotate({ identifier: "ProximityPlacementGroupPropertiesInput" });
     case 1:
@@ -18967,7 +18985,7 @@ function __c87(j: number): any {
 function __c88(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(9984, __c312, 0)));
+      return S.Record(S.String, /*@__PURE__*/ S.NullOr(__S(10016, __c313, 0)));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -19655,7 +19673,7 @@ function __c105(j: number): any {
           vmName: S.String.pipe(T.Label()),
           commandId: S.String,
           script: S.optional(__S(64, __c2, 0)),
-          parameters: S.optional(__S(9825, __c307, 1)),
+          parameters: S.optional(__S(9857, __c308, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19690,7 +19708,7 @@ function __c107(j: number): any {
           instanceId: S.String.pipe(T.Label()),
           commandId: S.String,
           script: S.optional(__S(64, __c2, 0)),
-          parameters: S.optional(__S(9825, __c307, 1)),
+          parameters: S.optional(__S(9857, __c308, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -19928,7 +19946,7 @@ function __c115(j: number): any {
 function __c116(j: number): any {
   switch (j) {
     case 0:
-      return S.Record(S.String, __S(9984, __c312, 0));
+      return S.Record(S.String, __S(10016, __c313, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
@@ -20083,7 +20101,7 @@ function __c122(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           capacityReservationGroupName: S.String.pipe(T.Label()),
           tags: S.optional(__S(5504, __c172, 0)),
-          properties: S.optional(__S(11328, __c354, 0)),
+          properties: S.optional(__S(11360, __c355, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -20093,6 +20111,21 @@ function __c122(j: number): any {
           }),
         ),
       ).annotate({ identifier: "UpdateCapacityReservationGroupRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(5536, __c173, 0)),
+          tags: S.optional(__S(5504, __c172, 0)),
+          location: S.String,
+          properties: S.optional(__S(11396, __c356, 4)),
+          zones: S.optional(__S(64, __c2, 0)),
+          locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "UpdateCapacityReservationGroupResponse" });
   }
 }
 function __c123(j: number): any {
@@ -20149,7 +20182,7 @@ function __c125(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           imageName: S.String.pipe(T.Label()),
           tags: S.optional(__S(5504, __c172, 0)),
-          properties: S.optional(__S(11136, __c348, 0)),
+          properties: S.optional(__S(11168, __c349, 0)),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -20556,7 +20589,7 @@ function __c136(j: number): any {
           resourceGroupName: S.String.pipe(T.Label()),
           vmName: S.String.pipe(T.Label()),
           tags: S.optional(__S(5504, __c172, 0)),
-          plan: S.optional(__S(9542, __c298, 6)),
+          plan: S.optional(__S(9574, __c299, 6)),
           properties: S.optional(__S(4416, __c138, 0)),
           identity: S.optional(__S(3713, __c116, 1)),
           zones: S.optional(__S(64, __c2, 0)),
@@ -20577,8 +20610,8 @@ function __c137(j: number): any {
       return S.suspend(() =>
         S.Struct({
           imageReference: S.optional(__S(3200, __c100, 0)),
-          osDisk: S.optional(__S(9632, __c301, 0)),
-          dataDisks: S.optional(__S(9634, __c301, 2)),
+          osDisk: S.optional(__S(9664, __c302, 0)),
+          dataDisks: S.optional(__S(9666, __c302, 2)),
           diskControllerType: S.optional(S.String),
           alignRegionalDisksToVMZone: S.optional(S.Boolean),
           diskApiVersion: S.optional(S.String),
@@ -20592,12 +20625,12 @@ function __c138(j: number): any {
       return S.suspend(() =>
         S.Struct({
           hardwareProfile: S.optional(__S(4288, __c134, 0)),
-          flexProfile: S.optional(__S(9312, __c291, 0)),
+          flexProfile: S.optional(__S(9344, __c292, 0)),
           scheduledEventsPolicy: S.optional(__S(5411, __c169, 3)),
           storageProfile: S.optional(__S(4384, __c137, 0)),
-          additionalCapabilities: S.optional(__S(9536, __c298, 0)),
+          additionalCapabilities: S.optional(__S(9568, __c299, 0)),
           osProfile: S.optional(__S(3232, __c101, 0)),
-          networkProfile: S.optional(__S(9673, __c302, 9)),
+          networkProfile: S.optional(__S(9705, __c303, 9)),
           securityProfile: S.optional(__S(4228, __c132, 4)),
           diagnosticsProfile: S.optional(__S(2931, __c91, 19)),
           availabilitySet: S.optional(__S(5568, __c174, 0)),
@@ -20613,10 +20646,10 @@ function __c138(j: number): any {
           platformFaultDomain: S.optional(S.Number),
           scheduledEventsProfile: S.optional(__S(3073, __c96, 1)),
           userData: S.optional(S.String),
-          capacityReservation: S.optional(__S(9540, __c298, 4)),
-          interconnectBlockProfile: S.optional(__S(9541, __c298, 5)),
+          capacityReservation: S.optional(__S(9572, __c299, 4)),
+          interconnectBlockProfile: S.optional(__S(9573, __c299, 5)),
           applicationProfile: S.optional(__S(3076, __c96, 4)),
-          resiliencyProfile: S.optional(__S(9314, __c291, 2)),
+          resiliencyProfile: S.optional(__S(9346, __c292, 2)),
         }),
       ).annotate({ identifier: "VirtualMachinePropertiesInput" });
     case 1:
@@ -20628,12 +20661,12 @@ function __c138(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(9315, __c291, 3)),
-          plan: S.optional(__S(9542, __c298, 6)),
-          resources: S.optional(__S(9600, __c300, 0)),
+          properties: S.optional(__S(9347, __c292, 3)),
+          plan: S.optional(__S(9574, __c299, 6)),
+          resources: S.optional(__S(9632, __c301, 0)),
           identity: S.optional(__S(3745, __c117, 1)),
           zones: S.optional(__S(64, __c2, 0)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
           managedBy: S.optional(S.String),
           etag: S.optional(S.String),
           placement: S.optional(__S(2976, __c93, 0)),
@@ -20670,17 +20703,17 @@ function __c140(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(9857, __c308, 1)),
-          parameters: S.optional(__S(9825, __c307, 1)),
-          protectedParameters: S.optional(__S(9825, __c307, 1)),
+          source: S.optional(__S(9889, __c309, 1)),
+          parameters: S.optional(__S(9857, __c308, 1)),
+          protectedParameters: S.optional(__S(9857, __c308, 1)),
           asyncExecution: S.optional(S.Boolean),
           runAsUser: S.optional(S.String),
           runAsPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           timeoutInSeconds: S.optional(S.Number),
           outputBlobUri: S.optional(S.String),
           errorBlobUri: S.optional(S.String),
-          outputBlobManagedIdentity: S.optional(__S(9856, __c308, 0)),
-          errorBlobManagedIdentity: S.optional(__S(9856, __c308, 0)),
+          outputBlobManagedIdentity: S.optional(__S(9888, __c309, 0)),
+          errorBlobManagedIdentity: S.optional(__S(9888, __c309, 0)),
           treatFailureAsDeploymentFailure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VirtualMachineRunCommandPropertiesInput" });
@@ -20693,7 +20726,7 @@ function __c140(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(9859, __c308, 3)),
+          properties: S.optional(__S(9891, __c309, 3)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
@@ -20752,7 +20785,7 @@ function __c143(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(9408, __c294, 0)),
+          properties: S.optional(__S(9440, __c295, 0)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
@@ -20797,12 +20830,12 @@ function __c145(j: number): any {
         S.Struct({
           caching: S.optional(S.String),
           writeAcceleratorEnabled: S.optional(S.Boolean),
-          diffDiskSettings: S.optional(__S(9504, __c297, 0)),
+          diffDiskSettings: S.optional(__S(9536, __c298, 0)),
           diskSizeGB: S.optional(S.Number),
           storageFaultDomainAlignment: S.optional(S.String),
           image: S.optional(__S(3008, __c94, 0)),
           vhdContainers: S.optional(__S(64, __c2, 0)),
-          managedDisk: S.optional(__S(10340, __c323, 4)),
+          managedDisk: S.optional(__S(10372, __c324, 4)),
           deleteOption: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetUpdateOSDisk" });
@@ -20811,7 +20844,7 @@ function __c145(j: number): any {
         S.Struct({
           imageReference: S.optional(__S(3200, __c100, 0)),
           osDisk: S.optional(__S(4641, __c145, 1)),
-          dataDisks: S.optional(__S(10343, __c323, 7)),
+          dataDisks: S.optional(__S(10375, __c324, 7)),
           diskControllerType: S.optional(S.String),
           diskApiVersion: S.optional(S.String),
         }),
@@ -20890,7 +20923,7 @@ function __c145(j: number): any {
           healthProbe: S.optional(__S(5568, __c174, 0)),
           networkInterfaceConfigurations: S.optional(__S(4650, __c145, 10)),
           networkApiVersion: S.optional(S.String),
-          interconnectGroupProfile: S.optional(__S(9539, __c298, 3)),
+          interconnectGroupProfile: S.optional(__S(9571, __c299, 3)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetUpdateNetworkProfile" });
     case 12:
@@ -20915,28 +20948,28 @@ function __c145(j: number): any {
           billingProfile: S.optional(__S(3077, __c96, 5)),
           scheduledEventsProfile: S.optional(__S(3073, __c96, 1)),
           userData: S.optional(S.String),
-          hardwareProfile: S.optional(__S(10347, __c323, 11)),
-          interconnectBlockProfile: S.optional(__S(9541, __c298, 5)),
+          hardwareProfile: S.optional(__S(10379, __c324, 11)),
+          interconnectBlockProfile: S.optional(__S(9573, __c299, 5)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetUpdateVMProfileInput" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          upgradePolicy: S.optional(__S(10337, __c323, 1)),
-          automaticRepairsPolicy: S.optional(__S(10338, __c323, 2)),
+          upgradePolicy: S.optional(__S(10369, __c324, 1)),
+          automaticRepairsPolicy: S.optional(__S(10370, __c324, 2)),
           virtualMachineProfile: S.optional(__S(4653, __c145, 13)),
           overprovision: S.optional(S.Boolean),
           doNotRunExtensionsOnOverprovisionedVMs: S.optional(S.Boolean),
           singlePlacementGroup: S.optional(S.Boolean),
-          additionalCapabilities: S.optional(__S(9536, __c298, 0)),
-          scaleInPolicy: S.optional(__S(10350, __c323, 14)),
+          additionalCapabilities: S.optional(__S(9568, __c299, 0)),
+          scaleInPolicy: S.optional(__S(10382, __c324, 14)),
           proximityPlacementGroup: S.optional(__S(5568, __c174, 0)),
-          priorityMixPolicy: S.optional(__S(10352, __c323, 16)),
-          spotRestorePolicy: S.optional(__S(10351, __c323, 15)),
-          resiliencyPolicy: S.optional(__S(10358, __c323, 22)),
+          priorityMixPolicy: S.optional(__S(10384, __c324, 16)),
+          spotRestorePolicy: S.optional(__S(10383, __c324, 15)),
+          resiliencyPolicy: S.optional(__S(10390, __c324, 22)),
           zonalPlatformFaultDomainAlignMode: S.optional(S.String),
-          skuProfile: S.optional(__S(10361, __c323, 25)),
-          lifecycleHooksProfile: S.optional(__S(10364, __c323, 28)),
+          skuProfile: S.optional(__S(10393, __c324, 25)),
+          lifecycleHooksProfile: S.optional(__S(10396, __c324, 28)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetUpdatePropertiesInput" });
     case 15:
@@ -20947,7 +20980,7 @@ function __c145(j: number): any {
           vmScaleSetName: S.String.pipe(T.Label()),
           tags: S.optional(__S(5504, __c172, 0)),
           sku: S.optional(__S(5376, __c168, 0)),
-          plan: S.optional(__S(9542, __c298, 6)),
+          plan: S.optional(__S(9574, __c299, 6)),
           properties: S.optional(__S(4654, __c145, 14)),
           identity: S.optional(__S(3713, __c116, 1)),
           zones: S.optional(__S(64, __c2, 0)),
@@ -21011,11 +21044,11 @@ function __c147(j: number): any {
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
           sku: S.optional(__S(5376, __c168, 0)),
-          plan: S.optional(__S(9542, __c298, 6)),
-          properties: S.optional(__S(10366, __c323, 30)),
+          plan: S.optional(__S(9574, __c299, 6)),
+          properties: S.optional(__S(10398, __c324, 30)),
           identity: S.optional(__S(3745, __c117, 1)),
           zones: S.optional(__S(64, __c2, 0)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
           etag: S.optional(S.String),
           placement: S.optional(__S(2976, __c93, 0)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
@@ -21053,7 +21086,7 @@ function __c149(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(10368, __c324, 0)),
+          properties: S.optional(__S(10400, __c325, 0)),
           location: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
@@ -21087,8 +21120,8 @@ function __c151(j: number): any {
         S.Struct({
           type: S.optional(S.String),
           waitUntil: S.optional(S.String),
-          targetResources: S.optional(__S(10625, __c332, 1)),
-          additionalContext: S.optional(__S(10626, __c332, 2)),
+          targetResources: S.optional(__S(10657, __c333, 1)),
+          additionalContext: S.optional(__S(10658, __c333, 2)),
         }),
       ).annotate({ identifier: "VMScaleSetLifecycleHookEventPropertiesInput" });
     case 1:
@@ -21118,18 +21151,18 @@ function __c152(j: number): any {
           hardwareProfile: S.optional(__S(4288, __c134, 0)),
           resilientVMDeletionStatus: S.optional(S.String),
           storageProfile: S.optional(__S(4384, __c137, 0)),
-          additionalCapabilities: S.optional(__S(9536, __c298, 0)),
+          additionalCapabilities: S.optional(__S(9568, __c299, 0)),
           osProfile: S.optional(__S(3232, __c101, 0)),
           securityProfile: S.optional(__S(4228, __c132, 4)),
-          networkProfile: S.optional(__S(9673, __c302, 9)),
-          networkProfileConfiguration: S.optional(__S(10848, __c339, 0)),
+          networkProfile: S.optional(__S(9705, __c303, 9)),
+          networkProfileConfiguration: S.optional(__S(10880, __c340, 0)),
           diagnosticsProfile: S.optional(__S(2931, __c91, 19)),
           availabilitySet: S.optional(__S(5568, __c174, 0)),
           licenseType: S.optional(S.String),
-          protectionPolicy: S.optional(__S(10849, __c339, 1)),
+          protectionPolicy: S.optional(__S(10881, __c340, 1)),
           userData: S.optional(S.String),
-          interconnectBlockProfile: S.optional(__S(9541, __c298, 5)),
-          capacityReservation: S.optional(__S(9540, __c298, 4)),
+          interconnectBlockProfile: S.optional(__S(9573, __c299, 5)),
+          capacityReservation: S.optional(__S(9572, __c299, 4)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetVMPropertiesInput" });
     case 1:
@@ -21142,7 +21175,7 @@ function __c152(j: number): any {
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
           properties: S.optional(__S(4864, __c152, 0)),
-          plan: S.optional(__S(9542, __c298, 6)),
+          plan: S.optional(__S(9574, __c299, 6)),
           identity: S.optional(__S(3713, __c116, 1)),
         }).pipe(
           T.Http({
@@ -21162,11 +21195,11 @@ function __c152(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(10850, __c339, 2)),
+          properties: S.optional(__S(10882, __c340, 2)),
           instanceId: S.optional(S.String),
           sku: S.optional(__S(5376, __c168, 0)),
-          plan: S.optional(__S(9542, __c298, 6)),
-          resources: S.optional(__S(9600, __c300, 0)),
+          plan: S.optional(__S(9574, __c299, 6)),
+          resources: S.optional(__S(9632, __c301, 0)),
           zones: S.optional(__S(64, __c2, 0)),
           identity: S.optional(__S(3745, __c117, 1)),
           etag: S.optional(S.String),
@@ -21271,7 +21304,7 @@ function __c157(j: number): any {
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          properties: S.optional(__S(9408, __c294, 0)),
+          properties: S.optional(__S(9440, __c295, 0)),
           location: S.optional(S.String),
           type: S.optional(S.String),
           name: S.optional(S.String),
@@ -21785,7 +21818,7 @@ function __c183(j: number): any {
           enableAutomaticUpgrade: S.optional(S.Boolean),
           settings: S.optional(S.Unknown),
           protectedSettings: S.optional(S.Unknown),
-          instanceView: S.optional(__S(9440, __c295, 0)),
+          instanceView: S.optional(__S(9472, __c296, 0)),
           suppressFailures: S.optional(S.Boolean),
           protectedSettingsFromKeyVault: S.optional(__S(2848, __c89, 0)),
           provisionAfterExtensions: S.optional(__S(64, __c2, 0)),
@@ -21860,7 +21893,7 @@ function __c185(j: number): any {
           otherPatchCount: S.optional(S.Number),
           startDateTime: S.optional(S.String),
           availablePatches: S.optional(__S(5922, __c185, 2)),
-          error: S.optional(__S(9571, __c299, 3)),
+          error: S.optional(__S(9603, __c300, 3)),
           location: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
@@ -21915,9 +21948,9 @@ function __c187(j: number): any {
     case 4:
       return S.suspend(() =>
         S.Struct({
-          imageReference: S.optional(__S(9472, __c296, 0)),
-          osDisk: S.optional(__S(9632, __c301, 0)),
-          dataDisks: S.optional(__S(9634, __c301, 2)),
+          imageReference: S.optional(__S(9504, __c297, 0)),
+          osDisk: S.optional(__S(9664, __c302, 0)),
+          dataDisks: S.optional(__S(9666, __c302, 2)),
           diskControllerType: S.optional(S.String),
           alignRegionalDisksToVMZone: S.optional(S.Boolean),
           diskApiVersion: S.optional(S.String),
@@ -21969,8 +22002,8 @@ function __c189(j: number): any {
       return S.suspend(() =>
         S.Struct({
           imageReference: S.optional(__S(3200, __c100, 0)),
-          osDisk: S.optional(__S(10341, __c323, 5)),
-          dataDisks: S.optional(__S(10343, __c323, 7)),
+          osDisk: S.optional(__S(10373, __c324, 5)),
+          dataDisks: S.optional(__S(10375, __c324, 7)),
           diskControllerType: S.optional(S.String),
           diskApiVersion: S.optional(S.String),
         }),
@@ -21980,7 +22013,7 @@ function __c189(j: number): any {
         S.Struct({
           osProfile: S.optional(__S(6048, __c189, 0)),
           storageProfile: S.optional(__S(6049, __c189, 1)),
-          networkProfile: S.optional(__S(10345, __c323, 9)),
+          networkProfile: S.optional(__S(10377, __c324, 9)),
           securityProfile: S.optional(__S(4228, __c132, 4)),
           diagnosticsProfile: S.optional(__S(2931, __c91, 19)),
           extensionProfile: S.optional(__S(4706, __c147, 2)),
@@ -21990,20 +22023,20 @@ function __c189(j: number): any {
           billingProfile: S.optional(__S(3077, __c96, 5)),
           scheduledEventsProfile: S.optional(__S(3073, __c96, 1)),
           userData: S.optional(S.String),
-          capacityReservation: S.optional(__S(9540, __c298, 4)),
-          interconnectBlockProfile: S.optional(__S(9541, __c298, 5)),
+          capacityReservation: S.optional(__S(9572, __c299, 4)),
+          interconnectBlockProfile: S.optional(__S(9573, __c299, 5)),
           applicationProfile: S.optional(__S(3076, __c96, 4)),
-          hardwareProfile: S.optional(__S(10347, __c323, 11)),
+          hardwareProfile: S.optional(__S(10379, __c324, 11)),
           serviceArtifactReference: S.optional(__S(5568, __c174, 0)),
-          securityPostureReference: S.optional(__S(10348, __c323, 12)),
+          securityPostureReference: S.optional(__S(10380, __c324, 12)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetVMProfileInput" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          upgradePolicy: S.optional(__S(10337, __c323, 1)),
+          upgradePolicy: S.optional(__S(10369, __c324, 1)),
           scheduledEventsPolicy: S.optional(__S(5411, __c169, 3)),
-          automaticRepairsPolicy: S.optional(__S(10338, __c323, 2)),
+          automaticRepairsPolicy: S.optional(__S(10370, __c324, 2)),
           virtualMachineProfile: S.optional(__S(6050, __c189, 2)),
           overprovision: S.optional(S.Boolean),
           doNotRunExtensionsOnOverprovisionedVMs: S.optional(S.Boolean),
@@ -22012,18 +22045,18 @@ function __c189(j: number): any {
           platformFaultDomainCount: S.optional(S.Number),
           proximityPlacementGroup: S.optional(__S(5568, __c174, 0)),
           hostGroup: S.optional(__S(5568, __c174, 0)),
-          additionalCapabilities: S.optional(__S(9536, __c298, 0)),
-          scaleInPolicy: S.optional(__S(10350, __c323, 14)),
+          additionalCapabilities: S.optional(__S(9568, __c299, 0)),
+          scaleInPolicy: S.optional(__S(10382, __c324, 14)),
           orchestrationMode: S.optional(S.String),
-          spotRestorePolicy: S.optional(__S(10351, __c323, 15)),
-          priorityMixPolicy: S.optional(__S(10352, __c323, 16)),
+          spotRestorePolicy: S.optional(__S(10383, __c324, 15)),
+          priorityMixPolicy: S.optional(__S(10384, __c324, 16)),
           constrainedMaximumCapacity: S.optional(S.Boolean),
-          resiliencyPolicy: S.optional(__S(10358, __c323, 22)),
+          resiliencyPolicy: S.optional(__S(10390, __c324, 22)),
           zonalPlatformFaultDomainAlignMode: S.optional(S.String),
-          skuProfile: S.optional(__S(10361, __c323, 25)),
+          skuProfile: S.optional(__S(10393, __c324, 25)),
           highSpeedInterconnectPlacement: S.optional(S.String),
-          lifecycleHooksProfile: S.optional(__S(10364, __c323, 28)),
-          externalHealthPolicy: S.optional(__S(10365, __c323, 29)),
+          lifecycleHooksProfile: S.optional(__S(10396, __c324, 28)),
+          externalHealthPolicy: S.optional(__S(10397, __c324, 29)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetPropertiesInput" });
     case 4:
@@ -22035,11 +22068,11 @@ function __c189(j: number): any {
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
           sku: S.optional(__S(5376, __c168, 0)),
-          plan: S.optional(__S(9542, __c298, 6)),
+          plan: S.optional(__S(9574, __c299, 6)),
           properties: S.optional(__S(6051, __c189, 3)),
           identity: S.optional(__S(3713, __c116, 1)),
           zones: S.optional(__S(64, __c2, 0)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
           placement: S.optional(__S(2976, __c93, 0)),
         }).pipe(
           T.Http({
@@ -22547,10 +22580,10 @@ function __c212(j: number): any {
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
           properties: S.optional(__S(4416, __c138, 0)),
-          plan: S.optional(__S(9542, __c298, 6)),
+          plan: S.optional(__S(9574, __c299, 6)),
           identity: S.optional(__S(3713, __c116, 1)),
           zones: S.optional(__S(64, __c2, 0)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
           placement: S.optional(__S(2976, __c93, 0)),
         }).pipe(
           T.Http({
@@ -23750,6 +23783,23 @@ function __c267(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(5536, __c173, 0)),
+          tags: S.optional(__S(5504, __c172, 0)),
+          location: S.String,
+          properties: S.optional(__S(11396, __c356, 4)),
+          zones: S.optional(__S(64, __c2, 0)),
+        }),
+      ).annotate({ identifier: "GetCapacityReservationGroupResponse" });
+  }
+}
+function __c268(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
           subscriptionId: S.String.pipe(T.Label()),
           location: S.String.pipe(T.Label()),
         }).pipe(
@@ -23763,7 +23813,7 @@ function __c267(j: number): any {
       ).annotate({ identifier: "GetComputePlacementScoreRequest" });
   }
 }
-function __c268(j: number): any {
+function __c269(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23778,12 +23828,12 @@ function __c268(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(5536, __c173, 0)),
-          properties: S.optional(__S(8576, __c268, 0)),
+          properties: S.optional(__S(8608, __c269, 0)),
         }),
       ).annotate({ identifier: "GetComputePlacementScoreResponse" });
   }
 }
-function __c269(j: number): any {
+function __c270(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23802,7 +23852,7 @@ function __c269(j: number): any {
       ).annotate({ identifier: "GetContainerServiceRequest" });
   }
 }
-function __c270(j: number): any {
+function __c271(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23823,7 +23873,7 @@ function __c270(j: number): any {
       ).annotate({ identifier: "GetDedicatedHostRequest" });
   }
 }
-function __c271(j: number): any {
+function __c272(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23840,7 +23890,7 @@ function __c271(j: number): any {
       ).annotate({ identifier: "GetDedicatedHostResponse" });
   }
 }
-function __c272(j: number): any {
+function __c273(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23860,7 +23910,7 @@ function __c272(j: number): any {
       ).annotate({ identifier: "GetDedicatedHostGroupRequest" });
   }
 }
-function __c273(j: number): any {
+function __c274(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23880,7 +23930,7 @@ function __c273(j: number): any {
       ).annotate({ identifier: "GetImageRequest" });
   }
 }
-function __c274(j: number): any {
+function __c275(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23891,13 +23941,13 @@ function __c274(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(8836, __c276, 4)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
+          properties: S.optional(__S(8868, __c277, 4)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
         }),
       ).annotate({ identifier: "GetImageResponse" });
   }
 }
-function __c275(j: number): any {
+function __c276(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23908,7 +23958,7 @@ function __c275(j: number): any {
       ).annotate({ identifier: "GetImageResponseExtendedLocation" });
   }
 }
-function __c276(j: number): any {
+function __c277(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23938,12 +23988,12 @@ function __c276(j: number): any {
         }),
       ).annotate({ identifier: "ImageDataDisk" });
     case 2:
-      return S.Array(__S(8833, __c276, 1));
+      return S.Array(__S(8865, __c277, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          osDisk: S.optional(__S(8832, __c276, 0)),
-          dataDisks: S.optional(__S(8834, __c276, 2)),
+          osDisk: S.optional(__S(8864, __c277, 0)),
+          dataDisks: S.optional(__S(8866, __c277, 2)),
           zoneResilient: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "ImageStorageProfile" });
@@ -23951,14 +24001,14 @@ function __c276(j: number): any {
       return S.suspend(() =>
         S.Struct({
           sourceVirtualMachine: S.optional(__S(5568, __c174, 0)),
-          storageProfile: S.optional(__S(8835, __c276, 3)),
+          storageProfile: S.optional(__S(8867, __c277, 3)),
           provisioningState: S.optional(S.String),
           hyperVGeneration: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImageProperties" });
   }
 }
-function __c277(j: number): any {
+function __c278(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23979,7 +24029,7 @@ function __c277(j: number): any {
       ).annotate({ identifier: "BulkVirtualMachineBulkOperationHibernateRequest" });
   }
 }
-function __c278(j: number): any {
+function __c279(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -23999,7 +24049,7 @@ function __c278(j: number): any {
       ).annotate({ identifier: "GetInterconnectBlockRequest" });
   }
 }
-function __c279(j: number): any {
+function __c280(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24010,7 +24060,7 @@ function __c279(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(8961, __c280, 1)),
+          properties: S.optional(__S(8993, __c281, 1)),
           sku: __S(5376, __c168, 0),
           zones: S.optional(__S(64, __c2, 0)),
           placement: S.optional(__S(2976, __c93, 0)),
@@ -24018,7 +24068,7 @@ function __c279(j: number): any {
       ).annotate({ identifier: "GetInterconnectBlockResponse" });
   }
 }
-function __c280(j: number): any {
+function __c281(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24035,13 +24085,13 @@ function __c280(j: number): any {
           interconnectBlockId: S.optional(S.String),
           provisioningTime: S.optional(S.String),
           provisioningState: S.optional(S.String),
-          instanceView: S.optional(__S(8960, __c280, 0)),
+          instanceView: S.optional(__S(8992, __c281, 0)),
           timeCreated: S.optional(S.String),
         }),
       ).annotate({ identifier: "InterconnectBlockProperties" });
   }
 }
-function __c281(j: number): any {
+function __c282(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24061,7 +24111,7 @@ function __c281(j: number): any {
       ).annotate({ identifier: "GetProximityPlacementGroupRequest" });
   }
 }
-function __c282(j: number): any {
+function __c283(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24071,7 +24121,7 @@ function __c282(j: number): any {
         }),
       ).annotate({ identifier: "SubResourceWithColocationStatus" });
     case 1:
-      return S.Array(__S(9024, __c282, 0));
+      return S.Array(__S(9056, __c283, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24082,11 +24132,11 @@ function __c282(j: number): any {
       return S.suspend(() =>
         S.Struct({
           proximityPlacementGroupType: S.optional(S.String),
-          virtualMachines: S.optional(__S(9025, __c282, 1)),
-          virtualMachineScaleSets: S.optional(__S(9025, __c282, 1)),
-          availabilitySets: S.optional(__S(9025, __c282, 1)),
+          virtualMachines: S.optional(__S(9057, __c283, 1)),
+          virtualMachineScaleSets: S.optional(__S(9057, __c283, 1)),
+          availabilitySets: S.optional(__S(9057, __c283, 1)),
           colocationStatus: S.optional(__S(5632, __c176, 0)),
-          intent: S.optional(__S(9026, __c282, 2)),
+          intent: S.optional(__S(9058, __c283, 2)),
         }),
       ).annotate({ identifier: "ProximityPlacementGroupProperties" });
     case 4:
@@ -24098,13 +24148,13 @@ function __c282(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(9027, __c282, 3)),
+          properties: S.optional(__S(9059, __c283, 3)),
           zones: S.optional(__S(64, __c2, 0)),
         }),
       ).annotate({ identifier: "GetProximityPlacementGroupResponse" });
   }
 }
-function __c283(j: number): any {
+function __c284(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24125,7 +24175,7 @@ function __c283(j: number): any {
       ).annotate({ identifier: "GetRestorePointRequest" });
   }
 }
-function __c284(j: number): any {
+function __c285(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24139,7 +24189,7 @@ function __c284(j: number): any {
       ).annotate({ identifier: "GetRestorePointResponse" });
   }
 }
-function __c285(j: number): any {
+function __c286(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24159,7 +24209,7 @@ function __c285(j: number): any {
       ).annotate({ identifier: "GetRestorePointCollectionRequest" });
   }
 }
-function __c286(j: number): any {
+function __c287(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24169,14 +24219,14 @@ function __c286(j: number): any {
         }),
       ).annotate({ identifier: "RestorePointCollectionSourceProperties" });
     case 1:
-      return S.Array(__S(9088, __c284, 0));
+      return S.Array(__S(9120, __c285, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(9152, __c286, 0)),
+          source: S.optional(__S(9184, __c287, 0)),
           provisioningState: S.optional(S.String),
           restorePointCollectionId: S.optional(S.String),
-          restorePoints: S.optional(__S(9153, __c286, 1)),
+          restorePoints: S.optional(__S(9185, __c287, 1)),
           instantAccess: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "RestorePointCollectionProperties" });
@@ -24189,12 +24239,12 @@ function __c286(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(9154, __c286, 2)),
+          properties: S.optional(__S(9186, __c287, 2)),
         }),
       ).annotate({ identifier: "GetRestorePointCollectionResponse" });
   }
 }
-function __c287(j: number): any {
+function __c288(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24212,7 +24262,7 @@ function __c287(j: number): any {
       ).annotate({ identifier: "GetSpotPlacementScoreRequest" });
   }
 }
-function __c288(j: number): any {
+function __c289(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24231,7 +24281,7 @@ function __c288(j: number): any {
       ).annotate({ identifier: "GetSshPublicKeyRequest" });
   }
 }
-function __c289(j: number): any {
+function __c290(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24251,7 +24301,7 @@ function __c289(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineRequest" });
   }
 }
-function __c290(j: number): any {
+function __c291(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24262,12 +24312,12 @@ function __c290(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(9315, __c291, 3)),
-          plan: S.optional(__S(9542, __c298, 6)),
-          resources: S.optional(__S(9600, __c300, 0)),
+          properties: S.optional(__S(9347, __c292, 3)),
+          plan: S.optional(__S(9574, __c299, 6)),
+          resources: S.optional(__S(9632, __c301, 0)),
           identity: S.optional(__S(3745, __c117, 1)),
           zones: S.optional(__S(64, __c2, 0)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
           managedBy: S.optional(S.String),
           etag: S.optional(S.String),
           placement: S.optional(__S(2976, __c93, 0)),
@@ -24275,7 +24325,7 @@ function __c290(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineResponse" });
   }
 }
-function __c291(j: number): any {
+function __c292(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24292,19 +24342,19 @@ function __c291(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          zoneMovement: S.optional(__S(9313, __c291, 1)),
+          zoneMovement: S.optional(__S(9345, __c292, 1)),
         }),
       ).annotate({ identifier: "ResiliencyProfile" });
     case 3:
       return S.suspend(() =>
         S.Struct({
           hardwareProfile: S.optional(__S(4288, __c134, 0)),
-          flexProfile: S.optional(__S(9312, __c291, 0)),
+          flexProfile: S.optional(__S(9344, __c292, 0)),
           scheduledEventsPolicy: S.optional(__S(5411, __c169, 3)),
-          storageProfile: S.optional(__S(9664, __c302, 0)),
-          additionalCapabilities: S.optional(__S(9536, __c298, 0)),
+          storageProfile: S.optional(__S(9696, __c303, 0)),
+          additionalCapabilities: S.optional(__S(9568, __c299, 0)),
           osProfile: S.optional(__S(4289, __c134, 1)),
-          networkProfile: S.optional(__S(9673, __c302, 9)),
+          networkProfile: S.optional(__S(9705, __c303, 9)),
           securityProfile: S.optional(__S(4228, __c132, 4)),
           diagnosticsProfile: S.optional(__S(2931, __c91, 19)),
           availabilitySet: S.optional(__S(5568, __c174, 0)),
@@ -24316,23 +24366,23 @@ function __c291(j: number): any {
           host: S.optional(__S(5568, __c174, 0)),
           hostGroup: S.optional(__S(5568, __c174, 0)),
           provisioningState: S.optional(S.String),
-          instanceView: S.optional(__S(9347, __c292, 3)),
+          instanceView: S.optional(__S(9379, __c293, 3)),
           licenseType: S.optional(S.String),
           vmId: S.optional(S.String),
           extensionsTimeBudget: S.optional(S.String),
           platformFaultDomain: S.optional(S.Number),
           scheduledEventsProfile: S.optional(__S(3073, __c96, 1)),
           userData: S.optional(S.String),
-          capacityReservation: S.optional(__S(9540, __c298, 4)),
-          interconnectBlockProfile: S.optional(__S(9541, __c298, 5)),
+          capacityReservation: S.optional(__S(9572, __c299, 4)),
+          interconnectBlockProfile: S.optional(__S(9573, __c299, 5)),
           applicationProfile: S.optional(__S(3076, __c96, 4)),
           timeCreated: S.optional(S.String),
-          resiliencyProfile: S.optional(__S(9314, __c291, 2)),
+          resiliencyProfile: S.optional(__S(9346, __c292, 2)),
         }),
       ).annotate({ identifier: "VirtualMachineProperties" });
   }
 }
-function __c292(j: number): any {
+function __c293(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24344,7 +24394,7 @@ function __c292(j: number): any {
           otherPatchCount: S.optional(S.Number),
           startTime: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
-          error: S.optional(__S(9571, __c299, 3)),
+          error: S.optional(__S(9603, __c300, 3)),
         }),
       ).annotate({ identifier: "AvailablePatchSummary" });
     case 1:
@@ -24360,14 +24410,14 @@ function __c292(j: number): any {
           failedPatchCount: S.optional(S.Number),
           startTime: S.optional(S.String),
           lastModifiedTime: S.optional(S.String),
-          error: S.optional(__S(9571, __c299, 3)),
+          error: S.optional(__S(9603, __c300, 3)),
         }),
       ).annotate({ identifier: "LastPatchInstallationSummary" });
     case 2:
       return S.suspend(() =>
         S.Struct({
-          availablePatchSummary: S.optional(__S(9344, __c292, 0)),
-          lastPatchInstallationSummary: S.optional(__S(9345, __c292, 1)),
+          availablePatchSummary: S.optional(__S(9376, __c293, 0)),
+          lastPatchInstallationSummary: S.optional(__S(9377, __c293, 1)),
           configurationStatuses: S.optional(__S(5664, __c177, 0)),
         }),
       ).annotate({ identifier: "VirtualMachinePatchStatus" });
@@ -24381,23 +24431,23 @@ function __c292(j: number): any {
           osVersion: S.optional(S.String),
           hyperVGeneration: S.optional(S.String),
           rdpThumbPrint: S.optional(S.String),
-          vmAgent: S.optional(__S(9698, __c303, 2)),
-          maintenanceRedeployStatus: S.optional(__S(9699, __c303, 3)),
-          disks: S.optional(__S(9702, __c303, 6)),
-          extensions: S.optional(__S(9703, __c303, 7)),
-          vmHealth: S.optional(__S(9704, __c303, 8)),
-          bootDiagnostics: S.optional(__S(9705, __c303, 9)),
+          vmAgent: S.optional(__S(9730, __c304, 2)),
+          maintenanceRedeployStatus: S.optional(__S(9731, __c304, 3)),
+          disks: S.optional(__S(9734, __c304, 6)),
+          extensions: S.optional(__S(9735, __c304, 7)),
+          vmHealth: S.optional(__S(9736, __c304, 8)),
+          bootDiagnostics: S.optional(__S(9737, __c304, 9)),
           assignedHost: S.optional(S.String),
           statuses: S.optional(__S(5664, __c177, 0)),
-          patchStatus: S.optional(__S(9346, __c292, 2)),
+          patchStatus: S.optional(__S(9378, __c293, 2)),
           isVMInStandbyPool: S.optional(S.Boolean),
-          interconnectInstanceView: S.optional(__S(9706, __c303, 10)),
+          interconnectInstanceView: S.optional(__S(9738, __c304, 10)),
           capacityReservationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineInstanceView" });
   }
 }
-function __c293(j: number): any {
+function __c294(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24408,12 +24458,12 @@ function __c293(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(9408, __c294, 0)),
+          properties: S.optional(__S(9440, __c295, 0)),
         }),
       ).annotate({ identifier: "VirtualMachineExtension" });
   }
 }
-function __c294(j: number): any {
+function __c295(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24427,7 +24477,7 @@ function __c294(j: number): any {
           settings: S.optional(S.Unknown),
           protectedSettings: S.optional(S.Unknown),
           provisioningState: S.optional(S.String),
-          instanceView: S.optional(__S(9440, __c295, 0)),
+          instanceView: S.optional(__S(9472, __c296, 0)),
           suppressFailures: S.optional(S.Boolean),
           protectedSettingsFromKeyVault: S.optional(__S(2848, __c89, 0)),
           provisionAfterExtensions: S.optional(__S(64, __c2, 0)),
@@ -24435,7 +24485,7 @@ function __c294(j: number): any {
       ).annotate({ identifier: "VirtualMachineExtensionProperties" });
   }
 }
-function __c295(j: number): any {
+function __c296(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24449,7 +24499,7 @@ function __c295(j: number): any {
       ).annotate({ identifier: "VirtualMachineExtensionInstanceView" });
   }
 }
-function __c296(j: number): any {
+function __c297(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24466,7 +24516,7 @@ function __c296(j: number): any {
       ).annotate({ identifier: "ImageReference_2" });
   }
 }
-function __c297(j: number): any {
+function __c298(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24478,7 +24528,7 @@ function __c297(j: number): any {
       ).annotate({ identifier: "DiffDiskSettings_2" });
   }
 }
-function __c298(j: number): any {
+function __c299(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24497,7 +24547,7 @@ function __c298(j: number): any {
         }),
       ).annotate({ identifier: "VirtualMachineIpTag_2" });
     case 2:
-      return S.Array(__S(9537, __c298, 1));
+      return S.Array(__S(9569, __c299, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -24529,7 +24579,7 @@ function __c298(j: number): any {
       ).annotate({ identifier: "Plan" });
   }
 }
-function __c299(j: number): any {
+function __c300(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24540,7 +24590,7 @@ function __c299(j: number): any {
         }),
       ).annotate({ identifier: "ApiErrorBase" });
     case 1:
-      return S.Array(__S(9568, __c299, 0));
+      return S.Array(__S(9600, __c300, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -24551,8 +24601,8 @@ function __c299(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          details: S.optional(__S(9569, __c299, 1)),
-          innererror: S.optional(__S(9570, __c299, 2)),
+          details: S.optional(__S(9601, __c300, 1)),
+          innererror: S.optional(__S(9602, __c300, 2)),
           code: S.optional(S.String),
           target: S.optional(S.String),
           message: S.optional(S.String),
@@ -24560,13 +24610,13 @@ function __c299(j: number): any {
       ).annotate({ identifier: "AvailablePatchSummaryError" });
   }
 }
-function __c300(j: number): any {
+function __c301(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9376, __c293, 0));
+      return S.Array(__S(9408, __c294, 0));
   }
 }
-function __c301(j: number): any {
+function __c302(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24578,7 +24628,7 @@ function __c301(j: number): any {
           image: S.optional(__S(3008, __c94, 0)),
           caching: S.optional(S.String),
           writeAcceleratorEnabled: S.optional(S.Boolean),
-          diffDiskSettings: S.optional(__S(9504, __c297, 0)),
+          diffDiskSettings: S.optional(__S(9536, __c298, 0)),
           createOption: S.String,
           diskSizeGB: S.optional(S.Number),
           storageFaultDomainAlignment: S.optional(S.String),
@@ -24608,17 +24658,17 @@ function __c301(j: number): any {
         }),
       ).annotate({ identifier: "DataDisk_2" });
     case 2:
-      return S.Array(__S(9633, __c301, 1));
+      return S.Array(__S(9665, __c302, 1));
   }
 }
-function __c302(j: number): any {
+function __c303(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          imageReference: S.optional(__S(9472, __c296, 0)),
-          osDisk: S.optional(__S(9632, __c301, 0)),
-          dataDisks: S.optional(__S(9634, __c301, 2)),
+          imageReference: S.optional(__S(9504, __c297, 0)),
+          osDisk: S.optional(__S(9664, __c302, 0)),
+          dataDisks: S.optional(__S(9666, __c302, 2)),
           diskControllerType: S.optional(S.String),
           alignRegionalDisksToVMZone: S.optional(S.Boolean),
           diskApiVersion: S.optional(S.String),
@@ -24630,7 +24680,7 @@ function __c302(j: number): any {
           idleTimeoutInMinutes: S.optional(S.Number),
           deleteOption: S.optional(S.String),
           dnsSettings: S.optional(__S(3041, __c95, 1)),
-          ipTags: S.optional(__S(9538, __c298, 2)),
+          ipTags: S.optional(__S(9570, __c299, 2)),
           publicIPPrefix: S.optional(__S(5568, __c174, 0)),
           publicIPAddressVersion: S.optional(S.String),
           publicIPAllocationMethod: S.optional(S.String),
@@ -24640,7 +24690,7 @@ function __c302(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          properties: S.optional(__S(9665, __c302, 1)),
+          properties: S.optional(__S(9697, __c303, 1)),
           sku: S.optional(__S(3042, __c95, 2)),
           tags: S.optional(__S(5504, __c172, 0)),
         }),
@@ -24650,7 +24700,7 @@ function __c302(j: number): any {
         S.Struct({
           subnet: S.optional(__S(5568, __c174, 0)),
           primary: S.optional(S.Boolean),
-          publicIPAddressConfiguration: S.optional(__S(9666, __c302, 2)),
+          publicIPAddressConfiguration: S.optional(__S(9698, __c303, 2)),
           privateIPAddressVersion: S.optional(S.String),
           privateIPAddressPrefixLength: S.optional(S.Number),
           applicationSecurityGroups: S.optional(__S(5600, __c175, 0)),
@@ -24662,11 +24712,11 @@ function __c302(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          properties: S.optional(__S(9667, __c302, 3)),
+          properties: S.optional(__S(9699, __c303, 3)),
         }),
       ).annotate({ identifier: "VirtualMachineNetworkInterfaceIPConfiguration_2" });
     case 5:
-      return S.Array(__S(9668, __c302, 4));
+      return S.Array(__S(9700, __c303, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -24678,7 +24728,7 @@ function __c302(j: number): any {
           enableIPForwarding: S.optional(S.Boolean),
           networkSecurityGroup: S.optional(__S(5568, __c174, 0)),
           dnsSettings: S.optional(__S(3040, __c95, 0)),
-          ipConfigurations: __S(9669, __c302, 5),
+          ipConfigurations: __S(9701, __c303, 5),
           dscpConfiguration: S.optional(__S(5568, __c174, 0)),
           auxiliaryMode: S.optional(S.String),
           auxiliarySku: S.optional(S.String),
@@ -24688,24 +24738,24 @@ function __c302(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          properties: S.optional(__S(9670, __c302, 6)),
+          properties: S.optional(__S(9702, __c303, 6)),
           tags: S.optional(__S(5504, __c172, 0)),
         }),
       ).annotate({ identifier: "VirtualMachineNetworkInterfaceConfiguration_2" });
     case 8:
-      return S.Array(__S(9671, __c302, 7));
+      return S.Array(__S(9703, __c303, 7));
     case 9:
       return S.suspend(() =>
         S.Struct({
           networkInterfaces: S.optional(__S(3106, __c97, 2)),
           networkApiVersion: S.optional(S.String),
-          networkInterfaceConfigurations: S.optional(__S(9672, __c302, 8)),
-          interconnectGroupProfile: S.optional(__S(9539, __c298, 3)),
+          networkInterfaceConfigurations: S.optional(__S(9704, __c303, 8)),
+          interconnectGroupProfile: S.optional(__S(9571, __c299, 3)),
         }),
       ).annotate({ identifier: "NetworkProfile_2" });
   }
 }
-function __c303(j: number): any {
+function __c304(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24716,12 +24766,12 @@ function __c303(j: number): any {
         }),
       ).annotate({ identifier: "VirtualMachineExtensionHandlerInstanceView" });
     case 1:
-      return S.Array(__S(9696, __c303, 0));
+      return S.Array(__S(9728, __c304, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           vmAgentVersion: S.optional(S.String),
-          extensionHandlers: S.optional(__S(9697, __c303, 1)),
+          extensionHandlers: S.optional(__S(9729, __c304, 1)),
           statuses: S.optional(__S(5664, __c177, 0)),
         }),
       ).annotate({ identifier: "VirtualMachineAgentInstanceView" });
@@ -24743,15 +24793,15 @@ function __c303(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          encryptionSettings: S.optional(__S(9700, __c303, 4)),
+          encryptionSettings: S.optional(__S(9732, __c304, 4)),
           statuses: S.optional(__S(5664, __c177, 0)),
           storageAlignmentStatus: S.optional(S.String),
         }),
       ).annotate({ identifier: "DiskInstanceView" });
     case 6:
-      return S.Array(__S(9701, __c303, 5));
+      return S.Array(__S(9733, __c304, 5));
     case 7:
-      return S.Array(__S(9440, __c295, 0));
+      return S.Array(__S(9472, __c296, 0));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -24774,7 +24824,7 @@ function __c303(j: number): any {
       ).annotate({ identifier: "InterconnectInstanceView" });
   }
 }
-function __c304(j: number): any {
+function __c305(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24794,7 +24844,7 @@ function __c304(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineBootDiagnosticsDataRequest" });
   }
 }
-function __c305(j: number): any {
+function __c306(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24805,7 +24855,7 @@ function __c305(j: number): any {
       ).annotate({ identifier: "RetrieveBootDiagnosticsDataResult" });
   }
 }
-function __c306(j: number): any {
+function __c307(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24826,7 +24876,7 @@ function __c306(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineDiagnosticRunCommandByVirtualMachineRequest" });
   }
 }
-function __c307(j: number): any {
+function __c308(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24836,10 +24886,10 @@ function __c307(j: number): any {
         }),
       ).annotate({ identifier: "RunCommandInputParameter" });
     case 1:
-      return S.Array(__S(9824, __c307, 0));
+      return S.Array(__S(9856, __c308, 0));
   }
 }
-function __c308(j: number): any {
+function __c309(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24854,7 +24904,7 @@ function __c308(j: number): any {
           script: S.optional(S.String),
           scriptUri: S.optional(S.String),
           commandId: S.optional(S.String),
-          scriptUriManagedIdentity: S.optional(__S(9856, __c308, 0)),
+          scriptUriManagedIdentity: S.optional(__S(9888, __c309, 0)),
           scriptShell: S.optional(S.String),
           galleryScriptReferenceId: S.optional(S.String),
         }),
@@ -24875,25 +24925,25 @@ function __c308(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          source: S.optional(__S(9857, __c308, 1)),
-          parameters: S.optional(__S(9825, __c307, 1)),
-          protectedParameters: S.optional(__S(9825, __c307, 1)),
+          source: S.optional(__S(9889, __c309, 1)),
+          parameters: S.optional(__S(9857, __c308, 1)),
+          protectedParameters: S.optional(__S(9857, __c308, 1)),
           asyncExecution: S.optional(S.Boolean),
           runAsUser: S.optional(S.String),
           runAsPassword: S.optional(S.String.pipe(T.SensitiveValue({}))),
           timeoutInSeconds: S.optional(S.Number),
           outputBlobUri: S.optional(S.String),
           errorBlobUri: S.optional(S.String),
-          outputBlobManagedIdentity: S.optional(__S(9856, __c308, 0)),
-          errorBlobManagedIdentity: S.optional(__S(9856, __c308, 0)),
+          outputBlobManagedIdentity: S.optional(__S(9888, __c309, 0)),
+          errorBlobManagedIdentity: S.optional(__S(9888, __c309, 0)),
           provisioningState: S.optional(S.String),
-          instanceView: S.optional(__S(9858, __c308, 2)),
+          instanceView: S.optional(__S(9890, __c309, 2)),
           treatFailureAsDeploymentFailure: S.optional(S.Boolean),
         }),
       ).annotate({ identifier: "VirtualMachineRunCommandProperties" });
   }
 }
-function __c309(j: number): any {
+function __c310(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24904,12 +24954,12 @@ function __c309(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(9859, __c308, 3)),
+          properties: S.optional(__S(9891, __c309, 3)),
         }),
       ).annotate({ identifier: "GetVirtualMachineDiagnosticRunCommandByVirtualMachineResponse" });
   }
 }
-function __c310(j: number): any {
+function __c311(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24930,7 +24980,7 @@ function __c310(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineExtensionRequest" });
   }
 }
-function __c311(j: number): any {
+function __c312(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24949,7 +24999,7 @@ function __c311(j: number): any {
       ).annotate({ identifier: "CancelAvailabilitySetMigrationToVirtualMachineScaleSetRequest" });
   }
 }
-function __c312(j: number): any {
+function __c313(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() => S.Struct({})).annotate({
@@ -24957,7 +25007,7 @@ function __c312(j: number): any {
       });
   }
 }
-function __c313(j: number): any {
+function __c314(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24978,7 +25028,7 @@ function __c313(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineExtensionImageRequest" });
   }
 }
-function __c314(j: number): any {
+function __c315(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -24988,11 +25038,11 @@ function __c314(j: number): any {
         }),
       ).annotate({ identifier: "ExtensionFeatureTag" });
     case 1:
-      return S.Array(__S(10048, __c314, 0));
+      return S.Array(__S(10080, __c315, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          extensionFeatureTags: S.optional(__S(10049, __c314, 1)),
+          extensionFeatureTags: S.optional(__S(10081, __c315, 1)),
         }),
       ).annotate({ identifier: "ExtensionFeatureMetadata" });
     case 3:
@@ -25007,7 +25057,7 @@ function __c314(j: number): any {
           releaseCategory: S.optional(S.String),
           urgencyLevel: S.optional(S.String),
           runProfile: S.optional(S.String),
-          extensionFeatureMetadata: S.optional(__S(10050, __c314, 2)),
+          extensionFeatureMetadata: S.optional(__S(10082, __c315, 2)),
         }),
       ).annotate({ identifier: "VirtualMachineExtensionImageProperties" });
     case 4:
@@ -25019,12 +25069,12 @@ function __c314(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(10051, __c314, 3)),
+          properties: S.optional(__S(10083, __c315, 3)),
         }),
       ).annotate({ identifier: "GetVirtualMachineExtensionImageResponse" });
   }
 }
-function __c315(j: number): any {
+function __c316(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25046,7 +25096,7 @@ function __c315(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineImageRequest" });
   }
 }
-function __c316(j: number): any {
+function __c317(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25069,7 +25119,7 @@ function __c316(j: number): any {
         }),
       ).annotate({ identifier: "DataDiskImage" });
     case 3:
-      return S.Array(__S(10114, __c316, 2));
+      return S.Array(__S(10146, __c317, 2));
     case 4:
       return S.suspend(() =>
         S.Struct({
@@ -25090,7 +25140,7 @@ function __c316(j: number): any {
         }),
       ).annotate({ identifier: "VirtualMachineImageFeature" });
     case 7:
-      return S.Array(__S(10118, __c316, 6));
+      return S.Array(__S(10150, __c317, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
@@ -25103,21 +25153,21 @@ function __c316(j: number): any {
         S.Struct({
           imageState: S.optional(S.String),
           scheduledDeprecationTime: S.optional(S.String),
-          alternativeOption: S.optional(__S(10120, __c316, 8)),
+          alternativeOption: S.optional(__S(10152, __c317, 8)),
         }),
       ).annotate({ identifier: "ImageDeprecationStatus" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          plan: S.optional(__S(10112, __c316, 0)),
-          osDiskImage: S.optional(__S(10113, __c316, 1)),
-          dataDiskImages: S.optional(__S(10115, __c316, 3)),
-          automaticOSUpgradeProperties: S.optional(__S(10116, __c316, 4)),
+          plan: S.optional(__S(10144, __c317, 0)),
+          osDiskImage: S.optional(__S(10145, __c317, 1)),
+          dataDiskImages: S.optional(__S(10147, __c317, 3)),
+          automaticOSUpgradeProperties: S.optional(__S(10148, __c317, 4)),
           hyperVGeneration: S.optional(S.String),
-          disallowed: S.optional(__S(10117, __c316, 5)),
-          features: S.optional(__S(10119, __c316, 7)),
+          disallowed: S.optional(__S(10149, __c317, 5)),
+          features: S.optional(__S(10151, __c317, 7)),
           architecture: S.optional(S.String),
-          imageDeprecationStatus: S.optional(__S(10121, __c316, 9)),
+          imageDeprecationStatus: S.optional(__S(10153, __c317, 9)),
         }),
       ).annotate({ identifier: "VirtualMachineImageProperties" });
     case 11:
@@ -25127,13 +25177,13 @@ function __c316(j: number): any {
           name: S.String,
           location: S.String,
           tags: S.optional(__S(5504, __c172, 0)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
-          properties: S.optional(__S(10122, __c316, 10)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
+          properties: S.optional(__S(10154, __c317, 10)),
         }),
       ).annotate({ identifier: "GetVirtualMachineImageResponse" });
   }
 }
-function __c317(j: number): any {
+function __c318(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25156,7 +25206,7 @@ function __c317(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineImagesEdgeZoneRequest" });
   }
 }
-function __c318(j: number): any {
+function __c319(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25183,7 +25233,7 @@ function __c318(j: number): any {
         }),
       ).annotate({ identifier: "RunCommandParameterDefinition" });
     case 2:
-      return S.Array(__S(10177, __c318, 1));
+      return S.Array(__S(10209, __c319, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
@@ -25193,12 +25243,12 @@ function __c318(j: number): any {
           label: S.String,
           description: S.String,
           script: __S(64, __c2, 0),
-          parameters: S.optional(__S(10178, __c318, 2)),
+          parameters: S.optional(__S(10210, __c319, 2)),
         }),
       ).annotate({ identifier: "GetVirtualMachineRunCommandResponse" });
   }
 }
-function __c319(j: number): any {
+function __c320(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25219,7 +25269,7 @@ function __c319(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineRunCommandByVirtualMachineRequest" });
   }
 }
-function __c320(j: number): any {
+function __c321(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25239,13 +25289,13 @@ function __c320(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetRequest" });
   }
 }
-function __c321(j: number): any {
+function __c322(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(10400, __c325, 0));
+      return S.Array(__S(10432, __c326, 0));
   }
 }
-function __c322(j: number): any {
+function __c323(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25257,18 +25307,18 @@ function __c322(j: number): any {
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
           sku: S.optional(__S(5376, __c168, 0)),
-          plan: S.optional(__S(9542, __c298, 6)),
-          properties: S.optional(__S(10366, __c323, 30)),
+          plan: S.optional(__S(9574, __c299, 6)),
+          properties: S.optional(__S(10398, __c324, 30)),
           identity: S.optional(__S(3745, __c117, 1)),
           zones: S.optional(__S(64, __c2, 0)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
           etag: S.optional(S.String),
           placement: S.optional(__S(2976, __c93, 0)),
         }),
       ).annotate({ identifier: "GetVirtualMachineScaleSetResponse" });
   }
 }
-function __c323(j: number): any {
+function __c324(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25283,8 +25333,8 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           mode: S.optional(S.String),
-          rollingUpgradePolicy: S.optional(__S(10432, __c326, 0)),
-          automaticOSUpgradePolicy: S.optional(__S(10336, __c323, 0)),
+          rollingUpgradePolicy: S.optional(__S(10464, __c327, 0)),
+          automaticOSUpgradePolicy: S.optional(__S(10368, __c324, 0)),
         }),
       ).annotate({ identifier: "UpgradePolicy" });
     case 2:
@@ -25325,13 +25375,13 @@ function __c323(j: number): any {
           caching: S.optional(S.String),
           writeAcceleratorEnabled: S.optional(S.Boolean),
           createOption: S.String,
-          diffDiskSettings: S.optional(__S(9504, __c297, 0)),
+          diffDiskSettings: S.optional(__S(9536, __c298, 0)),
           diskSizeGB: S.optional(S.Number),
           storageFaultDomainAlignment: S.optional(S.String),
           osType: S.optional(S.String),
           image: S.optional(__S(3008, __c94, 0)),
           vhdContainers: S.optional(__S(64, __c2, 0)),
-          managedDisk: S.optional(__S(10340, __c323, 4)),
+          managedDisk: S.optional(__S(10372, __c324, 4)),
           deleteOption: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetOSDisk" });
@@ -25345,20 +25395,20 @@ function __c323(j: number): any {
           createOption: S.String,
           diskSizeGB: S.optional(S.Number),
           storageFaultDomainAlignment: S.optional(S.String),
-          managedDisk: S.optional(__S(10340, __c323, 4)),
+          managedDisk: S.optional(__S(10372, __c324, 4)),
           diskIOPSReadWrite: S.optional(S.Number),
           diskMBpsReadWrite: S.optional(S.Number),
           deleteOption: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetDataDisk" });
     case 7:
-      return S.Array(__S(10342, __c323, 6));
+      return S.Array(__S(10374, __c324, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          imageReference: S.optional(__S(9472, __c296, 0)),
-          osDisk: S.optional(__S(10341, __c323, 5)),
-          dataDisks: S.optional(__S(10343, __c323, 7)),
+          imageReference: S.optional(__S(9504, __c297, 0)),
+          osDisk: S.optional(__S(10373, __c324, 5)),
+          dataDisks: S.optional(__S(10375, __c324, 7)),
           diskControllerType: S.optional(S.String),
           diskApiVersion: S.optional(S.String),
         }),
@@ -25367,15 +25417,15 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           healthProbe: S.optional(__S(5568, __c174, 0)),
-          networkInterfaceConfigurations: S.optional(__S(10471, __c327, 7)),
+          networkInterfaceConfigurations: S.optional(__S(10503, __c328, 7)),
           networkApiVersion: S.optional(S.String),
-          interconnectGroupProfile: S.optional(__S(9539, __c298, 3)),
+          interconnectGroupProfile: S.optional(__S(9571, __c299, 3)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetNetworkProfile" });
     case 10:
       return S.suspend(() =>
         S.Struct({
-          extensions: S.optional(__S(10272, __c321, 0)),
+          extensions: S.optional(__S(10304, __c322, 0)),
           extensionsTimeBudget: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetExtensionProfile" });
@@ -25397,31 +25447,31 @@ function __c323(j: number): any {
     case 13:
       return S.suspend(() =>
         S.Struct({
-          osProfile: S.optional(__S(10339, __c323, 3)),
-          storageProfile: S.optional(__S(10344, __c323, 8)),
-          networkProfile: S.optional(__S(10345, __c323, 9)),
+          osProfile: S.optional(__S(10371, __c324, 3)),
+          storageProfile: S.optional(__S(10376, __c324, 8)),
+          networkProfile: S.optional(__S(10377, __c324, 9)),
           securityProfile: S.optional(__S(4228, __c132, 4)),
           diagnosticsProfile: S.optional(__S(2931, __c91, 19)),
-          extensionProfile: S.optional(__S(10346, __c323, 10)),
+          extensionProfile: S.optional(__S(10378, __c324, 10)),
           licenseType: S.optional(S.String),
           priority: S.optional(S.String),
           evictionPolicy: S.optional(S.String),
           billingProfile: S.optional(__S(3077, __c96, 5)),
           scheduledEventsProfile: S.optional(__S(3073, __c96, 1)),
           userData: S.optional(S.String),
-          capacityReservation: S.optional(__S(9540, __c298, 4)),
-          interconnectBlockProfile: S.optional(__S(9541, __c298, 5)),
+          capacityReservation: S.optional(__S(9572, __c299, 4)),
+          interconnectBlockProfile: S.optional(__S(9573, __c299, 5)),
           applicationProfile: S.optional(__S(3076, __c96, 4)),
-          hardwareProfile: S.optional(__S(10347, __c323, 11)),
+          hardwareProfile: S.optional(__S(10379, __c324, 11)),
           serviceArtifactReference: S.optional(__S(5568, __c174, 0)),
-          securityPostureReference: S.optional(__S(10348, __c323, 12)),
+          securityPostureReference: S.optional(__S(10380, __c324, 12)),
           timeCreated: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetVMProfile" });
     case 14:
       return S.suspend(() =>
         S.Struct({
-          rules: S.optional(__S(10496, __c328, 0)),
+          rules: S.optional(__S(10528, __c329, 0)),
           forceDeletion: S.optional(S.Boolean),
           prioritizeUnhealthyVMs: S.optional(S.Boolean),
         }),
@@ -25465,25 +25515,25 @@ function __c323(j: number): any {
       return S.suspend(() =>
         S.Struct({
           maxZoneCount: S.optional(S.Number),
-          maxInstancePercentPerZonePolicy: S.optional(__S(10355, __c323, 19)),
+          maxInstancePercentPerZonePolicy: S.optional(__S(10387, __c324, 19)),
         }),
       ).annotate({ identifier: "ZoneAllocationPolicy" });
     case 21:
       return S.suspend(() =>
         S.Struct({
-          restartRecoveryPolicy: S.optional(__S(10353, __c323, 17)),
-          startRecoveryPolicy: S.optional(__S(10353, __c323, 17)),
-          reimageRecoveryPolicy: S.optional(__S(10353, __c323, 17)),
+          restartRecoveryPolicy: S.optional(__S(10385, __c324, 17)),
+          startRecoveryPolicy: S.optional(__S(10385, __c324, 17)),
+          reimageRecoveryPolicy: S.optional(__S(10385, __c324, 17)),
         }),
       ).annotate({ identifier: "OperationRecoverySettings" });
     case 22:
       return S.suspend(() =>
         S.Struct({
-          resilientVMCreationPolicy: S.optional(__S(10353, __c323, 17)),
-          resilientVMDeletionPolicy: S.optional(__S(10353, __c323, 17)),
-          automaticZoneRebalancingPolicy: S.optional(__S(10354, __c323, 18)),
-          zoneAllocationPolicy: S.optional(__S(10356, __c323, 20)),
-          operationRecoverySettings: S.optional(__S(10357, __c323, 21)),
+          resilientVMCreationPolicy: S.optional(__S(10385, __c324, 17)),
+          resilientVMDeletionPolicy: S.optional(__S(10385, __c324, 17)),
+          automaticZoneRebalancingPolicy: S.optional(__S(10386, __c324, 18)),
+          zoneAllocationPolicy: S.optional(__S(10388, __c324, 20)),
+          operationRecoverySettings: S.optional(__S(10389, __c324, 21)),
         }),
       ).annotate({ identifier: "ResiliencyPolicy" });
     case 23:
@@ -25494,13 +25544,13 @@ function __c323(j: number): any {
         }),
       ).annotate({ identifier: "SkuProfileVMSize" });
     case 24:
-      return S.Array(__S(10359, __c323, 23));
+      return S.Array(__S(10391, __c324, 23));
     case 25:
       return S.suspend(() =>
         S.Struct({
-          vmSizes: S.optional(__S(10360, __c323, 24)),
+          vmSizes: S.optional(__S(10392, __c324, 24)),
           allocationStrategy: S.optional(S.String),
-          automaticSkuMigrationPolicy: S.optional(__S(10353, __c323, 17)),
+          automaticSkuMigrationPolicy: S.optional(__S(10385, __c324, 17)),
         }),
       ).annotate({ identifier: "SkuProfile" });
     case 26:
@@ -25512,11 +25562,11 @@ function __c323(j: number): any {
         }),
       ).annotate({ identifier: "LifecycleHook" });
     case 27:
-      return S.Array(__S(10362, __c323, 26));
+      return S.Array(__S(10394, __c324, 26));
     case 28:
       return S.suspend(() =>
         S.Struct({
-          lifecycleHooks: S.optional(__S(10363, __c323, 27)),
+          lifecycleHooks: S.optional(__S(10395, __c324, 27)),
         }),
       ).annotate({ identifier: "LifecycleHooksProfile" });
     case 29:
@@ -25530,10 +25580,10 @@ function __c323(j: number): any {
     case 30:
       return S.suspend(() =>
         S.Struct({
-          upgradePolicy: S.optional(__S(10337, __c323, 1)),
+          upgradePolicy: S.optional(__S(10369, __c324, 1)),
           scheduledEventsPolicy: S.optional(__S(5411, __c169, 3)),
-          automaticRepairsPolicy: S.optional(__S(10338, __c323, 2)),
-          virtualMachineProfile: S.optional(__S(10349, __c323, 13)),
+          automaticRepairsPolicy: S.optional(__S(10370, __c324, 2)),
+          virtualMachineProfile: S.optional(__S(10381, __c324, 13)),
           provisioningState: S.optional(S.String),
           overprovision: S.optional(S.Boolean),
           doNotRunExtensionsOnOverprovisionedVMs: S.optional(S.Boolean),
@@ -25543,24 +25593,24 @@ function __c323(j: number): any {
           platformFaultDomainCount: S.optional(S.Number),
           proximityPlacementGroup: S.optional(__S(5568, __c174, 0)),
           hostGroup: S.optional(__S(5568, __c174, 0)),
-          additionalCapabilities: S.optional(__S(9536, __c298, 0)),
-          scaleInPolicy: S.optional(__S(10350, __c323, 14)),
+          additionalCapabilities: S.optional(__S(9568, __c299, 0)),
+          scaleInPolicy: S.optional(__S(10382, __c324, 14)),
           orchestrationMode: S.optional(S.String),
-          spotRestorePolicy: S.optional(__S(10351, __c323, 15)),
-          priorityMixPolicy: S.optional(__S(10352, __c323, 16)),
+          spotRestorePolicy: S.optional(__S(10383, __c324, 15)),
+          priorityMixPolicy: S.optional(__S(10384, __c324, 16)),
           timeCreated: S.optional(S.String),
           constrainedMaximumCapacity: S.optional(S.Boolean),
-          resiliencyPolicy: S.optional(__S(10358, __c323, 22)),
+          resiliencyPolicy: S.optional(__S(10390, __c324, 22)),
           zonalPlatformFaultDomainAlignMode: S.optional(S.String),
-          skuProfile: S.optional(__S(10361, __c323, 25)),
+          skuProfile: S.optional(__S(10393, __c324, 25)),
           highSpeedInterconnectPlacement: S.optional(S.String),
-          lifecycleHooksProfile: S.optional(__S(10364, __c323, 28)),
-          externalHealthPolicy: S.optional(__S(10365, __c323, 29)),
+          lifecycleHooksProfile: S.optional(__S(10396, __c324, 28)),
+          externalHealthPolicy: S.optional(__S(10397, __c324, 29)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetProperties" });
   }
 }
-function __c324(j: number): any {
+function __c325(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25581,7 +25631,7 @@ function __c324(j: number): any {
       ).annotate({ identifier: "VirtualMachineScaleSetExtensionProperties" });
   }
 }
-function __c325(j: number): any {
+function __c326(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25589,12 +25639,12 @@ function __c325(j: number): any {
           id: S.optional(S.String),
           name: S.optional(S.String),
           type: S.optional(S.String),
-          properties: S.optional(__S(10368, __c324, 0)),
+          properties: S.optional(__S(10400, __c325, 0)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetExtension" });
   }
 }
-function __c326(j: number): any {
+function __c327(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25611,14 +25661,14 @@ function __c326(j: number): any {
       ).annotate({ identifier: "RollingUpgradePolicy" });
   }
 }
-function __c327(j: number): any {
+function __c328(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           idleTimeoutInMinutes: S.optional(S.Number),
           dnsSettings: S.optional(__S(3041, __c95, 1)),
-          ipTags: S.optional(__S(9538, __c298, 2)),
+          ipTags: S.optional(__S(9570, __c299, 2)),
           publicIPPrefix: S.optional(__S(5568, __c174, 0)),
           publicIPAddressVersion: S.optional(S.String),
           deleteOption: S.optional(S.String),
@@ -25628,7 +25678,7 @@ function __c327(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          properties: S.optional(__S(10464, __c327, 0)),
+          properties: S.optional(__S(10496, __c328, 0)),
           sku: S.optional(__S(3042, __c95, 2)),
           tags: S.optional(__S(5504, __c172, 0)),
         }),
@@ -25638,7 +25688,7 @@ function __c327(j: number): any {
         S.Struct({
           subnet: S.optional(__S(5568, __c174, 0)),
           primary: S.optional(S.Boolean),
-          publicIPAddressConfiguration: S.optional(__S(10465, __c327, 1)),
+          publicIPAddressConfiguration: S.optional(__S(10497, __c328, 1)),
           privateIPAddressVersion: S.optional(S.String),
           privateIPAddressPrefixLength: S.optional(S.Number),
           applicationGatewayBackendAddressPools: S.optional(__S(5600, __c175, 0)),
@@ -25651,11 +25701,11 @@ function __c327(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          properties: S.optional(__S(10466, __c327, 2)),
+          properties: S.optional(__S(10498, __c328, 2)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetIPConfiguration" });
     case 4:
-      return S.Array(__S(10467, __c327, 3));
+      return S.Array(__S(10499, __c328, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -25665,7 +25715,7 @@ function __c327(j: number): any {
           enableFpga: S.optional(S.Boolean),
           networkSecurityGroup: S.optional(__S(5568, __c174, 0)),
           dnsSettings: S.optional(__S(3040, __c95, 0)),
-          ipConfigurations: __S(10468, __c327, 4),
+          ipConfigurations: __S(10500, __c328, 4),
           enableIPForwarding: S.optional(S.Boolean),
           deleteOption: S.optional(S.String),
           auxiliaryMode: S.optional(S.String),
@@ -25676,21 +25726,21 @@ function __c327(j: number): any {
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          properties: S.optional(__S(10469, __c327, 5)),
+          properties: S.optional(__S(10501, __c328, 5)),
           tags: S.optional(__S(5504, __c172, 0)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetNetworkConfiguration" });
     case 7:
-      return S.Array(__S(10470, __c327, 6));
+      return S.Array(__S(10502, __c328, 6));
   }
 }
-function __c328(j: number): any {
+function __c329(j: number): any {
   switch (j) {
     case 0:
       return S.Array(S.String);
   }
 }
-function __c329(j: number): any {
+function __c330(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25711,7 +25761,7 @@ function __c329(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetExtensionRequest" });
   }
 }
-function __c330(j: number): any {
+function __c331(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25736,22 +25786,22 @@ function __c330(j: number): any {
         }),
       ).annotate({ identifier: "VirtualMachineStatusCodeCount" });
     case 2:
-      return S.Array(__S(10561, __c330, 1));
+      return S.Array(__S(10593, __c331, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          statusesSummary: S.optional(__S(10562, __c330, 2)),
+          statusesSummary: S.optional(__S(10594, __c331, 2)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetInstanceViewStatusesSummary" });
     case 4:
       return S.suspend(() =>
         S.Struct({
           name: S.optional(S.String),
-          statusesSummary: S.optional(__S(10562, __c330, 2)),
+          statusesSummary: S.optional(__S(10594, __c331, 2)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetVMExtensionsSummary" });
     case 5:
-      return S.Array(__S(10564, __c330, 4));
+      return S.Array(__S(10596, __c331, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
@@ -25762,19 +25812,19 @@ function __c330(j: number): any {
         }),
       ).annotate({ identifier: "OrchestrationServiceSummary" });
     case 7:
-      return S.Array(__S(10566, __c330, 6));
+      return S.Array(__S(10598, __c331, 6));
     case 8:
       return S.suspend(() =>
         S.Struct({
-          virtualMachine: S.optional(__S(10563, __c330, 3)),
-          extensions: S.optional(__S(10565, __c330, 5)),
+          virtualMachine: S.optional(__S(10595, __c331, 3)),
+          extensions: S.optional(__S(10597, __c331, 5)),
           statuses: S.optional(__S(5664, __c177, 0)),
-          orchestrationServices: S.optional(__S(10567, __c330, 7)),
+          orchestrationServices: S.optional(__S(10599, __c331, 7)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetInstanceView" });
   }
 }
-function __c331(j: number): any {
+function __c332(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25794,7 +25844,7 @@ function __c331(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetLifeCycleHookEventRequest" });
   }
 }
-function __c332(j: number): any {
+function __c333(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25804,7 +25854,7 @@ function __c332(j: number): any {
         }),
       ).annotate({ identifier: "VMScaleSetLifecycleHookEventTargetResource" });
     case 1:
-      return S.Array(__S(10624, __c332, 0));
+      return S.Array(__S(10656, __c333, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
@@ -25819,8 +25869,8 @@ function __c332(j: number): any {
           maxWaitUntil: S.optional(S.String),
           timeCreated: S.optional(S.String),
           defaultAction: S.optional(S.String),
-          targetResources: S.optional(__S(10625, __c332, 1)),
-          additionalContext: S.optional(__S(10626, __c332, 2)),
+          targetResources: S.optional(__S(10657, __c333, 1)),
+          additionalContext: S.optional(__S(10658, __c333, 2)),
           state: S.optional(S.String),
         }),
       ).annotate({ identifier: "VMScaleSetLifecycleHookEventProperties" });
@@ -25831,12 +25881,12 @@ function __c332(j: number): any {
           name: S.optional(S.String),
           type: S.optional(S.String),
           systemData: S.optional(__S(5536, __c173, 0)),
-          properties: S.optional(__S(10627, __c332, 3)),
+          properties: S.optional(__S(10659, __c333, 3)),
         }),
       ).annotate({ identifier: "GetVirtualMachineScaleSetLifeCycleHookEventResponse" });
   }
 }
-function __c333(j: number): any {
+function __c334(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25868,40 +25918,40 @@ function __c333(j: number): any {
         S.Struct({
           successfullyRolledbackInstanceCount: S.optional(S.Number),
           failedRolledbackInstanceCount: S.optional(S.Number),
-          rollbackError: S.optional(__S(9571, __c299, 3)),
+          rollbackError: S.optional(__S(9603, __c300, 3)),
         }),
       ).annotate({ identifier: "RollbackStatusInfo" });
     case 3:
       return S.suspend(() =>
         S.Struct({
-          runningStatus: S.optional(__S(10657, __c333, 1)),
-          progress: S.optional(__S(10688, __c334, 0)),
-          error: S.optional(__S(9571, __c299, 3)),
+          runningStatus: S.optional(__S(10689, __c334, 1)),
+          progress: S.optional(__S(10720, __c335, 0)),
+          error: S.optional(__S(9603, __c300, 3)),
           startedBy: S.optional(S.String),
-          targetImageReference: S.optional(__S(9472, __c296, 0)),
-          rollbackInfo: S.optional(__S(10658, __c333, 2)),
+          targetImageReference: S.optional(__S(9504, __c297, 0)),
+          rollbackInfo: S.optional(__S(10690, __c334, 2)),
         }),
       ).annotate({ identifier: "UpgradeOperationHistoricalStatusInfoProperties" });
     case 4:
       return S.suspend(() =>
         S.Struct({
-          properties: S.optional(__S(10659, __c333, 3)),
+          properties: S.optional(__S(10691, __c334, 3)),
           type: S.optional(S.String),
           location: S.optional(S.String),
         }),
       ).annotate({ identifier: "UpgradeOperationHistoricalStatusInfo" });
     case 5:
-      return S.Array(__S(10660, __c333, 4));
+      return S.Array(__S(10692, __c334, 4));
     case 6:
       return S.suspend(() =>
         S.Struct({
-          value: __S(10661, __c333, 5),
+          value: __S(10693, __c334, 5),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetListOSUpgradeHistory" });
   }
 }
-function __c334(j: number): any {
+function __c335(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25914,7 +25964,7 @@ function __c334(j: number): any {
       ).annotate({ identifier: "RollingUpgradeProgressInfo" });
   }
 }
-function __c335(j: number): any {
+function __c336(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25933,7 +25983,7 @@ function __c335(j: number): any {
       ).annotate({ identifier: "CancelVirtualMachineScaleSetRollingUpgradeRequest" });
   }
 }
-function __c336(j: number): any {
+function __c337(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -25962,10 +26012,10 @@ function __c336(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          policy: S.optional(__S(10432, __c326, 0)),
-          runningStatus: S.optional(__S(10753, __c336, 1)),
-          progress: S.optional(__S(10688, __c334, 0)),
-          error: S.optional(__S(9571, __c299, 3)),
+          policy: S.optional(__S(10464, __c327, 0)),
+          runningStatus: S.optional(__S(10785, __c337, 1)),
+          progress: S.optional(__S(10720, __c335, 0)),
+          error: S.optional(__S(9603, __c300, 3)),
         }),
       ).annotate({ identifier: "RollingUpgradeStatusInfoProperties" });
     case 3:
@@ -25977,12 +26027,12 @@ function __c336(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(10754, __c336, 2)),
+          properties: S.optional(__S(10786, __c337, 2)),
         }),
       ).annotate({ identifier: "GetVirtualMachineScaleSetRollingUpgradeLatestResponse" });
   }
 }
-function __c337(j: number): any {
+function __c338(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26003,7 +26053,7 @@ function __c337(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetVMRequest" });
   }
 }
-function __c338(j: number): any {
+function __c339(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26014,11 +26064,11 @@ function __c338(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(10850, __c339, 2)),
+          properties: S.optional(__S(10882, __c340, 2)),
           instanceId: S.optional(S.String),
           sku: S.optional(__S(5376, __c168, 0)),
-          plan: S.optional(__S(9542, __c298, 6)),
-          resources: S.optional(__S(9600, __c300, 0)),
+          plan: S.optional(__S(9574, __c299, 6)),
+          resources: S.optional(__S(9632, __c301, 0)),
           zones: S.optional(__S(64, __c2, 0)),
           identity: S.optional(__S(3745, __c117, 1)),
           etag: S.optional(S.String),
@@ -26026,13 +26076,13 @@ function __c338(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetVMResponse" });
   }
 }
-function __c339(j: number): any {
+function __c340(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          networkInterfaceConfigurations: S.optional(__S(10471, __c327, 7)),
-          interconnectGroupProfile: S.optional(__S(9539, __c298, 3)),
+          networkInterfaceConfigurations: S.optional(__S(10503, __c328, 7)),
+          interconnectGroupProfile: S.optional(__S(9571, __c299, 3)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetVMNetworkProfileConfiguration" });
     case 1:
@@ -26047,31 +26097,31 @@ function __c339(j: number): any {
         S.Struct({
           latestModelApplied: S.optional(S.Boolean),
           vmId: S.optional(S.String),
-          instanceView: S.optional(__S(10880, __c340, 0)),
+          instanceView: S.optional(__S(10912, __c341, 0)),
           hardwareProfile: S.optional(__S(4288, __c134, 0)),
           resilientVMDeletionStatus: S.optional(S.String),
-          storageProfile: S.optional(__S(9664, __c302, 0)),
-          additionalCapabilities: S.optional(__S(9536, __c298, 0)),
+          storageProfile: S.optional(__S(9696, __c303, 0)),
+          additionalCapabilities: S.optional(__S(9568, __c299, 0)),
           osProfile: S.optional(__S(4289, __c134, 1)),
           securityProfile: S.optional(__S(4228, __c132, 4)),
-          networkProfile: S.optional(__S(9673, __c302, 9)),
-          networkProfileConfiguration: S.optional(__S(10848, __c339, 0)),
+          networkProfile: S.optional(__S(9705, __c303, 9)),
+          networkProfileConfiguration: S.optional(__S(10880, __c340, 0)),
           diagnosticsProfile: S.optional(__S(2931, __c91, 19)),
           availabilitySet: S.optional(__S(5568, __c174, 0)),
           provisioningState: S.optional(S.String),
           licenseType: S.optional(S.String),
           modelDefinitionApplied: S.optional(S.String),
-          protectionPolicy: S.optional(__S(10849, __c339, 1)),
+          protectionPolicy: S.optional(__S(10881, __c340, 1)),
           userData: S.optional(S.String),
           timeCreated: S.optional(S.String),
           virtualMachineResourceId: S.optional(S.String),
-          interconnectBlockProfile: S.optional(__S(9541, __c298, 5)),
-          capacityReservation: S.optional(__S(9540, __c298, 4)),
+          interconnectBlockProfile: S.optional(__S(9573, __c299, 5)),
+          capacityReservation: S.optional(__S(9572, __c299, 4)),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetVMProperties" });
   }
 }
-function __c340(j: number): any {
+function __c341(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26079,12 +26129,12 @@ function __c340(j: number): any {
           platformUpdateDomain: S.optional(S.Number),
           platformFaultDomain: S.optional(S.Number),
           rdpThumbPrint: S.optional(S.String),
-          vmAgent: S.optional(__S(9698, __c303, 2)),
-          maintenanceRedeployStatus: S.optional(__S(9699, __c303, 3)),
-          disks: S.optional(__S(9702, __c303, 6)),
-          extensions: S.optional(__S(9703, __c303, 7)),
-          vmHealth: S.optional(__S(9704, __c303, 8)),
-          bootDiagnostics: S.optional(__S(9705, __c303, 9)),
+          vmAgent: S.optional(__S(9730, __c304, 2)),
+          maintenanceRedeployStatus: S.optional(__S(9731, __c304, 3)),
+          disks: S.optional(__S(9734, __c304, 6)),
+          extensions: S.optional(__S(9735, __c304, 7)),
+          vmHealth: S.optional(__S(9736, __c304, 8)),
+          bootDiagnostics: S.optional(__S(9737, __c304, 9)),
           statuses: S.optional(__S(5664, __c177, 0)),
           assignedHost: S.optional(S.String),
           placementGroupId: S.optional(S.String),
@@ -26092,13 +26142,13 @@ function __c340(j: number): any {
           osName: S.optional(S.String),
           osVersion: S.optional(S.String),
           hyperVGeneration: S.optional(S.String),
-          interconnectInstanceView: S.optional(__S(9706, __c303, 10)),
+          interconnectInstanceView: S.optional(__S(9738, __c304, 10)),
           capacityReservationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineScaleSetVMInstanceView" });
   }
 }
-function __c341(j: number): any {
+function __c342(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26119,7 +26169,7 @@ function __c341(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetVMBootDiagnosticsDataRequest" });
   }
 }
-function __c342(j: number): any {
+function __c343(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26141,7 +26191,7 @@ function __c342(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetVMDiagnosticRunCommandRequest" });
   }
 }
-function __c343(j: number): any {
+function __c344(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26163,13 +26213,13 @@ function __c343(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetVMExtensionRequest" });
   }
 }
-function __c344(j: number): any {
+function __c345(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           id: S.optional(S.String),
-          properties: S.optional(__S(9408, __c294, 0)),
+          properties: S.optional(__S(9440, __c295, 0)),
           location: S.optional(S.String),
           type: S.optional(S.String),
           name: S.optional(S.String),
@@ -26177,7 +26227,7 @@ function __c344(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetVMExtensionResponse" });
   }
 }
-function __c345(j: number): any {
+function __c346(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26197,7 +26247,7 @@ function __c345(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetVMInstanceViewRequest" });
   }
 }
-function __c346(j: number): any {
+function __c347(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26219,7 +26269,7 @@ function __c346(j: number): any {
       ).annotate({ identifier: "GetVirtualMachineScaleSetVMRunCommandRequest" });
   }
 }
-function __c347(j: number): any {
+function __c348(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26229,8 +26279,8 @@ function __c347(j: number): any {
           imageName: S.String.pipe(T.Label()),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(11136, __c348, 0)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
+          properties: S.optional(__S(11168, __c349, 0)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -26242,13 +26292,13 @@ function __c347(j: number): any {
       ).annotate({ identifier: "ImagesCreateOrUpdateRequest" });
   }
 }
-function __c348(j: number): any {
+function __c349(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           sourceVirtualMachine: S.optional(__S(5568, __c174, 0)),
-          storageProfile: S.optional(__S(8835, __c276, 3)),
+          storageProfile: S.optional(__S(8867, __c277, 3)),
           hyperVGeneration: S.optional(S.String),
         }),
       ).annotate({ identifier: "ImagePropertiesInput" });
@@ -26261,20 +26311,20 @@ function __c348(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(8836, __c276, 4)),
-          extendedLocation: S.optional(__S(8800, __c275, 0)),
+          properties: S.optional(__S(8868, __c277, 4)),
+          extendedLocation: S.optional(__S(8832, __c276, 0)),
           locationHeader: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "ImagesCreateOrUpdateResponse" });
   }
 }
-function __c349(j: number): any {
+function __c350(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          classificationsToInclude: S.optional(__S(10496, __c328, 0)),
+          classificationsToInclude: S.optional(__S(10528, __c329, 0)),
           kbNumbersToInclude: S.optional(__S(64, __c2, 0)),
           kbNumbersToExclude: S.optional(__S(64, __c2, 0)),
           excludeKbsRequiringReboot: S.optional(S.Boolean),
@@ -26286,7 +26336,7 @@ function __c349(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          classificationsToInclude: S.optional(__S(10496, __c328, 0)),
+          classificationsToInclude: S.optional(__S(10528, __c329, 0)),
           packageNameMasksToInclude: S.optional(__S(64, __c2, 0)),
           packageNameMasksToExclude: S.optional(__S(64, __c2, 0)),
           maintenanceRunId: S.optional(S.String),
@@ -26300,8 +26350,8 @@ function __c349(j: number): any {
           vmName: S.String.pipe(T.Label()),
           maximumDuration: S.optional(S.String),
           rebootSetting: S.String,
-          windowsParameters: S.optional(__S(11168, __c349, 0)),
-          linuxParameters: S.optional(__S(11169, __c349, 1)),
+          windowsParameters: S.optional(__S(11200, __c350, 0)),
+          linuxParameters: S.optional(__S(11201, __c350, 1)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -26323,7 +26373,7 @@ function __c349(j: number): any {
         }),
       ).annotate({ identifier: "PatchInstallationDetail" });
     case 4:
-      return S.Array(__S(11171, __c349, 3));
+      return S.Array(__S(11203, __c350, 3));
     case 5:
       return S.suspend(() =>
         S.Struct({
@@ -26336,16 +26386,16 @@ function __c349(j: number): any {
           pendingPatchCount: S.optional(S.Number),
           installedPatchCount: S.optional(S.Number),
           failedPatchCount: S.optional(S.Number),
-          patches: S.optional(__S(11172, __c349, 4)),
+          patches: S.optional(__S(11204, __c350, 4)),
           startDateTime: S.optional(S.String),
-          error: S.optional(__S(9571, __c299, 3)),
+          error: S.optional(__S(9603, __c300, 3)),
           location: S.optional(S.String.pipe(T.Header("Location"))),
           retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
         }),
       ).annotate({ identifier: "VirtualMachineInstallPatchesResult" });
   }
 }
-function __c350(j: number): any {
+function __c351(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26361,7 +26411,7 @@ function __c350(j: number): any {
           interconnectBlockName: S.String.pipe(T.Label()),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(11200, __c350, 0)),
+          properties: S.optional(__S(11232, __c351, 0)),
           sku: __S(5376, __c168, 0),
           zones: S.optional(__S(64, __c2, 0)),
           placement: S.optional(__S(2976, __c93, 0)),
@@ -26376,7 +26426,7 @@ function __c350(j: number): any {
       ).annotate({ identifier: "InterconnectBlocksCreateOrUpdateRequest" });
   }
 }
-function __c351(j: number): any {
+function __c352(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26387,7 +26437,7 @@ function __c351(j: number): any {
           systemData: S.optional(__S(5536, __c173, 0)),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(8961, __c280, 1)),
+          properties: S.optional(__S(8993, __c281, 1)),
           sku: __S(5376, __c168, 0),
           zones: S.optional(__S(64, __c2, 0)),
           placement: S.optional(__S(2976, __c93, 0)),
@@ -26397,7 +26447,7 @@ function __c351(j: number): any {
       ).annotate({ identifier: "InterconnectBlocksCreateOrUpdateResponse" });
   }
 }
-function __c352(j: number): any {
+function __c353(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26407,7 +26457,7 @@ function __c352(j: number): any {
           capacityReservationGroupName: S.String.pipe(T.Label()),
           tags: S.optional(__S(5504, __c172, 0)),
           location: S.String,
-          properties: S.optional(__S(11328, __c354, 0)),
+          properties: S.optional(__S(11360, __c355, 0)),
           zones: S.optional(__S(64, __c2, 0)),
         }).pipe(
           T.Http({
@@ -26418,9 +26468,24 @@ function __c352(j: number): any {
           }),
         ),
       ).annotate({ identifier: "CapacityReservationGroupsCreateOrUpdateRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          type: S.optional(S.String),
+          systemData: S.optional(__S(5536, __c173, 0)),
+          tags: S.optional(__S(5504, __c172, 0)),
+          location: S.String,
+          properties: S.optional(__S(11396, __c356, 4)),
+          zones: S.optional(__S(64, __c2, 0)),
+          azureAsyncOperation: S.optional(S.String.pipe(T.Header("Azure-AsyncOperation"))),
+          retryAfter: S.optional(S.Number.pipe(T.Header("Retry-After"))),
+        }),
+      ).annotate({ identifier: "CapacityReservationGroupsCreateOrUpdateResponse" });
   }
 }
-function __c353(j: number): any {
+function __c354(j: number): any {
   switch (j) {
     case 0:
       return S.Record(S.String, S.Number);
@@ -26429,7 +26494,7 @@ function __c353(j: number): any {
         S.Struct({
           currentCapacity: S.optional(S.Number),
           virtualMachinesAllocated: S.optional(__S(5600, __c175, 0)),
-          usedReservedCountBySubscription: S.optional(__S(11296, __c353, 0)),
+          usedReservedCountBySubscription: S.optional(__S(11328, __c354, 0)),
         }),
       ).annotate({ identifier: "CapacityReservationUtilization" });
     case 2:
@@ -26440,18 +26505,18 @@ function __c353(j: number): any {
       ).annotate({ identifier: "CapacityReservationStateInfo" });
   }
 }
-function __c354(j: number): any {
+function __c355(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          sharingProfile: S.optional(__S(11360, __c355, 0)),
+          sharingProfile: S.optional(__S(11392, __c356, 0)),
           reservationType: S.optional(S.String),
         }),
       ).annotate({ identifier: "CapacityReservationGroupPropertiesInput" });
   }
 }
-function __c355(j: number): any {
+function __c356(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26462,18 +26527,18 @@ function __c355(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          utilizationInfo: S.optional(__S(11297, __c353, 1)),
+          utilizationInfo: S.optional(__S(11329, __c354, 1)),
           statuses: S.optional(__S(5664, __c177, 0)),
-          reservationStateInfo: S.optional(__S(11298, __c353, 2)),
+          reservationStateInfo: S.optional(__S(11330, __c354, 2)),
           name: S.optional(S.String),
         }),
       ).annotate({ identifier: "CapacityReservationInstanceViewWithName" });
     case 2:
-      return S.Array(__S(11361, __c355, 1));
+      return S.Array(__S(11393, __c356, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          capacityReservations: S.optional(__S(11362, __c355, 2)),
+          capacityReservations: S.optional(__S(11394, __c356, 2)),
           sharedSubscriptionIds: S.optional(__S(5600, __c175, 0)),
         }),
       ).annotate({ identifier: "CapacityReservationGroupInstanceView" });
@@ -26482,27 +26547,15 @@ function __c355(j: number): any {
         S.Struct({
           capacityReservations: S.optional(__S(5600, __c175, 0)),
           virtualMachinesAssociated: S.optional(__S(5600, __c175, 0)),
-          instanceView: S.optional(__S(11363, __c355, 3)),
-          sharingProfile: S.optional(__S(11360, __c355, 0)),
+          instanceView: S.optional(__S(11395, __c356, 3)),
+          sharingProfile: S.optional(__S(11392, __c356, 0)),
           reservationType: S.optional(S.String),
+          provisioningState: S.optional(S.String),
         }),
       ).annotate({ identifier: "CapacityReservationGroupProperties" });
-    case 5:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          type: S.optional(S.String),
-          systemData: S.optional(__S(5536, __c173, 0)),
-          tags: S.optional(__S(5504, __c172, 0)),
-          location: S.String,
-          properties: S.optional(__S(11364, __c355, 4)),
-          zones: S.optional(__S(64, __c2, 0)),
-        }),
-      ).annotate({ identifier: "CapacityReservationGroupsCreateOrUpdateResponse" });
   }
 }
-function __c356(j: number): any {
+function __c357(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26523,7 +26576,7 @@ function __c356(j: number): any {
       ).annotate({ identifier: "ListAvailabilitySetAvailableSizesRequest" });
   }
 }
-function __c357(j: number): any {
+function __c358(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26537,17 +26590,17 @@ function __c357(j: number): any {
         }),
       ).annotate({ identifier: "VirtualMachineSize" });
     case 1:
-      return S.Array(__S(11424, __c357, 0));
+      return S.Array(__S(11456, __c358, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(11425, __c357, 1),
+          value: __S(11457, __c358, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "VirtualMachineSizeListResult" });
   }
 }
-function __c358(j: number): any {
+function __c359(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26567,20 +26620,20 @@ function __c358(j: number): any {
       ).annotate({ identifier: "ListAvailabilitySetBySubscriptionRequest" });
   }
 }
-function __c359(j: number): any {
+function __c360(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(5475, __c171, 3));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(11488, __c359, 0),
+          value: __S(11520, __c360, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "AvailabilitySetListResult" });
   }
 }
-function __c360(j: number): any {
+function __c361(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26600,7 +26653,7 @@ function __c360(j: number): any {
       ).annotate({ identifier: "ListAvailabilitySetsRequest" });
   }
 }
-function __c361(j: number): any {
+function __c362(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26621,20 +26674,20 @@ function __c361(j: number): any {
       ).annotate({ identifier: "ListBulkCreateByResourceGroupRequest" });
   }
 }
-function __c362(j: number): any {
+function __c363(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(8160, __c255, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(11584, __c362, 0),
+          value: __S(11616, __c363, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "BulkCreateListResult" });
   }
 }
-function __c363(j: number): any {
+function __c364(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26654,7 +26707,7 @@ function __c363(j: number): any {
       ).annotate({ identifier: "ListBulkCreateBySubscriptionRequest" });
   }
 }
-function __c364(j: number): any {
+function __c365(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26675,20 +26728,20 @@ function __c364(j: number): any {
       ).annotate({ identifier: "ListBulkCustomCreateByResourceGroupRequest" });
   }
 }
-function __c365(j: number): any {
+function __c366(j: number): any {
   switch (j) {
     case 0:
       return S.Array(__S(8384, __c262, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(11680, __c365, 0),
+          value: __S(11712, __c366, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "BulkCreateCustomListResult" });
   }
 }
-function __c366(j: number): any {
+function __c367(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26708,7 +26761,7 @@ function __c366(j: number): any {
       ).annotate({ identifier: "ListBulkCustomCreateBySubscriptionRequest" });
   }
 }
-function __c367(j: number): any {
+function __c368(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26733,13 +26786,13 @@ function __c367(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          value: __S(11745, __c367, 1),
+          value: __S(11777, __c368, 1),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "CapacityReservationListResult" });
   }
 }
-function __c368(j: number): any {
+function __c369(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -26760,20 +26813,20 @@ function __c368(j: number): any {
       ).annotate({ identifier: "ListCapacityReservationGroupByResourceGroupRequest" });
   }
 }
-function __c369(j: number): any {
+function __c370(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(11365, __c355, 5));
+      return S.Array(__S(8544, __c267, 0));
     case 1:
       return S.suspend(() =>
         S.Struct({
-          value: __S(11808, __c369, 0),
+          value: __S(11840, __c370, 0),
           nextLink: S.optional(S.String),
         }),
       ).annotate({ identifier: "CapacityReservationGroupListResult" });
   }
 }
-function __c370(j: number): any {
+function __c371(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
