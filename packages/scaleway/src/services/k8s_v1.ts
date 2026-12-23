@@ -1130,12 +1130,7 @@ export type UpdatePoolRequestRegion = "fr-par" | "nl-ams" | "pl-waw" | "it-mil";
 export type UpdatePoolRequestTagsList = Array<unknown>;
 /** New Kubelet arguments to be used by this pool. Note that this feature is experimental. */
 export type UpdatePoolRequestKubeletArgsMap = { [key: string]: string | undefined };
-export interface UpdatePoolRequestUpgradePolicy {
-  /** New maximum number of nodes that can be `upgrading` at the same time. */
-  max_unavailable?: number | null | undefined;
-  /** New maximum number of nodes to be created during the upgrade. */
-  max_surge?: number | null | undefined;
-}
+export type UpdatePoolRequestUpgradePolicy = CreateClusterRequestPoolConfigUpgradePolicy;
 export interface UpdatePoolRequest {
   /** The region you want to target */
   region?: UpdatePoolRequestRegion | (string & {}) | undefined;
@@ -1156,7 +1151,7 @@ export interface UpdatePoolRequest {
   /** New Kubelet arguments to be used by this pool. Note that this feature is experimental. */
   kubelet_args?: UpdatePoolRequestKubeletArgsMap | null | undefined;
   /** New upgrade policy for the pool. */
-  upgrade_policy?: UpdatePoolRequestUpgradePolicy | undefined;
+  upgrade_policy?: CreateClusterRequestPoolConfigUpgradePolicy | undefined;
   /** Security group ID in which all the nodes of the pool will be moved. */
   security_group_id?: string | null | undefined;
   /** New maximum amount of time in seconds before the API forces the drain and deletion of a `deleting` node. (in seconds) */

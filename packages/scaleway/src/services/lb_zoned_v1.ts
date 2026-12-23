@@ -171,6 +171,14 @@ export interface Ip {
 }
 /** List of IP addresses attached to the Load Balancer. */
 export type LbIpList = Array<Ip>;
+export interface IpamIP {
+  /** IPAM IP ID. (UUID format) */
+  id?: string | undefined;
+  /** Actual IP address. */
+  ip_address?: string | undefined;
+}
+/** List of public IPAM IP addresses attached to the Load Balancer. */
+export type LbIpamIpsList = Array<IpamIP>;
 /** Load Balancer tags. */
 export type LbTagsList = Array<string>;
 export interface SubscriberEmailConfig {
@@ -217,6 +225,8 @@ export interface Lb {
   project_id?: string | undefined;
   /** List of IP addresses attached to the Load Balancer. */
   ip?: LbIpList | undefined;
+  /** List of public IPAM IP addresses attached to the Load Balancer. */
+  ipam_ips?: LbIpamIpsList | undefined;
   /** Load Balancer tags. */
   tags?: LbTagsList | undefined;
   /** Number of frontends the Load Balancer has. */
@@ -309,6 +319,25 @@ export interface Backend {
   zone?: string | undefined;
   /** The SRN of the backend. */
   srn?: string | undefined;
+}
+export type AttachIpamIPRequestZone =
+  | "fr-par-1"
+  | "fr-par-2"
+  | "nl-ams-1"
+  | "nl-ams-2"
+  | "nl-ams-3"
+  | "pl-waw-1"
+  | "pl-waw-2"
+  | "pl-waw-3";
+/** ID of an IPAM IP address to attach to the Load Balancer. (UUID format) */
+export type AttachIpamIPRequestIpamIpIdsList = Array<string>;
+export interface AttachIpamIPRequest {
+  /** The zone you want to target */
+  zone?: AttachIpamIPRequestZone | (string & {}) | undefined;
+  /** Load Balancer ID. */
+  lb_id: string;
+  /** ID of an IPAM IP address to attach to the Load Balancer. (UUID format) */
+  ipam_ip_ids: AttachIpamIPRequestIpamIpIdsList;
 }
 export type AttachPrivateNetworkRequestZone =
   | "fr-par-1"
@@ -688,6 +717,8 @@ export type CreateLbRequestZone =
   | "pl-waw-3";
 /** List of IP IDs to attach to the Load Balancer. */
 export type CreateLbRequestIpIdsList = Array<string>;
+/** List of IPAM IP IDs to attach to the Load Balancer. (UUID format) */
+export type CreateLbRequestIpamIpIdsList = Array<string>;
 /** List of tags for the Load Balancer. */
 export type CreateLbRequestTagsList = Array<string>;
 export interface CreateLbRequest {
@@ -709,6 +740,8 @@ export interface CreateLbRequest {
   assign_flexible_ipv6?: boolean | null | undefined;
   /** List of IP IDs to attach to the Load Balancer. */
   ip_ids?: CreateLbRequestIpIdsList | undefined;
+  /** List of IPAM IP IDs to attach to the Load Balancer. (UUID format) */
+  ipam_ip_ids?: CreateLbRequestIpamIpIdsList | undefined;
   /** List of tags for the Load Balancer. */
   tags?: CreateLbRequestTagsList | undefined;
   /** Load Balancer commercial offer type. Use the Load Balancer types endpoint to retrieve a list of available offer types. */
@@ -1192,6 +1225,53 @@ export interface ListCertificatesResponse {
   /** The total number of objects. */
   total_count?: number | undefined;
 }
+export type ListFailoverGroupsRequestZone =
+  | "fr-par-1"
+  | "fr-par-2"
+  | "nl-ams-1"
+  | "nl-ams-2"
+  | "nl-ams-3"
+  | "pl-waw-1"
+  | "pl-waw-2"
+  | "pl-waw-3";
+export type ListFailoverGroupsRequestOrderBy = "created_at_asc" | "created_at_desc";
+export interface ListFailoverGroupsRequest {
+  /** The zone you want to target */
+  zone?: ListFailoverGroupsRequestZone | (string & {}) | undefined;
+  /** Sort order of failover groups in the response. */
+  order_by?: ListFailoverGroupsRequestOrderBy | (string & {}) | undefined;
+  /** The page number to return, from the paginated results. */
+  page?: number | undefined;
+  /** Number of groups to return. */
+  page_size?: number | undefined;
+  /** Scaleway Project ID to filter for. */
+  project_id: string;
+  /** Load Balancer ID to filter for. */
+  lb_id?: string | undefined;
+  /** Ipam ID to filter for. */
+  ipam_id?: string | undefined;
+}
+export interface LbPeer {
+  /** ID of the Load Balancer. */
+  lb_id?: string | undefined;
+  /** Availability Zone of the Load Balancer. */
+  lb_zone?: string | undefined;
+  /** Specifies if the Load Balancer is currently bearing the ip of the group. */
+  active?: boolean | undefined;
+}
+/** List of Load Balancers that are part of the group in which the ipam can move. */
+export type FailoverGroupLbsList = Array<LbPeer>;
+export interface FailoverGroup {
+  /** ID of the ipam which can be moved between the load balancers for failover. */
+  ipam_id?: string | undefined;
+  /** List of Load Balancers that are part of the group in which the ipam can move. */
+  lbs?: FailoverGroupLbsList | undefined;
+}
+export type ListFailoverGroupsResponseFailoverGroupsList = Array<FailoverGroup>;
+export interface ListFailoverGroupsResponse {
+  failover_groups: ListFailoverGroupsResponseFailoverGroupsList;
+  total_count?: number | undefined;
+}
 export type ListFrontendsRequestZone =
   | "fr-par-1"
   | "fr-par-2"
@@ -1464,6 +1544,24 @@ export interface MigrateLbRequest {
   /** Load Balancer type to migrate to (use the List all Load Balancer offer types endpoint to get a list of available offer types). */
   type: string;
 }
+export type MoveIpamRegionalIPRequestZone =
+  | "fr-par-1"
+  | "fr-par-2"
+  | "nl-ams-1"
+  | "nl-ams-2"
+  | "nl-ams-3"
+  | "pl-waw-1"
+  | "pl-waw-2"
+  | "pl-waw-3";
+export interface MoveIpamRegionalIPRequest {
+  /** The zone you want to target */
+  zone?: MoveIpamRegionalIPRequestZone | (string & {}) | undefined;
+  /** Load Balancer ID. */
+  lb_id: string;
+  /** Ipam ID. */
+  ipam_id: string;
+}
+export interface MoveIpamRegionalIPResponse {}
 export type ReleaseIpRequestZone =
   | "fr-par-1"
   | "fr-par-2"
@@ -1868,6 +1966,24 @@ export const addBackendServers: API.OperationMethod<
   span: "AddBackendServers",
 }));
 
+export type AttachIpamIPError = ScalewayOpError;
+/** Attach a public IPAM IP address to a Load Balancer Attach one or several public IPAM IP addresses to a given Load Balancer, specified by its Load Balancer ID. The attached IPAM IP addresses are used for the public traffic of the Load Balancer. Note that you can attach the same regional IP to several LBs (max. 1 per zone) for cross-zone fail-over. */
+export const attachIpamIP: API.OperationMethod<
+  AttachIpamIPRequest,
+  Lb,
+  AttachIpamIPError,
+  ScalewayOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(56, __c7, 0) as any as S.Schema<AttachIpamIPRequest>,
+  output: __S(36, __c4, 4) as any as S.Schema<Lb>,
+  errors: [],
+  serviceErrors: ScalewayServiceErrors,
+  protocol: ScalewayProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "AttachIpamIP",
+}));
+
 export type AttachPrivateNetworkError = ScalewayOpError;
 /** Attach a Load Balancer to a Private Network Attach a specified Load Balancer to a specified Private Network, defining a static or DHCP configuration for the Load Balancer on the network. */
 export const attachPrivateNetwork: API.OperationMethod<
@@ -1876,8 +1992,8 @@ export const attachPrivateNetwork: API.OperationMethod<
   AttachPrivateNetworkError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(56, __c7, 0) as any as S.Schema<AttachPrivateNetworkRequest>,
-  output: __S(66, __c8, 2) as any as S.Schema<PrivateNetwork>,
+  input: __S(152, __c19, 0) as any as S.Schema<AttachPrivateNetworkRequest>,
+  output: __S(162, __c20, 2) as any as S.Schema<PrivateNetwork>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1894,8 +2010,8 @@ export const createAcl: API.OperationMethod<
   CreateAclError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(160, __c20, 0) as any as S.Schema<CreateAclRequest>,
-  output: __S(172, __c21, 4) as any as S.Schema<Acl>,
+  input: __S(256, __c32, 0) as any as S.Schema<CreateAclRequest>,
+  output: __S(268, __c33, 4) as any as S.Schema<Acl>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1912,7 +2028,7 @@ export const createBackend: API.OperationMethod<
   CreateBackendError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(280, __c35, 0) as any as S.Schema<CreateBackendRequest>,
+  input: __S(368, __c46, 0) as any as S.Schema<CreateBackendRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<Backend>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -1930,8 +2046,8 @@ export const createCertificate: API.OperationMethod<
   CreateCertificateError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(370, __c46, 2) as any as S.Schema<CreateCertificateRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Certificate>,
+  input: __S(458, __c57, 2) as any as S.Schema<CreateCertificateRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<Certificate>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1948,8 +2064,8 @@ export const createFrontend: API.OperationMethod<
   CreateFrontendError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(456, __c57, 0) as any as S.Schema<CreateFrontendRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<Frontend>,
+  input: __S(512, __c64, 0) as any as S.Schema<CreateFrontendRequest>,
+  output: __S(280, __c35, 0) as any as S.Schema<Frontend>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -1962,7 +2078,7 @@ export type CreateIpError = ScalewayOpError;
 /** Create an IP address Create a new Load Balancer flexible IP address, in the specified Scaleway Project. This can be attached to new Load Balancers created in the future. */
 export const createIp: API.OperationMethod<CreateIpRequest, Ip, CreateIpError, ScalewayOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(496, __c62, 0) as any as S.Schema<CreateIpRequest>,
+    input: __S(528, __c66, 0) as any as S.Schema<CreateIpRequest>,
     output: __S(9, __c1, 1) as any as S.Schema<Ip>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
@@ -1976,8 +2092,8 @@ export type CreateLbError = ScalewayOpError;
 /** Create a Load Balancer Create a new Load Balancer. Note that the Load Balancer will be created without frontends or backends; these must be created separately via the dedicated endpoints. */
 export const createLb: API.OperationMethod<CreateLbRequest, Lb, CreateLbError, ScalewayOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(504, __c63, 0) as any as S.Schema<CreateLbRequest>,
-    output: __S(26, __c3, 2) as any as S.Schema<Lb>,
+    input: __S(536, __c67, 0) as any as S.Schema<CreateLbRequest>,
+    output: __S(36, __c4, 4) as any as S.Schema<Lb>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -1994,8 +2110,8 @@ export const createRoute: API.OperationMethod<
   CreateRouteError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(512, __c64, 0) as any as S.Schema<CreateRouteRequest>,
-  output: __S(521, __c65, 1) as any as S.Schema<Route>,
+  input: __S(544, __c68, 0) as any as S.Schema<CreateRouteRequest>,
+  output: __S(553, __c69, 1) as any as S.Schema<Route>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2012,8 +2128,8 @@ export const createSubscriber: API.OperationMethod<
   CreateSubscriberError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(528, __c66, 0) as any as S.Schema<CreateSubscriberRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<Subscriber>,
+  input: __S(64, __c8, 0) as any as S.Schema<CreateSubscriberRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<Subscriber>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2171,7 +2287,7 @@ export type GetAclError = ScalewayOpError;
 export const getAcl: API.OperationMethod<GetAclRequest, Acl, GetAclError, ScalewayOpContext> =
   /*@__PURE__*/ API.make(() => ({
     input: __S(144, __c18, 0) as any as S.Schema<GetAclRequest>,
-    output: __S(172, __c21, 4) as any as S.Schema<Acl>,
+    output: __S(268, __c33, 4) as any as S.Schema<Acl>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2188,7 +2304,7 @@ export const getBackend: API.OperationMethod<
   GetBackendError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(152, __c19, 0) as any as S.Schema<GetBackendRequest>,
+  input: __S(168, __c21, 0) as any as S.Schema<GetBackendRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<Backend>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2206,8 +2322,8 @@ export const getCertificate: API.OperationMethod<
   GetCertificateError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(192, __c24, 0) as any as S.Schema<GetCertificateRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Certificate>,
+  input: __S(176, __c22, 0) as any as S.Schema<GetCertificateRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<Certificate>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2224,8 +2340,8 @@ export const getFrontend: API.OperationMethod<
   GetFrontendError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(200, __c25, 0) as any as S.Schema<GetFrontendRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<Frontend>,
+  input: __S(184, __c23, 0) as any as S.Schema<GetFrontendRequest>,
+  output: __S(280, __c35, 0) as any as S.Schema<Frontend>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2238,7 +2354,7 @@ export type GetIpError = ScalewayOpError;
 /** Get an IP address Retrieve the full details of a Load Balancer flexible IP address. */
 export const getIp: API.OperationMethod<GetIpRequest, Ip, GetIpError, ScalewayOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(208, __c26, 0) as any as S.Schema<GetIpRequest>,
+    input: __S(192, __c24, 0) as any as S.Schema<GetIpRequest>,
     output: __S(9, __c1, 1) as any as S.Schema<Ip>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
@@ -2252,8 +2368,8 @@ export type GetLbError = ScalewayOpError;
 /** Get a Load Balancer Retrieve information about an existing Load Balancer, specified by its Load Balancer ID. Its full details, including name, status and IP address, are returned in the response object. */
 export const getLb: API.OperationMethod<GetLbRequest, Lb, GetLbError, ScalewayOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(216, __c27, 0) as any as S.Schema<GetLbRequest>,
-    output: __S(26, __c3, 2) as any as S.Schema<Lb>,
+    input: __S(200, __c25, 0) as any as S.Schema<GetLbRequest>,
+    output: __S(36, __c4, 4) as any as S.Schema<Lb>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2270,8 +2386,8 @@ export const getRoute: API.OperationMethod<
   GetRouteError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(224, __c28, 0) as any as S.Schema<GetRouteRequest>,
-  output: __S(521, __c65, 1) as any as S.Schema<Route>,
+  input: __S(208, __c26, 0) as any as S.Schema<GetRouteRequest>,
+  output: __S(553, __c69, 1) as any as S.Schema<Route>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2288,8 +2404,8 @@ export const getSubscriber: API.OperationMethod<
   GetSubscriberError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(232, __c29, 0) as any as S.Schema<GetSubscriberRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<Subscriber>,
+  input: __S(216, __c27, 0) as any as S.Schema<GetSubscriberRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<Subscriber>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2308,8 +2424,8 @@ export const listAcls: API.PaginatedOperationMethod<
   Acl
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(240, __c30, 0) as any as S.Schema<ListAclsRequest>,
-    output: __S(241, __c30, 1) as any as S.Schema<ListAclResponse>,
+    input: __S(224, __c28, 0) as any as S.Schema<ListAclsRequest>,
+    output: __S(225, __c28, 1) as any as S.Schema<ListAclResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2337,8 +2453,8 @@ export const listBackends: API.PaginatedOperationMethod<
   Backend
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(256, __c32, 0) as any as S.Schema<ListBackendsRequest>,
-    output: __S(258, __c32, 2) as any as S.Schema<ListBackendsResponse>,
+    input: __S(240, __c30, 0) as any as S.Schema<ListBackendsRequest>,
+    output: __S(242, __c30, 2) as any as S.Schema<ListBackendsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2366,8 +2482,8 @@ export const listBackendStats: API.PaginatedOperationMethod<
   BackendServerStats
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(264, __c33, 0) as any as S.Schema<ListBackendStatsRequest>,
-    output: __S(267, __c33, 3) as any as S.Schema<ListBackendStatsResponse>,
+    input: __S(248, __c31, 0) as any as S.Schema<ListBackendStatsRequest>,
+    output: __S(251, __c31, 3) as any as S.Schema<ListBackendStatsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2395,8 +2511,8 @@ export const listCertificates: API.PaginatedOperationMethod<
   Certificate
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(272, __c34, 0) as any as S.Schema<ListCertificatesRequest>,
-    output: __S(274, __c34, 2) as any as S.Schema<ListCertificatesResponse>,
+    input: __S(288, __c36, 0) as any as S.Schema<ListCertificatesRequest>,
+    output: __S(290, __c36, 2) as any as S.Schema<ListCertificatesResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2414,6 +2530,35 @@ export const listCertificates: API.PaginatedOperationMethod<
   paginateByTotalCount,
 ) as any;
 
+export type ListFailoverGroupsError = ScalewayOpError;
+/** List LBs failover groups List failover groups for Load Balancers which share regional IPAM IP addresses. */
+export const listFailoverGroups: API.PaginatedOperationMethod<
+  ListFailoverGroupsRequest,
+  ListFailoverGroupsResponse,
+  ListFailoverGroupsError,
+  ScalewayOpContext,
+  FailoverGroup
+> = /*@__PURE__*/ API.makePaginated(
+  () => ({
+    input: __S(296, __c37, 0) as any as S.Schema<ListFailoverGroupsRequest>,
+    output: __S(301, __c37, 5) as any as S.Schema<ListFailoverGroupsResponse>,
+    errors: [],
+    serviceErrors: ScalewayServiceErrors,
+    protocol: ScalewayProtocol,
+    retry: Retry.Retry,
+    telemetry: TELEMETRY,
+    span: "ListFailoverGroups",
+    pagination: {
+      mode: "page",
+      inputToken: "page",
+      outputToken: "total_count",
+      items: "failover_groups",
+      pageSize: "page_size",
+    } as const,
+  }),
+  paginateByTotalCount,
+) as any;
+
 export type ListFrontendsError = ScalewayOpError;
 /** List frontends of a given Load Balancer List all the frontends of a Load Balancer, specified by its Load Balancer ID. By default, results are returned in ascending order by the creation date of each frontend. The response is an array of frontend objects, containing full details of each one including the port they listen on and the backend they are attached to. */
 export const listFrontends: API.PaginatedOperationMethod<
@@ -2424,8 +2569,8 @@ export const listFrontends: API.PaginatedOperationMethod<
   Frontend
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(288, __c36, 0) as any as S.Schema<ListFrontendsRequest>,
-    output: __S(290, __c36, 2) as any as S.Schema<ListFrontendsResponse>,
+    input: __S(304, __c38, 0) as any as S.Schema<ListFrontendsRequest>,
+    output: __S(306, __c38, 2) as any as S.Schema<ListFrontendsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2453,8 +2598,8 @@ export const listIPs: API.PaginatedOperationMethod<
   Ip
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(296, __c37, 0) as any as S.Schema<ListIPsRequest>,
-    output: __S(297, __c37, 1) as any as S.Schema<ListIpsResponse>,
+    input: __S(312, __c39, 0) as any as S.Schema<ListIPsRequest>,
+    output: __S(313, __c39, 1) as any as S.Schema<ListIpsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2482,8 +2627,8 @@ export const listLbPrivateNetworks: API.PaginatedOperationMethod<
   PrivateNetwork
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(304, __c38, 0) as any as S.Schema<ListLbPrivateNetworksRequest>,
-    output: __S(306, __c38, 2) as any as S.Schema<ListLbPrivateNetworksResponse>,
+    input: __S(320, __c40, 0) as any as S.Schema<ListLbPrivateNetworksRequest>,
+    output: __S(322, __c40, 2) as any as S.Schema<ListLbPrivateNetworksResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2511,8 +2656,8 @@ export const listLbs: API.PaginatedOperationMethod<
   Lb
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(312, __c39, 0) as any as S.Schema<ListLbsRequest>,
-    output: __S(314, __c39, 2) as any as S.Schema<ListLbsResponse>,
+    input: __S(328, __c41, 0) as any as S.Schema<ListLbsRequest>,
+    output: __S(330, __c41, 2) as any as S.Schema<ListLbsResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2540,8 +2685,8 @@ export const listLbTypes: API.PaginatedOperationMethod<
   LbType
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(320, __c40, 0) as any as S.Schema<ListLbTypesRequest>,
-    output: __S(323, __c40, 3) as any as S.Schema<ListLbTypesResponse>,
+    input: __S(336, __c42, 0) as any as S.Schema<ListLbTypesRequest>,
+    output: __S(339, __c42, 3) as any as S.Schema<ListLbTypesResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2569,8 +2714,8 @@ export const listRoutes: API.PaginatedOperationMethod<
   Route
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(328, __c41, 0) as any as S.Schema<ListRoutesRequest>,
-    output: __S(330, __c41, 2) as any as S.Schema<ListRoutesResponse>,
+    input: __S(344, __c43, 0) as any as S.Schema<ListRoutesRequest>,
+    output: __S(346, __c43, 2) as any as S.Schema<ListRoutesResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2598,8 +2743,8 @@ export const listSubscriber: API.PaginatedOperationMethod<
   Subscriber
 > = /*@__PURE__*/ API.makePaginated(
   () => ({
-    input: __S(336, __c42, 0) as any as S.Schema<ListSubscriberRequest>,
-    output: __S(338, __c42, 2) as any as S.Schema<ListSubscriberResponse>,
+    input: __S(352, __c44, 0) as any as S.Schema<ListSubscriberRequest>,
+    output: __S(354, __c44, 2) as any as S.Schema<ListSubscriberResponse>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2625,14 +2770,31 @@ export const migrateLb: API.OperationMethod<
   MigrateLbError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(344, __c43, 0) as any as S.Schema<MigrateLbRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<Lb>,
+  input: __S(360, __c45, 0) as any as S.Schema<MigrateLbRequest>,
+  output: __S(36, __c4, 4) as any as S.Schema<Lb>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "MigrateLb",
+}));
+
+export type MoveIpamRegionalIPError = ScalewayOpError;
+export const moveIpamRegionalIP: API.OperationMethod<
+  MoveIpamRegionalIPRequest,
+  MoveIpamRegionalIPResponse,
+  MoveIpamRegionalIPError,
+  ScalewayOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(376, __c47, 0) as any as S.Schema<MoveIpamRegionalIPRequest>,
+  output: __S(80, __c10, 0) as any as S.Schema<MoveIpamRegionalIPResponse>,
+  errors: [],
+  serviceErrors: ScalewayServiceErrors,
+  protocol: ScalewayProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "MoveIpamRegionalIP",
 }));
 
 export type ReleaseIpError = ScalewayOpError;
@@ -2643,7 +2805,7 @@ export const releaseIp: API.OperationMethod<
   ReleaseIpError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(352, __c44, 0) as any as S.Schema<ReleaseIpRequest>,
+  input: __S(384, __c48, 0) as any as S.Schema<ReleaseIpRequest>,
   output: __S(80, __c10, 0) as any as S.Schema<ReleaseIpResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2661,7 +2823,7 @@ export const removeBackendServers: API.OperationMethod<
   RemoveBackendServersError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(360, __c45, 0) as any as S.Schema<RemoveBackendServersRequest>,
+  input: __S(392, __c49, 0) as any as S.Schema<RemoveBackendServersRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<Backend>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2679,8 +2841,8 @@ export const setAcls: API.OperationMethod<
   SetAclsError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(378, __c47, 2) as any as S.Schema<SetAclsRequest>,
-  output: __S(379, __c47, 3) as any as S.Schema<SetAclsResponse>,
+  input: __S(402, __c50, 2) as any as S.Schema<SetAclsRequest>,
+  output: __S(403, __c50, 3) as any as S.Schema<SetAclsResponse>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2697,7 +2859,7 @@ export const setBackendServers: API.OperationMethod<
   SetBackendServersError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(384, __c48, 0) as any as S.Schema<SetBackendServersRequest>,
+  input: __S(408, __c51, 0) as any as S.Schema<SetBackendServersRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<Backend>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2715,8 +2877,8 @@ export const subscribeToLb: API.OperationMethod<
   SubscribeToLbError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(392, __c49, 0) as any as S.Schema<SubscribeToLbRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<Lb>,
+  input: __S(416, __c52, 0) as any as S.Schema<SubscribeToLbRequest>,
+  output: __S(36, __c4, 4) as any as S.Schema<Lb>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2733,8 +2895,8 @@ export const unsubscribeFromLb: API.OperationMethod<
   UnsubscribeFromLbError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(400, __c50, 0) as any as S.Schema<UnsubscribeFromLbRequest>,
-  output: __S(26, __c3, 2) as any as S.Schema<Lb>,
+  input: __S(424, __c53, 0) as any as S.Schema<UnsubscribeFromLbRequest>,
+  output: __S(36, __c4, 4) as any as S.Schema<Lb>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2751,8 +2913,8 @@ export const updateAcl: API.OperationMethod<
   UpdateAclError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(408, __c51, 0) as any as S.Schema<UpdateAclRequest>,
-  output: __S(172, __c21, 4) as any as S.Schema<Acl>,
+  input: __S(432, __c54, 0) as any as S.Schema<UpdateAclRequest>,
+  output: __S(268, __c33, 4) as any as S.Schema<Acl>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2769,7 +2931,7 @@ export const updateBackend: API.OperationMethod<
   UpdateBackendError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(416, __c52, 0) as any as S.Schema<UpdateBackendRequest>,
+  input: __S(440, __c55, 0) as any as S.Schema<UpdateBackendRequest>,
   output: __S(40, __c5, 0) as any as S.Schema<Backend>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2787,8 +2949,8 @@ export const updateCertificate: API.OperationMethod<
   UpdateCertificateError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(424, __c53, 0) as any as S.Schema<UpdateCertificateRequest>,
-  output: __S(176, __c22, 0) as any as S.Schema<Certificate>,
+  input: __S(448, __c56, 0) as any as S.Schema<UpdateCertificateRequest>,
+  output: __S(272, __c34, 0) as any as S.Schema<Certificate>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2805,8 +2967,8 @@ export const updateFrontend: API.OperationMethod<
   UpdateFrontendError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(432, __c54, 0) as any as S.Schema<UpdateFrontendRequest>,
-  output: __S(184, __c23, 0) as any as S.Schema<Frontend>,
+  input: __S(464, __c58, 0) as any as S.Schema<UpdateFrontendRequest>,
+  output: __S(280, __c35, 0) as any as S.Schema<Frontend>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2823,7 +2985,7 @@ export const updateHealthCheck: API.OperationMethod<
   UpdateHealthCheckError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(440, __c55, 0) as any as S.Schema<UpdateHealthCheckRequest>,
+  input: __S(472, __c59, 0) as any as S.Schema<UpdateHealthCheckRequest>,
   output: __S(51, __c6, 3) as any as S.Schema<HealthCheck>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
@@ -2837,7 +2999,7 @@ export type UpdateIpError = ScalewayOpError;
 /** Update an IP address Update the reverse DNS of a Load Balancer flexible IP address. */
 export const updateIp: API.OperationMethod<UpdateIpRequest, Ip, UpdateIpError, ScalewayOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(448, __c56, 0) as any as S.Schema<UpdateIpRequest>,
+    input: __S(480, __c60, 0) as any as S.Schema<UpdateIpRequest>,
     output: __S(9, __c1, 1) as any as S.Schema<Ip>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
@@ -2851,8 +3013,8 @@ export type UpdateLbError = ScalewayOpError;
 /** Update a Load Balancer Update the parameters of an existing Load Balancer, specified by its Load Balancer ID. Note that the request type is PUT and not PATCH. You must set all parameters. */
 export const updateLb: API.OperationMethod<UpdateLbRequest, Lb, UpdateLbError, ScalewayOpContext> =
   /*@__PURE__*/ API.make(() => ({
-    input: __S(472, __c59, 0) as any as S.Schema<UpdateLbRequest>,
-    output: __S(26, __c3, 2) as any as S.Schema<Lb>,
+    input: __S(488, __c61, 0) as any as S.Schema<UpdateLbRequest>,
+    output: __S(36, __c4, 4) as any as S.Schema<Lb>,
     errors: [],
     serviceErrors: ScalewayServiceErrors,
     protocol: ScalewayProtocol,
@@ -2869,8 +3031,8 @@ export const updateRoute: API.OperationMethod<
   UpdateRouteError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(480, __c60, 0) as any as S.Schema<UpdateRouteRequest>,
-  output: __S(521, __c65, 1) as any as S.Schema<Route>,
+  input: __S(496, __c62, 0) as any as S.Schema<UpdateRouteRequest>,
+  output: __S(553, __c69, 1) as any as S.Schema<Route>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2887,8 +3049,8 @@ export const updateSubscriber: API.OperationMethod<
   UpdateSubscriberError,
   ScalewayOpContext
 > = /*@__PURE__*/ API.make(() => ({
-  input: __S(488, __c61, 0) as any as S.Schema<UpdateSubscriberRequest>,
-  output: __S(34, __c4, 2) as any as S.Schema<Subscriber>,
+  input: __S(504, __c63, 0) as any as S.Schema<UpdateSubscriberRequest>,
+  output: __S(18, __c2, 2) as any as S.Schema<Subscriber>,
   errors: [],
   serviceErrors: ScalewayServiceErrors,
   protocol: ScalewayProtocol,
@@ -2941,56 +3103,6 @@ function __c1(j: number): any {
 function __c2(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(9, __c1, 1));
-  }
-}
-function __c3(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          status: S.optional(S.String),
-          ip_address: S.optional(S.String),
-          created_at: S.optional(S.NullOr(S.String)),
-          updated_at: S.optional(S.NullOr(S.String)),
-          region: S.optional(S.String),
-          zone: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Instance" });
-    case 1:
-      return S.Array(__S(24, __c3, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          description: S.optional(S.String),
-          status: S.optional(S.String),
-          instances: S.optional(__S(25, __c3, 1)),
-          organization_id: S.optional(S.String),
-          project_id: S.optional(S.String),
-          ip: S.optional(__S(16, __c2, 0)),
-          tags: S.optional(__S(8, __c1, 0)),
-          frontend_count: S.optional(S.Number),
-          backend_count: S.optional(S.Number),
-          type: S.optional(S.String),
-          subscriber: S.optional(__S(34, __c4, 2)),
-          ssl_compatibility_level: S.optional(S.String),
-          created_at: S.optional(S.NullOr(S.String)),
-          updated_at: S.optional(S.NullOr(S.String)),
-          private_network_count: S.optional(S.Number),
-          route_count: S.optional(S.Number),
-          region: S.optional(S.String),
-          zone: S.optional(S.String),
-          srn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Lb" });
-  }
-}
-function __c4(j: number): any {
-  switch (j) {
-    case 0:
       return S.suspend(() =>
         S.Struct({
           email: S.optional(S.String),
@@ -3007,12 +3119,72 @@ function __c4(j: number): any {
         S.Struct({
           id: S.optional(S.String),
           name: S.optional(S.String),
-          email_config: S.optional(S.NullOr(__S(32, __c4, 0))),
-          webhook_config: S.optional(S.NullOr(__S(33, __c4, 1))),
+          email_config: S.optional(S.NullOr(__S(16, __c2, 0))),
+          webhook_config: S.optional(S.NullOr(__S(17, __c2, 1))),
           zone: S.optional(S.String),
           srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "Subscriber" });
+  }
+}
+function __c3(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(__S(9, __c1, 1));
+  }
+}
+function __c4(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          status: S.optional(S.String),
+          ip_address: S.optional(S.String),
+          created_at: S.optional(S.NullOr(S.String)),
+          updated_at: S.optional(S.NullOr(S.String)),
+          region: S.optional(S.String),
+          zone: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Instance" });
+    case 1:
+      return S.Array(__S(32, __c4, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          ip_address: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "IpamIP" });
+    case 3:
+      return S.Array(__S(34, __c4, 2));
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          description: S.optional(S.String),
+          status: S.optional(S.String),
+          instances: S.optional(__S(33, __c4, 1)),
+          organization_id: S.optional(S.String),
+          project_id: S.optional(S.String),
+          ip: S.optional(__S(24, __c3, 0)),
+          ipam_ips: S.optional(__S(35, __c4, 3)),
+          tags: S.optional(__S(8, __c1, 0)),
+          frontend_count: S.optional(S.Number),
+          backend_count: S.optional(S.Number),
+          type: S.optional(S.String),
+          subscriber: S.optional(__S(18, __c2, 2)),
+          ssl_compatibility_level: S.optional(S.String),
+          created_at: S.optional(S.NullOr(S.String)),
+          updated_at: S.optional(S.NullOr(S.String)),
+          private_network_count: S.optional(S.Number),
+          route_count: S.optional(S.Number),
+          region: S.optional(S.String),
+          zone: S.optional(S.String),
+          srn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Lb" });
   }
 }
 function __c5(j: number): any {
@@ -3029,7 +3201,7 @@ function __c5(j: number): any {
           sticky_sessions_cookie_name: S.optional(S.String),
           health_check: S.optional(__S(51, __c6, 3)),
           pool: S.optional(__S(8, __c1, 0)),
-          lb: S.optional(__S(26, __c3, 2)),
+          lb: S.optional(__S(36, __c4, 4)),
           send_proxy_v2: S.optional(S.Boolean),
           timeout_server: S.optional(S.Number),
           timeout_connect: S.optional(S.Number),
@@ -3106,17 +3278,16 @@ function __c7(j: number): any {
         S.Struct({
           zone: S.optional(S.String.pipe(T.Label())),
           lb_id: S.String.pipe(T.Label()),
-          private_network_id: S.String,
-          ipam_ids: S.optional(__S(8, __c1, 0)),
+          ipam_ip_ids: __S(8, __c1, 0),
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/attach-private-network",
+            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/attach-ipam-ip",
             code: 200,
             baseUrl: "https://api.scaleway.com",
           }),
         ),
-      ).annotate({ identifier: "AttachPrivateNetworkRequest" });
+      ).annotate({ identifier: "AttachIpamIPRequest" });
   }
 }
 function __c8(j: number): any {
@@ -3124,28 +3295,21 @@ function __c8(j: number): any {
     case 0:
       return S.suspend(() =>
         S.Struct({
-          ip_address: S.optional(__S(8, __c1, 0)),
-        }),
-      ).annotate({ identifier: "PrivateNetworkStaticConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ip_id: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PrivateNetworkDHCPConfig" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          lb: S.optional(__S(26, __c3, 2)),
-          ipam_ids: S.optional(__S(8, __c1, 0)),
-          static_config: S.optional(S.NullOr(__S(64, __c8, 0))),
-          dhcp_config: S.optional(S.NullOr(__S(65, __c8, 1))),
-          private_network_id: S.optional(S.String),
-          status: S.optional(S.String),
-          created_at: S.optional(S.NullOr(S.String)),
-          updated_at: S.optional(S.NullOr(S.String)),
-        }),
-      ).annotate({ identifier: "PrivateNetwork" });
+          zone: S.optional(S.String.pipe(T.Label())),
+          name: S.String,
+          email_config: S.optional(S.NullOr(__S(16, __c2, 0))),
+          webhook_config: S.optional(S.NullOr(__S(17, __c2, 1))),
+          organization_id: S.optional(S.NullOr(S.String)),
+          project_id: S.optional(S.NullOr(S.String)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/lb/v1/zones/{zone}/subscribers",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "CreateSubscriberRequest" });
   }
 }
 function __c9(j: number): any {
@@ -3324,6 +3488,55 @@ function __c19(j: number): any {
       return S.suspend(() =>
         S.Struct({
           zone: S.optional(S.String.pipe(T.Label())),
+          lb_id: S.String.pipe(T.Label()),
+          private_network_id: S.String,
+          ipam_ids: S.optional(__S(8, __c1, 0)),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/attach-private-network",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "AttachPrivateNetworkRequest" });
+  }
+}
+function __c20(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          ip_address: S.optional(__S(8, __c1, 0)),
+        }),
+      ).annotate({ identifier: "PrivateNetworkStaticConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ip_id: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PrivateNetworkDHCPConfig" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          lb: S.optional(__S(36, __c4, 4)),
+          ipam_ids: S.optional(__S(8, __c1, 0)),
+          static_config: S.optional(S.NullOr(__S(160, __c20, 0))),
+          dhcp_config: S.optional(S.NullOr(__S(161, __c20, 1))),
+          private_network_id: S.optional(S.String),
+          status: S.optional(S.String),
+          created_at: S.optional(S.NullOr(S.String)),
+          updated_at: S.optional(S.NullOr(S.String)),
+        }),
+      ).annotate({ identifier: "PrivateNetwork" });
+  }
+}
+function __c21(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
           backend_id: S.String.pipe(T.Label()),
         }).pipe(
           T.Http({
@@ -3336,126 +3549,7 @@ function __c19(j: number): any {
       ).annotate({ identifier: "GetBackendRequest" });
   }
 }
-function __c20(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          frontend_id: S.String.pipe(T.Label()),
-          name: S.String,
-          action: __S(169, __c21, 1),
-          match: S.optional(__S(171, __c21, 3)),
-          index: S.Number,
-          description: S.optional(S.String),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/lb/v1/zones/{zone}/frontends/{frontend_id}/acls",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "CreateAclRequest" });
-  }
-}
-function __c21(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          target: S.optional(S.String),
-          code: S.optional(S.NullOr(S.Number)),
-        }),
-      ).annotate({ identifier: "AclActionRedirect" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          redirect: S.optional(__S(168, __c21, 0)),
-        }),
-      ).annotate({ identifier: "AclAction" });
-    case 2:
-      return S.Array(/*@__PURE__*/ S.NullOr(S.String));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          ip_subnet: S.optional(__S(170, __c21, 2)),
-          ips_edge_services: S.optional(S.Boolean),
-          http_filter: S.optional(S.String),
-          http_filter_value: S.optional(__S(170, __c21, 2)),
-          http_filter_option: S.optional(S.NullOr(S.String)),
-          invert: S.optional(S.Boolean),
-        }),
-      ).annotate({ identifier: "AclMatch" });
-    case 4:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          match: S.optional(__S(171, __c21, 3)),
-          action: S.optional(__S(169, __c21, 1)),
-          frontend: S.optional(__S(184, __c23, 0)),
-          index: S.optional(S.Number),
-          created_at: S.optional(S.NullOr(S.String)),
-          updated_at: S.optional(S.NullOr(S.String)),
-          description: S.optional(S.String),
-          zone: S.optional(S.String),
-          srn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Acl" });
-  }
-}
 function __c22(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          type: S.optional(S.String),
-          id: S.optional(S.String),
-          common_name: S.optional(S.String),
-          subject_alternative_name: S.optional(__S(8, __c1, 0)),
-          fingerprint: S.optional(S.String),
-          not_valid_before: S.optional(S.NullOr(S.String)),
-          not_valid_after: S.optional(S.NullOr(S.String)),
-          status: S.optional(S.String),
-          lb: S.optional(__S(26, __c3, 2)),
-          name: S.optional(S.String),
-          created_at: S.optional(S.NullOr(S.String)),
-          updated_at: S.optional(S.NullOr(S.String)),
-          status_details: S.optional(S.NullOr(S.String)),
-          zone: S.optional(S.String),
-          srn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Certificate" });
-  }
-}
-function __c23(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          id: S.optional(S.String),
-          name: S.optional(S.String),
-          inbound_port: S.optional(S.Number),
-          backend: S.optional(__S(40, __c5, 0)),
-          lb: S.optional(__S(26, __c3, 2)),
-          timeout_client: S.optional(S.Number),
-          certificate: S.optional(__S(176, __c22, 0)),
-          certificate_ids: S.optional(__S(8, __c1, 0)),
-          created_at: S.optional(S.NullOr(S.String)),
-          updated_at: S.optional(S.NullOr(S.String)),
-          enable_http3: S.optional(S.Boolean),
-          connection_rate_limit: S.optional(S.NullOr(S.Number)),
-          enable_access_logs: S.optional(S.Boolean),
-          zone: S.optional(S.String),
-          srn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "Frontend" });
-  }
-}
-function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3473,7 +3567,7 @@ function __c24(j: number): any {
       ).annotate({ identifier: "GetCertificateRequest" });
   }
 }
-function __c25(j: number): any {
+function __c23(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3491,7 +3585,7 @@ function __c25(j: number): any {
       ).annotate({ identifier: "GetFrontendRequest" });
   }
 }
-function __c26(j: number): any {
+function __c24(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3509,7 +3603,7 @@ function __c26(j: number): any {
       ).annotate({ identifier: "GetIpRequest" });
   }
 }
-function __c27(j: number): any {
+function __c25(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3527,7 +3621,7 @@ function __c27(j: number): any {
       ).annotate({ identifier: "GetLbRequest" });
   }
 }
-function __c28(j: number): any {
+function __c26(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3545,7 +3639,7 @@ function __c28(j: number): any {
       ).annotate({ identifier: "GetRouteRequest" });
   }
 }
-function __c29(j: number): any {
+function __c27(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3563,7 +3657,7 @@ function __c29(j: number): any {
       ).annotate({ identifier: "GetSubscriberRequest" });
   }
 }
-function __c30(j: number): any {
+function __c28(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3586,19 +3680,19 @@ function __c30(j: number): any {
     case 1:
       return S.suspend(() =>
         S.Struct({
-          acls: __S(248, __c31, 0),
+          acls: __S(232, __c29, 0),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListAclResponse" });
   }
 }
-function __c31(j: number): any {
+function __c29(j: number): any {
   switch (j) {
     case 0:
-      return S.Array(__S(172, __c21, 4));
+      return S.Array(__S(268, __c33, 4));
   }
 }
-function __c32(j: number): any {
+function __c30(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3623,13 +3717,13 @@ function __c32(j: number): any {
     case 2:
       return S.suspend(() =>
         S.Struct({
-          backends: __S(257, __c32, 1),
+          backends: __S(241, __c30, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListBackendsResponse" });
   }
 }
-function __c33(j: number): any {
+function __c31(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3660,17 +3754,136 @@ function __c33(j: number): any {
         }),
       ).annotate({ identifier: "BackendServerStats" });
     case 2:
-      return S.Array(__S(265, __c33, 1));
+      return S.Array(__S(249, __c31, 1));
     case 3:
       return S.suspend(() =>
         S.Struct({
-          backend_servers_stats: __S(266, __c33, 2),
+          backend_servers_stats: __S(250, __c31, 2),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListBackendStatsResponse" });
   }
 }
+function __c32(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          frontend_id: S.String.pipe(T.Label()),
+          name: S.String,
+          action: __S(265, __c33, 1),
+          match: S.optional(__S(267, __c33, 3)),
+          index: S.Number,
+          description: S.optional(S.String),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/lb/v1/zones/{zone}/frontends/{frontend_id}/acls",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "CreateAclRequest" });
+  }
+}
+function __c33(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          target: S.optional(S.String),
+          code: S.optional(S.NullOr(S.Number)),
+        }),
+      ).annotate({ identifier: "AclActionRedirect" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          redirect: S.optional(__S(264, __c33, 0)),
+        }),
+      ).annotate({ identifier: "AclAction" });
+    case 2:
+      return S.Array(/*@__PURE__*/ S.NullOr(S.String));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ip_subnet: S.optional(__S(266, __c33, 2)),
+          ips_edge_services: S.optional(S.Boolean),
+          http_filter: S.optional(S.String),
+          http_filter_value: S.optional(__S(266, __c33, 2)),
+          http_filter_option: S.optional(S.NullOr(S.String)),
+          invert: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "AclMatch" });
+    case 4:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          match: S.optional(__S(267, __c33, 3)),
+          action: S.optional(__S(265, __c33, 1)),
+          frontend: S.optional(__S(280, __c35, 0)),
+          index: S.optional(S.Number),
+          created_at: S.optional(S.NullOr(S.String)),
+          updated_at: S.optional(S.NullOr(S.String)),
+          description: S.optional(S.String),
+          zone: S.optional(S.String),
+          srn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Acl" });
+  }
+}
 function __c34(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          type: S.optional(S.String),
+          id: S.optional(S.String),
+          common_name: S.optional(S.String),
+          subject_alternative_name: S.optional(__S(8, __c1, 0)),
+          fingerprint: S.optional(S.String),
+          not_valid_before: S.optional(S.NullOr(S.String)),
+          not_valid_after: S.optional(S.NullOr(S.String)),
+          status: S.optional(S.String),
+          lb: S.optional(__S(36, __c4, 4)),
+          name: S.optional(S.String),
+          created_at: S.optional(S.NullOr(S.String)),
+          updated_at: S.optional(S.NullOr(S.String)),
+          status_details: S.optional(S.NullOr(S.String)),
+          zone: S.optional(S.String),
+          srn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Certificate" });
+  }
+}
+function __c35(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          id: S.optional(S.String),
+          name: S.optional(S.String),
+          inbound_port: S.optional(S.Number),
+          backend: S.optional(__S(40, __c5, 0)),
+          lb: S.optional(__S(36, __c4, 4)),
+          timeout_client: S.optional(S.Number),
+          certificate: S.optional(__S(272, __c34, 0)),
+          certificate_ids: S.optional(__S(8, __c1, 0)),
+          created_at: S.optional(S.NullOr(S.String)),
+          updated_at: S.optional(S.NullOr(S.String)),
+          enable_http3: S.optional(S.Boolean),
+          connection_rate_limit: S.optional(S.NullOr(S.Number)),
+          enable_access_logs: S.optional(S.Boolean),
+          zone: S.optional(S.String),
+          srn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "Frontend" });
+  }
+}
+function __c36(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3691,17 +3904,314 @@ function __c34(j: number): any {
         ),
       ).annotate({ identifier: "ListCertificatesRequest" });
     case 1:
-      return S.Array(__S(176, __c22, 0));
+      return S.Array(__S(272, __c34, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
-          certificates: __S(273, __c34, 1),
+          certificates: __S(289, __c36, 1),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "ListCertificatesResponse" });
   }
 }
-function __c35(j: number): any {
+function __c37(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          project_id: S.String.pipe(T.Query()),
+          lb_id: S.optional(S.String.pipe(T.Query())),
+          ipam_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/lb/v1/zones/{zone}/failover-groups",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "ListFailoverGroupsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          lb_id: S.optional(S.String),
+          lb_zone: S.optional(S.String),
+          active: S.optional(S.Boolean),
+        }),
+      ).annotate({ identifier: "LbPeer" });
+    case 2:
+      return S.Array(__S(297, __c37, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          ipam_id: S.optional(S.String),
+          lbs: S.optional(__S(298, __c37, 2)),
+        }),
+      ).annotate({ identifier: "FailoverGroup" });
+    case 4:
+      return S.Array(__S(299, __c37, 3));
+    case 5:
+      return S.suspend(() =>
+        S.Struct({
+          failover_groups: __S(300, __c37, 4),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListFailoverGroupsResponse" });
+  }
+}
+function __c38(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          lb_id: S.String.pipe(T.Label()),
+          name: S.optional(S.String.pipe(T.Query())),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/frontends",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "ListFrontendsRequest" });
+    case 1:
+      return S.Array(__S(280, __c35, 0));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          frontends: __S(305, __c38, 1),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListFrontendsResponse" });
+  }
+}
+function __c39(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          ip_address: S.optional(S.String.pipe(T.Query())),
+          organization_id: S.optional(S.String.pipe(T.Query())),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          ip_type: S.optional(S.String.pipe(T.Query())),
+          tags: S.optional(__S(8, __c1, 0).pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/lb/v1/zones/{zone}/ips",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "ListIPsRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          ips: __S(24, __c3, 0),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListIpsResponse" });
+  }
+}
+function __c40(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          lb_id: S.String.pipe(T.Label()),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/private-networks",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "ListLbPrivateNetworksRequest" });
+    case 1:
+      return S.Array(__S(162, __c20, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          private_network: __S(321, __c40, 1),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListLbPrivateNetworksResponse" });
+  }
+}
+function __c41(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          name: S.optional(S.String.pipe(T.Query())),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          organization_id: S.optional(S.String.pipe(T.Query())),
+          project_id: S.optional(S.String.pipe(T.Query())),
+          tags: S.optional(__S(8, __c1, 0).pipe(T.Query())),
+          lb_ids: S.optional(__S(8, __c1, 0).pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/lb/v1/zones/{zone}/lbs",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "ListLbsRequest" });
+    case 1:
+      return S.Array(__S(36, __c4, 4));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          lbs: __S(329, __c41, 1),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListLbsResponse" });
+  }
+}
+function __c42(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/lb/v1/zones/{zone}/lb-types",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "ListLbTypesRequest" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          name: S.optional(S.String),
+          stock_status: S.optional(S.String),
+          bandwidth: S.optional(S.Number),
+          multicloud: S.optional(S.Boolean),
+          description: S.optional(S.String),
+          region: S.optional(S.String),
+          zone: S.optional(S.String),
+          srn: S.optional(S.String),
+        }),
+      ).annotate({ identifier: "LbType" });
+    case 2:
+      return S.Array(__S(337, __c42, 1));
+    case 3:
+      return S.suspend(() =>
+        S.Struct({
+          lb_types: __S(338, __c42, 2),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListLbTypesResponse" });
+  }
+}
+function __c43(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          frontend_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/lb/v1/zones/{zone}/routes",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "ListRoutesRequest" });
+    case 1:
+      return S.Array(__S(553, __c69, 1));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          routes: __S(345, __c43, 1),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListRoutesResponse" });
+  }
+}
+function __c44(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          order_by: S.optional(S.String.pipe(T.Query())),
+          page: S.optional(S.Number.pipe(T.Query())),
+          page_size: S.optional(S.Number.pipe(T.Query())),
+          name: S.optional(S.String.pipe(T.Query())),
+          organization_id: S.optional(S.String.pipe(T.Query())),
+          project_id: S.optional(S.String.pipe(T.Query())),
+        }).pipe(
+          T.Http({
+            method: "GET",
+            uri: "/lb/v1/zones/{zone}/subscribers",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "ListSubscriberRequest" });
+    case 1:
+      return S.Array(__S(18, __c2, 2));
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          subscribers: __S(353, __c44, 1),
+          total_count: S.optional(S.Number),
+        }),
+      ).annotate({ identifier: "ListSubscriberResponse" });
+  }
+}
+function __c45(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          lb_id: S.String.pipe(T.Label()),
+          type: S.String,
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/migrate",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "MigrateLbRequest" });
+  }
+}
+function __c46(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -3741,255 +4251,26 @@ function __c35(j: number): any {
       ).annotate({ identifier: "CreateBackendRequest" });
   }
 }
-function __c36(j: number): any {
+function __c47(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           zone: S.optional(S.String.pipe(T.Label())),
           lb_id: S.String.pipe(T.Label()),
-          name: S.optional(S.String.pipe(T.Query())),
-          order_by: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/frontends",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "ListFrontendsRequest" });
-    case 1:
-      return S.Array(__S(184, __c23, 0));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          frontends: __S(289, __c36, 1),
-          total_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListFrontendsResponse" });
-  }
-}
-function __c37(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-          ip_address: S.optional(S.String.pipe(T.Query())),
-          organization_id: S.optional(S.String.pipe(T.Query())),
-          project_id: S.optional(S.String.pipe(T.Query())),
-          ip_type: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(8, __c1, 0).pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/lb/v1/zones/{zone}/ips",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "ListIPsRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          ips: __S(16, __c2, 0),
-          total_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListIpsResponse" });
-  }
-}
-function __c38(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          lb_id: S.String.pipe(T.Label()),
-          order_by: S.optional(S.String.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/private-networks",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "ListLbPrivateNetworksRequest" });
-    case 1:
-      return S.Array(__S(66, __c8, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          private_network: __S(305, __c38, 1),
-          total_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListLbPrivateNetworksResponse" });
-  }
-}
-function __c39(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          name: S.optional(S.String.pipe(T.Query())),
-          order_by: S.optional(S.String.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          organization_id: S.optional(S.String.pipe(T.Query())),
-          project_id: S.optional(S.String.pipe(T.Query())),
-          tags: S.optional(__S(8, __c1, 0).pipe(T.Query())),
-          lb_ids: S.optional(__S(8, __c1, 0).pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/lb/v1/zones/{zone}/lbs",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "ListLbsRequest" });
-    case 1:
-      return S.Array(__S(26, __c3, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          lbs: __S(313, __c39, 1),
-          total_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListLbsResponse" });
-  }
-}
-function __c40(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/lb/v1/zones/{zone}/lb-types",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "ListLbTypesRequest" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          name: S.optional(S.String),
-          stock_status: S.optional(S.String),
-          bandwidth: S.optional(S.Number),
-          multicloud: S.optional(S.Boolean),
-          description: S.optional(S.String),
-          region: S.optional(S.String),
-          zone: S.optional(S.String),
-          srn: S.optional(S.String),
-        }),
-      ).annotate({ identifier: "LbType" });
-    case 2:
-      return S.Array(__S(321, __c40, 1));
-    case 3:
-      return S.suspend(() =>
-        S.Struct({
-          lb_types: __S(322, __c40, 2),
-          total_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListLbTypesResponse" });
-  }
-}
-function __c41(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          order_by: S.optional(S.String.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          frontend_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/lb/v1/zones/{zone}/routes",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "ListRoutesRequest" });
-    case 1:
-      return S.Array(__S(521, __c65, 1));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          routes: __S(329, __c41, 1),
-          total_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListRoutesResponse" });
-  }
-}
-function __c42(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          order_by: S.optional(S.String.pipe(T.Query())),
-          page: S.optional(S.Number.pipe(T.Query())),
-          page_size: S.optional(S.Number.pipe(T.Query())),
-          name: S.optional(S.String.pipe(T.Query())),
-          organization_id: S.optional(S.String.pipe(T.Query())),
-          project_id: S.optional(S.String.pipe(T.Query())),
-        }).pipe(
-          T.Http({
-            method: "GET",
-            uri: "/lb/v1/zones/{zone}/subscribers",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "ListSubscriberRequest" });
-    case 1:
-      return S.Array(__S(34, __c4, 2));
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          subscribers: __S(337, __c42, 1),
-          total_count: S.optional(S.Number),
-        }),
-      ).annotate({ identifier: "ListSubscriberResponse" });
-  }
-}
-function __c43(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          lb_id: S.String.pipe(T.Label()),
-          type: S.String,
+          ipam_id: S.String,
         }).pipe(
           T.Http({
             method: "POST",
-            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/migrate",
+            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/move-ipam",
             code: 200,
             baseUrl: "https://api.scaleway.com",
           }),
         ),
-      ).annotate({ identifier: "MigrateLbRequest" });
+      ).annotate({ identifier: "MoveIpamRegionalIPRequest" });
   }
 }
-function __c44(j: number): any {
+function __c48(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4007,7 +4288,7 @@ function __c44(j: number): any {
       ).annotate({ identifier: "ReleaseIpRequest" });
   }
 }
-function __c45(j: number): any {
+function __c49(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4026,60 +4307,26 @@ function __c45(j: number): any {
       ).annotate({ identifier: "RemoveBackendServersRequest" });
   }
 }
-function __c46(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          common_name: S.String,
-          subject_alternative_name: S.optional(__S(8, __c1, 0)),
-        }),
-      ).annotate({ identifier: "CreateCertificateRequestLetsencryptConfig" });
-    case 1:
-      return S.suspend(() =>
-        S.Struct({
-          certificate_chain: S.String,
-        }),
-      ).annotate({ identifier: "CreateCertificateRequestCustomCertificate" });
-    case 2:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          lb_id: S.String.pipe(T.Label()),
-          name: S.String,
-          letsencrypt: S.optional(S.NullOr(__S(368, __c46, 0))),
-          custom_certificate: S.optional(S.NullOr(__S(369, __c46, 1))),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/certificates",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "CreateCertificateRequest" });
-  }
-}
-function __c47(j: number): any {
+function __c50(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
         S.Struct({
           name: S.String,
-          action: __S(169, __c21, 1),
-          match: S.optional(__S(171, __c21, 3)),
+          action: __S(265, __c33, 1),
+          match: S.optional(__S(267, __c33, 3)),
           index: S.Number,
           description: S.optional(S.String),
         }),
       ).annotate({ identifier: "AclSpec" });
     case 1:
-      return S.Array(__S(376, __c47, 0));
+      return S.Array(__S(400, __c50, 0));
     case 2:
       return S.suspend(() =>
         S.Struct({
           zone: S.optional(S.String.pipe(T.Label())),
           frontend_id: S.String.pipe(T.Label()),
-          acls: __S(377, __c47, 1),
+          acls: __S(401, __c50, 1),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -4092,13 +4339,13 @@ function __c47(j: number): any {
     case 3:
       return S.suspend(() =>
         S.Struct({
-          acls: S.optional(__S(248, __c31, 0)),
+          acls: S.optional(__S(232, __c29, 0)),
           total_count: S.optional(S.Number),
         }),
       ).annotate({ identifier: "SetAclsResponse" });
   }
 }
-function __c48(j: number): any {
+function __c51(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4117,7 +4364,7 @@ function __c48(j: number): any {
       ).annotate({ identifier: "SetBackendServersRequest" });
   }
 }
-function __c49(j: number): any {
+function __c52(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4136,7 +4383,7 @@ function __c49(j: number): any {
       ).annotate({ identifier: "SubscribeToLbRequest" });
   }
 }
-function __c50(j: number): any {
+function __c53(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4154,7 +4401,7 @@ function __c50(j: number): any {
       ).annotate({ identifier: "UnsubscribeFromLbRequest" });
   }
 }
-function __c51(j: number): any {
+function __c54(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4162,8 +4409,8 @@ function __c51(j: number): any {
           zone: S.optional(S.String.pipe(T.Label())),
           acl_id: S.String.pipe(T.Label()),
           name: S.String,
-          action: __S(169, __c21, 1),
-          match: S.optional(__S(171, __c21, 3)),
+          action: __S(265, __c33, 1),
+          match: S.optional(__S(267, __c33, 3)),
           index: S.Number,
           description: S.optional(S.NullOr(S.String)),
         }).pipe(
@@ -4177,7 +4424,7 @@ function __c51(j: number): any {
       ).annotate({ identifier: "UpdateAclRequest" });
   }
 }
-function __c52(j: number): any {
+function __c55(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4215,7 +4462,7 @@ function __c52(j: number): any {
       ).annotate({ identifier: "UpdateBackendRequest" });
   }
 }
-function __c53(j: number): any {
+function __c56(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4234,7 +4481,41 @@ function __c53(j: number): any {
       ).annotate({ identifier: "UpdateCertificateRequest" });
   }
 }
-function __c54(j: number): any {
+function __c57(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          common_name: S.String,
+          subject_alternative_name: S.optional(__S(8, __c1, 0)),
+        }),
+      ).annotate({ identifier: "CreateCertificateRequestLetsencryptConfig" });
+    case 1:
+      return S.suspend(() =>
+        S.Struct({
+          certificate_chain: S.String,
+        }),
+      ).annotate({ identifier: "CreateCertificateRequestCustomCertificate" });
+    case 2:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          lb_id: S.String.pipe(T.Label()),
+          name: S.String,
+          letsencrypt: S.optional(S.NullOr(__S(456, __c57, 0))),
+          custom_certificate: S.optional(S.NullOr(__S(457, __c57, 1))),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/certificates",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "CreateCertificateRequest" });
+  }
+}
+function __c58(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4246,7 +4527,7 @@ function __c54(j: number): any {
           backend_id: S.String,
           timeout_client: S.optional(S.Number),
           certificate_id: S.optional(S.NullOr(S.String)),
-          certificate_ids: S.optional(S.NullOr(__S(464, __c58, 0))),
+          certificate_ids: S.optional(S.NullOr(__S(520, __c65, 0))),
           enable_http3: S.optional(S.Boolean),
           connection_rate_limit: S.optional(S.NullOr(S.Number)),
           enable_access_logs: S.optional(S.NullOr(S.Boolean)),
@@ -4261,7 +4542,7 @@ function __c54(j: number): any {
       ).annotate({ identifier: "UpdateFrontendRequest" });
   }
 }
-function __c55(j: number): any {
+function __c59(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4292,7 +4573,7 @@ function __c55(j: number): any {
       ).annotate({ identifier: "UpdateHealthCheckRequest" });
   }
 }
-function __c56(j: number): any {
+function __c60(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4301,7 +4582,7 @@ function __c56(j: number): any {
           ip_id: S.String.pipe(T.Label()),
           reverse: S.optional(S.NullOr(S.String)),
           lb_id: S.optional(S.NullOr(S.String)),
-          tags: S.optional(S.NullOr(__S(464, __c58, 0))),
+          tags: S.optional(S.NullOr(__S(520, __c65, 0))),
         }).pipe(
           T.Http({
             method: "PATCH",
@@ -4313,40 +4594,7 @@ function __c56(j: number): any {
       ).annotate({ identifier: "UpdateIpRequest" });
   }
 }
-function __c57(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          lb_id: S.String.pipe(T.Label()),
-          name: S.String,
-          inbound_port: S.Number,
-          backend_id: S.String,
-          timeout_client: S.optional(S.Number),
-          certificate_id: S.optional(S.NullOr(S.String)),
-          certificate_ids: S.optional(S.NullOr(__S(464, __c58, 0))),
-          enable_http3: S.optional(S.Boolean),
-          connection_rate_limit: S.optional(S.NullOr(S.Number)),
-          enable_access_logs: S.optional(S.Boolean),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/frontends",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "CreateFrontendRequest" });
-  }
-}
-function __c58(j: number): any {
-  switch (j) {
-    case 0:
-      return S.Array(S.Unknown);
-  }
-}
-function __c59(j: number): any {
+function __c61(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4368,7 +4616,7 @@ function __c59(j: number): any {
       ).annotate({ identifier: "UpdateLbRequest" });
   }
 }
-function __c60(j: number): any {
+function __c62(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4376,7 +4624,7 @@ function __c60(j: number): any {
           zone: S.optional(S.String.pipe(T.Label())),
           route_id: S.String.pipe(T.Label()),
           backend_id: S.optional(S.String),
-          match: S.optional(__S(520, __c65, 0)),
+          match: S.optional(__S(552, __c69, 0)),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -4388,7 +4636,7 @@ function __c60(j: number): any {
       ).annotate({ identifier: "UpdateRouteRequest" });
   }
 }
-function __c61(j: number): any {
+function __c63(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4396,8 +4644,8 @@ function __c61(j: number): any {
           zone: S.optional(S.String.pipe(T.Label())),
           subscriber_id: S.String.pipe(T.Label()),
           name: S.String,
-          email_config: S.optional(S.NullOr(__S(32, __c4, 0))),
-          webhook_config: S.optional(S.NullOr(__S(33, __c4, 1))),
+          email_config: S.optional(S.NullOr(__S(16, __c2, 0))),
+          webhook_config: S.optional(S.NullOr(__S(17, __c2, 1))),
         }).pipe(
           T.Http({
             method: "PUT",
@@ -4409,7 +4657,40 @@ function __c61(j: number): any {
       ).annotate({ identifier: "UpdateSubscriberRequest" });
   }
 }
-function __c62(j: number): any {
+function __c64(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          zone: S.optional(S.String.pipe(T.Label())),
+          lb_id: S.String.pipe(T.Label()),
+          name: S.String,
+          inbound_port: S.Number,
+          backend_id: S.String,
+          timeout_client: S.optional(S.Number),
+          certificate_id: S.optional(S.NullOr(S.String)),
+          certificate_ids: S.optional(S.NullOr(__S(520, __c65, 0))),
+          enable_http3: S.optional(S.Boolean),
+          connection_rate_limit: S.optional(S.NullOr(S.Number)),
+          enable_access_logs: S.optional(S.Boolean),
+        }).pipe(
+          T.Http({
+            method: "POST",
+            uri: "/lb/v1/zones/{zone}/lbs/{lb_id}/frontends",
+            code: 200,
+            baseUrl: "https://api.scaleway.com",
+          }),
+        ),
+      ).annotate({ identifier: "CreateFrontendRequest" });
+  }
+}
+function __c65(j: number): any {
+  switch (j) {
+    case 0:
+      return S.Array(S.Unknown);
+  }
+}
+function __c66(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4431,7 +4712,7 @@ function __c62(j: number): any {
       ).annotate({ identifier: "CreateIpRequest" });
   }
 }
-function __c63(j: number): any {
+function __c67(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4445,6 +4726,7 @@ function __c63(j: number): any {
           assign_flexible_ip: S.optional(S.NullOr(S.Boolean)),
           assign_flexible_ipv6: S.optional(S.NullOr(S.Boolean)),
           ip_ids: S.optional(__S(8, __c1, 0)),
+          ipam_ip_ids: S.optional(__S(8, __c1, 0)),
           tags: S.optional(__S(8, __c1, 0)),
           type: S.optional(S.String),
           ssl_compatibility_level: S.optional(S.String),
@@ -4459,7 +4741,7 @@ function __c63(j: number): any {
       ).annotate({ identifier: "CreateLbRequest" });
   }
 }
-function __c64(j: number): any {
+function __c68(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4467,7 +4749,7 @@ function __c64(j: number): any {
           zone: S.optional(S.String.pipe(T.Label())),
           frontend_id: S.optional(S.String),
           backend_id: S.optional(S.String),
-          match: S.optional(__S(520, __c65, 0)),
+          match: S.optional(__S(552, __c69, 0)),
         }).pipe(
           T.Http({
             method: "POST",
@@ -4479,7 +4761,7 @@ function __c64(j: number): any {
       ).annotate({ identifier: "CreateRouteRequest" });
   }
 }
-function __c65(j: number): any {
+function __c69(j: number): any {
   switch (j) {
     case 0:
       return S.suspend(() =>
@@ -4496,35 +4778,13 @@ function __c65(j: number): any {
           id: S.optional(S.String),
           frontend_id: S.optional(S.String),
           backend_id: S.optional(S.String),
-          match: S.optional(__S(520, __c65, 0)),
+          match: S.optional(__S(552, __c69, 0)),
           created_at: S.optional(S.NullOr(S.String)),
           updated_at: S.optional(S.NullOr(S.String)),
           zone: S.optional(S.String),
           srn: S.optional(S.String),
         }),
       ).annotate({ identifier: "Route" });
-  }
-}
-function __c66(j: number): any {
-  switch (j) {
-    case 0:
-      return S.suspend(() =>
-        S.Struct({
-          zone: S.optional(S.String.pipe(T.Label())),
-          name: S.String,
-          email_config: S.optional(S.NullOr(__S(32, __c4, 0))),
-          webhook_config: S.optional(S.NullOr(__S(33, __c4, 1))),
-          organization_id: S.optional(S.NullOr(S.String)),
-          project_id: S.optional(S.NullOr(S.String)),
-        }).pipe(
-          T.Http({
-            method: "POST",
-            uri: "/lb/v1/zones/{zone}/subscribers",
-            code: 200,
-            baseUrl: "https://api.scaleway.com",
-          }),
-        ),
-      ).annotate({ identifier: "CreateSubscriberRequest" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
