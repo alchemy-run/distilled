@@ -6,6 +6,8 @@ import type * as Redacted from "effect/Redacted";
 import { HuggingFaceServiceErrors } from "../errors.ts";
 import {
   HuggingFaceProtocol,
+  HuggingFacePublicProtocol,
+  type HuggingFacePublicOpContext,
   type HuggingFaceOpError,
   type HuggingFaceOpContext,
 } from "../protocol.ts";
@@ -295,6 +297,17 @@ export interface RegisterOAuthAppResponse {
   software_id?: string | undefined;
   software_version?: string | undefined;
 }
+export interface RevokeOAuthTokenRequest {
+  /** The OAuth access token or refresh token to revoke */
+  token: Redacted.Redacted<string>;
+  /** Optional hint about the token type ("access_token" or "refresh_token") */
+  token_type_hint?: string | undefined;
+  /** OAuth client ID (required unless using Basic auth) */
+  client_id?: string | undefined;
+  /** OAuth client secret for client_secret_post authentication */
+  client_secret?: Redacted.Redacted<string> | undefined;
+}
+export interface RevokeOAuthTokenResponse {}
 export type GetUserInfoError = HuggingFaceOpError;
 /** Get user info Get information about the user. Only available through oauth access tokens. Information varies depending on the scope of the oauth app and what permissions the user granted to the oauth app. */
 export const getUserInfo: API.OperationMethod<
@@ -365,6 +378,24 @@ export const registerOAuthApp: API.OperationMethod<
   retry: Retry.Retry,
   telemetry: TELEMETRY,
   span: "RegisterOAuthApp",
+}));
+
+export type RevokeOAuthTokenError = HuggingFaceOpError;
+/** Revoke OAuth token Revoke an OAuth 2.0 access token or refresh token (RFC 7009). Revoking a refresh token invalidates all access tokens minted from it; revoking an access token also invalidates its paired refresh token (if any) and sibling access tokens. Confidential clients must authenticate via HTTP Basic or `client_id`/`client_secret` in the body; public clients pass `client_id`. Always returns 200 when client authentication succeeds, even if the token is invalid, already revoked, or does not belong to the client. */
+export const revokeOAuthToken: API.OperationMethod<
+  RevokeOAuthTokenRequest,
+  RevokeOAuthTokenResponse,
+  RevokeOAuthTokenError,
+  HuggingFacePublicOpContext
+> = /*@__PURE__*/ API.make(() => ({
+  input: __S(96, __c6, 0) as any as S.Schema<RevokeOAuthTokenRequest>,
+  output: __S(97, __c6, 1) as any as S.Schema<RevokeOAuthTokenResponse>,
+  errors: [],
+  serviceErrors: HuggingFaceServiceErrors,
+  protocol: HuggingFacePublicProtocol,
+  retry: Retry.Retry,
+  telemetry: TELEMETRY,
+  span: "RevokeOAuthToken",
 }));
 
 // Schema builders: each runs one schema initializer, on that schema's first use.
@@ -520,6 +551,21 @@ function __c5(j: number): any {
           software_version: S.optional(S.String),
         }),
       ).annotate({ identifier: "RegisterOAuthAppResponse" });
+  }
+}
+function __c6(j: number): any {
+  switch (j) {
+    case 0:
+      return S.suspend(() =>
+        S.Struct({
+          token: S.String.pipe(T.SensitiveValue({})),
+          token_type_hint: S.optional(S.String),
+          client_id: S.optional(S.String),
+          client_secret: S.optional(S.String.pipe(T.SensitiveValue({}))),
+        }).pipe(T.Http({ method: "POST", uri: "/oauth/revoke", code: 200 })),
+      ).annotate({ identifier: "RevokeOAuthTokenRequest" });
+    case 1:
+      return S.suspend(() => S.Struct({})).annotate({ identifier: "RevokeOAuthTokenResponse" });
   }
 }
 // Schema table: entry i is schema j of builder f, made on first reach.
