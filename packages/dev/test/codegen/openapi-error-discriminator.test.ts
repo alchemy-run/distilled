@@ -237,84 +237,42 @@ describe("errorClassNames: pascal", () => {
   });
 });
 
-describe("retryableStatuses", () => {
-  const reasonBody = (reason: string) => ({
+describe("x-retryable", () => {
+  const reasonBody = (reason: string, retryable?: boolean) => ({
     type: "object",
+    ...(retryable === undefined ? {} : { "x-retryable": retryable }),
     properties: { error: { type: "string" }, reason: { type: "string", enum: [reason] } },
     required: ["error", "reason"],
   });
-  const retrySpec = {
-    openapi: "3.1.0",
-    info: { title: "Apps", version: "1" },
-    paths: {
-      "/apps": {
-        get: {
-          operationId: "apps.list",
-          responses: {
-            "200": json({ type: "object", properties: { id: { type: "string" } } }),
-            "404": json(reasonBody("app-missing")),
-            "502": json(reasonBody("agent-error")),
-            "504": json(reasonBody("timeout")),
-          },
-        },
-      },
-    },
-  };
-  const convertRetry = (retryableStatuses?: string[], errorDiscriminator?: string) =>
-    convertOpenApiToSmithy(retrySpec, {
-      namespace: ns,
-      serviceName: "Apps",
-      ...(errorDiscriminator === undefined ? {} : { errorDiscriminator }),
-      errorClassNames: "pascal",
-      statusToErrorClass: { "404": "NotFound", "502": "BadGateway", "504": "GatewayTimeout" },
-      ...(retryableStatuses === undefined ? {} : { retryableStatuses }),
-    });
-
-  test("no error is marked retryable by default", () => {
-    for (const mode of [undefined, "reason"]) {
-      const model = convertRetry(undefined, mode);
-      for (const shape of Object.values(model.shapes)) {
-        expect(shape.traits?.["smithy.api#retryable"]).toBeUndefined();
-      }
-    }
-  });
-
-  test("a listed status marks the classes returned with it, discriminated ones included", () => {
-    const model = convertRetry(["502"], "reason");
-    expect(model.shapes[`${ns}#AgentError`].traits["smithy.api#retryable"]).toEqual({});
-    expect(model.shapes[`${ns}#Timeout`].traits["smithy.api#retryable"]).toBeUndefined();
-    expect(model.shapes[`${ns}#AppMissing`].traits["smithy.api#retryable"]).toBeUndefined();
-  });
-
-  test("a listed status marks its status class when no discriminator is set", () => {
-    const model = convertRetry(["502"]);
-    expect(model.shapes[`${ns}#BadGateway`].traits["smithy.api#retryable"]).toEqual({});
-    expect(model.shapes[`${ns}#GatewayTimeout`].traits["smithy.api#retryable"]).toBeUndefined();
-    expect(model.shapes[`${ns}#NotFound`].traits["smithy.api#retryable"]).toBeUndefined();
-  });
-
-  test("a discriminated class returned with a listed and an unlisted status fails the convert", () => {
-    const body = json(reasonBody("agent-error"));
-    const spec = {
+  const model = convertOpenApiToSmithy(
+    {
       openapi: "3.1.0",
       info: { title: "Apps", version: "1" },
       paths: {
         "/apps": {
           get: {
             operationId: "apps.list",
-            responses: { "200": json({ type: "object" }), "502": body, "409": body },
+            responses: {
+              "200": json({ type: "object", properties: { id: { type: "string" } } }),
+              "404": json(reasonBody("app-missing", false)),
+              "502": json({
+                oneOf: [reasonBody("agent-error", true), reasonBody("write-unknown")],
+              }),
+            },
           },
         },
       },
-    };
-    expect(() =>
-      convertOpenApiToSmithy(spec, {
-        namespace: ns,
-        serviceName: "Apps",
-        errorDiscriminator: "reason",
-        errorClassNames: "pascal",
-        retryableStatuses: ["502"],
-      }),
-    ).toThrow(/retryableStatuses lists 502, but agent-error is also returned with 409/);
+    },
+    { namespace: ns, serviceName: "Apps", errorDiscriminator: "reason", errorClassNames: "pascal" },
+  );
+  const retryable = (name: string) => model.shapes[`${ns}#${name}`].traits["smithy.api#retryable"];
+
+  test("marks the class of a variant whose schema carries x-retryable: true", () => {
+    expect(retryable("AgentError")).toEqual({});
+  });
+
+  test("leaves variants without the mark, or with x-retryable: false, unmarked", () => {
+    expect(retryable("WriteUnknown")).toBeUndefined();
+    expect(retryable("AppMissing")).toBeUndefined();
   });
 });

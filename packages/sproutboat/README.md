@@ -127,13 +127,17 @@ the body.
 
 ### Retries
 
-The default policy retries throttling (429, the typed 429s included, they are throttling errors like
-`TooManyRequests`), `AgentError` (502, `reason: agent-error`, "retry; report it if it persists"), the
-shared `InternalServerError`, `BadGateway`, `ServiceUnavailable` and `GatewayTimeout` classes and
-transport failures: at most 2 retries, with backoff. A 5xx answer without Sproutboat's JSON body, for
-example a 504 from a proxy, is one of the shared classes, so it is retried. Retries do not look at
-the method: a write is sent again like a read, `queryD1` included. Only a call whose body is a
-stream is never sent twice. `Sproutboat.Retry.none` turns retries off.
+The default policy retries every error the spec marks `x-retryable: true`: `AgentError` (502,
+`reason: agent-error`), the typed 429s (`KeyRateLimited`, `Rate`, `TeamQueueFull`, `QueueFull`,
+`UploadRate`, `TailViewers`, ...), `Busy`, `ClaimChanged` and `VerifyCooldown`. It also retries the
+shared `TooManyRequests`, `InternalServerError`, `BadGateway`, `ServiceUnavailable` and
+`GatewayTimeout` classes and transport failures: at most 2 retries, with backoff. A 5xx answer
+without Sproutboat's JSON body, for example a 504 from a proxy, is one of the shared classes, so it
+is retried. Retries do not look at the method: a write is sent again like a read. Only a call whose
+body is a stream is never sent twice. `Sproutboat.Retry.none` turns retries off.
+
+`WriteUnknown` (502, `reason: write-unknown`) is not retried: a D1 query with `data:write` may have
+run, so read what was applied first.
 
 `Timeout` (504, `reason: timeout`) is **not** retried by default. Its body says whether a write may
 have been applied: `committed` is `no` (the host timed out inside a transaction, so nothing was

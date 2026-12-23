@@ -17,8 +17,6 @@
  * Source, asset and R2 object bodies are bytes, so binary types are on (the
  * converter sends a binary request body as a blob). `GET /v1/builds/{id}/events`
  * (streamBuildEvents) answers `text/event-stream`, so server streaming is on.
- * 502 (`agent-error`) is marked retryable; 504 (`timeout`) is not, because it
- * is only safe to retry when `committed` is `no`.
  * The spec needs no patches.
  */
 
@@ -53,11 +51,6 @@ await runOpenApiConvert({
     // quota, a team queue, a rate limit) and the converter default leaves 429 to
     // the shared status class.
     defaultErrorStatuses: ["401", "500", "503"],
-    // 502 is `agent-error` on every operation: "Retry; report it if it
-    // persists", so the default retry policy retries it. 504 (`timeout`) is
-    // not listed: it says whether a write may have been applied (`committed`),
-    // so retrying it is the caller's choice (see README, Retries).
-    retryableStatuses: ["502"],
     statusToErrorClass: {
       "400": "BadRequest",
       "403": "Forbidden",

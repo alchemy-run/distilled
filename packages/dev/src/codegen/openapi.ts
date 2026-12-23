@@ -510,20 +510,6 @@ export interface OpenApiConvertOptions {
    */
   readonly errorShapes?: Readonly<Record<string, any>>;
   /**
-   * Statuses whose error classes are marked `smithy.api#retryable`, so the
-   * default retry policy retries them. It marks the status class and each
-   * class an {@link errorDiscriminator} value names. The mark is on the class:
-   * a discriminated class returned with several statuses needs all of them
-   * listed, or the convert fails, and a status class shared by several
-   * statuses follows the first one. A status in {@link defaultErrorStatuses}
-   * emits no class, so listing it does nothing. Use it when the API says a
-   * status is safe to retry in every case (a `502` that only means "try
-   * again"). A status that is retryable only in some cases (a `504` whose
-   * body says whether a write was applied) stays out: leave it unmarked and
-   * give the caller a predicate. Default: none.
-   */
-  readonly retryableStatuses?: Iterable<string>;
-  /**
    * Property that names an error variant in a non-2xx JSON body, such as
    * `_tag` for an Effect `HttpApi` (`{ _tag: "AppNotFound", message }`).
    * Each response schema branch (a `$ref`, or each member of an
@@ -2156,6 +2142,7 @@ const DEFAULT_SUCCESS_STATUSES = ["200", "201", "204"];
 interface TaggedError {
   readonly tag: string;
   readonly description: string | undefined;
+  readonly retryable: boolean;
 }
 
 /**
@@ -2188,7 +2175,12 @@ const taggedErrorsOf = (
           ? property.enum[0]
           : undefined;
     if (tag === undefined) untyped = true;
-    else tags.push({ tag, description: trimDescription(object?.description) });
+    else
+      tags.push({
+        tag,
+        description: trimDescription(object?.description),
+        retryable: object?.["x-retryable"] === true,
+      });
   }
   return { tags, untyped };
 };
@@ -2258,21 +2250,6 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
   };
   const statusToErrorClass = options.statusToErrorClass ?? DEFAULT_STATUS_TO_ERROR_CLASS;
   const defaultErrorStatuses = new Set(options.defaultErrorStatuses ?? DEFAULT_ERROR_STATUSES);
-  const retryableStatuses = new Set(options.retryableStatuses ?? []);
-  // The mark is on the class, so every status the class is returned with
-  // must be listed: a class can't be retryable for one status only.
-  const retryableTrait = (cls: string, statuses: readonly number[]) => {
-    const listed = statuses.filter((s) => retryableStatuses.has(String(s)));
-    if (listed.length === 0) return {};
-    if (listed.length !== statuses.length) {
-      throw new Error(
-        `${options.namespace}: retryableStatuses lists ${listed.join(", ")}, but ${cls} is also returned with ${statuses
-          .filter((s) => !listed.includes(s))
-          .join(", ")}. List every status of the class, or none.`,
-      );
-    }
-    return { "smithy.api#retryable": {} };
-  };
   const skipDeprecated = options.skipDeprecated ?? true;
   const successStatuses = options.successStatuses ?? DEFAULT_SUCCESS_STATUSES;
   const httpMethods = [
@@ -2325,7 +2302,10 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
   const serviceName = uniqueName(ctx, options.serviceName);
 
   const usedErrors = new Map<string, number>(); // class name → first status
-  const usedTags = new Map<string, { statuses: number[]; description: string | undefined }>();
+  const usedTags = new Map<
+    string,
+    { statuses: number[]; description: string | undefined; retryable: boolean }
+  >();
   // A documented error-body schema → its shape (undefined: untyped), so a
   // schema repeated inline across operations becomes one shape.
   const errorBodyShapes = new Map<string, string | undefined>();
@@ -2744,9 +2724,9 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
         if (defaultErrorStatuses.has(status)) continue;
         if (discriminator !== undefined) {
           const tagged = taggedOf(op.responses[status]);
-          for (const { tag, description } of tagged.tags) {
+          for (const { tag, description, retryable } of tagged.tags) {
             const id = tagIds.get(tag)!;
-            const used = usedTags.get(tag) ?? { statuses: [], description };
+            const used = usedTags.get(tag) ?? { statuses: [], description, retryable };
             if (!used.statuses.includes(Number(status))) used.statuses.push(Number(status));
             used.description ??= description;
             usedTags.set(tag, used);
@@ -2857,7 +2837,6 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       traits: {
         "smithy.api#error": status < 500 ? "client" : "server",
         "smithy.api#httpError": status,
-        ...retryableTrait(cls, [status]),
         [ERROR_MATCHERS_TRAIT]: [{ status }],
       },
     };
@@ -2873,7 +2852,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
 
   // ---- Discriminated error shapes (one per used value) ----
   const tagPointer = discriminator === undefined ? "" : `/${jsonPointerToken(discriminator)}`;
-  for (const [tag, { statuses, description }] of usedTags) {
+  for (const [tag, { statuses, description, retryable }] of usedTags) {
     const status = statuses[0]!;
     ctx.shapes[tagIds.get(tag)!] = {
       type: "structure",
@@ -2881,7 +2860,7 @@ const convertOnce = (spec: unknown, options: OpenApiConvertOptions): SmithyModel
       traits: {
         "smithy.api#error": status < 500 ? "client" : "server",
         "smithy.api#httpError": status,
-        ...retryableTrait(tag, statuses),
+        ...(retryable ? { "smithy.api#retryable": {} } : {}),
         ...(description ? { "smithy.api#documentation": description } : {}),
         [ERROR_MATCHERS_TRAIT]: statuses.map((s) => ({
           status: s,
