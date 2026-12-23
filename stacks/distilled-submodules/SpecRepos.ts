@@ -134,7 +134,7 @@ export const SPEC_REPOS: readonly SpecRepo[] = [
   // Markdown twins of the developers.facebook.com/documentation/threads pages.
   { package: "meta-threads" },
   { package: "metabase" },
-  { package: "microsoft-graph" },
+  { package: "microsoft", mirror: "microsoft-graph" },
   { package: "mongodb-atlas" },
   { package: "modal" },
   { package: "modrinth" },

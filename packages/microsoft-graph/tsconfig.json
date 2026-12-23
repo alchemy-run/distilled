@@ -7,8 +7,22 @@
     "outDir": "./lib",
     "rootDir": "./src",
     "paths": {
-      "@distilled.cloud/core/*": ["../core/src/*"]
+      "@distilled.cloud/core/*": ["../core/src/*"],
+      "@distilled.cloud/microsoft": ["../microsoft/src/index.ts"],
+      "@distilled.cloud/microsoft/Credentials": ["../microsoft/src/credentials.ts"],
+      "@distilled.cloud/microsoft/Errors": ["../microsoft/src/errors.ts"],
+      "@distilled.cloud/microsoft/Protocol": ["../microsoft/src/protocol.ts"],
+      "@distilled.cloud/microsoft/Retry": ["../microsoft/src/retry.ts"],
+      "@distilled.cloud/microsoft/Traits": ["../microsoft/src/traits.ts"],
+      "@distilled.cloud/microsoft/graph/*": ["../microsoft/src/services/graph/*.ts"]
     }
   },
-  "references": [{ "path": "../core" }]
+  "references": [
+    {
+      "path": "../core"
+    },
+    {
+      "path": "../microsoft"
+    }
+  ]
 }

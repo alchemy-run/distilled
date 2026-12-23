@@ -12,7 +12,7 @@ import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 import { fromClientSecret, GRAPH_SCOPE } from "../src/credentials.ts";
 import * as Retry from "../src/retry.ts";
-import { listApplication } from "../src/services/applications.ts";
+import { listApplication } from "../src/services/graph/applications.ts";
 
 interface Captured {
   readonly url: URL;

@@ -4,4 +4,4 @@
  * operation and not all of them.
  */
 
-export { requestAccessToken } from "./services/identity.ts";
+export { requestAccessToken } from "./services/graph/identity.ts";

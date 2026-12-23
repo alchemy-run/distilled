@@ -900,6 +900,13 @@ export interface SdkSpec {
    */
   readonly header?: (ctx: { readonly hasPaginated: boolean; readonly model: any }) => string;
 
+  /**
+   * Path from a generated module to the package's `src/`, for the default
+   * header's imports. Default `..` (`src/services/<name>.ts`); `../..` for
+   * modules in a subdirectory (`src/services/graph/<name>.ts`).
+   */
+  readonly srcPath?: string;
+
   /** Final pass over the assembled module (e.g. pruning unused imports). */
   readonly postProcess?: (code: string) => string;
 
@@ -2255,6 +2262,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       throw new Error("the default header needs operationDecl — or pass header");
     }
     const retryNs = decl.retry?.split(".")[0];
+    const srcPath = spec.srcPath ?? "..";
     // Imports the used pagination profiles pull in: their protocol consts
     // (from the protocol module) and strategy/injected-member names (from
     // the pagination module).
@@ -2290,7 +2298,7 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
       `import * as S from "@distilled.cloud/core/schema-lite";\n` +
       `import * as API from "@distilled.cloud/core/api";\n` +
       (usesCategories ? `import * as C from "@distilled.cloud/core/category";\n` : "") +
-      `import * as T from "../traits.ts";\n` +
+      `import * as T from "${srcPath}/traits.ts";\n` +
       `import {\n` +
       (spec.operation || usedProtocols.has(decl.protocol) ? `  ${decl.protocol},\n` : "") +
       profileProtocols.map((p) => `  ${p},\n`).join("") +
@@ -2299,15 +2307,17 @@ export const generateService = (model: any, spec: SdkSpec): GeneratedService => 
         : "") +
       `  type ${decl.commonErrorType},\n` +
       `  type ${decl.contextType},\n` +
-      `} from "../protocol.ts";\n` +
+      `} from "${srcPath}/protocol.ts";\n` +
       (ctx.hasPaginated && pagImports.length
-        ? `import { ${pagImports.join(", ")} } from "../pagination.ts";\n`
+        ? `import { ${pagImports.join(", ")} } from "${srcPath}/pagination.ts";\n`
         : "") +
-      (errorImports.length ? `import { ${errorImports.join(", ")} } from "../errors.ts";\n` : "") +
+      (errorImports.length
+        ? `import { ${errorImports.join(", ")} } from "${srcPath}/errors.ts";\n`
+        : "") +
       (decl.callInput
         ? `import type { ${decl.callInput.type} } from "${decl.callInput.from}";\n`
         : "") +
-      (retryNs ? `import * as ${retryNs} from "../retry.ts";\n\n` : "\n") +
+      (retryNs ? `import * as ${retryNs} from "${srcPath}/retry.ts";\n\n` : "\n") +
       // Re-exported so inferred provider types downstream can always name them.
       `export type { ${decl.commonErrorType}, ${decl.contextType} };\n\n` +
       (spec.rootKeyDictionary

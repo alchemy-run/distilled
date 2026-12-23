@@ -1,7 +1,7 @@
 # spec-mirror-microsoft-graph
 
 A git mirror of Microsoft's [Graph API metadata](https://github.com/microsoftgraph/msgraph-metadata), reduced to exactly the file the
-[`@distilled.cloud/microsoft-graph`](https://github.com/alchemy-run/distilled) generator reads:
+[`@distilled.cloud/microsoft`](https://github.com/alchemy-run/distilled) generator reads:
 
 - `specs/openapi.yaml` — `openapi/v1.0/openapi.yaml`
 

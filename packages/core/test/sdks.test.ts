@@ -10,8 +10,8 @@ import { describe, expect, test } from "vitest";
 
 const PACKAGES = join(import.meta.dirname, "..", "..");
 
-/** Library packages: no generated SDK, so none of the checks apply. `gcp` only re-exports `google`. */
-const LIBRARIES = new Set(["core", "aws4signer", "upload", "dev", "gcp"]);
+/** Library packages: no generated SDK, so none of the checks apply. `gcp` and `microsoft-graph` only re-export `google` and `microsoft`. */
+const LIBRARIES = new Set(["core", "aws4signer", "upload", "dev", "gcp", "microsoft-graph"]);
 
 const sdks = readdirSync(PACKAGES)
   .filter((name) => !LIBRARIES.has(name) && existsSync(join(PACKAGES, name, "package.json")))
